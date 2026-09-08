@@ -1,18 +1,18 @@
 # Current Status
 
-Status: JOB_1_MONSTER50_FIRST_READY
+Status: JOB_1_MONSTER50_FIRST_RUNNING
 
 ## Current Phase
 
-Job 0 decision applied; Job 1 gate prepared.
+Job 1 Monster50-first prerequisite implementation is in progress.
 
 ## Active Task
 
-User decision applied: Monster50-first is the Run Two primary/core lane. Job 1 must begin with Monster50 source/PIT/taxonomy prerequisites, but Job 1 implementation has not started.
+Implement the Monster50 source/PIT/taxonomy prerequisite path. The first slice is a fail-closed, official-category seed adapter and its source contract; this does not authorize a formal scanner or model tuning.
 
 ## Current Blocker
 
-Waiting for explicit user approval to start Job 1 implementation.
+Formal Monster50 scanner use remains blocked pending historical membership intervals, semiconductor Type1 taxonomy, multiplier ledger, revenue-vintage timing, and corporate-action truth.
 
 ## GitHub Verification
 
@@ -37,11 +37,7 @@ Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
 User approved bootstrap completion and Job 0 start on 2026-09-09.
 User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject Rapid20-first as primary, approve Monster50-first, preserve Rapid20 as challenger, schedule TW-G closure after Job 1 core freeze and before Job 2, and import only `backup`, `rule_audit`, `workspace-hygiene`, and `data`.
 
-## Next Required Action
-
-Explicit user approval required to enter Job 1 implementation from `JOB_1_MONSTER50_FIRST_READY`.
-
-Job 1 must start with the Monster50 prerequisite path:
+## Active Job 1 Prerequisites
 
 - historical industry membership
 - semiconductor Type1 dated taxonomy
@@ -49,13 +45,13 @@ Job 1 must start with the Monster50 prerequisite path:
 - monthly revenue publication/vintage timing
 - corporate-action truth and adjusted-price convention
 
-Do not start Job 1 model implementation until approved.
+Do not start formal Monster50 model/scanner implementation until these source gates are resolved or an explicit later user decision changes the scoped requirement.
 
 ## First Mainline State After Bootstrap Approval
 
 `JOB_0_READY` was approved and entered on 2026-09-09, then Job 0 started.
 
-Job 0 performs Run One contract inheritance sweep, data meaningfulness audit, skill inheritance audit, source/PIT gap map, Run Two module architecture proposal, and Job 1-5 contract finalization.
+Job 0 completed its contract inheritance sweep, data meaningfulness audit, skill inheritance audit, source/PIT gap map, Run Two module architecture proposal, and Job 1-5 contract finalization.
 
 ## Protected Holdout State
 

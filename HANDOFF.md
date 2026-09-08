@@ -2,11 +2,11 @@
 
 ## Latest Checkpoint
 
-Status: JOB_1_MONSTER50_FIRST_READY
+Status: JOB_1_MONSTER50_FIRST_RUNNING
 
 ## Current Gate
 
-Job 0 user decision has been applied. Monster50-first is the approved Run Two primary/core lane, and Job 1 is prepared but not started.
+Job 1 is active. Monster50-first is the approved primary/core lane; source/PIT/taxonomy prerequisite implementation is under way.
 
 ## Recovery Instructions
 
@@ -14,7 +14,8 @@ Continue from the current gate:
 
 1. Read `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`.
 2. Read `RESULTS/JOB_1_MONSTER50_FIRST_START_GATE.md`.
-3. Do not begin Job 1 implementation until the user explicitly approves start.
+3. Read `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` and `RESULTS/JOB_1_MONSTER50_FIRST_SOURCE_PIT/IMPLEMENTATION_SCOPE.md`.
+4. Continue only the source/PIT/taxonomy prerequisite path; formal scanner use remains blocked.
 
 Completed local steps:
 
@@ -32,4 +33,4 @@ Completed local steps:
 
 Current blocker:
 
-- Explicit user approval required before Job 1 implementation.
+- Formal Monster50 scanner use is blocked pending all five certified source/PIT prerequisite datasets.

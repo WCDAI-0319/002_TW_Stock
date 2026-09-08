@@ -1,0 +1,23 @@
+{
+  "job": "JOB_1_MONSTER50_FIRST_SOURCE_PIT_IMPLEMENTATION",
+  "slice": "dated_twse_category_seed_adapter",
+  "status": "IMPLEMENTED_NOT_CERTIFIED",
+  "outputs": [
+    "raw official payload files",
+    "normalized industry membership seed CSV",
+    "reconciliation report JSON"
+  ],
+  "fail_closed_conditions": [
+    "missing category membership",
+    "extra category membership",
+    "duplicate category membership"
+  ],
+  "pit_status_after_reconciliation": "PIT_AMBER",
+  "formal_monster50_scanner": "BLOCKED",
+  "excluded": [
+    "2026 strategy outcomes",
+    "Run One writes",
+    "accepted trades",
+    "portfolio or NAV optimization"
+  ]
+}
