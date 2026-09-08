@@ -1,19 +1,24 @@
 # Codex Job State
 
-Status: AWAITING_USER_DECISION
+Status: READY
 
 ## Task
 
-`JOB_0_PLANNING_REBOOT_INTAKE`
+`JOB_0_DECISION_APPLY_MONSTER50_FIRST_20260909`
 
-## Started
+## Target
 
-2026-09-09T00-59-55+08:00
+- repository: `WCDAI-0319/002_TW_Stock`
+- branch: `main`
+
+## Input Identity
+
+`CENTRAL/CODEX_INPUT.md` blob: `d4256947d30ec24f7c2bd2b4eaba0d501f1d8dce`
 
 ## Current Step
 
-Job 0 conclusion package recorded in `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`. Waiting for user decision.
+Apply the user's Job 0 decisions: Monster50-first, Rapid20 secondary, TW-G after Job 1 freeze/before Job 2, and patched import of backup/rule_audit/workspace-hygiene/data.
 
 ## Completion Gate
 
-Job 0 is stopped at `JOB_0_AWAITING_USER_DECISION`.
+Prepare the Job 1 Monster50-first start gate, verify required governance/rule checks, checkpoint/push if required, and stop before Job 1 implementation for explicit user approval.
