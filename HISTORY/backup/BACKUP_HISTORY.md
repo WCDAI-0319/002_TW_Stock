@@ -1,0 +1,5 @@
+# Backup History
+
+- 2026-09-09T00-52-10+08:00: Genesis backup for bootstrap user gate at `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`.
+- 2026-09-09T01-10-36+08:00: Pre-change backup for default PGT/Codex tooling architecture at `HISTORY/backup/2026-09-09T01-10-36+08-00-default-tool-architecture/`.
+- 2026-09-09T01-41-31+08:00: Pre-change backup for Monster50-first decision application at `HISTORY/backup/2026-09-09T01-41-31+08-00-monster50-decision-apply/`.

@@ -1,6 +1,6 @@
 # Job 0 Source/PIT Gap Map
 
-Status: IN_PROGRESS
+Status: UPDATED_FOR_MONSTER50_FIRST
 
 ## Scope
 
@@ -20,11 +20,11 @@ No data values were regenerated or used for model fitting. No 2026 outcome data 
 | `GAP-M10-001` | Crash State / M10 | M10 is generated and repaired but remains `PIT_AMBER` pending official corporate-action adjusted price conventions. | Medium | Formal M10 promotion | Keep as strong-prior rebuild; certify price convention before formal use. |
 | `GAP-R20-001` | Rapid20 | D93-8 scanner is repaired generated source, but raw OHLCV and prior-year threshold source/provenance must be re-certified in Run Two. | Medium | Formal Rapid20 use | Rebuild source manifest and guard tests in Run Two. |
 | `GAP-R20-002` | Rapid20 Profit/Exit | D56/D58 quick-exit ownership remains unresolved. | Medium | Rapid20 Profit/Exit freeze | Prepare decision package; keep D46 Fast incumbent until resolved. |
-| `GAP-M50-001` | Monster50 | Historical broad industry membership is contaminated/incomplete. | High | Forward Monster50 scanner | Separate source/taxonomy mission or user-approved replacement taxonomy. |
-| `GAP-M50-002` | Monster50 | Semiconductor Type1 dated membership source is missing. | High | Forward Monster50 scanner | Separate taxonomy source mission. |
-| `GAP-M50-003` | Monster50 | Industry multiplier ledger is missing. | High | Forward Monster50 scanner | Do not infer from outcomes; require source or user-defined replacement. |
-| `GAP-M50-004` | Monster50 | Monthly revenue filing timestamps and revision vintages absent. | High | PIT-certified fundamental features | Use conservative convention only where defensible; otherwise fail closed. |
-| `GAP-M50-005` | Monster50/raw price | Corporate-action truth and adjusted-price methodology are not fully certified. | High | Price-derived features | Certify before formal source use. |
+| `GAP-M50-001` | Monster50 | Historical broad industry membership is contaminated/incomplete. | High | Forward Monster50 scanner | Job 1 prerequisite repair: source dated historical membership or fail closed. |
+| `GAP-M50-002` | Monster50 | Semiconductor Type1 dated membership source is missing. | High | Forward Monster50 scanner | Job 1 prerequisite repair: source dated Type1 taxonomy or fail closed. |
+| `GAP-M50-003` | Monster50 | Industry multiplier ledger is missing. | High | Forward Monster50 scanner | Job 1 prerequisite repair: source ledger or later explicit user-approved replacement definition; do not infer from outcomes. |
+| `GAP-M50-004` | Monster50 | Monthly revenue filing timestamps and revision vintages absent. | High | PIT-certified fundamental features | Job 1 prerequisite repair: establish publication/vintage timing; conservative convention only where defensible. |
+| `GAP-M50-005` | Monster50/raw price | Corporate-action truth and adjusted-price methodology are not fully certified. | High | Price-derived features | Job 1 prerequisite repair: certify adjusted-price convention before formal use. |
 | `GAP-BENCH-001` | Benchmark | `0050 Total Return` source/dividend/corporate-action convention not yet certified in Run Two. | Medium | Formal benchmark outperformance claim | Define and certify benchmark source before Job 2/3 formal comparisons. |
 | `GAP-TEST-001` | Guard tests | Run Two has no implementation guard tests yet for future-label contamination, 2026 holdout, or Run One mutation. | Medium | Safe model implementation | Add tests when CODE begins. |
 | `GAP-SKILL-001` | Repo-local skills | Run One skills need patching before inheritance. | Low | Local workflow ergonomics | Recommend patched skill import order; do not copy as-is. |
@@ -33,11 +33,13 @@ No data values were regenerated or used for model fitting. No 2026 outcome data 
 
 The most material Job 0 architecture implication is:
 
-- Rapid20 is the clearest repaired generated source lane.
+- Monster50 is now the user-approved primary/core lane for Run Two.
+- Job 1 must begin with Monster50 source/PIT/taxonomy prerequisites before formal forward scanner use.
+- Rapid20 is preserved as the clearest repaired generated source challenger and later combine candidate.
 - M10 is repaired as generated crash-state contract but still needs PIT convention certification.
 - G is a major source/PIT/freeze blocker.
-- Monster50 should remain historical/behavioral prior until a separate source/taxonomy repair or explicit replacement definition exists.
+- TW-G source/PIT/freeze closure is scheduled after Job 1 core freeze and before Job 2.
 
-## Next Job 0 Work
+## Next Gate
 
-Draft Run Two architecture recommendation with alternatives and unresolved user decisions.
+Prepare `JOB_1_MONSTER50_FIRST_READY` without starting Job 1 implementation.

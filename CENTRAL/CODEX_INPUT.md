@@ -1,6 +1,6 @@
 # Codex Input
 
-Status: ACTIVE
+Status: APPLIED
 
 ## Task
 

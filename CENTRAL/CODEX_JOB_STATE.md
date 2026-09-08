@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: AWAITING_USER_DECISION
+Status: AWAITING_USER_APPROVAL
 
 ## Task
 
-`JOB_0_PLANNING_REBOOT_INTAKE`
+`JOB_1_MONSTER50_FIRST_START_GATE`
 
 ## Started
 
@@ -12,8 +12,10 @@ Status: AWAITING_USER_DECISION
 
 ## Current Step
 
-Job 0 conclusion package recorded in `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`. Waiting for user decision.
+Job 0 decisions have been applied. The next job path is Job 1, starting Monster50-first, pending explicit user approval.
 
 ## Completion Gate
 
-Job 0 is stopped at `JOB_0_AWAITING_USER_DECISION`.
+Project is stopped at `JOB_1_MONSTER50_FIRST_READY`.
+
+Do not start Job 1 model implementation without explicit user approval.
