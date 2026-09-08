@@ -1,6 +1,6 @@
 # Bootstrap Audit
 
-Status: USER_APPROVAL_GATE
+Status: COMPLETE
 
 This file records bootstrap migration and fit evidence. Active project authority remains in the designated owner files.
 
@@ -57,7 +57,7 @@ Result:
 
 ## Unresolved Decisions / Blockers
 
-- User approval is required before entering `JOB_0_READY`.
+- Bootstrap approved by user on 2026-09-09; `JOB_0_READY` entered and Job 0 started.
 - Initial source packages require Job 0 source/PIT audit before formal source use.
 
 ## GitHub Verification
@@ -77,3 +77,10 @@ CLI limitation retained for traceability: direct `git ls-remote` verification is
 Status: CREATED
 
 Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
+
+## Approval Gate
+
+Status: APPROVED
+
+- User-gate checkpoint pushed: commit `5808b4f`
+- Job 0 started after approval.
