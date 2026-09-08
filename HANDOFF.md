@@ -2,19 +2,21 @@
 
 ## Latest Checkpoint
 
-Status: BOOTSTRAP_USER_APPROVAL_GATE
+Status: JOB_0_RUNNING
 
 ## Current Gate
 
-Project bootstrap has reached the user approval gate. Normal mainline work must not begin until the user explicitly approves.
+Bootstrap was approved by the user. Job 0 is now running.
 
 ## Recovery Instructions
 
-Continue from the current gate:
+Continue Job 0:
 
-1. Wait for explicit user approval.
-2. If approved, set mainline state to `JOB_0_READY`.
-3. Begin Job 0 only after approval.
+1. Use active authority files, not bootstrap archives.
+2. Read Run One evidence from `C:\Users\User\Desktop\OPEN_AI\飆股` only as needed.
+3. Do not mutate Run One.
+4. Do not use 2026 strategy outcomes.
+5. Produce Job 0 conclusion package and stop at `JOB_0_AWAITING_USER_DECISION`.
 
 Completed local steps:
 
@@ -25,7 +27,9 @@ Completed local steps:
 - Migration and fit audits recorded in `CENTRAL/BOOTSTRAP_AUDIT.md`.
 - GitHub repository verified by user-provided screenshot: `WCDAI-0319/002_TW_Stock`, private, `main`, commit `f968fde`.
 - Genesis Backup created at `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`.
+- User-gate checkpoint pushed: commit `5808b4f`.
+- Bootstrap approved and Job 0 started on 2026-09-09.
 
 Current blocker:
 
-- Explicit user approval is required before Job 0.
+- None.
