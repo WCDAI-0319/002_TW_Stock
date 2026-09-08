@@ -2,11 +2,11 @@
 
 ## Latest Checkpoint
 
-Status: JOB_1_MONSTER50_FIRST_RUNNING
+Status: JOB_1_COMPLETED_FAIL_CLOSED_AWAITING_USER_DECISION
 
 ## Current Gate
 
-Job 1 is active. Monster50-first is the approved primary/core lane; source/PIT/taxonomy prerequisite implementation is under way.
+Job 1 has concluded fail-closed. Monster50-first remains the approved primary lane, but no formal core was generated because source/PIT prerequisites remain unresolved.
 
 ## Recovery Instructions
 
@@ -14,8 +14,8 @@ Continue from the current gate:
 
 1. Read `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`.
 2. Read `RESULTS/JOB_1_MONSTER50_FIRST_START_GATE.md`.
-3. Read `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` and `RESULTS/JOB_1_MONSTER50_FIRST_SOURCE_PIT/IMPLEMENTATION_SCOPE.md`.
-4. Continue only the source/PIT/taxonomy prerequisite path; formal scanner use remains blocked.
+3. Read `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` and `RESULTS/JOB_1_MONSTER50_FIRST_CONCLUSION_PACKAGE.md`.
+4. Obtain the user gate recorded in the conclusion package before any further Monster50 core or Job 2 work.
 
 Completed local steps:
 
@@ -33,4 +33,4 @@ Completed local steps:
 
 Current blocker:
 
-- Formal Monster50 scanner use is blocked pending all five certified source/PIT prerequisite datasets.
+- User decision required: source acquisition, explicit new taxonomy/multiplier definition, or primary-lane change.

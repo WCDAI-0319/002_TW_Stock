@@ -1,18 +1,18 @@
 # Current Status
 
-Status: JOB_1_MONSTER50_FIRST_RUNNING
+Status: JOB_1_COMPLETED_FAIL_CLOSED_AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 Monster50-first prerequisite implementation is in progress.
+Job 1 Monster50-first source/PIT prerequisite path is concluded fail-closed.
 
 ## Active Task
 
-Implement the Monster50 source/PIT/taxonomy prerequisite path. The first slice is a fail-closed, official-category seed adapter and its source contract; this does not authorize a formal scanner or model tuning.
+Job 1 conclusion package prepared. No formal Monster50 core, candidate stream, trade ledger, KPI, or performance claim exists because the source gate is blocked.
 
 ## Current Blocker
 
-Formal Monster50 scanner use remains blocked pending historical membership intervals, semiconductor Type1 taxonomy, multiplier ledger, revenue-vintage timing, and corporate-action truth.
+Awaiting one user decision from `RESULTS/JOB_1_MONSTER50_FIRST_CONCLUSION_PACKAGE.md`; Job 2 is not authorized.
 
 ## GitHub Verification
 
@@ -37,7 +37,7 @@ Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
 User approved bootstrap completion and Job 0 start on 2026-09-09.
 User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject Rapid20-first as primary, approve Monster50-first, preserve Rapid20 as challenger, schedule TW-G closure after Job 1 core freeze and before Job 2, and import only `backup`, `rule_audit`, `workspace-hygiene`, and `data`.
 
-## Active Job 1 Prerequisites
+## Job 1 Source Closure
 
 - historical industry membership
 - semiconductor Type1 dated taxonomy
@@ -45,7 +45,7 @@ User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject 
 - monthly revenue publication/vintage timing
 - corporate-action truth and adjusted-price convention
 
-Do not start formal Monster50 model/scanner implementation until these source gates are resolved or an explicit later user decision changes the scoped requirement.
+The broad-industry seed is `PIT_AMBER` only. Type1 taxonomy, multiplier ledger, revenue-vintage source values, and corporate-action truth remain unresolved. Do not start formal Monster50 model/scanner implementation until a user-approved source/replacement path closes the relevant gates.
 
 ## First Mainline State After Bootstrap Approval
 

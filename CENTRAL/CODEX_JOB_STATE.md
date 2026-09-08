@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: RUNNING
+Status: AWAITING_USER_DECISION
 
 ## Task
 
-`JOB_1_MONSTER50_FIRST_SOURCE_PIT_IMPLEMENTATION`
+`JOB_1_MONSTER50_FAIL_CLOSED_CONCLUSION`
 
 ## Target
 
@@ -17,8 +17,8 @@ Status: RUNNING
 
 ## Current Step
 
-User approved Job 1. Implement the Monster50-first source/PIT/taxonomy prerequisites; the initial code slice materializes and reconciles dated official-industry seed snapshots.
+Job 1 source/PIT work concluded fail-closed. A reconciled TWSE seed exists, but Type1 taxonomy, multiplier ledger, revenue-vintage source values, and corporate-action truth are insufficient for formal scanner assembly.
 
 ## Completion Gate
 
-The source/PIT prerequisite package must be complete before formal Monster50 scanner/model work. Keep the scanner fail-closed until then.
+User decision required from `RESULTS/JOB_1_MONSTER50_FIRST_CONCLUSION_PACKAGE.md`. Do not start Job 2 or a formal Monster50 model without it.
