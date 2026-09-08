@@ -24,6 +24,24 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
 - `HANDOFF.md` owns immediate recovery pointers.
 
+## Folder Map
+
+- `CENTRAL/` contains active authority, job dispatch, and PGT/Codex communication control files.
+- `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
+- `MODEL/` contains current model/module contracts and future model version files.
+- `RESULTS/` contains compact reports, audit evidence, and job outputs.
+- `CODE/` contains implementation.
+- `tests/` contains verification.
+- `SKILLS/` contains repo-local skills after explicit inheritance audit.
+- `tools/` contains local operational tooling, including PGT/Codex communication helpers.
+- `HISTORY/backup/` contains checkpoint and rollback snapshots.
+
+## Local Tooling
+
+- `start_watcher_sync.bat` launches the local PGT/Codex sync helper.
+- `tools/watch_codex_input.ps1` watches/synchronizes Codex input files and can invoke Codex locally.
+- `.codex-watcher/` is generated runtime state/log output and is not Git-tracked.
+
 ## Bootstrap State
 
 This repository is being initialized from bootstrap inputs. Active project truth must live in the formal authority files above after migration.
