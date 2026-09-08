@@ -4,7 +4,7 @@ Status: READY
 
 ## Task
 
-`JOB_1_CURRENT_MODEL_DEPENDENCY_RECONCILIATION_AND_LEGACY_GENERATION_AUDIT_20260909`
+`JOB_1_ACTIVE_MODEL_PARAMETER_GENERATION_AUDIT_FIRST_20260909`
 
 ## Target
 
@@ -13,14 +13,16 @@ Status: READY
 
 ## Current Step
 
-Reopen the Monster50 fail-closed conclusion and reconcile the dependency graph of the CURRENT rebuilt Monster50 generation. In parallel, audit the active model for stale legacy/superseded generations that are incorrectly treated as current dependencies, blockers, parameters, or source requirements.
+Before any further Monster50 reconciliation or Job 1 implementation, audit every active/current model parameter, threshold, formula, dependency, gate, source requirement, overlay, permission rule, and inherited invariant for stale-generation contamination.
 
 ## Priority Reminder
 
-Do not let historical D20 Type1 / taxonomy / multiplier lineage block the current rebuilt Monster50 generation unless direct dependency evidence proves it is still required.
+The Monster50 D20 Type1 / taxonomy / multiplier mistake is the trigger, not the full scope. Check the entire active model for older generations that are incorrectly treated as current dependencies, blockers, parameters, source requirements, or hard constraints.
 
-The legacy-generation contamination audit must extend beyond Monster50 across all active modules and authority references.
+For every item classify generation status as CURRENT_REQUIRED, CURRENT_OPTIONAL, LEGACY_ONLY, SUPERSEDED_BY_LATER_MODEL, SUPERSEDED_BY_USER, DIAGNOSTIC_ONLY, or UNRESOLVED.
 
 ## Completion Gate
 
-Correct the active authority and Job 1 conclusion based on current-generation evidence. If the corrected Monster50 gate closes, prepare the Job 1 implementation start gate and stop for user approval. If it remains blocked, stop with only the smallest genuine blocker set. Do not start Job 2.
+Produce `RESULTS/ACTIVE_MODEL_PARAMETER_GENERATION_AUDIT.md`, update status/handoff, checkpoint/push as required, and STOP for user review.
+
+Do not continue to Monster50 dependency repair, source acquisition, model implementation, or Job 2 until the user reviews the audit report.
