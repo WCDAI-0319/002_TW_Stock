@@ -6,9 +6,14 @@ Status: AWAITING_USER_APPROVAL
 
 `JOB_1_MONSTER50_FIRST_START_GATE`
 
-## Started
+## Target
 
-2026-09-09T00-59-55+08:00
+- repository: `WCDAI-0319/002_TW_Stock`
+- branch: `main`
+
+## Input Identity
+
+`CENTRAL/CODEX_INPUT.md` blob: `d4256947d30ec24f7c2bd2b4eaba0d501f1d8dce`
 
 ## Current Step
 
