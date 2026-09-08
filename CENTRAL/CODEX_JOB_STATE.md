@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: RUNNING
+Status: AWAITING_USER_DECISION
 
 ## Task
 
@@ -12,8 +12,8 @@ Status: RUNNING
 
 ## Current Step
 
-Default PGT/Codex tool architecture accepted, audited, and ready for checkpoint. Continue full Contract Inheritance Sweep after checkpoint/push.
+Job 0 conclusion package recorded in `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`. Waiting for user decision.
 
 ## Completion Gate
 
-Job 0 ends only with a conclusion package and state `JOB_0_AWAITING_USER_DECISION`.
+Job 0 is stopped at `JOB_0_AWAITING_USER_DECISION`.
