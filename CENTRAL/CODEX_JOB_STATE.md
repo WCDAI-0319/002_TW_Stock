@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: AWAITING_USER_APPROVAL
+Status: RUNNING
 
 ## Task
 
-`JOB_1_MONSTER50_FIRST_START_GATE`
+`JOB_1_MONSTER50_FIRST_SOURCE_PIT_IMPLEMENTATION`
 
 ## Target
 
@@ -17,10 +17,8 @@ Status: AWAITING_USER_APPROVAL
 
 ## Current Step
 
-Job 0 decisions have been applied. The next job path is Job 1, starting Monster50-first, pending explicit user approval.
+User approved Job 1. Implement the Monster50-first source/PIT/taxonomy prerequisites; the initial code slice materializes and reconciles dated official-industry seed snapshots.
 
 ## Completion Gate
 
-Project is stopped at `JOB_1_MONSTER50_FIRST_READY`.
-
-Do not start Job 1 model implementation without explicit user approval.
+The source/PIT prerequisite package must be complete before formal Monster50 scanner/model work. Keep the scanner fail-closed until then.
