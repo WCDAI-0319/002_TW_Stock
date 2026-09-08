@@ -79,3 +79,9 @@ Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ON
 | `DATA/Initials/Initial_Files/yearly_2024.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2024.csv` |
 | `DATA/Initials/Initial_Files/yearly_2025.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2025.csv` |
 | `DATA/Initials/Initial_Files/飆股.zip` | Run One evidence/workspace pack | user-supplied bootstrap input | evidence only, not authority | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` for targeted Job 0 recovery | large pack, 6560 zip entries, includes prior workspace/log structure |
+
+## Job 1 Materialized Source Evidence
+
+| ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `M50-INDUSTRY-SEED-TWSE-20170103` | official historical broad-industry seed | `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | as-of `2017-01-03` | dated seed snapshot | raw JSON payloads, normalized membership CSV, reconciliation JSON, source manifest JSON | not certified for historical decision-time use; do not feed formal scanner | historical endpoint may be revised and has no complete event/listing/delisting chain | `PIT_AMBER` | one date only; requires broader seed schedule, official event intervals, Type1 taxonomy, revenue-vintage timing, corporate-action truth, and multiplier ledger |
