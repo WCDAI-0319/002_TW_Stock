@@ -18,3 +18,7 @@ Use the read order in `README.md`. Keep recovery minimal and task-scoped.
 - Verify relevant evidence before claiming work is complete, migrated, audited, backed up, pushed, or passing.
 
 Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
+
+## Local Tooling
+
+`start_watcher_sync.bat` and `tools/watch_codex_input.ps1` are approved PGT/Codex communication tools. Treat `.codex-watcher/` as generated local runtime state.

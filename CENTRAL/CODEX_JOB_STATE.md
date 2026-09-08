@@ -12,7 +12,7 @@ Status: RUNNING
 
 ## Current Step
 
-Initial Run One evidence orientation recorded in `RESULTS/JOB_0_INTAKE_ORIENTATION.md`. Next step is full Contract Inheritance Sweep.
+Default PGT/Codex tool architecture accepted, audited, and ready for checkpoint. Continue full Contract Inheritance Sweep after checkpoint/push.
 
 ## Completion Gate
 
