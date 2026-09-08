@@ -1,6 +1,6 @@
 # Current Status
 
-Status: JOB_0_RUNNING
+Status: JOB_0_AWAITING_USER_DECISION
 
 ## Current Phase
 
@@ -8,7 +8,7 @@ Job 0 - Planning / Reboot Intake.
 
 ## Active Task
 
-Run One contract inheritance sweep, data meaningfulness audit, skill inheritance audit, source/PIT gap map, Run Two module architecture proposal, and Job 1-5 contract finalization.
+Job 0 conclusion package produced. Waiting for user decision.
 
 ## Current Blocker
 
@@ -38,7 +38,7 @@ User approved bootstrap completion and Job 0 start on 2026-09-09.
 
 ## Next Required Action
 
-Execute Job 0 without model optimization, formal strategy backtest, 2026 outcome use, or Run One mutation.
+User decision required on Rapid20-first Job 1 start, Monster50 handling, G/TW-G timing, and patched local skill import.
 
 ## First Mainline State After Bootstrap Approval
 

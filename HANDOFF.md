@@ -2,21 +2,19 @@
 
 ## Latest Checkpoint
 
-Status: JOB_0_RUNNING
+Status: JOB_0_AWAITING_USER_DECISION
 
 ## Current Gate
 
-Bootstrap was approved by the user. Job 0 is now running.
+Job 0 conclusion package has been produced. Waiting for user decision.
 
 ## Recovery Instructions
 
-Continue Job 0:
+Continue from the current gate:
 
-1. Use active authority files, not bootstrap archives.
-2. Read Run One evidence from `C:\Users\User\Desktop\OPEN_AI\飆股` only as needed.
-3. Do not mutate Run One.
-4. Do not use 2026 strategy outcomes.
-5. Produce Job 0 conclusion package and stop at `JOB_0_AWAITING_USER_DECISION`.
+1. Read `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`.
+2. Ask for or apply the user's explicit decisions.
+3. Do not begin Job 1 until the user approves the next job path.
 
 Completed local steps:
 
@@ -32,4 +30,4 @@ Completed local steps:
 
 Current blocker:
 
-- None.
+- User decision required before Job 1.
