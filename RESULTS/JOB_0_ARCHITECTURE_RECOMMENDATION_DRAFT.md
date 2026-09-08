@@ -4,9 +4,9 @@ Status: DRAFT
 
 ## Recommendation
 
-Use a source-first Run Two architecture with Rapid20 as the first rebuilt generated lane, M10 as a repaired crash-state strong prior, G/TW-G as a required source/PIT/freeze workstream, and Monster50 as historical/behavioral prior until its source/taxonomy chain is repaired or explicitly replaced.
+Use a source-first Run Two architecture with Monster50 as the primary/core lane, Rapid20 as a secondary challenger lane, M10 as a repaired crash-state strong prior, and G/TW-G as a required source/PIT/freeze workstream after the Job 1 core freeze and before Job 2.
 
-This recommendation prioritizes realizable return while avoiding Run One accepted-path, non-PIT, patch-on-patch, and historical implementation debt.
+This user-approved mainline prioritizes the Monster50 thesis while making its source/PIT/taxonomy repair explicit instead of demoting it because the repair path is harder.
 
 ## Proposed Main Architecture
 
@@ -14,8 +14,8 @@ This recommendation prioritizes realizable return while avoiding Run One accepte
 Source/PIT certified data
 -> Universe
 -> Lane generators
-   -> Rapid20 generated source lane
-   -> Monster50 historical/behavioral prior, inactive for forward use until repaired
+   -> Monster50 primary/core lane after Job 1 prerequisite source/PIT/taxonomy repair
+   -> Rapid20 secondary lane / challenger / later combine candidate
 -> Entry
 -> Profit
 -> Exit
@@ -31,47 +31,46 @@ Source/PIT certified data
 
 ## Recommended Job 1 Starting Point
 
-Job 1 should begin from Rapid20 generated-source reconstruction and the preserved Entry/Profit/Exit contracts, not from accepted trades.
+Job 1 should begin Monster50-first and rebuild from sources, not from accepted trades.
 
-Monster50 should not be a forward lane at Job 1 start unless the user explicitly opens a separate source/taxonomy repair or replacement-definition task.
+The first Job 1 work is the Monster50 prerequisite path: historical industry membership, semiconductor Type1 dated taxonomy, industry multiplier ledger or later user-approved replacement, monthly revenue publication/vintage timing, and corporate-action truth / adjusted-price convention.
 
 ## Recommended Job 2 Starting Point
 
 Use M10 as a strong-prior generated crash-state contract after Run Two source/PIT guard checks.
 
-Do not formalize G until TW-G source/PIT/freeze gaps are addressed. Until then, G can be planned as a required workstream and diagnostic comparison, not a certified exposure governor.
+Do not formalize G until TW-G source/PIT/freeze gaps are addressed after Job 1 core freeze and before Job 2. Until then, G can be planned as a required workstream and diagnostic comparison, not a certified exposure governor.
 
 ## Alternatives
 
-### Alternative A - Rapid20-First Mainline
+### Alternative A - Monster50-First Mainline
 
-Status: Recommended.
+Status: User-approved mainline.
+
+Pros:
+
+- primary Run Two thesis remains central
+- directly repairs the source/PIT/taxonomy chain needed for forward use
+- avoids treating source difficulty as a reason to demote Monster50
+
+Cons:
+
+- high-severity source/PIT/taxonomy blockers must be resolved before formal scanner use
+- Job 1 begins with prerequisite repair, not immediate model optimization
+
+### Alternative B - Rapid20-First Mainline
+
+Status: Rejected as primary, preserved as challenger.
 
 Pros:
 
 - strongest repaired generated source evidence
-- least dependence on contaminated historical taxonomy
-- cleanest route to source-first Job 1
+- clean challenger and fallback path
+- useful later combine candidate
 
 Cons:
 
-- may miss Monster50-style fundamental winners until that source chain is repaired
-- requires careful Rapid20 threshold/source guard tests
-
-### Alternative B - Parallel Rapid20 + Monster50 Repair
-
-Status: Not recommended as immediate mainline.
-
-Pros:
-
-- preserves potential Monster50 upside earlier
-- directly attacks a known high-value lane
-
-Cons:
-
-- violates the mainline simplicity goal unless explicitly approved
-- Monster50 has high source/taxonomy/multiplier/corporate-action blockers
-- risks spending Job 1 on source repair rather than core generated trade model
+- no longer matches the explicit user-approved primary Run Two lane
 
 ### Alternative C - G/TW-G First
 
@@ -88,18 +87,13 @@ Cons:
 - G remains source/PIT/freeze blocked
 - may delay establishing a clean generated trade ledger
 
-## Required User Decisions For Job 0 Conclusion
+## User Decisions Applied
 
-1. Confirm Rapid20-first as the recommended Job 1 starting lane.
-2. Decide whether Monster50 source/taxonomy repair is deferred, parallel only by explicit approval, or promoted before Job 1.
-3. Decide whether G/TW-G source/PIT/freeze workstream begins before Job 2 or only after Job 1 trade model freeze.
-4. Decide whether to patch/import the first local skills: `backup`, `rule_audit`, `workspace-hygiene`, and `data`.
+1. Monster50-first is the Job 1 starting lane.
+2. Rapid20 is secondary/challenger/later combine.
+3. TW-G source/PIT/freeze closure occurs after Job 1 core freeze and before Job 2.
+4. Only `backup`, `rule_audit`, `workspace-hygiene`, and `data` are imported now.
 
 ## Draft Status
 
-This is not the final Job 0 conclusion package. Remaining Job 0 work:
-
-- complete Data Meaningfulness Audit details where needed
-- complete Skill Inheritance Audit recommendation
-- finalize architecture comparison
-- produce `JOB_0_AWAITING_USER_DECISION`
+This draft has been superseded by the applied user decision in `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`.

@@ -1,18 +1,18 @@
 # Current Status
 
-Status: JOB_0_AWAITING_USER_DECISION
+Status: JOB_1_MONSTER50_FIRST_READY
 
 ## Current Phase
 
-Job 0 - Planning / Reboot Intake.
+Job 0 decision applied; Job 1 gate prepared.
 
 ## Active Task
 
-Job 0 conclusion package produced. Waiting for user decision.
+User decision applied: Monster50-first is the Run Two primary/core lane. Job 1 must begin with Monster50 source/PIT/taxonomy prerequisites, but Job 1 implementation has not started.
 
 ## Current Blocker
 
-None.
+Waiting for explicit user approval to start Job 1 implementation.
 
 ## GitHub Verification
 
@@ -35,10 +35,21 @@ Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
 ## Approval Record
 
 User approved bootstrap completion and Job 0 start on 2026-09-09.
+User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject Rapid20-first as primary, approve Monster50-first, preserve Rapid20 as challenger, schedule TW-G closure after Job 1 core freeze and before Job 2, and import only `backup`, `rule_audit`, `workspace-hygiene`, and `data`.
 
 ## Next Required Action
 
-User decision required on Rapid20-first Job 1 start, Monster50 handling, G/TW-G timing, and patched local skill import.
+Explicit user approval required to enter Job 1 implementation from `JOB_1_MONSTER50_FIRST_READY`.
+
+Job 1 must start with the Monster50 prerequisite path:
+
+- historical industry membership
+- semiconductor Type1 dated taxonomy
+- industry multiplier ledger or explicit later user-approved replacement definition
+- monthly revenue publication/vintage timing
+- corporate-action truth and adjusted-price convention
+
+Do not start Job 1 model implementation until approved.
 
 ## First Mainline State After Bootstrap Approval
 

@@ -13,3 +13,5 @@
 - 2026-09-09: Job 0 Source/PIT Gap Map started and recorded at `RESULTS/JOB_0_SOURCE_PIT_GAP_MAP.md`.
 - 2026-09-09: Job 0 architecture recommendation draft recorded at `RESULTS/JOB_0_ARCHITECTURE_RECOMMENDATION_DRAFT.md`.
 - 2026-09-09: Job 0 conclusion package recorded at `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`; project state set to `JOB_0_AWAITING_USER_DECISION`.
+- 2026-09-09T01-41-31+08:00: Created pre-change backup for Monster50-first decision application at `HISTORY/backup/2026-09-09T01-41-31+08-00-monster50-decision-apply/`.
+- 2026-09-09: Applied Job 0 user decision from `CENTRAL/CODEX_INPUT.md`; updated authority and Job 0 result package to Monster50-first, prepared Job 1 start gate, and imported the four approved repo-local skills after Run Two patching.

@@ -33,6 +33,20 @@ Fresh source-generated pipeline:
 
 Do not start from accepted trades.
 
+User-approved Job 1 lane:
+
+- Monster50 is the primary/core Run Two lane.
+- Rapid20 is preserved as a secondary lane, challenger, and later combine candidate.
+- Job 1 starts with the Monster50 prerequisite source/PIT/taxonomy repair path before formal forward scanner use.
+
+Monster50 Job 1 prerequisites:
+
+- historical industry membership
+- semiconductor Type1 dated taxonomy
+- industry multiplier ledger or explicit later user-approved replacement definition
+- monthly revenue publication/vintage timing
+- corporate-action truth and adjusted-price convention
+
 Use Job 0 inheritance:
 
 - `MUST_PRESERVE_CONTRACT` fixed
@@ -49,6 +63,8 @@ End with user gate.
 ## Job 2 - Portfolio / Market Safety / Allocation / Sizing
 
 Start from selected Job 1 core freeze.
+
+Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for certified Market Safety / G use.
 
 Add:
 
