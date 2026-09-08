@@ -1,6 +1,6 @@
 # Current Status
 
-Status: BOOTSTRAP_BLOCKED_AT_GITHUB_VERIFICATION
+Status: BOOTSTRAP_USER_APPROVAL_GATE
 
 ## Current Phase
 
@@ -12,16 +12,29 @@ Migrate governance, mission, and initial files into formal project authority.
 
 ## Current Blocker
 
-GitHub remote URL is configured as `https://github.com/WCDAI-0319/002_TW_Stock.git`, but repository identity/connectivity has not been fully verified.
+None.
 
-Local verification blockers:
+## GitHub Verification
 
-- `git ls-remote --heads origin` failed because this Git environment lacks the `remote-https` helper.
-- GitHub CLI `gh` is not installed.
+Verified by user-provided GitHub screenshot on 2026-09-09:
+
+- repository: `WCDAI-0319/002_TW_Stock`
+- visibility: private
+- branch: `main`
+- remote URL configured locally: `https://github.com/WCDAI-0319/002_TW_Stock.git`
+- observed commit: `f968fde`, `Initial commit`
+
+Local CLI note: `git ls-remote --heads origin` is unavailable in this environment because Git lacks the `remote-https` helper; `gh` is not installed.
+
+## Genesis Backup
+
+Status: CREATED
+
+Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
 
 ## Next Required Action
 
-Verify GitHub remote identity/connectivity, create Genesis Backup, then stop for user approval.
+Wait for explicit user approval before entering `JOB_0_READY` and starting normal mainline work.
 
 ## First Mainline State After Bootstrap Approval
 
