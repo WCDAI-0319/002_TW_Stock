@@ -1,12 +1,12 @@
 # Job 1 Monster50-First Conclusion Package
 
-Status: `JOB_1_COMPLETED_FAIL_CLOSED_AWAITING_USER_DECISION`
+Status: `SUPERSEDED_BY_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION`
 
 ## Recommended Final
 
-Do not freeze, score, or formally evaluate a Monster50 core trade model from the currently available inputs.
+This package remains historical evidence. Current gate ownership moved to `RESULTS/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION.md` and `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`.
 
-Job 1 is concluded fail-closed: the source/PIT prerequisite path was implemented and audited, but it does not yet meet the contract required to generate a formal `Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger` pipeline.
+Do not freeze, score, or formally evaluate a Monster50 core trade model from the currently available inputs. The corrected gate remains fail-closed on direct rebuilt-generation dependencies, not D20 Type1/taxonomy/multiplier lineage.
 
 ## Evidence Produced
 
@@ -21,14 +21,14 @@ Job 1 is concluded fail-closed: the source/PIT prerequisite path was implemented
 | Requirement | Observed state | Formal disposition |
 | --- | --- | --- |
 | Historical broad-industry membership | One TWSE `2017-01-03` seed reconciles 891/891 rows; full dated event/listing/delisting interval chain is absent. | `PIT_AMBER`; blocks formal scanner. |
-| Semiconductor Type1 dated taxonomy | No historical Type1 membership or effective-date ledger was found in Run One evidence, supplied annual files, or official broad-industry source route. | `SOURCE_MISSING`; blocks formal scanner. |
-| Industry multiplier ledger | Run One preserves the historical 1.10-to-1.01 rank mapping, but no source-backed immutable ledger or explicit Run Two replacement approval exists. | `SOURCE_MISSING`; blocks formal scanner. |
+| D20 Type1 taxonomy | No historical Type1 membership or effective-date ledger was found. | `LEGACY_ONLY`; not a current rebuilt-generation blocker. |
+| D20 multiplier ledger | No source-backed immutable ledger was found. | `LEGACY_ONLY`; not a current rebuilt-generation blocker. |
 | Monthly-revenue publication/vintage timing | Conservative M+1/10-close to next-tradable-open rule is defined, but supplied annual files contain only OHLCV and no revenue values/vintages. | `PIT_AMBER` timing contract without usable source values; blocks fresh fundamental generation. |
 | Corporate-action truth / adjusted-price convention | Supplied annual files contain raw OHLCV only; official adjustment truth and an adjusted-price convention were not materialized. | `PIT_UNVERIFIED`; blocks formal price-derived features. |
 
 ## Guarded Implementation Read
 
-`evaluate_prerequisites()` allows a formal scanner only when historical membership, Type1 taxonomy, multiplier ledger, and corporate-action truth are all `PIT_CERTIFIED`; it accepts revenue only under the existing `PIT_AMBER`/`PIT_CERTIFIED` timing contract.
+`evaluate_prerequisites()` is now manifest-driven. See the current reconciliation package for its direct current-generation requirements and observed statuses.
 
 With the observed statuses, the result is `BLOCKED`. No candidate, entry, exit, trade ledger, KPI, or performance claim was generated. This prevents the known invalid paths: static taxonomy backfill, Type1/multiplier inference from results, old accepted trades, and D31/D36 research labels that Run One documented as non-deployable.
 
@@ -44,8 +44,8 @@ No formal candidate exists and no KPI comparison is valid. Running a backtest or
 
 Choose one path before a formal Monster50 core can proceed:
 
-1. Authorize acquisition/materialization of complete official historical classification, Type1, corporate-action, and revenue-vintage sources, retaining the inherited multiplier ledger only after source provenance is established.
-2. Explicitly approve a new, fully specified Monster50 taxonomy and multiplier definition; it will be a new candidate, not a silent repair of the legacy line.
+1. Authorize a scoped current direct-dependency source/provenance plan.
+2. Authorize scoped D31/D36 formula/source-ownership reconciliation.
 3. Change the Job 1 primary lane by explicit decision.
 
 Job 2 is not authorized by this conclusion. Rapid20 remains preserved as a secondary challenger only.

@@ -2,19 +2,19 @@
 
 ## Latest Checkpoint
 
-Status: JOB_1_ACTIVE_PARAMETER_GENERATION_AUDIT_COMPLETE_AWAITING_USER_REVIEW
+Status: JOB_1_CURRENT_MONSTER50_SOURCE_GATE_BLOCKED_AWAITING_USER_DECISION
 
 ## Current Gate
 
-The parameter-generation audit is complete. It found high-severity stale D20 Type1/taxonomy/multiplier contamination in Monster50 authority and its executable source gate. No formal core was generated.
+The false-blocker repair is complete. D20 Type1/taxonomy/multiplier lineage is legacy-only; the manifest-driven current gate is blocked only on five direct rebuilt-generation dependencies. No formal core was generated.
 
 ## Recovery Instructions
 
-Continue from the current audit review gate:
+Continue from the current dependency-reconciliation decision gate:
 
-1. Read `RESULTS/ACTIVE_MODEL_PARAMETER_GENERATION_AUDIT.md`.
-2. Obtain explicit user direction on the rebuilt Monster50 direct-dependency reconciliation.
-3. Do not start Monster50 repair, source acquisition, model implementation, formal scanner work, or Job 2 before that review.
+1. Read `RESULTS/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION.md`.
+2. Choose an approved next action for the five direct dependencies.
+3. Do not start source acquisition, model implementation, formal scanner work, or Job 2 before that decision.
 
 Completed local steps:
 
@@ -32,4 +32,4 @@ Completed local steps:
 
 Current blocker:
 
-- User review is required for the active-model parameter/rule generation audit before any model-semantic repair or new Job 1 action.
+- User decision is required for the corrected current Monster50 source gate before new Job 1 action.

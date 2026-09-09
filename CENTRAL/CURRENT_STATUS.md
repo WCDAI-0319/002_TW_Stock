@@ -1,18 +1,18 @@
 # Current Status
 
-Status: JOB_1_ACTIVE_PARAMETER_GENERATION_AUDIT_COMPLETE_AWAITING_USER_REVIEW
+Status: JOB_1_CURRENT_MONSTER50_SOURCE_GATE_BLOCKED_AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 active-model parameter/rule generation audit is complete.
+Job 1 false-blocker repair and current Monster50 dependency reconciliation are complete.
 
 ## Active Task
 
-`RESULTS/ACTIVE_MODEL_PARAMETER_GENERATION_AUDIT.md` found high-severity stale-generation contamination: D20 Type1/taxonomy/multiplier lineage was embedded as a hard prerequisite for the later rebuilt Monster50 generation without direct dependency evidence.
+The manifest-driven current gate blocks only five direct rebuilt-generation dependencies. D20 Type1/taxonomy/multiplier lineage is legacy-only.
 
 ## Current Blocker
 
-Awaiting user review of the parameter-generation audit. No Monster50 dependency repair, source acquisition, model implementation, formal scanner, or Job 2 work is authorized.
+Awaiting user decision from `RESULTS/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION.md`. No source acquisition, model implementation, formal scanner, or Job 2 work is authorized.
 
 ## GitHub Verification
 
@@ -37,15 +37,9 @@ Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
 User approved bootstrap completion and Job 0 start on 2026-09-09.
 User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject Rapid20-first as primary, approve Monster50-first, preserve Rapid20 as challenger, schedule TW-G closure after Job 1 core freeze and before Job 2, and import only `backup`, `rule_audit`, `workspace-hygiene`, and `data`.
 
-## Superseded Monster50 Gate
+## Current Monster50 Gate
 
-- historical industry membership
-- semiconductor Type1 dated taxonomy
-- industry multiplier ledger or explicit later user-approved replacement definition
-- monthly revenue publication/vintage timing
-- corporate-action truth and adjusted-price convention
-
-The prior D20-specific gate is superseded as a universal current-lane blocker. The broad-industry seed remains `PIT_AMBER`, but Type1 taxonomy and multiplier ledger are `LEGACY_ONLY` unless a direct rebuilt Monster50 dependency is established. The rebuilt D31/D36 direct-dependency manifest and source contract are `UNRESOLVED`; do not start formal Monster50 model/scanner implementation until the user reviews the audit and approves a reconciliation plan.
+`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the only active prerequisite authority. The gate is blocked on raw market/0050 provenance, dated industry membership, monthly revenue as-of, corporate-action price convention, and fresh D31/D36 generator attachment.
 
 ## First Mainline State After Bootstrap Approval
 

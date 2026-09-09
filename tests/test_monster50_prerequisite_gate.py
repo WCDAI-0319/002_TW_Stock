@@ -4,14 +4,52 @@ from CODE.monster50.prerequisite_gate import evaluate_prerequisites
 
 
 class Monster50PrerequisiteGateTests(unittest.TestCase):
-    def test_blocks_formal_scanner_when_any_required_source_is_not_certified(self):
+    def test_allows_current_rebuilt_generation_without_legacy_d20_fields(self):
         result = evaluate_prerequisites(
             {
-                "historical_industry_membership": "PIT_AMBER",
+                "raw_market_and_benchmark": "PIT_CERTIFIED",
+                "dated_industry_membership": "PIT_CERTIFIED",
+                "monthly_revenue_asof": "PIT_CERTIFIED",
+                "corporate_action_price_convention": "PIT_CERTIFIED",
+                "fresh_select_entry_generator": "RESOLVED",
+            }
+        )
+
+        self.assertEqual("READY", result["status"])
+        self.assertEqual("ELIGIBLE", result["formal_scanner"])
+        self.assertEqual([], result["blocking_requirements"])
+
+    def test_reports_only_missing_current_dependencies(self):
+        result = evaluate_prerequisites(
+            {
+                "raw_market_and_benchmark": "PIT_CERTIFIED",
+                "dated_industry_membership": "PIT_AMBER",
+                "monthly_revenue_asof": "PIT_CERTIFIED",
+                "corporate_action_price_convention": "PIT_UNVERIFIED",
+                "fresh_select_entry_generator": "UNRESOLVED",
                 "semiconductor_type1_taxonomy": "SOURCE_MISSING",
                 "industry_multiplier_ledger": "SOURCE_MISSING",
-                "monthly_revenue_vintage": "PIT_AMBER",
-                "corporate_action_truth": "PIT_UNVERIFIED",
+            }
+        )
+
+        self.assertEqual("BLOCKED", result["status"])
+        self.assertEqual(
+            [
+                "dated_industry_membership",
+                "corporate_action_price_convention",
+                "fresh_select_entry_generator",
+            ],
+            result["blocking_requirements"],
+        )
+
+    def test_blocks_formal_scanner_when_a_current_source_is_not_certified(self):
+        result = evaluate_prerequisites(
+            {
+                "raw_market_and_benchmark": "PIT_CERTIFIED",
+                "dated_industry_membership": "PIT_AMBER",
+                "monthly_revenue_asof": "PIT_CERTIFIED",
+                "corporate_action_price_convention": "PIT_CERTIFIED",
+                "fresh_select_entry_generator": "RESOLVED",
             }
         )
 
@@ -19,28 +57,26 @@ class Monster50PrerequisiteGateTests(unittest.TestCase):
         self.assertEqual("BLOCKED", result["formal_scanner"])
         self.assertEqual(
             [
-                "historical_industry_membership",
-                "semiconductor_type1_taxonomy",
-                "industry_multiplier_ledger",
-                "corporate_action_truth",
+                "dated_industry_membership",
             ],
             result["blocking_requirements"],
         )
 
-    def test_allows_formal_scanner_only_when_required_sources_are_certified(self):
+    def test_includes_manifest_identity_in_gate_result(self):
         result = evaluate_prerequisites(
             {
-                "historical_industry_membership": "PIT_CERTIFIED",
-                "semiconductor_type1_taxonomy": "PIT_CERTIFIED",
-                "industry_multiplier_ledger": "PIT_CERTIFIED",
-                "monthly_revenue_vintage": "PIT_AMBER",
-                "corporate_action_truth": "PIT_CERTIFIED",
+                "raw_market_and_benchmark": "PIT_CERTIFIED",
+                "dated_industry_membership": "PIT_CERTIFIED",
+                "monthly_revenue_asof": "PIT_CERTIFIED",
+                "corporate_action_price_convention": "PIT_CERTIFIED",
+                "fresh_select_entry_generator": "RESOLVED",
             }
         )
 
         self.assertEqual("READY", result["status"])
         self.assertEqual("ELIGIBLE", result["formal_scanner"])
         self.assertEqual([], result["blocking_requirements"])
+        self.assertEqual("MONSTER50-CURRENT-REBUILT-DEPENDENCIES-V1", result["manifest_id"])
 
 
 if __name__ == "__main__":

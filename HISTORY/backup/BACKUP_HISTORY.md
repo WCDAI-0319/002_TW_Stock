@@ -5,3 +5,4 @@
 - 2026-09-09T01-41-31+08:00: Pre-change backup for Monster50-first decision application at `HISTORY/backup/2026-09-09T01-41-31+08-00-monster50-decision-apply/`.
 - 2026-09-09T02-01-41+08:00: Pre-change backup for Job 1 Monster50-first implementation start at `HISTORY/backup/2026-09-09T02-01-41+08-00-job1-monster50-start/`.
 - 2026-09-09T06-30-00+08:00: Pre-change backup for Job 1 fail-closed conclusion at `HISTORY/backup/2026-09-09T06-30-00+08-00-job1-fail-closed-conclusion/`.
+- 2026-09-09T09-15-00+08:00: Pre-change backup for Monster50 direct-dependency repair at `HISTORY/backup/2026-09-09T09-15-00+08-00-monster50-direct-dependency-repair/`.
