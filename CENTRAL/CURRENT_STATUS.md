@@ -1,18 +1,20 @@
 # Current Status
 
-Status: JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
+Status: JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 reached its terminal blocker under the current repository evidence. Job 2 remains unauthorized.
+Job 1 has reached its final user tradeoff. Job 2 remains unauthorized.
 
 ## Active Task
 
 Monster50 D31/D36 was recovered as a non-deployable archival diagnostic; `M50-R2-D31STYLE-V1` is an unvalidated outcome-safe incumbent-style rebuild. Rapid20's current D93-8 -> D32/D36 -> D46 lineage is recovered; `R20-R2-D32STYLE-V1` is an unvalidated outcome-safe rebuild, while D56/D58 ownership remains unresolved.
 
-## Current Blocker
+## Job 1 Final Tradeoff
 
-No lane has a selected trade model. The required full 2017-2025 historical-vintage source, dated industry intervals, and corporate-action truth are unavailable locally; candidate comparison and Exit replay cannot run legally.
+Rapid20 completed a quarantined raw-price proxy replay but is rejected: `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-FAST-T30-10BD` produced 9,296 evaluated 2018-2025 trades, average return 0.35%, median return -1.65%, and 55.9% loss rate. It is not freeze-ready.
+
+Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The available single-day industry seed cannot reconstruct 2017-2025 intervals without static backfill. This input cannot be removed without changing the controlling candidate definition. The user decision is whether to provide/authorize a versioned dated-industry interval source, or authorize a separately specified industry-free Monster50 challenger; neither choice is autonomous.
 
 ## GitHub Verification
 

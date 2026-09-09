@@ -1,6 +1,6 @@
 # Rapid20 Current Definition
 
-Status: `CURRENT_DEFINITION_RECOVERED__OUTCOME_SAFE_REBUILD_IN_PROGRESS`
+Status: `CURRENT_DEFINITION_RECOVERED__RESEARCH_PROXY_REJECTED`
 
 ## Core Objective
 
@@ -20,4 +20,4 @@ D46 Fast is the current Profit/Exit candidate. D56/D58 quick-small-loss behavior
 
 ## Source/PIT State
 
-Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prior-year thresholds, but the packs remain provenance-limited in Run Two. The official TWSE materialization route being rebuilt for Monster50 is also the reusable source foundation for Rapid20; corporate-action treatment remains a shared gate.
+Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prior-year thresholds. Run Two now has a read-only OHLCV research proxy plus 2017-2025 official TWSE corporate-action events, quarantined for 60 trading sessions. The capacity-constrained prior-year D32-style proxy and D46 Fast replay were rejected on diagnostic results; D56/D58 remains unresolved. Formal PIT certification remains unavailable.

@@ -1,6 +1,6 @@
 # Monster50 Current Definition
 
-Status: `CURRENT_DEFINITION_RECOVERED__OUTCOME_SAFE_REBUILD_IN_PROGRESS`
+Status: `CURRENT_DEFINITION_RECOVERED__FINAL_SOURCE_TRADEOFF`
 
 ## Core Objective
 
@@ -20,4 +20,4 @@ D21b provides next-open future-high research labels. D23 selects pools with futu
 
 ## Source/PIT State
 
-Official TWSE all-market daily raw bytes are now materializable and a 2017-01-03 seed is recorded as `PIT_AMBER`. Full 2017-2025 raw/0050 coverage, dated industry intervals, and corporate-action reconciliation are still required before formal evaluation or scanner use.
+Read-only 2017-2025 OHLCV and official corporate-action events now support quarantined research work, but the current candidate directly consumes historical industry features. Only a one-day industry seed exists; it cannot be statically backfilled into interval membership. User must provide/authorize an interval source or an explicit industry-free challenger before Monster50 validation or freeze.

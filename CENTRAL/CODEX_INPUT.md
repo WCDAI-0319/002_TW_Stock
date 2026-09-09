@@ -1,6 +1,6 @@
 # Codex Input
 
-Status: READY
+Status: COMPLETE
 
 ## Task
 

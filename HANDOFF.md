@@ -2,7 +2,7 @@
 
 ## Latest Checkpoint
 
-Status: `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+Status: `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
 
 ## Completed Work
 
@@ -15,9 +15,9 @@ Status: `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
 - An official TWSE 2017-01-03 all-market snapshot was materialized as `PIT_AMBER` with raw bytes/hash; it is not a full source certification.
 - Current-definition inheritance is recorded for Monster50 and Rapid20.
 
-## Terminal Blocker
+## Final Tradeoff
 
-Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selected. Outcome-safe rebuild scaffolds exist for both lanes, but full-period source/PIT proof requires external historical-vintage OHLCV/0050, dated industry intervals, and corporate-action truth. No comparison, replay, core freeze, or Job 2 has started.
+Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selected. Rapid20 has completed a quarantined research proxy plus D46 Fast replay and is rejected. Monster50 requires dated industry intervals for its controlling inputs; the user must supply/authorize that source or an explicit industry-free challenger. No core freeze or Job 2 has started.
 
 ## State Reconciliation
 

@@ -15,3 +15,4 @@
 - 2026-09-09T12-55-00+08:00: Pre-change backup for Job 1 governance reconciliation at `HISTORY/backup/2026-09-09T12-55-00+08-00-job1-governance-reconciliation/`.
 - 2026-09-09T13-10-00+08:00: Pre-change backup for Job 1 terminal blocker conclusion at `HISTORY/backup/2026-09-09T13-10-00+08-00-job1-terminal-blocker/`.
 - 2026-09-09T13-25-00+08:00: Pre-change backup for legacy OHLCV research-proxy certification at `HISTORY/backup/2026-09-09T13-25-00+08-00-legacy-ohlcv-proxy/`.
+- 2026-09-09T16-30-00+08:00: Pre-change backup for Job 1 final tradeoff reconciliation at `HISTORY/backup/2026-09-09T16-30-00+08-00-job1-final-tradeoff/`.

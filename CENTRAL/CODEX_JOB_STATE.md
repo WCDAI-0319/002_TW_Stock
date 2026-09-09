@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
+Status: JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION
 
 ## Task
 
-`JOB_1_END_TO_END_CONVERGENCE_ORIGINAL_DEFINITION_FIRST_20260909`
+`JOB_1_SOURCE_BREAKTHROUGH_AND_FINAL_CONVERGENCE_20260909`
 
 ## Target
 
@@ -13,7 +13,7 @@ Status: JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
 
 ## Current Step
 
-Definition recovery and outcome-safe reconstruction scaffolds are complete for Monster50 and Rapid20. The remaining source/PIT closure requires external historical-vintage data, dated industry intervals, and corporate-action truth; neither lane is a selected freeze candidate.
+Rapid20 source reconstruction, corporate-action quarantine, capacity-constrained Select/Entry proxy, and D46 Fast downstream replay are complete and rejected on observed research-proxy results. Monster50 remains unvalidated because its controlling candidate needs dated industry intervals. Job 1 is complete at the final user tradeoff; no Job 2 work is authorized.
 
 ## Priority Reminder
 
