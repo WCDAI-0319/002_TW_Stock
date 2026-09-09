@@ -4,7 +4,7 @@ Status: READY
 
 ## Task
 
-`JOB_1_END_TO_END_MASTER_EXECUTION_20260909`
+`JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_VERIFICATION_20260909`
 
 ## Target
 
@@ -13,18 +13,30 @@ Status: READY
 
 ## Current Step
 
-Start from `RESULTS/JOB_1_MASTER_EXECUTION_CONTRACT_20260909.md` and `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`.
+Mandatory pre-Job-1 handoff gate only.
 
-Phase 0 is mandatory before model expansion: close exact D36 8-rule ownership, Monster50 dated-industry source/intervals, and Rapid20 PIT-safe prior-year threshold chain. The recovered `M50D23-0006` weak clause is already supplied in the master contract. D79 M mapping is deferred to Job 2.
+First build the detailed self-contained operational model spec, including full Monster50, Rapid20, Crash/M10, TW-G sensor/formula/source detail, M/I boundaries, and data dependencies.
 
-After Phase 0, continue autonomously through exact executable Monster50/Rapid20 specs, Stage A/B/C validation, comparison, and Job 1 freeze-candidate convergence. Do not broadly rescan Run One or stop at routine intermediate checkpoints.
+Then perform targeted local Run One recovery only for explicitly named missing artifacts, especially the D35/D36 minimized rule set / five Rapid20 exclusions.
+
+Then write the handoff verification report, execute `check and push`, and stop.
+
+Do not perform model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work.
+
+## Primary Contract
+
+`RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_CONTRACT_20260909.md`
+
+## Required Deliverables
+
+- `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
+- `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+- `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
 
 ## Completion Gate
 
-Finish only as one of:
+Finish only as:
 
-- `JOB_1_CORE_TRADE_MODEL_READY_FOR_USER_FREEZE`
-- `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
-- `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+`JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
 
-No Job 2. Run One read only. No 2026 outcomes.
+Run One read only. No 2026 outcomes. No Job 2.
