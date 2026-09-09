@@ -25,6 +25,14 @@ Initial source packages are bootstrap provenance. They require Job 0 source/PIT 
 
 No new source is certified by the current acquisition plan. `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` specifies the pending official-source route for the four current scanner dependencies and the optional revenue radar source.
 
+## Canonicalized Former Download Inputs
+
+| ID | Canonical path | Source origin / hash basis | Status |
+| --- | --- | --- | --- |
+| `M50-INDUSTRY-RECONSTRUCTION-20260909` | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | User-approved versioned package; all eight tracked file blobs were preserved by Git rename. | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` |
+| `M50-D35-CONTROLLED-COPY` | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | Controlled copy SHA256 `b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b`. | Historical diagnostic evidence only. |
+| `JOB1-DATA-DEPENDENCY-MANIFEST` | `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md` | Existing tracked manifest blob preserved by Git rename. | Current dependency inventory. |
+
 | ID | Source | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Provenance | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `M50-INDUSTRY-SEED-TWSE-20170103` | TWSE dated `BWIBBU_d` category queries, `ALL` plus 33 categories | `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | `2017-01-03` | dated seed snapshot | raw response JSON, normalized membership CSV, reconciliation JSON, source manifest JSON | not certified; prohibited from formal scanner use | endpoint history may be revised; event and listing interval chain is incomplete | `PIT_AMBER` | 34 raw HTTP payload SHA256 values are recorded in `TWSE_2017-01-03_source_manifest.json` (`raw_http_response_bytes`); its SHA256 is `2C15C1C6F82403D30CC280AD72C69ACB59DB3423B8B351A0240A5FB34638F9BE` | reconciled single-day seed only; current D31/D36 needs a certified interval chain. D20 Type1/multiplier lineage is legacy-only. |

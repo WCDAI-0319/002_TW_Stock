@@ -13,7 +13,7 @@ from CODE.research.legacy_market_loader import load_nested_yearly_market_csv
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = REPO_ROOT / "DATA" / "Download" / "Job1_Industry_Reconstruction_20260909"
+PACKAGE = REPO_ROOT / "DATA" / "derived" / "monster50_job1" / "industry_reconstruction_20260909"
 RUN_ONE = REPO_ROOT.parent / "飆股" / "HISTORY" / "legacy_sources"
 OUTPUT_DIR = REPO_ROOT / "DATA" / "derived" / "monster50_job1"
 

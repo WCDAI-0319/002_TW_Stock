@@ -318,7 +318,7 @@ Record:
 
 Create:
 
-`DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+`DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md`
 
 For every required input, list:
 

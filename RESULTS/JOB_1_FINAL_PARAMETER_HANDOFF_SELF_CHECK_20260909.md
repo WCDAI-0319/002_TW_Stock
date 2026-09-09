@@ -2,7 +2,7 @@
 
 Status: `SELF_CHECK_PASS__READY_FOR_CHECK_AND_PUSH`
 
-Method: after implementation stopped, the operator independently re-read `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`, `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`, and `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`. This check used the current files, not the earlier correction report.
+Method: after implementation stopped, the operator independently re-read `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`, `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md`, and `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`. This check used the current files, not the earlier correction report.
 
 | Component / subcomponent | Parameter completeness | Exact reference file(s) | Formula / threshold independently re-read | Source / PIT status | Unresolved item | PASS / FAIL |
 | --- | --- | --- | --- | --- | --- | --- |

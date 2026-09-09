@@ -1,6 +1,6 @@
 # Data Download Ingress Rule Audit
 
-Status: `PASS`
+Status: `SUPERSEDED_BY_DATA_DOWNLOAD_CONSUMED_MIGRATION_20260910`
 
 Scope: `.gitignore`, `CENTRAL/WORKSPACE_POLICY.md`, existing `DATA/Download` references, and the 11 tracked Download files.
 
@@ -24,4 +24,4 @@ Scope: `.gitignore`, `CENTRAL/WORKSPACE_POLICY.md`, existing `DATA/Download` ref
 | User Decisions Required | 0 |
 | Total Unresolved | 0 |
 
-Repair: the policy now distinguishes ignored future ingress from the grandfathered, tracked Download inputs still referenced by current Job 1 authorities. No existing Download path, file, blob, or reference was moved, deleted, or rewritten. `DATA/Download/**` ignores new files; formal new downstream use must follow separately materialized canonical `DATA` paths.
+Historical repair: the policy distinguished ignored future ingress from then-grandfathered tracked Download inputs. Those consumed inputs were subsequently migrated by the authorized `DATA_DOWNLOAD_CONSUMED_MIGRATION_20260909`; see `RESULTS/DATA_DOWNLOAD_CONSUMED_MIGRATION_RULE_AUDIT_20260910.md` for current state.

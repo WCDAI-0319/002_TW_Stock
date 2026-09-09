@@ -84,6 +84,11 @@ Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ON
 
 The acquisition plan in `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` is planning metadata, not materialized evidence. It cannot change a PIT status or satisfy a current Monster50 prerequisite.
 
+| ID | Role | Local path | Period | PIT status | Known limitations |
+| --- | --- | --- | --- | --- | --- |
+| `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | Coverage audit retains a fail-closed residual; no static backfill permitted. |
+| `M50-D35-CONTROLLED-COPY` | controlled historical exclusion-rule evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | historical | `DIAGNOSTIC_ONLY` | Outcome-tainted discovery; not a live inference input. |
+
 | ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `M50-INDUSTRY-SEED-TWSE-20170103` | official historical broad-industry seed | `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | as-of `2017-01-03` | dated seed snapshot | raw JSON payloads, normalized membership CSV, reconciliation JSON, source manifest JSON | not certified for historical decision-time use; do not feed formal scanner | historical endpoint may be revised and has no complete event/listing/delisting chain | `PIT_AMBER` | one date only; current rebuilt D31/D36 requires a certified interval chain. D20 Type1/multiplier lineage is legacy-only. |

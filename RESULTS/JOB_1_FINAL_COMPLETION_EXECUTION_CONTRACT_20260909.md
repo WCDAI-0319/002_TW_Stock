@@ -19,7 +19,7 @@ Read in this order:
 1. `CENTRAL/ROADMAP.md`
 2. `HANDOFF.md`
 3. `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
-4. `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+4. `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md`
 5. `RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECK_20260909.md`
 6. `CENTRAL/CURRENT_STATUS.md`
 7. only the exact implementation/source files named by the operational spec and dependency manifest
