@@ -1,28 +1,18 @@
 # Codex Job State
 
-Status: `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
+Status: `JOB_1_EXECUTION_READY__USER_AUTHORIZED_INDUSTRY_SOURCE_PACKAGE`
 
 ## Task
-
-`JOB_1_FINAL_COMPLETION_EXECUTION_20260909`
+`JOB_1_COMPLETE_AFTER_INDUSTRY_SOURCE_CLOSURE_20260909`
 
 ## Target
-
 - repository: `WCDAI-0319/002_TW_Stock`
 - branch: `main`
 
-## Completed Step
+## New Input Package
+`DATA/Download/Job1_Industry_Reconstruction_20260909/`
 
-Final Job 1 execution and closure gate completed with a fail-closed primary source blocker.
+The user explicitly authorized this versioned package as the dated-industry reconstruction input for Job 1. Materialize/verify intervals against approved raw tradable OHLCV before claiming source closure.
 
-Authoritative conclusion: `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260909.md`.
-
-Monster50 remains primary but lacks PIT-certified dated industry intervals and a fresh source-generated Select/Entry path. No static/current backfill or industry-free challenger was introduced. Rapid20 remains `RAPID20_RESEARCH_CANDIDATE_ONLY`.
-
-## Final State
-
-`JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
-
-Self-check: `SELF_CHECK_PASS__JOB1_FINAL_STATE_EVIDENCE_CONSISTENT`.
-
-Run One read only. 2017-2025 only. 2026 sealed. No Job 2.
+## Required Stop
+Complete Job 1, run self-check and `check and push`, then stop at the Job 1 user gate. No Job 2. 2026 strategy outcomes remain sealed.
