@@ -4,6 +4,12 @@
 
 Status: `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
 
+## Latest Source-Generated Closure
+
+- The user-approved industry package produced 2,149 PIT intervals, but raw 2017-2025 ordinary-equity presence retains 112,540 rows across 120 codes without a unique authorized chain.
+- The coverage residual is fail-closed: no static/current industry backfill, feature fabrication, Monster50 trade replay, 2026 access, or Job 2 work occurred.
+- Rapid20 remains `RAPID20_RESEARCH_CANDIDATE_ONLY` on its completed proxy evidence.
+
 ## Completed Work
 
 - Run One remained read only.

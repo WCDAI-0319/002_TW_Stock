@@ -19,3 +19,4 @@
 - 2026-09-09T21:30:00+08:00: Backed up Codex dispatch/state, materialized approved Job 1 industry inputs under `DATA/Download`, and re-dispatched Job 1 completion. No Job 2; 2026 sealed.
 - 2026-09-09T22:20:13+08:00: Backed up current Codex dispatch/state before deleting and rigorously rebuilding the single Job 1 completion dispatch. Replacement must freshly generate dated industry features from intervals plus raw OHLCV, complete Job 1, self-check, check-and-push, and stop before Job 2; 2026 sealed.
 - 2026-09-09T23-00-00+08-00: Pre-change backup for the single-manual-inbox control-layer repair at `HISTORY/backup/2026-09-09T23-00-00+08-00-codex-control-layer-single-inbox-repair/`.
+- 2026-09-09T23-50-00+08-00: Pre-final-governance snapshot for the source-generated Job 1 closure at `HISTORY/backup/2026-09-09T23-50-00+08-00-job1-source-generated-final/`.
