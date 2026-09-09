@@ -1,4 +1,4 @@
-name: extract-tpex-delisted-config
+name: query-tpex-delisted-api
 
 on:
   push:
@@ -14,29 +14,33 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: pip install requests beautifulsoup4
-      - name: Extract page and script configuration
+        run: pip install requests
+      - name: Discover pattern and query API
         shell: bash
         run: |
           python - <<'PY'
-          import re
-          from urllib.parse import urljoin
-          import requests
-          from bs4 import BeautifulSoup
-          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept-Language':'zh-TW,zh;q=0.9'})
-          u='https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html'
-          r=s.get(u,timeout=60); r.raise_for_status(); html=r.text
-          print('HTML_MATCHES')
-          for line in html.splitlines():
-              if any(k in line.lower() for k in ['api','ajax','delist','table','data-url','endpoint']): print(line[:12000])
-          soup=BeautifulSoup(html,'html.parser')
-          for x in soup.find_all('script',src=True):
-              su=urljoin(u,x['src'])
-              rr=s.get(su,timeout=60)
-              txt=rr.text
-              print('\nSCRIPT',su,'LEN',len(txt))
-              for pat in [r'https?://[^"\']+', r'/[^"\']*(?:api|delist|listed)[^"\']*', r'ajax\s*\([^)]{0,2000}\)', r'\.get\([^)]{0,2000}\)', r'\.post\([^)]{0,2000}\)']:
-                  for m in re.finditer(pat,txt,re.I|re.S):
-                      frag=m.group(0)
-                      if any(k in frag.lower() for k in ['delist','listed','api','ajax']): print('MATCH',frag[:6000])
+          import re, json, requests
+          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept-Language':'zh-TW,zh;q=0.9','Referer':'https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html'})
+          page=s.get('https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html',timeout=60).text
+          main=s.get('https://www.tpex.org.tw/rsrc/js/main.js',timeout=60).text
+          tables=s.get('https://www.tpex.org.tw/rsrc/js/tables.js',timeout=60).text
+          for label,txt in [('PAGE',page),('MAIN',main),('TABLES',tables)]:
+              print('\n',label)
+              for key in ['API_PATTERN','apiPattern','pattern =','const API','/api/']:
+                  for m in re.finditer(re.escape(key),txt,re.I):
+                      print(txt[max(0,m.start()-700):m.start()+1800])
+          candidates=[
+            'https://www.tpex.org.tw/www/zh-tw/api/company/deListed',
+            'https://www.tpex.org.tw/zh-tw/api/company/deListed',
+            'https://www.tpex.org.tw/zh-tw/api/company/delisted',
+            'https://www.tpex.org.tw/web/regular_emerging/corporateInfo/terminate/terminate_result.php',
+          ]
+          payloads=[{}, {'code':'','date':'2025','reason':'-1'}, {'code':'','date':'114','reason':'-1'}, {'code':'','date':'2025','reason':'-1','page':'1','size':'100'}]
+          for u in candidates:
+              for p in payloads:
+                  for method in ['get','post']:
+                      try:
+                          r=getattr(s,method)(u,params=p if method=='get' else None,data=p if method=='post' else None,timeout=30)
+                          print('\nTRY',method,u,p,'STATUS',r.status_code,'CTYPE',r.headers.get('content-type'),'LEN',len(r.content),'PREFIX',repr(r.text[:1200]))
+                      except Exception as e: print('ERR',method,u,p,repr(e))
           PY
