@@ -19,6 +19,19 @@ class Monster50PrerequisiteGateTests(unittest.TestCase):
         self.assertEqual("ELIGIBLE", result["formal_scanner"])
         self.assertEqual([], result["blocking_requirements"])
 
+    def test_does_not_require_revenue_when_current_entry_policy_blocks_revenue_filters(self):
+        result = evaluate_prerequisites(
+            {
+                "raw_market_and_benchmark": "PIT_CERTIFIED",
+                "dated_industry_membership": "PIT_CERTIFIED",
+                "corporate_action_price_convention": "PIT_CERTIFIED",
+                "fresh_select_entry_generator": "RESOLVED",
+            }
+        )
+
+        self.assertEqual("READY", result["status"])
+        self.assertEqual([], result["blocking_requirements"])
+
     def test_reports_only_missing_current_dependencies(self):
         result = evaluate_prerequisites(
             {
