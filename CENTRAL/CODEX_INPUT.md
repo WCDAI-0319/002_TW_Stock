@@ -17,6 +17,38 @@ Two directions are now explicitly approved:
 
 Run One remains READ ONLY. No 2026 outcomes. Job 2 remains unauthorized.
 
+## Mandatory Recovery Seed
+
+Before doing new Rapid20 design, read and expand:
+
+`RESULTS/JOB_1_RUN1_RAPID20_RECOVERY_MAP_SEED.md`
+
+This seed was built from direct Run One GitHub evidence and is intended to prevent loss of the later Rapid20/Filler20 improvement lineage. Verify every clue against Run One artifacts, but do not ignore or bypass the seed.
+
+High-priority recovered clues already identified:
+
+- D46 retained three Profit/Exit candidates, not only Fast:
+  - `D46-FAST-T30-10BD`
+  - `D46-MAX-T40-20BD`
+  - `D46-BAL-HIT30-TRAIL12-15BD`
+- D56 tested D36 / exclusion sensitivity for Rapid20 filler coverage and is not automatically the quick-exit owner.
+- D58 is a critical branch: Run One explicitly accepted lower-precision filler entries if winners stayed and weak/filler losses became small and fast. Reported equal-unit return improved from 1635.18% baseline to 1948.08% wide+quick; Filler20 attribution improved from 358.30% to 671.20%; negative weak/filler median holding improved from 10bd to 5bd with 42 quick replacements.
+- D59 Crash permission helped some losers but was not the core repair; keep G/Crash ownership downstream.
+- D61 is industry/M-layer attribution on the fixed D58 path and must not be silently promoted to Entry gating.
+- D62 directly studied negative Filler trades / no-follow-through early exit on the D58 wide+quick path and is high priority for bad-trade / early-NG reconstruction.
+- D63/D64 contain later conditional Filler20 release / stack comparisons and should be inspected after D58/D62 with ownership separated from Job 2 portfolio logic.
+
+Required recovery order:
+
+1. D46 exact three-way Profit/Exit formulas and ownership.
+2. D56 exact D36/exclusion variants and final read.
+3. D58 exact wide/filler definition, quick-exit trigger, replacement semantics, and yearly results.
+4. D62 exact no-follow-through / bad-trade features, thresholds, and acceptance status.
+5. D63/D64 later addon/release logic if it belongs to Job 1 rather than portfolio/G ownership.
+6. Search D60+ and archived histories for any additional early-NG, bad-stock commonality, repeated-failure, or winner-hold addons omitted from the seed.
+
+Do not rely on the user's memory to enumerate these modules again. Treat Run One forensic recovery as part of the job contract.
+
 ## Priority A — Monster50 Original Definition First
 
 Current Monster50 concept and authority remain unchanged:
@@ -65,7 +97,7 @@ Search Run One READ ONLY across:
 - candidate registries
 - archived experiments
 
-Recover exact evidence for the later Rapid20 improvements, especially any lineage corresponding to or conceptually matching:
+Recover exact evidence for the later Rapid20 improvements.
 
 ### 1. Bad-stock / bad-trade commonality addon
 
@@ -77,7 +109,7 @@ Key intent:
 - use only PIT-safe decision-time features in deployable rules;
 - labels/outcomes may be used for historical supervised research/evaluation, but never as contemporaneous inputs.
 
-Trace all relevant Run One addon IDs and formulas. D56/D58 are already known unresolved candidates; do not assume they are the only relevant modules.
+Trace all relevant Run One addon IDs and formulas. D56/D58/D62 are already known clues; do not assume they are the only relevant modules.
 
 ### 2. Faster bad-trade exit
 
@@ -88,7 +120,7 @@ Goal:
 - avoid arbitrary fixed stop rules unless they are actually supported by recovered lineage / robust validation;
 - distinguish initial failure, failed continuation, weak ignition, repeated-loss patterns, and any rapid invalidation logic if Run One did so.
 
-Explicitly resolve whether D56/D58, or another later module, owned this function and how it interacted with D46.
+Explicitly resolve which later module owned this function and how it interacted with D46.
 
 ### 3. Tighten pool / ignition standards for obvious early NG cases
 
@@ -107,8 +139,8 @@ The aim is not to maximize hit rate by destroying trade count. Compare return im
 Recover the later winner-hold / profit logic that attempted to capture the **full profitable block / major move**, instead of exiting good trades too early.
 
 For clearly profitable Rapid20 trades:
-- investigate Run One hold/continuation logic;
-- determine whether D46's +30% / 10bd behavior was later superseded, conditioned, or augmented;
+- compare Fast, Max, Balanced D46 branches and any later hold/continuation addons;
+- determine whether D46 Fast was later superseded, conditioned, or augmented;
 - identify rules that let valid winners continue while avoiding major give-back;
 - do not use +20%, +30%, or any fixed gain as a mandatory exit unless that is current recovered authority and survives robust PK.
 
@@ -142,6 +174,7 @@ Run controlled incremental PK so we can see which addon actually creates value:
 - B2 = B1 + recovered fast failure exit
 - B3 = B2 + recovered winner-hold / full-block capture
 - B4 = recovered/tightened pool or ignition variant if Run One evidence supports it
+- B5 = best recovered integrated Run One-style stack, with ownership violations removed
 - challengers only where needed
 
 For each increment report at minimum:
