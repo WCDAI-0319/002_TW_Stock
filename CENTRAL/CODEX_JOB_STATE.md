@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: `JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+Status: READY
 
 ## Task
 
-`JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_VERIFICATION_20260909`
+`JOB_1_MODEL_DETAIL_HANDOFF_CORRECTION_20260909`
 
 ## Target
 
@@ -13,24 +13,30 @@ Status: `JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIF
 
 ## Current Step
 
-Mandatory pre-Job-1 handoff gate completed.
+Correction-only gate after Central re-verification failed the first model-detail handoff packaging.
 
-The operational model spec, controlled D35 recovery, dependency manifest, and verification report are complete. The D35 artifact exactly matches its required 1,743-byte SHA256 fingerprint. No model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work was performed.
+Read:
 
-## Primary Contract
+`RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_CORRECTION_CONTRACT_20260909.md`
 
-`RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_CONTRACT_20260909.md`
+Correct exactly these three areas before any model work:
 
-## Required Deliverables
+1. stale unresolved contradictions in the operational spec, including independently confirming M50D23-0006 Weak, exact D35/D36 8-rule closure, and Rapid20 yearly thresholds;
+2. TW-G full P1-P7 sensor-level operational detail from Run One v0.1/v0.2 authority documents;
+3. implementation-level data dependency manifest with explicit PIT/source/fallback/blocker semantics.
 
-- `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
-- `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
-- `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
+Then re-run handoff verification, execute `check and push`, and stop.
+
+Do not use rolled-back Central correction commits as authority. Do not broadly rescan Run One.
 
 ## Completion Gate
 
-Completion state:
+Success:
 
-`JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+`JOB_1_MODEL_DETAIL_HANDOFF_CORRECTED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
 
-Run One read only. No 2026 outcomes. No Job 2.
+Failure:
+
+`JOB_1_MODEL_DETAIL_HANDOFF_CORRECTION_FAILED`
+
+No Job 1 model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work.
