@@ -11,3 +11,4 @@
 - 2026-09-09T10-40-00+08:00: Pre-change backup for Monster50 0050 source-probe inventory at `HISTORY/backup/2026-09-09T10-40-00+08-00-monster50-0050-source-probe/`.
 - 2026-09-09T11-05-00+08:00: Pre-change backup for Monster50 incumbent recovery at `HISTORY/backup/2026-09-09T11-05-00+08-00-monster50-incumbent-recovery/`.
 - 2026-09-09T12-25-00+08:00: Pre-change backup for official market-source materialization at `HISTORY/backup/2026-09-09T12-25-00+08-00-market-source-materialization/`.
+- 2026-09-09T12-40-00+08:00: Pre-change backup for Job 1 definition inheritance records at `HISTORY/backup/2026-09-09T12-40-00+08-00-definition-inheritance/`.

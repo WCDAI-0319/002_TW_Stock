@@ -1,0 +1,23 @@
+# Monster50 Current Definition
+
+Status: `CURRENT_DEFINITION_RECOVERED__OUTCOME_SAFE_REBUILD_IN_PROGRESS`
+
+## Core Objective
+
+Identify decision-time conditions associated with the historical mother population that subsequently achieved more than 50% from next tradable open within 20 trading sessions. The 20-session condition is an ex-post research label only. It is never a live entry signal, rank input, profit target, holding cap, or forced exit.
+
+## Current Definition and Implementation
+
+The latest Run One lineage is D31/D36 Select/Entry, D42/D43 Hold/Profit, D44 Early Failure, D69 repeated-loss permission, and D72 weak-only company memory. D31 has two D23 pools with Strong/Weak technical ignition tiers; D36 applies Strong-first de-duplication followed by three Monster50 exclusions. Exact historical clauses are preserved in `MONSTER50_CURRENT_INCUMBENT_SPEC.md`.
+
+## Diagnostic-Only Boundary
+
+D21b provides next-open future-high research labels. D23 selects pools with future hit-rate and fundamental-front evidence; D30 selects thresholds with future hit/return metrics. Therefore the exact D31/D36 implementation is recovered but non-deployable. D20 Type1/taxonomy/multiplier is `LEGACY_ONLY`.
+
+## Run Two Reconstruction
+
+`CODE/monster50/outcome_safe_incumbent.py` preserves the original Strong/Weak technical shapes while replacing D23/D30 pool and numeric-threshold selection with a declared, strictly-prior decision-time quantile protocol. It is `M50-R2-D31STYLE-V1`, an incumbent-style rebuild, not the archived incumbent and not a promoted model.
+
+## Source/PIT State
+
+Official TWSE all-market daily raw bytes are now materializable and a 2017-01-03 seed is recorded as `PIT_AMBER`. Full 2017-2025 raw/0050 coverage, dated industry intervals, and corporate-action reconciliation are still required before formal evaluation or scanner use.
