@@ -37,15 +37,9 @@ User-approved Job 1 lane:
 
 - Monster50 is the primary/core Run Two lane.
 - Rapid20 is preserved as a secondary lane, challenger, and later combine candidate.
-- Job 1 starts with the Monster50 prerequisite source/PIT/taxonomy repair path before formal forward scanner use.
+- Job 1 starts with the current rebuilt Monster50 direct-dependency path before formal forward scanner use.
 
-Monster50 Job 1 prerequisites:
-
-- historical industry membership
-- semiconductor Type1 dated taxonomy
-- industry multiplier ledger or explicit later user-approved replacement definition
-- monthly revenue publication/vintage timing
-- corporate-action truth and adjusted-price convention
+Monster50 Job 1 prerequisites are versioned in `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`: raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and fresh D31/D36 source generation. D20 Type1/taxonomy/multiplier lineage is legacy-only and not a current prerequisite.
 
 Use Job 0 inheritance:
 

@@ -86,7 +86,7 @@ Accepted D65/D73-style ledgers are regression/history, not the fresh generation 
 
 ## Monster50 Strong Prior
 
-Job 0 must recover and verify the D20/current Monster50 contract, including where supported: PIT-valid historical industry membership; no current/static industry backfill; monthly revenue vintage timing; corporate-action truth; separate fundamental ranking in semiconductor vs non-semiconductor universes; revenue-feature lineage; industry multiplier lineage; unresolved Type1/taxonomy/source gaps; final-score/selection-gate lineage; D31/D36 Select/Entry lineage; D42/D43 hold/profit behavior; D44 early failure behavior; D69 repeated-loss effect; D72 weak-only company-memory behavior.
+The current Monster50 contract is `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`: D31/D36 Select/Entry plus D42/D43, D44, D69, and D72. Its direct current source requirements are raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and a fresh source-generated D31/D36 attachment. D20 Type1/taxonomy/semiconductor split/multiplier lineage is `LEGACY_ONLY`; it cannot become a current blocker without direct latest-generation evidence.
 
 ## Rapid20 Strong Prior
 

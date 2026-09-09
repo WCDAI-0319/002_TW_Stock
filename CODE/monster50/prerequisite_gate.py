@@ -2,29 +2,45 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 
-REQUIRED_CERTIFIED = (
-    "historical_industry_membership",
-    "semiconductor_type1_taxonomy",
-    "industry_multiplier_ledger",
-    "corporate_action_truth",
+
+MANIFEST_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "MODEL"
+    / "Monster50"
+    / "CURRENT_REBUILT_DEPENDENCY_MANIFEST.json"
 )
-ALLOWED_REVENUE_STATUSES = {"PIT_AMBER", "PIT_CERTIFIED"}
+CURRENT_GATE_CLASSIFICATIONS = {"CURRENT_REQUIRED"}
+
+
+def load_current_dependency_manifest() -> dict[str, object]:
+    """Load and validate the only source of current Monster50 gate requirements."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    requirements = manifest.get("dependencies", [])
+    for requirement in requirements:
+        if requirement.get("gate_required") and requirement.get("classification") not in CURRENT_GATE_CLASSIFICATIONS:
+            raise ValueError("only current dependencies may become Monster50 gate requirements")
+    return manifest
 
 
 def evaluate_prerequisites(source_statuses: dict[str, str]) -> dict[str, object]:
     """Return formal-scanner eligibility without substituting missing source truth."""
+    manifest = load_current_dependency_manifest()
     blocking_requirements = [
-        requirement
-        for requirement in REQUIRED_CERTIFIED
-        if source_statuses.get(requirement) != "PIT_CERTIFIED"
+        requirement["id"]
+        for requirement in manifest["dependencies"]
+        if requirement["gate_required"]
+        and source_statuses.get(requirement["id"])
+        not in requirement["accepted_statuses"]
     ]
-    if source_statuses.get("monthly_revenue_vintage") not in ALLOWED_REVENUE_STATUSES:
-        blocking_requirements.append("monthly_revenue_vintage")
 
     status = "READY" if not blocking_requirements else "BLOCKED"
     return {
         "status": status,
         "formal_scanner": "ELIGIBLE" if status == "READY" else "BLOCKED",
         "blocking_requirements": blocking_requirements,
+        "manifest_id": manifest["manifest_id"],
+        "manifest_version": manifest["version"],
     }
