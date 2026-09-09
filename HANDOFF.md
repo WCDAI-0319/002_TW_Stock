@@ -2,20 +2,19 @@
 
 ## Latest Checkpoint
 
-Status: JOB_1_COMPLETED_FAIL_CLOSED_AWAITING_USER_DECISION
+Status: JOB_1_ACTIVE_PARAMETER_GENERATION_AUDIT_COMPLETE_AWAITING_USER_REVIEW
 
 ## Current Gate
 
-Job 1 has concluded fail-closed. Monster50-first remains the approved primary lane, but no formal core was generated because source/PIT prerequisites remain unresolved.
+The parameter-generation audit is complete. It found high-severity stale D20 Type1/taxonomy/multiplier contamination in Monster50 authority and its executable source gate. No formal core was generated.
 
 ## Recovery Instructions
 
-Continue from the current gate:
+Continue from the current audit review gate:
 
-1. Read `RESULTS/JOB_0_CONCLUSION_PACKAGE.md`.
-2. Read `RESULTS/JOB_1_MONSTER50_FIRST_START_GATE.md`.
-3. Read `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` and `RESULTS/JOB_1_MONSTER50_FIRST_CONCLUSION_PACKAGE.md`.
-4. Obtain the user gate recorded in the conclusion package before any further Monster50 core or Job 2 work.
+1. Read `RESULTS/ACTIVE_MODEL_PARAMETER_GENERATION_AUDIT.md`.
+2. Obtain explicit user direction on the rebuilt Monster50 direct-dependency reconciliation.
+3. Do not start Monster50 repair, source acquisition, model implementation, formal scanner work, or Job 2 before that review.
 
 Completed local steps:
 
@@ -33,4 +32,4 @@ Completed local steps:
 
 Current blocker:
 
-- User decision required: source acquisition, explicit new taxonomy/multiplier definition, or primary-lane change.
+- User review is required for the active-model parameter/rule generation audit before any model-semantic repair or new Job 1 action.
