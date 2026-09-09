@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS
+Status: JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
 
 ## Task
 
@@ -13,7 +13,7 @@ Status: JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS
 
 ## Current Step
 
-Definition recovery is complete for Monster50 and Rapid20. Resume only the unfinished end-to-end work: outcome-safe D32/D36 reconstruction for Rapid20, full source/PIT closure, candidate comparison, and decision-time Profit/Failure/Exit replay. Monster50 remains primary; neither lane is a selected freeze candidate.
+Definition recovery and outcome-safe reconstruction scaffolds are complete for Monster50 and Rapid20. The remaining source/PIT closure requires external historical-vintage data, dated industry intervals, and corporate-action truth; neither lane is a selected freeze candidate.
 
 ## Priority Reminder
 

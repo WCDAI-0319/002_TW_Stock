@@ -1,10 +1,10 @@
 # Current Status
 
-Status: JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS
+Status: JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 is executing under the current end-to-end, original-definition-first contract. It is not at a freeze decision and Job 2 remains unauthorized.
+Job 1 reached its terminal blocker under the current repository evidence. Job 2 remains unauthorized.
 
 ## Active Task
 
@@ -12,7 +12,7 @@ Monster50 D31/D36 was recovered as a non-deployable archival diagnostic; `M50-R2
 
 ## Current Blocker
 
-No lane has a selected trade model. Remaining work is full 2017-2025 source/PIT closure, candidate comparison, and decision-time Profit/Failure/Exit replay. The official TWSE one-day market materialization and outcome-safe rebuild tests are foundations only, not gate closure.
+No lane has a selected trade model. The required full 2017-2025 historical-vintage source, dated industry intervals, and corporate-action truth are unavailable locally; candidate comparison and Exit replay cannot run legally.
 
 ## GitHub Verification
 
