@@ -1,4 +1,4 @@
-name: identify-roundtrip-universe
+name: discover-tpex-delisted-endpoint
 
 on:
   push:
@@ -6,112 +6,38 @@ on:
       - '.github/workflows/materialize_industry_snapshots.yml'
 
 jobs:
-  capture:
+  probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependencies
-        run: |
-          pip install requests pandas beautifulsoup4 lxml html5lib
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
-      - name: Build TWSE and TPEx listing/delisting evidence
+      - name: Install
+        run: pip install requests beautifulsoup4
+      - name: Probe TPEx delisted page and linked scripts
         shell: bash
         run: |
           python - <<'PY'
-          import io, json, re, subprocess
-          from pathlib import Path
+          import re, json
           from urllib.parse import urljoin
-          import pandas as pd, requests
+          import requests
           from bs4 import BeautifulSoup
-
-          OUT=Path('roundtrip_artifact'); OUT.mkdir(exist_ok=True)
-          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept-Language':'zh-TW,zh;q=0.9,en;q=0.8'})
-
-          # TWSE FACT BOOK: each edition Y reports activity for Y-1.
-          tw_rows=[]
-          diagnostics=[]
-          for edition in range(2018,2027):
-              year=edition-1
-              for page,event in [('1.06.html','NEW_LISTING'),('1.07.html','DELISTING')]:
-                  url=f'https://www.twse.com.tw/downloads/zh/about/company/factbook/{edition}/{page}'
-                  r=s.get(url,timeout=60)
-                  diagnostics.append({'market':'TWSE','year':year,'event':event,'url':url,'status':r.status_code,'length':len(r.content)})
-                  if not r.ok: continue
-                  try: tables=pd.read_html(io.StringIO(r.text))
-                  except Exception as e:
-                      diagnostics[-1]['parse_error']=repr(e); continue
-                  for ti,t in enumerate(tables):
-                      cols=[str(c) for c in t.columns]
-                      # locate code/name/date-ish table
-                      code_col=next((c for c in t.columns if 'Code' in str(c) or '代號' in str(c)),None)
-                      name_col=next((c for c in t.columns if 'Name' in str(c) or '公司' in str(c) or '名稱' in str(c)),None)
-                      date_col=next((c for c in t.columns if 'Date' in str(c) or '日期' in str(c)),None)
-                      if code_col is None or name_col is None: continue
-                      for _,row in t.iterrows():
-                          code=str(row[code_col]).strip()
-                          m=re.search(r'\d{4,6}',code)
-                          if not m: continue
-                          tw_rows.append({'market':'TWSE','year':year,'event_type':event,'code':m.group(0),'name':str(row[name_col]).strip(),'event_date_raw':str(row[date_col]).strip() if date_col is not None else '', 'source_url':url})
-          tw=pd.DataFrame(tw_rows).drop_duplicates()
-          tw.to_csv(OUT/'twse_listing_delisting_2017_2025.csv',index=False,encoding='utf-8-sig')
-          if len(tw):
-              new=set(tw.loc[tw.event_type=='NEW_LISTING','code'])
-              de=set(tw.loc[tw.event_type=='DELISTING','code'])
-              rt=tw[tw.code.isin(new&de)].sort_values(['code','year','event_type'])
-          else: rt=tw
-          rt.to_csv(OUT/'twse_roundtrip_2017_2025.csv',index=False,encoding='utf-8-sig')
-
-          # TPEx annual-report page: recover official annual-report PDF links for ROC 106-114.
-          annual_url='https://www.tpex.org.tw/zh-tw/about/publication/annual.html'
-          r=s.get(annual_url,timeout=60)
-          diagnostics.append({'market':'TPEX','event':'ANNUAL_INDEX','url':annual_url,'status':r.status_code,'length':len(r.content)})
-          links=[]
-          if r.ok:
-              soup=BeautifulSoup(r.text,'html.parser')
-              for a in soup.find_all('a',href=True):
-                  text=' '.join(a.stripped_strings)
-                  href=urljoin(annual_url,a['href'])
-                  blob=text+' '+href
-                  roc=None
-                  mm=re.search(r'(?<!\d)(10[6-9]|11[0-4])(?:年度|年)?',blob)
-                  if mm: roc=int(mm.group(1))
-                  if roc and ('.pdf' in href.lower() or 'download' in href.lower() or 'annual' in href.lower()):
-                      links.append({'roc_year':roc,'year':roc+1911,'text':text,'url':href})
-          pd.DataFrame(links).drop_duplicates().to_csv(OUT/'tpex_annual_report_links_2017_2025.csv',index=False,encoding='utf-8-sig')
-
-          # Download each unique report and save keyword neighborhoods for explicit review/parsing.
-          excerpts=[]
-          seen=set()
-          for item in links:
-              key=(item['year'],item['url'])
-              if key in seen: continue
-              seen.add(key)
+          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept-Language':'zh-TW,zh;q=0.9'})
+          u='https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html'
+          r=s.get(u,timeout=60); print('PAGE',r.status_code,r.url,len(r.content)); print(r.text[:5000])
+          soup=BeautifulSoup(r.text,'html.parser')
+          scripts=[]
+          for x in soup.find_all('script',src=True):
+              su=urljoin(u,x['src']); scripts.append(su)
+          print('SCRIPTS',json.dumps(scripts,ensure_ascii=False,indent=2))
+          for su in scripts:
               try:
-                  rr=s.get(item['url'],timeout=90); rr.raise_for_status()
-                  ctype=(rr.headers.get('content-type') or '').lower()
-                  if 'pdf' not in ctype and not rr.content.startswith(b'%PDF'): continue
-                  pdf=OUT/f"tpex_annual_{item['year']}.pdf"; pdf.write_bytes(rr.content)
-                  txt=OUT/f"tpex_annual_{item['year']}.txt"
-                  subprocess.run(['pdftotext','-layout',str(pdf),str(txt)],check=True)
-                  lines=txt.read_text(encoding='utf-8',errors='ignore').splitlines()
-                  for i,line in enumerate(lines):
-                      if any(k in line for k in ['新上櫃','下櫃公司','終止上櫃','終止櫃檯買賣','上櫃公司異動']):
-                          lo=max(0,i-4); hi=min(len(lines),i+18)
-                          excerpts.append({'year':item['year'],'keyword_line':line.strip(),'excerpt':'\n'.join(lines[lo:hi]),'source_url':item['url']})
-              except Exception as e:
-                  diagnostics.append({'market':'TPEX','year':item['year'],'event':'PDF_FETCH_PARSE','url':item['url'],'error':repr(e)})
-          pd.DataFrame(excerpts).to_csv(OUT/'tpex_annual_keyword_excerpts_2017_2025.csv',index=False,encoding='utf-8-sig')
-          (OUT/'roundtrip_capture_diagnostics.json').write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2),encoding='utf-8')
-          print('TWSE event rows',len(tw),'roundtrip codes',rt.code.nunique() if len(rt) else 0)
-          print('TPEx annual links',len(links),'keyword excerpts',len(excerpts))
+                  rr=s.get(su,timeout=60)
+                  txt=rr.text
+                  if any(k in txt for k in ['delisted','終止上櫃','mainboard/listed']):
+                      print('\nSCRIPT_MATCH',su,'status',rr.status_code,'len',len(txt))
+                      for m in re.finditer(r'.{0,500}(?:delisted|終止上櫃).{0,1000}',txt,re.S|re.I):
+                          print(m.group(0)[:4000])
+              except Exception as e: print('ERR',su,repr(e))
           PY
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: roundtrip-universe-2017-2025
-          path: roundtrip_artifact/
-          retention-days: 7
