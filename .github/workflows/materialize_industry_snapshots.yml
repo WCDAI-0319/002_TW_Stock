@@ -1,4 +1,4 @@
-name: query-tpex-delisted-api
+name: fetch-tpex-delisted-rows
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - '.github/workflows/materialize_industry_snapshots.yml'
 
 jobs:
-  probe:
+  capture:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,33 +14,51 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: pip install requests
-      - name: Discover pattern and query API
+        run: pip install requests pandas
+      - name: Query official TPEx delisted endpoint
         shell: bash
         run: |
           python - <<'PY'
-          import re, json, requests
-          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept-Language':'zh-TW,zh;q=0.9','Referer':'https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html'})
-          page=s.get('https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html',timeout=60).text
-          main=s.get('https://www.tpex.org.tw/rsrc/js/main.js',timeout=60).text
-          tables=s.get('https://www.tpex.org.tw/rsrc/js/tables.js',timeout=60).text
-          for label,txt in [('PAGE',page),('MAIN',main),('TABLES',tables)]:
-              print('\n',label)
-              for key in ['API_PATTERN','apiPattern','pattern =','const API','/api/']:
-                  for m in re.finditer(re.escape(key),txt,re.I):
-                      print(txt[max(0,m.start()-700):m.start()+1800])
-          candidates=[
-            'https://www.tpex.org.tw/www/zh-tw/api/company/deListed',
-            'https://www.tpex.org.tw/zh-tw/api/company/deListed',
-            'https://www.tpex.org.tw/zh-tw/api/company/delisted',
-            'https://www.tpex.org.tw/web/regular_emerging/corporateInfo/terminate/terminate_result.php',
-          ]
-          payloads=[{}, {'code':'','date':'2025','reason':'-1'}, {'code':'','date':'114','reason':'-1'}, {'code':'','date':'2025','reason':'-1','page':'1','size':'100'}]
-          for u in candidates:
-              for p in payloads:
+          import json, requests, pandas as pd
+          from pathlib import Path
+          out=Path('tpex_delisted_artifact'); out.mkdir(exist_ok=True)
+          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept':'application/json,text/plain,*/*','Referer':'https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html'})
+          url='https://www.tpex.org.tw/www/zh-tw/company/deListed'
+          probes=[{}, {'code':'','date':'2025','reason':'-1'}, {'code':'','date':'114','reason':'-1'}, {'code':'','date':'2025','reason':'-1','page':'1','size':'1000'}]
+          chosen=None
+          for p in probes:
+              for method in ['get','post']:
+                  r=getattr(s,method)(url,params=p if method=='get' else None,data=p if method=='post' else None,timeout=45)
+                  print('TRY',method,p,'status',r.status_code,'ctype',r.headers.get('content-type'),'len',len(r.content),'prefix',repr(r.text[:500]))
+                  if 'json' in (r.headers.get('content-type') or '').lower():
+                      chosen=(method,p,r.json()); break
+              if chosen: break
+          if not chosen: raise SystemExit('No JSON response from official endpoint')
+          print('CHOSEN',chosen[0],chosen[1])
+          # Query each year 2017-2025 with generous pagination fields.
+          allrows=[]; manifests=[]
+          for y in range(2017,2026):
+              ok=False
+              for dateval in [str(y),str(y-1911)]:
                   for method in ['get','post']:
-                      try:
-                          r=getattr(s,method)(u,params=p if method=='get' else None,data=p if method=='post' else None,timeout=30)
-                          print('\nTRY',method,u,p,'STATUS',r.status_code,'CTYPE',r.headers.get('content-type'),'LEN',len(r.content),'PREFIX',repr(r.text[:1200]))
-                      except Exception as e: print('ERR',method,u,p,repr(e))
+                      params={'code':'','date':dateval,'reason':'-1','page':'1','size':'5000'}
+                      r=getattr(s,method)(url,params=params if method=='get' else None,data=params if method=='post' else None,timeout=45)
+                      if 'json' not in (r.headers.get('content-type') or '').lower(): continue
+                      j=r.json(); (out/f'tpex_delisted_{y}_{method}_{dateval}.json').write_text(json.dumps(j,ensure_ascii=False,indent=2),encoding='utf-8')
+                      tables=j.get('tables',[]) if isinstance(j,dict) else []
+                      data=(tables[0].get('data',[]) if tables else j.get('data',[]) if isinstance(j,dict) else []) or []
+                      fields=(tables[0].get('fields',[]) if tables else j.get('fields',[]) if isinstance(j,dict) else []) or []
+                      manifests.append({'year':y,'dateval':dateval,'method':method,'rows':len(data),'fields':fields})
+                      if data:
+                          for rr in data: allrows.append({'query_year':y,'fields_json':json.dumps(fields,ensure_ascii=False),'row_json':json.dumps(rr,ensure_ascii=False)})
+                          ok=True; break
+                  if ok: break
+          pd.DataFrame(allrows).to_csv(out/'tpex_delisted_raw_rows_2017_2025.csv',index=False,encoding='utf-8-sig')
+          (out/'manifest.json').write_text(json.dumps(manifests,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(manifests,ensure_ascii=False,indent=2))
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tpex-delisted-rows-2017-2025
+          path: tpex_delisted_artifact/
+          retention-days: 7
