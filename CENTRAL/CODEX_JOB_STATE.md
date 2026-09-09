@@ -1,52 +1,32 @@
 status: READY
-task_id: JOB_1_FULL_COMPLETION_FROM_APPROVED_INDUSTRY_RECONSTRUCTION_20260909
+task_id: CODEX_CONTROL_LAYER_SINGLE_INBOX_REPAIR_20260909
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b40c4c619186c14db854d14b84e674897402da31
+input_hash_or_blob: dc7e130358272ecde4c9b84fd864c5c23dfaa352
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `JOB_1_FULL_COMPLETION_DISPATCHED__USER_AUTHORIZED`
+Status: `CONTROL_LAYER_REPAIR_DISPATCHED__USER_AUTHORIZED`
 
 ## Task
 
-`JOB_1_FULL_COMPLETION_FROM_APPROVED_INDUSTRY_RECONSTRUCTION_20260909`
+`CODEX_CONTROL_LAYER_SINGLE_INBOX_REPAIR_20260909`
 
-## Target
+## Scope
 
-- repository: `WCDAI-0319/002_TW_Stock`
-- branch: `main`
-- active dispatch: `CENTRAL/CODEX_INPUT.md`
+Repair/simplify the Codex dispatch architecture only.
 
-## Authorized Industry Input
+Required target:
 
-`DATA/Download/Job1_Industry_Reconstruction_20260909/`
+- one manual inbox: `CENTRAL/CODEX_INPUT.md`
+- one matching transaction state: `CENTRAL/CODEX_JOB_STATE.md`
+- remove legacy `CENTRAL/CODEX_INPUT_CONFIRM.md`
+- remove legacy `CENTRAL/CODEX_INPUT_AUTO.md`
+- remove CONFIRM/AUTO/auto-authorization watcher branches
+- align `CENTRAL/WORKSPACE_POLICY.md`
+- preserve backup/check-and-push discipline
 
-The previous no-dated-industry-source blocker must be re-tested against this user-authorized versioned reconstruction package. Historical-date PE/category industry labels are not PIT classification truth.
+## Hard Stop
 
-## Required Execution
-
-Codex must execute the single active dispatch through:
-
-1. preflight;
-2. dated industry intervals;
-3. fresh `industry_rs20` / `stock_vs_ind20` generation from intervals + approved raw OHLCV;
-4. Monster50 source-generated full pipeline;
-5. Stage A/B/C validation;
-6. Rapid20 challenger closure;
-7. integrated Job 1 conclusion;
-8. fresh-operator self-check;
-9. status/handoff reconciliation;
-10. `check and push`;
-11. stop at Job 1 user gate.
-
-Do not stop at an intermediate successful interval/feature-generation step. Continue until the Job 1 final gate unless a hard evidence-proven blocker cannot be resolved within authorization.
-
-## Boundaries
-
-- 2017-2025 only.
-- 2026 strategy outcomes sealed.
-- Run One read only.
-- No Job 2.
-- No additional dispatch files.
+Do not execute Job 1. Do not start Job 2. Do not modify model/data/result content. Stop after the control-layer repair is verified and pushed.
