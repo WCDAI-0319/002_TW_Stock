@@ -1,4 +1,4 @@
-name: probe-industry-archive-snapshots
+name: materialize-immutable-2025-company-master
 
 on:
   push:
@@ -6,44 +6,71 @@ on:
       - '.github/workflows/materialize_industry_snapshots.yml'
 
 jobs:
-  probe:
+  capture:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependency
-        run: pip install requests
-      - name: Probe archive sources
+      - name: Install dependencies
+        run: pip install requests pandas
+      - name: Download archived official company-master files
         shell: bash
         run: |
           python - <<'PY'
-          import json, requests
-          from urllib.parse import quote
-          s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0'})
-          targets=[
-            'http://dts.twse.com.tw/opendata/t187ap03_L.csv',
-            'https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv',
-            'http://dts.twse.com.tw/opendata/t187ap03_O.csv',
-            'https://mopsfin.twse.com.tw/opendata/t187ap03_O.csv',
+          import hashlib, json
+          from pathlib import Path
+          import pandas as pd, requests
+          out=Path('snapshot_artifact'); out.mkdir(exist_ok=True)
+          specs=[
+            ('TWSE','2025-12-22','04541d53fd5cbeb2','https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv'),
+            ('TPEX','2025-12-22','bf5e20834f8af22c','https://mopsfin.twse.com.tw/opendata/t187ap03_O.csv'),
           ]
-          for target in targets:
-              print('\nTARGET',target)
-              for year in ['2017','2025']:
-                  u='https://web.archive.org/cdx/search/cdx?url='+quote(target,safe='')+f'&from={year}&to={year}&output=json&filter=statuscode:200&collapse=digest&fl=timestamp,original,statuscode,mimetype,digest,length&limit=100'
-                  try:
-                      r=s.get(u,timeout=45); print('CDX',year,'status',r.status_code,'len',len(r.content)); print(r.text[:10000])
-                  except Exception as e: print('CDXERR',year,repr(e))
-          print('\nHF metadata query')
-          u='https://huggingface.co/datasets/aqweteddy/gov-tw-files/resolve/main/train.jsonl?download=true'
-          try:
-              r=s.get(u,timeout=60); print('HF',r.status_code,len(r.content),r.url)
-              if r.ok:
-                  hits=[]
-                  for line in r.text.splitlines():
-                      if 't187ap03_L.csv' in line or 't187ap03_O.csv' in line or '上市公司基本資料' in line or '上櫃公司基本資料' in line:
-                          hits.append(json.loads(line))
-                  print(json.dumps(hits,ensure_ascii=False,indent=2)[:30000])
-          except Exception as e: print('HFERR',repr(e))
+          manifest=[]
+          for market,snap,h,original in specs:
+              url=f'https://huggingface.co/datasets/aqweteddy/gov-tw-files/resolve/main/csv/{h}.csv?download=true'
+              r=requests.get(url,timeout=90); r.raise_for_status()
+              raw=r.content
+              raw_path=out/f'{market}_{snap}_company_master_raw.csv'; raw_path.write_bytes(raw)
+              # robust decode
+              text=None; enc=None
+              for e in ['utf-8-sig','utf-8','big5','cp950']:
+                  try: text=raw.decode(e); enc=e; break
+                  except Exception: pass
+              if text is None: raise ValueError('decode failed '+market)
+              tmp=out/f'{market}_{snap}_decoded.csv'; tmp.write_text(text,encoding='utf-8')
+              df=pd.read_csv(tmp,dtype=str)
+              print(market, list(df.columns), len(df))
+              def pick(names):
+                  for n in names:
+                      if n in df.columns: return n
+                  raise KeyError(names)
+              c_code=pick(['公司代號','公司代碼'])
+              c_name=pick(['公司名稱'])
+              c_ind=pick(['產業別','產業類別'])
+              c_date=None
+              for n in ['出表日期','資料日期']:
+                  if n in df.columns: c_date=n; break
+              norm=pd.DataFrame({
+                  'market':market,
+                  'snapshot_archive_date':snap,
+                  'source_report_date':df[c_date] if c_date else '',
+                  'code':df[c_code].astype(str).str.strip(),
+                  'name':df[c_name].astype(str).str.strip(),
+                  'industry_name':df[c_ind].astype(str).str.strip(),
+                  'source_original_url':original,
+                  'archive_source_url':url,
+                  'archive_provider':'aqweteddy/gov-tw-files (immutable copy of Taiwan government open-data file)'
+              })
+              norm.to_csv(out/f'{market}_{snap}_industry_snapshot_immutable.csv',index=False,encoding='utf-8-sig')
+              manifest.append({'market':market,'archive_date':snap,'rows':len(norm),'sha256_raw':hashlib.sha256(raw).hexdigest(),'original_url':original,'archive_url':url,'decoded_encoding':enc,'columns':list(df.columns)})
+          (out/'immutable_2025_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(manifest,ensure_ascii=False,indent=2))
           PY
+      - name: Upload snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: immutable-2025-company-master
+          path: snapshot_artifact/
+          retention-days: 7
