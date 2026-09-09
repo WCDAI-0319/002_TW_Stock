@@ -1,8 +1,8 @@
 # Job 1 Core Trade Model Freeze Candidate
 
-Status: `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
+Status: `SUPERSEDED_BY_JOB_1_FINAL_CONCLUSION_PACKAGE_20260909`
 
-No model is freeze-ready.
+No model is freeze-ready. The current final authority is `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260909.md`.
 
 - Monster50: the original D31-style candidate is blocked by the missing dated-industry interval chain. The only permitted next definition change is an explicitly approved industry-free challenger.
 - Rapid20: `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` is the strongest recovered outcome-safe research proxy. It is not a formal model: price provenance remains proxy-only, D46 branch choice is a three-way historical-prior comparison, and its deeper downside requires an execution/source validation route.
