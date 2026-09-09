@@ -21,3 +21,4 @@
 - 2026-09-09T23-00-00+08-00: Pre-change backup for the single-manual-inbox control-layer repair at `HISTORY/backup/2026-09-09T23-00-00+08-00-codex-control-layer-single-inbox-repair/`.
 - 2026-09-09T23-50-00+08-00: Pre-final-governance snapshot for the source-generated Job 1 closure at `HISTORY/backup/2026-09-09T23-50-00+08-00-job1-source-generated-final/`.
 - 2026-09-10T00-10-00+08-00: Pre-change snapshot for the always-on single-inbox watcher repair at `HISTORY/backup/2026-09-10T00-10-00+08-00-watcher-always-on-repair/`.
+- 2026-09-10T00-20-00+08-00: Pre-change snapshot for the `DATA/Download` ingress policy at `HISTORY/backup/2026-09-10T00-20-00+08-00-download-ingress-policy/`.
