@@ -2,7 +2,7 @@
 
 ## Latest Checkpoint
 
-Status: `JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS`
+Status: `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
 
 ## Completed Work
 
@@ -15,10 +15,10 @@ Status: `JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS`
 - An official TWSE 2017-01-03 all-market snapshot was materialized as `PIT_AMBER` with raw bytes/hash; it is not a full source certification.
 - Current-definition inheritance is recorded for Monster50 and Rapid20.
 
-## Unfinished Work
+## Terminal Blocker
 
-Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selected. Outcome-safe rebuild scaffolds now exist for both lanes; close full source/PIT requirements, compare candidates, and run the downstream Exit/Failure replay only on valid Entry. No core freeze or Job 2 has started.
+Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selected. Outcome-safe rebuild scaffolds exist for both lanes, but full-period source/PIT proof requires external historical-vintage OHLCV/0050, dated industry intervals, and corporate-action truth. No comparison, replay, core freeze, or Job 2 has started.
 
 ## State Reconciliation
 
-`RESULTS/JOB_1_MONSTER50_CONCLUSION_PACKAGE.md` is a superseded lane-level checkpoint. Job 1's final state remains unresolved until the current end-to-end completion gate is reached.
+`RESULTS/JOB_1_MONSTER50_CONCLUSION_PACKAGE.md` remains a superseded lane-level checkpoint. The final Job 1 state is recorded in `RESULTS/JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE.md`.
