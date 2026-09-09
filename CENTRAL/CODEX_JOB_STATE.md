@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: READY
+Status: JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS
 
 ## Task
 
@@ -13,7 +13,7 @@ Status: READY
 
 ## Current Step
 
-Complete Job 1 end-to-end without unnecessary micro-gates. Recover and preserve the latest valid original/current definitions first, then reconstruct outcome-safe implementations and sources. Monster50 remains primary; Rapid20 must receive the same definition/provenance/leakage audit before Job 1 can freeze.
+Definition recovery is complete for Monster50 and Rapid20. Resume only the unfinished end-to-end work: outcome-safe D32/D36 reconstruction for Rapid20, full source/PIT closure, candidate comparison, and decision-time Profit/Failure/Exit replay. Monster50 remains primary; neither lane is a selected freeze candidate.
 
 ## Priority Reminder
 

@@ -1,18 +1,18 @@
 # Current Status
 
-Status: MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
+Status: JOB_1_END_TO_END_CONVERGENCE_IN_PROGRESS
 
 ## Current Phase
 
-Job 1 Monster50 incumbent recovery and convergence are complete. The work is stopped for user review before a core freeze or Job 2.
+Job 1 is executing under the current end-to-end, original-definition-first contract. It is not at a freeze decision and Job 2 remains unauthorized.
 
 ## Active Task
 
-The D31/D36 incumbent is fully recovered as an executable archival diagnostic. D23/D30 used future outcomes to select its pools and thresholds, so the incumbent is non-deployable. D20 Type1/taxonomy/multiplier remains legacy-only; monthly revenue remains optional radar/research.
+Monster50 D31/D36 was recovered as a non-deployable archival diagnostic; `M50-R2-D31STYLE-V1` is an unvalidated outcome-safe incumbent-style rebuild. Rapid20's current D93-8 -> D32/D36 -> D46 lineage is recovered; `R20-R2-D32STYLE-V1` is an unvalidated outcome-safe rebuild, while D56/D58 ownership remains unresolved.
 
 ## Current Blocker
 
-No candidate may be selected. The recovered incumbent is semantically leaky, while the fresh Run Two challenger has no PIT-certified 2017-2025 source stream or approved fixed rule. Formal source acquisition, a live model implementation, formal scanner output, Exit replay, and Job 2 remain blocked.
+No lane has a selected trade model. Remaining work is full 2017-2025 source/PIT closure, candidate comparison, and decision-time Profit/Failure/Exit replay. The official TWSE one-day market materialization and outcome-safe rebuild tests are foundations only, not gate closure.
 
 ## GitHub Verification
 
@@ -39,7 +39,7 @@ User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject 
 
 ## Current Monster50 Gate
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the active prerequisite authority. The gate remains blocked on outcome-safe Select/Entry semantics, raw market/0050 provenance, dated industry membership, corporate-action price convention, and a fresh source-generated rule with actual certified sources. `monthly_revenue_asof` is optional radar/research and is prohibited from current Entry filters.
+`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` remains the Monster50 prerequisite authority. Monster50 still requires full raw market/0050 provenance, dated industry membership, corporate-action treatment, and validation of the outcome-safe rebuild. Rapid20 requires the same source/PIT confirmation plus outcome-safe D32/D36 replacement before D46 replay. `monthly_revenue_asof` is optional radar/research and is prohibited from current Monster50 Entry filters.
 
 ## First Mainline State After Bootstrap Approval
 

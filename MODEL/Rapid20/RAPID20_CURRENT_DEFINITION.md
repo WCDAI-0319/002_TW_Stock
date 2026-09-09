@@ -1,6 +1,6 @@
 # Rapid20 Current Definition
 
-Status: `CURRENT_DEFINITION_RECOVERED__SELECT_ENTRY_RECONSTRUCTION_REQUIRED`
+Status: `CURRENT_DEFINITION_RECOVERED__OUTCOME_SAFE_REBUILD_IN_PROGRESS`
 
 ## Core Objective
 
@@ -12,7 +12,7 @@ The current module is layered: D93-8 generated scanner from raw OHLCV plus prior
 
 ## Diagnostic-Only Boundary
 
-D32 computes future 10-day labels, searches technical clauses, and chooses Strong/Weak criteria using hit rates and future returns. Its archived clauses (`ret60 >= 0.542767555 AND vol5_20 >= 3.03436986`; `vol5_20 <= 2.42846134 AND rs20 >= 0.59395282`) are diagnostic only. D36 exclusions are likewise outcome-derived.
+D32 computes future 10-day labels, searches technical clauses, and chooses Strong/Weak criteria using hit rates and future returns. Its archived clauses (`ret60 >= 0.542767555 AND vol5_20 >= 3.03436986`; `vol5_20 <= 2.42846134 AND rs20 >= 0.59395282`) are diagnostic only. D36 exclusions are likewise outcome-derived. `CODE/rapid20/outcome_safe_entry.py` now provides the unvalidated `R20-R2-D32STYLE-V1` prior-only reconstruction.
 
 ## Exit Ownership
 
