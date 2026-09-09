@@ -1,2 +1,2 @@
 - 2026-09-09T21:30:00+08:00 — Backed up Codex dispatch/state, materialized approved Job 1 industry inputs under DATA/Download, and re-dispatched Job 1 completion. No Job 2; 2026 sealed.
-- 2026-09-09T22:32:00+08:00 — Backed up Codex control-layer files before watcher simplification; remove legacy CONFIRM/AUTO inbox architecture and reset active dispatch to IDLE. No Job 1 dispatch; no Job 2; 2026 sealed.
+- 2026-09-09T22:20:13+08:00 — Backed up current Codex dispatch/state before deleting and rigorously rebuilding the single Job 1 completion dispatch. Replacement must freshly generate dated industry features from intervals + raw OHLCV, complete Job 1, self-check, check-and-push, and stop before Job 2; 2026 sealed.
