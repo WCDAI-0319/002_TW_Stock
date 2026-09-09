@@ -16,13 +16,21 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 
 ## Default Local Tool Architecture
 
-The project default structure includes local PGT/Codex communication tooling:
+The project default local PGT/Codex control surface is intentionally minimal:
 
 - `start_watcher_sync.bat`
 - `tools/watch_codex_input.ps1`
-- `CENTRAL/CODEX_INPUT.md`
-- `CENTRAL/CODEX_INPUT_CONFIRM.md`
-- `CENTRAL/CODEX_INPUT_AUTO.md`
+- `CENTRAL/CODEX_INPUT.md` — the only human-readable active/manual dispatch inbox
+- `CENTRAL/CODEX_JOB_STATE.md` — watcher transaction/state for the same task
+
+No `CODEX_INPUT_CONFIRM.md`, `CODEX_INPUT_AUTO.md`, CONFIRM mode, AUTO mode, or auto-authorization branch is part of the active architecture.
+
+Dispatch contract:
+
+- a runnable task exists only when `CENTRAL/CODEX_INPUT.md` has `status: READY`, `watcher_execution: MANUAL`, a non-IDLE `task_id`, and matching repository/branch metadata;
+- `CENTRAL/CODEX_JOB_STATE.md` must also be `status: READY` with the same `task_id`, `input_path: CENTRAL/CODEX_INPUT.md`, and the exact current inbox blob hash;
+- non-executable inbox states are `IDLE`, `DONE`, `BLOCKED`, or `SUPERSEDED`;
+- Git history, old dispatches, backups, and superseded conclusion files are provenance/evidence, not active dispatch authority.
 
 Tooling role:
 
