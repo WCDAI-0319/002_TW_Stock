@@ -1,6 +1,10 @@
 # Job 1 Monster50 Conclusion Package
 
-Final state: `MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+Status: `SUPERSEDED_LANE_LEVEL_CHECKPOINT`
+
+This document was accurate before the later `JOB_1_END_TO_END_CONVERGENCE_ORIGINAL_DEFINITION_FIRST_20260909` authorization. It is retained as recovery evidence only and is not the final Job 1 state. See `RESULTS/JOB_1_DEFINITION_INHERITANCE_AUDIT.md` and `CENTRAL/CODEX_JOB_STATE.md`.
+
+Historical checkpoint state: `MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
 
 ## Decision
 

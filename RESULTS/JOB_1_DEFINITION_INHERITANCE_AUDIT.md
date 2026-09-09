@@ -9,7 +9,7 @@ Status: `PASS_CURRENT_DEFINITIONS_RECOVERED`
 
 ## Decision
 
-Both lanes retain their recovered core objectives. No historical formula or exit path is silently promoted. Monster50 now has an outcome-safe incumbent-style reconstruction candidate. Rapid20's D93-8 generator is preserved, but D32/D36 needs an equivalent outcome-safe Select/Entry reconstruction before any final comparison or Exit replay.
+Both lanes retain their recovered core objectives. No historical formula or exit path is silently promoted. Monster50 has an outcome-safe incumbent-style reconstruction candidate and Rapid20 has an unvalidated outcome-safe D32-style reconstruction. Neither has completed source/PIT validation, comparison, or Exit replay.
 
 ## Shared Gates
 
