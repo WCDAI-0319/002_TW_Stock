@@ -15,12 +15,12 @@ Read and reconcile these sources directly:
 1. `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` current rolled-back version
 2. `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`
 3. `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`
-4. `DATA/Download/Run1_Final_Handoff_20260909/low_growth_exclusion_minimized_rules_D35.csv`
+4. `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv`
 5. Run One `DATA/derived/S-M10-001/n100_rapid_only/RAPID20_PIT_THRESHOLDS_PARAM_REBUILD_V1.csv`
 6. Run One `DATA/TW_G_V01_MARKET_SAFETY_SPEC.md`
 7. Run One `DATA/TW_G_V02_P2_P7_CONTRACT.md`
 8. Run One `DATA/D93_MONSTER50_SOURCE_TO_GENERATED_CLOSURE.md`
-9. current `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+9. current `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md`
 10. current `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
 
 Do not broadly rescan Run One.
@@ -71,7 +71,7 @@ Required correction in `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`:
 
 ### C3 — data dependency manifest is underspecified
 
-Expand `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md` into an implementation dependency matrix.
+Expand `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md` into an implementation dependency matrix.
 
 For each dependency, record at minimum:
 

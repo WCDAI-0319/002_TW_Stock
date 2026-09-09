@@ -39,7 +39,7 @@ If an exact parameter cannot be recovered from named authoritative code/docs/res
 1. `HANDOFF.md`
 2. `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
 3. `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
-4. `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+4. `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md`
 5. `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`
 6. `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`
 7. Targeted Run One sources below only.
@@ -211,7 +211,7 @@ Confirm only:
 Update:
 
 1. `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
-2. `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+2. `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md`
 3. `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
 
 Create:

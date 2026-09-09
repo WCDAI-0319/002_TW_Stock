@@ -1,12 +1,12 @@
-status: READY
-task_id: DATA_DOWNLOAD_CONSUMED_MIGRATION_20260909
+status: DONE
+task_id: IDLE
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: bc8d9b650484835e4a99e6ab4c0d3852b5e71dd4
+input_hash_or_blob: f235ace1e075cc3c5793164a5d64e40f15d224b7
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `DATA_DOWNLOAD_CONSUMED_MIGRATION_DISPATCHED__USER_AUTHORIZED`
+Status: `DATA_DOWNLOAD_CONSUMED_MIGRATION_COMPLETE`
 
-Scope: migrate only consumed/accepted `DATA/Download` items to canonical `DATA` locations, update provenance/references, remove verified staging copies, run rule_audit/check-and-push, then stop. No Job 1/2 execution.
+No active task is pending.
