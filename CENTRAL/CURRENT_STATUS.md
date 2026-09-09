@@ -1,10 +1,10 @@
 # Current Status
 
-Status: JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION
+Status: JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 has reached its final user tradeoff after the approved Monster50 source recovery and Rapid20 addon reconstruction. Job 2 remains unauthorized.
+Job 1 final completion is source-blocked at the primary Monster50 lane. The authoritative conclusion is `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260909.md`. Job 2 remains unauthorized.
 
 ## Active Task
 
