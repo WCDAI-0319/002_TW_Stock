@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: READY
+Status: FRESH_GENERATOR_GUARDS_IMPLEMENTED_SOURCE_GATE_BLOCKED
 
 ## Task
 
@@ -13,7 +13,7 @@ Status: READY
 
 ## Current Step
 
-Execute the fresh Monster50 source/generator rebuild from the controlling research concept: use the historical mother set of stocks that achieved more than +50% within the frozen one-month research horizon, discover PIT-safe common features and Select/Entry methods, optimize the robust return-vs-opportunity-count frontier, preserve downstream strong-prior profit/exit/failure overlays, and allow documented self-recovery plans when genuine source/formula blockers are encountered.
+The Monster50 research-label contract and fresh-generator guard modules are implemented. Continue the fresh source/generator rebuild from the controlling research concept: use the historical mother set of stocks that achieved more than +50% within the frozen one-month research horizon, discover PIT-safe common features and Select/Entry methods, optimize the robust return-vs-opportunity-count frontier, and preserve downstream strong-prior profit/exit/failure overlays. The source gate remains blocked on actual certified raw market/0050 provenance, dated industry membership when used, and corporate-action convention.
 
 ## Priority Reminder
 

@@ -1,10 +1,10 @@
 # Current Status
 
-Status: JOB_1_CURRENT_MONSTER50_SOURCE_AND_FORMULA_GATE_BLOCKED
+Status: JOB_1_MONSTER50_FRESH_GENERATOR_GUARDS_IMPLEMENTED_SOURCE_GATE_BLOCKED
 
 ## Current Phase
 
-Job 1 direct dependency repair, D31/D36 formula/source ownership review, and source acquisition planning are complete.
+Job 1 direct dependency repair, formula/source ownership review, source acquisition planning, and fresh-generator leakage guards are complete.
 
 ## Active Task
 
@@ -12,7 +12,7 @@ The manifest-driven current gate blocks four direct rebuilt-generation dependenc
 
 ## Current Blocker
 
-The user authorized the scoped reconciliation and source-plan work, which is now recorded. Formal source acquisition, a live model implementation, formal scanner output, and Job 2 remain blocked until the required source material and fresh generator exist.
+The user authorized a fresh Monster50 rebuild. The label contract, label builder, decision-time feature snapshot, fixed-rule candidate generator, and source-provenance validator now exist with guard tests. Formal source acquisition, a live model implementation, formal scanner output, and Job 2 remain blocked until actual source material is certified.
 
 ## GitHub Verification
 
@@ -39,7 +39,7 @@ User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject 
 
 ## Current Monster50 Gate
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the only active prerequisite authority. The gate is blocked on raw market/0050 provenance, dated industry membership, corporate-action price convention, and a fresh D31/D36 generator. `monthly_revenue_asof` is optional radar/research and is prohibited from current Entry filters.
+`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the only active prerequisite authority. The gate remains blocked on raw market/0050 provenance, dated industry membership, corporate-action price convention, and a fresh D31/D36 generator with actual certified sources. `monthly_revenue_asof` is optional radar/research and is prohibited from current Entry filters.
 
 ## First Mainline State After Bootstrap Approval
 
