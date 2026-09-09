@@ -1,0 +1,297 @@
+authority: RUN1_FINAL_SELF_CONTAINED_OPERATIONAL_SPEC
+version: 2026-09-09
+purpose: >-
+  Single-file handoff of the recovered Run One final model/component authority,
+  parameters, formulas, scope, and unresolved fields. A reader must not need to
+  rescan Run One to learn which generation is current or which known parameters
+  apply. Unresolved fields are explicit and MUST NOT be inferred.
+
+usage_rule:
+  read_this_first: true
+  broad_run1_rescan_required: false
+  broad_run1_rescan_forbidden_by_default: true
+  unresolved_policy: FAIL_CLOSED_DO_NOT_INFER
+  historical_artifacts_are: EVIDENCE_NOT_AUTHORITY
+  2026_outcomes: SEALED
+
+component_map:
+  monster50:
+    authority: CURRENT_REBUILT_CORE_STRONG_PRIOR
+    maturity: FORMULA_LAYERED_REQUIRES_FRESH_GENERATOR_ATTACHMENT
+    objective:
+      mother_set_primary: ">= +50% within 20 trading days"
+      mother_set_extended_diagnostic: ">= +50% within 40 trading days"
+      label_use: EX_POST_RESEARCH_ONLY
+      forbidden_live_use:
+        - fixed profit target implied by mother-set label
+        - holding cap implied by mother-set label
+        - ranking/filter input using future labels
+    generation:
+      current: rebuilt_core
+      legacy_superseded:
+        - D20 Type1 taxonomy
+        - D20 industry multiplier ledger
+        - static/current taxonomy backfill
+    select_entry:
+      lineage: D31/D36
+      radar_pools:
+        - M50D23-0001
+        - M50D23-0006
+      feature_family:
+        - industry_rs20
+        - stock_vs_ind20
+        - vol20
+        - ret60
+        - vol5_20
+        - ret10
+        - ret20
+      known_exact_entry_clauses:
+        M50D23-0001_STRONG_IGNITION: "industry_rs20 <= 0.0959404266919 AND vol20 <= 0.0492100778763"
+        M50D23-0001_WEAK_IGNITION: "stock_vs_ind20 <= 0.851934897703 AND ret60 <= 1.11507936508"
+        M50D23-0006_STRONG_IGNITION: "industry_rs20 <= 0.103831121521 AND vol5_20 >= 3.34539545426"
+      unresolved_exact_parameters:
+        - M50D23-0006 weak-ignition final exact clause is not yet copied into this handoff
+        - D36 accepted minimized 8-rule exclusion list is not yet copied into this handoff
+      source_requirement:
+        dated_historical_industry_membership: REQUIRED_FOR_ORIGINAL_D31_SEMANTICS
+        static_present_day_industry_backfill: FORBIDDEN
+      forbidden_entry_fields:
+        - label_mfe_20bd
+        - label_mfe_40bd
+        - first50_day
+        - future return
+        - realized PnL
+        - NAV
+        - MFE/MAE as contemporaneous decision inputs
+    failure_exit:
+      id: D44-FE-D10-MFE15-DD15
+      check_bd: 10
+      min_mfe_by_check: 0.15
+      max_drawdown_by_check: -0.15
+      semantics: >-
+        At D10 proof check, treat insufficient positive excursion or drawdown breach
+        as failure-exit evidence. This is the selected Run One early-failure strong prior.
+    hold_profit_exit:
+      id: D42-HOLD30-EXITWARN
+      trigger_node: 0.30
+      continuation_target: 0.50
+      terminal_horizon_bd: 40
+      warning_signals:
+        EXIT_BREAKDOWN_RISK:
+          rule: "close_vs_ma5 < 0 OR follow_2bd_return < -0.08 OR (momentum3 < -0.03 AND drawdown_from_peak < -0.08)"
+        EXIT_REVERSAL_DAY:
+          rule: "node_day_return < -0.06 AND close_position < 0.35"
+      hold_signals:
+        HOLD_TREND_INTACT: "close_vs_ma3 >= 0 AND momentum3 >= 0 AND drawdown_from_peak >= -0.08"
+        HOLD_PULLBACK_ABOVE_MA5: "close_vs_ma5 >= 0 AND drawdown_from_peak < -0.08"
+      semantics: >-
+        After first +30% node, exit warning states; otherwise continue toward +50%
+        or the 40bd terminal. The +50% node is continuation research logic, not a
+        universal live fixed take-profit mandate outside this recovered rule.
+    repeat_loss_permission_overlay:
+      id: D69-M50-LOSS-LOOP-WEAK-CAP3-ADDON-CAP2-10D
+      lookback_days: 10
+      weak_ignition:
+        block_after_prior_same_code_entries: 3
+      balanced_addon:
+        block_after_prior_same_code_entries: 2
+      strong_ignition: EXCLUDED_FROM_THIS_BLOCK
+      scope: MONSTER50_ONLY
+    company_memory_exit_overlay:
+      id: D72-C6-WEAK-ONLY-REPEAT-D3-GUARDED
+      scope: MONSTER50_WEAK_AND_ADDON_EXIT_ONLY
+      entry_block: false
+      weak_same_code_repeat:
+        base_failure_check_bd: 5
+        tightened_failure_check_bd: 3
+      addon_failure_check_bd: 5
+      strong_scope: NOT_APPLIED
+    checkpoint: D47
+    retained_comparison_alternatives:
+      - D50-QUALITY
+      - D50-BALANCED
+
+  rapid20:
+    authority: CURRENT_GENERATOR_PLUS_POLICY_STRONG_PRIORS
+    maturity: RESEARCH_CANDIDATE_NOT_FROZEN
+    generator:
+      id: RAPID20-D93-8-GENERATED-SCANNER
+      source: raw_OHLCV_plus_prior_year_thresholds
+      benchmark_code: "0050"
+      features:
+        ret60: "close / close.shift(60) - 1"
+        ret10: "close / close.shift(10) - 1"
+        ret20: "close / close.shift(20) - 1"
+        vol20: "daily_return.rolling(20).std()"
+        vol5_20: "volume.rolling(5).mean() / volume.rolling(20).mean()"
+        rs20: "stock_ret20 - 0050_ret20"
+      signal_rule: >-
+        pit_valid == true AND training_end < signal_date AND lane == RAPID_ONLY_V2
+        AND ca_quarantine_clean == true AND each of ret60, ret10, vol20,
+        vol5_20, rs20 >= its prior-year threshold.
+      corporate_action_quarantine_sessions: 60
+      recovered_event_tables_as_signal_source: FORBIDDEN
+      unresolved_exact_parameters:
+        - actual prior-year threshold values are year-dependent inputs, not one fixed constant set
+    select_entry:
+      lineage: D32/D36
+      status: STRONG_PRIOR_REQUIRES_OUTCOME_SAFE_REBUILD
+      note: D36 accepted exclusion layer exists historically; exact 8-rule list is not copied here and must remain unresolved until explicitly recovered.
+    profit_exit_family:
+      D46_FAST_T30_10BD:
+        id: D46-FAST-T30-10BD
+        family: profit_threshold
+        target_return: 0.30
+        max_hold_bd: 10
+      D46_MAX_T40_20BD:
+        id: D46-MAX-T40-20BD
+        family: profit_threshold
+        target_return: 0.40
+        max_hold_bd: 20
+        run2_current_research_candidate: true
+      D46_BAL_HIT30_TRAIL12_15BD:
+        id: D46-BAL-HIT30-TRAIL12-15BD
+        family: hit30_trail_or_fail_stop
+        activation_return: 0.30
+        trailing_giveback: 0.12
+        fail_check_bd: 5
+        fail_min_mfe: 0.10
+        fail_max_drawdown: -0.10
+        fail_if_check_close_return_lt: 0.0
+        max_hold_bd: 15
+    late_repair_evidence:
+      D58:
+        authority: RECOVERED_POLICY_EVIDENCE_NOT_CURRENT_SOURCE_TRUTH
+        concept: proof_fast_quick_small_loss_exit_for_weak_filler_path
+        historical_specs:
+          D58-QE-05BD-NOIGNITE:
+            check_bd: 5
+            min_mfe: 0.05
+            max_drawdown: -0.08
+            activation_return: 0.30
+            trailing_giveback: 0.12
+            max_hold_bd: 10
+          D58-QE-10BD-MFE-LT10:
+            check_bd: 10
+            min_mfe: 0.10
+            max_drawdown: -0.12
+            activation_return: 0.30
+            trailing_giveback: 0.12
+            max_hold_bd: 10
+        run2_unconditional_next_open_rebuild: NOT_SELECTED
+      D62:
+        authority: DIAGNOSTIC_REPAIR_EVIDENCE
+        concept: no_follow_through_early_exit
+        run2_next_open_rebuild: NOT_SELECTED
+      D63_D64:
+        authority: HISTORICAL_REGRESSION_ONLY
+        selected_historical_C3_example:
+          d1_release_if: "D1 close return <= -0.03"
+          else_d3_release_if: "D3 close return < 0 AND MFE3 < 0.04 AND MAE3 <= -0.05"
+        reason_not_current: winner_damage_and_result_path_dependency
+      D56:
+        authority: SENSITIVITY_ONLY
+        meaning: D36 exclusion coverage sensitivity; not quick-exit owner
+    current_run2_research_candidate:
+      generator_policy: R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1
+      profit_exit: D46-MAX-T40-20BD
+      maturity: PIT_PROXY_RESEARCH_ONLY
+      not_frozen: true
+
+  crash_m10:
+    authority: CURRENT_ARCHITECTURE_STRONG_PRIOR
+    generator:
+      semantics: raw_market_data_to_D5_features_to_D7_candidate_stage_permission_regime
+      exact_legacy_schedule: NOT_AUTHORITY
+    policy:
+      id: D68-C4-RED-PLUS-BROAD-STRESS-WEAK
+      RED: BLOCK_ALL
+      BROAD_STRESS: BLOCK_WEAK_OR_ADDON_ONLY
+      otherwise: NO_BROAD_CRASH_BLOCK
+    rejected_or_diagnostic:
+      D76_hard_blocks: REJECTED_FOR_PROMOTION_WINNER_DAMAGE
+      D79E_crash_variants: DIAGNOSTIC
+      D81_recovery_ramp: DIAGNOSTIC
+
+  g_market_safety:
+    authority: TW_G_NEW_MAINLINE
+    model: TW-G
+    status: RUN_TWO_FORMAL_DIRECTION
+    old_g_gmi: HISTORICAL_DIAGNOSTIC_ONLY
+    note: >-
+      TW-G P1-P7 exact formulas/source certification are Run Two work and are not
+      reconstructed from old G. This file deliberately does not revive old-G parameters.
+
+  m_allocation:
+    authority: D79-M-ALLOCATION-SCORING
+    candidate_score_formula: "candidate_score = I * M = M"
+    g_role: OUTER_EXPOSURE_CAP_ONLY
+    g_used_in_candidate_ranking: false
+    i_score: 1.00
+    status: IMPLEMENTED_NON_CANONICAL_STRONG_PRIOR
+    unresolved_exact_parameters:
+      - internal M bucket/score mapping must be copied from D79 evidence before direct production use; do not infer
+
+  i_information:
+    authority: FIXED_NEUTRAL_V1
+    value: 1.00
+    real_information_score: DEFERRED
+
+  regression_and_downstream:
+    D73_D74_D75:
+      role: REGRESSION_FREEZE_EVIDENCE
+      deployable_source_truth: false
+    D77_D78:
+      role: JOB2_PORTFOLIO_SIZING_BENCHMARK_EVIDENCE
+      job1_authority: false
+
+parameter_gaps_that_block_claim_of_fully_executable_handoff:
+  - Monster50 M50D23-0006 weak ignition exact clause
+  - D36 accepted minimized 8-rule exclusion list by lane
+  - D79 internal M score/bucket mapping
+  - Monster50 dated historical industry membership/source intervals for formal PIT replay
+  - Rapid20 year-specific prior-threshold input table/source certification
+
+handoff_completion_rule: >-
+  No reader or Codex session may broadly search Run One for model version selection.
+  Component/version selection is fixed by this file. If implementation needs a parameter
+  listed under parameter_gaps_that_block_claim_of_fully_executable_handoff, recover only
+  that exact parameter/source and append it to this file; do not reopen generation choice.
+
+job1_handoff_detail:
+  d36_exact_minimized_set:
+    source: DATA/Download/Run1_Final_Handoff_20260909/low_growth_exclusion_minimized_rules_D35.csv
+    source_sha256: b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b
+    source_size_bytes: 1743
+    order: strong_before_weak_then_dedupe_date_code_then_exclude
+    monster50: ["industry_rs20 >= 0.110943047988 AND vol20 <= 0.0553190516271", "stock_vs_ind20 >= 0.873432522172 AND ret60 <= 1.01309189875", "ret60 <= 0.856507936508 AND ret20 >= 0.891455634079"]
+    rapid20: ["ret10 >= 0.826013531 AND vol5_20 >= 2.24402608", "vol20 >= 0.068297376 AND vol5_20 >= 2.32529475", "vol5_20 >= 2.63822405 AND rs20 >= 0.912844136", "ret60 <= 0.7512799 AND vol20 >= 0.068297376", "ret60 <= 1.127971075 AND rs20 >= 1.066445085"]
+    historical_selection_boundary: future_mfe_labels_used_only_as_labels
+  rapid20_prior_year_thresholds:
+    source: "Run One DATA/derived/S-M10-001/n100_rapid_only/RAPID20_PIT_THRESHOLDS_PARAM_REBUILD_V1.csv"
+    proof_sha256: 465cfb0d294c4571481be25f26e4638f1e26b289627a30db496aa85d3b2bf205
+    method: PIT_PRIOR_CALENDAR_YEARS
+    rows_2018_2025:
+      2018: [0.36477905511856096, 0.11320757865905762, 0.048567749653011555, 2.0386333107948307, 0.37784796357154893, "2017-01-03", "2017-12-31"]
+      2019: [0.32068967819213867, 0.11423850655555708, 0.051356258336454685, 2.0248446464538574, 0.3846159386634828, "2017-01-03", "2018-12-31"]
+      2020: [0.3297872543334961, 0.11191332340240479, 0.0492927560582757, 2.027970933914184, 0.36214978098869266, "2017-01-03", "2019-12-31"]
+      2021: [0.3862302005290985, 0.1297280192375183, 0.05356277246028185, 2.0395633578300476, 0.4037366956472397, "2017-01-03", "2020-12-31"]
+      2022: [0.4145640373229964, 0.13784985542297312, 0.05561681911349292, 2.0511594772338855, 0.44144685983657844, "2017-01-03", "2021-12-31"]
+      2023: [0.39215683937072754, 0.13409960269927979, 0.05514700207859252, 2.0474663853645314, 0.42862506866455075, "2017-01-03", "2022-12-31"]
+      2024: [0.39929330348968506, 0.13364052772521973, 0.05450301319360729, 2.0567120552062983, 0.42837557315826147, "2017-01-03", "2023-12-31"]
+      2025: [0.4071856737136841, 0.13513517379760742, 0.05459263557568186, 2.0585361242294313, 0.43011110365390814, "2017-01-03", "2024-12-31"]
+    value_order: [ret60, ret10, vol20, vol5_20, rs20, training_start, training_end]
+    pit_valid: true
+    lane: RAPID_ONLY_V2
+  tw_g_operational_contract:
+    authority_sources: ["Run One DATA/TW_G_V01_MARKET_SAFETY_SPEC.md", "Run One DATA/TW_G_V02_P2_P7_CONTRACT.md"]
+    budgets: {P1: 25, P2: 15, P3: 20, P4: 12, P5: 12, P6: 8, P7: 8}
+    aggregation: {weighted_mean: "sum(w*risk)/sum(w) valid only", top2_tail: "top two risk sensors weighted by original weights", pool_risk: "0.70*WeightedMean+0.30*Top2Tail", healthy_lt: 70, weak_lt: 90, ng_gte: 90}
+    pit_windows: {daily: "1260/min252 expanding", weekly: "260/min52 expanding", monthly: "60/min24 expanding", quarterly: "20/min16 expanding"}
+    coverage: {high: ">=80%=1.0", medium: "60-79%=1.0", low: "40-59%=0.5", informational: "<40%=0.0"}
+    stress_breadth: "sum(P1..P6 StateScore*CoverageFactor)+0.5*P7 StateScore*CoverageFactor"
+    actions: {G_GREEN: 1.00, G_YELLOW: 0.80, G_ORANGE: 0.50, G_RED: 0.00, RECOVERY_WAVE_2: 0.65}
+    p1_p3_coupling: "P3 Weak/NG then P1 rises >=20, state worsens, or P1Velocity>=90 within 1-5d; strong when both NG and P1Velocity>=95"
+    p1_velocity: "0.70*pct(P1Risk_t-P1Risk_t-5)+0.30*pct(P1Risk_t-P1Risk_t-20)"
+    p2_to_p7_formula_contract: "P2 HY/OAS, Baa, funding, SLOOS, TW margin, interbank, default; P3 RV20/VIX/term/SOX/Nasdaq/FX/JPY/foreign flow/TX OI/cross-asset; P4 inflation/yields/realized+forward policy/curve/TW rates+inflation/FCI; P5 revenue/EPS/margin/guidance/orders/semis/capex/FCF/quality; P6 IP/exports/retail/unemployment/payroll/consumer/delinquency/bankruptcy; P7 valuation/ERP/concentration/margin/options/IPO/mania/foreign/funding. Exact source readiness is D-source-matrix dependent and fail-closed."
+    source_pit_status: FORMULA_FROZEN_SOURCE_CERTIFICATION_PENDING
