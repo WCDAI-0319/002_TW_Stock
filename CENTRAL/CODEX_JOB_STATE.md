@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: `JOB_1_MODEL_DETAIL_HANDOFF_CORRECTED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+Status: READY
 
 ## Task
 
-`JOB_1_MODEL_DETAIL_HANDOFF_CORRECTION_20260909`
+`JOB_1_FINAL_PARAMETER_HANDOFF_COMPLETION_20260909`
 
 ## Target
 
@@ -13,30 +13,38 @@ Status: `JOB_1_MODEL_DETAIL_HANDOFF_CORRECTED_AND_PUSHED__AWAITING_CENTRAL_REVER
 
 ## Current Step
 
-Correction-only gate completed after Central re-verification found first-package defects.
+Final pre-Job-1 parameter-handoff completion gate.
 
-Read:
+Read and execute:
 
-`RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_CORRECTION_CONTRACT_20260909.md`
+`RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_COMPLETION_CONTRACT_20260909.md`
 
-Corrected exactly these three areas before any model work:
+Mandatory closure targets:
 
-1. stale unresolved contradictions in the operational spec, including independently confirming M50D23-0006 Weak, exact D35/D36 8-rule closure, and Rapid20 yearly thresholds;
-2. TW-G full P1-P7 sensor-level operational detail from Run One v0.1/v0.2 authority documents;
-3. implementation-level data dependency manifest with explicit PIT/source/fallback/blocker semantics.
+1. TW-G full P1-P7 sensor-level operational specification.
+2. Crash/M10 exact D5 -> D7 formulas/thresholds/stage-permission mappings plus D68.
+3. D79 M exact bucket/score/allocation mapping.
+4. Re-confirm Monster50, Rapid20 and I exact parameter/reference closure.
+5. Update dependency mapping where needed.
+6. Mandatory fresh-operator self-check after edits and before `check and push`.
 
-Handoff verification and `check and push` completed; stop for Central re-verification.
+Self-check PASS is required before completion.
 
-Do not use rolled-back Central correction commits as authority. Do not broadly rescan Run One.
+## Required Deliverables
+
+- `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
+- `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
+- `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
+- `RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECK_20260909.md`
 
 ## Completion Gate
 
-Completion:
+Success only:
 
-`JOB_1_MODEL_DETAIL_HANDOFF_CORRECTED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+`JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
 
 Failure:
 
-`JOB_1_MODEL_DETAIL_HANDOFF_CORRECTION_FAILED`
+`JOB_1_FINAL_PARAMETER_HANDOFF_FAILED__CENTRAL_DECISION_REQUIRED`
 
-No Job 1 model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work.
+Run One read only. No broad rescan. 2017-2025 only. 2026 sealed. No research/backtest/optimization/Stage A/B/C/Job 2.
