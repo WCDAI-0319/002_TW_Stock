@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: READY
+Status: `JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
 
 ## Task
 
@@ -11,24 +11,21 @@ Status: READY
 - repository: `WCDAI-0319/002_TW_Stock`
 - branch: `main`
 
-## Current Step
+## Completed Step
 
-Final pre-Job-1 parameter-handoff completion gate.
+Final pre-Job-1 parameter-handoff closure completed. The required fresh-operator self-check is PASS in:
 
-Read and execute:
+`RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECK_20260909.md`
 
-`RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_COMPLETION_CONTRACT_20260909.md`
+Completed deliverables:
 
-Mandatory closure targets:
+1. TW-G P1-P7 has 69 individual sensor records plus complete control-layer rules.
+2. Crash/M10 D5->D7 formulas, thresholds, permission mapping, RCR and D68 C4 are explicit.
+3. D79 M input, precedence, bucket scores and proportional allocation are explicit; `I=1.00` and G separation remain explicit.
+4. Monster50 and Rapid20 parameter/reference closure was re-confirmed without redesign.
+5. Dependency manifest and model-detail verification are reconciled.
 
-1. TW-G full P1-P7 sensor-level operational specification.
-2. Crash/M10 exact D5 -> D7 formulas/thresholds/stage-permission mappings plus D68.
-3. D79 M exact bucket/score/allocation mapping.
-4. Re-confirm Monster50, Rapid20 and I exact parameter/reference closure.
-5. Update dependency mapping where needed.
-6. Mandatory fresh-operator self-check after edits and before `check and push`.
-
-Self-check PASS is required before completion.
+Remaining source/PIT blockers are recorded fail-closed in the deliverables; they do not reopen the completed parameter-handoff task.
 
 ## Required Deliverables
 
