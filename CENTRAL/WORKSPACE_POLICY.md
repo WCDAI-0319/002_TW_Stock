@@ -21,12 +21,16 @@ The project default structure includes local PGT/Codex communication tooling:
 - `start_watcher_sync.bat`
 - `tools/watch_codex_input.ps1`
 - `CENTRAL/CODEX_INPUT.md`
-- `CENTRAL/CODEX_INPUT_CONFIRM.md`
-- `CENTRAL/CODEX_INPUT_AUTO.md`
+- `CENTRAL/CODEX_JOB_STATE.md`
 
 Tooling role:
 
-- supports local PGT/Codex dispatch, sync, and communication workflows
+- `CENTRAL/CODEX_INPUT.md` is the sole human-readable, manual dispatch inbox.
+- `CENTRAL/CODEX_JOB_STATE.md` is the matching machine transaction state.
+- The watcher synchronizes and validates the manual inbox only; it does not launch Codex.
+- `CODEX_INPUT_CONFIRM.md`, `CODEX_INPUT_AUTO.md`, CONFIRM mode, AUTO mode, and auto-authorization are superseded legacy architecture, not active authority.
+- Git history and backups are provenance, not current dispatch authority.
+- ChatGPT/PGT dispatches and orchestrates; Codex/local executor performs repository implementation work.
 - does not own project mission, model truth, data truth, or current strategy results
 - must not mutate Run One evidence
 - must preserve Job 0-5 gates and 2026 holdout discipline
