@@ -4,65 +4,97 @@ Status: READY
 
 ## Task
 
-`JOB_1_END_TO_END_MASTER_EXECUTION_20260909`
+`JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_VERIFICATION_20260909`
 
-## Primary Read Order
+## Purpose
 
-1. `RESULTS/JOB_1_MASTER_EXECUTION_CONTRACT_20260909.md`
-2. `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`
-3. `CENTRAL/CURRENT_STATUS.md`
+Before any further Job 1 model work, complete a full model-detail handoff and data-dependency audit, recover explicitly missing local Run One artifacts, run `check and push`, then stop for Central re-verification.
 
-The master contract already contains the completed Run One authority decisions, the recovered exact Monster50 `M50D23-0006` weak clause, the remaining Job 1 blocking gaps, the parameter-closure sequence, validation sequence, skip rules, and terminal gates.
+Do **not** perform model expansion, backtests, optimization, Stage A/B/C, Job 2, or 2026 work in this task.
 
-Do not broadly rescan Run One. Search Run One only for the exact unresolved parameter/source targets named in the master contract.
+## Primary Contract
 
-## Mission
+Read first:
 
-Run Job 1 autonomously from parameter/source closure through final core-trade-model convergence.
+`RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_CONTRACT_20260909.md`
 
-### Mandatory Phase 0 first
+Then follow its mandatory sequence exactly.
 
-Before any new model research or backtest:
+## Mandatory Read Order
 
-1. recover/materialize the exact D36 accepted minimized 8-rule exclusion set;
-2. close the Monster50 dated historical industry source/interval route, or prove it irreducibly unavailable without static backfill;
-3. close/rebuild a PIT-safe Rapid20 prior-year threshold chain for `ret60`, `ret10`, `vol20`, `vol5_20`, `rs20` with training cutoff/provenance;
-4. copy all closed parameters/source statuses into the self-contained Run Two spec/manifests.
+1. `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_AND_DATA_DEPENDENCY_CONTRACT_20260909.md`
+2. `HANDOFF.md`
+3. `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`
+4. `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`
+5. `CENTRAL/CURRENT_STATUS.md`
+6. targeted Run One sources named by the contract only
 
-D79 internal M mapping is explicitly deferred to Job 2 and must not consume Job 1 work.
+Do not broadly rescan Run One.
 
-## Frozen component choices
+## Mandatory Sequence
 
-Do not reopen model-generation selection.
+### Phase 0A — Detailed model handoff
 
-Monster50 = D31/D36 + D44 + D42/D43 + D69 + D72, D47 primary checkpoint; D50-QUALITY/BALANCED only retained alternatives.
+Create/update:
 
-Rapid20 = D93-8 generator + D32/D36 + D46 Fast/Max/Balanced family; D58/D62 are repair evidence only unless a new conditional decision-time owner is robustly proven.
+`MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
 
-Crash/G/M/I remain downstream strong-prior context only; no Job 2.
+It must contain the exact known formulas/parameters, authority status, source/PIT status, and ownership boundaries for:
 
-## Continue after Phase 0
+- Monster50 D31/D36 + D44 + D42/D43 + D69 + D72
+- Rapid20 D93-8 + D32/D36 + D46 family; D58/D62/D63/D64 status
+- Crash/M10 D5/D7 + D68-C4
+- TW-G full v0.1/v0.2 merged operational contract down to sensor weights/formulas/source readiness
+- M = D79 ranking/allocation strong prior, G outer cap only
+- I = 1.00
+- regression/downstream exclusions
 
-If closure makes a lane executable, continue automatically through Stage A/B/C and Job 1 comparison/freeze-candidate work described in the master contract. Do not stop for routine intermediate approval.
+The TW-G section must not be label-only. It must incorporate the exact Run One sources:
 
-If Monster50 original source is genuinely irrecoverable, document the irreducible blocker and explicit challenger tradeoff; do not silently redefine it. Continue all independently solvable Rapid20 work before stopping.
+- `DATA/TW_G_V01_MARKET_SAFETY_SPEC.md`
+- `DATA/TW_G_V02_P2_P7_CONTRACT.md`
 
-If Rapid20 old yearly thresholds cannot be certified, outcome-safely rebuild prior-period calibration preserving D93-8 feature semantics rather than treating recovered event tables as signal source.
+### Phase 0B — Data dependency manifest
 
-## Required terminal state
+Create:
 
-Finish only as one of:
+`DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
 
-- `JOB_1_CORE_TRADE_MODEL_READY_FOR_USER_FREEZE`
-- `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
-- `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+Map every model input to exact filename/path/provenance/PIT status/presence/missing/recovery action.
 
-No Job 2. Run One read only. 2017-2025 development only. 2026 outcomes sealed.
+### Phase 0C — Targeted missing-file recovery
 
-Final report must include:
-- Phase 0 parameter/source closure result;
-- exact executable Monster50 status/result;
-- exact executable Rapid20 status/result;
-- final comparison/freeze candidate or remaining true tradeoff;
-- all remaining unresolved fields, if any;
-- final commit SHA.
+Search the local read-only Run One evidence root only for explicitly missing named artifacts.
+
+Priority target:
+
+`low_growth_exclusion_minimized_rules_D35.csv`
+
+Known fingerprint:
+
+- size 1743 bytes
+- SHA256 `b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b`
+
+Run Two already contains the three Monster50 D36 exclusions in `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`. Recover the five Rapid20 exclusions from the exact D35/D36 set if possible. If exact bytes are unavailable, reconstruct deterministically only as permitted by the contract and require the archival fingerprint metrics. Never guess.
+
+### Phase 0D — Handoff verification
+
+Create:
+
+`RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
+
+Use the PASS/FAIL checklist in the contract. This verification must demonstrate that a fresh operator can identify every component, exact known parameter, required source, missing source, and authority boundary without model-version rediscovery.
+
+## Check And Push
+
+After the handoff/spec/dependency/verification work is complete, execute repository `check and push` according to current HANDOFF/governance.
+
+Do not continue into model research after `check and push`.
+
+## Completion State
+
+Finish only as:
+
+`JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+
+Run One read only. 2026 sealed. No Job 2. No model research/backtest/optimization in this job.
