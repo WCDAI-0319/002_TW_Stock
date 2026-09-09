@@ -1,4 +1,4 @@
-name: discover-tpex-delisted-endpoint
+name: extract-tpex-delisted-config
 
 on:
   push:
@@ -15,29 +15,28 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: pip install requests beautifulsoup4
-      - name: Probe TPEx delisted page and linked scripts
+      - name: Extract page and script configuration
         shell: bash
         run: |
           python - <<'PY'
-          import re, json
+          import re
           from urllib.parse import urljoin
           import requests
           from bs4 import BeautifulSoup
           s=requests.Session(); s.headers.update({'User-Agent':'Mozilla/5.0','Accept-Language':'zh-TW,zh;q=0.9'})
           u='https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html'
-          r=s.get(u,timeout=60); print('PAGE',r.status_code,r.url,len(r.content)); print(r.text[:5000])
-          soup=BeautifulSoup(r.text,'html.parser')
-          scripts=[]
+          r=s.get(u,timeout=60); r.raise_for_status(); html=r.text
+          print('HTML_MATCHES')
+          for line in html.splitlines():
+              if any(k in line.lower() for k in ['api','ajax','delist','table','data-url','endpoint']): print(line[:12000])
+          soup=BeautifulSoup(html,'html.parser')
           for x in soup.find_all('script',src=True):
-              su=urljoin(u,x['src']); scripts.append(su)
-          print('SCRIPTS',json.dumps(scripts,ensure_ascii=False,indent=2))
-          for su in scripts:
-              try:
-                  rr=s.get(su,timeout=60)
-                  txt=rr.text
-                  if any(k in txt for k in ['delisted','終止上櫃','mainboard/listed']):
-                      print('\nSCRIPT_MATCH',su,'status',rr.status_code,'len',len(txt))
-                      for m in re.finditer(r'.{0,500}(?:delisted|終止上櫃).{0,1000}',txt,re.S|re.I):
-                          print(m.group(0)[:4000])
-              except Exception as e: print('ERR',su,repr(e))
+              su=urljoin(u,x['src'])
+              rr=s.get(su,timeout=60)
+              txt=rr.text
+              print('\nSCRIPT',su,'LEN',len(txt))
+              for pat in [r'https?://[^"\']+', r'/[^"\']*(?:api|delist|listed)[^"\']*', r'ajax\s*\([^)]{0,2000}\)', r'\.get\([^)]{0,2000}\)', r'\.post\([^)]{0,2000}\)']:
+                  for m in re.finditer(pat,txt,re.I|re.S):
+                      frag=m.group(0)
+                      if any(k in frag.lower() for k in ['delist','listed','api','ajax']): print('MATCH',frag[:6000])
           PY
