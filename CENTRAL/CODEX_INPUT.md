@@ -1,3 +1,9 @@
+status: READY
+watcher_execution: MANUAL
+task_id: JOB_1_FULL_COMPLETION_FROM_APPROVED_INDUSTRY_RECONSTRUCTION_20260909
+target_repo: WCDAI-0319/002_TW_Stock
+target_branch: main
+
 # Codex Input — Job 1 Full Completion
 
 Status: `READY__USER_AUTHORIZED__EXECUTE_TO_JOB1_FINAL_GATE`
