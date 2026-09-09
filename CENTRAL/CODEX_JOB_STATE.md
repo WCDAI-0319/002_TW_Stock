@@ -1,40 +1,28 @@
 # Codex Job State
 
-Status: READY
+Status: `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
 
 ## Task
 
-`JOB_1_MONSTER50_FREE_PIT_INDUSTRY_RECONSTRUCTION_20260909`
+`JOB_1_FINAL_COMPLETION_EXECUTION_20260909`
 
 ## Target
 
 - repository: `WCDAI-0319/002_TW_Stock`
 - branch: `main`
 
-## Current Step
+## Completed Step
 
-Reconstruct the Monster50 2017-2025 PIT industry-membership source using free official data only.
+Final Job 1 execution and closure gate completed with a fail-closed primary source blocker.
 
-Read and execute:
+Authoritative conclusion: `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260909.md`.
 
-`RESULTS/JOB_1_MONSTER50_FREE_PIT_INDUSTRY_RECONSTRUCTION_CONTRACT_20260909.md`
+Monster50 remains primary but lacks PIT-certified dated industry intervals and a fresh source-generated Select/Entry path. No static/current backfill or industry-free challenger was introduced. Rapid20 remains `RAPID20_RESEARCH_CANDIDATE_ONLY`.
 
-Required method:
+## Final State
 
-`2017 baseline + official industry-change events + listing/entry events + 2025 ending reconciliation -> valid_from/valid_to intervals`
+`JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
 
-This task is source reconstruction only. No model replay/backtest/optimization, no Job 2, no 2026.
+Self-check: `SELF_CHECK_PASS__JOB1_FINAL_STATE_EVIDENCE_CONSISTENT`.
 
-## Completion Gate
-
-Mandatory fresh-operator self-check must PASS before `check and push`:
-
-`SELF_CHECK_PASS__FREE_PIT_INDUSTRY_RECONSTRUCTION_EVIDENCE_CONSISTENT`
-
-Allowed final states:
-
-- `JOB_1_MONSTER50_FREE_PIT_INDUSTRY_SOURCE_RECONSTRUCTED__AWAITING_CENTRAL_REVERIFICATION`
-- `JOB_1_MONSTER50_FREE_PIT_INDUSTRY_SOURCE_PARTIAL__USER_DECISION_REQUIRED`
-- `JOB_1_MONSTER50_FREE_PIT_INDUSTRY_SOURCE_FAILED__USER_DECISION_REQUIRED`
-
-Stop after `check and push`. Central verification is required before any model work resumes.
+Run One read only. 2017-2025 only. 2026 sealed. No Job 2.
