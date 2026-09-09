@@ -1,47 +1,45 @@
 # Codex Job State
 
-Status: `JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+Status: READY
 
 ## Task
 
-`JOB_1_FINAL_PARAMETER_HANDOFF_COMPLETION_20260909`
+`JOB_1_FINAL_COMPLETION_EXECUTION_20260909`
 
 ## Target
 
 - repository: `WCDAI-0319/002_TW_Stock`
 - branch: `main`
 
-## Completed Step
+## Current Step
 
-Final pre-Job-1 parameter-handoff closure completed. The required fresh-operator self-check is PASS in:
+Final Job 1 execution and closure gate.
 
-`RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECK_20260909.md`
+Read and execute:
 
-Completed deliverables:
+`RESULTS/JOB_1_FINAL_COMPLETION_EXECUTION_CONTRACT_20260909.md`
 
-1. TW-G P1-P7 has 69 individual sensor records plus complete control-layer rules.
-2. Crash/M10 D5->D7 formulas, thresholds, permission mapping, RCR and D68 C4 are explicit.
-3. D79 M input, precedence, bucket scores and proportional allocation are explicit; `I=1.00` and G separation remain explicit.
-4. Monster50 and Rapid20 parameter/reference closure was re-confirmed without redesign.
-5. Dependency manifest and model-detail verification are reconciled.
+Mandatory sequence:
 
-Remaining source/PIT blockers are recorded fail-closed in the deliverables; they do not reopen the completed parameter-handoff task.
+1. Job 1 preflight / authority reconciliation.
+2. Monster50 final closure.
+3. Rapid20 final closure.
+4. Integrated Job 1 conclusion package.
+5. Fresh-operator self-check.
+6. `check and push`, then stop.
 
-## Required Deliverables
-
-- `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
-- `DATA/Download/Run1_Final_Handoff_20260909/JOB1_DATA_DEPENDENCY_MANIFEST.md`
-- `RESULTS/JOB_1_MODEL_DETAIL_HANDOFF_VERIFICATION_20260909.md`
-- `RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECK_20260909.md`
+Monster50 dated-industry requirement is fail-closed. No static/current backfill and no autonomous industry-free challenger.
 
 ## Completion Gate
 
-Success only:
+Evidence-supported final state must be exactly one of:
 
-`JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
+- `JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE__AWAITING_USER_DECISION`
+- `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
+- `JOB_1_VALIDATION_FAILED__AWAITING_USER_DECISION`
 
-Failure:
+Self-check must pass before `check and push`:
 
-`JOB_1_FINAL_PARAMETER_HANDOFF_FAILED__CENTRAL_DECISION_REQUIRED`
+`SELF_CHECK_PASS__JOB1_FINAL_STATE_EVIDENCE_CONSISTENT`
 
-Run One read only. No broad rescan. 2017-2025 only. 2026 sealed. No research/backtest/optimization/Stage A/B/C/Job 2.
+Run One read only. 2017-2025 only. 2026 sealed. No Job 2.
