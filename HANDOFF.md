@@ -2,35 +2,20 @@
 
 ## Latest Checkpoint
 
-Status: JOB_1_MONSTER50_FRESH_GENERATOR_GUARDS_IMPLEMENTED_SOURCE_GATE_BLOCKED
+Status: `MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
 
-## Current Gate
+## Completed Recovery
 
-The false-blocker repair, D31/D36 formula/source ownership review, Monster50 research-label contract, and fresh-generator guard modules are complete. D20 Type1/taxonomy/multiplier lineage is legacy-only; monthly revenue is optional radar/research and blocked from Entry filters. No formal core was generated.
+- Run One remained read only.
+- D21b through D36 were traced; the exact D31 Strong/Weak clauses and three Monster50 D36 exclusions are documented in `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`.
+- `CODE/monster50/incumbent_reconstruction.py` reproduces the archival D31/D36 layer, rejects future outcomes and 2026 rows, and marks all output non-deployable.
+- An archived D24 replay reproduces D36's 59 post-exclusion Monster50 entries across 26 active months.
+- Nested legacy 2017-2025 OHLCV packages were inventory-checked and hashed without copying or mutating Run One. They are `PENDING_PROVENANCE`.
 
-## Recovery Instructions
+## Decision
 
-Continue from the current source-materialization gate:
+Do not promote D31/D36: D23/D30 selected pools and thresholds with future hit/return outcomes. Do not promote the Run Two generator: it has no PIT-certified 2017-2025 source stream or predeclared challenger rule. No Exit replay, formal scanner, core freeze, or Job 2 has started.
 
-1. Read `MODEL/Monster50/MONSTER50_RESEARCH_LABEL_CONTRACT.md` and `RESULTS/JOB_1_MONSTER50_SOURCE_AND_GENERATOR_PLAN.md`.
-2. Materialize and certify actual official source batches through `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md`.
-3. Feed only certified sources to the fresh generator and run progressive 2017-2025 validation.
-4. Do not start a formal scanner or Job 2 until the source gate is satisfied.
+## User Review Required
 
-Completed local steps:
-
-- Governance skeleton created.
-- Mission migrated into active authority files.
-- Initial files classified and archived under `DATA/Initials/`.
-- Local root boundaries recorded: `RUN_TWO_ROOT = TW_Stock` with write access, `RUN_ONE_EVIDENCE_ROOT = 飆股` read-only.
-- Migration and fit audits recorded in `CENTRAL/BOOTSTRAP_AUDIT.md`.
-- GitHub repository verified by user-provided screenshot: `WCDAI-0319/002_TW_Stock`, private, `main`, commit `f968fde`.
-- Genesis Backup created at `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`.
-- User-gate checkpoint pushed: commit `5808b4f`.
-- Bootstrap approved and Job 0 started on 2026-09-09.
-- Job 0 conclusion package pushed at commit `73e312e`.
-- User applied Job 0 decision via `CENTRAL/CODEX_INPUT.md`: Monster50-first primary, Rapid20 challenger, TW-G after Job 1 core freeze and before Job 2, first four local skills imported only.
-
-Current blocker:
-
-- Current direct sources are not yet certified. The fresh generator exists only as guarded source code and cannot close the gate by itself.
+The next valid direction is to provide or authorize a certified source route for OHLCV/0050, corporate actions, and dated industry membership, then approve a fixed challenger rule for a proper comparison. The current final state is recorded in `RESULTS/JOB_1_MONSTER50_CONCLUSION_PACKAGE.md`.

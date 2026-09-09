@@ -1,18 +1,18 @@
 # Current Status
 
-Status: JOB_1_MONSTER50_FRESH_GENERATOR_GUARDS_IMPLEMENTED_SOURCE_GATE_BLOCKED
+Status: MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 direct dependency repair, formula/source ownership review, source acquisition planning, and fresh-generator leakage guards are complete.
+Job 1 Monster50 incumbent recovery and convergence are complete. The work is stopped for user review before a core freeze or Job 2.
 
 ## Active Task
 
-The manifest-driven current gate blocks four direct rebuilt-generation dependencies. D20 Type1/taxonomy/multiplier lineage is legacy-only; monthly revenue is optional radar/research because D31 blocks it from Entry filters.
+The D31/D36 incumbent is fully recovered as an executable archival diagnostic. D23/D30 used future outcomes to select its pools and thresholds, so the incumbent is non-deployable. D20 Type1/taxonomy/multiplier remains legacy-only; monthly revenue remains optional radar/research.
 
 ## Current Blocker
 
-The user authorized a fresh Monster50 rebuild. The label contract, label builder, decision-time feature snapshot, fixed-rule candidate generator, and source-provenance validator now exist with guard tests. Formal source acquisition, a live model implementation, formal scanner output, and Job 2 remain blocked until actual source material is certified.
+No candidate may be selected. The recovered incumbent is semantically leaky, while the fresh Run Two challenger has no PIT-certified 2017-2025 source stream or approved fixed rule. Formal source acquisition, a live model implementation, formal scanner output, Exit replay, and Job 2 remain blocked.
 
 ## GitHub Verification
 
@@ -39,7 +39,7 @@ User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject 
 
 ## Current Monster50 Gate
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the only active prerequisite authority. The gate remains blocked on raw market/0050 provenance, dated industry membership, corporate-action price convention, and a fresh D31/D36 generator with actual certified sources. `monthly_revenue_asof` is optional radar/research and is prohibited from current Entry filters.
+`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the active prerequisite authority. The gate remains blocked on outcome-safe Select/Entry semantics, raw market/0050 provenance, dated industry membership, corporate-action price convention, and a fresh source-generated rule with actual certified sources. `monthly_revenue_asof` is optional radar/research and is prohibited from current Entry filters.
 
 ## First Mainline State After Bootstrap Approval
 

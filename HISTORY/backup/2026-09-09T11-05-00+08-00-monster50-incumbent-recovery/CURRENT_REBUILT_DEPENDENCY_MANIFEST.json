@@ -1,0 +1,128 @@
+{
+  "manifest_id": "MONSTER50-CURRENT-REBUILT-DEPENDENCIES-V1",
+  "version": "1.1.0",
+  "generation": "D31_D36_D42_D43_D44_D69_D72",
+  "purpose": "Direct dependency contract for the current rebuilt Monster50 generation.",
+  "dependencies": [
+    {
+      "id": "raw_market_and_benchmark",
+      "owner": "D31/D36 Select/Entry",
+      "input_fields": ["date", "code", "open", "high", "low", "close", "volume", "0050 close"],
+      "source_requirement": "Versioned raw OHLCV and 0050 source with decision-time availability.",
+      "pit_requirement": "PIT_CERTIFIED",
+      "role": "upstream",
+      "classification": "CURRENT_REQUIRED",
+      "gate_required": true,
+      "accepted_statuses": ["PIT_CERTIFIED"],
+      "provenance": "Run One monster50_entry_rebuild.py build_market_features; Run One MONSTER50-CURRENT-REBUILT-CORE.yaml."
+    },
+    {
+      "id": "dated_industry_membership",
+      "owner": "D31/D36 Select/Entry",
+      "input_fields": ["industry membership valid on decision date", "industry_ret20", "industry_rs20", "stock_vs_ind20"],
+      "source_requirement": "Dated industry membership sufficient to compute current technical industry features; no static backfill.",
+      "pit_requirement": "PIT_CERTIFIED",
+      "role": "upstream",
+      "classification": "CURRENT_REQUIRED",
+      "gate_required": true,
+      "accepted_statuses": ["PIT_CERTIFIED"],
+      "provenance": "Run One monster50_entry_rebuild.py build_market_features; Run Two DATA/DATA_CATALOG.md."
+    },
+    {
+      "id": "monthly_revenue_asof",
+      "owner": "D31/D36 Select/Entry",
+      "input_fields": ["code", "revenue_month", "available_at", "legacy_fundamental_signal", "candidate_fundamental_raw_score"],
+      "source_requirement": "Company monthly revenue values with publication/vintage availability for as-of joining.",
+      "pit_requirement": "PIT_CERTIFIED",
+      "role": "upstream radar/research",
+      "classification": "CURRENT_OPTIONAL",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One monster50_entry_rebuild.py join_revenue_asof; D31 blocks fundamental radar columns from Entry filters."
+    },
+    {
+      "id": "corporate_action_price_convention",
+      "owner": "D31/D36 Select/Entry",
+      "input_fields": ["corporate-action truth", "adjusted-price convention"],
+      "source_requirement": "Price convention supporting return, volatility, and drawdown features without untracked corporate-action distortion.",
+      "pit_requirement": "PIT_CERTIFIED",
+      "role": "upstream",
+      "classification": "CURRENT_REQUIRED",
+      "gate_required": true,
+      "accepted_statuses": ["PIT_CERTIFIED"],
+      "provenance": "Run One D93 Monster50 closure; Run Two DATA/DATA_CATALOG.md."
+    },
+    {
+      "id": "fresh_select_entry_generator",
+      "owner": "D31/D36 Select/Entry",
+      "input_fields": ["transparent D31/D36 formula", "decision-time candidate stream", "entry-tier generation"],
+      "source_requirement": "Fresh source-generated implementation with formula selection independent of future labels; D31 diagnostic rows, D30 seeded thresholds, and accepted-path tables cannot satisfy it.",
+      "pit_requirement": "RESOLVED",
+      "role": "upstream",
+      "classification": "CURRENT_REQUIRED",
+      "gate_required": true,
+      "accepted_statuses": ["RESOLVED"],
+      "provenance": "Run One MONSTER50-CURRENT-REBUILT-CORE.yaml; D93 Monster50 closure; D31 deployable_entry_rule=false; JOB_1_D31_D36_FORMULA_SOURCE_OWNERSHIP.md."
+    },
+    {
+      "id": "d42_d43_observed_hold_exit_state",
+      "owner": "D42/D43 Hold/Profit Exit",
+      "input_fields": ["open position state", "observed price path since entry", "entry tier", "exit warning state"],
+      "source_requirement": "Decision-time position and observed-to-date price state.",
+      "pit_requirement": "decision-time only",
+      "role": "downstream",
+      "classification": "CURRENT_OPTIONAL",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One MONSTER50-CURRENT-REBUILT-CORE.yaml; Profit_V0.0.1.md."
+    },
+    {
+      "id": "d44_observed_failure_state",
+      "owner": "D44 Early-Failure Exit",
+      "input_fields": ["days since entry", "observed-to-date MFE", "observed-to-date drawdown"],
+      "source_requirement": "Decision-time position state and observed price path only.",
+      "pit_requirement": "decision-time only",
+      "role": "downstream",
+      "classification": "CURRENT_OPTIONAL",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One MONSTER50-CURRENT-REBUILT-CORE.yaml; Exit_V0.0.1.md."
+    },
+    {
+      "id": "d69_prior_entry_memory",
+      "owner": "D69 Repeat-Loss Permission",
+      "input_fields": ["prior same-code/lane/tier entries", "10-day count", "prior realized losses available at decision time"],
+      "source_requirement": "Stateful decision-time trade-memory ledger, not a replay column.",
+      "pit_requirement": "UNRESOLVED",
+      "role": "downstream overlay",
+      "classification": "UNRESOLVED",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One REPEATED_LOSS_LOOP_D69.md; FORMULA_TRANSPARENCY_REPAIR_PLAN_D93_1.md."
+    },
+    {
+      "id": "d72_company_memory",
+      "owner": "D72 Weak-Only Company-Memory Exit",
+      "input_fields": ["weak/addon tier", "prior same-company pressure", "observed exit state"],
+      "source_requirement": "Stateful decision-time company-memory ledger and observed price state.",
+      "pit_requirement": "UNRESOLVED",
+      "role": "downstream overlay",
+      "classification": "UNRESOLVED",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One COMPANY_LOSS_MEMORY_EXIT_D72.md; FORMULA_TRANSPARENCY_REPAIR_PLAN_D93_1.md."
+    },
+    {
+      "id": "d20_type1_taxonomy_multiplier",
+      "owner": "D20 historical lineage",
+      "input_fields": ["Type1 taxonomy", "semiconductor split", "industry multiplier ledger", "static taxonomy"],
+      "source_requirement": "Preserve as historical evidence only.",
+      "pit_requirement": "not applicable to current gate",
+      "role": "legacy",
+      "classification": "LEGACY_ONLY",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One Monster50_V0.0.1.md and CURRENT_STACK.yaml explicitly supersede D20 for current rebuilt core."
+    }
+  ]
+}
