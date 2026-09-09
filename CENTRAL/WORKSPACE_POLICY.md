@@ -56,6 +56,10 @@ Formal local roots:
 
 Do not mutate Run One.
 
+## Data Download Ingress
+
+`DATA/Download` is temporary local ingress/staging. New files there must not be committed. Formal downstream use must reference the canonical `DATA` location produced when the input is materialized; existing tracked Download paths are preserved and are not migrated by this rule.
+
 ## Research Autonomy
 
 Strategy-content research is autonomous within constraints. Agents may propose hypotheses, formulas, module challengers, interaction tests, and repair strategies.
