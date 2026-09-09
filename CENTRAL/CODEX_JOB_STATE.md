@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: READY
+Status: HOLD_FOR_RUN1_EVOLUTION_AUDIT
 
 ## Task
 
@@ -13,14 +13,10 @@ Status: READY
 
 ## Current Step
 
-Resume Job 1 from the latest final-tradeoff state. Preserve Monster50 original-definition-first and recover the required dated-industry source if possible. Do not reject Rapid20 from the weak base proxy; recover the later Run One addon lineage for bad-trade discrimination, tighter early NG/pool/ignition logic, faster failure exits, and fuller winner capture, then rebuild and validate those ideas outcome-safely before making the final Rapid20 decision.
+Pause Codex execution. Assistant is performing a Run One late-stage evolution audit first to avoid token waste and prevent stale-generation or omitted-addon errors. Do not resume Job 1 until the audit report is attached to the active authority.
 
 ## Completion Gate
 
-Finish in exactly one of:
-
-- `JOB_1_CORE_TRADE_MODEL_READY_FOR_USER_FREEZE`
-- `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
-- `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+Audit must classify active Run One lineages into CURRENT / LATE_ACCEPTED_ADDON / SUPERSEDED / DIAGNOSTIC_ONLY / UNRESOLVED before further model execution.
 
 No Job 2. Run One read only. No 2026 outcomes.
