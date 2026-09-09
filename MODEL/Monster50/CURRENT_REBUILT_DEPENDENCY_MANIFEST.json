@@ -1,6 +1,6 @@
 {
   "manifest_id": "MONSTER50-CURRENT-REBUILT-DEPENDENCIES-V1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "generation": "D31_D36_D42_D43_D44_D69_D72",
   "purpose": "Direct dependency contract for the current rebuilt Monster50 generation.",
   "dependencies": [
@@ -63,6 +63,18 @@
       "gate_required": true,
       "accepted_statuses": ["RESOLVED"],
       "provenance": "Run One MONSTER50-CURRENT-REBUILT-CORE.yaml; D93 Monster50 closure; D31 deployable_entry_rule=false; JOB_1_D31_D36_FORMULA_SOURCE_OWNERSHIP.md."
+    },
+    {
+      "id": "recovered_d31_d36_incumbent",
+      "owner": "D31/D36 Select/Entry",
+      "input_fields": ["D23 candidate identity", "industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20"],
+      "source_requirement": "Archival reconstruction only. D23/D30 outcome-selected pool and threshold selection must not be promoted into live Select/Entry.",
+      "pit_requirement": "PIT_UNSAFE_DIAGNOSTIC_ONLY",
+      "role": "diagnostic incumbent",
+      "classification": "RECOVERED_DIAGNOSTIC_ONLY",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md; RESULTS/JOB_1_MONSTER50_INCUMBENT_RECOVERY.md; CODE/monster50/incumbent_reconstruction.py."
     },
     {
       "id": "d42_d43_observed_hold_exit_state",

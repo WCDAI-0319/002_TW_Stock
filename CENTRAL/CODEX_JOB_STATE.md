@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: READY
+Status: MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION
 
 ## Task
 
@@ -13,7 +13,7 @@ Status: READY
 
 ## Current Step
 
-Converge Monster50 to a concrete Job 1 result. Recover and reconstruct the current D31/D36 incumbent first, including the D21b -> D23 -> D30 -> D31 -> D36 lineage, source chain, formulas, thresholds, strong/weak structure, and PIT status. Only use a fresh Run Two generator as challenger/fallback if the incumbent cannot be validly recovered or if a challenger proves a clear robust win.
+Stop for user review. The D21b -> D23 -> D30 -> D31 -> D36 lineage, formulas, D36 exclusions, and legacy OHLCV source shape were recovered. The D31/D36 incumbent is executable only as a diagnostic because D23/D30 selected it with future outcomes. The fresh Run Two generator cannot be compared until a certified source stream and a predeclared challenger rule exist.
 
 ## Priority Reminder
 
@@ -33,4 +33,4 @@ End in exactly one of:
 - `MONSTER50_TRADEOFF_AWAITING_USER_DECISION`
 - `MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
 
-Update the Monster50 conclusion package and active authority, checkpoint/push if required, then STOP for user review before core freeze / Job 2.
+Conclusion package and active authority are updated. Checkpoint/push, then STOP for user review before core freeze / Job 2.
