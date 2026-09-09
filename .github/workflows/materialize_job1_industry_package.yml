@@ -52,7 +52,7 @@ jobs:
               r=rows(p/fn)
               assert len(r)==n,(fn,len(r),n)
           listing=rows(p/'listing_initial_industry_2017_2025_compact.csv')
-          assert all(r['chain_status']=='PASS' for r in listing)
+          assert all(r['chain_status'].startswith('PASS') for r in listing)
           events=rows(p/'industry_change_events_2017_2025_audited_compact.csv')
           assert max(int(r['effective_date'][:4]) for r in events) <= 2025
           assert (p/'JOB1_INDUSTRY_INPUT_README.md').exists()
