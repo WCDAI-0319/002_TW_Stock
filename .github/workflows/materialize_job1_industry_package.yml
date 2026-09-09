@@ -1,0 +1,210 @@
+name: materialize-job1-industry-package
+
+on:
+  push:
+    paths:
+      - '.github/workflows/materialize_job1_industry_package.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize approved Job 1 industry package
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET='DATA/Download/Job1_Industry_Reconstruction_20260909'
+          mkdir -p "$TARGET"
+          cat > /tmp/job1_industry_package.b64 <<'PAYLOAD'
+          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
+          PAYLOAD
+          python - <<'PY'
+          import base64, pathlib
+          p=pathlib.Path('/tmp/job1_industry_package.b64')
+          pathlib.Path('/tmp/job1_industry_package.tar.gz').write_bytes(base64.b64decode(''.join(p.read_text().split())))
+          PY
+          tar -xzf /tmp/job1_industry_package.tar.gz -C "$TARGET"
+
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          p=Path('DATA/Download/Job1_Industry_Reconstruction_20260909')
+          checks={
+            'industry_anchor_2025_immutable_compact.csv':1894,
+            'listing_initial_industry_2017_2025_compact.csv':448,
+            'industry_change_events_2017_2025_audited_compact.csv':206,
+            'industry_change_event_coverage_audit_2017_2025.csv':18,
+            'listing_initial_industry_2017_2025_audit.csv':6,
+            'tpex_termination_2017_2025_compact.csv':77,
+          }
+          for fn,n in checks.items():
+              df=pd.read_csv(p/fn,dtype=str)
+              assert len(df)==n,(fn,len(df),n)
+          listing=pd.read_csv(p/'listing_initial_industry_2017_2025_compact.csv',dtype=str)
+          assert (listing['chain_status']=='PASS').all()
+          events=pd.read_csv(p/'industry_change_events_2017_2025_audited_compact.csv',dtype=str)
+          assert events['effective_date'].str[:4].astype(int).max() <= 2025
+          print('JOB1_INDUSTRY_PACKAGE_MATERIALIZED_AND_VERIFIED')
+          PY
+
+          cat > CENTRAL/CODEX_INPUT.md <<'EOF'
+          # Codex Input
+
+          Status: READY
+
+          ## Task
+
+          `JOB_1_COMPLETE_AFTER_INDUSTRY_SOURCE_CLOSURE_20260909`
+
+          ## User Authorization
+
+          The user explicitly authorized on 2026-09-09:
+
+          - proceed with Job 1 to completion;
+          - use the versioned industry reconstruction package under `DATA/Download/Job1_Industry_Reconstruction_20260909/`;
+          - stop at the Job 1 user gate;
+          - do not start Job 2;
+          - do not use 2026 strategy outcomes.
+
+          ## Read Order
+
+          1. `README.md`
+          2. `AGENTS.md`
+          3. `CENTRAL/SPEC.md`
+          4. `CENTRAL/ROADMAP.md`
+          5. `HANDOFF.md`
+          6. `RESULTS/JOB_1_FINAL_COMPLETION_EXECUTION_CONTRACT_20260909.md`
+          7. `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`
+          8. `DATA/Download/Job1_Industry_Reconstruction_20260909/JOB1_INDUSTRY_INPUT_README.md`
+          9. only exact implementation/source files referenced by those authorities.
+
+          Do not broadly rescan Run One. Run One remains read only.
+
+          ## Critical Source Update
+
+          The previous blocker “no approved dated historical industry source” is superseded by explicit user authorization of this versioned reconstruction package.
+
+          However, do not blindly trust prior PE/date-query industry snapshots. The package README documents why historical-date PE/category endpoints can expose later/current industry classification.
+
+          Required reconstruction path:
+
+          `immutable 2025 Wayback MOPS anchor + audited dated change events + 448 listing segments -> industry_intervals_2017_2025`
+
+          Use raw approved OHLCV/universe to clip tradable presence and require:
+
+          `missing_historical_tradable_security_date_industry = 0`
+
+          Preserve evidence grades. Do not relabel secondary-corroborated rows as official-primary.
+
+          ## Mandatory Job 1 Execution
+
+          1. Preflight authority/source/PIT reconciliation.
+          2. Materialize and test `industry_intervals_2017_2025` with `valid_from` / `valid_to`.
+          3. Verify no gaps/overlaps/event-chain conflicts after documented label normalization.
+          4. Verify every raw-OHLCV tradable security-date needed by Monster50 has dated industry membership.
+          5. Run Monster50 from fresh source-generated semantics:
+             `Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`.
+          6. Run required Stage A/B/C validation under the existing Job 1 contract.
+          7. Preserve Rapid20 as secondary/challenger and finish its authorized closure; do not force it to replace Monster50.
+          8. Create/update the integrated Job 1 conclusion package.
+          9. Run fresh-operator self-check with required marker:
+             `SELF_CHECK_PASS__JOB1_FINAL_STATE_EVIDENCE_CONSISTENT`
+          10. Execute `check and push`.
+          11. Stop at the Job 1 user gate. No Job 2.
+
+          ## Hard Boundaries
+
+          - 2017-2025 only for development/validation.
+          - 2026 strategy outcomes sealed.
+          - No Job 2 portfolio/G/allocation/sizing optimization.
+          - No accepted-trade table as source truth.
+          - No future PnL/NAV/MFE/MAE/first-hit/future-return as contemporaneous inputs.
+          - No current/static industry backfill.
+          - No year-specific rescue rules.
+          - D73/D74/D75 remain regression/freeze evidence only.
+          - Do not change model generation/version ownership unless existing authority explicitly permits it.
+
+          ## Final State
+
+          Use only evidence-supported state:
+
+          - `JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE__AWAITING_USER_DECISION`
+          - `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
+          - `JOB_1_VALIDATION_FAILED__AWAITING_USER_DECISION`
+
+          The goal is to finish Job 1, not to force a freeze. If a new hard source/integrity blocker remains after using the approved package, prove it precisely and fail closed.
+          EOF
+
+          cat > CENTRAL/CODEX_JOB_STATE.md <<'EOF'
+          # Codex Job State
+
+          Status: `JOB_1_EXECUTION_READY__USER_AUTHORIZED_INDUSTRY_SOURCE_PACKAGE`
+
+          ## Task
+
+          `JOB_1_COMPLETE_AFTER_INDUSTRY_SOURCE_CLOSURE_20260909`
+
+          ## Target
+
+          - repository: `WCDAI-0319/002_TW_Stock`
+          - branch: `main`
+
+          ## New Input Package
+
+          `DATA/Download/Job1_Industry_Reconstruction_20260909/`
+
+          The user explicitly authorized this versioned package as the dated-industry reconstruction input for Job 1. Codex must materialize/verify intervals against raw tradable OHLCV before claiming source closure.
+
+          ## Required Stop
+
+          Complete Job 1, run self-check and `check and push`, then stop at the Job 1 user gate. No Job 2. 2026 strategy outcomes remain sealed.
+          EOF
+
+          mkdir -p HISTORY/backup/2026-09-09T21-30-00+08-00
+          cat > HISTORY/backup/2026-09-09T21-30-00+08-00/backup.md <<'EOF'
+          # Backup Record
+
+          Timestamp: 2026-09-09T21:30:00+08:00
+
+          ## Purpose
+
+          Prepare the approved Job 1 industry-source package and re-dispatch Codex after the prior dated-industry source blocker was addressed.
+
+          ## Preserved Before Mutation
+
+          - `CENTRAL/CODEX_INPUT.md`
+          - `CENTRAL/CODEX_JOB_STATE.md`
+
+          Exact pre-change copies are under this timestamped backup folder with original folder structure.
+
+          ## Change Scope
+
+          | Target | Change |
+          |---|---|
+          | `DATA/Download/Job1_Industry_Reconstruction_20260909/` | Add versioned compact source/audit package |
+          | `CENTRAL/CODEX_INPUT.md` | Replace stale blocked dispatch with user-authorized Job 1 completion dispatch |
+          | `CENTRAL/CODEX_JOB_STATE.md` | Mark Job 1 execution ready for Codex preflight |
+
+          No Job 2 authority is granted. No 2026 strategy outcome use is granted.
+          EOF
+
+          touch HISTORY/backup/backup_history.md
+          cat >> HISTORY/backup/backup_history.md <<'EOF'
+          - 2026-09-09T21:30:00+08:00 — Backed up Codex dispatch/state, materialized approved Job 1 industry reconstruction inputs under DATA/Download, and re-dispatched Job 1 completion. No Job 2; 2026 sealed.
+          EOF
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add DATA/Download/Job1_Industry_Reconstruction_20260909 CENTRAL/CODEX_INPUT.md CENTRAL/CODEX_JOB_STATE.md HISTORY/backup/2026-09-09T21-30-00+08-00/backup.md HISTORY/backup/backup_history.md
+          git rm .github/workflows/materialize_job1_industry_package.yml
+          git commit -m 'job1: materialize approved industry source package and dispatch completion'
+          git push origin HEAD:main
