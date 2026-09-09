@@ -4,105 +4,79 @@ Status: READY
 
 ## Task
 
-`JOB_1_CLEAN_BASELINE_TARGETED_CONVERGENCE_20260909`
+`JOB_1_RUN1_FINAL_MODEL_HANDOFF_ACCEPTANCE_20260909`
 
-## Mandatory Read First
+## Purpose
 
-Read only these authority documents before any new research:
+Before any further Run Two research, first ingest and reconcile the completed Run One final-component audit. This job is **authority transfer only**.
 
-1. `RESULTS/JOB_1_CLEAN_BASELINE_20260909.md`
+Do not expand Monster50, Rapid20, G, M, I, Crash/M10, sizing, benchmark, sources, features, parameters, or backtests in this step.
+
+## Mandatory Read Order
+
+1. `RESULTS/RUN1_FINAL_MODEL_HANDOFF_20260909.md`
 2. `RESULTS/RUN1_FINAL_COMPONENT_AUTHORITY_MAP_20260909.md`
 3. `RESULTS/RUN1_FINAL_AUTHORITY_RESOLUTION_DETAIL_20260909.md`
-4. `CENTRAL/CURRENT_STATUS.md`
+4. `RESULTS/JOB_1_CLEAN_BASELINE_20260909.md`
+5. `CENTRAL/CURRENT_STATUS.md`
 
-Do not rescan Run One broadly unless one of these documents points to a specific unresolved source or policy artifact.
+Do not broadly rescan Run One unless one of these authority files explicitly points to a contradiction that cannot otherwise be resolved.
 
-## Objective
+## Required Acceptance Work
 
-Finish Job 1 from the clean reconciled baseline without reopening superseded/intermediate Run One branches.
+Reconcile Run Two authority/status so Codex explicitly understands the recovered Run One end-state by component:
 
-### Priority A — Monster50 original-definition-first
+### Monster50
+- primary Select/Entry: `D31/D36`
+- checkpoint: `D47`
+- early/failure exit: `D44`
+- hold/profit/exit: `D42/D43`, strong prior `D42-HOLD30-EXITWARN`
+- repeated-loss overlay: `D69-M50-LOSS-LOOP-WEAK-CAP3-ADDON-CAP2-10D`
+- company-memory exit: `D72-C6-WEAK-ONLY-REPEAT-D3-GUARDED`
+- retained comparison alternatives: `D50-QUALITY`, `D50-BALANCED`
+- D20 Type1/taxonomy/multiplier: legacy/superseded, not current authority
+- unresolved source prerequisite: dated historical industry inputs for original D31/D36 semantics
 
-- Preserve D47 / D31-D36 as primary.
-- Preserve D50-QUALITY / D50-BALANCED only as coverage alternatives.
-- Preserve D44 + D42/D43 + D69 + D72 downstream behavior.
-- The current true blocker is dated historical industry information required by D31-style inputs such as `industry_rs20` and `stock_vs_ind20`.
-- Make a focused source-recovery/reconstruction attempt for dated industry history using existing Run Two material, Run One read-only evidence, official/versioned public data, or reproducible historical interval reconstruction.
-- Never static-backfill present-day classifications.
-- If the exact original source remains genuinely unavailable after focused attempts, report the exact missing field/date range/source attempts and prepare—but do not silently promote—an industry-free challenger contract.
+### Rapid20
+- generator: `RAPID20-D93-8-GENERATED-SCANNER`
+- Select/Entry: `D32/D36`
+- Profit/Exit family: D46 Fast / Max / Balanced
+- D58 proof-fast and D62 no-follow-through: late accepted repair evidence, not direct current source truth; unconditional next-open Run Two rebuilds already failed incremental selection
+- D56: sensitivity only
+- D63/D64: historical/regression evidence only
+- current Run Two research candidate: `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1 + D46-MAX-T40-20BD`, research-only and not frozen
 
-### Priority B — Rapid20 targeted continuation, not baseline rejection
+### Crash / M10
+- generator concept: D5/D7 state engine
+- policy strong prior: `D68-C4-RED-PLUS-BROAD-STRESS-WEAK`
+- D76 hard blocks rejected for promotion
 
-Current research candidate:
+### G
+- formal direction: TW-G new mainline
+- old G/GMI schedules: historical/diagnostic only
 
-`R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1 + D46-MAX-T40-20BD`
+### M
+- strong-prior allocation/ranking behavior: D79
 
-Current diagnostic baseline:
-- 9,599 trades
-- avg about +0.97%
-- median about -3.00%
-- PF about 1.13
-- 5/8 positive years
-- source maturity `PIT_PROXY_RESEARCH_ONLY`
+### I
+- current v1: `I = 1.00`
 
-D58 and D62 unconditional next-open reconstructions have already failed incremental selection. Do not spend cycles merely retuning those same unconditional rules.
+### Integrated / downstream
+- D73/D74/D75: regression/freeze evidence, not formal source truth
+- D77/D78: downstream portfolio/sizing/0050 evidence, outside Job 1 component authority
 
-Next valid Rapid20 work is limited to:
+## Output Requirement
 
-1. `EARLY_NG / BAD_TRADE_DISCRIMINATION`
-   - use historical losers as research labels only;
-   - identify decision-time-only characteristics of early failed ignition / bad trades;
-   - build outcome-safe prior-period or walk-forward filters/ignition tightening;
-   - quantify loser reduction versus strong-winner loss and opportunity-count damage.
-2. `WINNER_CAPTURE`
-   - identify decision-time continuation evidence for clear winners;
-   - compare D46 Max / Balanced / continuation challenger behavior;
-   - maximize captured major move while limiting give-back;
-   - do not impose a fixed +20/+30/+50 exit merely because older diagnostics used it.
+Create/update one compact Run Two authority record confirming the accepted per-component map and any remaining unresolved items.
 
-D58/D62 may only return as conditional priors if a new decision-time feature gives them a clean robust owner.
+Update only governance/authority/status files required to make this handoff explicit. Do not create new model candidates or research outputs.
 
-## Validation
+If there is any contradiction with current Run Two authority, document it and resolve according to the newer explicit Run One final handoff unless that would violate a later explicit user decision.
 
-2017-2025 development only. 2026 sealed.
+## Completion State
 
-Stage A:
-- PIT/leakage/source checks
-- sanity + sample checks
+Finish this acceptance-only job as:
 
-Stage B:
-- yearly distribution
-- avg/median
-- winner/loser decomposition
-- tail loss
-- active months/trade count
-- concentration
-- parameter neighborhood
+`RUN1_FINAL_MODEL_HANDOFF_ACCEPTED__READY_FOR_COMPONENT_EXPANSION`
 
-Stage C:
-- walk-forward/prior-period calibration
-- leave-one-year/period-out where applicable
-- no year-specific rescue
-
-## Skip List
-
-Do not reopen by sequence:
-- D20 legacy Monster50 chain
-- D37-D41 intermediate Monster50 profit experiments
-- D45 standalone capital release
-- D55/D59/D76 diagnostic overlays
-- D58/D63 accepted-path mechanics as source truth
-- D65/D73 accepted trades as deployable inputs
-- D77/D78 Job 2 work
-
-## Completion
-
-Continue autonomously until Job 1 ends in exactly one of:
-
-- `JOB_1_CORE_TRADE_MODEL_READY_FOR_USER_FREEZE`
-- `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
-- `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
-
-Do not stop at a micro-checkpoint if remaining work is autonomously solvable.
-
-No Job 2. Run One read only. No 2026 outcomes.
+No Job 2. Run One read only. No 2026 outcomes. No model research in this step.
