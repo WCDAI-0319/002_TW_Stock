@@ -12,12 +12,12 @@ Status: `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
 - An archived D24 replay reproduces D36's 59 post-exclusion Monster50 entries across 26 active months.
 - Nested legacy 2017-2025 OHLCV packages were inventory-checked and hashed without copying or mutating Run One. They are `PENDING_PROVENANCE`.
 - `M50-R2-D31STYLE-V1` provides an unvalidated outcome-safe Monster50 incumbent-style candidate.
-- An official TWSE 2017-01-03 all-market snapshot was materialized as `PIT_AMBER` with raw bytes/hash; it is not a full source certification.
-- Current-definition inheritance is recorded for Monster50 and Rapid20.
+- An official TWSE 2017-01-03 industry seed and 2017-2025 corporate-action event mirror were materialized with provenance; neither certifies Monster50's required industry intervals.
+- Rapid20 D46 Fast/Max/Balanced and D62 D1/D3 follow-through formulas were recovered from Run One. Next-open Run Two replays select Max as the proxy candidate; no D62 overlay passed incrementally.
 
 ## Final Tradeoff
 
-Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selected. Rapid20 has completed a quarantined research proxy plus D46 Fast replay and is rejected. Monster50 requires dated industry intervals for its controlling inputs; the user must supply/authorize that source or an explicit industry-free challenger. No core freeze or Job 2 has started.
+Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selected. Rapid20 is not rejected: its strongest reconstructed proxy is prior-year D32-style plus D46 Max, but it remains non-freezeable due to source status and deeper loss tails. Monster50 requires dated industry intervals for its controlling inputs; the user must supply/authorize that source or an explicit industry-free challenger. No core freeze or Job 2 has started.
 
 ## State Reconciliation
 

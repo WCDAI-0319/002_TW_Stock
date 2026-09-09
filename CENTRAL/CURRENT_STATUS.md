@@ -4,15 +4,15 @@ Status: JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION
 
 ## Current Phase
 
-Job 1 has reached its final user tradeoff. Job 2 remains unauthorized.
+Job 1 has reached its final user tradeoff after the approved Monster50 source recovery and Rapid20 addon reconstruction. Job 2 remains unauthorized.
 
 ## Active Task
 
-Monster50 D31/D36 was recovered as a non-deployable archival diagnostic; `M50-R2-D31STYLE-V1` is an unvalidated outcome-safe incumbent-style rebuild. Rapid20's current D93-8 -> D32/D36 -> D46 lineage is recovered; `R20-R2-D32STYLE-V1` is an unvalidated outcome-safe rebuild, while D56/D58 ownership remains unresolved.
+Monster50 D31/D36 is preserved as the original-definition-first incumbent but cannot be validated without dated industry intervals. Rapid20's D93-8 -> D32/D36 -> D46/D62 lineage is recovered. Its prior-year, quarantined proxy selects D46 Max as a research candidate; D62 fast exits fail incrementally, and D56/D58/D63/D64 remain excluded historical paths.
 
 ## Job 1 Final Tradeoff
 
-Rapid20 completed a quarantined raw-price proxy replay but is rejected: `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-FAST-T30-10BD` produced 9,296 evaluated 2018-2025 trades, average return 0.35%, median return -1.65%, and 55.9% loss rate. It is not freeze-ready.
+Rapid20 is not rejected on the weak Fast baseline. `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` produced 9,599 evaluated 2018-2025 trades, average return 0.97%, median return -3.00%, profit factor 1.13, and 5/8 positive years. It is a research candidate only: its source remains `PIT_PROXY_RESEARCH_ONLY`, the downside is deeper than Fast, and no D62 fast-exit overlay passed incrementally.
 
 Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The available single-day industry seed cannot reconstruct 2017-2025 intervals without static backfill. This input cannot be removed without changing the controlling candidate definition. The user decision is whether to provide/authorize a versioned dated-industry interval source, or authorize a separately specified industry-free Monster50 challenger; neither choice is autonomous.
 
@@ -41,7 +41,7 @@ User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject 
 
 ## Current Monster50 Gate
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` remains the Monster50 prerequisite authority. Monster50 still requires full raw market/0050 provenance, dated industry membership, corporate-action treatment, and validation of the outcome-safe rebuild. Rapid20 requires the same source/PIT confirmation plus outcome-safe D32/D36 replacement before D46 replay. `monthly_revenue_asof` is optional radar/research and is prohibited from current Monster50 Entry filters.
+`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` remains the Monster50 prerequisite authority. Monster50 still requires full raw market/0050 provenance, dated industry membership, corporate-action treatment, and validation of the outcome-safe rebuild. Rapid20 requires source/PIT confirmation before a proxy candidate can be frozen. `monthly_revenue_asof` is optional radar/research and is prohibited from current Monster50 Entry filters.
 
 ## First Mainline State After Bootstrap Approval
 
