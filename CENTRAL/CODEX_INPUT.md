@@ -4,53 +4,65 @@ Status: READY
 
 ## Task
 
-`JOB_1_RUN1_SELF_CONTAINED_OPERATIONAL_SPEC_ACCEPTANCE_20260909`
+`JOB_1_END_TO_END_MASTER_EXECUTION_20260909`
 
-## Purpose
+## Primary Read Order
 
-Before any component expansion, ingest one self-contained Run One model specification so future sessions do not need to rediscover model generations or parameter ownership from scattered Run One artifacts.
+1. `RESULTS/JOB_1_MASTER_EXECUTION_CONTRACT_20260909.md`
+2. `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`
+3. `CENTRAL/CURRENT_STATUS.md`
 
-This is still **handoff/authority transfer only**. No new model research, tuning, backtest, source acquisition, or component expansion.
+The master contract already contains the completed Run One authority decisions, the recovered exact Monster50 `M50D23-0006` weak clause, the remaining Job 1 blocking gaps, the parameter-closure sequence, validation sequence, skip rules, and terminal gates.
 
-## Single Primary Authority
+Do not broadly rescan Run One. Search Run One only for the exact unresolved parameter/source targets named in the master contract.
 
-Read first and treat as the controlling Run One handoff:
+## Mission
 
-`MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`
+Run Job 1 autonomously from parameter/source closure through final core-trade-model convergence.
 
-This file already contains:
-- final component/model ownership;
-- recovered exact formulas/thresholds where available;
-- current vs legacy/regression classification;
-- source/PIT status;
-- explicit unresolved parameter gaps;
-- a fail-closed rule forbidding parameter inference.
+### Mandatory Phase 0 first
 
-Supporting audit files are secondary evidence only and should not be read unless this spec contains a direct contradiction or an explicitly unresolved field that must be verified later.
+Before any new model research or backtest:
 
-## Required Acceptance Work
+1. recover/materialize the exact D36 accepted minimized 8-rule exclusion set;
+2. close the Monster50 dated historical industry source/interval route, or prove it irreducibly unavailable without static backfill;
+3. close/rebuild a PIT-safe Rapid20 prior-year threshold chain for `ret60`, `ret10`, `vol20`, `vol5_20`, `rs20` with training cutoff/provenance;
+4. copy all closed parameters/source statuses into the self-contained Run Two spec/manifests.
 
-1. Confirm every component pointer in Run Two agrees with `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`.
-2. Create/update one compact Run Two authority/status record stating that future work starts from this self-contained spec, not from Run One rediscovery.
-3. Preserve every listed `UNRESOLVED` parameter as unresolved; do not infer or reconstruct it in this acceptance job.
-4. Record that future parameter recovery may search only the exact unresolved field being filled; it may not reopen component generation/model selection.
-5. Do not broaden the job into Monster50/Rapid20/G/M/I/Crash research yet.
+D79 internal M mapping is explicitly deferred to Job 2 and must not consume Job 1 work.
 
-## Mandatory Understanding
+## Frozen component choices
 
-A future operator should be able to open `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml` and immediately know:
-- which model owns each component;
-- the recovered parameters/formulas;
-- what is legacy or regression only;
-- what remains genuinely unknown;
-- what must not be inferred.
+Do not reopen model-generation selection.
 
-The purpose is to prevent another stale-version or scattered-artifact recovery cycle.
+Monster50 = D31/D36 + D44 + D42/D43 + D69 + D72, D47 primary checkpoint; D50-QUALITY/BALANCED only retained alternatives.
 
-## Completion State
+Rapid20 = D93-8 generator + D32/D36 + D46 Fast/Max/Balanced family; D58/D62 are repair evidence only unless a new conditional decision-time owner is robustly proven.
 
-Finish only as:
+Crash/G/M/I remain downstream strong-prior context only; no Job 2.
 
-`RUN1_SELF_CONTAINED_OPERATIONAL_SPEC_ACCEPTED__READY_FOR_TARGETED_PARAMETER_CLOSURE`
+## Continue after Phase 0
 
-No Job 2. Run One read only. No 2026 outcomes. No model expansion in this step.
+If closure makes a lane executable, continue automatically through Stage A/B/C and Job 1 comparison/freeze-candidate work described in the master contract. Do not stop for routine intermediate approval.
+
+If Monster50 original source is genuinely irrecoverable, document the irreducible blocker and explicit challenger tradeoff; do not silently redefine it. Continue all independently solvable Rapid20 work before stopping.
+
+If Rapid20 old yearly thresholds cannot be certified, outcome-safely rebuild prior-period calibration preserving D93-8 feature semantics rather than treating recovered event tables as signal source.
+
+## Required terminal state
+
+Finish only as one of:
+
+- `JOB_1_CORE_TRADE_MODEL_READY_FOR_USER_FREEZE`
+- `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
+- `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+
+No Job 2. Run One read only. 2017-2025 development only. 2026 outcomes sealed.
+
+Final report must include:
+- Phase 0 parameter/source closure result;
+- exact executable Monster50 status/result;
+- exact executable Rapid20 status/result;
+- final comparison/freeze candidate or remaining true tradeoff;
+- all remaining unresolved fields, if any;
+- final commit SHA.
