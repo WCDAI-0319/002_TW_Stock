@@ -1,4 +1,4 @@
-name: materialize-wayback-2025-company-master
+name: materialize-current-company-master
 
 on:
   push:
@@ -15,53 +15,36 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install requests pandas
-      - name: Download immutable Wayback snapshots
+      - name: Download current official company masters
         shell: bash
         run: |
           python - <<'PY'
-          import hashlib, json
+          import json, hashlib
           from pathlib import Path
           import pandas as pd, requests
           out=Path('snapshot_artifact'); out.mkdir(exist_ok=True)
           specs=[
-            ('TWSE','2025-08-16','20250816103409','https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv'),
-            ('TPEX','2025-04-13','20250413214418','https://mopsfin.twse.com.tw/opendata/t187ap03_O.csv'),
+            ('TWSE','https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv'),
+            ('TPEX','https://mopsfin.twse.com.tw/opendata/t187ap03_O.csv'),
           ]
           manifest=[]
-          for market,snap,ts,original in specs:
-              url=f'https://web.archive.org/web/{ts}id_/{original}'
-              r=requests.get(url,timeout=90); r.raise_for_status(); raw=r.content
-              (out/f'{market}_{snap}_company_master_raw.csv').write_bytes(raw)
+          for market,url in specs:
+              r=requests.get(url,timeout=90,headers={'User-Agent':'Mozilla/5.0'}); r.raise_for_status(); raw=r.content
+              (out/f'{market}_current_company_master_raw.csv').write_bytes(raw)
               text=None; enc=None
               for e in ['utf-8-sig','utf-8','big5','cp950']:
                   try: text=raw.decode(e); enc=e; break
                   except Exception: pass
               if text is None: raise ValueError('decode failed '+market)
-              dec=out/f'{market}_{snap}_decoded.csv'; dec.write_text(text,encoding='utf-8')
-              df=pd.read_csv(dec,dtype=str)
-              print(market, len(df), list(df.columns))
-              def pick(*names):
-                  for n in names:
-                      if n in df.columns:return n
-                  raise KeyError(names)
-              c_code=pick('公司代號','公司代碼'); c_name=pick('公司名稱'); c_ind=pick('產業別','產業類別')
-              c_date=next((n for n in ['出表日期','資料日期'] if n in df.columns),None)
-              norm=pd.DataFrame({
-                'market':market,'snapshot_archive_date':snap,
-                'source_report_date':df[c_date] if c_date else '',
-                'code':df[c_code].astype(str).str.strip(),
-                'name':df[c_name].astype(str).str.strip(),
-                'industry_name':df[c_ind].astype(str).str.strip(),
-                'source_original_url':original,'archive_source_url':url,
-                'archive_provider':'Internet Archive Wayback Machine'})
-              norm.to_csv(out/f'{market}_{snap}_industry_snapshot_immutable.csv',index=False,encoding='utf-8-sig')
-              manifest.append({'market':market,'archive_date':snap,'rows':len(norm),'sha256_raw':hashlib.sha256(raw).hexdigest(),'original_url':original,'archive_url':url,'decoded_encoding':enc,'columns':list(df.columns)})
-          (out/'wayback_2025_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
-          print(json.dumps(manifest,ensure_ascii=False,indent=2))
+              p=out/f'{market}_current_company_master_decoded.csv'; p.write_text(text,encoding='utf-8')
+              df=pd.read_csv(p,dtype=str)
+              print(market,len(df),list(df.columns))
+              manifest.append({'market':market,'rows':len(df),'sha256_raw':hashlib.sha256(raw).hexdigest(),'url':url,'encoding':enc,'columns':list(df.columns)})
+          (out/'current_company_master_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
           PY
       - name: Upload snapshot artifact
         uses: actions/upload-artifact@v4
         with:
-          name: wayback-2025-company-master
+          name: current-company-master
           path: snapshot_artifact/
           retention-days: 7
