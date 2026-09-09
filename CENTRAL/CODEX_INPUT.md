@@ -4,62 +4,76 @@ Status: READY
 
 ## Task
 
-`JOB_1_FINAL_PARAMETER_HANDOFF_COMPLETION_20260909`
+`JOB_1_FINAL_COMPLETION_EXECUTION_20260909`
 
 ## Purpose
 
-Close all remaining parameter-handoff gaps before any Job 1 model research resumes.
-
-This is a recovery/specification/verification-only task. Do not perform model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work.
+Complete the remaining **Job 1 - Core Trade Model** work and stop at the Job 1 user gate. Do not force a freeze through unresolved source/PIT blockers.
 
 ## Primary Contract
 
 Read first and execute exactly:
 
-`RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_COMPLETION_CONTRACT_20260909.md`
+`RESULTS/JOB_1_FINAL_COMPLETION_EXECUTION_CONTRACT_20260909.md`
 
-## Mandatory targets
+## Mandatory execution
 
-1. TW-G: full P1-P7 sensor-level operational contract; no grouped placeholders and no runtime instruction to look back into Run One for formulas.
-2. Crash/M10: recover and encode concrete D5 feature formulas and D7 stage/permission thresholds/mappings, with exact reference files and PIT/source status; D68 exact logic must remain explicit.
-3. M allocation: recover exact D79 input/bucket/score/allocation mapping; `candidate_score=M` alone is insufficient.
-4. Re-confirm Monster50, Rapid20 and I remain exact-parameter + reference-file complete; do not redesign them.
-5. Update the implementation dependency manifest only as required by recovered formulas.
-6. After all edits, perform the mandatory independent Codex self-check in the contract BEFORE `check and push`.
+1. Preflight and authority/status reconciliation.
+2. Monster50 final Job 1 closure using the current source-generated objective and recovered priors.
+3. Rapid20 final Job 1 closure using the current D93-8 -> D32/D36 -> D46 authority.
+4. Integrated Job 1 conclusion package.
+5. Mandatory fresh-operator Codex self-check after implementation and before `check and push`.
+6. `check and push`, then stop.
 
-## Self-check is a hard gate
+## Critical Monster50 rule
+
+Monster50 remains the primary/core Job 1 lane. Its current D31 semantics require dated historical industry intervals for `industry_rs20` and `stock_vs_ind20`.
+
+If a valid approved dated-industry source is still unavailable:
+
+- do NOT use current/static industry backfill;
+- do NOT silently create/promote an industry-free challenger;
+- do NOT claim Monster50 freeze-ready;
+- finish the lane/source state fail-closed and surface the user decision.
+
+An industry-free Monster50 challenger requires explicit user authorization and is not authorized by this task.
+
+## Rapid20 rule
+
+Rapid20 is preserved as secondary/challenger. Do not reject it from the weak Fast baseline. Validate only to the degree its source/PIT status permits. Do not promote source-proxy evidence as formal production truth.
+
+## Hard boundaries
+
+- 2017-2025 only.
+- 2026 sealed.
+- Run One read only.
+- No broad Run One rescan.
+- No Job 2 work or optimization.
+- No accepted-trade table as source truth.
+- No future PnL/NAV/MFE/MAE/first-hit/future return as decision inputs.
+- No year-specific rescue rules.
+- D73/D74/D75 remain regression/freeze evidence only.
+
+## Mandatory self-check
 
 Create:
 
-`RESULTS/JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECK_20260909.md`
+`RESULTS/JOB_1_FINAL_COMPLETION_SELF_CHECK_20260909.md`
 
-Codex must re-read the final deliverables as a fresh operator and verify every component/subcomponent. Do not rely on the fact that Codex itself wrote the changes.
+Required pass marker:
 
-Only if self-check status is:
+`SELF_CHECK_PASS__JOB1_FINAL_STATE_EVIDENCE_CONSISTENT`
 
-`SELF_CHECK_PASS__READY_FOR_CHECK_AND_PUSH`
+The self-check must verify source-generated semantics, Monster50 source handling, Rapid20 source status, authority boundaries, 2026 seal, no Job 2 work, KPI support, and that the final freeze/block state matches evidence.
 
-may Codex execute `check and push` and claim success.
+Only after this self-check passes may Codex execute `check and push`.
 
-If TW-G remains grouped, Crash/M10 remains architecture-only, M remains `candidate_score=M` without exact mapping, or any recovered parameter lacks an exact reference, self-check MUST FAIL.
+## Allowed final states
 
-## Independence / authority rules
+- `JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE__AWAITING_USER_DECISION`
+- `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
+- `JOB_1_VALIDATION_FAILED__AWAITING_USER_DECISION`
 
-- Run One is read-only.
-- Do not use rolled-back Central-authored correction commits as implementation authority.
-- Use only the named current Run One/Run Two authority files/code/results in the contract.
-- Do not broadly rescan Run One.
-- Missing exact fields must be `SPEC_GAP` / `SOURCE_MISSING` / `UNRECOVERABLE`; never infer.
-- 2017-2025 only; 2026 sealed.
+Never convert a blocked/failed state into freeze-ready by assumption.
 
-## Success state
-
-Finish only as:
-
-`JOB_1_FINAL_PARAMETER_HANDOFF_SELF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
-
-Failure state:
-
-`JOB_1_FINAL_PARAMETER_HANDOFF_FAILED__CENTRAL_DECISION_REQUIRED`
-
-Stop after `check and push`. No Job 1 research begins in this task.
+Stop after `check and push`. No Job 2.
