@@ -1,10 +1,10 @@
 # Job 1 Core Trade Model Comparison
 
-Status: `FINAL_TRADEOFF__RAPID20_REJECTED__MONSTER50_SOURCE_DECISION_REQUIRED`
+Status: `FINAL_TRADEOFF__MONSTER50_SOURCE_DECISION_REQUIRED__RAPID20_PROXY_CANDIDATE_ONLY`
 
-| Lane | Historical current lineage | Outcome-safe rebuild | Validation result | Selection |
+| Lane | Original-definition result | Outcome-safe reconstruction | Current validation | Selection |
 | --- | --- | --- | --- | --- |
-| Monster50 | D31/D36, outcome-selected | `M50-R2-D31STYLE-V1` | Not run: dated industry intervals are required by deployed inputs and unavailable. | None |
-| Rapid20 | D93-8 -> D32/D36 -> D46, D32 thresholds outcome-selected | `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` + `D46-FAST-T30-10BD` | 9,296 research-proxy trades; average +0.35%, median -1.65%, loss rate 55.9%; rejected. | Rejected |
+| Monster50 | Required dated industry intervals remain unavailable. | `M50-R2-D31STYLE-V1` is preserved but cannot be tested without its controlling inputs. | Blocked before formal Stage A/B/C; no static mapping used. | None |
+| Rapid20 | D46 Fast/Max/Balanced and D62 lineage recovered; D58/D63 composite remains historical-only. | `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` + `D46-MAX-T40-20BD`. | 9,599 2018-2025 research-proxy trades, 0.97% average, -3.00% median, 1.13 PF, 5/8 positive years. D62 next-open overlays fail incrementally. | Research candidate only |
 
-Rapid20 uses a read-only OHLCV proxy and official 60-session corporate-action quarantine, therefore results are diagnostic rather than formal. Monster50 cannot be compared until the user resolves its required dated-industry source versus an explicitly approved industry-free challenger.
+Rapid20 is no longer rejected on the raw Fast baseline. It is not freeze-ready because its OHLCV and threshold source chain is `PIT_PROXY_RESEARCH_ONLY`, and Max improves winner capture at the cost of deeper loss tails. Monster50 remains the primary lane but cannot be validated until its original source gap is resolved.

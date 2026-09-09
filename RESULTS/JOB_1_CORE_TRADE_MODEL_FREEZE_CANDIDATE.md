@@ -2,8 +2,10 @@
 
 Status: `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
 
-No freeze candidate exists on the current GitHub/main state. Rapid20 is rejected by completed research-proxy validation, not merely missing data.
+No model is freeze-ready.
 
-Completed foundations are definition inheritance for both lanes, archival Monster50 incumbent recovery, outcome-safe Monster50 and Rapid20 candidate scaffolds, and a one-day official TWSE source materialization marked `PIT_AMBER`.
+- Monster50: the original D31-style candidate is blocked by the missing dated-industry interval chain. The only permitted next definition change is an explicitly approved industry-free challenger.
+- Rapid20: `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` is the strongest recovered outcome-safe research proxy. It is not a formal model: price provenance remains proxy-only, D46 branch choice is a three-way historical-prior comparison, and its deeper downside requires an execution/source validation route.
+- D62 next-open failure exits, D56 exclusions, D58/D63/D64 composites, and D69/D72 company-memory routes are excluded from freeze because they either failed the incremental proxy test, are outcome-selected, or belong to other historical lanes.
 
-The sole remaining core tradeoff is Monster50: provide/authorize a versioned dated-industry interval source for its controlling D31-style inputs, or explicitly authorize a new industry-free challenger definition. Historical public corporate-action events now support quarantined Rapid20 research replay, but do not certify formal PIT. No Job 2 work is authorized.
+The user decision is whether to provide/authorize a dated-industry source for Monster50 or authorize an industry-free challenger. No Job 2 work is authorized.

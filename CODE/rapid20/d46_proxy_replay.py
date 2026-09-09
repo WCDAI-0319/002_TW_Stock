@@ -1,8 +1,15 @@
-"""Downstream-only D46 Fast replay for quarantined Rapid20 proxy entries."""
+"""Downstream-only D46 profit replays for quarantined Rapid20 proxy entries."""
 
 from __future__ import annotations
 
 import pandas as pd
+
+
+_CANDIDATES = {
+    "D46-FAST-T30-10BD": {"target": 0.30, "max_hold": 10},
+    "D46-MAX-T40-20BD": {"target": 0.40, "max_hold": 20},
+    "D46-BAL-HIT30-TRAIL12-15BD": {"max_hold": 15},
+}
 
 
 def replay_d46_fast(entries: pd.DataFrame, market_rows: pd.DataFrame) -> pd.DataFrame:
@@ -11,6 +18,22 @@ def replay_d46_fast(entries: pd.DataFrame, market_rows: pd.DataFrame) -> pd.Data
     Future prices appear only in the returned evaluation rows.  This routine
     never feeds a result back into entry selection or ranking.
     """
+    return replay_d46_candidate(entries, market_rows, "D46-FAST-T30-10BD")
+
+
+def replay_d46_candidate(
+    entries: pd.DataFrame,
+    market_rows: pd.DataFrame,
+    candidate_id: str,
+) -> pd.DataFrame:
+    """Replay one fixed historical D46 mechanic without selecting by outcome.
+
+    The Balanced branch deliberately executes its D5 failure observation at the
+    following open.  That is stricter than the historical same-close replay and
+    keeps every decision executable after its input was observed.
+    """
+    if candidate_id not in _CANDIDATES:
+        raise ValueError(f"unsupported D46 candidate: {candidate_id}")
     required_entries = {"date", "code", "entry_tier"}
     required_market = {"date", "code", "open", "high", "close"}
     if missing := sorted(required_entries - set(entries.columns)):
@@ -35,22 +58,18 @@ def replay_d46_fast(entries: pd.DataFrame, market_rows: pd.DataFrame) -> pd.Data
         block = by_code.get(code)
         if block is None:
             continue
-        next_rows = block.loc[block["date"].gt(signal_date)].head(10).reset_index(drop=True)
-        if len(next_rows) < 10:
+        max_hold = int(_CANDIDATES[candidate_id]["max_hold"])
+        next_rows = block.loc[block["date"].gt(signal_date)].head(max_hold).reset_index(drop=True)
+        if len(next_rows) < max_hold:
             continue
         entry_price = float(next_rows.loc[0, "open"])
         if entry_price <= 0:
             continue
-        target_price = entry_price * 1.30
-        target_hits = next_rows.index[next_rows["high"].ge(target_price)]
-        if len(target_hits):
-            exit_index = int(target_hits[0])
-            exit_price = target_price
-            exit_reason = "target_30pct"
+        if candidate_id == "D46-BAL-HIT30-TRAIL12-15BD":
+            result = _replay_balanced(next_rows, entry_price)
         else:
-            exit_index = 9
-            exit_price = float(next_rows.loc[exit_index, "close"])
-            exit_reason = "max_hold_10bd"
+            result = _replay_target(next_rows, entry_price, float(_CANDIDATES[candidate_id]["target"]))
+        exit_index, exit_price, exit_reason = result
         output.append(
             {
                 "signal_date": signal_date.date().isoformat(),
@@ -63,7 +82,41 @@ def replay_d46_fast(entries: pd.DataFrame, market_rows: pd.DataFrame) -> pd.Data
                 "holding_bd": exit_index + 1,
                 "realized_return": exit_price / entry_price - 1.0,
                 "exit_reason": exit_reason,
+                "candidate_id": candidate_id,
                 "evaluation_only": True,
             }
         )
     return pd.DataFrame(output)
+
+
+def _replay_target(rows: pd.DataFrame, entry_price: float, target: float) -> tuple[int, float, str]:
+    target_price = entry_price * (1.0 + target)
+    target_hits = rows.index[rows["high"].ge(target_price)]
+    if len(target_hits):
+        return int(target_hits[0]), target_price, f"target_{int(target * 100)}pct"
+    exit_index = len(rows) - 1
+    return exit_index, float(rows.loc[exit_index, "close"]), f"max_hold_{len(rows)}bd"
+
+
+def _replay_balanced(rows: pd.DataFrame, entry_price: float) -> tuple[int, float, str]:
+    """Apply the fixed D46 balanced mechanics with next-open failure release."""
+    first_five = rows.iloc[:5]
+    mfe5 = float(first_five["high"].max()) / entry_price - 1.0
+    mae5 = float(first_five["low"].min()) / entry_price - 1.0
+    return5 = float(first_five.iloc[-1]["close"]) / entry_price - 1.0
+    if mfe5 < 0.10 or mae5 <= -0.10 or return5 < 0:
+        exit_index = 5
+        return exit_index, float(rows.loc[exit_index, "open"]), "day5_failure_next_open"
+
+    activated = False
+    max_high = entry_price
+    for index, row in rows.iterrows():
+        max_high = max(max_high, float(row["high"]))
+        if max_high >= entry_price * 1.30:
+            activated = True
+        if activated:
+            trailing_stop = max_high * 0.88
+            if float(row["low"]) <= trailing_stop:
+                return int(index), trailing_stop, "trail_12pct"
+    exit_index = len(rows) - 1
+    return exit_index, float(rows.loc[exit_index, "close"]), "max_hold_15bd"
