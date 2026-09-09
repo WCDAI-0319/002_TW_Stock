@@ -1,18 +1,18 @@
 # Current Status
 
-Status: JOB_1_CURRENT_MONSTER50_SOURCE_GATE_BLOCKED_AWAITING_USER_DECISION
+Status: JOB_1_CURRENT_MONSTER50_SOURCE_AND_FORMULA_GATE_BLOCKED
 
 ## Current Phase
 
-Job 1 false-blocker repair and current Monster50 dependency reconciliation are complete.
+Job 1 direct dependency repair, D31/D36 formula/source ownership review, and source acquisition planning are complete.
 
 ## Active Task
 
-The manifest-driven current gate blocks only five direct rebuilt-generation dependencies. D20 Type1/taxonomy/multiplier lineage is legacy-only.
+The manifest-driven current gate blocks four direct rebuilt-generation dependencies. D20 Type1/taxonomy/multiplier lineage is legacy-only; monthly revenue is optional radar/research because D31 blocks it from Entry filters.
 
 ## Current Blocker
 
-Awaiting user decision from `RESULTS/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION.md`. No source acquisition, model implementation, formal scanner, or Job 2 work is authorized.
+The user authorized the scoped reconciliation and source-plan work, which is now recorded. Formal source acquisition, a live model implementation, formal scanner output, and Job 2 remain blocked until the required source material and fresh generator exist.
 
 ## GitHub Verification
 
@@ -39,7 +39,7 @@ User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject 
 
 ## Current Monster50 Gate
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the only active prerequisite authority. The gate is blocked on raw market/0050 provenance, dated industry membership, monthly revenue as-of, corporate-action price convention, and fresh D31/D36 generator attachment.
+`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` is the only active prerequisite authority. The gate is blocked on raw market/0050 provenance, dated industry membership, corporate-action price convention, and a fresh D31/D36 generator. `monthly_revenue_asof` is optional radar/research and is prohibited from current Entry filters.
 
 ## First Mainline State After Bootstrap Approval
 

@@ -1,10 +1,10 @@
 # Codex Job State
 
-Status: AWAITING_USER_DECISION
+Status: SOURCE_AND_FORMULA_GATE_BLOCKED
 
 ## Task
 
-`JOB_1_MONSTER50_FALSE_BLOCKER_REPAIR_AND_DIRECT_DEPENDENCY_MANIFEST_20260909`
+`JOB_1_MONSTER50_D31_D36_SOURCE_OWNERSHIP_AND_ACQUISITION_PLAN_20260909`
 
 ## Target
 
@@ -13,12 +13,12 @@ Status: AWAITING_USER_DECISION
 
 ## Current Step
 
-Review `RESULTS/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION.md`. The narrow repair is complete and the corrected gate is blocked only on five direct rebuilt-generation dependencies.
+The D31/D36 formula/source ownership review and direct-source acquisition plan are complete. The corrected gate is blocked on raw market/0050 provenance, dated industry membership, corporate-action convention, and a fresh non-outcome-selected generator.
 
 ## Priority Reminder
 
-Choose a scoped source/provenance plan, a scoped D31/D36 formula/source-ownership reconciliation, another Job 1 lane, or stop. Do not auto-continue.
+Do not start a formal scanner or Job 2. Next work requires actual source acquisition plus a separately specified fresh generator; optional revenue research does not unblock Entry.
 
 ## Completion Gate
 
-The corrected gate is `BLOCKED`; stop for user decision. Do not start Job 2.
+The corrected gate is `BLOCKED`; no formal scanner or Job 2 may start.

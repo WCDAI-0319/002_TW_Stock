@@ -1,6 +1,6 @@
 {
   "manifest_id": "MONSTER50-CURRENT-REBUILT-DEPENDENCIES-V1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "generation": "D31_D36_D42_D43_D44_D69_D72",
   "purpose": "Direct dependency contract for the current rebuilt Monster50 generation.",
   "dependencies": [
@@ -34,11 +34,11 @@
       "input_fields": ["code", "revenue_month", "available_at", "legacy_fundamental_signal", "candidate_fundamental_raw_score"],
       "source_requirement": "Company monthly revenue values with publication/vintage availability for as-of joining.",
       "pit_requirement": "PIT_CERTIFIED",
-      "role": "upstream",
-      "classification": "CURRENT_REQUIRED",
-      "gate_required": true,
-      "accepted_statuses": ["PIT_CERTIFIED"],
-      "provenance": "Run One monster50_entry_rebuild.py join_revenue_asof and write_monster50_entry_outputs."
+      "role": "upstream radar/research",
+      "classification": "CURRENT_OPTIONAL",
+      "gate_required": false,
+      "accepted_statuses": [],
+      "provenance": "Run One monster50_entry_rebuild.py join_revenue_asof; D31 blocks fundamental radar columns from Entry filters."
     },
     {
       "id": "corporate_action_price_convention",
@@ -56,13 +56,13 @@
       "id": "fresh_select_entry_generator",
       "owner": "D31/D36 Select/Entry",
       "input_fields": ["transparent D31/D36 formula", "decision-time candidate stream", "entry-tier generation"],
-      "source_requirement": "Fresh source-generated implementation; D31 diagnostic rows and accepted-path tables cannot satisfy it.",
+      "source_requirement": "Fresh source-generated implementation with formula selection independent of future labels; D31 diagnostic rows, D30 seeded thresholds, and accepted-path tables cannot satisfy it.",
       "pit_requirement": "RESOLVED",
       "role": "upstream",
       "classification": "CURRENT_REQUIRED",
       "gate_required": true,
       "accepted_statuses": ["RESOLVED"],
-      "provenance": "Run One MONSTER50-CURRENT-REBUILT-CORE.yaml; D93 Monster50 closure; D31 deployable_entry_rule=false."
+      "provenance": "Run One MONSTER50-CURRENT-REBUILT-CORE.yaml; D93 Monster50 closure; D31 deployable_entry_rule=false; JOB_1_D31_D36_FORMULA_SOURCE_OWNERSHIP.md."
     },
     {
       "id": "d42_d43_observed_hold_exit_state",
