@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 from CODE.research.legacy_market_loader import load_nested_yearly_market_csv
 from CODE.rapid20.d46_proxy_replay import replay_d46_candidate
 from CODE.rapid20.d62_proxy_failure_exit import apply_d62_failure_exit
+from CODE.rapid20.d58_proxy_quick_exit import replay_d58_quick_exit
 from CODE.rapid20.prior_year_entries import generate_prior_year_d32_entries
 from CODE.rapid20.proxy_features import build_proxy_feature_rows
 
@@ -44,12 +45,16 @@ def main() -> None:
         for candidate, trades in d46_trades.items()
         for variant in D62_VARIANTS
     }
+    d58_trades = {
+        candidate: replay_d58_quick_exit(entries, market, candidate)
+        for candidate in ("D58-QE-05BD-NOIGNITE-NEXTOPEN", "D58-QE-10BD-MFE-LT10-NEXTOPEN")
+    }
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     entries.to_csv(OUTPUT_DIR / "prior_year_entries_2018_2025.csv", index=False)
-    for name, frame in {**d46_trades, **overlay_trades}.items():
+    for name, frame in {**d46_trades, **overlay_trades, **d58_trades}.items():
         frame.to_csv(OUTPUT_DIR / f"trades_{_slug(name)}.csv", index=False)
     metrics = pd.DataFrame(
-        [_metrics(name, frame) for name, frame in {**d46_trades, **overlay_trades}.items()]
+        [_metrics(name, frame) for name, frame in {**d46_trades, **overlay_trades, **d58_trades}.items()]
     )
     metrics.to_csv(OUTPUT_DIR / "candidate_metrics.csv", index=False)
     print(json.dumps({"entries": len(entries), "metrics": metrics.to_dict(orient="records")}, ensure_ascii=True, indent=2))

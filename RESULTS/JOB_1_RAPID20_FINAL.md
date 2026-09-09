@@ -27,6 +27,8 @@ All rows use 2018-2025 read-only legacy OHLCV with the official 60-session corpo
 
 Against Max, D62 F1/F2/F3 average returns are 0.57%, 0.40%, and 0.33%, respectively, versus 0.97% for Max alone. F3 releases 6,196 trades: it reduces aggregate negative returns by 282.59 points but sacrifices 344.87 positive-return points. The next-open reconstruction therefore fails the incremental acceptance test and is not part of the candidate.
 
+The separate D58 proof-fast policy concept was also rebuilt without historical negative-trade replacement: every proxy entry receives the fixed check, with execution at the next open. `D58-QE-05BD-NOIGNITE-NEXTOPEN` yields 9,646 trades and 0.01% average return; `D58-QE-10BD-MFE-LT10-NEXTOPEN` yields 9,646 trades and 0.33%. Neither beats Max, so D58 is retained as recovered evidence rather than selected policy.
+
 No result-derived D58/D63/D64 capital-release rule, company-memory rule, or static-entry exclusion was promoted.
 
 ## Evidence
