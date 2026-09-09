@@ -4,76 +4,88 @@ Status: READY
 
 ## Task
 
-`JOB_1_FINAL_COMPLETION_EXECUTION_20260909`
+`JOB_1_MONSTER50_FREE_PIT_INDUSTRY_RECONSTRUCTION_20260909`
 
 ## Purpose
 
-Complete the remaining **Job 1 - Core Trade Model** work and stop at the Job 1 user gate. Do not force a freeze through unresolved source/PIT blockers.
+Repair the current Monster50 primary source blocker by reconstructing a 2017-2025 PIT industry-membership interval source from free, public, official data.
+
+This is a data-reconstruction/source-certification task only. Do not run Monster50 model research, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work.
 
 ## Primary Contract
 
 Read first and execute exactly:
 
-`RESULTS/JOB_1_FINAL_COMPLETION_EXECUTION_CONTRACT_20260909.md`
+`RESULTS/JOB_1_MONSTER50_FREE_PIT_INDUSTRY_RECONSTRUCTION_CONTRACT_20260909.md`
 
-## Mandatory execution
+## Required Method
 
-1. Preflight and authority/status reconciliation.
-2. Monster50 final Job 1 closure using the current source-generated objective and recovered priors.
-3. Rapid20 final Job 1 closure using the current D93-8 -> D32/D36 -> D46 authority.
-4. Integrated Job 1 conclusion package.
-5. Mandatory fresh-operator Codex self-check after implementation and before `check and push`.
-6. `check and push`, then stop.
+Use the minimum sufficient reconstruction:
 
-## Critical Monster50 rule
+`2017 baseline snapshot + official 2017-2025 industry-change events + listing/market-entry events + 2025 ending snapshot reconciliation -> valid_from/valid_to intervals`
 
-Monster50 remains the primary/core Job 1 lane. Its current D31 semantics require dated historical industry intervals for `industry_rs20` and `stock_vs_ind20`.
+Do not attempt current/static classification backfill.
 
-If a valid approved dated-industry source is still unavailable:
+## Official Source Rule
 
-- do NOT use current/static industry backfill;
-- do NOT silently create/promote an industry-free challenger;
-- do NOT claim Monster50 freeze-ready;
-- finish the lane/source state fail-closed and surface the user decision.
+Use official/public sources only, prioritized as:
 
-An industry-free Monster50 challenger requires explicit user authorization and is not authorized by this task.
+1. TWSE official announcements/data/listing records
+2. TPEx official announcements/data/listing records
+3. Taiwan government open-data reproducing official TWSE/TPEx records
+4. other official regulator/exchange publications only for specific unresolved conflicts
 
-## Rapid20 rule
+Do not use blogs, broker classifications, Wikipedia, finance portals, or present-day mappings as source truth.
 
-Rapid20 is preserved as secondary/challenger. Do not reject it from the weak Fast baseline. Validate only to the degree its source/PIT status permits. Do not promote source-proxy evidence as formal production truth.
+## Required Outputs
 
-## Hard boundaries
+Create/update exactly the artifacts required by the contract, including:
 
-- 2017-2025 only.
-- 2026 sealed.
-- Run One read only.
-- No broad Run One rescan.
-- No Job 2 work or optimization.
-- No accepted-trade table as source truth.
-- No future PnL/NAV/MFE/MAE/first-hit/future return as decision inputs.
-- No year-specific rescue rules.
-- D73/D74/D75 remain regression/freeze evidence only.
+- `baseline_snapshot_2017.csv`
+- `industry_change_events_2017_2025.csv`
+- `listing_entry_events_2017_2025.csv`
+- `end_snapshot_2025.csv`
+- `industry_intervals_2017_2025.csv`
+- `source_manifest.csv`
+- final reconstruction report
+- mandatory fresh-operator self-check report
 
-## Mandatory self-check
+## Hard PIT Rules
 
-Create:
+- `effective_date` controls `valid_from`.
+- announcement/release date is evidence for `available_at`.
+- intervals for one code must not overlap.
+- delisted historical names remain in historical intervals.
+- missing classifications remain missing; never infer from current/nearest industry.
+- any conflict is fail-closed.
+- 2017-2025 only; 2026 sealed.
 
-`RESULTS/JOB_1_FINAL_COMPLETION_SELF_CHECK_20260909.md`
+## Monster50 Join Test
 
-Required pass marker:
+Measure whether every historical Monster50 signal date that needs `industry_rs20` / `stock_vs_ind20` can join to a reconstructed PIT interval.
 
-`SELF_CHECK_PASS__JOB1_FINAL_STATE_EVIDENCE_CONSISTENT`
+This is a source coverage/integrity test only. Do not calculate strategy performance.
 
-The self-check must verify source-generated semantics, Monster50 source handling, Rapid20 source status, authority boundaries, 2026 seal, no Job 2 work, KPI support, and that the final freeze/block state matches evidence.
+## Mandatory Self-Check Before Check And Push
 
-Only after this self-check passes may Codex execute `check and push`.
+After reconstruction stops, re-read the final artifacts as a fresh operator and create:
 
-## Allowed final states
+`RESULTS/JOB_1_MONSTER50_FREE_PIT_INDUSTRY_RECONSTRUCTION_SELF_CHECK_20260909.md`
 
-- `JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE__AWAITING_USER_DECISION`
-- `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
-- `JOB_1_VALIDATION_FAILED__AWAITING_USER_DECISION`
+Required self-check pass marker:
 
-Never convert a blocked/failed state into freeze-ready by assumption.
+`SELF_CHECK_PASS__FREE_PIT_INDUSTRY_RECONSTRUCTION_EVIDENCE_CONSISTENT`
 
-Stop after `check and push`. No Job 2.
+If official-source traceability, effective-date semantics, interval non-overlap, signal-date join coverage, or conflict handling cannot be verified, self-check must not PASS.
+
+Only after self-check PASS may Codex execute `check and push`.
+
+## Allowed Final States
+
+Exactly one:
+
+- `JOB_1_MONSTER50_FREE_PIT_INDUSTRY_SOURCE_RECONSTRUCTED__AWAITING_CENTRAL_REVERIFICATION`
+- `JOB_1_MONSTER50_FREE_PIT_INDUSTRY_SOURCE_PARTIAL__USER_DECISION_REQUIRED`
+- `JOB_1_MONSTER50_FREE_PIT_INDUSTRY_SOURCE_FAILED__USER_DECISION_REQUIRED`
+
+A reconstructed-source PASS does not authorize model replay, Job 1 freeze, or Job 2. Stop after `check and push` for Central verification.
