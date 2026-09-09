@@ -1,6 +1,6 @@
 # Codex Job State
 
-Status: READY
+Status: `JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
 
 ## Task
 
@@ -13,15 +13,9 @@ Status: READY
 
 ## Current Step
 
-Mandatory pre-Job-1 handoff gate only.
+Mandatory pre-Job-1 handoff gate completed.
 
-First build the detailed self-contained operational model spec, including full Monster50, Rapid20, Crash/M10, TW-G sensor/formula/source detail, M/I boundaries, and data dependencies.
-
-Then perform targeted local Run One recovery only for explicitly named missing artifacts, especially the D35/D36 minimized rule set / five Rapid20 exclusions.
-
-Then write the handoff verification report, execute `check and push`, and stop.
-
-Do not perform model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work.
+The operational model spec, controlled D35 recovery, dependency manifest, and verification report are complete. The D35 artifact exactly matches its required 1,743-byte SHA256 fingerprint. No model expansion, replay/backtest, optimization, Stage A/B/C, Job 2, or 2026 work was performed.
 
 ## Primary Contract
 
@@ -35,7 +29,7 @@ Do not perform model expansion, replay/backtest, optimization, Stage A/B/C, Job 
 
 ## Completion Gate
 
-Finish only as:
+Completion state:
 
 `JOB_1_MODEL_DETAIL_HANDOFF_CHECKED_AND_PUSHED__AWAITING_CENTRAL_REVERIFICATION`
 
