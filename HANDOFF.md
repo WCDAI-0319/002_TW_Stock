@@ -14,6 +14,7 @@ Status: `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
 - `M50-R2-D31STYLE-V1` provides an unvalidated outcome-safe Monster50 incumbent-style candidate.
 - An official TWSE 2017-01-03 industry seed and 2017-2025 corporate-action event mirror were materialized with provenance; neither certifies Monster50's required industry intervals.
 - Rapid20 D46 Fast/Max/Balanced and D62 D1/D3 follow-through formulas were recovered from Run One. Next-open Run Two replays select Max as the proxy candidate; no D62 overlay passed incrementally.
+- The final Run One component authority map is attached. Monster50 D50-QUALITY/BALANCED are preserved coverage alternatives; D69 is Monster50 Weak/Addon-only and D72 C6 is Monster50 Weak-only. D73/D74 is non-PIT regression/freeze evidence, not a current source input.
 
 ## Final Tradeoff
 
