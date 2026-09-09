@@ -7,3 +7,5 @@
 - 2026-09-09T06-30-00+08:00: Pre-change backup for Job 1 fail-closed conclusion at `HISTORY/backup/2026-09-09T06-30-00+08-00-job1-fail-closed-conclusion/`.
 - 2026-09-09T09-15-00+08:00: Pre-change backup for Monster50 direct-dependency repair at `HISTORY/backup/2026-09-09T09-15-00+08-00-monster50-direct-dependency-repair/`.
 - 2026-09-09T10-05-00+08:00: Pre-change backup for D31/D36 formula-source ownership reconciliation and source acquisition plan at `HISTORY/backup/2026-09-09T10-05-00+08-00-d31-d36-source-ownership-and-acquisition-plan/`.
+- 2026-09-09T10-25-00+08:00: Pre-change backup for Monster50 research label contract at `HISTORY/backup/2026-09-09T10-25-00+08-00-monster50-label-contract/`.
+- 2026-09-09T10-40-00+08:00: Pre-change backup for Monster50 0050 source-probe inventory at `HISTORY/backup/2026-09-09T10-40-00+08-00-monster50-0050-source-probe/`.
