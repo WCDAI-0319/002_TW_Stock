@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install dependency
+        run: pip install requests
       - name: Probe archive sources
         shell: bash
         run: |
@@ -28,11 +30,11 @@ jobs:
           ]
           for target in targets:
               print('\nTARGET',target)
-              for span in [('20170101','20171231'),('20251201','20251231')]:
-                  u='https://web.archive.org/cdx/search/cdx?url='+quote(target,safe='')+f'&from={span[0][:4]}&to={span[1][:4]}&output=json&filter=statuscode:200&filter=mimetype:text/csv&collapse=digest&fl=timestamp,original,statuscode,mimetype,digest,length&limit=50'
+              for year in ['2017','2025']:
+                  u='https://web.archive.org/cdx/search/cdx?url='+quote(target,safe='')+f'&from={year}&to={year}&output=json&filter=statuscode:200&collapse=digest&fl=timestamp,original,statuscode,mimetype,digest,length&limit=100'
                   try:
-                      r=s.get(u,timeout=45); print('CDX',span,'status',r.status_code,'len',len(r.content)); print(r.text[:5000])
-                  except Exception as e: print('CDXERR',span,repr(e))
+                      r=s.get(u,timeout=45); print('CDX',year,'status',r.status_code,'len',len(r.content)); print(r.text[:10000])
+                  except Exception as e: print('CDXERR',year,repr(e))
           print('\nHF metadata query')
           u='https://huggingface.co/datasets/aqweteddy/gov-tw-files/resolve/main/train.jsonl?download=true'
           try:
@@ -42,6 +44,6 @@ jobs:
                   for line in r.text.splitlines():
                       if 't187ap03_L.csv' in line or 't187ap03_O.csv' in line or '上市公司基本資料' in line or '上櫃公司基本資料' in line:
                           hits.append(json.loads(line))
-                  print(json.dumps(hits,ensure_ascii=False,indent=2)[:20000])
+                  print(json.dumps(hits,ensure_ascii=False,indent=2)[:30000])
           except Exception as e: print('HFERR',repr(e))
           PY
