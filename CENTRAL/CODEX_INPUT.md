@@ -4,233 +4,276 @@ Status: READY
 
 ## Task
 
-`JOB_1_MONSTER50_CONVERGENCE_RECOVERY_FIRST_20260909`
+`JOB_1_END_TO_END_CONVERGENCE_ORIGINAL_DEFINITION_FIRST_20260909`
 
 ## User Direction
 
-Converge Monster50 to a concrete Job 1 result. Do not leave the lane in indefinite source/formula exploration if a valid recovery, reconstruction, comparison, or documented replacement path can close the decision.
+Complete Job 1 in one sustained mainline effort. Do not fragment the work into repeated micro-gates when the remaining problem can be solved by a documented recovery, reconstruction, source repair, challenger comparison, or downstream replay within the active contracts.
 
-Run One remains READ ONLY.
+The controlling priority is:
 
-## Controlling Monster50 Definition
+1. preserve and recover the latest valid ORIGINAL/CURRENT Run One definition first;
+2. distinguish the model's core research/trading objective from implementation details;
+3. repair sources/formulas around that definition where possible;
+4. only if the original current implementation is materially unrecoverable, PIT-invalid, semantically leaky, or clearly inferior, allow an autonomous Run Two redevelopment that preserves the same controlling concept;
+5. any materially new semantics must be labeled as a challenger and compared against the recovered incumbent/strong prior before promotion.
 
-Monster50 is a research-and-trading framework built from a historical mother set of stocks that, from a defined research reference point, achieved more than +50% within the primary one-month research horizon.
+Run One remains READ ONLY. Do not use 2026 strategy outcomes. Do not start Job 2 until Job 1 is frozen and user-approved.
 
-The `+50% / one-month` condition is ONLY the ex-post historical research label used to identify the mother population and discover common pre-event characteristics. It is NOT a live signal, NOT a profit target, NOT a maximum holding period, and NOT a forced exit rule.
+## Definition Inheritance Rule — Highest Priority
 
-If a position continues a valid major uptrend beyond +50% or beyond the original research horizon, Profit/Exit should aim to capture as much of the full move as reasonably possible. Bad trades should be identified and cut early. Strong/weak pools and strong/weak ignition states are valid candidate structures when supported by PIT-safe evidence.
+Before optimizing, rebuilding, or replacing any Job 1 lane/module, recover the latest valid definition from Run One and record it explicitly.
 
-Current downstream strong priors remain:
+For each lane/module, separate:
 
-- D42/D43 Hold / Profit Exit
-- D44 Early Failure Exit
-- D69 Repeated-Loss Permission
-- D72 Weak-only Company-Memory Exit
+- `CORE_OBJECTIVE`: what the model is trying to identify/capture;
+- `CURRENT_DEFINITION`: latest valid model semantics and layer ownership;
+- `CURRENT_IMPLEMENTATION`: formulas, thresholds, source fields, pools, ignition, exclusions, exit/failure rules;
+- `LEGACY_ONLY`: older generations that no longer define the current model;
+- `DIAGNOSTIC_ONLY`: research labels, accepted paths, historical comparisons, future-outcome labels;
+- `UNRESOLVED`: genuinely missing ownership/formula/source evidence.
 
-Do not silently replace these while solving Select/Entry.
+Latest explicit user-approved/current model authority wins over older lineage unless formally reopened.
 
-## Priority Rule — Recover Current Incumbent Before Replacing It
+Do not let a legacy implementation detail redefine the model objective. Do not silently discard a current definition merely because its old source/formula path is difficult.
 
-The current Monster50 lineage is D31/D36 Select/Entry. Do NOT treat the fresh Run Two generator as the new mainline merely because it has already been scaffolded.
+## Monster50 — Controlling Definition
 
-Before promoting any new Run Two Select/Entry candidate, make a serious recovery/reconstruction attempt on the original current lineage.
+Monster50's research mother set is defined by stocks that, from the research reference point, achieved more than +50% within the primary one-month research horizon. Run One evidence supports +50% within 20 trading days as the primary research label, with 40 trading days as an extended diagnostic label.
 
-At minimum trace and recover the chain:
+This +50%/20bd-40bd condition is EX-POST RESEARCH LABEL ONLY. It is used to discover common pre-event characteristics and evaluate capture. It is NOT:
 
-`D21b -> D23 -> D30 -> D31 -> D36`
+- a live signal;
+- a ranking input at decision time;
+- a fixed profit target;
+- a maximum holding period;
+- a forced exit.
 
-Inspect relevant current and archived Run One evidence across:
+If a valid trend continues beyond +50% or beyond the research horizon, the downstream objective is to capture as much of the major move as robustly possible. Bad trades should be recognized and cut early.
 
-- `MODEL/`
-- `DATA/`
-- `RESULTS/`
-- `CODE/`
-- `HISTORY/backup/`
-- execution logs
-- handoff/status files
-- archived research artifacts
+Current Monster50 lineage/strong priors:
 
-Known evidence already indicates that D31 implementation code and active artifacts existed; therefore do not declare the incumbent unrecoverable without tracing them.
+- Select/Entry: D31/D36 lineage;
+- Hold/Profit: D42/D43;
+- Early Failure: D44;
+- Repeated-Loss Permission: D69;
+- Weak-only Company Memory: D72;
+- D20 Type1/taxonomy/1.10-to-1.01 multiplier lineage: LEGACY_ONLY unless direct current evidence proves otherwise.
 
-For D31/D36 recover:
+Known issue already recovered: D23/D30 used future outcomes in selecting pools/thresholds, so the archival D31/D36 incumbent is diagnostic/non-deployable as-is. Preserve its definition/features/structure as a strong prior, then reconstruct an OUTCOME-SAFE version before abandoning it.
 
-- exact formulas / clauses
-- thresholds
-- feature definitions
-- strong / weak structure
-- ignition rules
-- exclusions
-- source lineage
-- PIT status
-- reconstruction uncertainty
-- implementation paths
-- which parts are current vs diagnostic / historical-only
+Required Monster50 priority:
 
-Legacy D20 Type1 / taxonomy / 1.10-to-1.01 multiplier remains `LEGACY_ONLY` unless direct current-generation evidence proves otherwise.
+1. reconstruct an outcome-safe D31/D36-style candidate preserving the original current concept and strong/weak structure where supported;
+2. recover/rebuild certified source/PIT chain;
+3. compare against a fresh Run Two challenger only if needed;
+4. select incumbent-style rebuild unless challenger earns `CLEAR_ROBUST_WIN`;
+5. then replay D42/D43 + D44 + D69 + D72 and converge the full lane.
 
-## Source Recovery Rule
+## Rapid20 — Definition Recovery And Full Audit
 
-If the incumbent formula is recoverable but source material is incomplete, prefer rebuilding or replacing the SOURCE while preserving the incumbent model semantics.
+Rapid20 must receive the same generation/provenance rigor before Job 1 closes.
 
-Do not abandon the incumbent merely because:
+Current known lineage:
 
-- raw market provenance is incomplete;
-- 0050 provenance is incomplete;
-- corporate-action conventions need reconstruction;
-- a prior data package is missing.
+- D93-8 raw-OHLCV generated scanner;
+- D32/D36 Select/Entry lineage;
+- D46 Fast Profit/Exit incumbent candidate;
+- D56/D58 quick-exit ownership unresolved.
 
-Create a concrete source recovery plan and execute safe, PIT-valid reconstruction/proxy steps when possible.
+Recover the latest valid Rapid20 CORE_OBJECTIVE and exact current definition from Run One before modifying it.
 
-Only move to a materially new Run Two Select/Entry candidate when one of these is demonstrated and documented:
+Then perform an end-to-end audit/rebuild of:
 
-1. incumbent core formula cannot be recovered with reasonable evidence;
-2. required source cannot be reconstructed in a PIT-safe way;
-3. incumbent is proven invalid due to leakage / non-deployable semantics;
-4. a new candidate achieves a `CLEAR_ROBUST_WIN` under the project validation rules.
+- D93-8 source generation;
+- D32/D36 selection/entry provenance;
+- prior-year thresholds;
+- feature definitions and ignition logic;
+- future-outcome/leakage risk;
+- source/PIT provenance;
+- D46 vs D56/D58 Profit/Exit ownership;
+- current vs legacy/diagnostic rules.
 
-A new candidate is a challenger, not an automatic replacement.
+If the current implementation is valid and recoverable, preserve it. If a source is missing, repair/rebuild the source first. If the implementation is semantically leaky or unrecoverable, autonomously build an outcome-safe Run Two candidate that preserves Rapid20's recovered controlling concept, then compare it against the incumbent strong prior.
 
-## Required Convergence Work
+Do not assume Rapid20 is clean merely because no Monster50-like contamination has yet been proven.
 
-### Phase A — Incumbent Reconstruction
+## Job 1 Scope To Finish In This Run
 
-1. Reconstruct the D21b -> D23 -> D30 -> D31 -> D36 lineage.
-2. Produce an explicit current incumbent specification with formulas, thresholds, source fields, PIT state, and uncertainty markers.
-3. Recover or rebuild the minimum source chain needed to execute the incumbent on 2017-2025.
-4. Run contamination guards before any evaluation.
+Job 1 must converge the core trade model end-to-end for both primary and secondary lanes needed for the Job 1 freeze:
 
-### Phase B — Incumbent Validation
+### A. Definition Recovery
 
-Run progressive Stage A/B/C validation on 2017-2025 only.
+For Monster50 and Rapid20, produce a current-definition inheritance record containing:
 
-Measure at minimum:
+- controlling objective;
+- current lineage;
+- exact label semantics where labels are research-only;
+- current formulas/thresholds/features where recoverable;
+- strong/weak pool or ignition semantics;
+- current downstream Profit/Failure/Exit ownership;
+- source/PIT requirements;
+- legacy-only and superseded generations;
+- unresolved ownership.
 
-- candidates / entries
-- Monster50-label capture / recall
-- precision / hit rate as diagnostic metrics
-- average and median realized trade return under the authorized downstream replay
-- yearly distribution
-- strong vs weak pool / ignition performance if applicable
-- bad-trade / early-failure behavior
-- concentration by ticker / industry / period
-- opportunity count / active months
-- parameter-neighborhood stability
-- missed Monster50 population / opportunity cost
+### B. Outcome-Safe Select/Entry Reconstruction
 
-Do not optimize only for hit rate or tiny sample size.
+- Monster50: reconstruct D31/D36-style outcome-safe candidate first; challenger only if needed.
+- Rapid20: verify/reconstruct D93-8 + D32/D36 without outcome leakage.
+- Use only decision-time/PIT-safe deployable inputs.
+- Historical future outcomes may exist only in research-label/evaluation layers.
 
-### Phase C — Challenger Only If Needed
+### C. Source/PIT Closure
 
-If the incumbent cannot be closed or is materially weak, use the already-built fresh Run Two label/feature/generator framework as challenger research.
+Acquire, materialize, rebuild, or replace with documented PIT-safe proxies the minimum sources actually required by the CURRENT definitions.
 
-Compare:
+Do not reacquire legacy-only source families merely to reproduce superseded generations.
 
-`Recovered D31/D36 incumbent`
+Corporate actions, availability timestamps, prior-year threshold ownership, benchmark context, and provenance must be explicit enough for reproducible 2017-2025 development.
 
-vs
+### D. Progressive Validation
 
-`Fresh Run Two challenger(s)`
+Use 2017-01-01 through 2025-12-31 only.
 
-No silent replacement. Any material semantic change must be labeled as a new Run Two candidate and compared explicitly.
+Stage A: sanity / leakage / PIT / execution / sample checks.
+Stage B: yearly distribution, downside, concentration, neighboring parameters, interactions.
+Stage C: walk-forward / leave-one-period-out / rolling validation / stability where applicable.
 
-### Phase D — Profit / Failure / Exit Convergence
+No year-specific tuning. No 2026 outcomes.
 
-Once Select/Entry is valid enough for replay, evaluate the current downstream strong priors:
+### E. Select/Entry Convergence Metrics
 
-- D42/D43 for holding winners / profit capture
-- D44 for early failure
-- D69 repeated-loss permission
-- D72 weak-only company-memory exit
+At minimum for each lane/candidate report:
 
-The goal is:
+- entries / candidate count;
+- active months;
+- average and median trade return once authorized downstream replay exists;
+- research-label recall/capture and precision as diagnostics;
+- strong vs weak pool/ignition results if used;
+- yearly results;
+- concentration by ticker/industry/period;
+- downside/failure behavior;
+- opportunity cost / missed target population;
+- parameter-neighborhood stability;
+- source/PIT and implementation confidence.
 
-- bad trades: recognize and exit earlier where robustly possible;
-- good trades: avoid arbitrary +50% or one-month exits and capture the major trend as fully as reasonably possible.
+Do not select a tiny-sample model merely for a high mean return.
 
-Do not use future information in live rules.
+### F. Profit / Failure / Exit Convergence
 
-## Decision Standard
+After Select/Entry is valid enough for replay:
 
-The objective is NOT merely to reproduce old accepted trades and NOT merely to maximize +50% hit rate.
+Monster50:
+- D42/D43 hold/profit;
+- D44 early failure;
+- D69 repeated-loss permission;
+- D72 weak-only company-memory exit.
 
-Converge on the best robust Monster50 configuration that balances:
+Rapid20:
+- D46 Fast incumbent;
+- explicitly resolve D56/D58 ownership through evidence/PK, not silent inheritance.
 
-1. high average realized return per trade;
-2. meaningful trade count / coverage;
-3. strong winner capture / major-move participation;
-4. early rejection of bad trades;
-5. robustness across years / regimes;
-6. PIT safety and reproducibility;
-7. parameter stability and reasonable implementation complexity.
+Objective:
+- winners: maximize robust major-move capture rather than arbitrary fixed-target exits;
+- losers: identify and exit bad trades as early as robustly possible;
+- no future leakage in live exit/failure logic.
 
-If a higher-return configuration materially worsens robustness, concentration, downside, or execution feasibility, classify it as `TRADEOFF / NOT_CLEAR_WINNER`, not an automatic winner.
+### G. Cross-Lane Job 1 Freeze Candidate
 
-## Authorized Self-Breakthrough
+Produce the final Job 1 core trade-model package containing:
 
-If a genuine source/formula blocker appears, Codex may plan and execute a valid workaround/reconstruction without stopping immediately, provided:
+- Monster50 selected candidate/status;
+- Rapid20 selected candidate/status;
+- exact Select/Entry rules and version identity;
+- exact Profit/Failure/Exit composition;
+- source/PIT status;
+- candidate/trade counts;
+- average/median return;
+- yearly results;
+- robustness/concentration/downside;
+- unresolved tradeoffs;
+- what was inherited/recovered from Run One;
+- what was newly rebuilt in Run Two;
+- why any original implementation was retained, reconstructed, or replaced.
 
-- Monster50 concept is preserved;
-- incumbent recovery is attempted first;
-- no future leakage enters deployable inputs;
-- no 2026 outcomes are used;
-- Run One is not mutated;
-- legacy-only rules are not silently promoted;
-- replacements are clearly labeled;
-- evidence and tradeoffs are recorded.
+Do not add G/M10/portfolio sizing/NAV optimization here; those belong to Job 2 after Job 1 freeze.
 
-## Deliverables
+## Autonomous Breakthrough Rule
 
-At minimum produce:
+Codex is authorized to continue through genuine blockers without waiting for user micro-approval when a valid plan can preserve the model definition and active constraints.
 
-1. `RESULTS/JOB_1_MONSTER50_INCUMBENT_RECOVERY.md`
-2. `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`
-3. recovered/rebuilt source and provenance manifests
-4. executable D31/D36 incumbent reconstruction with tests, if recoverable
-5. challenger specification/results only if needed
-6. `RESULTS/JOB_1_MONSTER50_SELECT_ENTRY_COMPARISON.md`
-7. `RESULTS/JOB_1_MONSTER50_RETURN_COUNT_FRONTIER.md`
-8. `RESULTS/JOB_1_MONSTER50_PROFIT_FAILURE_EXIT_REPLAY.md`
-9. `RESULTS/JOB_1_MONSTER50_CONCLUSION_PACKAGE.md`
-10. updated dependency manifest, model authority, decision log, current status and handoff
+Allowed actions include:
 
-## Required Final Conclusion
+- source reconstruction;
+- official-source replacement;
+- PIT-safe proxy with explicit limitations;
+- formula reconstruction from current evidence;
+- outcome-safe re-selection of thresholds/pools;
+- fresh challenger development preserving the same CORE_OBJECTIVE;
+- Stage A/B/C candidate comparison;
+- rejection of a legacy implementation route proven invalid.
 
-Do not stop with a generic "more research needed" unless an irreducible blocker remains.
+This authorization does NOT allow:
 
-End in exactly one of these states:
+- changing the controlling model objective;
+- using 2026 outcomes;
+- feeding future labels/PnL/MFE/MAE/first-hit/NAV into deployable Select/Entry;
+- silently promoting legacy-only rules;
+- silently replacing a current definition without comparison;
+- weakening PIT/provenance controls merely to obtain a result.
 
-- `MONSTER50_CURRENT_INCUMBENT_SELECTED`
-- `MONSTER50_RUN_TWO_CHALLENGER_SELECTED_CLEAR_ROBUST_WIN`
-- `MONSTER50_TRADEOFF_AWAITING_USER_DECISION`
-- `MONSTER50_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+## Stop Policy
 
-The conclusion package must state:
+Do NOT stop for ordinary source gaps, recoverable formula gaps, or candidate construction choices. Plan and execute the valid recovery path.
 
-- selected / incumbent / challenger identity
-- exact Select/Entry rules and strong/weak structure
-- exact Profit/Failure/Exit composition
-- average / median return
-- trade count / active months
-- yearly results
-- robustness / concentration / downside reads
-- what was recovered from Run One
-- what was newly rebuilt in Run Two
-- remaining uncertainty
+Stop before Job 1 freeze only if one of these is true:
+
+1. a genuine semantic fork would materially change the recovered CORE_OBJECTIVE and requires user choice;
+2. an irreducible blocker remains after reasonable authorized recovery attempts;
+3. two final candidates remain a material `TRADEOFF / NOT_CLEAR_WINNER` under robust validation;
+4. Job 1 end-to-end package is complete and ready for user approval/freeze.
+
+## Required Deliverables
+
+At minimum:
+
+1. `RESULTS/JOB_1_DEFINITION_INHERITANCE_AUDIT.md`
+2. `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`
+3. `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`
+4. Monster50 outcome-safe incumbent reconstruction + tests
+5. Rapid20 D93-8/D32-D36 outcome/PIT reconstruction or certification + tests
+6. challenger specs/results where genuinely needed
+7. `RESULTS/JOB_1_MONSTER50_FINAL.md`
+8. `RESULTS/JOB_1_RAPID20_FINAL.md`
+9. `RESULTS/JOB_1_CORE_TRADE_MODEL_COMPARISON.md`
+10. `RESULTS/JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE.md`
+11. leakage/PIT/2026-holdout guard evidence
+12. updated source manifests/catalogs and module authority
+13. updated decision log/current status/handoff/job state
+
+## Final Required State
+
+Finish Job 1 in one of exactly these states:
+
+- `JOB_1_CORE_TRADE_MODEL_READY_FOR_USER_FREEZE`
+- `JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
+- `JOB_1_IRREDUCIBLE_BLOCKER_AWAITING_USER_DECISION`
+
+Do not stop at a lane-level intermediate state if the remaining Job 1 work is autonomously solvable under this authorization.
 
 ## Hard Constraints
 
-- Long-only; no leverage, no shorting, no directional derivatives/futures.
-- Do not use 2026 strategy outcomes.
-- Do not mutate Run One.
-- Do not use future labels, MFE, MAE, realized PnL, first-hit, NAV, or other downstream outcomes as deployable Select/Entry inputs.
-- `+50% / one-month` is research-label-only and never a forced exit.
-- Do not resurrect D20 Type1/taxonomy/multiplier as current requirements without direct current evidence.
+- Long-only.
+- No leverage.
+- No short selling.
+- No directional derivatives/futures.
+- 2017-2025 development only.
+- 2026 sealed until Job 5.
+- Run One read only.
 - No year-specific tuning.
-- Do not start Job 2.
-
-## Completion Gate
-
-Converge Monster50 to one of the four explicit final states above, update authority, checkpoint/push if required, and STOP for user review before Job 1 core freeze or Job 2.
+- No future-output contamination in deployable signals.
+- Original/current definition first; new development only as reconstruction/challenger/fallback.
+- Job 2 is not authorized until explicit user approval of the Job 1 freeze candidate.
 
 ## Evidence Roots
 
