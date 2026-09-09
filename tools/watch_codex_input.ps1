@@ -1,7 +1,6 @@
 param(
     [switch]$Once,
     [switch]$DryRun,
-    [switch]$SyncOnly,
     [string]$RepoPath,
     [string]$Branch = "main"
 )
@@ -10,6 +9,7 @@ $InboxPath = "CENTRAL/CODEX_INPUT.md"
 $JobStatePath = "CENTRAL/CODEX_JOB_STATE.md"
 $RemoteName = "origin"
 $PollSeconds = 30
+$HeartbeatSeconds = 300
 $PreviewLineLimit = 120
 $StateDirName = ".codex-watcher"
 
@@ -148,6 +148,8 @@ function Process-Inbox {
     $inbox = Parse-Metadata $InboxPath
     $jobState = Parse-Metadata $JobStatePath
     $validation = Validate-Inbox -Inbox $inbox -JobState $jobState -RemoteBlob $script:RemoteBlob -TargetRepo $script:TargetRepo
+    Write-WatcherLog "DISPATCH DETECTED task_id=$($validation.TaskId) status=$($validation.Status)"
+    Write-WatcherLog "VALIDATION result=$(if ($validation.IsValid) { 'PASS' } else { 'FAIL' }) ready=$($validation.IsExecutable)"
 
     if (-not $validation.IsValid) {
         $message = $validation.Errors -join "; "
@@ -179,6 +181,11 @@ $logDir = Join-Path $stateDir "logs"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $script:LogFile = Join-Path $logDir ("watcher-" + (Get-Date).ToString("yyyyMMdd") + ".log")
 $script:StateFile = Join-Path $stateDir "state.json"
+$startupInbox = Parse-Metadata $InboxPath
+$startupStatus = Get-MetadataValue $startupInbox "status"
+$script:LastHeartbeat = Get-Date
+
+Write-WatcherLog "Watcher ACTIVE repo=$script:TargetRepo branch=$script:BranchName poll_interval_seconds=$PollSeconds inbox_status=$startupStatus"
 
 do {
     $fetch = Invoke-Git -Arguments @("fetch", $RemoteName, $script:BranchName) -AllowFailure
@@ -195,5 +202,11 @@ do {
         Process-Inbox
     }
     if ($Once) { break }
+    if (((Get-Date) - $script:LastHeartbeat).TotalSeconds -ge $HeartbeatSeconds) {
+        $heartbeatInbox = Parse-Metadata $InboxPath
+        $heartbeatStatus = Get-MetadataValue $heartbeatInbox "status"
+        Write-WatcherLog "HEARTBEAT watcher active inbox_status=$heartbeatStatus"
+        $script:LastHeartbeat = Get-Date
+    }
     Start-Sleep -Seconds $PollSeconds
 } while ($true)
