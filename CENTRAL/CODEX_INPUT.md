@@ -1,6 +1,6 @@
 # Codex Input
 
-Status: HOLD_FOR_RUN1_EVOLUTION_AUDIT
+Status: `COMPLETED__JOB_1_FINAL_TRADEOFF_AWAITING_USER_DECISION`
 
 ## Task
 
@@ -8,7 +8,7 @@ Status: HOLD_FOR_RUN1_EVOLUTION_AUDIT
 
 ## User Direction
 
-Do not execute further Job 1 research yet. The assistant has completed a Run One late-stage evolution audit first to avoid token waste and prevent stale-generation / omitted-addon / ownership errors.
+The Run One late-stage evolution audit and final component authority map have been applied. Job 1 completed in its allowed final-tradeoff state; no further research is active.
 
 Mandatory read before resumption:
 
@@ -26,8 +26,8 @@ Mandatory read before resumption:
 8. D76 GIM hard-block variants damaged winners and are rejected for promotion.
 9. D77/D78 are Job 2 baseline/sizing/benchmark evidence and must stay outside Job 1.
 
-## Resume Gate
+## Resolution
 
-Codex remains paused until the active Job 1 authority is reconciled against the audit above. After reconciliation, resume only the necessary Monster50/Rapid20 reconstruction and validation work; do not repeat already completed research.
+The authority corrections are reconciled: D50 remains a Monster50 coverage alternative; D46/D56/D58/D62/D63/D64 were classified for Rapid20; D69/D72 exact Monster50 scope was recovered; D73/D74 remains regression evidence. No Job 2 work is authorized.
 
 No Job 2. Run One read only. No 2026 outcomes.

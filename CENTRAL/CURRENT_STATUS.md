@@ -8,7 +8,7 @@ Job 1 has reached its final user tradeoff after the approved Monster50 source re
 
 ## Active Task
 
-Monster50 D31/D36 is preserved as the original-definition-first incumbent but cannot be validated without dated industry intervals. Rapid20's D93-8 -> D32/D36 -> D46/D62 lineage is recovered. Its prior-year, quarantined proxy selects D46 Max as a research candidate; D62 fast exits fail incrementally, and D56/D58/D63/D64 remain excluded historical paths.
+The applied Run One final component authority map preserves Monster50 D47/D31-D36 as primary, D50-QUALITY/BALANCED as coverage alternatives, and exact D69/D72 Monster50 scopes. Monster50 cannot be validated without dated industry intervals. Rapid20's D93-8 -> D32/D36 -> D46/D62 lineage is recovered. Its prior-year, quarantined proxy selects D46 Max as a research candidate; D62 fast exits fail incrementally, and D56/D58/D63/D64 remain excluded historical paths.
 
 ## Job 1 Final Tradeoff
 
