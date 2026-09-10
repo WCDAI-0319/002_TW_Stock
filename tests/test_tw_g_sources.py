@@ -6,8 +6,10 @@ import pandas as pd
 from CODE.tw_g.sources import (
     build_round2_sensor_risks,
     parse_cbc_call_loan,
+    parse_cbc_discount_rate,
     parse_cbc_usdtwd,
     parse_cboe_vix,
+    parse_cboe_vix3m,
     parse_fred_series,
     parse_nasdaq_history,
     parse_twse_margin,
@@ -103,6 +105,25 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual("2020-01-03T09:00:00+08:00", rows.iloc[0]["available_at"])
         self.assertAlmostEqual(13.78, rows.iloc[0]["raw_value"])
 
+    def test_vix3m_parser_and_term_structure_formula_are_exact(self):
+        payload = b"DATE,OPEN,HIGH,LOW,CLOSE\n01/02/2020,16,17,15,16.5\n"
+        rows = parse_cboe_vix3m(payload, ["2020-01-02", "2020-01-03"])
+
+        self.assertEqual("P3.3_RAW", rows.iloc[0]["sensor_id"])
+        self.assertEqual("VIX3M", rows.iloc[0]["series_id"])
+        self.assertEqual("2020-01-03T09:00:00+08:00", rows.iloc[0]["available_at"])
+
+    def test_discount_rate_expands_effective_rate_to_decision_dates(self):
+        payload = b"""
+        <table><tr><th>EFFECTIVE DATE OF CHANGE</th><th>DISCOUNT</th></tr>
+        <tr><td>2016/7/1</td><td>1.375</td></tr>
+        <tr><td>2020/3/20</td><td>1.125</td></tr></table>
+        """
+        rows = parse_cbc_discount_rate(payload, ["2020-03-20", "2020-03-23", "2020-03-24", "2020-03-25"])
+
+        self.assertEqual(["2020-03-23", "2020-03-24"], rows["observation_date"].tolist())
+        self.assertEqual([1.125, 1.125], rows["raw_value"].tolist())
+
     def test_nasdaq_parser_rejects_wrong_symbol_and_maps_next_session(self):
         payload = json.dumps(
             {
@@ -172,6 +193,25 @@ class Round2SourceTests(unittest.TestCase):
 
         self.assertEqual("0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5", risks.iloc[-1]["formula_id"])
         self.assertEqual(40, len(risks))
+
+    def test_vix_term_structure_uses_vix_over_vix3m(self):
+        dates = pd.bdate_range("2018-01-02", periods=300).strftime("%Y-%m-%d").tolist()
+        base = pd.DataFrame(
+            {
+                "sensor_id": "P3.3",
+                "observation_date": dates,
+                "available_at": [f"{date}T09:00:00+08:00" for date in dates],
+                "raw_value": [10.0 + 0.01 * index for index in range(300)],
+                "series_id": "VIX3M",
+                "source_id": "CBOE_VIX3M_HISTORY_PUBLIC",
+                "source_path_or_url": "fixture://vix3m",
+                "vintage": "public_final_daily",
+                "paired_raw_value": [9.0 + 0.01 * index for index in range(300)],
+            }
+        )
+        risks = build_round2_sensor_risks(base)
+
+        self.assertEqual("VIX_OVER_VIX3M", risks.iloc[-1]["formula_id"])
 
 
 if __name__ == "__main__":

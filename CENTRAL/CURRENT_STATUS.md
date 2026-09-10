@@ -1,12 +1,12 @@
 # Current Status
 
-Status: `TW_G_ALL_POOLS_FOUNDATION_READY_FOR_GPT_FREEZE_REVIEW`
+Status: `TW_G_FALSE_FINAL_NA_CORRECTION_READY_FOR_GPT_FREEZE_REVIEW`
 
 ## Execution Result
 
-The final one-pass P1-P7 source closure completed. The deterministic 2017-2025 ledger contains 2,194 Taiwan decision dates. Twelve sensors are materialized, and every other sensor has a precise final NA classification. P3 reaches 65% valid-weight coverage and is operational on 1,942 dates from 2018-01-10 through 2025-12-31; P2 is operational on 333 dates after the new P2.6 warm-up.
+The false-final-NA correction completed. The deterministic 2017-2025 ledger contains 2,194 Taiwan decision dates and 14 materialized sensors. P3.3 VIX/VIX3M and P4.6 CBC Discount Rate were added; verified but unacquired official routes are now acquisition-blocked rather than called unavailable.
 
-Formal state counts are Green 890, Yellow 804, Orange 248, Red 0, and 252 warm-up `NA`. P4.3 remains exactly `0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)`. P2.6 is CBC Interbank Overnight Call-loan Rate with the frozen `0.60*(rate-Median60)+0.40*Delta5` transform.
+Formal state counts are Green 838, Yellow 842, Orange 262, Red 0, and 252 warm-up `NA`. P4 is operational on 1,879 dates; P4.3 remains exactly `0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)`.
 
 ## Materialized Sources
 

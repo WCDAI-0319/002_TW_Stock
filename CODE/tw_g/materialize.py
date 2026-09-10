@@ -45,33 +45,31 @@ SOURCE_UNITS = {
     "P2.6": "Percent",
 }
 FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE = {
-    **{
-        sensor_id: "Official daily index routes were probed, but a complete survivorship-safe TWSE/TPEx membership, adjusted price, and trading-presence chain was not obtained; proxies are prohibited."
-        for sensor_id in [
-            "P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.7", "P1.8", "P1.9",
-            "P1.10", "P1.11", "P1.15", "P1.16",
-        ]
-    },
+    **{sensor_id: "Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited." for sensor_id in ["P1.7", "P1.8", "P1.9", "P1.10", "P1.11", "P1.15"]},
     "P2.3": "No complete official historical funding-stress series with an auditable release clock was obtained; current-series substitution is prohibited.",
     "P2.4": "The SLOOS route requires first-release vintage values and release timestamps that were not obtained from a PIT-safe public extract.",
-    "P2.5": "TWSE MI_MARGN returned HTTP 403 for 2,122 of 2,194 dated requests after 72 valid responses; a complete reproducible daily panel could not be acquired.",
     "P2.7": "No official delinquency/default series with a complete historical publication-time extract was obtained.",
-    "P3.3": "No official VIX term-structure history with the required dated close and source identity was obtained.",
-    "P3.8": "TWSE T86 was verified, but complete same-scope daily foreign-flow and turnover extracts were blocked by the same dated-route access limit; monthly turnover is not a substitute.",
     "P3.9": "The historical TAIFEX positioning source is manual-application-only for this foundation and therefore not directly reproducible.",
     "P4.1": "ALFRED first-release inflation vintages and exact release timestamps were not materialized; current revised history is not PIT-safe.",
-    "P4.4a": "No complete official Fed target-range event history with a verified effective timestamp was materialized.",
-    "P4.6": "No complete Taiwan policy-rate event history with a verified effective timestamp was materialized.",
-    "P4.7": "No complete Taiwan CPI first-release history with publication timestamps was materialized.",
-    "P4.8": "NFCI historical revision/vintage availability was not certified, so the current history cannot be used as PIT evidence.",
     "P5.1": "Current monthly-revenue open data does not establish company-level historical release-time snapshots or a PIT universe.",
-    "P5.5": "The official export-order route was identified, but a complete release-time historical archive was not directly materialized.",
-    "P6.1": "The official industrial-production route was identified, but a complete release-time historical archive was not directly materialized.",
-    "P6.2": "The official export route was identified, but a complete release-time historical archive was not directly materialized.",
-    "P6.3": "The official retail-sales route was identified, but a complete release-time historical archive was not directly materialized.",
-    "P6.4": "The official unemployment route was identified, but a complete historical release-time series was not directly materialized.",
-    "P6.5": "The official payroll/wage route was identified, but a complete historical release-time series was not directly materialized.",
-    "P7.9": "TWSE MI_QFIIS historical foreign-holdings routes were not directly obtainable from the official public endpoint variants probed.",
+}
+ACQUISITION_BLOCKED = {
+    **{sensor_id: "The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker." for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
+    "P2.5": "TWSE MI_MARGN is documented with historical Download CSV, but the dated API produced 72 valid rows then 2,122 HTTP 403 responses; complete cached/throttled acquisition remains blocked.",
+    "P3.8": "TWSE T86 documented historical Download CSV exists, but complete reproducible same-scope daily acquisition was not obtained after alternate-host attempts; monthly turnover was not substituted.",
+    "P4.4a": "The official Fed target-range history exists, but the reproducible event extract was not acquired in this execution.",
+    "P4.7": "Official DGBAS CPI release pages exist, but the complete release-date historical archive was not acquired in this execution.",
+    "P6.1": "Official MOEA historical releases exist, but the complete release-date industrial-production archive was not acquired in this execution.",
+    "P6.2": "Official MOF historical export releases exist, but the complete release-date export archive was not acquired in this execution.",
+    "P6.3": "Official MOEA historical releases exist, but the complete release-date retail-sales archive was not acquired in this execution.",
+    "P6.4": "Official DGBAS unemployment releases exist, but the complete release-date archive was not acquired in this execution.",
+    "P6.5": "Official DGBAS payroll/earnings releases exist, but the complete release-date archive was not acquired in this execution.",
+}
+SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED = {
+    "P4.1": "ALFRED first-release source/vintage routes exist, but the active CorePCE/CoreCPI acceleration semantics are not frozen.",
+    "P4.8": "ALFRED NFCI vintage routes exist, but a reproducible decision-time vintage/release mapping is not frozen.",
+    "P5.5": "Official release history exists, but the active growth-plus-acceleration contract does not freeze coefficients or acceleration semantics.",
+    "P7.9": "Official MI_QFIIS historical holdings source exists, but the market-cap weighting denominator is not frozen.",
 }
 FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN = {
     "P1.6": "The breakout-failure event definition and required adjusted constituent history are not both frozen.",
@@ -508,9 +506,10 @@ def _source_certification_matrix(
             )
         else:
             status = (
-                "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN"
-                if sensor_id in FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN
-                else "FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE"
+                "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN" if sensor_id in FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN
+                else "ACQUISITION_BLOCKED" if sensor_id in ACQUISITION_BLOCKED
+                else "SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED" if sensor_id in SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED
+                else "TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE"
             )
             statuses.append(status)
             starts.append(None)
@@ -518,10 +517,10 @@ def _source_certification_matrix(
             reasons.append(
                 FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN.get(
                     sensor_id,
-                    FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE.get(
+                    ACQUISITION_BLOCKED.get(sensor_id, SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED.get(sensor_id, FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE.get(
                         sensor_id,
                         "No accepted date-level source was supplied to this execution; fail closed rather than infer a substitute.",
-                    ),
+                    ))),
                 )
             )
             actual_series_ids.append(None)

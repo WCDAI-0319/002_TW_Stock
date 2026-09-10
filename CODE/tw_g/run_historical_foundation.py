@@ -15,8 +15,10 @@ from CODE.tw_g.calendar import load_legacy_taiwan_calendar
 from CODE.tw_g.materialize import materialize_foundation, sha256_file
 from CODE.tw_g.sources import (
     parse_cbc_call_loan,
+    parse_cbc_discount_rate,
     parse_cbc_usdtwd,
     parse_cboe_vix,
+    parse_cboe_vix3m,
     parse_fred_series,
     parse_nasdaq_history,
     parse_twse_monthly_market,
@@ -47,6 +49,8 @@ ROUND2_TRUSTED_INPUT_SHA256 = {
 }
 ALL_POOLS_TRUSTED_INPUT_SHA256 = {
     "cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
+    "cboe_vix3m.csv": "9a99a8266db598e54b1b85f826e32af46c9aae589aeae2dde93fdbe3313f5f5b",
+    "cbc_discount_pages": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
 }
 
 
@@ -105,11 +109,46 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     call_loan_root = all_pools_root / "cbc_call_loan"
     if not call_loan_root.is_dir():
         raise FileNotFoundError(call_loan_root)
-    all_pools_hashes = {"cbc_call_loan_pages": _directory_hash(call_loan_root)}
+    correction_root = repo_root / "DATA" / "raw" / "tw_g" / "false_final_na_20260911"
+    correction_paths = {
+        "cboe_vix3m.csv": correction_root / "cboe_vix3m.csv",
+        "cbc_discount_current.html": correction_root / "cbc_discount_current.html",
+        "cbc_discount_2.html": correction_root / "cbc_discount_2.html",
+        "cbc_discount_3.html": correction_root / "cbc_discount_3.html",
+    }
+    for path in correction_paths.values():
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    correction_hashes = {name: sha256_file(path) for name, path in correction_paths.items()}
+    all_pools_hashes = {
+        "cbc_call_loan_pages": _directory_hash(call_loan_root),
+        "cboe_vix3m.csv": correction_hashes["cboe_vix3m.csv"],
+        "cbc_discount_pages": _aggregate_hash(
+            correction_hashes,
+            ["cbc_discount_current.html", "cbc_discount_2.html", "cbc_discount_3.html"],
+        ),
+    }
     if not all_pools_source_hashes_verified(all_pools_hashes):
         raise ValueError("TW-G all-pool source evidence hash mismatch")
+    vix = parse_cboe_vix(round2_paths["cboe_vix_history.csv"].read_bytes(), dates)
+    vix3m = parse_cboe_vix3m(correction_paths["cboe_vix3m.csv"].read_bytes(), dates)
+    term = vix[["observation_date", "available_at", "raw_value"]].merge(
+        vix3m[["observation_date", "raw_value"]], on="observation_date", suffixes=("_vix", "_vix3m")
+    )
+    term["raw_value"] = term["raw_value_vix"] / term["raw_value_vix3m"]
+    term["sensor_id"] = "P3.3"
+    term["series_id"] = "VIX_OVER_VIX3M"
+    term["source_id"] = "CBOE_VIX_VIX3M_HISTORY_PUBLIC"
+    term["source_path_or_url"] = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"
+    term["vintage"] = "public_final_daily"
+    discount = parse_cbc_discount_rate(
+        b"".join(correction_paths[name].read_bytes() for name in ["cbc_discount_current.html", "cbc_discount_2.html", "cbc_discount_3.html"]),
+        dates,
+    )
     round2_frames = [
-        parse_cboe_vix(round2_paths["cboe_vix_history.csv"].read_bytes(), dates),
+        vix,
+        term[["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]],
+        discount,
         parse_nasdaq_history(
             round2_paths["nasdaq_sox_2017_2025.json"].read_bytes(), "SOX", "P3.4", dates
         ),
@@ -171,6 +210,10 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         {
             "sensor:P3.1": round2_hashes["twse_fmtqik_2017_2025.zip"],
             "sensor:P3.2": round2_hashes["cboe_vix_history.csv"],
+            "sensor:P3.3": _aggregate_hash(
+                {"vix": round2_hashes["cboe_vix_history.csv"], "vix3m": all_pools_hashes["cboe_vix3m.csv"]},
+                ["vix", "vix3m"],
+            ),
             "sensor:P3.4": round2_hashes["nasdaq_sox_2017_2025.json"],
             "sensor:P3.5": round2_hashes["nasdaq_comp_2017_2025.json"],
             "sensor:P3.6": _aggregate_hash(
@@ -179,6 +222,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P3.7": round2_hashes["fred_dexjpus_2016_2025.csv"],
             "sensor:P4.3": sha256_file(fred_path),
             "sensor:P2.6": all_pools_hashes["cbc_call_loan_pages"],
+            "sensor:P4.6": all_pools_hashes["cbc_discount_pages"],
         }
     )
     source_evidence_verified = source_hashes_verified(source_hashes)

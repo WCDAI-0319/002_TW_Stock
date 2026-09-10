@@ -80,6 +80,21 @@
     },
     {
       "available_at_rule": "next Taiwan tradable open after observation",
+      "extract_sha256": "6841818f00cb0755f0b732efba4691814cdd6b265648f028c0ade345e67a8b88",
+      "formula_id": "VIX_OVER_VIX3M",
+      "provider_source_id": "CBOE_VIX_VIX3M_HISTORY_PUBLIC",
+      "raw_artifact_sha256": "83a9b41cc5e5fbfed42abf90fb09a96196ed995c8a6cb0c91746c04112b25133",
+      "revision_vintage_notes": "Official/public final daily history; no current-value backfill across missing dates.",
+      "schema": "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage",
+      "sensor_id": "P3.3",
+      "series_id": "VIX_OVER_VIX3M",
+      "source_path_or_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+      "units": "Percent",
+      "valid_from_available_at": "2017-01-03T01:00:00+00:00",
+      "valid_to_available_at": "2025-12-31T01:00:00+00:00"
+    },
+    {
+      "available_at_rule": "next Taiwan tradable open after observation",
       "extract_sha256": "caad9fb2d4f88bc7c357391a62baa273384ce59e87c2c13d35fcac3062defe9f",
       "formula_id": "0.70_DOWNSIDE_R1_0.30_DOWNSIDE_R5_SQRT5",
       "provider_source_id": "NASDAQ_INDEX_HISTORY_PUBLIC",
@@ -182,17 +197,32 @@
       "units": "Percent",
       "valid_from_available_at": "2018-01-04T01:00:00+00:00",
       "valid_to_available_at": "2025-12-31T01:00:00+00:00"
+    },
+    {
+      "available_at_rule": "next Taiwan tradable open after observation",
+      "extract_sha256": "dbb31c0a7c326d48d35d46b87574378d28fead0569e100229d6e7f97d52ccfec",
+      "formula_id": "0.70_DELTA63_0.30_DELTA21",
+      "provider_source_id": "CBC_DISCOUNT_RATE_HISTORY",
+      "raw_artifact_sha256": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
+      "revision_vintage_notes": "Official/public final daily history; no current-value backfill across missing dates.",
+      "schema": "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage",
+      "sensor_id": "P4.6",
+      "series_id": "CBC_DISCOUNT_RATE",
+      "source_path_or_url": "https://www.cbc.gov.tw/en/lp-695-2-1-60.html",
+      "units": "Percent",
+      "valid_from_available_at": "2018-04-20T01:00:00+00:00",
+      "valid_to_available_at": "2025-12-31T01:00:00+00:00"
     }
   ],
   "output_frame_sha256": {
-    "coverage_summary_by_pool_year.csv": "40d617214b77c0463a844ba44ec99bbaf05225e053c4df44c98a4030907a405c",
-    "daily_g_ledger_2017_2025.csv": "6f46236dffe55570c56e1056d5ffdad893e056aa5369b44e070334c1704af14e",
-    "date_pool_coverage.csv": "c40061d8739a516903b1b360fc709ea557f7e6ed6e9db67a44e9a3404aa59453",
-    "failure_na_ledger.csv": "705d3c4a2ddf8c945031fe34eef36b284ce9c2644e2d96ba9999a03470ae7b79",
-    "final_irreducible_na_matrix.csv": "705d3c4a2ddf8c945031fe34eef36b284ce9c2644e2d96ba9999a03470ae7b79",
-    "pool_state_intermediate.csv": "e455eeedfed2140e0d810222d8506179df24dc665987de2b7e31b6d7559b28fd",
-    "sensor_risk_observations.csv": "6724aaa3396c32e87c629e08cc062c842b4c6a13649bb979350730387132342b",
-    "sensor_source_certification_matrix.csv": "9607dca0083e780194cbee9af51c00e1b2122272def570b3981149aa3e76dff0"
+    "coverage_summary_by_pool_year.csv": "6a7c80390c0798cbb72443c0e28c05f80a7e25936618a112801bf7c8e1e8736d",
+    "daily_g_ledger_2017_2025.csv": "10f32464f5fdd6ee1eac355ecfa381deebb48e042f3805f3bca9dce9d13ce900",
+    "date_pool_coverage.csv": "6998beeba84b85a0c57d8ed55043ea99c8792725b6defaac59e3ccf70eef7e4a",
+    "failure_na_ledger.csv": "d1e8c4b072ce515bf0dd80dfcc8cc43b022cc6ec59fe7951652e576b90fbe6f7",
+    "final_irreducible_na_matrix.csv": "d1e8c4b072ce515bf0dd80dfcc8cc43b022cc6ec59fe7951652e576b90fbe6f7",
+    "pool_state_intermediate.csv": "d1f53579c7072a0bab89ac7aab037b2cf1daec15ee21eeb4cbdac94ad5d8541c",
+    "sensor_risk_observations.csv": "7bb8a0e50e34a3a46a358e18da6553bac36279c258961c6b8fd66963fddbdbee",
+    "sensor_source_certification_matrix.csv": "82e82e7a212fc3792af768ca8a17a4a21d4be37140107c888eea741f97c8089d"
   },
   "period": {
     "end": "2025-12-31",
@@ -201,6 +231,8 @@
   "source_evidence_verified": true,
   "source_hashes": {
     "all_pools/cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
+    "all_pools/cbc_discount_pages": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
+    "all_pools/cboe_vix3m.csv": "9a99a8266db598e54b1b85f826e32af46c9aae589aeae2dde93fdbe3313f5f5b",
     "fred_daily_l1_panel.csv": "a6e3f0a534b55fe8298c7339da5e0d6857f5d40f713332b94387ed3d5e21a1e2",
     "round2/cbc_usdtwd_2017.html": "cf8791e0d440da00d74db102b350aea2d1df9bafae58ab04e5b2044fc809ae11",
     "round2/cbc_usdtwd_2018.html": "63a2d3636862bf87ecc74fc87039a2e34c7809f32c063616f639342808c3bf9a",
@@ -221,11 +253,13 @@
     "sensor:P2.6": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
     "sensor:P3.1": "cfc97014274eeb8b97570eb6c23145f50c10a30052995de12790a2afba282e4a",
     "sensor:P3.2": "f0ad5e46d3acaf713d419e2c4ac32f1c2f98d64779d1d07108cd8666cc99e1f7",
+    "sensor:P3.3": "83a9b41cc5e5fbfed42abf90fb09a96196ed995c8a6cb0c91746c04112b25133",
     "sensor:P3.4": "a3892700b106a62d64f9cfb0d3167e515e284e1bc9687373386d1273ffeca9bb",
     "sensor:P3.5": "dde6cc98ef997e2f8d8b80d370aa3dc55184b836fd349d1c8628afc4ab6661c6",
     "sensor:P3.6": "885edcf18f464ec7e7ef77775d6c8826cc1fa7c11a2342035a0072d8c1dc6bdc",
     "sensor:P3.7": "fd2f10a7d7073ebbf6dc3a3532363ea1ee9f8ee6c7ce5abb7fe31b866d8747b2",
     "sensor:P4.3": "a6e3f0a534b55fe8298c7339da5e0d6857f5d40f713332b94387ed3d5e21a1e2",
+    "sensor:P4.6": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
     "tw_g_source_certification_final.csv": "90645dda9b8e7908d69380580893d9151772ddf253b42c0ac55834874a46813e"
   },
   "uses_2026_outcomes": false
