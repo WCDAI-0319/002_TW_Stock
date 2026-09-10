@@ -1,17 +1,24 @@
-status: IDLE
-task_id: IDLE
+status: READY
+task_id: JOB1-RESIDUAL-V2-COVERAGE-20260910-03
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7e9ba921e33a26378042e9f66e5d1957ae9651eb
+input_hash_or_blob: 8db09a17607ab957efbf29f56b39a45b9a89bb44
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `IDLE_FOR_LOCAL_SYNC`
+Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-No executable Codex job is active.
+Active task: process the tracked `DATA/Download/` ingress first, canonicalize/delete it before substantive Job 1 work, integrate the combined 154 residual intervals, and rerun the protected 3,766,335-row coverage audit.
 
-Local action allowed now:
-- `git pull --ff-only origin main`
+Required ingress files:
+- `DATA/Download/job1_industry_residual_124_rebuilt_chain_v2.csv`
+- `DATA/Download/job1_industry_residual_8476_patch.csv`
 
-After local synchronization is confirmed, ChatGPT/PGT will publish a fresh READY dispatch for Job 1 residual-v2 coverage execution.
+Ingress gate must yield exactly 124 residual codes / 154 intervals and leave `DATA/Download/` empty before main Job work.
+
+Completion gate:
+- `missing_historical_tradable_security_date_industry = 0`
+- `unmapped_codes = []`
+
+If non-zero, remain BLOCKED and report exact residual code/date/market/reason. Do not enter Job 2 or touch 2026 holdout outcomes.
