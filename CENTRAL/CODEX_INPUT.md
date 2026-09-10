@@ -1,86 +1,155 @@
-status: COMPLETE
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-RESIDUAL-V2-COVERAGE-20260910-04
+task_id: JOB1-CORE-TRADE-VALIDATION-20260910-05
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
-Execution result: `JOB1-RESIDUAL-V2-COVERAGE-20260910-04` completed. The canonical residual chain covers the protected 2017-2025 presence dataset with `missing_historical_tradable_security_date_industry = 0` and `unmapped_codes = []`. No follow-on Job is authorized by this record.
+## Job 1 — complete core trade validation before any Job 2 transition
 
-## Job 1 — residual v2 segmented ingress + full coverage rerun
+### Context
+The dated market/industry prerequisite is now closed:
+- protected 2017-2025 presence rows: 3,766,335
+- missing_historical_tradable_security_date_industry = 0
+- unmapped_codes = []
+- 2,276 dated intervals
 
-### Hard pre-job ingress gate
-Before any substantive Job 1 work, process `DATA/Download/` first.
+This does NOT by itself prove the Job 1 core trade model has sufficient expectancy or candidate density. Job 1 must satisfy the ROADMAP contract:
 
-Required ingress files:
-- `DATA/Download/job1_residual_v2_part01.csv`
-- `DATA/Download/job1_residual_v2_part02.csv`
-- `DATA/Download/job1_residual_v2_part03.csv`
-- `DATA/Download/job1_residual_v2_part04.csv`
-- `DATA/Download/job1_residual_v2_part05.csv`
-- `DATA/Download/job1_residual_v2_part06.csv`
-- `DATA/Download/job1_residual_v2_part07.csv`
-- `DATA/Download/job1_residual_v2_part08.csv`
+`Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`
 
-Do not use the superseded malformed single-file ingress or old 8476 patch; both were removed from main.
+No portfolio compounding, allocation, G/Market Safety, Crash, Recovery, NAV optimization, Job 2 work, or 2026 outcomes.
 
-Preflight requirements:
-1. Parse every part with a standard CSV parser; every row must have exactly the 12 header fields.
-2. Concatenate the 8 parts, preserving all rows.
-3. Validate combined package exactly:
-   - 124 residual codes
-   - 154 dated intervals
-   - 0 invalid date ranges
-   - 0 internal lifecycle gaps within each expected listing lifecycle
-   - 0 same-code+market overlaps
-4. If any check fails, stop BLOCKED and report exact file/row/reason. Do not execute main Job work.
-
-If preflight passes, before main Job execution:
-1. materialize/merge the combined ingress into the correct canonical Job 1 data location;
-2. map compact source refs (`JOB1_EVENTS_AUDITED`, `JOB1_LISTING_INITIAL`, `TWSE_OFFICIAL_DELIST`, `TWSE_OFFICIAL_LISTING`, `TPEX_OFFICIAL_LIFECYCLE`) back to the existing canonical evidence tables/official provenance already in repo;
-3. preserve evidence_grade and dated lifecycle semantics;
-4. repair all active references so no formal artifact depends on `DATA/Download/...`;
-5. delete all 8 consumed ingress files;
-6. verify `DATA/Download/` is empty;
-7. only then begin substantive Job 1 coverage work.
+### Hard preflight
+1. `git pull --ff-only origin main` and inspect pulled paths.
+2. Run the repository Download ingress gate first. If `DATA/Download/` contains files, canonicalize/repair references/delete them and require Download empty before substantive work.
+3. Verify the current canonical dated-industry inputs are the completed Job 1 versions and coverage remains zero-missing.
+4. Verify 2026 remains sealed.
+5. If an authoritative Job 1 trade pipeline already exists, reuse it. Do not create a parallel competing implementation unnecessarily.
 
 ### Objective
-Use the canonicalized 154 residual intervals to patch/extend the current Job 1 dated industry materialization and rerun the protected 3,766,335-row 2017-2025 presence coverage audit.
+Run the complete Monster50 primary/core Job 1 pipeline on 2017-2025 only and produce a fresh independent trade ledger plus a decision-grade Job 1 KPI package that answers:
 
-Important corrections already encoded:
-- `1752`: continuous TPEX in the required window; reject prior erroneous 2022 termination/transfer interpretation.
-- `3452`: TPEX for required presence through 2020-01-10.
-- `6873`: TWSE Innovation Board from 2023-03-06; later Main Board move remains TWSE.
-- `8462`: TPEX through 2019-03-14, TWSE from 2019-03-15.
-- `8913`: TPEX tradable through 2020-01-13.
-- `8476`: full three-interval chain is included in part08.
+1. What is net expectancy per independent trade?
+2. Is trade/candidate density sufficient each year?
+3. Does the model actually capture enough high-upside stocks rather than relying on a few outliers?
+4. Is performance stable across years and not concentrated in a few codes/years/industries?
+5. Are downside and execution characteristics acceptable for freezing a Job 1 core candidate?
 
-### Source/PIT rule
-Do NOT treat historical-date TWSE/TPEx category-query snapshots as PIT industry truth. Do not static-backfill present-day industry. Preserve dated market lifecycle and audited industry event transitions. Fail closed on real conflicts.
+Rapid20 is a secondary challenger only. Do not let Rapid20 substitute for the required Monster50 primary result.
 
-### Completion gate
-DONE requires all of:
-- `missing_historical_tradable_security_date_industry = 0`
-- `unmapped_codes = []`
-- no lifecycle overlap
-- no uncovered tradable-date gap
-- no silent current/static industry backfill
-- no unresolved source conflict
+### Required outputs — Monster50
+Produce/rebuild the independent trade ledger with enough fields to audit at minimum:
+- code
+- signal/select date
+- entry date and entry price
+- exit date and exit price
+- holding days
+- gross return
+- net return after the current Job 1 transaction-cost convention
+- exit reason
+- relevant select/entry candidate identifiers or rank/score fields needed for traceability
+- industry at signal/entry date where applicable
+
+Then report overall and by calendar year 2017-2025:
+- trade count
+- unique code count
+- candidate/select count before entry, where pipeline semantics make this measurable
+- entry conversion rate = entered trades / selectable candidates
+- mean net return per trade
+- median net return per trade
+- win rate
+- Profit Factor
+- average winner
+- average loser
+- payoff ratio
+- return standard deviation or another explicit dispersion measure
+- P10 / P25 / P75 / P90 trade-return quantiles
+- average and median holding days
+
+### High-upside / potential-stock capture audit
+Do NOT answer candidate sufficiency from trade count alone.
+
+Using outcome labels only for retrospective Job 1 evaluation, not for signal construction or parameter fitting, report:
+- count and share of entered trades achieving >= +10%, >= +20%, >= +30%, >= +50% net return
+- count/share of unique entered codes achieving those thresholds
+- if the existing Job 1 label contract defines Monster50/large-winner opportunity labels, compute opportunity recall/capture rate against that frozen label contract; do not invent a new optimized label
+- if formal opportunity recall cannot be computed from current frozen labels, state exactly why and report only the observable entered-trade upside distribution
+
+Also report missed-opportunity diagnostics if available from the frozen label contract:
+- eligible high-upside opportunities
+- selected
+- entered
+- missed at Select
+- missed at Entry
+
+### Density / concentration audit
+Report:
+- trades per year and per month distribution
+- months with zero trades, by year
+- top 5 and top 10 codes' share of total positive P&L
+- top 5 and top 10 trades' share of total positive P&L
+- industry concentration of trades and positive P&L
+- best and worst calendar years by per-trade expectancy
+- leave-one-year-out overall expectancy/PF table, or equivalent year-exclusion sensitivity
+- result with top 5 winning trades removed
+- result with top 10 winning trades removed
+
+The purpose is to distinguish a broadly useful stock-selection edge from a result driven by a few monster outliers.
+
+### Comparison / incumbent requirement
+If a current Monster50 incumbent/champion ledger is reproducible under the same 2017-2025 data and cost convention, include it as the mandatory comparison. Do not silently compare against stale Run One accepted trades or different cost/data conventions.
+
+For each comparable candidate report at minimum:
+- mean/median net return per trade
+- win rate
+- Profit Factor
+- trade count
+- yearly positive-expectancy count
+- high-upside threshold counts
+- concentration sensitivity
+
+If no fair incumbent comparison is reproducible, say so explicitly rather than manufacturing comparability.
+
+### PIT / anti-overfit rules
+- 2017-2025 only.
+- 2026 remains sealed.
+- No current/static industry backfill.
+- No accepted-trade replay as source generation.
+- No parameter tuning to improve this report unless the current Job 1 contract explicitly calls for an already-authorized unresolved research comparison.
+- Do not add year-specific exceptions.
+- Outcome thresholds in the high-upside audit are evaluation diagnostics only, never signal inputs.
+
+### Job 1 decision gate
+Do NOT mark Job 1 complete merely because code/tests run.
+
+End with one of:
+
+`JOB_1_CORE_TRADE_VALIDATION_READY_FOR_USER_DECISION`
+
+or
+
+`JOB_1_CORE_TRADE_VALIDATION_BLOCKED`
+
+The final package must state:
+- Recommended Final, if evidence supports one
+- up to 3 genuinely meaningful candidates only if real alternatives exist
+- KPI comparison
+- whether candidate density is sufficient
+- whether high-upside capture is sufficient
+- concentration/outlier dependence assessment
+- robustness/PIT/source status
+- exact unresolved blocker, if any
+
+Do not enter Job 2 or TW-G closure without explicit user approval.
+
+### Required repo artifacts
+Use existing Job 1 output conventions where possible. Ensure the final decision package and independent trade ledger are stored under the appropriate canonical Job 1/model paths, not `DATA/Download/`.
+Update `CENTRAL/CURRENT_STATUS.md` so it no longer treats industry coverage closure alone as final Job 1 completion if core-trade validation is still pending.
+
+Before checkpoint/push:
 - relevant tests pass
 - `DATA/Download/` empty
-- 2026 holdout untouched
-
-If non-zero, remain BLOCKED and report exact `code + date_range + expected_market + failure_class + reason` only. Do not enter Job 2.
-
-### Output
-Report concisely:
-- 8 ingress files parsed successfully or exact failure
-- combined code/interval counts
-- canonical destination
-- Download empty confirmation
-- tests run/pass count
-- final interval count
-- final missing metric
-- final unmapped_codes
-- exact residuals if non-zero
+- 2026 untouched
+- no formal artifact references transient Download paths
