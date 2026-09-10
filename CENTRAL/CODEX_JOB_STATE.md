@@ -1,32 +1,44 @@
-status: COMPLETE
-task_id: JOB1-M50-CA-ACCOUNTING-CLOSURE-20260910-16
+status: READY
+task_id: GOV-SINGLE-WRITER-DOWNLOAD-INTAKE-20260910-17
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 88872034eada3659f517f4550584b959f609fcb1
+input_hash_or_blob: 26664b42d9244c00ec0f35cef54eccb631408327
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `JOB_1_M50_CA_ACCOUNTING_READY_FOR_GPT_REVIEW`
+Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-Completed task: Monster50 CA Accounting Closure only.
+Active task: Single-Writer Download Intake workflow bootstrap only.
 
-Completion: strict crossings were reclassified; the isolated shares-plus-cash helper and independent no-event invariant passed; fixed comparisons were regenerated in `DATA/derived/monster50_job1/ca_accounting_closure_20260910/`.
+This is the final legacy GPT-authored canonical READY transaction. Execute the complete package at:
 
-Result: all 111 affected event terms are `CA_SOURCE_MISSING_FAIL_CLOSED` because the available official historical route lacks the entitlement fields required for a unique economic reconstruction. The 70 strict trade and 250 strict label crossings are excluded from formal economic summaries. No source term was inferred.
+`DATA/Download/GPT_HANDOFF_20260910_1757_SINGLE_WRITER_BOOTSTRAP/`
+
+Required order:
+1. preflight;
+2. Backup Skill before governance mutation;
+3. TDD new Download-only intake behavior;
+4. implement single-writer workflow and `do job` intake;
+5. knowledge-ingest audit/canonicalization;
+6. consume Download package and verify empty;
+7. run workflow + full relevant repo tests;
+8. reconcile canonical state/recovery files;
+9. run final `SKILLS/rule_audit/SKILL.md` AFTER all changes;
+10. require Rule Audit PASS / Total Unresolved = 0;
+11. push and STOP for GPT review.
 
 Hard boundaries:
-- no autonomous tuning;
-- no new Select/Entry/Exit thresholds;
-- no D23 replacement;
-- no TW-G/G work;
+- no model research/tuning;
+- no CA-censored gate implementation;
+- no D23;
+- no TW-G/G;
 - no Rapid20;
-- no Job 2 allocation/sizing/add-reduce/NAV;
+- no Job 2;
 - no 2026 outcomes;
 - Run One read only;
 - no automatic follow-on.
 
-Required report completed:
-`RESULTS/JOB_1_M50_CA_ACCOUNTING_CLOSURE_20260910.md`
-
-Stop for GPT review. No follow-on is authorized.
+Completion:
+- `GOV_SINGLE_WRITER_DOWNLOAD_INTAKE_READY_FOR_GPT_REVIEW`
+- `GOV_SINGLE_WRITER_DOWNLOAD_INTAKE_BLOCKED`
