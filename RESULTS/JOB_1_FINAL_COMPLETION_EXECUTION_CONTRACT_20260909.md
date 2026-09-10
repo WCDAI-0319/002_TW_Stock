@@ -128,7 +128,7 @@ Status must be one of:
 
 Create/update:
 
-`RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260909.md`
+`RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260910.md`
 
 It must contain:
 
@@ -156,7 +156,7 @@ Only if the primary/core model has an outcome-safe source-generated path and pas
 
 If Monster50 primary remains source-blocked and no user-authorized challenger replaces it:
 
-`JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
+`JOB_1_READY_FOR_USER_DECISION`
 
 **C. Validation failure**
 

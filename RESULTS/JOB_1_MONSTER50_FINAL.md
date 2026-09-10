@@ -1,9 +1,9 @@
 # Job 1 Monster50 Final
 
-Status: `ORIGINAL_DEFINITION_SOURCE_BLOCKED__INDUSTRY_FREE_CHALLENGER_REQUIRED_FOR_NEXT_STEP`
+Status: `RESEARCH_PROXY_COMPLETE__FORMAL_FREEZE_BLOCKED`
 
-The original D31/D36 and D47 primary definition remains preserved. D50-QUALITY and D50-BALANCED are recorded as Run One coverage alternatives, not freshly invented challengers. All of them require dated industry membership, `industry_rs20`, and `stock_vs_ind20`; these cannot be reconstructed from a current/static mapping without historical-category contamination.
+The original D31/D36 and D47 primary definition remains preserved. D50-QUALITY and D50-BALANCED remain Run One coverage alternatives, not freshly invented challengers. The dated industry reconstruction now covers all protected 2017-2025 ordinary-equity presence rows without static/current category backfill.
 
-The recovered evidence includes a reconciled official TWSE 2017-01-03 category seed (`PIT_AMBER`), an official 2017-2025 corporate-action event mirror used only for raw-price quarantine, and the read-only legacy OHLCV proxy. Neither provides the complete, provenance-backed 2017-2025 industry interval/event chain or semiconductor taxonomy/multiplier history needed by the original definition.
+The outcome-safe `M50-R2-D31STYLE-V1` replay uses strictly-prior 252-session quantiles, the 60-session corporate-action quarantine, dated industry intervals, next-open Entry, D44 proof failure, and D42 hold/profit exit. It generated 9,345 independent 2018-2025 research-proxy trades: 1.43% average return, -2.16% median, 1.25 profit factor, and 3.05% capture at +50%. The full ledger and yearly table are in `DATA/derived/monster50_job1/research_proxy_replay_20260910/metrics.json`.
 
-No static backfill, substitute classification, or silent industry-free redefinition was used. D69 is preserved as the Monster50 Weak/Addon 10-day repeated-entry cap and D72 C6 as the Monster50 Weak-only repeat-pressure D3 exit, but neither can be isolated from the source-blocked original stack. Monster50 cannot enter formal Stage A/B/C validation or freeze on the available sources. The remaining decision is to supply/authorize a versioned dated-industry interval source, or explicitly authorize a separately specified industry-free challenger.
+No static backfill, substitute classification, D23/D30 outcome pool, accepted-trade input, or 2026 row was used. D69 and D72 remain out of this independent proxy because their stateful ledgers are unresolved. Formal Stage A/B/C validation and freeze remain blocked by the missing certified market/0050 and adjusted-price source chain; the research result cannot be promoted.

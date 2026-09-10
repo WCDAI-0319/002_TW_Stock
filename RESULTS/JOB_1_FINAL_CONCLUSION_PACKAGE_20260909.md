@@ -1,6 +1,8 @@
 # Job 1 Final Conclusion Package
 
-Status: `JOB_1_PRIMARY_SOURCE_BLOCKED__AWAITING_USER_DECISION`
+Status: `SUPERSEDED_BY_JOB_1_FINAL_CONCLUSION_PACKAGE_20260910`
+
+Superseded checkpoint. The current Job 1 conclusion is `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260910.md`; the industry residual v2 closure and the independent Monster50 research-proxy replay occurred after this record.
 
 Monster50 is blocked after a real source test, not the stale prior availability claim: its user-approved industry reconstruction materialized 2,149 intervals but left `missing_historical_tradable_security_date_industry = 112540` across 120 codes. No static classification, PE/category endpoint label, accepted-trade table, future outcome, 2026 data, or Job 2 work was used.
 

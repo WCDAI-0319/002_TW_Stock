@@ -1,6 +1,8 @@
 # Job 1 Core Trade Model Comparison
 
-Status: `FINAL_TRADEOFF__MONSTER50_SOURCE_DECISION_REQUIRED__RAPID20_PROXY_CANDIDATE_ONLY`
+Status: `SUPERSEDED_BY_JOB_1_FINAL_CONCLUSION_PACKAGE_20260910`
+
+This checkpoint predates the completed Monster50 research-proxy replay. The single current Job 1 comparison authority is `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260910.md`.
 
 | Lane | Original-definition result | Outcome-safe reconstruction | Current validation | Selection |
 | --- | --- | --- | --- | --- |

@@ -1,15 +1,15 @@
-status: READY
+status: COMPLETED
 task_id: JOB1-COMPLETE-WITH-DEPENDENCY-CLOSURE-20260910-07
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7aaeec383c26c15401b85cde785bf9dd0657fc12
+input_hash_or_blob: e219fcf319b96a31257ff21e1e25762d529387b6
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `JOB_1_READY_FOR_USER_DECISION`
 
-Mission: finish Job 1 end-to-end, including repairable Monster50 dependency closure and final performance tables for both independent lanes.
+Mission completed: Job 1 closed its repairable Monster50 dependencies, completed research-proxy performance packages for both independent lanes, and retained the formal source gate.
 
 Lane semantics:
 - Monster50 = primary/core lane
@@ -23,6 +23,6 @@ Required final package:
 - formal/research-only PIT status clearly labeled
 - recommendation/status per lane
 
-Do not stop at the first repairable dependency. Use `JOB_1_BLOCKED` only for genuinely external/non-reconstructable blockers after documented attempts.
+Formal Monster50 freeze remains blocked only by documented external/non-reconstructed source certification: full-period market/0050 provenance and adjusted-price convention. This does not reopen Job 1 automatically.
 
-Do not enter Job 2. Do not use 2026 outcomes.
+Do not enter Job 2. Do not use 2026 outcomes. A new user dispatch is required for any follow-up.
