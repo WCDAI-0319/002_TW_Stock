@@ -1,111 +1,81 @@
 # Current Status
 
-Status: JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW
+Status: `JOB_1_M50_GPT_REVIEW_COMPLETE__CA_SOURCE_MATERIALIZATION_PENDING`
 
 ## Current Phase
 
-Job 1 remains open. Monster50 and Rapid20 are independent alpha branches and must be tuned separately. Job 2 remains unauthorized. 2026 remains sealed.
+Job 1 remains open. Monster50 and Rapid20 remain independent alpha branches. Job 2 is not authorized. 2026 remains sealed. Run One remains read only.
 
-The completed Monster50 data-foundation audit is:
+The completed local audit is:
 `RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`.
 
-The fixed-rule feature correction rebuilt the research-proxy baseline to 3,098
-executable trades and documented 74 holding-path corporate-action crossings.
-All-trade results remain `PATH_CA_CONVENTION_PENDING`; the next gate is GPT/user
-review of a certified adjusted-price/cash-distribution convention or an explicit
-path-clean-only research scope. No follow-on work is authorized.
+The GPT review is:
+`RESULTS/JOB_1_M50_DATA_FOUNDATION_GPT_REVIEW_20260910.md`.
 
-## Monster50 current baseline — PRE_CA_SAFE provisional evidence
+## Monster50 Data Foundation
 
-Current research evidence uses `ONE_ACTIVE_POSITION_PER_CODE`:
-- 9,410 total triggers;
-- 3,073 executable trades;
-- 6,282 active-position retriggers preserved for future Job 2;
-- mean +1.51%, median -2.08%, win 41.72%, PF 1.27.
+Accepted:
+- the compressed-time corporate-action feature bug was reproduced and the chronological feature-sequence repair is structurally correct;
+- event session t0 through t+60 remains ineligible, with t+61 first potentially eligible;
+- corrected fixed-rule research-proxy stream = 9,410 triggers and 3,098 executable trades;
+- corrected all-trade metrics remain `FEATURE_CA_SAFE / PATH_CA_CONVENTION_PENDING` until holding-path accounting is materialized.
 
-Existing non-frozen RET60 Q20/Q40/Q60 results remain historical comparison anchors only until a CA-safe baseline is regenerated.
+The prior 3,073-trade PRE_CA_SAFE stream is historical diagnostic evidence only.
 
-### Confirmed feature-sequence defect
+The audit's inclusive `entry_date <= event_date <= exit_date` count found 74 event crossings, including four `ENTRY_ON_CA_DATE`. GPT review changes the economic-entitlement test to `entry_date < event_date <= exit_date`: an investor entering on the ex-date does not receive the prior distribution. Entry-on-event remains a separate execution-edge diagnostic and must be reclassified during the next local materialization.
 
-`apply_post_event_quarantine()` marks an ex-right/ex-dividend event date and following 60 sessions as unsafe. Current Monster50 `build_research_proxy_snapshot()` removes these rows before computing `pct_change(20/60)`, volatility and rolling-volume features. This compresses the per-code timeline and permits the first post-quarantine clean rows to reference pre-event clean rows through the deleted interval.
+## Corporate-Action Holding-Path Decision
 
-Correct contract:
-1. preserve the full chronological sequence;
-2. compute stock rolling features on that full sequence;
-3. exclude unsafe signal rows only after stock features exist;
-4. compute same-date industry/market aggregates from clean feature-valid constituents only;
-5. emit only clean decision-time rows.
+The approved research contract is:
+`MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md`.
 
-Off-by-one: event session t0 through t+60 are ineligible; t+61 is first potentially eligible, and its ret60 must reference t+1 rather than a pre-event price.
+Primary convention:
+- cash dividends increase trade cash;
+- free stock distributions increase share count;
+- the economic path is `shares * raw_OHLC + accumulated_cash`;
+- event terms may affect the path only on/after the event date and may never feed pre-event Select/Entry;
+- cash-capital-increase/paid-rights events and any unsupported event type fail closed until an explicit economic-rights convention exists.
 
-All existing Monster50 candidate/tier/performance conclusions remain useful as `PRE_CA_SAFE_DIAGNOSTIC` evidence, not the final research baseline.
+Official historical TWSE/TPEx ex-right/ex-dividend result tables are the preferred event-level reconciliation sources. Source materialization and replay are still pending, so no full crossing PnL is yet called CA-safe.
 
-## Monster50 architecture after baseline sanitation
+## Verification Gap
 
-The current Run Two D31-style proxy is not a semantic replacement for Run One because Run One D31 consumed future-informed D23 preselected pools. Run Two removed D23 and applied D31-style quantile shapes to a broad universe. Current tier mix is ~97.6% `STRONG_BROAD`, showing the intended tier structure has effectively collapsed.
+`test_no_event_sequence_is_unchanged` is not sufficient evidence of before-vs-after invariance because it calls the same current function twice. The next local verification must replace/supplement it with a pinned pre-fix no-event baseline or equivalent independent expected-output fixture and record the actual test command/result.
 
-The next Monster50 architecture therefore requires a fresh PIT-safe upstream quality/ignition layer replacing the role of D23. D31/D36 remains lineage/challenger evidence, not the mandatory architecture center.
+This is a verification gap, not evidence that the production repair is wrong.
 
-Approved search order after CA-safe baseline exists:
-- full mother-set PIT-safe feature materialization;
-- GOOD-environment alpha/quality discovery;
-- Select/ranking architecture validation;
-- Entry confirmation refinement;
-- Profit/Exit state-machine refinement;
-- constrained STRESS parameter surface under the same architecture;
-- final all-year candidate frontier.
+## Monster50 Architecture After Foundation Closure
 
-Preferred final candidate roles remain BALANCED / HIGH_PRECISION / HIGH_CAPTURE, with fewer returned if evidence supports fewer.
+After CA path source/accounting verification passes, resume from the full PIT-safe eligible ordinary-equity universe and build a fresh upstream quality/ignition layer replacing the semantic role of D23. Existing D31/D36 and RET60 Q20/Q40/Q60 remain lineage/survivorship comparators only.
 
-## Regime research contract
+Research order:
+`PIT-safe mother set -> D23 replacement / quality -> Select -> Entry -> Profit/Exit`.
 
-Research-only opportunity proxies:
-- warm-up: 2017;
-- GOOD/high-opportunity: 2020, 2021, 2023, 2024, 2025;
-- BRIDGE: 2019;
-- STRESS: 2018, 2022.
+Candidate roles remain `BALANCED`, `HIGH_PRECISION`, and `HIGH_CAPTURE` only when evidence supports distinct Pareto candidates.
 
-Calendar identity may never be a live rule. A branch may expose common architecture with GOOD and STRESS parameter endpoints and a constrained/interpolated NEUTRAL state. Job 2/G later supplies the decision-time regime severity used to select/interpolate surfaces.
+## G-Conditioned Job 1
 
-Good-year architecture should be established before weak-year repair so poor environments do not flatten the alpha engine into one mediocre universal parameter set.
+`CENTRAL/JOB1_G_CONDITIONING_DELTA_20260910.md` is the active user-approved delta.
 
-## 2017
+Calendar years are post-hoc robustness/attribution only and may not select live parameters. Job 1 may later consume a frozen decision-time TW-G state as an exogenous branch condition after G authority/source/coverage review. Job 1 still does not own allocation, sizing, add/reduce, portfolio exposure, or NAV.
 
-Available research OHLCV begins in 2017 and the current Monster50 protocol requires 252 prior sessions. Therefore 2017 remains warm-up. Full 2017 scoring requires 2016-or-earlier warm-up data; do not lower the history rule merely to create 2017 trades.
+No formal 2017-2025 daily TW-G state ledger currently exists. Missing/low-coverage G data must remain unavailable/fail-closed rather than being treated as Green.
 
-## Rapid20 — independent prerequisites before tuning
+## Rapid20
 
-Rapid20 remains a separate branch.
+Rapid20 remains separate. Before its tuning it still requires:
+- 0050 benchmark corporate-action sanitation;
+- one-active-position-per-code correction;
+- corrected executable baseline;
+- only then its own G-conditioned research.
 
-### Active-position semantics
+## Next Gate
 
-Current D46 replay iterates every entry independently and contains no same-code active-position suppression. Therefore the reported 9,599 trades / +0.97% mean / PF 1.13 are not yet position-semantically comparable to corrected Monster50.
+No new Codex task is currently authorized.
 
-Before Rapid20 tuning:
-- preserve every trigger;
-- apply `ONE_ACTIVE_POSITION_PER_CODE`;
-- retain suppressed triggers separately for future Job 2 research;
-- recompute aggregate/yearly performance.
-
-### Benchmark corporate-action risk
-
-Rapid20 correctly computes stock rolling features on the full chronological sequence before filtering stock `ca_quarantine_clean`. However its `rs20` construction currently merges the 0050 benchmark `ret20` without requiring the benchmark row itself to be corporate-action clean.
-
-If the raw 0050 price series contains a dividend/corporate-action discontinuity, contaminated benchmark return can propagate into every stock's `rs20` on that date. The Rapid20 correction contract must fail closed when the benchmark return is not clean/valid under the same raw-price convention.
-
-Monster50 and Rapid20 sanitation/tuning must remain separate tasks and separate evidence chains.
-
-## Formal source/PIT state
-
-Research remains proxy-only. Formal freeze still requires certified full-period market/0050 provenance and adjusted/corporate-action price convention. Dated industry intervals do not close those remaining source gates. Run One remains read only.
-
-## Next genuinely execution-dependent facts
-
-Further reasoning alone cannot determine:
-- numerical impact of the Monster50 CA-safe feature correction;
-- the regenerated Monster50 candidate/trigger/trade baseline after that correction;
-- full-universe new feature/candidate search results;
-- Rapid20 exact overlap magnitude and corrected performance;
-- empirical impact of Rapid20 benchmark CA sanitation.
-
-No Codex execution is currently authorized.
+The next execution-dependent closure, when separately authorized, is limited to:
+1. materialize official event-level corporate-action terms for the affected Monster50 trade/label paths;
+2. reclassify true entitlement crossings using `entry_date < event_date <= exit_date`;
+3. implement/replay the approved economic holding-path convention, failing closed on complex paid-rights/unsupported events;
+4. repair the no-event regression verification and rerun relevant tests;
+5. STOP for GPT review before any TW-G, D23, Entry, Exit, Rapid20, or tuning work.
