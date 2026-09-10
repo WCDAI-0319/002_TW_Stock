@@ -26,15 +26,15 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 
 ## Folder Map
 
-- `CENTRAL/` contains active authority, job dispatch, and PGT/Codex communication control files.
+- `CENTRAL/` contains active authority, current recovery aids, job dispatch, and PGT/Codex communication control files only.
 - `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
 - `MODEL/` contains current model/module contracts and future model version files.
-- `RESULTS/` contains compact reports, audit evidence, and job outputs.
+- `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
 - `CODE/` contains implementation.
 - `tests/` contains verification.
 - `SKILLS/` contains repo-local skills after explicit inheritance audit.
-- `tools/` contains local operational tooling, including PGT/Codex communication helpers.
-- `HISTORY/backup/` contains checkpoint and rollback snapshots.
+- `tools/` contains repository-operational tooling only, including PGT/Codex communication and ownership-audit helpers. Model/research runners live with their modules under `CODE/`.
+- `HISTORY/` contains archived decisions, execution streams, ingress evidence, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
 
 ## Local Tooling
 

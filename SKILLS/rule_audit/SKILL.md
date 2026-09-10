@@ -35,6 +35,15 @@ Do not broaden the Backup Skill trigger. Ordinary research/model/DATA/CODE/test 
 
 Inspect the repo as a system, not as a keyword checklist. Classify at least:
 
+- an actual top-level inventory of each governed folder, not only textual references;
+- `CENTRAL/`: active authority/control and concise current recovery aids only; completed audits, historical logs, and unclassified dated Job deltas are wrong-location artifacts;
+- `tools/`: operational tooling only; model/research runners are wrong-location artifacts;
+- `CODE/`: model/research implementation and branch-local runners;
+- `RESULTS/`: reports/completed audit evidence, never active governance authority;
+- `HISTORY/`: archived decisions/logs/superseded evidence/ingress/backups;
+- `DATA/Download/`: temporary ingress only, never canonical truth, and empty before substantive work and final checkpoint;
+- deterministic ownership-audit output when the repository provides a helper for it;
+
 - semantic/logical conflicts
 - conflicts with `AGENTS.md`
 - conflicts with `CENTRAL/WORKSPACE_POLICY.md`

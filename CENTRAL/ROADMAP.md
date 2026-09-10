@@ -52,7 +52,7 @@ Use Job 0 inheritance:
 
 ### User-approved Job 1 G-conditioning delta
 
-`CENTRAL/JOB1_G_CONDITIONING_DELTA_20260910.md` explicitly updates the Job 1 research mechanism:
+The durable `Job 1 Exogenous G Conditioning` section in `MODEL/MODULE_CONTRACTS.md` owns the user-approved research mechanism. Its dated decision record is archived at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md`:
 
 - calendar-year partitions are robustness/attribution only and may not select live parameters;
 - after the historical G ledger/source/coverage gate passes, Job 1 may consume frozen decision-time TW-G outputs as exogenous branch conditions;

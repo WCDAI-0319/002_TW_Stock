@@ -8,6 +8,17 @@ Do not routinely read `DATA/Initials/`, archived bootstrap files, original `Init
 
 Run One evidence access should use metadata/path/hash first, targeted semantic read second. Whole-repo semantic reread is prohibited absent a concrete blocker.
 
+## Folder Ownership
+
+- `CENTRAL/` is limited to active authority/control files and concise current recovery aids. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.
+- `tools/` is limited to repository/local operational tooling. Model and research runners belong with their branch implementation under `CODE/`.
+- `CODE/` owns model/research implementation and branch-local runners.
+- `RESULTS/` owns reports and completed audit evidence, not active governance authority.
+- `HISTORY/` owns archived decisions, logs, superseded evidence, consumed ingress, and backups.
+- `DATA/Download/` is temporary ingress only and must never become canonical truth.
+
+Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
+
 ## Bootstrap Gate
 
 Normal mainline work may begin only after bootstrap reaches the user approval gate.
