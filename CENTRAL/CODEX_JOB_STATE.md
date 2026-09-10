@@ -1,22 +1,20 @@
-status: COMPLETE
-task_id: JOB1-TWG-FALSE-FINAL-NA-CORRECTION-20260911-22
+status: READY
+task_id: JOB1-TWG-ACQUISITION-BREAKER-CLOSURE-20260911-23
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 40df28b5195a65711f920aefdc57f474046b41fb
+input_hash_or_blob: 601d2edbdce47bc0b09ae8f7ae2aed551ca0be50
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `COMPLETE`
+Status: `READY`
 
-Completed task: corrected false TW-G final-NAs and materialized reproducible official paths.
+Active task: close remaining TW-G acquisition blockers using exact official routes supplied by GPT.
 
-Phase 0: consume the single consolidated Download handoff, archive ingress, verify Download empty, then execute.
+Phase 0: consume the single consolidated `GPT_HANDOFF_20260911_TWG_ACQUISITION_BREAKER_CLOSURE/HANDOFF.md`, archive ingress, verify Download empty, then execute.
 
-Key correction targets: index-only P1.1-P1.5/P1.16; P2.5; P3.3/P3.8; P4.1/P4.4a/P4.6/P4.7/P4.8; P5.5; P6.1-P6.5; P7.9. Exact source/formula/dependency rules are in the handoff.
+Primary targets: P1.1-P1.5/P1.16 monthly TAIEX OHLC; P2.5 margin; P3.8 foreign flow; P4.4a DFEDTARU; P4.7 CPI releases; P6.1-P6.5 official original-release archives.
 
-Baseline remains the prior 2,194-date ledger: P1/P5/P6/P7 0 operational, P2 333, P3 1,942, P4 0; Green 890 / Yellow 804 / Orange 248 / Red 0 / NA 252.
+Completion target: materially improve true multi-pool coverage without changing G thresholds/caps, preserve genuine formula/dependency blocks, deterministic 2,194-date replay, tests + Rule Audit, then STOP for GPT freeze review.
 
-Completion target: materially correct false source-unavailable classifications, materialize all feasible verified routes, preserve fail-closed genuine formula/dependency gaps, replay deterministically, test + Rule Audit, then STOP for GPT freeze review.
-
-Boundaries: no G tuning/redesign, Monster50 tuning, Rapid20, Job2, or 2026 outcomes.
+Boundaries: no Monster50/Rapid20 tuning, Job2, or 2026 outcomes.
