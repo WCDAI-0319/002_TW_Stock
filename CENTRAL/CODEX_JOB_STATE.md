@@ -1,28 +1,24 @@
-status: COMPLETED
-task_id: JOB1-COMPLETE-WITH-DEPENDENCY-CLOSURE-20260910-07
+status: READY
+task_id: JOB1-DENSITY-AUDIT-AND-TUNE-20260910-08
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: e219fcf319b96a31257ff21e1e25762d529387b6
+input_hash_or_blob: 8fa3e5f750d43dc7a187970fa930a526c4e5c941
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `JOB_1_READY_FOR_USER_DECISION`
+Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-Mission completed: Job 1 closed its repairable Monster50 dependencies, completed research-proxy performance packages for both independent lanes, and retained the formal source gate.
+Mission: audit why Job 1 produces ~1,000+ independent trades/year, compute the missing final performance/robustness metrics from canonical ledgers, and tune BOTH retained lanes for lower redundant signal density without importing Job 2 portfolio logic.
 
 Lane semantics:
-- Monster50 = primary/core lane
-- Rapid20 = independent secondary/challenger lane
-- neither substitutes for the other
+- Monster50 = primary/core lane, retain and tune
+- Rapid20 = independent secondary lane, retain and tune
+- do not merge them
 
-Required final package:
-- yearly + overall performance metrics per lane
-- high-upside capture (+10/+20/+30/+50)
-- density/concentration/robustness diagnostics
-- formal/research-only PIT status clearly labeled
-- recommendation/status per lane
+First output must distinguish independent-ledger accounting from genuinely excessive signal frequency and quantify same-code overlap/repeat contribution.
 
-Formal Monster50 freeze remains blocked only by documented external/non-reconstructed source certification: full-period market/0050 provenance and adjusted-price convention. This does not reopen Job 1 automatically.
+Then produce density-vs-quality Pareto candidates and end at:
+`JOB_1_TUNED_CANDIDATES_READY_FOR_USER_DECISION`
 
-Do not enter Job 2. Do not use 2026 outcomes. A new user dispatch is required for any follow-up.
+Do not enter Job 2. Do not use 2026 outcomes.
