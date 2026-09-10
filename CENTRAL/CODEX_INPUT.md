@@ -1,66 +1,66 @@
 status: READY
 watcher_execution: MANUAL
-task_id: GOV-SINGLE-WRITER-DOWNLOAD-INTAKE-20260910-17
+task_id: GOV-REPO-HYGIENE-WORKFLOW-REPAIR-20260910-18
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
-# Codex Input — FINAL LEGACY BOOTSTRAP DISPATCH
+# Codex Input
 
 ## Purpose
-Execute exactly one governance/workflow migration: replace the current dual-writer GPT/Codex dispatch pattern with the single-writer `DATA/Download` intake architecture.
+Execute one governance/repository-hygiene repair only.
 
-Recommended model: GPT-5.6 Sol.
+Recommended model: `GPT-5.6 Sol / High`.
 
-## Bootstrap exception
-This is intentionally the LAST GPT-authored canonical READY transaction. Current `do job` still requires canonical READY files, so this one-time bootstrap is necessary to migrate the tooling itself.
+This task explicitly SUPERSEDES and cancels `GOV-SINGLE-WRITER-DOWNLOAD-INTAKE-20260910-17`. Do not implement the Download->CODEX_INPUT translation architecture from that superseded task.
 
-After this task succeeds, GPT/PGT must not directly write `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, or any other canonical path. Future GPT writes are restricted by repo contract to `DATA/Download/**` only; Codex/local intake becomes the sole canonical writer/materializer.
+## Preserve the original workflow
+The valid workflow remains:
+
+`GPT writes CENTRAL/CODEX_INPUT.md + matching CENTRAL/CODEX_JOB_STATE.md + optional DATA/Download payload -> user says do job -> Codex pulls/preflights -> Phase 0 consumes ALL Download ingress -> substantive task -> tests -> Rule Audit when required -> push -> STOP`
+
+`CENTRAL/CODEX_INPUT.md` remains the sole formal human-readable dispatch inbox.
+
+`DATA/Download/**` is temporary payload/evidence ingress only. Codex must always scan, validate, canonicalize or fail closed, repair references, remove consumed ingress, and verify Download empty BEFORE substantive work.
 
 ## Authoritative task package
-Read and execute the complete package:
+Read the complete package:
 
-`DATA/Download/GPT_HANDOFF_20260910_1757_SINGLE_WRITER_BOOTSTRAP/`
+`DATA/Download/GPT_HANDOFF_20260910_1800_REPO_HYGIENE_WORKFLOW_REPAIR/`
 
-Required files:
+Required:
 - `HANDOFF_MANIFEST.md`
-- `WORKFLOW_CHANGE_SPEC.md`
+- `REPO_HYGIENE_WORKFLOW_SPEC.md`
 - `ACCEPTANCE_MATRIX.md`
 
-Treat all Download content as `NON_CANONICAL_INGRESS` until validated locally.
+Treat Download files as `NON_CANONICAL_INGRESS` until locally validated/canonicalized.
 
-## Required execution order
+## Required work
+1. Follow normal repo recovery order.
+2. Run current `do job` preflight for this exact READY pair.
+3. Phase 0: inspect ALL `DATA/Download/` content. The obsolete package for task `...-17` is superseded and must not be implemented; remove/canonicalize only as evidence needed. Consume the new task package and ensure Download empty before substantive work.
+4. BEFORE governance/folder mutations, execute `SKILLS/backup/SKILL.md` and back up the complete affected surface.
+5. Restore/confirm the original lightweight GPT/Codex workflow; do not add a translation layer or second repo.
+6. Repair `CENTRAL/` folder ownership, including explicit review of `BOOTSTRAP_AUDIT.md`, `DECISION_LOG.md`, `EXECUTION_LOG.md`, `JOB1_G_CONDITIONING_DELTA_20260910.md`, and stale `DISCUSSION_BRIEF.md`.
+7. Preserve all still-active G-conditioning semantics in proper current authority/model ownership before archiving/removing any dated parallel authority.
+8. Repair `tools/` ownership: operational tooling stays; Monster50/Rapid20 research runners move under appropriate `CODE/` module locations; repair imports/tests/docs/references.
+9. Strengthen `SKILLS/rule_audit/SKILL.md` so repo-architecture audits explicitly scan folder ownership and can no longer report wrong-location=0 while research runners live under `tools/` or dated Job authority lives indefinitely in CENTRAL.
+10. Verify `do job` semantics remain dispatch-only or dispatch+Download, with Download-first Phase 0 and existing dirty/hash/branch/Class-C protections.
+11. Run focused tests plus complete repository suite; record exact commands/results.
+12. Reconcile `CODEX_INPUT`, `CODEX_JOB_STATE`, `CURRENT_STATUS`, and `HANDOFF` at completion.
+13. AFTER all repairs/tests/state reconciliation, run the final repo Rule Audit.
+14. Rule Audit must be `PASS` with `Total Unresolved = 0`; otherwise repair/rerun or end BLOCKED if user judgment is required.
+15. Create required reports, push, and STOP.
 
-1. Follow normal repo recovery read order.
-2. Read the entire bootstrap package.
-3. Run preflight and confirm this exact task only.
-4. BEFORE any governance/workflow mutation, run `SKILLS/backup/SKILL.md` and back up every affected canonical file.
-5. TDD the Download-only intake behavior and fail-closed cases specified in `WORKFLOW_CHANGE_SPEC.md`.
-6. Implement the smallest coherent `do job` intake architecture, preferably with an isolated `tools/intake_gpt_handoff.ps1` helper plus `tools/do_job_preflight.ps1` integration.
-7. Update `README.md`, `CENTRAL/WORKSPACE_POLICY.md`, and only the minimum other governance/tooling docs needed so responsibility ownership is unambiguous.
-8. Ensure future valid flow is exactly: `GPT writes Download package -> user says do job -> Codex pulls, validates, ingests, materializes canonical state, executes, verifies, pushes`.
-9. Add the mandatory GPT knowledge-ingest receipt/audit so no substantive GPT decision disappears when Download is consumed.
-10. Consume/canonicalize this bootstrap package and ensure `DATA/Download/` is empty before successful checkpoint.
-11. Run new workflow tests and the full relevant repo test suite; record exact commands/results.
-12. Reconcile `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, `CENTRAL/CURRENT_STATUS.md`, and `HANDOFF.md` locally at completion.
-13. AFTER all implementation/tests/docs/state reconciliation, run the repo `SKILLS/rule_audit/SKILL.md` across the final changed surface.
-14. Rule Audit must be `PASS` with `Total Unresolved = 0`. If NG, repair and rerun; if user judgment is required, STOP blocked.
-15. Create the required migration report, knowledge-ingest audit, and final Rule Audit report.
-16. Push the verified canonical migration and STOP for GPT review.
-
-## Mandatory Rule Audit report
-Create:
-
-`RESULTS/GOV_SINGLE_WRITER_DOWNLOAD_INTAKE_RULE_AUDIT_20260910.md`
-
-It must use the complete count table required by `SKILLS/rule_audit/SKILL.md`. Functional tests alone are not sufficient.
+## Required reports
+- `RESULTS/GOV_REPO_HYGIENE_WORKFLOW_REPAIR_20260910.md`
+- `RESULTS/GOV_REPO_HYGIENE_WORKFLOW_RULE_AUDIT_20260910.md`
 
 ## Hard boundaries
-- Governance/workflow migration only.
 - No Monster50 research/tuning.
-- No CA-censored research gate implementation.
+- No CA-censored research gate decision.
 - No D23.
-- No TW-G/G.
-- No Rapid20.
+- No TW-G implementation/tuning.
+- No Rapid20 research.
 - No Job 2.
 - No 2026 outcomes.
 - Run One read only.
@@ -68,8 +68,8 @@ It must use the complete count table required by `SKILLS/rule_audit/SKILL.md`. F
 - No automatic follow-on.
 
 ## Completion
-End in exactly one:
-- `GOV_SINGLE_WRITER_DOWNLOAD_INTAKE_READY_FOR_GPT_REVIEW`
-- `GOV_SINGLE_WRITER_DOWNLOAD_INTAKE_BLOCKED`
+End exactly one:
+- `GOV_REPO_HYGIENE_WORKFLOW_READY_FOR_GPT_REVIEW`
+- `GOV_REPO_HYGIENE_WORKFLOW_BLOCKED`
 
-The READY state is allowed only with fresh test evidence, Download empty, knowledge-ingest closure, and final Rule Audit `PASS / Total Unresolved = 0`.
+Push and STOP for GPT review.
