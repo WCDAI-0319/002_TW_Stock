@@ -50,6 +50,8 @@ If recovered latest-generation authority conflicts with this fingerprint, preser
 
 Before Job 1 conditioning, materialize a PIT-safe 2017-2025 daily ledger with date, G state/value, P1-P7 risk/state/coverage, StressBreadth, Pressure, pool velocity/acceleration summaries, Orange/Red route flags, Recovery Wave 2, global coverage/confidence, and PIT/source status. Alpha outcomes, trade PnL, MFE/MAE, future labels, branch results, and calendar-year identity are prohibited inputs. Missing source coverage must remain an explicit gap, never a favorable state or zero.
 
+`MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` owns the exact approved state-transition, source, PIT, coverage, and replay contract for this gate. It preserves the current `0.70/0.30` PoolRisk aggregation and exact `0.65` Recovery Wave 2 cap; superseded median/max aggregation and variable Recovery Wave 2 ranges remain prohibited.
+
 The dated approval record is preserved at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md` for provenance, not parallel authority.
 
 ## M / Allocation

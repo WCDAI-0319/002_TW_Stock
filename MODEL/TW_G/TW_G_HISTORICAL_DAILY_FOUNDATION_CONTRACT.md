@@ -1,8 +1,10 @@
-# TW-G Historical Daily Foundation — Execution Spec
+# TW-G Historical Daily Foundation Contract
 
-Status: `USER_APPROVED_DIRECTION__EXECUTION_READY_INGRESS`
+Status: `ACTIVE_CANONICAL_JOB1_FOUNDATION_CONTRACT`
 Task ID: `JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19`
 Recommended Codex model: `GPT-5.6 Sol / High`
+
+Authority: this file owns the exact Job 1 historical TW-G state-engine and source-materialization contract. `MODEL/MODULE_CONTRACTS.md` owns the cross-module role and use boundary. The consumed dispatch and acceptance evidence is archived under `HISTORY/ingress/JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19/`.
 
 ## 0. Objective
 
@@ -10,7 +12,7 @@ Materialize a reproducible PIT-safe 2017-2025 TW-G daily market-safety ledger fr
 
 The task must end at a GPT review gate. Do not proceed into Monster50 D23 or G-conditioned alpha research.
 
-## 1. Canonicalization before implementation
+## 1. Canonical Decisions
 
 ### 1.1 CA-censored research decision
 
@@ -293,7 +295,7 @@ Use TDD for implementation changes. Required checks:
 
 Do not tune thresholds to improve market returns. Historical crises may be used as validation/anchor checks only, never as alpha/PnL optimization targets.
 
-## 8. Promotion gate / stop condition
+## 8. Promotion Gate / Stop Condition
 
 A successful materialization does NOT automatically make TW-G a live production model. End for GPT review with one of:
 
@@ -306,3 +308,11 @@ or
 The review packet must state actual date-level coverage by pool, unresolved sources/intervals, exact tests run, and whether every G state row is reproducible from PIT-safe inputs.
 
 No Monster50 D23, G-conditioned tuning, Rapid20 work, Job 2, or 2026 outcome use is authorized.
+
+## 9. Current Materialization Result
+
+Status: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`.
+
+The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Four PIT-certified sensors are usable: P2.1, P2.2, P4.2, and P4.5. Maximum pool coverage is P2 30% and P4 25%; P1, P3, P5, P6, and P7 remain 0%. No pool/date reaches 40% operational coverage, so all formal G states and caps remain `NA`.
+
+Thirty-eight low-coverage Orange-route observations are retained as non-live route evidence only. They do not override the global readiness gate. Formal TW-G use and Job 1 G conditioning remain blocked pending additional exact-source/PIT materialization and review.

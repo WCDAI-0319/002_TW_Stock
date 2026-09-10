@@ -44,4 +44,4 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 
 ## Bootstrap State
 
-This repository is being initialized from bootstrap inputs. Active project truth must live in the formal authority files above after migration.
+Bootstrap is complete. Active project truth lives in the formal authority files above; archived bootstrap inputs are provenance only.

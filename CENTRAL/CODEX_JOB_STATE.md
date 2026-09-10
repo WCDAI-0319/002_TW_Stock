@@ -1,36 +1,27 @@
-status: READY
+status: BLOCKED
 task_id: JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: ea126d0472b1809e11e3648be121d70097956e7c
+input_hash_or_blob: dbe7af8d64066a288be3a29376d02030cd4305ce
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
 
-Active task: TW-G Historical Daily Foundation only.
+Completed:
+- consumed and canonicalized all Download ingress before implementation;
+- preserved the CA censored-research gate and current TW-G generation authority;
+- implemented PIT joins, leakage guards, pool aggregation, coverage, percentile, Yellow/Orange/Pressure/Red/persistence/coupling/recovery logic;
+- materialized 2,194 decision dates for 2017-2025;
+- produced source certification, failure/NA, pool/date coverage, intermediate-state, daily-ledger, and deterministic replay artifacts.
 
-Required order:
-1. preflight exact READY pair;
-2. Phase 0 consume/canonicalize all `DATA/Download` ingress first;
-3. verify Download empty;
-4. Backup Skill before affected canonical/code/data-authority mutation;
-5. TDD source/PIT adapters and deterministic G state engine;
-6. materialize 2017-2025 daily ledger with actual date-level coverage;
-7. focused + full verification and deterministic rerun/hash check;
-8. final Rule Audit if required by changed authority/governance surface;
-9. reconcile current state/handoff, push, STOP.
+Blocker:
+- only P2.1, P2.2, P4.2, and P4.5 are currently PIT-certified and exactly implementable;
+- maximum coverage is P2 30% and P4 25%, with zero operational dates at the 40% threshold;
+- P4.3 is source-present but formula-ambiguous;
+- all formal G states/caps remain fail-closed `NA`.
 
-Hard boundaries:
-- no D23 or Monster50 tuning;
-- no alpha/PnL-driven G tuning;
-- no Rapid20;
-- no Job 2;
-- no 2026 outcomes;
-- Run One read only;
-- no automatic follow-on.
+Boundaries preserved: no alpha/PnL tuning, D23, Rapid20, Job 2, 2026 outcomes, or Run One mutation.
 
-Completion:
-- `TW_G_HISTORICAL_DAILY_FOUNDATION_READY_FOR_GPT_REVIEW`
-- `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
+Next: GPT/user review only. No automatic follow-on.

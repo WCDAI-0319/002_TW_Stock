@@ -1,6 +1,6 @@
 # GPT Handoff Manifest
 
-Status: `NON_CANONICAL_INGRESS__READY_FOR_DISPATCH`
+Status: `CONSUMED_AND_CANONICALIZED`
 Task ID: `JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19`
 Date: 2026-09-10
 
@@ -28,6 +28,10 @@ Before substantive work Codex must:
 4. canonicalize the user-approved CA-censored research gate and the recovered TW-G authority merge into appropriate durable repo ownership;
 5. treat this package as ingress, not source truth;
 6. remove consumed Download ingress and verify `DATA/Download/` is empty before substantive implementation.
+
+## Consumption Result
+
+Consumed on 2026-09-10. The exact execution contract moved to `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`; this manifest and the acceptance matrix are historical dispatch evidence only. `DATA/Download/` was empty before implementation began.
 
 ## Boundaries
 

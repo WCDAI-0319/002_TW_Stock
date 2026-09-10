@@ -218,9 +218,14 @@ component_map:
   g_market_safety:
     authority: TW_G_NEW_MAINLINE
     model: TW-G
-    status: FORMULA_FROZEN_SOURCE_CERTIFICATION_PENDING
+    status: HISTORICAL_DAILY_FOUNDATION_BLOCKED_ON_COVERAGE
     old_g_gmi: HISTORICAL_DIAGNOSTIC_ONLY
     note: TW-G v0.1/v0.2 formulas are captured in job1_handoff_detail.tw_g_operational_contract.
+    current_foundation_contract: MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
+    current_foundation_output: DATA/derived/tw_g_job1/historical_daily_foundation_20260910
+    materialized_sensor_count: 4
+    global_operational_date_count: 0
+    g_state_policy_until_review: NA_FAIL_CLOSED
 
   m_allocation:
     authority: D79-M-ALLOCATION-SCORING
@@ -389,4 +394,4 @@ job1_handoff_detail:
       P7_8_unprofitable: {pool: P7, name: unprofitable_stock_mania, weight: 0.5, formula: "market-cap share firms TTM EPS<0 and 60D return top decile", risk: higher_is_riskier, cadence: monthly, velocity: monthly_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
       P7_9_foreign: {pool: P7, name: foreign_crowding, weight: 0.5, formula: "market-cap-weighted foreign ownership percentile", risk: higher_is_riskier, cadence: monthly, velocity: monthly_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
       P7_10_funding: {pool: P7, name: funding_mismatch, weight: 0.5, formula: "market-cap share firms negative FCF, high net debt, high capex; thresholds SPEC_GAP", risk: higher_is_riskier, cadence: quarterly, velocity: release_to_release, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
-    source_pit_status: FORMULA_FROZEN_SOURCE_CERTIFICATION_PENDING
+    source_pit_status: PIT_PARTIAL_GLOBAL_STATE_BLOCKED

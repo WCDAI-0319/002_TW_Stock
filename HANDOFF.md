@@ -1,24 +1,21 @@
 # Handoff
 
-Status: `GOV_REPO_HYGIENE_WORKFLOW_READY_FOR_GPT_REVIEW`
+Status: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
 
 ## Start Here
 
-Read `RESULTS/GOV_REPO_HYGIENE_WORKFLOW_REPAIR_20260910.md` and `RESULTS/GOV_REPO_HYGIENE_WORKFLOW_RULE_AUDIT_20260910.md`.
+Read `RESULTS/JOB_1_TWG_HISTORICAL_DAILY_FOUNDATION_20260910.md`, then the canonical contract at `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`.
 
-## Current Shape
+## Current Result
 
-- `CENTRAL/`: active authority/control and concise current recovery aids only.
-- `CODE/monster50/` and `CODE/rapid20/`: branch implementation and research runners.
-- `tools/`: operational preflight, watcher, and repository-ownership audit only.
-- `RESULTS/`: reports and completed audit evidence.
-- `HISTORY/`: archived decisions/logs, consumed ingress, dated provenance, and backups.
-- `DATA/Download/`: empty temporary ingress lane.
+- Deterministic state engine and PIT adapters: implemented under `CODE/tw_g/`.
+- Historical output: `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`.
+- Replay: 2,194 decision dates, identical rerun hashes.
+- Materialized sensors: P2.1, P2.2, P4.2, P4.5.
+- Maximum pool coverage: P2 30%, P4 25%, others 0%.
+- Formal G states/caps: all `NA`; zero operational dates.
+- Non-live route evidence: 5 Orange velocity-route dates and 33 Orange single-extreme-route dates.
 
-The original `CODEX_INPUT + matching CODEX_JOB_STATE + optional Download` workflow remains authoritative. The superseded translation-layer proposal was not implemented.
+## Next Gate
 
-## Preserved Research Boundary
-
-Job 1 remains at the Monster50 CA review gate with 70 trade and 250 label crossings source-missing fail-closed. Daily frozen TW-G conditioning semantics are preserved in `MODEL/MODULE_CONTRACTS.md`. This task did not authorize censored research, D23, G implementation/tuning, Rapid20 research, Job 2, or 2026 use.
-
-STOP for GPT review. No follow-on task is authorized.
+GPT/user review must decide the next exact-source acquisition or authority clarification package. P4.3 needs exact blend coefficients before use. Job 1 G conditioning remains blocked; no D23, Rapid20, Job 2, or 2026 work is authorized.
