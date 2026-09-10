@@ -1,16 +1,16 @@
 pool,sensor_id,status,interval,reason
-P1,P1.1,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker."
+P1,P1.1,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-11-30T09:00:00+08:00,Frozen percentile minimum history and source valid interval are enforced.
 P1,P1.10,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,"Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited."
 P1,P1.11,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,"Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited."
 P1,P1.12,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The top-contribution aggregation denominator and constituent contribution formula are not frozen.
 P1,P1.13,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The leader-dependence denominator and constituent-adjustment formula are not frozen.
 P1,P1.14,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The leader-fragility event formula and adjusted constituent history are not frozen.
 P1,P1.15,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,"Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited."
-P1,P1.16,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker."
-P1,P1.2,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker."
-P1,P1.3,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker."
-P1,P1.4,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker."
-P1,P1.5,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker."
+P1,P1.16,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-02-06T09:00:00+08:00,Frozen percentile minimum history and source valid interval are enforced.
+P1,P1.2,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-04-16T09:00:00+08:00,Frozen percentile minimum history and source valid interval are enforced.
+P1,P1.3,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-02-06T09:00:00+08:00,Frozen percentile minimum history and source valid interval are enforced.
+P1,P1.4,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2019-01-16T09:00:00+08:00,Frozen percentile minimum history and source valid interval are enforced.
+P1,P1.5,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-01-10T09:00:00+08:00,Frozen percentile minimum history and source valid interval are enforced.
 P1,P1.6,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The breakout-failure event definition and required adjusted constituent history are not both frozen.
 P1,P1.7,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,"Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited."
 P1,P1.8,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,"Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited."
