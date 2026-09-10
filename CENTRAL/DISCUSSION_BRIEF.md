@@ -50,105 +50,120 @@ Canonical audit artifacts now exist under:
 
 The trigger ledger intentionally preserves repeated signals during an active holding and records active entry/exit plus repeated-trigger index. These repeated triggers are reserved for future Job 2 add/reduce sizing research. Job 1 must not use them as new entries or optimize add/reduce behavior.
 
-## User direction for remaining Job 1
+## Completed Job 1 tuning checkpoint
 
-User conclusion is to retain Monster50 and Rapid20 as separate lanes, but tune them. Current priority is not portfolio, sizing, add/reduce, G, Crash or Recovery execution. Job 1 must improve signal/trade quality first.
+`RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md` tested the corrected 3,073-trade baseline.
 
-Required research questions, in order:
+Main non-frozen finalists:
 
-### Gate A — Profit capture / exit efficiency
+- `RET60_Q20`: 2,585 trades; mean +1.97%; win rate 42.71%; PF 1.36; 7/8 positive years; retains 81.67% of baseline >=+20 opportunities and 75.00% of >=+50 opportunities.
+- `RET60_Q40`: 2,046 trades; mean +2.50%; win rate 43.60%; PF 1.46; 6/8 positive years; retains 59.29% of >=+20 opportunities and 53.13% of >=+50 opportunities.
 
-For the 3,073 executable Monster50 trades, determine whether selected winners are already good opportunities but current exits fail to capture enough of their available move.
+Simple D3/D5 early exits did not improve the overall objective. The best tested defensive D5 exit reduced loser damage but lowered aggregate mean return, win rate and PF, so it was not promoted.
 
-Compute at minimum:
-- MFE and MAE over the trade path
-- realized return
-- realized/MFE upside-capture ratio, with sane handling when MFE <= 0
-- peak-to-exit giveback
-- holding time
-- exit reason
-- yearly and entry-tier breakdowns
+Interpretation: current tuning proved that selection quality can be improved, but the gain is still modest and remains far below the remembered Run One sparse high-quality cohorts. Job 1 is not frozen.
 
-Distinguish clearly between:
-1. poor stock selection (low MFE from the start)
-2. good selection but poor profit capture (high MFE, low realized return / high giveback)
+## Run One forensic finding
 
-### Gate B — Winner and loser characteristics
+`RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md` was completed using Run One as STRICTLY READ ONLY and an authority-first search order.
 
-Find decision-time characteristics shared by strong winners and by poor trades.
+Best verified Run One realized replay results:
 
-Analyze at least:
-- entry tier: STRONG_CORE / STRONG_BROAD / WEAK_CORE / WEAK_BROAD
-- candidate rank / daily Top1-Top5 position where reconstructible
-- existing decision-time features such as industry_rs20, stock_vs_ind20, vol20, ret60, vol5_20, ret20
-- industry / market context that is available point-in-time without using future outcomes as an input
-- interaction effects rather than isolated one-factor conclusions
+- D47 + D44/D42: 59 trades; mean +17.76%; median +11.11%; win rate 59.32%; PF 3.60.
+- D50-BALANCED + D44/D42: 83 trades; mean +15.32%; median +8.33%; win rate 54.22%; PF 3.39.
+- D50-QUALITY + D44/D42: 67 trades; mean +15.98%; median +8.33%; win rate 55.22%; PF 3.23.
 
-Compare groups such as:
-- losers
-- ordinary winners
-- >=+10%
-- >=+20%
-- >=+30%
-- >=+50%
+These high numbers are real realized replay returns, not merely MFE, and same-code overlap does not explain the gap. However they are NOT apples-to-apples with Run Two because the Run One cohorts were sparse and were produced/evaluated using outcome-selected upstream pools and future +50% / MFE / first-hit labels. Those memberships and exact thresholds are diagnostic-only and cannot be imported as live rules.
 
-The objective is to identify filters/rankers that remove low-quality entries while preserving a high share of large-winner opportunities.
+Main lessons that remain valid for Job 1 research:
 
-### Gate C — Early loser exit
+1. The dominant gap is likely Select/Entry cohort quality, not only Exit.
+2. Sparse high-quality cohorts can produce far higher realized return/trade than the current 2,000-3,000-trade stream.
+3. Run One can be used as a teacher/diagnostic cohort to discover decision-time characteristics, but its future-informed membership cannot be copied.
+4. Run One exit semantics also differ from current Run Two next-open replay and may contribute materially to profit-capture differences.
+5. The old large aggregate `Profit_Sum` values are equal-unit sums, not portfolio NAV returns.
 
-Determine whether eventual poor trades become distinguishable early enough to exit before large losses while not destroying future big winners.
+## User directive — autonomous Job 1 relative-optimum search
 
-Study path behavior at practical early checkpoints, such as Day 2/3/5/10 where data allows, including:
-- return path
-- drawdown / MAE velocity
-- momentum deterioration
-- price/volume behavior
-- relative-strength deterioration
-- existing D44/D42 state where relevant
+The user has now explicitly authorized autonomous redesign within Job 1. Direction, methods and objectives are considered sufficiently specified; do not ask the user to choose parameters or architectures during the search unless a genuine non-reconstructable external dependency blocks progress.
 
-Any early-exit candidate must be evaluated for false exits on later >=+20% and >=+50% winners.
+The search is NOT limited to:
 
-### Gate D — Autonomous idea exploration
+- current D31 shape
+- current RET60 thresholds
+- current four entry tiers
+- current daily ranking method
+- current Entry confirmation design
+- current D44/D42 exact structure
+- existing parameter ranges
 
-Only after A-C are understood, open a bounded autonomous research phase for additional outcome-safe ideas. Candidate ideas may include new decision-time interactions, ranking structures, quality filters, or exit logic, but must follow the validation funnel and anti-overfit constraints in SPEC.
+Codex may redesign or add PIT-safe Job 1 Select / Entry / Profit / Exit logic and may create new candidate architectures, provided the validation and leakage boundaries below are preserved.
 
-Do not brute-force hundreds of exact points and select the maximum. Prefer stable neighborhoods and interpretable interactions.
+### Desired result
 
-## Year/regime interpretation
+Find a relative-optimal Job 1 frontier and return 2-3 serious candidates rather than forcing one scalar winner.
 
-User wants poor calendar years examined separately because some weakness may be caused by broad market conditions. Current corrected Monster50 weak years include 2018 and 2022.
+Preferred candidate roles:
 
-Important boundary:
-- Job 1 must still show the underlying lane performance in those years and diagnose why it weakens.
-- Do not retrospectively remove bad years or use future-known year labels.
-- Crash / TW-G / regime overlay can later reduce exposure if the bad environment is identifiable point-in-time, but that is a later overlay and must not be used to hide a weak Job 1 selector.
-- Preserve the alpha characteristics of stronger years while identifying what is structurally different in weak years.
+1. `BALANCED`: best overall tradeoff across realized return/trade, win rate, PF, median, yearly robustness and large-winner capture.
+2. `HIGH_PRECISION`: substantially fewer, materially higher-quality trades, explicitly testing whether a PIT-safe Run Two cohort can approach the sparse quality seen in Run One without importing contaminated membership.
+3. `HIGH_CAPTURE`: preserve a large fraction of >=+20% / >=+50% opportunities while still materially improving the baseline quality metrics.
+
+These are role labels, not fixed numerical targets. Do not force an arbitrary trade count, win rate or return threshold.
+
+### Search principles
+
+- Use the 3,073 one-active-position-per-code trades as the current executable baseline.
+- Preserve all 9,410 trigger signals as a separate signal ledger for Job 2; repeated active-position triggers must not become adds/reductions in Job 1.
+- Explore Select, Entry, Profit and Exit jointly where evidence supports interaction; do not assume each can be optimized independently.
+- Use Run One final-authority sparse cohorts only as diagnostic/teacher sets: inspect what was knowable at signal time, then test those concepts on the full Run Two development universe under PIT-safe rules.
+- Allow new PIT-safe features from price, volume, trend, volatility, relative strength, industry context, market context and failure/proof paths where sources permit.
+- Transparent scoring/rule systems are preferred, but simple statistical/ML challengers may be used for interaction discovery if they are strictly walk-forward / out-of-sample within 2017-2025, do not consume future labels at decision time, and produce interpretable/stable evidence. A black-box full-period fit is not acceptable.
+- Do not brute-force huge exact grids and select the maximum. Use coarse discovery, prune dominated regions, then test neighborhoods and leave-one-year-out / walk-forward stability.
+- Explicitly measure whether gains come from genuine quality separation versus tiny-sample luck or top-winner dependence.
+
+### Weak-year boundary
+
+2018 and 2022 should remain visible and diagnostically separated. The user expects broad-market Crash/TW-G logic may later defend weak environments, but Job 1 must not use known calendar-year identity or future regime knowledge to hide them. Preserve strong-year alpha while reporting whether weak-year damage appears selector-driven, exit-driven or opportunity-set/regime-driven.
+
+### Non-negotiable boundaries
+
+- 2017-2025 development/evaluation only.
+- 2026 remains sealed until Job 5.
+- Run One root remains READ ONLY.
+- No Job 2 allocation, sizing, compounding, portfolio capacity, add/reduce logic, G/TW-G/Crash/Recovery overlay execution.
+- No year-specific hindsight exceptions.
+- No accepted/winner membership or future MFE/first50 labels as live upstream inputs.
+- No silent overwrite of baseline or prior finalists; every new candidate must be versioned and reproducible.
 
 ## Job 1 optimization objective
 
-Do not optimize trade count alone or mean return alone.
+Do not optimize trade count alone, win rate alone or mean return alone.
 
-Use a Pareto view across:
-- mean realized return
-- median realized return
+Use a Pareto view across at minimum:
+
+- mean realized return/trade
+- median realized return/trade
 - win rate
 - Profit Factor
-- trade density
-- >=+20% and >=+50% opportunity retention/capture
-- yearly stability
-- outlier/concentration dependence
-- robustness across neighboring parameters / leave-one-year-out where appropriate
+- average winner / average loser / payoff ratio
+- executable trade density and yearly density
+- >=+10/+20/+30/+50 shares
+- absolute and relative retention of baseline >=+20 / >=+50 opportunities where traceable
+- yearly expectancy and positive-year count
+- worst-year expectancy
+- leave-one-year-out / walk-forward stability
+- parameter/architecture neighborhood robustness
+- top-trade / top-code / industry concentration dependence
+- profit-capture efficiency versus MFE / peak giveback
 
-A candidate that achieves high mean return only by collapsing to a tiny sample is not automatically better.
+A high-return candidate that depends on a tiny sample, one exact parameter point, a handful of outliers, or severe destruction of large-winner coverage is not automatically superior.
 
 ## Current architectural constraints
 
 - Monster50 = primary/core lane.
-- Rapid20 = independent secondary lane; preserve and tune separately.
-- They do not replace each other and should not be merged during Job 1.
+- Rapid20 = independent secondary lane and should remain separate; it may be revisited only if useful after Monster50 relative-optimum work, but must not be merged into Monster50.
 - one active position per code defines executable-trade counting for current Job 1 performance evaluation.
 - all trigger signals remain preserved for later Job 2 sizing/add-reduce research.
 - 2026 remains sealed.
-- no accepted-trade replay as upstream source generation.
-- no year-specific hindsight exceptions.
 - no Job 2 portfolio/sizing/add-reduce work in this phase.
