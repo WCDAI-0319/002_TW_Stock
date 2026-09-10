@@ -1,27 +1,18 @@
-status: BLOCKED
-task_id: JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19
+status: READY
+task_id: JOB1-TWG-SOURCE-MATERIALIZATION-R2-20260910-20
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: dbe7af8d64066a288be3a29376d02030cd4305ce
+input_hash_or_blob: c33ca828dfedfab1648984a90e7c296b775945fb
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
+Status: `READY`
 
-Completed:
-- consumed and canonicalized all Download ingress before implementation;
-- preserved the CA censored-research gate and current TW-G generation authority;
-- implemented PIT joins, leakage guards, pool aggregation, coverage, percentile, Yellow/Orange/Pressure/Red/persistence/coupling/recovery logic;
-- materialized 2,194 decision dates for 2017-2025;
-- produced source certification, failure/NA, pool/date coverage, intermediate-state, daily-ledger, and deterministic replay artifacts.
+Purpose: materialize the GPT-pre-researched official/public TW-G source routes, re-run the existing 2017-2025 daily foundation, and return for GPT review.
 
-Blocker:
-- only P2.1, P2.2, P4.2, and P4.5 are currently PIT-certified and exactly implementable;
-- maximum coverage is P2 30% and P4 25%, with zero operational dates at the 40% threshold;
-- P4.3 is source-present but formula-ambiguous;
-- all formal G states/caps remain fail-closed `NA`.
+Phase 0 requirement: consume all consolidated `DATA/Download/` ingress first and empty Download before substantive implementation.
 
-Boundaries preserved: no alpha/PnL tuning, D23, Rapid20, Job 2, 2026 outcomes, or Run One mutation.
+Baseline to improve: P2 max coverage 30%, P4 25%, P1/P3/P5/P6/P7 0%; all 2,194 formal G states currently NA.
 
-Next: GPT/user review only. No automatic follow-on.
+Boundaries: source/data engineering only; no G threshold/cap tuning, Monster50 D23/Select, Rapid20, Job2, or 2026 strategy outcomes.
