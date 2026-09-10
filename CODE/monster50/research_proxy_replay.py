@@ -13,6 +13,14 @@ import pandas as pd
 REQUIRED_MARKET_COLUMNS = {"date", "code", "open", "high", "low", "close", "volume", "ca_quarantine60"}
 REQUIRED_INTERVAL_COLUMNS = {"code", "industry_code", "valid_from", "valid_to"}
 REQUIRED_CANDIDATE_COLUMNS = {"date", "code", "entry_tier"}
+TRADE_COLUMNS = [
+    "signal_date", "code", "entry_tier", "entry_date", "entry_price", "exit_date", "exit_price",
+    "holding_bd", "exit_reason", "realized_return", "research_only", "source_pit_status",
+]
+TRIGGER_COLUMNS = [
+    "signal_date", "code", "entry_tier", "signal_status", "active_entry_date", "active_exit_date",
+    "suppressed_trigger_index", "research_only", "source_pit_status",
+]
 
 
 def filter_ordinary_equity_rows(rows: pd.DataFrame) -> pd.DataFrame:
@@ -67,7 +75,101 @@ def build_research_proxy_snapshot(market_rows: pd.DataFrame, intervals: pd.DataF
 
 
 def replay_fixed_research_proxy_trades(candidates: pd.DataFrame, market_rows: pd.DataFrame) -> pd.DataFrame:
-    """Replay D44 and D42 priors with next-open execution on independent trades."""
+    """Replay D44 and D42 priors with next-open execution on independent trades.
+
+    This legacy diagnostic intentionally keeps every independently executable
+    signal as a trade so historical Job 1 evidence remains reproducible.  Use
+    replay_active_suppressed_research_proxy_trades for position-realistic
+    performance and trigger-state research.
+    """
+    candidates, market_by_code = _prepare_replay_inputs(candidates, market_rows)
+    records: list[dict[str, object]] = []
+    for code, candidate_rows in candidates.groupby("code", sort=False):
+        code_market = market_by_code.get(code)
+        if code_market is None:
+            continue
+        date_positions = pd.Series(code_market.index.to_numpy(), index=code_market["date"])
+        for candidate in candidate_rows.itertuples(index=False):
+            trade, _ = _replay_candidate(candidate, code_market, date_positions)
+            if trade is not None:
+                records.append(trade)
+    return pd.DataFrame(records, columns=TRADE_COLUMNS)
+
+
+def replay_active_suppressed_research_proxy_trades(
+    candidates: pd.DataFrame,
+    market_rows: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Replay one live position per code while retaining every trigger signal.
+
+    A signal is suppressed only when it occurs before the active position's
+    exit date.  An exit executes at that date's open, so a new signal observed
+    at the close of the same exit date is eligible for a next-open re-entry.
+    Suppressed signals remain in the trigger ledger for future scale-in/out
+    research and are never silently discarded.
+    """
+    candidates, market_by_code = _prepare_replay_inputs(candidates, market_rows)
+    trade_records: list[dict[str, object]] = []
+    trigger_records: list[dict[str, object]] = []
+
+    for code, candidate_rows in candidates.groupby("code", sort=False):
+        code_market = market_by_code.get(code)
+        candidate_rows = candidate_rows.sort_values("date")
+        if code_market is None:
+            for candidate in candidate_rows.itertuples(index=False):
+                trigger_records.append(_trigger_record(candidate, "NO_MARKET_ROW"))
+            continue
+
+        date_positions = pd.Series(code_market.index.to_numpy(), index=code_market["date"])
+        active_entry_date: pd.Timestamp | None = None
+        active_exit_date: pd.Timestamp | None = None
+        suppressed_trigger_index = 0
+
+        for candidate in candidate_rows.itertuples(index=False):
+            signal_date = pd.Timestamp(candidate.date)
+            if active_exit_date is not None and signal_date < active_exit_date:
+                suppressed_trigger_index += 1
+                trigger_records.append(
+                    _trigger_record(
+                        candidate,
+                        "SUPPRESSED_ACTIVE_POSITION",
+                        active_entry_date=active_entry_date,
+                        active_exit_date=active_exit_date,
+                        suppressed_trigger_index=suppressed_trigger_index,
+                    )
+                )
+                continue
+
+            active_entry_date = None
+            active_exit_date = None
+            suppressed_trigger_index = 0
+            trade, status = _replay_candidate(candidate, code_market, date_positions)
+            if trade is None:
+                trigger_records.append(_trigger_record(candidate, status))
+                continue
+
+            active_entry_date = pd.Timestamp(trade["entry_date"])
+            active_exit_date = pd.Timestamp(trade["exit_date"])
+            trade_records.append(trade)
+            trigger_records.append(
+                _trigger_record(
+                    candidate,
+                    "EXECUTED_ENTRY",
+                    active_entry_date=active_entry_date,
+                    active_exit_date=active_exit_date,
+                )
+            )
+
+    return (
+        pd.DataFrame(trade_records, columns=TRADE_COLUMNS),
+        pd.DataFrame(trigger_records, columns=TRIGGER_COLUMNS),
+    )
+
+
+def _prepare_replay_inputs(
+    candidates: pd.DataFrame,
+    market_rows: pd.DataFrame,
+) -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
     _require_columns(candidates, REQUIRED_CANDIDATE_COLUMNS, "candidate")
     _require_columns(market_rows, {"date", "code", "open", "high", "low", "close"}, "market")
     market = market_rows.copy()
@@ -75,57 +177,77 @@ def replay_fixed_research_proxy_trades(candidates: pd.DataFrame, market_rows: pd
     market["code"] = market["code"].astype(str).str.zfill(4)
     for column in ("open", "high", "low", "close"):
         market[column] = pd.to_numeric(market[column], errors="raise")
-    records: list[dict[str, object]] = []
-    candidates = candidates.copy()
-    candidates["date"] = pd.to_datetime(candidates["date"], errors="raise")
-    candidates["code"] = candidates["code"].astype(str).str.zfill(4)
-    market_by_code = {code: block.reset_index(drop=True) for code, block in market.sort_values(["code", "date"]).groupby("code", sort=False)}
-    for code, candidate_rows in candidates.groupby("code", sort=False):
-        code_market = market_by_code.get(code)
-        if code_market is None:
-            continue
-        date_positions = pd.Series(code_market.index.to_numpy(), index=code_market["date"])
-        for candidate in candidate_rows.itertuples(index=False):
-            signal_position = date_positions.get(pd.Timestamp(candidate.date))
-            if signal_position is None:
-                continue
-            path = code_market.iloc[int(signal_position) + 1:].reset_index(drop=True)
-            if len(path) < 12:
-                continue
-            entry = path.iloc[0]
-            entry_price = float(entry.open)
-            proof_path = path.iloc[1:11]
-            proof_mfe = float(proof_path["high"].max() / entry_price - 1.0)
-            proof_drawdown = float(proof_path["low"].min() / entry_price - 1.0)
-            if proof_mfe < 0.15 or proof_drawdown <= -0.15:
-                exit_row = path.iloc[11]
-                reason = "D44_PROOF_FAILURE"
-            else:
-                exit_row, reason = _d42_exit(path, entry_price)
-            exit_price = float(exit_row.open)
-            records.append(
-                {
-                    "signal_date": pd.Timestamp(candidate.date),
-                    "code": code,
-                    "entry_tier": candidate.entry_tier,
-                    "entry_date": entry.date,
-                    "entry_price": entry_price,
-                    "exit_date": exit_row.date,
-                    "exit_price": exit_price,
-                    "holding_bd": int(exit_row.name),
-                    "exit_reason": reason,
-                    "realized_return": exit_price / entry_price - 1.0,
-                    "research_only": True,
-                    "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
-                }
-            )
-    return pd.DataFrame(
-        records,
-        columns=[
-            "signal_date", "code", "entry_tier", "entry_date", "entry_price", "exit_date", "exit_price",
-            "holding_bd", "exit_reason", "realized_return", "research_only", "source_pit_status",
-        ],
+    prepared_candidates = candidates.copy()
+    prepared_candidates["date"] = pd.to_datetime(prepared_candidates["date"], errors="raise")
+    prepared_candidates["code"] = prepared_candidates["code"].astype(str).str.zfill(4)
+    market_by_code = {
+        code: block.reset_index(drop=True)
+        for code, block in market.sort_values(["code", "date"]).groupby("code", sort=False)
+    }
+    return prepared_candidates, market_by_code
+
+
+def _replay_candidate(
+    candidate: object,
+    code_market: pd.DataFrame,
+    date_positions: pd.Series,
+) -> tuple[dict[str, object] | None, str]:
+    signal_position = date_positions.get(pd.Timestamp(candidate.date))
+    if signal_position is None:
+        return None, "NO_MARKET_ROW"
+    path = code_market.iloc[int(signal_position) + 1:].reset_index(drop=True)
+    if len(path) < 12:
+        return None, "INSUFFICIENT_EXIT_HORIZON"
+
+    entry = path.iloc[0]
+    entry_price = float(entry.open)
+    proof_path = path.iloc[1:11]
+    proof_mfe = float(proof_path["high"].max() / entry_price - 1.0)
+    proof_drawdown = float(proof_path["low"].min() / entry_price - 1.0)
+    if proof_mfe < 0.15 or proof_drawdown <= -0.15:
+        exit_row = path.iloc[11]
+        reason = "D44_PROOF_FAILURE"
+    else:
+        exit_row, reason = _d42_exit(path, entry_price)
+    exit_price = float(exit_row.open)
+    return (
+        {
+            "signal_date": pd.Timestamp(candidate.date),
+            "code": str(candidate.code).zfill(4),
+            "entry_tier": candidate.entry_tier,
+            "entry_date": entry.date,
+            "entry_price": entry_price,
+            "exit_date": exit_row.date,
+            "exit_price": exit_price,
+            "holding_bd": int(exit_row.name),
+            "exit_reason": reason,
+            "realized_return": exit_price / entry_price - 1.0,
+            "research_only": True,
+            "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+        },
+        "EXECUTED_ENTRY",
     )
+
+
+def _trigger_record(
+    candidate: object,
+    signal_status: str,
+    *,
+    active_entry_date: pd.Timestamp | None = None,
+    active_exit_date: pd.Timestamp | None = None,
+    suppressed_trigger_index: int = 0,
+) -> dict[str, object]:
+    return {
+        "signal_date": pd.Timestamp(candidate.date),
+        "code": str(candidate.code).zfill(4),
+        "entry_tier": candidate.entry_tier,
+        "signal_status": signal_status,
+        "active_entry_date": active_entry_date,
+        "active_exit_date": active_exit_date,
+        "suppressed_trigger_index": suppressed_trigger_index,
+        "research_only": True,
+        "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    }
 
 
 def _attach_dated_industry(market: pd.DataFrame, intervals: pd.DataFrame) -> pd.DataFrame:
