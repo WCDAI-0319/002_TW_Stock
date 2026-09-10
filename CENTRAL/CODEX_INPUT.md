@@ -1,48 +1,49 @@
-status: COMPLETE
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-TWG-FALSE-FINAL-NA-CORRECTION-20260911-22
+task_id: JOB1-TWG-ACQUISITION-BREAKER-CLOSURE-20260911-23
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
 ## Purpose
-Correct the prior TW-G all-pool closure where verified official historical sources were incorrectly terminalized as unavailable merely because acquisition/materialization was incomplete. Finish every still-feasible source in the consolidated GPT handoff, rebuild the 2017-2025 foundation, then STOP for GPT freeze review.
+Close the remaining TW-G acquisition blockers using the exact reproducible official acquisition routes researched by GPT, materially raise multi-pool 2017-2025 coverage, rebuild the historical G ledger, then STOP for GPT review. This is source/data engineering only; do not redesign or tune G.
 
 Recommended model: `GPT-5.6 Terra / High`.
 
 ## Required order
 1. Pull `main` fast-forward only and preflight this exact READY pair.
-2. Phase 0 first: consume ALL `DATA/Download/`. Current ingress must be exactly `GPT_HANDOFF_20260911_TWG_FALSE_FINAL_NA_CORRECTION/HANDOFF.md`; archive it and verify Download empty before substantive work.
-3. Read canonical TW-G contract, `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`, current source manifest, source-attempt ledger and final-NA matrix.
+2. Phase 0 first: consume ALL `DATA/Download/`. Current ingress must be exactly `GPT_HANDOFF_20260911_TWG_ACQUISITION_BREAKER_CLOSURE/HANDOFF.md`; archive it and verify Download empty before substantive work.
+3. Read canonical TW-G contract, `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`, current source manifest/matrix and the consumed handoff.
 4. Backup affected surfaces.
-5. Execute the handoff corrections across P1/P2/P3/P4/P5/P6/P7. In particular:
-   - independently re-evaluate index-only P1.1-P1.5 and P1.16 instead of applying a constituent-survivorship blocker to the whole pool;
-   - retry P2.5 and P3.8 with throttling/cache/backoff and official alternate hosts rather than treating HTTP403 as source absence;
-   - materialize P3.3 from VXVCLS + existing VIX;
-   - attempt P4.4a, P4.6, P4.7, P4.8 from the verified official/vintage routes;
-   - acquire P4.1/P5.5 source evidence but count them only if exact formula semantics are already frozen;
-   - materialize P6.1-P6.5 from verified MOEA/MOF/DGBAS historical releases under conservative release-date PIT timing;
-   - reclassify P7.9 correctly: official historical source exists; materialize only if its market-cap-weighted dependency is closed.
-6. Use the terminal status semantics defined in the handoff. `HTTP 403` or incomplete prior download is not `SOURCE_UNAVAILABLE`.
-7. Never invent a formula/denominator/taxonomy to raise coverage. Genuine formula/dependency gaps stay fail-closed.
-8. Reuse prior certified/raw sources before redownloading. Continue independent routes if one route blocks.
-9. Re-run the deterministic 2,194-date ledger and emit corrected per-pool/per-year coverage, state/route/recovery counts, and old-status -> new-status mapping.
-10. Run focused tests, deterministic replay, full repo suite, `git diff --check`, final Rule Audit, reconcile active docs/results, push and STOP.
+5. Execute all acquisition recipes in the handoff, reusing existing certified/cached data before downloading again.
+6. Highest-value mandatory attempts:
+   - P1.1-P1.5/P1.16: acquire TAIEX OHLC via 108 monthly TWSE `MI_5MINS_HIST` CSV requests, not daily requests; constituent history is not a blocker for these six index-only sensors.
+   - P2.5: use current TWSE `/rwd/zh/marginTrading/MI_MARGN` route with sequential cache/resume/backoff and conservative balance timing.
+   - P3.8: use current TWSE `/rwd/zh/fund/T86` route and already-materialized FMTQIK turnover only if same-scope denominator is contract-valid.
+   - P4.4a: materialize FRED/Board `DFEDTARU` directly.
+   - P4.7: crawl original DGBAS CPI releases with release dates/attachments.
+   - P6.1-P6.5: acquire original MOEA/MOF/DGBAS monthly release snapshots using the exact archive routes in the handoff.
+7. For P6.3/P6.5 and any other sensor where raw acquisition succeeds but exact formula semantics are genuinely not frozen, preserve the raw package and reclassify `SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED`; do not invent semantics.
+8. `HTTP 403`, parser failure, rate limiting, or an interrupted script is never source-unavailable. Cache/resume/backoff and report exact acquisition evidence if still blocked.
+9. Rebuild the deterministic 2,194-date ledger and report old->new sensor status, per-pool/per-year coverage, formal G state counts, Orange/Red route evidence and Recovery counts.
+10. No threshold/cap tuning, proxy substitution, current-history backfill, alpha outcome use, or 2026 outcomes.
+11. Run focused tests, deterministic replay, full repo suite, `git diff --check`, final Rule Audit, reconcile active docs/results, push and STOP.
 
 ## Acceptance
-- Every prior false-final-NA identified in the handoff is either actually materialized or reclassified with the correct acquisition/formula/dependency status and concrete evidence.
-- P1 index-only sensors are not blocked by constituent membership unless their own exact formula truly requires it.
-- P6.1-P6.5 official historical routes are fully attempted as one coherent macro package; mere prior non-materialization is not an acceptable terminal reason.
-- No threshold/cap tuning, no proxy substitution, no current-data historical backfill, no 2026 outcomes.
-- 2,194-date replay remains deterministic and all repository/rule audits pass.
+- P1 index-only sensors are actually attempted through monthly TAIEX OHLC acquisition; they must not remain blocked by constituent membership.
+- P4.4a direct DFEDTARU acquisition is resolved unless concrete endpoint/schema evidence disproves it.
+- P6.1-P6.5 original-release archives are actually crawled/acquired; prior `not acquired in this execution` wording alone is not acceptable.
+- Every remaining acquisition blocker has concrete reproducible failure evidence after the new route/protocol, not a vague source-unavailable label.
+- Actual coverage is reported only from joined PIT-valid observations. Arithmetic targets in the handoff are diagnostic expectations, never quotas.
+- 2,194-date replay remains deterministic and repository/rule audits pass.
 
 ## Hard boundaries
-No TW-G redesign or threshold/cap optimization. No Monster50 D23/Select tuning. No Rapid20. No Job2. No 2026 strategy outcomes. Run One read only. No automatic follow-on.
+No TW-G threshold/cap optimization or redesign. No Monster50 D23/Select tuning. No Rapid20. No Job2. No 2026 strategy outcomes. Run One read only. No automatic follow-on.
 
 ## Completion
 End exactly one:
-- `TW_G_FALSE_FINAL_NA_CORRECTION_READY_FOR_GPT_FREEZE_REVIEW`
-- `TW_G_FALSE_FINAL_NA_CORRECTION_BLOCKED`
+- `TW_G_ACQUISITION_BREAKER_CLOSURE_READY_FOR_GPT_FREEZE_REVIEW`
+- `TW_G_ACQUISITION_BREAKER_CLOSURE_BLOCKED`
 
-Completed and stopped for GPT freeze review.
+Push and STOP.
