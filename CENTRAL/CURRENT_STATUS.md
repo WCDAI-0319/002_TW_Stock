@@ -1,33 +1,24 @@
 # Current Status
 
-Status: `JOB_1_M50_CA_ACCOUNTING_CLOSURE_READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `JOB_1_M50_CA_ACCOUNTING_READY_FOR_GPT_REVIEW`
 
 ## Current Phase
 
-Job 1 remains open. Monster50 and Rapid20 remain independent alpha branches. Job 2 is not authorized. 2026 remains sealed. Run One remains read only.
+Job 1 corporate-action accounting closure is complete and awaiting GPT review. Monster50 and Rapid20 remain independent alpha branches. Job 2 is not authorized. 2026 remains sealed. Run One remains read only.
 
 The completed feature-foundation audit is:
 `RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`.
 
-The GPT review is:
-`RESULTS/JOB_1_M50_DATA_FOUNDATION_GPT_REVIEW_20260910.md`.
+The closure report is `RESULTS/JOB_1_M50_CA_ACCOUNTING_CLOSURE_20260910.md`.
 
 The approved corporate-action accounting contract is:
 `MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md`.
 
-## Authorized Execution
+## Closure Result
 
-Active manual Codex task:
-`JOB1-M50-CA-ACCOUNTING-CLOSURE-20260910-16`.
+The strict entitlement rule `entry_date < event_date <= exit_date` reduces the prior inclusive 74 trade crossings to 70, and identifies 250 strict label crossings over 111 unique events. All 111 affected events are TWSE events with official date/pre-close/reference-price evidence but without the cash/free-share/rights terms needed for unique economic accounting. They are all `CA_SOURCE_MISSING_FAIL_CLOSED`; none was inferred from the reference-price equation.
 
-Scope is limited to:
-- strict economic-entitlement reclassification using `entry_date < event_date <= exit_date`;
-- official TWSE/TPEx event-term materialization for affected Monster50 trade/label paths;
-- simple-event shares + cash economic-path accounting;
-- fail-closed treatment of paid-rights/unsupported/missing/conflicting events;
-- repair of the independent no-event verification deficiency;
-- rerun of fixed baseline/yearly and existing RET60_Q20/Q40/Q60 comparisons only;
-- verification, report, and STOP for GPT review.
+The 3,028 `CA_NO_EVENT_PATH` trades are formal economic-eligible and preserve raw path values. The 70 fail-closed trade paths and 250 fail-closed label paths are excluded from formal economic metrics. The isolated accounting helper and independently pinned no-event invariant passed. Fixed base/yearly/Q20/Q40/Q60 comparators were rerun without tuning.
 
 ## Current Foundation
 
@@ -38,11 +29,7 @@ Accepted corrected fixed-rule research-proxy stream:
 
 The prior audit counted 74 corporate-action crossings using the inclusive diagnostic window and included four `ENTRY_ON_CA_DATE` rows. The active task must recompute true economic ownership with the strict entitlement rule before applying path accounting.
 
-Until this closure finishes, all crossing PnL remains `PATH_CA_CONVENTION_PENDING`.
-
-## Verification Gap
-
-The existing `test_no_event_sequence_is_unchanged` proves determinism only because it calls the same current implementation twice. The active task must replace/supplement it with an independent expected no-event baseline and record actual test commands/results.
+Affected crossing PnL remains unavailable for formal economic interpretation pending a verifiable official historical entitlement-term ledger. This is a source/PIT blocker before D23 or G-conditioned Monster50 research.
 
 ## Protected Boundaries
 
@@ -55,10 +42,6 @@ The existing `test_no_event_sequence_is_unchanged` proves determinism only becau
 - Run One read only.
 - No automatic follow-on.
 
-## After This Task
+## Next Gate
 
-Codex must end in exactly one review state and STOP:
-- `JOB_1_M50_CA_ACCOUNTING_READY_FOR_GPT_REVIEW`
-- `JOB_1_M50_CA_ACCOUNTING_BLOCKED`
-
-Only after GPT review may the project decide whether the Monster50 foundation is clean enough to proceed toward TW-G historical conditioning and PIT-safe D23 replacement research.
+STOP for GPT review. No follow-on, including TW-G historical conditioning or PIT-safe D23 replacement research, is authorized by this closure.

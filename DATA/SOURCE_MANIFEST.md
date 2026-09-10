@@ -34,6 +34,12 @@ No new source is certified by the current acquisition plan. `DATA/REQUESTS/DATA-
 | `JOB1-DATA-DEPENDENCY-MANIFEST` | `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md` | Existing tracked manifest blob preserved by Git rename. | Current dependency inventory. |
 | `TW-G-GPT-HANDOFF-20260910` | `DATA/evidence/tw_g_gpt_handoff_20260910/` | 29 Run One reference/evidence payloads consumed from the completed GPT ingress delivery; each payload's original path, SHA256, authority status, and PIT note are in `EVIDENCE_MANIFEST.md`. | `REFERENCE_ONLY`; not a new Run Two canonical model source and not a materialized daily TW-G state ledger. |
 
+## Targeted Corporate-Action Closure Sources
+
+| ID | Source | Local path | Status | Limitation |
+| --- | --- | --- | --- | --- |
+| `M50-CA-ACCOUNTING-CLOSURE-20260910` | official TWSE TWT49U deterministic source snapshots | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/official_source_snapshots/` | `PIT_PROXY_RESEARCH_ONLY` | The 111 strict affected events have date/pre-close/reference-price evidence, but the public historical payload lacks cash dividend, free-share, rights ratio, and subscription price. Every event is source-missing fail-closed; no reference-price inference is used. |
+
 | ID | Source | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Provenance | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `M50-INDUSTRY-SEED-TWSE-20170103` | TWSE dated `BWIBBU_d` category queries, `ALL` plus 33 categories | `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | `2017-01-03` | dated seed snapshot | raw response JSON, normalized membership CSV, reconciliation JSON, source manifest JSON | not certified; prohibited from formal scanner use | endpoint history may be revised; event and listing interval chain is incomplete | `PIT_AMBER` | 34 raw HTTP payload SHA256 values are recorded in `TWSE_2017-01-03_source_manifest.json` (`raw_http_response_bytes`); its SHA256 is `2C15C1C6F82403D30CC280AD72C69ACB59DB3423B8B351A0240A5FB34638F9BE` | reconciled single-day seed only; current D31/D36 needs a certified interval chain. D20 Type1/multiplier lineage is legacy-only. |
