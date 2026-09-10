@@ -296,6 +296,54 @@ def parse_twse_monthly_market(payload: bytes, decision_dates: Sequence[str]) -> 
     )
 
 
+def parse_twse_taiex_ohlc(payload: bytes) -> pd.DataFrame:
+    frame = pd.read_csv(io.BytesIO(payload), skiprows=1)
+    required = {"Date", "Opening Index", "Highest Index", "Lowest Index", "Closing Index"}
+    if not required.issubset(frame.columns):
+        raise ValueError(f"TAIEX OHLC payload missing columns: {sorted(required - set(frame.columns))}")
+    frame = frame.rename(columns={"Date": "observation_date", "Opening Index": "open", "Highest Index": "high", "Lowest Index": "low", "Closing Index": "close"})
+    for column in ["open", "high", "low", "close"]:
+        frame[column] = pd.to_numeric(frame[column].astype(str).str.replace(",", "", regex=False), errors="coerce")
+    frame["observation_date"] = pd.to_datetime(frame["observation_date"], errors="coerce")
+    return frame.dropna(subset=["observation_date", "open", "high", "low", "close"]).sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+
+
+def build_taiex_p1_risks(ohlc: pd.DataFrame, decision_dates: Sequence[str]) -> pd.DataFrame:
+    frame = ohlc.copy().sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+    previous_close = frame["close"].shift(1)
+    true_range = pd.concat([frame["high"] - frame["low"], (frame["high"] - previous_close).abs(), (frame["low"] - previous_close).abs()], axis=1).max(axis=1)
+    atr20 = true_range.rolling(20, min_periods=20).mean()
+    ma20 = frame["close"].rolling(20, min_periods=20).mean()
+    ma50 = frame["close"].rolling(50, min_periods=50).mean()
+    ma200 = frame["close"].rolling(200, min_periods=200).mean()
+    drawdown = 1.0 - frame["close"] / frame["close"].rolling(252, min_periods=252).max()
+    formulas = {
+        "P1.1": 0.60 * (-(frame["close"] - ma200) / atr20) + 0.40 * (-(ma200 - ma200.shift(20)) / atr20),
+        "P1.2": 0.65 * (-(frame["close"] - ma50) / atr20) + 0.35 * (-(ma50 - ma50.shift(10)) / atr20),
+        "P1.3": -(0.50 * (frame["close"] / frame["close"].shift(5) - 1.0) + 0.50 * ((frame["close"] - ma20) / atr20)),
+        "P1.4": drawdown,
+        "P1.16": ((previous_close - frame["open"]) / atr20).clip(lower=0),
+    }
+    p1_5 = []
+    d5 = (drawdown - drawdown.shift(5)).tolist()
+    d20 = (drawdown - drawdown.shift(20)).tolist()
+    for index in range(len(frame)):
+        a, b = _percentile(d5[: index + 1]), _percentile(d20[: index + 1])
+        p1_5.append(0.65 * a + 0.35 * b if a is not None and b is not None else None)
+    formulas["P1.5"] = pd.Series(p1_5)
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    rows = []
+    for sensor_id, values in formulas.items():
+        history = []
+        for index, value in enumerate(values):
+            history.append(None if pd.isna(value) else float(value))
+            risk = float(value) if sensor_id == "P1.5" else _percentile(history)
+            available_at = _next_taiwan_session(frame.iloc[index]["observation_date"], normalized_dates)
+            if risk is not None and available_at is not None:
+                rows.append({"sensor_id": sensor_id, "available_at": available_at, "observation_date": frame.iloc[index]["observation_date"].strftime("%Y-%m-%d"), "series_id": "TAIEX_OHLC", "source_id": "TWSE_MI_5MINS_HIST_OFFICIAL", "source_path_or_url": "https://www.twse.com.tw/en/indicesReport/MI_5MINS_HIST", "vintage": "public_final_daily", "raw_value": float(value), "value": risk, "sensor_velocity_percentile": None, "percentile_mode": "daily", "formula_id": {"P1.1":"0.60_CLOSE_MINUS_MA200_ATR20_0.40_SLOPE20_MA200_ATR20", "P1.2":"0.65_CLOSE_MINUS_MA50_ATR20_0.35_SLOPE10_MA50_ATR20", "P1.3":"NEG_0.50_RETURN5_0.50_CLOSE_MINUS_MA20_ATR20", "P1.4":"NEG_CLOSE_OVER_ROLLING_HIGH252_PLUS_1", "P1.5":"0.65_PCT_DELTA5_DD_0.35_PCT_DELTA20_DD", "P1.16":"MAX_0_PREV_CLOSE_MINUS_OPEN_ATR20"}[sensor_id]})
+    return pd.DataFrame(rows)
+
+
 def _percentile(values: list[float | None]) -> float | None:
     result = rolling_pit_percentile(values, "daily")
     return None if result.percentile is None else float(result.percentile)

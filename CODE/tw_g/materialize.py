@@ -192,6 +192,7 @@ def materialize_foundation(
     decision_dates: Sequence[str],
     fred_l1: pd.DataFrame,
     round2_observations: pd.DataFrame | None = None,
+    additional_risks: pd.DataFrame | None = None,
     certification: pd.DataFrame,
     output_dir: Path,
     source_hashes: Mapping[str, str],
@@ -200,6 +201,8 @@ def materialize_foundation(
     reject_forbidden_input_columns(fred_l1.columns)
     if round2_observations is not None:
         reject_forbidden_input_columns(round2_observations.columns)
+    if additional_risks is not None:
+        reject_forbidden_input_columns(additional_risks.columns)
     output_dir.mkdir(parents=True, exist_ok=True)
     dates = sorted({pd.Timestamp(date).strftime("%Y-%m-%d") for date in decision_dates})
     risk_frames: list[pd.DataFrame] = []
@@ -207,6 +210,8 @@ def materialize_foundation(
         risk_frames.append(build_fred_sensor_risks(fred_l1))
     if source_evidence_verified and round2_observations is not None and not round2_observations.empty:
         risk_frames.append(build_round2_sensor_risks(round2_observations))
+    if source_evidence_verified and additional_risks is not None and not additional_risks.empty:
+        risk_frames.append(additional_risks)
     risk_observations = pd.concat(risk_frames, ignore_index=True) if risk_frames else pd.DataFrame()
     if dates and not risk_observations.empty:
         final_decision_at = pd.Timestamp(f"{dates[-1]}T09:00:00+08:00").tz_convert("UTC")

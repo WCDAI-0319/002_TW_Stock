@@ -22,6 +22,8 @@ from CODE.tw_g.sources import (
     parse_fred_series,
     parse_nasdaq_history,
     parse_twse_monthly_market,
+    parse_twse_taiex_ohlc,
+    build_taiex_p1_risks,
 )
 
 
@@ -51,6 +53,7 @@ ALL_POOLS_TRUSTED_INPUT_SHA256 = {
     "cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
     "cboe_vix3m.csv": "9a99a8266db598e54b1b85f826e32af46c9aae589aeae2dde93fdbe3313f5f5b",
     "cbc_discount_pages": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
+    "taiex_ohlc_months": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
 }
 
 
@@ -110,6 +113,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     if not call_loan_root.is_dir():
         raise FileNotFoundError(call_loan_root)
     correction_root = repo_root / "DATA" / "raw" / "tw_g" / "false_final_na_20260911"
+    acquisition_root = repo_root / "DATA" / "raw" / "tw_g" / "acquisition_breaker_20260911" / "taiex_ohlc"
     correction_paths = {
         "cboe_vix3m.csv": correction_root / "cboe_vix3m.csv",
         "cbc_discount_current.html": correction_root / "cbc_discount_current.html",
@@ -119,7 +123,11 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     for path in correction_paths.values():
         if not path.is_file():
             raise FileNotFoundError(path)
+    taiex_paths = sorted(acquisition_root.glob("*.csv"))
+    if len(taiex_paths) != 108:
+        raise ValueError(f"TAIEX OHLC acquisition expected 108 monthly files, got {len(taiex_paths)}")
     correction_hashes = {name: sha256_file(path) for name, path in correction_paths.items()}
+    taiex_hashes = {path.name: sha256_file(path) for path in taiex_paths}
     all_pools_hashes = {
         "cbc_call_loan_pages": _directory_hash(call_loan_root),
         "cboe_vix3m.csv": correction_hashes["cboe_vix3m.csv"],
@@ -127,6 +135,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             correction_hashes,
             ["cbc_discount_current.html", "cbc_discount_2.html", "cbc_discount_3.html"],
         ),
+        "taiex_ohlc_months": _aggregate_hash(taiex_hashes, sorted(taiex_hashes)),
     }
     if not all_pools_source_hashes_verified(all_pools_hashes):
         raise ValueError("TW-G all-pool source evidence hash mismatch")
@@ -145,6 +154,10 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         b"".join(correction_paths[name].read_bytes() for name in ["cbc_discount_current.html", "cbc_discount_2.html", "cbc_discount_3.html"]),
         dates,
     )
+    taiex_ohlc = pd.concat([parse_twse_taiex_ohlc(path.read_bytes()) for path in taiex_paths], ignore_index=True)
+    if taiex_ohlc["observation_date"].duplicated().any() or not (taiex_ohlc["high"] >= taiex_ohlc[["open", "close", "low"]].max(axis=1)).all() or not (taiex_ohlc["low"] <= taiex_ohlc[["open", "close", "high"]].min(axis=1)).all():
+        raise ValueError("TAIEX OHLC integrity check failed")
+    p1_risks = build_taiex_p1_risks(taiex_ohlc, dates)
     round2_frames = [
         vix,
         term[["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]],
@@ -223,6 +236,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P4.3": sha256_file(fred_path),
             "sensor:P2.6": all_pools_hashes["cbc_call_loan_pages"],
             "sensor:P4.6": all_pools_hashes["cbc_discount_pages"],
+            **{f"sensor:{sensor_id}": all_pools_hashes["taiex_ohlc_months"] for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
         }
     )
     source_evidence_verified = source_hashes_verified(source_hashes)
@@ -232,6 +246,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         decision_dates=dates,
         fred_l1=fred_l1,
         round2_observations=round2_observations,
+        additional_risks=p1_risks,
         certification=certification,
         output_dir=output_dir,
         source_hashes=source_hashes,
@@ -245,6 +260,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
                 decision_dates=dates,
                 fred_l1=fred_l1,
                 round2_observations=round2_observations,
+                additional_risks=p1_risks,
                 certification=certification,
                 output_dir=Path(temporary_directory),
                 source_hashes=source_hashes,
