@@ -58,7 +58,22 @@ Do not mutate Run One.
 
 ## Data Download Ingress
 
-`DATA/Download` is temporary local ingress/staging. New files there must not be committed. New formal downstream use must reference the canonical `DATA` location produced when the input is materialized. Existing tracked Download paths are grandfathered provenance/current references until a separately authorized materialization or migration; this rule does not rewrite them.
+`DATA/Download/` is the sole temporary data-ingress lane for GPT/PGT -> Codex/local-executor file transfer. Files in this directory may be Git-tracked temporarily so remote dispatch can synchronize them to the local repo.
+
+Every Job must run this ingress preflight before substantive work:
+
+1. Scan all files currently under `DATA/Download/`.
+2. Determine each file's canonical destination from the active Job and repository contracts.
+3. Validate the file sufficiently for ingestion, then move/materialize it into the correct canonical location and preserve required provenance/hash/source metadata.
+4. Repair every active reference so no code, spec, manifest, audit, or output depends on a `DATA/Download/...` path.
+5. Delete the consumed ingress copy from `DATA/Download/`.
+6. Verify `DATA/Download/` is empty before substantive Job execution begins.
+
+This ordering is a hard gate: do not perform the main Job first and clean Download afterward. It prevents ghost references to transient ingress paths.
+
+Before any checkpoint/push, verify `DATA/Download/` is empty again. A non-empty Download directory blocks successful checkpoint/push unless the active transaction is explicitly the ingress-delivery commit itself.
+
+Do not use `DATA/Download/` as canonical storage. Large CSV/JSON/text inputs are allowed through this lane subject to Git hosting limits; they must still be consumed, canonicalized, and removed before main Job work.
 
 ## Research Autonomy
 
