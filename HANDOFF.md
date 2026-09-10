@@ -2,51 +2,68 @@
 
 ## Latest Checkpoint
 
-Status: `JOB_1_M50_GPT_REVIEW_COMPLETE__CA_SOURCE_MATERIALIZATION_PENDING`
+Status: `JOB_1_M50_CA_ACCOUNTING_CLOSURE_READY_FOR_MANUAL_CODEX_EXECUTION`
 
-## Latest Closure
+## Active Task
 
-- Codex completed `JOB1-M50-DATA-FOUNDATION-AUDIT-20260910-15` and stopped for GPT review.
-- The compressed-time corporate-action feature defect is accepted as reproduced and structurally repaired. The corrected fixed-rule research-proxy stream is 9,410 triggers / 3,098 executable trades. See `RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`.
-- GPT review defines the holding-path convention in `MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md`: supported events use explicit shares + cash economic accounting; paid-rights/cash-capital-increase and unsupported event types fail closed.
-- Economic event ownership is `entry_date < event_date <= exit_date`. The audit's 74 inclusive crossings include four `ENTRY_ON_CA_DATE` rows that must be reclassified; entering on the ex-date receives no prior distribution.
-- The existing `test_no_event_sequence_is_unchanged` is insufficient evidence of pre-fix vs post-fix invariance because it calls the same current function twice. The next local verification must use an independent/pinned expected baseline and record the actual test result.
-- Existing corrected all-trade PnL remains `PATH_CA_CONVENTION_PENDING` until official event terms are materialized and replayed.
+Codex is authorized to execute exactly:
+`JOB1-M50-CA-ACCOUNTING-CLOSURE-20260910-16`.
 
-## Current Research Direction
+Purpose:
+- close Monster50 holding-path corporate-action economics on the corrected FEATURE_CA_SAFE foundation;
+- repair the no-event verification deficiency;
+- rerun only fixed comparators;
+- STOP for GPT review.
 
-Monster50 remains the primary Job 1 alpha branch. After CA path closure, do not resume year-conditioned tuning. The active user-approved direction is `CENTRAL/JOB1_G_CONDITIONING_DELTA_20260910.md`:
+## Current Foundation
 
-`decision-time data -> frozen TW-G -> daily G state -> branch-local Select/Entry/Profit/Exit conditioning`
+- Corrected fixed-rule stream: 9,410 triggers / 3,098 executable trades.
+- Prior 3,073 PRE_CA_SAFE stream is historical diagnostic only.
+- Prior audit used `entry_date <= event_date <= exit_date` and counted 74 crossings, including four entries on the event date.
+- Active economic-entitlement rule is `entry_date < event_date <= exit_date`.
+- `ENTRY_ON_CA_DATE` is a separate execution-edge diagnostic and does not receive the prior distribution.
 
-Calendar years are post-hoc robustness/attribution only. G itself may not be retuned from Monster50 outcomes. Job 1 does not own allocation, sizing, add/reduce, portfolio exposure, or NAV.
+## Corporate-Action Accounting Contract
 
-The next Monster50 architecture after foundation closure is:
+Authority:
+`MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md`.
 
-`full PIT-safe eligible universe -> PIT-safe D23 replacement / quality -> Select -> Entry -> Profit/Exit`
+Supported simple events:
+- cash dividend -> economic cash entitlement;
+- free stock distribution -> increased shares;
+- economic wealth path -> `shares * raw_OHLC + accumulated_cash`.
 
-Existing D31/D36 and RET60 Q20/Q40/Q60 remain incumbent/survivorship evidence, not the architecture center.
+Fail closed:
+- paid-rights/cash-capital-increase;
+- unsupported restructuring;
+- missing required terms;
+- source conflicts.
 
-## Rapid20
+Official TWSE/TPEx historical ex-right/ex-dividend result routes are the preferred event-level sources. No unofficial source may silently substitute for missing official terms.
 
-Rapid20 remains independent and is not next. It still requires 0050 benchmark corporate-action sanitation and same-code one-active-position correction before its own G-conditioned research.
+## Verification Requirement
 
-## Protected Boundaries
+The current same-function-twice no-event test is insufficient. The active task must create an independent expected no-event invariant, rerun the CA bug-specific tests, record exact commands/results, and preserve the 2026 seal.
 
-- 2026 sealed until Job 5.
-- Run One read only.
+## Hard Boundaries
+
+- No tuning.
+- No new Select/Entry/Exit thresholds.
+- No D23 replacement.
+- No TW-G/G work.
+- No Rapid20.
 - No Job 2.
-- No autonomous follow-on.
-- No Codex task is currently authorized after the completed audit.
+- No 2026 outcomes.
+- Run One read only.
+- No automatic follow-on.
 
-## Next Gate
+## Completion Gate
 
-When separately authorized, the next local execution is a narrow Monster50 CA-accounting closure only:
-1. materialize official TWSE/TPEx event terms for the affected trade/label paths;
-2. reclassify economic crossings with strict entry-date semantics;
-3. implement/replay the approved shares + cash path and fail closed on complex events;
-4. repair the no-event regression verification;
-5. rerun relevant fixed comparators and tests;
-6. STOP for GPT review.
+Required report:
+`RESULTS/JOB_1_M50_CA_ACCOUNTING_CLOSURE_20260910.md`.
 
-Historical forensic/tuning packages remain available in `RESULTS/` and Git history but are not the immediate recovery pointer.
+End exactly one:
+- `JOB_1_M50_CA_ACCOUNTING_READY_FOR_GPT_REVIEW`
+- `JOB_1_M50_CA_ACCOUNTING_BLOCKED`
+
+Then STOP for GPT review.
