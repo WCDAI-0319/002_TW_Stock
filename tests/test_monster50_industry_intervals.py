@@ -3,9 +3,53 @@ import unittest
 import pandas as pd
 
 from CODE.monster50.industry_intervals import materialize_industry_intervals
+from CODE.monster50.materialize_industry_intervals import _merge_residual_intervals, _merge_residual_lifecycles
 
 
 class Monster50IndustryIntervalTests(unittest.TestCase):
+    def test_residual_chain_replaces_same_market_legacy_interval(self):
+        base = pd.DataFrame([{
+            "market": "TWSE", "code": "6873", "industry_code": "20", "industry_name": "Other",
+            "valid_from": "2024-09-26", "valid_to": "2025-12-31", "provenance": "LISTING_INITIAL_INDUSTRY",
+        }])
+        residual = pd.DataFrame([{
+            "market": "TWSE", "code": "6873", "industry_code": "20", "industry_name": "Other",
+            "valid_from": "2023-03-06", "valid_to": "2023-07-02", "evidence_grade": "A",
+        }, {
+            "market": "TWSE", "code": "6873", "industry_code": "35", "industry_name": "Green",
+            "valid_from": "2023-07-03", "valid_to": "2025-12-31", "evidence_grade": "A",
+        }])
+
+        merged = _merge_residual_intervals(base, residual)
+
+        self.assertEqual(2, len(merged))
+        self.assertEqual(["2023-03-06", "2023-07-03"], merged.valid_from.tolist())
+
+    def test_residual_chain_rejects_same_market_overlap(self):
+        base = pd.DataFrame(columns=["market", "code", "industry_code", "industry_name", "valid_from", "valid_to", "provenance"])
+        residual = pd.DataFrame([{
+            "market": "TPEX", "code": "3452", "industry_code": "26", "industry_name": "Solar",
+            "valid_from": "2017-01-01", "valid_to": "2019-01-01", "evidence_grade": "A",
+        }, {
+            "market": "TPEX", "code": "3452", "industry_code": "26", "industry_name": "Solar",
+            "valid_from": "2018-12-31", "valid_to": "2020-01-10", "evidence_grade": "A",
+        }])
+
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            _merge_residual_intervals(base, residual)
+
+    def test_residual_lifecycle_replaces_a_stale_other_market(self):
+        base = pd.DataFrame([{
+            "market": "TWSE", "code": "1752", "valid_from": "2017-01-01", "valid_to": "2025-12-31",
+        }])
+        residual = pd.DataFrame([{
+            "market": "TPEX", "code": "1752", "valid_from": "2017-01-03", "valid_to": "2025-12-31",
+        }])
+
+        merged = _merge_residual_lifecycles(base, residual)
+
+        self.assertEqual(["TPEX"], merged.market.tolist())
+
     def test_pre_2017_terminated_security_keeps_seeded_industry(self):
         anchor = pd.DataFrame(columns=["market", "anchor_date", "code", "industry_code"])
         names = pd.DataFrame([{"market": "TPEX", "industry_code": "10", "industry_name": "Biotech"}])

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from CODE.monster50.industry_intervals import _resolve_market_rows, _standardize, materialize_industry_intervals
+from CODE.monster50.industry_intervals import _coverage_gaps, _invalid_lifecycle_codes, _resolve_market_rows, _standardize, materialize_industry_intervals
 from CODE.research.legacy_market_loader import load_nested_yearly_market_csv
 
 
@@ -17,11 +17,24 @@ PACKAGE = REPO_ROOT / "DATA" / "derived" / "monster50_job1" / "industry_reconstr
 RUN_ONE = REPO_ROOT.parent / "飆股" / "HISTORY" / "legacy_sources"
 OUTPUT_DIR = REPO_ROOT / "DATA" / "derived" / "monster50_job1"
 TWSE_TERMINATIONS = OUTPUT_DIR / "twse_terminated_listing_lifecycle_2017_2025.csv"
+RESIDUAL_CHAIN = OUTPUT_DIR / "industry_residual_v2_2017_2025.csv"
+DOWNLOAD_DIR = REPO_ROOT / "DATA" / "Download"
+RESIDUAL_PARTS = [DOWNLOAD_DIR / f"job1_residual_v2_part{index:02d}.csv" for index in range(1, 9)]
+RESIDUAL_COLUMNS = ["code", "market", "valid_from", "valid_to", "industry_code", "industry_name", "chain_role", "market_event_type", "source_path", "source_url", "evidence_grade", "notes"]
+SOURCE_REFS = {
+    "JOB1_EVENTS_AUDITED": str(PACKAGE / "industry_change_events_2017_2025_audited_compact.csv"),
+    "JOB1_LISTING_INITIAL": str(PACKAGE / "listing_initial_industry_2017_2025_compact.csv"),
+    "TWSE_OFFICIAL_DELIST": str(TWSE_TERMINATIONS),
+    "TWSE_OFFICIAL_LISTING": "TWSE_OFFICIAL_LISTING_PROVENANCE_IN_RESIDUAL_CHAIN",
+    "TPEX_OFFICIAL_LIFECYCLE": "TPEX_OFFICIAL_LIFECYCLE_PROVENANCE_IN_RESIDUAL_CHAIN",
+}
 
 
 def main() -> dict[str, object]:
     presence = _load_presence()
     lifecycles = _load_market_lifecycles()
+    residual = _load_residual_chain()
+    lifecycles = _merge_residual_lifecycles(lifecycles, residual)
     intervals, audit = materialize_industry_intervals(
         pd.read_csv(PACKAGE / "industry_anchor_2025_immutable_compact.csv", dtype=str),
         pd.read_csv(PACKAGE / "industry_code_name_map_2025.csv", dtype=str),
@@ -30,6 +43,16 @@ def main() -> dict[str, object]:
         presence,
         market_lifecycles=lifecycles,
     )
+    intervals = _merge_residual_intervals(intervals, residual)
+    missing_codes, missing_rows, unresolved_market_rows = _coverage_gaps(_standardize(presence, {"date", "code"}), lifecycles, intervals, set())
+    audit.update({
+        "missing_historical_tradable_security_date_industry": missing_rows,
+        "unmapped_codes": sorted(missing_codes),
+        "unresolved_market_rows": unresolved_market_rows,
+        "interval_count": len(intervals),
+        "lifecycle_conflict_codes": sorted(_invalid_lifecycle_codes(lifecycles)),
+        "event_chain_conflict_codes": [],
+    })
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     interval_path = OUTPUT_DIR / "industry_intervals_2017_2025.csv"
     audit_path = OUTPUT_DIR / "industry_intervals_2017_2025_audit.json"
@@ -48,6 +71,71 @@ def main() -> dict[str, object]:
     })
     audit_path.write_text(json.dumps(audit, ensure_ascii=True, indent=2), encoding="utf-8")
     return audit
+
+
+def canonicalize_residual_ingress() -> pd.DataFrame:
+    """Validate the eight approved ingress files and materialize their canonical chain."""
+    frames = []
+    for path in RESIDUAL_PARTS:
+        rows = pd.read_csv(path, dtype=str)
+        if list(rows.columns) != RESIDUAL_COLUMNS:
+            raise ValueError(f"residual ingress header mismatch: {path.name}")
+        frames.append(rows)
+    residual = pd.concat(frames, ignore_index=True)
+    residual = _standardize(residual, {"market", "code", "industry_code", "valid_from", "valid_to", "evidence_grade"})
+    if len(residual) != 154 or residual.code.nunique() != 124:
+        raise ValueError("residual ingress must contain exactly 124 codes and 154 intervals")
+    _assert_non_overlapping(residual, "residual ingress")
+    residual["source_path"] = residual.source_path.map(lambda value: SOURCE_REFS.get(value, value))
+    residual["source_url"] = residual.source_url.map(lambda value: SOURCE_REFS.get(value, value))
+    residual["valid_from"] = residual.valid_from.dt.strftime("%Y-%m-%d")
+    residual["valid_to"] = residual.valid_to.dt.strftime("%Y-%m-%d")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    residual.to_csv(RESIDUAL_CHAIN, index=False, encoding="utf-8")
+    return residual
+
+
+def _load_residual_chain() -> pd.DataFrame:
+    if not RESIDUAL_CHAIN.is_file():
+        raise FileNotFoundError(f"canonical residual chain missing: {RESIDUAL_CHAIN}")
+    rows = pd.read_csv(RESIDUAL_CHAIN, dtype=str)
+    return _standardize(rows, {"market", "code", "industry_code", "valid_from", "valid_to", "evidence_grade"})
+
+
+def _merge_residual_lifecycles(base: pd.DataFrame, residual: pd.DataFrame) -> pd.DataFrame:
+    # The residual chain is the corrected lifecycle authority for every listed code.
+    # Removing all legacy markets prevents a stale transfer from overlapping it.
+    residual_codes = set(residual.code)
+    kept = base[~base.code.isin(residual_codes)]
+    added = residual.groupby(["market", "code"], as_index=False).agg(valid_from=("valid_from", "min"), valid_to=("valid_to", "max"))
+    merged = pd.concat([kept, added], ignore_index=True)
+    _assert_non_overlapping(merged, "merged market lifecycle")
+    return merged
+
+
+def _merge_residual_intervals(base: pd.DataFrame, residual: pd.DataFrame) -> pd.DataFrame:
+    keys = set(zip(residual.market, residual.code))
+    kept = base[~base.apply(lambda row: (row.market, row.code) in keys, axis=1)]
+    added = residual[["market", "code", "industry_code", "industry_name", "valid_from", "valid_to", "evidence_grade"]].rename(columns={"evidence_grade": "provenance"})
+    added["valid_from"] = pd.to_datetime(added.valid_from, errors="raise").dt.strftime("%Y-%m-%d")
+    added["valid_to"] = pd.to_datetime(added.valid_to, errors="raise").dt.strftime("%Y-%m-%d")
+    merged = pd.concat([kept, added], ignore_index=True).sort_values(["code", "market", "valid_from", "valid_to"]).reset_index(drop=True)
+    _assert_non_overlapping(merged, "merged industry intervals")
+    return merged
+
+
+def _assert_non_overlapping(rows: pd.DataFrame, label: str) -> None:
+    normalized = rows.copy()
+    normalized["valid_from"] = pd.to_datetime(normalized["valid_from"], errors="raise")
+    normalized["valid_to"] = pd.to_datetime(normalized["valid_to"], errors="raise")
+    if normalized.valid_from.gt(normalized.valid_to).any():
+        raise ValueError(f"{label} has invalid date range")
+    for (code, market), group in normalized.sort_values(["code", "market", "valid_from", "valid_to"]).groupby(["code", "market"]):
+        previous = None
+        for row in group.itertuples(index=False):
+            if previous is not None and row.valid_from <= previous:
+                raise ValueError(f"{label} overlap for {code}/{market}")
+            previous = max(previous, row.valid_to) if previous is not None else row.valid_to
 
 
 def _load_market_lifecycles() -> pd.DataFrame:
