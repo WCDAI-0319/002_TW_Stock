@@ -5,10 +5,12 @@ import pandas as pd
 
 from CODE.tw_g.sources import (
     build_round2_sensor_risks,
+    parse_cbc_call_loan,
     parse_cbc_usdtwd,
     parse_cboe_vix,
     parse_fred_series,
     parse_nasdaq_history,
+    parse_twse_margin,
     parse_twse_monthly_market,
 )
 
@@ -56,6 +58,41 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual("2020-01-02", rows.iloc[0]["observation_date"])
         self.assertEqual("2020-01-03T09:00:00+08:00", rows.iloc[0]["available_at"])
         self.assertAlmostEqual(29.98, rows.iloc[0]["raw_value"])
+
+    def test_cbc_call_loan_parser_maps_official_rate_to_next_session(self):
+        payload = b"""
+        <html><body><table><tr><th>Date</th><th>Rate</th></tr>
+        <tr><td>2020/1/2</td><td>0.185</td></tr></table></body></html>
+        """
+
+        rows = parse_cbc_call_loan(payload, ["2020-01-02", "2020-01-03"])
+
+        self.assertEqual("P2.6", rows.iloc[0]["sensor_id"])
+        self.assertEqual("2020-01-03T09:00:00+08:00", rows.iloc[0]["available_at"])
+        self.assertAlmostEqual(0.185, rows.iloc[0]["raw_value"])
+
+    def test_twse_margin_parser_uses_financing_amount_closing_balance(self):
+        payload = json.dumps(
+            {
+                "stat": "OK",
+                "tables": [
+                    {
+                        "fields": ["項目", "買進", "賣出", "現金(券)償還", "前日餘額", "今日餘額"],
+                        "data": [
+                            ["融資(交易單位)", "1", "2", "3", "4", "5"],
+                            ["融資金額(仟元)", "1", "2", "3", "132,336,254", "132,283,582"],
+                        ],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ).encode()
+
+        rows = parse_twse_margin(payload, "2017-01-03", ["2017-01-03", "2017-01-04"])
+
+        self.assertEqual("P2.5", rows.iloc[0]["sensor_id"])
+        self.assertEqual("2017-01-04T09:00:00+08:00", rows.iloc[0]["available_at"])
+        self.assertAlmostEqual(132283582.0, rows.iloc[0]["raw_value"])
 
     def test_cboe_parser_preserves_close_and_uses_next_taiwan_session(self):
         payload = b"DATE,OPEN,HIGH,LOW,CLOSE\n01/02/2020,12,14,11,13.78\n"
@@ -115,6 +152,26 @@ class Round2SourceTests(unittest.TestCase):
         self.assertAlmostEqual(84.875, final["value"])
         self.assertEqual("0.70_LEVEL_PCT_0.30_V20_PCT", final["formula_id"])
         self.assertNotIn("P3.2", set(risks["sensor_id"]))
+
+    def test_interbank_liquidity_uses_frozen_median60_and_delta5_formula(self):
+        dates = pd.bdate_range("2018-01-02", periods=350).strftime("%Y-%m-%d").tolist()
+        base = pd.DataFrame(
+            {
+                "sensor_id": "P2.6",
+                "observation_date": dates,
+                "available_at": [f"{date}T09:00:00+08:00" for date in dates],
+                "raw_value": [0.20 + 0.001 * index for index in range(350)],
+                "series_id": "INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
+                "source_id": "CBC_INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
+                "source_path_or_url": "fixture://cbc-call-loan",
+                "vintage": "public_final_daily",
+            }
+        )
+
+        risks = build_round2_sensor_risks(base)
+
+        self.assertEqual("0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5", risks.iloc[-1]["formula_id"])
+        self.assertEqual(40, len(risks))
 
 
 if __name__ == "__main__":

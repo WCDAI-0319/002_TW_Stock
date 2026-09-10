@@ -10,7 +10,9 @@ import pandas as pd
 from CODE.tw_g.materialize import build_fred_sensor_risks, materialize_foundation
 from CODE.tw_g.calendar import load_legacy_taiwan_calendar
 from CODE.tw_g.run_historical_foundation import (
+    ALL_POOLS_TRUSTED_INPUT_SHA256,
     ROUND2_TRUSTED_INPUT_SHA256,
+    all_pools_source_hashes_verified,
     round2_source_hashes_verified,
     source_hashes_verified,
 )
@@ -33,7 +35,7 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
             )
             matrix = pd.read_csv(files["sensor_source_certification_matrix"], keep_default_na=False)
 
-            self.assertEqual("NA_SOURCE_OR_PIT_NOT_MATERIALIZED", matrix.iloc[0]["actual_status"])
+            self.assertEqual("FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE", matrix.iloc[0]["actual_status"])
             self.assertNotIn("coefficients", matrix.iloc[0]["actual_reason"])
 
     def test_round2_source_verification_requires_every_fixed_raw_artifact(self):
@@ -45,6 +47,39 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
         hashes = dict(ROUND2_TRUSTED_INPUT_SHA256)
         hashes[next(iter(hashes))] = "wrong"
         self.assertFalse(round2_source_hashes_verified(hashes))
+
+    def test_all_pool_source_verification_requires_fixed_call_loan_artifact(self):
+        hashes = dict(ALL_POOLS_TRUSTED_INPUT_SHA256)
+
+        self.assertTrue(all_pools_source_hashes_verified(hashes))
+        hashes["cbc_call_loan_pages"] = "wrong"
+        self.assertFalse(all_pools_source_hashes_verified(hashes))
+
+    def test_final_na_matrix_uses_only_terminal_statuses(self):
+        certification = pd.DataFrame(
+            [
+                {"pool": "P2", "sensor_id": "P2.5", "sensor_weight": 3.0, "sensor": "margin"},
+                {"pool": "P7", "sensor_id": "P7.1", "sensor_weight": 1.5, "sensor": "valuation"},
+            ]
+        )
+        with TemporaryDirectory() as output_directory:
+            files = materialize_foundation(
+                decision_dates=["2020-01-02"],
+                fred_l1=pd.DataFrame(),
+                certification=certification,
+                output_dir=Path(output_directory),
+                source_hashes={},
+                source_evidence_verified=True,
+            )
+            matrix = pd.read_csv(files["sensor_source_certification_matrix"], keep_default_na=False)
+
+        self.assertEqual(
+            {
+                "FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE",
+                "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN",
+            },
+            set(matrix["actual_status"]),
+        )
 
     def test_new_fred_history_is_not_labeled_as_preserved_decision_time_panel(self):
         dates = pd.bdate_range("2018-01-02", periods=280).strftime("%Y-%m-%d").tolist()

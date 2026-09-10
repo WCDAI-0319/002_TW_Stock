@@ -14,6 +14,7 @@ import pandas as pd
 from CODE.tw_g.calendar import load_legacy_taiwan_calendar
 from CODE.tw_g.materialize import materialize_foundation, sha256_file
 from CODE.tw_g.sources import (
+    parse_cbc_call_loan,
     parse_cbc_usdtwd,
     parse_cboe_vix,
     parse_fred_series,
@@ -44,6 +45,9 @@ ROUND2_TRUSTED_INPUT_SHA256 = {
     "nasdaq_sox_2017_2025.json": "a3892700b106a62d64f9cfb0d3167e515e284e1bc9687373386d1273ffeca9bb",
     "twse_fmtqik_2017_2025.zip": "cfc97014274eeb8b97570eb6c23145f50c10a30052995de12790a2afba282e4a",
 }
+ALL_POOLS_TRUSTED_INPUT_SHA256 = {
+    "cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
+}
 
 
 def source_hashes_verified(source_hashes: dict[str, str]) -> bool:
@@ -54,10 +58,22 @@ def round2_source_hashes_verified(source_hashes: dict[str, str]) -> bool:
     return all(source_hashes.get(name) == expected for name, expected in ROUND2_TRUSTED_INPUT_SHA256.items())
 
 
+def all_pools_source_hashes_verified(source_hashes: dict[str, str]) -> bool:
+    return all(source_hashes.get(name) == expected for name, expected in ALL_POOLS_TRUSTED_INPUT_SHA256.items())
+
+
 def _aggregate_hash(hashes: dict[str, str], names: list[str]) -> str:
     digest = hashlib.sha256()
     for name in sorted(names):
         digest.update(f"{name}:{hashes[name]}\n".encode("ascii"))
+    return digest.hexdigest()
+
+
+def _directory_hash(directory: Path) -> str:
+    files = sorted(path for path in directory.iterdir() if path.is_file())
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(f"{path.name}:{sha256_file(path)}\n".encode("ascii"))
     return digest.hexdigest()
 
 
@@ -78,6 +94,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     fred_l1 = pd.read_csv(fred_path, dtype={"sensor_id": "string", "series_id": "string"})
     certification = pd.read_csv(certification_path, dtype={"sensor_id": "string", "pool": "string"})
     round2_root = repo_root / "DATA" / "raw" / "tw_g" / "r2_20260910"
+    all_pools_root = repo_root / "DATA" / "raw" / "tw_g" / "all_pools_20260910"
     round2_paths = {name: round2_root / name for name in ROUND2_TRUSTED_INPUT_SHA256}
     for path in round2_paths.values():
         if not path.is_file():
@@ -85,6 +102,12 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     round2_hashes = {name: sha256_file(path) for name, path in round2_paths.items()}
     if not round2_source_hashes_verified(round2_hashes):
         raise ValueError("TW-G round 2 source evidence hash mismatch")
+    call_loan_root = all_pools_root / "cbc_call_loan"
+    if not call_loan_root.is_dir():
+        raise FileNotFoundError(call_loan_root)
+    all_pools_hashes = {"cbc_call_loan_pages": _directory_hash(call_loan_root)}
+    if not all_pools_source_hashes_verified(all_pools_hashes):
+        raise ValueError("TW-G all-pool source evidence hash mismatch")
     round2_frames = [
         parse_cboe_vix(round2_paths["cboe_vix_history.csv"].read_bytes(), dates),
         parse_nasdaq_history(
@@ -103,6 +126,10 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             ],
             ignore_index=True,
         ),
+        pd.concat(
+            [parse_cbc_call_loan(path.read_bytes(), dates) for path in sorted(call_loan_root.glob("*.html"))],
+            ignore_index=True,
+        ).drop_duplicates("observation_date", keep="first"),
     ]
     with zipfile.ZipFile(round2_paths["twse_fmtqik_2017_2025.zip"]) as archive:
         fmtqik_frames = [
@@ -138,6 +165,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         "tw_g_source_certification_final.csv": sha256_file(certification_path),
         **{f"run_one_read_only/{name}": digest for name, digest in calendar_hashes.items()},
         **{f"round2/{name}": digest for name, digest in round2_hashes.items()},
+        **{f"all_pools/{name}": digest for name, digest in all_pools_hashes.items()},
     }
     source_hashes.update(
         {
@@ -150,6 +178,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             ),
             "sensor:P3.7": round2_hashes["fred_dexjpus_2016_2025.csv"],
             "sensor:P4.3": sha256_file(fred_path),
+            "sensor:P2.6": all_pools_hashes["cbc_call_loan_pages"],
         }
     )
     source_evidence_verified = source_hashes_verified(source_hashes)

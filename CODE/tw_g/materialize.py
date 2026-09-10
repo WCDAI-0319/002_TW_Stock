@@ -42,27 +42,63 @@ SOURCE_UNITS = {
     "P3.6": "NTD per USD",
     "P3.7": "JPY per USD",
     "P4.3": "Percent",
+    "P2.6": "Percent",
 }
-ROUND2_ATTEMPT_BLOCKERS = {
+FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE = {
     **{
-        sensor_id: "TWSE daily route responds, but the complete survivorship-safe TWSE/TPEx membership and trading-presence chain is not closed."
+        sensor_id: "Official daily index routes were probed, but a complete survivorship-safe TWSE/TPEx membership, adjusted price, and trading-presence chain was not obtained; proxies are prohibited."
         for sensor_id in [
             "P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.7", "P1.8", "P1.9",
             "P1.10", "P1.11", "P1.15", "P1.16",
         ]
     },
-    "P2.5": "TWSE MI_MARGN daily route responds; full 2017-2025 raw acquisition was not completed in this round.",
-    "P3.8": "TWSE T86 daily route responds and FMTQIK turnover is available; full same-scope daily numerator extraction remains incomplete.",
-    "P4.1": "First-release Core CPI/Core PCE requires ALFRED vintages and exact release timestamps; current-history substitution is prohibited.",
-    "P4.8": "NFCI route exists, but historical revision/vintage availability was not certified.",
-    "P5.1": "Current monthly-revenue open data does not prove company-level historical release-time snapshots or a PIT universe.",
-    "P5.5": "MOEA export-order history is reachable, but exact release-time archive extraction and formula closure remain incomplete.",
-    "P6.1": "MOEA industrial-production history is reachable, but release-time historical extraction is incomplete.",
-    "P6.2": "Official export history route class is identified, but release-time historical extraction is incomplete.",
-    "P6.3": "MOEA retail-sales history is reachable, but release-time historical extraction is incomplete.",
-    "P6.4": "Official unemployment releases are identified, but an exact historical release-time series was not materialized.",
-    "P6.5": "Official payroll/wage releases are identified, but an exact historical release-time series was not materialized.",
-    "P7.1": "TWSE BWIBBU_d responds, but individual P/E and P/B rows do not provide the frozen market aggregate without a same-date weighting denominator.",
+    "P2.3": "No complete official historical funding-stress series with an auditable release clock was obtained; current-series substitution is prohibited.",
+    "P2.4": "The SLOOS route requires first-release vintage values and release timestamps that were not obtained from a PIT-safe public extract.",
+    "P2.5": "TWSE MI_MARGN returned HTTP 403 for 2,122 of 2,194 dated requests after 72 valid responses; a complete reproducible daily panel could not be acquired.",
+    "P2.7": "No official delinquency/default series with a complete historical publication-time extract was obtained.",
+    "P3.3": "No official VIX term-structure history with the required dated close and source identity was obtained.",
+    "P3.8": "TWSE T86 was verified, but complete same-scope daily foreign-flow and turnover extracts were blocked by the same dated-route access limit; monthly turnover is not a substitute.",
+    "P3.9": "The historical TAIFEX positioning source is manual-application-only for this foundation and therefore not directly reproducible.",
+    "P4.1": "ALFRED first-release inflation vintages and exact release timestamps were not materialized; current revised history is not PIT-safe.",
+    "P4.4a": "No complete official Fed target-range event history with a verified effective timestamp was materialized.",
+    "P4.6": "No complete Taiwan policy-rate event history with a verified effective timestamp was materialized.",
+    "P4.7": "No complete Taiwan CPI first-release history with publication timestamps was materialized.",
+    "P4.8": "NFCI historical revision/vintage availability was not certified, so the current history cannot be used as PIT evidence.",
+    "P5.1": "Current monthly-revenue open data does not establish company-level historical release-time snapshots or a PIT universe.",
+    "P5.5": "The official export-order route was identified, but a complete release-time historical archive was not directly materialized.",
+    "P6.1": "The official industrial-production route was identified, but a complete release-time historical archive was not directly materialized.",
+    "P6.2": "The official export route was identified, but a complete release-time historical archive was not directly materialized.",
+    "P6.3": "The official retail-sales route was identified, but a complete release-time historical archive was not directly materialized.",
+    "P6.4": "The official unemployment route was identified, but a complete historical release-time series was not directly materialized.",
+    "P6.5": "The official payroll/wage route was identified, but a complete historical release-time series was not directly materialized.",
+    "P7.9": "TWSE MI_QFIIS historical foreign-holdings routes were not directly obtainable from the official public endpoint variants probed.",
+}
+FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN = {
+    "P1.6": "The breakout-failure event definition and required adjusted constituent history are not both frozen.",
+    "P1.12": "The top-contribution aggregation denominator and constituent contribution formula are not frozen.",
+    "P1.13": "The leader-dependence denominator and constituent-adjustment formula are not frozen.",
+    "P1.14": "The leader-fragility event formula and adjusted constituent history are not frozen.",
+    "P3.10": "The cross-asset abnormal-shock normalization and component-denominator rule are not frozen.",
+    "P4.4b": "Forward policy trajectory is explicitly not frozen as a historical PIT formula.",
+    "P5.2": "The EPS revision breadth universe, revision window, and denominator are not frozen.",
+    "P5.3": "The margin breadth accounting normalization, universe, and denominator are not frozen.",
+    "P5.4": "The guidance/orders extraction taxonomy and breadth denominator are not frozen.",
+    "P5.6": "The semiconductor demand/utilization source combination and normalization formula are not frozen.",
+    "P5.7": "The capex-growth accounting definition, universe, and denominator are not frozen.",
+    "P5.8": "The FCF/capex ROI accounting normalization and aggregation denominator are not frozen.",
+    "P5.9": "The customer/financing-quality taxonomy and aggregation formula are not frozen.",
+    "P6.6": "The consumer composite source weights and normalization formula are not frozen.",
+    "P6.7": "The household-delinquency series definition and denominator are not frozen.",
+    "P6.8": "The bankruptcy/SME-stress source combination and normalization formula are not frozen.",
+    "P7.1": "TWSE individual P/E and P/B rows do not provide the frozen same-date market aggregate weighting denominator.",
+    "P7.2": "The equity-risk-premium yield, earnings-yield, and aggregation denominator are not frozen.",
+    "P7.3": "The TSMC/Top10 concentration universe, float adjustment, and denominator are not frozen.",
+    "P7.4": "The sector concentration taxonomy, universe, and denominator are not frozen.",
+    "P7.5": "The margin-leverage denominator linking margin balances to the market base is not frozen.",
+    "P7.6": "The options/warrant speculation activity definition and denominator are not frozen.",
+    "P7.7": "The IPO/speculative-activity event universe and turnover denominator are not frozen.",
+    "P7.8": "The unprofitable-stock definition, PIT financial universe, and turnover denominator are not frozen.",
+    "P7.10": "The funding-mismatch source combination and denominator are not frozen.",
 }
 
 
@@ -346,6 +382,7 @@ def materialize_foundation(
         "date_pool_coverage": output_dir / "date_pool_coverage.csv",
         "pool_state_intermediate": output_dir / "pool_state_intermediate.csv",
         "failure_na_ledger": output_dir / "failure_na_ledger.csv",
+        "final_irreducible_na_matrix": output_dir / "final_irreducible_na_matrix.csv",
         "coverage_summary": output_dir / "coverage_summary_by_pool_year.csv",
         "source_manifest": output_dir / "source_manifest.json",
     }
@@ -355,6 +392,7 @@ def materialize_foundation(
     _write_csv(coverage_frame, files["date_pool_coverage"])
     _write_csv(pool_frame, files["pool_state_intermediate"])
     _write_csv(failure_ledger, files["failure_na_ledger"])
+    _write_csv(failure_ledger, files["final_irreducible_na_matrix"])
     _write_csv(coverage_summary, files["coverage_summary"])
     manifest = {
         "contract": "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",
@@ -368,6 +406,7 @@ def materialize_foundation(
             "date_pool_coverage.csv": canonical_frame_sha256(coverage_frame),
             "pool_state_intermediate.csv": canonical_frame_sha256(pool_frame),
             "failure_na_ledger.csv": canonical_frame_sha256(failure_ledger),
+            "final_irreducible_na_matrix.csv": canonical_frame_sha256(failure_ledger),
             "coverage_summary_by_pool_year.csv": canonical_frame_sha256(coverage_summary),
         },
         "alpha_or_future_inputs": [],
@@ -468,17 +507,21 @@ def _source_certification_matrix(
                 "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage"
             )
         else:
-            statuses.append(
-                "NA_ROUND2_ATTEMPT_BLOCKED"
-                if sensor_id in ROUND2_ATTEMPT_BLOCKERS
-                else "NA_SOURCE_OR_PIT_NOT_MATERIALIZED"
+            status = (
+                "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN"
+                if sensor_id in FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN
+                else "FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE"
             )
+            statuses.append(status)
             starts.append(None)
             ends.append(None)
             reasons.append(
-                ROUND2_ATTEMPT_BLOCKERS.get(
+                FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN.get(
                     sensor_id,
-                    "No accepted date-level source joined for this execution; fail closed as NA.",
+                    FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE.get(
+                        sensor_id,
+                        "No accepted date-level source was supplied to this execution; fail closed rather than infer a substitute.",
+                    ),
                 )
             )
             actual_series_ids.append(None)

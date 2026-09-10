@@ -1,5 +1,7 @@
 # Backup History
 
+- `2026-09-10T23-55-00+08-00-job1-twg-all-pools-final-source-closure`: pre-change snapshot for the final P1-P7 TW-G source closure, CBC call-loan materialization, terminal NA matrix, output replay, and GPT freeze-review reconciliation at `HISTORY/backup/2026-09-10T23-55-00+08-00-job1-twg-all-pools-final-source-closure/`.
+
 - `2026-09-10T22-22-45+08-00-job1-twg-source-materialization-r2`: pre-change snapshot for official/public TW-G round 2 source materialization, deterministic replay, and review-gate reconciliation at `HISTORY/backup/2026-09-10T22-22-45+08-00-job1-twg-source-materialization-r2/`.
 
 - `2026-09-10T17-30-00+08-00-job1-m50-ca-accounting-dispatch`: pre-dispatch snapshot for the authorized narrow Monster50 CA Accounting Closure control state at `HISTORY/backup/2026-09-10T17-30-00+08-00-job1-m50-ca-accounting-dispatch/`.

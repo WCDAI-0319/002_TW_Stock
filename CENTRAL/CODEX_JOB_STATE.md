@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB1-TWG-ALL-POOLS-FINAL-SOURCE-CLOSURE-20260910-21
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 750c587f5a487b17f3d1879f5e6107e8f1a50842
@@ -7,14 +7,14 @@ target_branch: main
 
 # Codex Job State
 
-Status: `READY`
+Status: `COMPLETE`
 
-Active task: final one-pass P1-P7 TW-G source closure/materialization.
+Completed task: final one-pass P1-P7 TW-G source closure/materialization.
 
-Phase 0: consume the single consolidated Download handoff first, archive ingress, verify Download empty, then execute.
+Phase 0: completed. The consolidated Download handoff is archived and `DATA/Download/` is empty.
 
-Baseline: P3 65% operational; P2 30%; P4 37.5%; P1/P5/P6/P7 0%. Existing formal states Green 976 / Yellow 749 / Orange 217 / Red 0 / NA 252.
+Final: 12 materialized sensors; 32 public/PIT final NAs; 25 formula/denominator final NAs. P3 has 1,942 operational dates; P2 has 333. Formal states Green 890 / Yellow 804 / Orange 248 / Red 0 / NA 252.
 
-Completion target: exhaust all public/official feasible sources, explicitly final-NA every unresolved sensor, re-run deterministic 2,194-date ledger, tests + Rule Audit, then STOP for GPT freeze review.
+Completion result: public/official feasible sources were exhausted, every unresolved sensor is final-NA, and the 2,194-date ledger was regenerated. STOP for GPT freeze review.
 
 Boundaries: no G tuning/redesign, D23/Select, Rapid20, Job2, or 2026 outcomes.

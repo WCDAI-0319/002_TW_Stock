@@ -1,6 +1,8 @@
 # Job 1 TW-G Source Materialization Round 2
 
-Status: `TW_G_SOURCE_MATERIALIZATION_R2_READY_FOR_GPT_REVIEW`
+Status: `SUPERSEDED_BY_TW_G_ALL_POOLS_FINAL_SOURCE_CLOSURE_20260910`
+
+Superseded by `RESULTS/JOB_1_TWG_ALL_POOLS_FINAL_SOURCE_CLOSURE_20260910.md`. This retained round-2 report is historical evidence, not current TW-G state.
 
 ## Result
 

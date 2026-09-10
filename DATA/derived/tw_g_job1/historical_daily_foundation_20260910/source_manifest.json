@@ -35,6 +35,21 @@
     },
     {
       "available_at_rule": "next Taiwan tradable open after observation",
+      "extract_sha256": "de3be75febe7c037a2dd6ef7113f6ac2e6d76e4c0240bf704f16f771a3e34246",
+      "formula_id": "0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5",
+      "provider_source_id": "CBC_INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
+      "raw_artifact_sha256": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
+      "revision_vintage_notes": "Official/public final daily history; no current-value backfill across missing dates.",
+      "schema": "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage",
+      "sensor_id": "P2.6",
+      "series_id": "INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
+      "source_path_or_url": "https://www.cbc.gov.tw/en/lp-696-2.html",
+      "units": "Percent",
+      "valid_from_available_at": "2017-01-03T01:00:00+00:00",
+      "valid_to_available_at": "2025-12-31T01:00:00+00:00"
+    },
+    {
+      "available_at_rule": "next Taiwan tradable open after observation",
       "extract_sha256": "565433cdff4d1ed4252c0c54603ff1da1fb9bea61d2241b3e4c385f1a5741a57",
       "formula_id": "STD20_TAIEX_LOG_RETURN_SQRT252",
       "provider_source_id": "TWSE_FMTQIK_OFFICIAL",
@@ -170,13 +185,14 @@
     }
   ],
   "output_frame_sha256": {
-    "coverage_summary_by_pool_year.csv": "fb49ee685afcfc8251ba8a4adfa4291c6c83ce676b5a19a585c884f393310037",
-    "daily_g_ledger_2017_2025.csv": "954c89101dd17da9e53dac5ee6b216ac11165b5c9bb32a71cc7acc539548c60d",
-    "date_pool_coverage.csv": "3e33d3594bd48ed64ef148202f0a6ce8cc33a3a8baaf89c8a243e50190465294",
-    "failure_na_ledger.csv": "8819776c3848815f9458566c097117f6c698128375db93a59927c94f1deb16ac",
-    "pool_state_intermediate.csv": "6c1cf09cf900341a5a4b922e8254bca6140ebf53903d271dd00bfa64ce6bc387",
-    "sensor_risk_observations.csv": "fb891109a81fc70bce7a9d284a3e206ad3e1c566be3901fb8780233dc0ba81b0",
-    "sensor_source_certification_matrix.csv": "c349783f297af21941e14a87e477150b2a6b51d4d3cfb79c50fd8739c0eda6ce"
+    "coverage_summary_by_pool_year.csv": "40d617214b77c0463a844ba44ec99bbaf05225e053c4df44c98a4030907a405c",
+    "daily_g_ledger_2017_2025.csv": "6f46236dffe55570c56e1056d5ffdad893e056aa5369b44e070334c1704af14e",
+    "date_pool_coverage.csv": "c40061d8739a516903b1b360fc709ea557f7e6ed6e9db67a44e9a3404aa59453",
+    "failure_na_ledger.csv": "705d3c4a2ddf8c945031fe34eef36b284ce9c2644e2d96ba9999a03470ae7b79",
+    "final_irreducible_na_matrix.csv": "705d3c4a2ddf8c945031fe34eef36b284ce9c2644e2d96ba9999a03470ae7b79",
+    "pool_state_intermediate.csv": "e455eeedfed2140e0d810222d8506179df24dc665987de2b7e31b6d7559b28fd",
+    "sensor_risk_observations.csv": "6724aaa3396c32e87c629e08cc062c842b4c6a13649bb979350730387132342b",
+    "sensor_source_certification_matrix.csv": "9607dca0083e780194cbee9af51c00e1b2122272def570b3981149aa3e76dff0"
   },
   "period": {
     "end": "2025-12-31",
@@ -184,6 +200,7 @@
   },
   "source_evidence_verified": true,
   "source_hashes": {
+    "all_pools/cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
     "fred_daily_l1_panel.csv": "a6e3f0a534b55fe8298c7339da5e0d6857f5d40f713332b94387ed3d5e21a1e2",
     "round2/cbc_usdtwd_2017.html": "cf8791e0d440da00d74db102b350aea2d1df9bafae58ab04e5b2044fc809ae11",
     "round2/cbc_usdtwd_2018.html": "63a2d3636862bf87ecc74fc87039a2e34c7809f32c063616f639342808c3bf9a",
@@ -201,6 +218,7 @@
     "round2/twse_fmtqik_2017_2025.zip": "cfc97014274eeb8b97570eb6c23145f50c10a30052995de12790a2afba282e4a",
     "run_one_read_only/01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
     "run_one_read_only/02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a",
+    "sensor:P2.6": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
     "sensor:P3.1": "cfc97014274eeb8b97570eb6c23145f50c10a30052995de12790a2afba282e4a",
     "sensor:P3.2": "f0ad5e46d3acaf713d419e2c4ac32f1c2f98d64779d1d07108cd8666cc99e1f7",
     "sensor:P3.4": "a3892700b106a62d64f9cfb0d3167e515e284e1bc9687373386d1273ffeca9bb",
