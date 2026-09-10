@@ -24,3 +24,4 @@
 - 2026-09-10T00-20-00+08-00: Pre-change snapshot for the `DATA/Download` ingress policy at `HISTORY/backup/2026-09-10T00-20-00+08-00-download-ingress-policy/`.
 - 2026-09-10T00-30-00+08-00: Pre-repair snapshot for the `DATA/Download` ingress rule audit at `HISTORY/backup/2026-09-10T00-30-00+08-00-download-rule-audit-repair/`.
 - 2026-09-10T00-45-00+08-00: Pre-change snapshot for consumed `DATA/Download` migration and reference repair at `HISTORY/backup/2026-09-10T00-45-00+08-00-download-consumed-migration/`.
+- 2026-09-10T09-38-00+08-00: Pre-change backup for tracked remote `DATA/Download` ingress and mandatory consume/canonicalize/delete gates at `HISTORY/backup/2026-09-10T09-38-00+08-00-download-remote-ingress/`.
