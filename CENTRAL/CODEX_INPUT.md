@@ -1,160 +1,123 @@
-status: COMPLETED
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-COMPLETE-WITH-DEPENDENCY-CLOSURE-20260910-07
+task_id: JOB1-DENSITY-AUDIT-AND-TUNE-20260910-08
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
 ## Mission
-Finish Job 1. Do not stop merely because a required Monster50 dependency is unresolved. Resolve the missing Job 1 dependencies within existing project/PIT/holdout constraints, then produce the final Job 1 performance package for both independent lanes:
+Keep both Job 1 lanes. Do not discard Monster50 or Rapid20. The user decision is to retain them, but Job 1 still requires tuning before approval because the current independent-trade density (~9.3k-9.6k trades over 2018-2025, roughly >1,000/year) appears materially above the user's intended operating frequency.
 
-- Monster50 = primary/core lane
-- Rapid20 = independent secondary lane / challenger
+First determine WHY the count is so high, then tune signal/select density without importing Job 2 portfolio logic.
 
-Neither lane substitutes for the other. Do not merge/combine them in Job 1.
+## Part A — trade-count semantics audit FIRST
+Before tuning anything, reconcile these concepts explicitly for Monster50 and Rapid20:
+- raw daily eligible rows
+- Select candidates
+- Entry-qualified candidates
+- independent hypothetical trades
+- unique codes
+- repeated signals for the same code while a prior hypothetical trade is still open
+- same-day candidate cap
+- overlapping trade horizons for the same code
+- whether a new signal is counted even though a real portfolio would already own that code
 
-## Global constraints
-- 2017-2025 only for Job 1 research/evaluation.
-- 2026 remains sealed and untouched.
-- No accepted-trade replay as fresh source generation.
-- No present-day/static industry backfill.
-- No year-specific exceptions.
-- No hidden outcome-derived thresholds.
-- No Job 2 portfolio/G/Crash/Recovery/Allocation/Sizing/NAV work.
-- Preserve the completed dated-industry coverage: 3,766,335 protected rows, missing=0, unmapped_codes=[].
-- DATA/Download ingress gate remains mandatory and Download must be empty before substantive work and before push.
+Recover the user's/Run One intended signal-frequency or candidate-density contract from repository + Run One evidence if it exists. Do NOT invent a new historical rule if no authority exists. Report the exact source and whether the current Run Two implementation deviated.
 
-## Part A — close the remaining Monster50 required dependencies
-Current formal blockers are recorded in `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`:
-1. `raw_market_and_benchmark`
-2. `corporate_action_price_convention`
-3. `fresh_select_entry_generator`
+Quantify, by year 2018-2025 and overall:
+1. independent ledger trades
+2. unique (signal_date, code)
+3. unique codes
+4. same-code overlapping trades
+5. repeated signals within 5/10/20/40 business days
+6. average and p50/p90 candidates per active day
+7. days with 0/1/2/3/4/5+ candidates
+8. how much of ~1,000+/year is caused by repeated/overlapping signals versus genuinely distinct opportunities
 
-Do not simply re-report these as blockers. Investigate and resolve them from repository/Run One evidence where legally possible.
+Do NOT reinterpret Job 1 independent trades as actual portfolio turnover. Job 1 remains pre-portfolio. But determine whether the signal generator itself is too permissive.
 
-### A1. Raw market + 0050 provenance
-- Identify the authoritative local/raw market and 0050 sources used for 2017-2025 source generation.
-- Verify source fields/date coverage/decision-time availability and document provenance/hash/version sufficiently for PIT certification.
-- If multiple candidate sources exist, reconcile them and choose one canonical convention; do not silently mix conventions.
-- Add validation for missing dates/codes, duplicate rows, impossible OHLC, and benchmark coverage.
-
-### A2. Corporate-action price convention
-- Determine the actual historical price convention in the canonical raw source (adjusted/unadjusted and what adjustments are embedded).
-- Reconcile with Run One Monster50 return/volatility assumptions and current source-generation formulas.
-- Define one explicit Job 1 convention for feature generation, entry/exit prices, return calculations, and corporate actions.
-- Verify that splits/dividends/capital reductions do not create untracked false returns around known action dates where validation data exists.
-- Record the convention canonically and test it.
-
-### A3. Fresh Monster50 Select/Entry generator
-- Recover the formula/feature lineage from current formal specs plus Run One evidence.
-- Build or finish a fresh source-generated decision-time candidate stream from raw market + dated industry features.
-- Do not use D23/D30 accepted/outcome-selected pools as source generation.
-- D31 diagnostic rows may be used only to understand formula lineage, not as the generated candidate set.
-- Formula/threshold ownership must be transparent and outcome-safe.
-- If there are genuinely unresolved threshold choices, use only already-authorized Job 1 research logic and proper in-period validation structure; do not optimize directly on final 2017-2025 aggregate outcome.
-
-### Dependency interaction audit
-These three items are coupled. Before freezing them, verify cross-consistency:
-`price convention -> market features -> industry-relative features -> Select -> Entry -> trade returns`
-
-Fail closed on any incompatible source/price/feature convention rather than mixing datasets.
-
-## Part B — finish each Job 1 lane independently
-
-### Monster50 primary lane
-Execute the full fresh pipeline:
-`Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`
-
-Use current/approved downstream Profit/Exit contracts where valid. Resolve only what Job 1 requires; do not import Job 2 overlays.
-
-### Rapid20 secondary lane
-Preserve Rapid20 as a separate source/candidate lane. Complete its Job 1 source/PIT status and performance validation as far as the current contracts permit.
-- Do not demote it merely because Monster50 is primary.
-- Do not use it to substitute for Monster50.
-- If its current best result remains `PIT_PROXY_RESEARCH_ONLY`, clearly show that status and the exact dependency preventing formal freeze.
-- If the missing source/PIT dependency can be closed under current evidence without violating constraints, close it and rerun the lane formally.
-
-## Part C — required performance tables
-For EACH lane, provide overall and yearly 2017-2025 metrics where formally runnable:
-- trade count
-- unique code count
-- candidate/select count before entry where measurable
-- entry conversion rate
-- mean net return per trade
-- median net return per trade
-- win rate
-- Profit Factor
-- average winner
-- average loser
-- payoff ratio
-- return dispersion and P10/P25/P75/P90
-- average/median holding days
-- yearly positive-expectancy count
-
-### High-upside capture
-For each lane, report entered trades and unique entered codes achieving:
-- >= +10%
-- >= +20%
-- >= +30%
-- >= +50%
-
-Where an existing frozen opportunity-label contract permits retrospective recall evaluation, also report:
-- eligible high-upside opportunities
-- selected
-- entered
-- missed at Select
-- missed at Entry
-- capture/recall rate
-
-Do not invent a new winner label just to improve the report.
-
-### Density / concentration / robustness
-For each formally runnable lane report:
-- trades per year and monthly distribution
-- zero-trade months by year
+## Part B — final performance audit from existing ledgers
+Do not rerun the baseline model merely to reconstruct metrics already present. Compute missing decision metrics from current canonical ledgers for BOTH independent lanes:
+- mean / median / win rate / PF
+- yearly table
+- +10/+20/+30/+50 entered-trade counts and shares
+- top 5/top 10 winning trades share of positive P&L
+- expectancy and PF after removing top 5 and top 10 winning trades
 - top 5/top 10 codes share of positive P&L
-- top 5/top 10 trades share of positive P&L
-- industry concentration
-- best/worst year by expectancy
-- leave-one-year-out expectancy/PF or equivalent sensitivity
-- expectancy/PF after removing top 5 winning trades
-- expectancy/PF after removing top 10 winning trades
+- leave-one-year-out expectancy/PF
+- monthly density / zero-trade months
+- concentration by industry where available
 
-This must answer whether the lane finds enough potential stocks broadly or is driven by a few outliers.
+Use one common reporting convention across Monster50 and Rapid20.
 
-## Part D — final Job 1 decision package
-End Job 1 with one concise comparison table:
+## Part C — Job 1 density tuning
+User direction: RETAIN BOTH LANES, TUNE THEM. The immediate tuning objective is not simply maximize trade count. Reduce low-quality/redundant signal density while preserving or improving upside capture and expectancy.
 
-| Lane | Formal status | Mean/trade | Median | Win rate | PF | Trades | Positive years | +20% trades | +50% trades | Density | Outlier dependence | PIT/source status | Recommendation |
+Monster50 remains primary/core. Rapid20 remains an independent secondary lane. Do not merge them.
 
-Then state separately:
-- Monster50 recommended freeze candidate/status
-- Rapid20 recommended freeze/research candidate/status
-- whether each lane has sufficient candidate density
-- whether each lane captures enough high-upside stocks
-- exact unresolved risks, if any
+### Tuning principles
+- 2018-2025 only; 2026 sealed.
+- No year-specific rules.
+- No accepted-trade replay as signal source.
+- No Job 2 G/Crash/Recovery/Allocation/Sizing/NAV logic.
+- Do not tune only to aggregate mean return.
+- Prefer transparent, low-dimensional changes to Select/Entry quality and signal de-duplication.
+- Recover and honor any authoritative Run One/user frequency constraint if present.
+- If no authoritative numeric frequency target exists, do NOT fabricate one. Instead produce a Pareto frontier of density vs expectancy/upside capture.
 
-A lane may remain research-only if evidence cannot legally certify it, but that must not prevent completion of the other lane. Do not claim a formal performance number from an uncertified source path without labeling it research-only.
+At minimum test interaction between:
+1. candidate quality threshold / rank strictness
+2. max candidates per day (including current 5 and lower neighboring values)
+3. same-code cooldown / overlapping-signal suppression
+4. Entry strictness or proof requirement already permitted by lane lineage
 
-## Job completion semantics
-The goal of this dispatch is to COMPLETE Job 1, not to stop at the first repairable dependency.
+Do not analyze these independently only; include interaction analysis because they jointly determine density and winner capture.
 
-Allowed final state:
-`JOB_1_READY_FOR_USER_DECISION`
+### Optimize for Pareto quality
+For each meaningful candidate report:
+- trades/year
+- active months
+- mean / median
+- win rate / PF
+- avg winner / avg loser
+- +20% / +50% share and count
+- absolute number of high-upside trades retained vs baseline
+- top-10-winner dependence
+- yearly positive expectancy count
+- worst year
+- repeated/overlap signal reduction
 
-Use `JOB_1_BLOCKED` only if a blocker is genuinely external/non-reconstructable under current repo + Run One evidence, after documenting exactly what was attempted and why it cannot be closed without new user-provided/external data.
+A lower-frequency candidate is useful only if it removes mostly redundant/low-quality trades rather than destroying large-winner capture.
 
-Do not enter Job 2 or TW-G closure.
+## Part D — final output
+Produce ONE concise Job 1 decision package with:
 
-## do job workflow
-Keep the new `do job` preflight architecture from the previous task. Verify it remains functional, but do not let workflow-tool refinement distract from completing Job 1. Watcher remains optional.
+### 1. Why baseline had ~1,000+ trades/year
+State whether this is:
+- independent-ledger accounting artifact,
+- permissive Select/Entry,
+- repeated same-code signals,
+- or a mixture,
+with quantified shares.
 
-## Required repo updates
-- canonical ledgers/reports under existing Job 1/model result conventions
-- dependency manifest updated only when evidence actually closes a dependency
-- `CENTRAL/CURRENT_STATUS.md` updated to true Job 1 state
-- `CENTRAL/CODEX_JOB_STATE.md` updated to final state
-- relevant tests pass
-- `DATA/Download/` empty
-- 2026 untouched
+### 2. Baseline performance table
+Monster50 and Rapid20, common metrics.
+
+### 3. Density-vs-quality Pareto table
+For each lane show baseline plus up to 3 genuinely meaningful tuned candidates. Do not flood with parameter sweeps.
+
+### 4. Recommendation
+The lanes are retained by user direction. Recommend the best tuned candidate for Monster50 and separately for Rapid20, but do not formal-freeze without user approval.
+
+End state:
+`JOB_1_TUNED_CANDIDATES_READY_FOR_USER_DECISION`
+
+Do not enter Job 2.
+
+## Repo / workflow requirements
+- Use current `do job` preflight workflow.
+- DATA/Download must be empty before substantive work and push.
+- Store audit/tune outputs canonically under Job 1 result/model paths.
+- Update CURRENT_STATUS and CODEX_JOB_STATE to reflect the tune gate, not Job 2 readiness.
+- Relevant tests pass.
