@@ -2,48 +2,23 @@
 
 ## Latest Checkpoint
 
-Status: `JOB_1_M50_CA_ACCOUNTING_CLOSURE_READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `JOB_1_M50_CA_ACCOUNTING_READY_FOR_GPT_REVIEW`
 
-## Active Task
+## Completed Task
 
-Codex is authorized to execute exactly:
-`JOB1-M50-CA-ACCOUNTING-CLOSURE-20260910-16`.
-
-Purpose:
-- close Monster50 holding-path corporate-action economics on the corrected FEATURE_CA_SAFE foundation;
-- repair the no-event verification deficiency;
-- rerun only fixed comparators;
-- STOP for GPT review.
+`JOB1-M50-CA-ACCOUNTING-CLOSURE-20260910-16` completed without tuning or follow-on work. Read `RESULTS/JOB_1_M50_CA_ACCOUNTING_CLOSURE_20260910.md` first.
 
 ## Current Foundation
 
 - Corrected fixed-rule stream: 9,410 triggers / 3,098 executable trades.
 - Prior 3,073 PRE_CA_SAFE stream is historical diagnostic only.
-- Prior audit used `entry_date <= event_date <= exit_date` and counted 74 crossings, including four entries on the event date.
-- Active economic-entitlement rule is `entry_date < event_date <= exit_date`.
-- `ENTRY_ON_CA_DATE` is a separate execution-edge diagnostic and does not receive the prior distribution.
+- The strict rule `entry_date < event_date <= exit_date` produced 70 trade crossings and 250 label crossings across 111 unique TWSE events; the four event-day entries receive no prior distribution.
+- All 111 events are `CA_SOURCE_MISSING_FAIL_CLOSED`; public historical TWT49U provides date/pre-close/reference-price but not unique entitlement terms.
+- Formal metrics include 3,028 no-event paths and exclude the 70 affected trades. No reference-price inference was used.
 
-## Corporate-Action Accounting Contract
+## Verification And Blocker
 
-Authority:
-`MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md`.
-
-Supported simple events:
-- cash dividend -> economic cash entitlement;
-- free stock distribution -> increased shares;
-- economic wealth path -> `shares * raw_OHLC + accumulated_cash`.
-
-Fail closed:
-- paid-rights/cash-capital-increase;
-- unsupported restructuring;
-- missing required terms;
-- source conflicts.
-
-Official TWSE/TPEx historical ex-right/ex-dividend result routes are the preferred event-level sources. No unofficial source may silently substitute for missing official terms.
-
-## Verification Requirement
-
-The current same-function-twice no-event test is insufficient. The active task must create an independent expected no-event invariant, rerun the CA bug-specific tests, record exact commands/results, and preserve the 2026 seal.
+`tests/test_monster50_ca_accounting.py` passed its ten accounting and invariant tests. `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` contains the source snapshots, classifications, ledgers, and fixed comparators. The remaining blocker is a verifiable official historical entitlement-term ledger; it must be separately approved before any accounting-sensitive follow-on research.
 
 ## Hard Boundaries
 
@@ -57,13 +32,6 @@ The current same-function-twice no-event test is insufficient. The active task m
 - Run One read only.
 - No automatic follow-on.
 
-## Completion Gate
+## Next Gate
 
-Required report:
-`RESULTS/JOB_1_M50_CA_ACCOUNTING_CLOSURE_20260910.md`.
-
-End exactly one:
-- `JOB_1_M50_CA_ACCOUNTING_READY_FOR_GPT_REVIEW`
-- `JOB_1_M50_CA_ACCOUNTING_BLOCKED`
-
-Then STOP for GPT review.
+STOP for GPT review. No automatic follow-on is authorized.
