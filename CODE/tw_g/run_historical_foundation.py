@@ -54,6 +54,7 @@ ALL_POOLS_TRUSTED_INPUT_SHA256 = {
     "cboe_vix3m.csv": "9a99a8266db598e54b1b85f826e32af46c9aae589aeae2dde93fdbe3313f5f5b",
     "cbc_discount_pages": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
     "taiex_ohlc_months": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
+    "fred_dfedtaru.csv": "61857ad0e23c54a9a0250a64f1de035e0aa502934dfd4318326059478bb4e47d",
 }
 
 
@@ -113,7 +114,9 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     if not call_loan_root.is_dir():
         raise FileNotFoundError(call_loan_root)
     correction_root = repo_root / "DATA" / "raw" / "tw_g" / "false_final_na_20260911"
-    acquisition_root = repo_root / "DATA" / "raw" / "tw_g" / "acquisition_breaker_20260911" / "taiex_ohlc"
+    acquisition_parent = repo_root / "DATA" / "raw" / "tw_g" / "acquisition_breaker_20260911"
+    acquisition_root = acquisition_parent / "taiex_ohlc"
+    dfedtaru_path = acquisition_parent / "fred_dfedtaru.csv"
     correction_paths = {
         "cboe_vix3m.csv": correction_root / "cboe_vix3m.csv",
         "cbc_discount_current.html": correction_root / "cbc_discount_current.html",
@@ -126,6 +129,8 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     taiex_paths = sorted(acquisition_root.glob("*.csv"))
     if len(taiex_paths) != 108:
         raise ValueError(f"TAIEX OHLC acquisition expected 108 monthly files, got {len(taiex_paths)}")
+    if not dfedtaru_path.is_file():
+        raise FileNotFoundError(dfedtaru_path)
     correction_hashes = {name: sha256_file(path) for name, path in correction_paths.items()}
     taiex_hashes = {path.name: sha256_file(path) for path in taiex_paths}
     all_pools_hashes = {
@@ -136,6 +141,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             ["cbc_discount_current.html", "cbc_discount_2.html", "cbc_discount_3.html"],
         ),
         "taiex_ohlc_months": _aggregate_hash(taiex_hashes, sorted(taiex_hashes)),
+        "fred_dfedtaru.csv": sha256_file(dfedtaru_path),
     }
     if not all_pools_source_hashes_verified(all_pools_hashes):
         raise ValueError("TW-G all-pool source evidence hash mismatch")
@@ -182,6 +188,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             [parse_cbc_call_loan(path.read_bytes(), dates) for path in sorted(call_loan_root.glob("*.html"))],
             ignore_index=True,
         ).drop_duplicates("observation_date", keep="first"),
+        parse_fred_series(dfedtaru_path.read_bytes(), "DFEDTARU", "P4.4a", dates),
     ]
     with zipfile.ZipFile(round2_paths["twse_fmtqik_2017_2025.zip"]) as archive:
         fmtqik_frames = [
@@ -235,6 +242,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P3.7": round2_hashes["fred_dexjpus_2016_2025.csv"],
             "sensor:P4.3": sha256_file(fred_path),
             "sensor:P2.6": all_pools_hashes["cbc_call_loan_pages"],
+            "sensor:P4.4a": all_pools_hashes["fred_dfedtaru.csv"],
             "sensor:P4.6": all_pools_hashes["cbc_discount_pages"],
             **{f"sensor:{sensor_id}": all_pools_hashes["taiex_ohlc_months"] for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
         }

@@ -194,6 +194,27 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual("0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5", risks.iloc[-1]["formula_id"])
         self.assertEqual(40, len(risks))
 
+    def test_realized_fed_tightening_uses_frozen_63_and_21_day_formula(self):
+        dates = pd.bdate_range("2020-01-02", periods=330).strftime("%Y-%m-%d").tolist()
+        base = pd.DataFrame(
+            {
+                "sensor_id": "P4.4a",
+                "observation_date": dates,
+                "available_at": [f"{date}T09:00:00+08:00" for date in dates],
+                "raw_value": [float(index) for index in range(330)],
+                "series_id": "DFEDTARU",
+                "source_id": "FRED_DFEDTARU_BOARD_OF_GOVERNORS",
+                "source_path_or_url": "fixture://dfedtaru",
+                "vintage": "public_final_daily",
+            }
+        )
+
+        risks = build_round2_sensor_risks(base)
+
+        self.assertEqual(16, len(risks))
+        self.assertEqual("0.70_DELTA63_0.30_DELTA21", risks.iloc[-1]["formula_id"])
+        self.assertAlmostEqual(50.0, risks.iloc[-1]["value"])
+
     def test_vix_term_structure_uses_vix_over_vix3m(self):
         dates = pd.bdate_range("2018-01-02", periods=300).strftime("%Y-%m-%d").tolist()
         base = pd.DataFrame(

@@ -441,7 +441,7 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 raw_formula.append(liquidity_stress)
                 risk = _percentile(raw_formula)
                 formula_id = "0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5"
-            elif sensor_id == "P4.6":
+            elif sensor_id in {"P4.4a", "P4.6"}:
                 d21 = value - raw[index - 21] if index >= 21 else None
                 d63 = value - raw[index - 63] if index >= 63 else None
                 tightening = 0.70 * d63 + 0.30 * d21 if d21 is not None and d63 is not None else None
