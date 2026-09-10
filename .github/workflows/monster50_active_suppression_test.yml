@@ -1,0 +1,17 @@
+name: Monster50 active suppression test
+
+on:
+  push:
+    branches:
+      - audit/monster50-active-suppression
+
+jobs:
+  focused-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas
+      - run: python -m unittest tests.test_monster50_research_proxy_replay
