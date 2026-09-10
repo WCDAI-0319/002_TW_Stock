@@ -38,8 +38,8 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 
 ## Local Tooling
 
-- `start_watcher_sync.bat` launches the local PGT/Codex sync helper.
-- `tools/watch_codex_input.ps1` watches/synchronizes Codex input files and can invoke Codex locally.
+- `do job` is the default manual path: pull, run `tools/do_job_preflight.ps1`, then execute only an eligible READY dispatch.
+- `start_watcher_sync.bat` and `tools/watch_codex_input.ps1` are optional PGT/Codex sync/preview convenience tools; they do not launch Codex.
 - `.codex-watcher/` is generated runtime state/log output and is not Git-tracked.
 
 ## Bootstrap State
