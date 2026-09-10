@@ -1,10 +1,12 @@
-status: READY
+status: BLOCKED
 watcher_execution: MANUAL
 task_id: JOB1-CORE-TRADE-VALIDATION-PLUS-DOJOB-20260910-06
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
+
+Execution result: `JOB1-CORE-TRADE-VALIDATION-PLUS-DOJOB-20260910-06` is `JOB_1_CORE_TRADE_VALIDATION_BLOCKED`. Part A manual workflow preflight was implemented; Part B cannot legally produce a formal trade ledger from the current dependency contract.
 
 ## Combined task — optimize `do job` workflow first, then complete Job 1 core trade validation
 

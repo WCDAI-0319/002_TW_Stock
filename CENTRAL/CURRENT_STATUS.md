@@ -1,10 +1,10 @@
 # Current Status
 
-Status: JOB_1_COMPLETED__AWAITING_USER_APPROVAL_FOR_ANY_NEXT_JOB
+Status: JOB_1_CORE_TRADE_VALIDATION_BLOCKED
 
 ## Current Phase
 
-Job 1's dated market/industry lifecycle implementation is complete against 3,766,335 protected 2017-2025 presence rows. The segmented residual v2 ingress was validated at 124 codes / 154 intervals, canonicalized under `DATA/derived/monster50_job1/`, and removed from `DATA/Download`. The final coverage audit has 2,276 intervals, zero missing presence rows, zero unmapped codes, zero lifecycle conflicts, and zero failure-report rows. Job 2 remains unauthorized.
+Job 1's dated market/industry lifecycle implementation is complete against 3,766,335 protected 2017-2025 presence rows. The core trade validation remains blocked: the formal current dependency contract does not permit source generation of a Monster50 independent trade ledger. Job 2 remains unauthorized.
 
 The v2 residual chain supplies the dated lifecycle and industry evidence that removed the previous residual gap. Its canonical form is `DATA/derived/monster50_job1/industry_residual_v2_2017_2025.csv`; it retains source/evidence fields and does not reference `DATA/Download`. No present-day/static category output or OHLCV disappearance date was used.
 
