@@ -1,7 +1,7 @@
 status: READY
-task_id: JOB1-CORE-TRADE-VALIDATION-20260910-05
+task_id: JOB1-CORE-TRADE-VALIDATION-PLUS-DOJOB-20260910-06
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 1ce72dbad19419f61dde93750b1b0bafa1bb12f9
+input_hash_or_blob: 987f3e5ea26666b3282628c1bfac04865c723863
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
@@ -9,12 +9,20 @@ target_branch: main
 
 Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-Active task: complete the actual Job 1 Monster50 core trade validation after industry-data prerequisite closure.
+Execution order:
+1. optimize and verify `do job` manual workflow
+2. then execute Job 1 Monster50 core trade validation
 
-Required pipeline:
-`Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`
+`do job` target behavior:
+- pull `main` with `git pull --ff-only origin main`
+- inspect pre/post-pull changed paths
+- dispatch-only => validate and auto execute
+- dispatch + `DATA/Download/**` => run ingress gate, clear Download, then auto execute
+- any other changed paths => STOP and require user confirmation
+- dirty tree / ff-only failure / dispatch mismatch / ingress failure => STOP
+- watcher optional; `do job` must work without watcher
 
-Decision package must cover net expectancy/trade, median, win rate, Profit Factor, yearly density, high-upside capture (+10/+20/+30/+50), concentration/outlier dependence, yearly stability, holding/execution diagnostics, and fair incumbent comparison where reproducible.
+Job 1 validation must output expectancy/trade, density, high-upside capture, concentration/outlier dependence, robustness, and the independent trade ledger for 2017-2025 only.
 
 Do not enter Job 2. Do not use 2026 outcomes.
 
