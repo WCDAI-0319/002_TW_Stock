@@ -1,37 +1,26 @@
-status: READY
-task_id: JOB1-M50-CA-FEATURE-SEQUENCE-AUDIT-20260910-12
+status: IDLE
+task_id: IDLE
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: d87f99ed368733a79c8624caa7f5814561f37a67
+input_hash_or_blob: 723e6dd88aafe7202341efb1c1325e9401286732
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `IDLE_GPT_PREWORK`
 
-Active task: narrowly audit and, only if reproduced, fix Monster50 corporate-action feature-window sequencing before any further Job 1 model search.
+Previous task `JOB1-M50-CA-FEATURE-SEQUENCE-AUDIT-20260910-12` is withdrawn before execution.
 
-Required focus:
-- reproduce the suspected compressed-time quarantine bridge with a failing regression test first;
-- root-cause before fix;
-- preserve full chronological rows for rolling stock features, then exclude unsafe signal rows, then form clean cross-sectional industry/market aggregates;
-- regenerate a versioned CA-safe Monster50 baseline under existing fixed candidate/exit rules;
-- preserve one-active-position-per-code executable semantics and the complete trigger stream;
-- compare old vs corrected baseline and recheck only the predeclared RET60 Q20/Q40/Q60 diagnostics.
+GPT owns the current prework stage. No Codex execution is authorized until GPT has completed the feasible analysis/design work and explicitly determines that a remaining step genuinely requires local-repo execution, large-scale replay, or exhaustive data access.
 
-Explicitly NOT authorized:
-- new Select/Entry/Exit tuning;
-- D23 replacement search;
-- strong/bridge/stress parameter tuning;
-- Rapid20 work;
-- Job 2 / sizing / allocation / add-reduce / G / TW-G / Crash / Recovery;
-- 2026 outcome access.
-
-Required report:
-`RESULTS/JOB_1_M50_CA_FEATURE_SEQUENCE_AUDIT_20260910.md`
-
-End exactly one:
-- `JOB_1_M50_CA_FEATURE_AUDIT_READY_FOR_GPT_REVIEW`
-- `JOB_1_M50_CA_FEATURE_AUDIT_BLOCKED`
-
-No automatic follow-on task.
+Current prework direction:
+- Monster50, Rapid20, and future alpha branches remain independent and are tuned separately;
+- stronger years may be used for initial alpha discovery, followed by 2019 bridge and 2018/2022 stress validation;
+- one branch architecture may expose GOOD / NEUTRAL / STRESS parameter surfaces, but calendar year is never a live switch;
+- later Job 2 / G may choose/interpolate those surfaces from decision-time regime state;
+- Monster50 likely requires a fresh PIT-safe D23-replacement quality layer before further D31-centric tuning;
+- suspected corporate-action feature-window sequencing remains a prework hypothesis, not yet an authorized Codex fix task;
+- Rapid20 overlap semantics must be corrected before fair branch comparison, but no Rapid20 execution is authorized yet;
+- 2017 remains warm-up under current history coverage unless pre-2017 data is added;
+- 2026 remains sealed;
+- no Job 2 execution.
