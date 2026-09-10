@@ -1,33 +1,37 @@
-status: COMPLETED
-task_id: JOB1-GPT-HANDOFF-UPLOAD-20260910-14
+status: READY
+task_id: JOB1-M50-DATA-FOUNDATION-AUDIT-20260910-15
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 5b176457d2f09cb636990d0e3e9a38444f009ff3
+input_hash_or_blob: fba5e7a54646c12d4e8807c9b616b1d0c7b3a1aa
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `JOB1_GPT_HANDOFF_UPLOAD_READY_FOR_GPT_REVIEW`
+Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-Completed task: uploaded/copy local-only authoritative TW-G inputs, historical sensor/state ledgers where present, source/coverage manifests, and the local rule_audit implementation/spec into `DATA/Download/GPT_HANDOFF_20260910_14/` for GPT-side continuation.
+Active task: Monster50 Data Foundation Audit only.
 
-This is a handoff-only task.
+Required order:
+1. consume/canonicalize all current DATA/Download ingress and verify Download empty;
+2. TDD reproduce and minimally fix the confirmed corporate-action compressed-time feature-sequence defect;
+3. quantify holding-path corporate-action crossings for executable trades and research-label horizons without inventing an adjustment convention;
+4. rebuild versioned FEATURE_CA_SAFE Monster50 candidates/triggers/executable ledger and compact comparisons;
+5. re-evaluate only existing RET60_Q20/Q40/Q60 as survivorship comparators;
+6. run verification and STOP for GPT review.
 
-Explicitly NOT authorized:
-- Monster50/Rapid20 tuning;
-- CA repair;
-- G tuning or parameter invention;
-- Job 2 / sizing / allocation / add-reduce / NAV;
-- 2026 outcome access;
-- Run One mutation;
-- automatic follow-on.
+Hard boundaries:
+- no autonomous Monster50 tuning;
+- no new Select/Entry/Exit thresholds or D23 replacement implementation;
+- no TW-G/G work;
+- no Rapid20;
+- no Job 2 sizing/allocation/add-reduce/NAV;
+- no 2026 outcomes;
+- Run One read only;
+- no automatic follow-on.
 
-Required completion status:
-- `JOB1_GPT_HANDOFF_UPLOAD_READY_FOR_GPT_REVIEW`
-- or `JOB1_GPT_HANDOFF_UPLOAD_BLOCKED`
+Required report:
+`RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`
 
-Final state: `JOB1_GPT_HANDOFF_UPLOAD_READY_FOR_GPT_REVIEW`. The delivery
-contains 30 byte-for-byte payload copies plus `HANDOFF_MANIFEST.md`. No complete
-materialized 2017-2025 TW-G daily sensor/state ledger was present; included
-daily FRED panels are explicitly identified as PIT-certified inputs, not TW-G
-state output. No follow-on task was started.
+End exactly one:
+- `JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW`
+- `JOB_1_M50_DATA_FOUNDATION_BLOCKED`
