@@ -1,41 +1,38 @@
-status: TW_G_SOURCE_MATERIALIZATION_R2_READY_FOR_GPT_REVIEW
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-TWG-SOURCE-MATERIALIZATION-R2-20260910-20
+task_id: JOB1-TWG-ALL-POOLS-FINAL-SOURCE-CLOSURE-20260910-21
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
 ## Purpose
-Unblock the existing 2017-2025 TW-G historical daily foundation by materializing the exact public/official source routes pre-researched by GPT. Source/data engineering only; do not redesign or tune G.
+Finish the remaining public/official P1-P7 TW-G source foundation in one final routine source/materialization pass. Do not split into further source rounds.
 
-Recommended model: `GPT-5.6 Sol / High`.
+Recommended model: `GPT-5.6 Terra / High`.
 
 ## Required order
-1. Pull `main` fast-forward only and run normal repo recovery/preflight for this exact READY pair.
-2. **Phase 0 first:** inspect and consume ALL `DATA/Download/`. Current ingress is the consolidated `GPT_HANDOFF_20260910_TWG_SOURCE_MATERIALIZATION_R2/`; archive it per governance and verify Download empty before substantive implementation.
-3. Read `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` and the consumed handoff. Preserve the already-tested state engine and PIT/leakage guards.
-4. Run backup skill for affected surfaces.
-5. Materialize Tier 1 official/public routes first: P1 Taiwan market structure, P3.1/.2/.4/.5/.6/.7/.8, P4.3 DFII10 under the new 70/30 closure, and P7.1 BWIBBU. Then attempt Tier 2 routes listed in handoff.
-6. For every accepted source store provider/series/path identity, raw/extract hash, schema/units, valid interval, available-at and revision/vintage notes. Missing/uncertain remains NA.
-7. Re-run the existing 2,194-date TW-G pipeline and report actual per-date/per-pool/per-year coverage plus formal state counts. Source existence alone never counts as coverage.
-8. If one endpoint blocks acquisition, record the exact blocker and continue independent sources; do not abort the whole job on the first failed route.
-9. TDD/focused tests, deterministic replay, full repo suite, `git diff --check`, final Rule Audit, reconcile docs/results, push and STOP for GPT review.
+1. Pull `main` fast-forward only and preflight this exact READY pair.
+2. **Phase 0 first:** consume ALL `DATA/Download/`. The consolidated package is `GPT_HANDOFF_20260910_TWG_ALL_POOLS_FINAL_SOURCE_CLOSURE/HANDOFF.md`. Archive it per governance and verify Download empty before substantive implementation.
+3. Read canonical TW-G contracts; preserve the existing tested engine, thresholds, caps, PIT/leakage guards and 2017-2025 boundary.
+4. Backup affected surfaces.
+5. Execute the handoff across **all P1-P7 remaining sensors**, not only P1/P3/P4. Exhaust all public/official feasible routes in this pass.
+6. Materialize exact sources locally with source identity, raw/extract SHA-256, schema/units, valid intervals, available_at and revision/vintage notes.
+7. Important new closures: P2.6 = CBC Interbank Overnight Call-loan Rate; P7.9 = TWSE MI_QFIIS historical foreign holdings; preserve P4.3 70/30 DFII10 closure.
+8. End every unresolved sensor as explicit final NA with a precise blocker. Do not leave vague `try in next round` states. Manual-application-only historical sources count as final NA for this foundation if not directly obtainable.
+9. Re-run the full 2,194-date TW-G ledger; emit actual P1-P7 coverage by date/year, state/route/recovery counts, source attempt ledger and final irreducible/NA matrix.
+10. No threshold/cap tuning from outcomes. No silent source/proxy substitution or current-data historical backfill.
+11. Run focused tests, deterministic replay/hash, full repo suite, `git diff --check`, final Rule Audit, reconcile docs/results, push and STOP.
 
-## Acceptance
-- Material source coverage increases versus prior P2=30%, P4=25%, others=0 baseline.
-- At least one core pool P1/P2/P3 reaches >=40% on a meaningful historical interval; target P1/P3 >=60% where source extraction supports it.
-- Formal G states are no longer universally NA on the operational interval.
-- P4.3 is materialized exactly as `0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)` or explicitly fail-closed with evidence.
-- No PIT leakage, silent substitution, current-data backfill, threshold/cap tuning, or alpha outcome use.
-- Remaining gaps are explicit sensor-specific blockers.
+## One-pass acceptance
+Success does not require 69/69 sensors. Success requires that all public/official feasible sources in the handoff are exhausted and each sensor ends as either:
+- `PIT_CERTIFIED_MATERIALIZED`,
+- `FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE`, or
+- `FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN`.
+
+Return `TW_G_ALL_POOLS_FOUNDATION_READY_FOR_GPT_FREEZE_REVIEW` even with optional final-NAs if integrity/tests pass. Use `BLOCKED` only for true implementation/integrity failure, not ordinary source unavailability.
 
 ## Hard boundaries
-No Monster50 D23/Select tuning. No Rapid20. No Job 2. No 2026 strategy outcomes. No G threshold/cap optimization. No automatic follow-on.
-
-## Completion
-End exactly one:
-- `TW_G_SOURCE_MATERIALIZATION_R2_READY_FOR_GPT_REVIEW`
-- `TW_G_SOURCE_MATERIALIZATION_R2_BLOCKED`
+No G redesign or threshold/cap optimization. No Monster50 D23/Select tuning. No Rapid20. No Job2. No 2026 strategy outcomes. Run One read only. No automatic follow-on.
 
 Push and STOP.
