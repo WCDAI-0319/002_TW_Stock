@@ -39,7 +39,9 @@ User-approved Job 1 lane:
 - Rapid20 is preserved as a secondary lane, challenger, and later combine candidate.
 - Job 1 starts with the current rebuilt Monster50 direct-dependency path before formal forward scanner use.
 
-Monster50 Job 1 prerequisites are versioned in `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`: raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and fresh D31/D36 source generation. D20 Type1/taxonomy/multiplier lineage is legacy-only and not a current prerequisite.
+Monster50 Job 1 prerequisites are versioned in `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`: raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and fresh source-generated Select/Entry logic. D20 Type1/taxonomy/multiplier lineage is legacy-only and not a current prerequisite.
+
+Corporate-action holding-path accounting is governed by `MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md`. The contract is defined, but source materialization/replay must pass before crossing PnL is treated as CA-safe.
 
 Use Job 0 inheritance:
 
@@ -48,9 +50,20 @@ Use Job 0 inheritance:
 - `CHALLENGEABLE_INCUMBENT` mandatory champion
 - genuinely unresolved areas open to new research
 
-No portfolio compounding, allocation, GIM, NAV optimization yet.
+### User-approved Job 1 G-conditioning delta
 
-Primary objective: maximize net expectancy/trade subject to sufficient density, stability, downside control, concentration sanity, and execution feasibility.
+`CENTRAL/JOB1_G_CONDITIONING_DELTA_20260910.md` explicitly updates the Job 1 research mechanism:
+
+- calendar-year partitions are robustness/attribution only and may not select live parameters;
+- after the historical G ledger/source/coverage gate passes, Job 1 may consume frozen decision-time TW-G outputs as exogenous branch conditions;
+- Monster50, Rapid20, and later alpha branches remain independent and may respond differently to the same G state;
+- Job 1 may condition branch-local Select/Entry/Profit/Exit behavior on frozen G;
+- G itself may not be redefined or tuned from alpha outcomes;
+- Job 1 still does not own allocation, sizing, add/reduce, portfolio exposure, or NAV.
+
+No portfolio compounding, allocation, GIM optimization, or NAV optimization in Job 1.
+
+Primary objective: maximize net expectancy/trade subject to sufficient density, stability, downside control, concentration sanity, execution feasibility, and PIT/source integrity.
 
 End with user gate.
 
@@ -63,6 +76,8 @@ Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for cert
 Add:
 
 `Market Safety / G -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
+
+Job 2 owns portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Job 1's use of frozen G as an exogenous alpha-conditioning input does not transfer those responsibilities into Job 1.
 
 Each calendar year independently starts January 1 with NT$1,000,000 and ends at year-end mark-to-market for 2017-2025.
 
@@ -85,6 +100,8 @@ Output `INTEGRATED_BASELINE_V1`, then user gate.
 Start from selected `INTEGRATED_BASELINE_V1`.
 
 Global G definition is frozen as `GREEN`, `YELLOW`, `ORANGE`, `RED`.
+
+Job 4 is the later integrated recursive optimization stage across the frozen full stack. It does not supersede the narrower Job 1 permission to use frozen G as an exogenous branch-conditioning state.
 
 G is conditioning state, not optimization target. Downstream parameters may depend on G for Select, Entry, Profit, Exit, Crash behavior, Recovery, Allocation, Sizing, and Execution.
 
