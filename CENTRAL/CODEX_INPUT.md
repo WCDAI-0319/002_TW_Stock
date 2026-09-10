@@ -17,6 +17,47 @@ Run One is STRICTLY READ ONLY.
 
 The user remembers that prior Run One Monster50-style research produced materially higher per-trade returns than the current Run Two baseline/finalists. Verify this from evidence rather than memory and explain the exact semantic/data/model differences.
 
+### CRITICAL Run One authority order
+Run One development was messy. DO NOT sweep from the oldest artifacts forward and DO NOT treat early Dxx outputs as co-equal authority.
+
+Search in this exact order:
+
+1. **Final / current / freeze / conclusion authority first**
+   - final conclusion packages
+   - current status / final model summaries
+   - freeze/final candidate tables
+   - final comparison reports
+   - final handoff/brief files that explicitly identify the accepted/latest Monster50 state
+   - latest dated outputs that state they supersede prior versions
+
+2. **Then resolve the exact evidence behind those final artifacts**
+   - referenced trade ledgers
+   - referenced metrics/result CSV/JSON
+   - referenced scripts/notebooks used to produce the final numbers
+   - exact model/version/rule IDs named by the final authority
+
+3. **Only then trace backward for lineage or missing semantics**
+   - D69/D72 -> D50/D47 -> D36/D31/D32 -> earlier D21b-D30 as needed
+   - early artifacts are historical evidence only unless a later final authority explicitly adopts them
+
+4. **Fallback broad search only if final authority is incomplete**
+   - if a needed field cannot be resolved from final/latest artifacts, search older HISTORY/legacy folders for that specific missing field
+   - never let an older, higher-looking performance number silently replace a later accepted/final result
+
+For every Run One artifact, assign one authority tag:
+- `FINAL_AUTHORITY`
+- `FINAL_REFERENCED_EVIDENCE`
+- `SUPERSEDED_LINEAGE`
+- `DIAGNOSTIC_ONLY`
+- `UNKNOWN_AUTHORITY`
+
+If two artifacts conflict, prefer the later/final artifact ONLY when it explicitly supersedes or is referenced by the final authority. Otherwise report the conflict and do not choose based on better performance.
+
+Before quoting any Run One performance number, Codex must state:
+- its authority tag
+- whether it is final or superseded
+- what exact ledger/metric semantics produced it
+
 ### Current Run Two authoritative comparison baseline
 One-active-position-per-code semantics are authoritative for executable trade density.
 
@@ -48,7 +89,7 @@ Find the best available Run One evidence answering:
 Do not assume the metrics are directly comparable. Reconstruct the reporting semantics first.
 
 ## Required forensic sweep
-Search Run One broadly, including HISTORY/legacy reports, model result tables, accepted/rejected candidate tables, trade ledgers, notebooks/scripts, archived discussions, D21b-D36, D47/D50, D69/D72 and any final Monster50 comparison packages.
+After the authority-first pass above, search Run One as needed, including HISTORY/legacy reports, model result tables, accepted/rejected candidate tables, trade ledgers, notebooks/scripts, archived discussions, D21b-D36, D47/D50, D69/D72 and any final Monster50 comparison packages.
 
 Prioritize artifacts containing terms/fields such as:
 - Monster50
@@ -62,6 +103,7 @@ Prioritize artifacts containing terms/fields such as:
 
 ### For every relevant Run One result found, capture
 - exact artifact path
+- authority tag
 - model/version/candidate name
 - date/range evaluated
 - number of trades
