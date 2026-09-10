@@ -88,6 +88,7 @@ The acquisition plan in `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` 
 | --- | --- | --- | --- | --- | --- |
 | `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | Coverage audit retains a fail-closed residual; no static backfill permitted. |
 | `M50-D35-CONTROLLED-COPY` | controlled historical exclusion-rule evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | historical | `DIAGNOSTIC_ONLY` | Outcome-tainted discovery; not a live inference input. |
+| `TW-G-GPT-HANDOFF-20260910` | consumed GPT handoff Run One reference/evidence package | `DATA/evidence/tw_g_gpt_handoff_20260910/` | historical contracts and PIT input panels | `REFERENCE_ONLY` | Preserves Run One source path, SHA256, authority label, and PIT note in `EVIDENCE_MANIFEST.md`; it is not new Run Two canonical model truth or a materialized daily TW-G state ledger. |
 
 | ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

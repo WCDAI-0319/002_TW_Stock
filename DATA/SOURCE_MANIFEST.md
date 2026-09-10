@@ -32,6 +32,7 @@ No new source is certified by the current acquisition plan. `DATA/REQUESTS/DATA-
 | `M50-INDUSTRY-RECONSTRUCTION-20260909` | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | User-approved versioned package; all eight tracked file blobs were preserved by Git rename. | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` |
 | `M50-D35-CONTROLLED-COPY` | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | Controlled copy SHA256 `b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b`. | Historical diagnostic evidence only. |
 | `JOB1-DATA-DEPENDENCY-MANIFEST` | `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md` | Existing tracked manifest blob preserved by Git rename. | Current dependency inventory. |
+| `TW-G-GPT-HANDOFF-20260910` | `DATA/evidence/tw_g_gpt_handoff_20260910/` | 29 Run One reference/evidence payloads consumed from the completed GPT ingress delivery; each payload's original path, SHA256, authority status, and PIT note are in `EVIDENCE_MANIFEST.md`. | `REFERENCE_ONLY`; not a new Run Two canonical model source and not a materialized daily TW-G state ledger. |
 
 | ID | Source | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Provenance | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

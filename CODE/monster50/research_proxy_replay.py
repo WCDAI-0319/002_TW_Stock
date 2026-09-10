@@ -7,6 +7,7 @@ while the formal market/benchmark and adjusted-price dependencies remain open.
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 
@@ -33,7 +34,7 @@ def filter_ordinary_equity_rows(rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_research_proxy_snapshot(market_rows: pd.DataFrame, intervals: pd.DataFrame) -> pd.DataFrame:
-    """Build dated-industry technical features from a quarantined price proxy.
+    """Build dated-industry technical features from a corporate-action-safe proxy.
 
     Industry and broad-market returns are equal-weight research proxies, not a
     replacement for the required certified 0050 benchmark.  Every source row
@@ -51,25 +52,36 @@ def build_research_proxy_snapshot(market_rows: pd.DataFrame, intervals: pd.DataF
     if market[["open", "high", "low", "close"]].le(0).any().any() or market["volume"].lt(0).any():
         raise ValueError("market prices and volume must be non-negative with positive prices")
 
-    membership = _attach_dated_industry(market, intervals)
-    clean = membership.loc[~membership["ca_quarantine60"].fillna(True).astype(bool)].copy()
-    clean = clean.sort_values(["code", "date"])
-    clean["ret20"] = clean.groupby("code", sort=False)["close"].pct_change(20)
-    clean["ret60"] = clean.groupby("code", sort=False)["close"].pct_change(60)
-    daily_return = clean.groupby("code", sort=False)["close"].pct_change()
-    clean["vol20"] = daily_return.groupby(clean["code"], sort=False).transform(
+    chronological = _attach_dated_industry(market, intervals).sort_values(["code", "date"])
+    chronological["ret20"] = chronological.groupby("code", sort=False)["close"].pct_change(
+        20, fill_method=None
+    )
+    chronological["ret60"] = chronological.groupby("code", sort=False)["close"].pct_change(
+        60, fill_method=None
+    )
+    daily_return = chronological.groupby("code", sort=False)["close"].pct_change(fill_method=None)
+    chronological["vol20"] = daily_return.groupby(chronological["code"], sort=False).transform(
         lambda values: values.rolling(20, min_periods=20).std()
     )
-    volume_mean5 = clean.groupby("code", sort=False)["volume"].transform(lambda values: values.rolling(5, min_periods=5).mean())
-    volume_mean20 = clean.groupby("code", sort=False)["volume"].transform(lambda values: values.rolling(20, min_periods=20).mean())
-    clean["vol5_20"] = volume_mean5 / volume_mean20
+    volume_mean5 = chronological.groupby("code", sort=False)["volume"].transform(
+        lambda values: values.rolling(5, min_periods=5).mean()
+    )
+    volume_mean20 = chronological.groupby("code", sort=False)["volume"].transform(
+        lambda values: values.rolling(20, min_periods=20).mean()
+    )
+    chronological["vol5_20"] = volume_mean5 / volume_mean20
+    feature_columns = ["ret20", "ret60", "vol20", "vol5_20"]
+    feature_valid = chronological[feature_columns].replace([np.inf, -np.inf], np.nan).notna().all(axis=1)
+    clean = chronological.loc[
+        ~chronological["ca_quarantine60"].fillna(True).astype(bool) & feature_valid
+    ].copy()
     clean["industry_ret20"] = clean.groupby(["date", "industry_code"], sort=False)["ret20"].transform("mean")
     clean["market_ret20"] = clean.groupby("date", sort=False)["ret20"].transform("mean")
     clean["industry_rs20"] = clean["industry_ret20"] - clean["market_ret20"]
     clean["stock_vs_ind20"] = clean["ret20"] - clean["industry_ret20"]
-    output = clean.dropna(
-        subset=["industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20"]
-    ).loc[:, ["date", "code", "industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20"]]
+    output = clean.dropna(subset=["industry_rs20", "stock_vs_ind20"]).loc[
+        :, ["date", "code", "industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20"]
+    ]
     output["decision_time_only"] = True
     return output.sort_values(["date", "code"], ignore_index=True)
 
