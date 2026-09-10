@@ -1,0 +1,49 @@
+authority: MODULE_CANDIDATE_REGISTRY
+module: tw_g
+model_truth: module_candidate_inventory_history_index
+entries:
+  - candidate_id: TW-G-V02-P2-P7-CONTRACT
+    relationship_status: CURRENT_COMPONENT
+    maturity_state: FORMULA_COMPLETE_DATA_INCOMPLETE
+    first_seen_evidence: DATA/TW_G_V02_P2_P7_CONTRACT.md
+    latest_valid_evidence: DATA/DATA_PIT_CERTIFICATION_FINAL.md
+    spec_path: MODEL/candidates/modules/tw_g/candidates/TW-G-V02-P2-P7-CONTRACT.yaml
+    comparison_paths: MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
+    superseded_by: null
+    reason: "User-confirmed formal new G mainline. Formula design is frozen; remaining work is source/PIT materialization, runtime implementation, and robustness validation."
+  - candidate_id: TW-G-REGION-SCOPE-CONTRACT
+    relationship_status: CURRENT_COMPONENT
+    maturity_state: IMPLEMENTED
+    first_seen_evidence: DATA/TW_G_REGION_SCOPE_CONTRACT.md
+    latest_valid_evidence: DATA/TW_G_REGION_SCOPE_CONTRACT.md
+    spec_path: MODEL/candidates/modules/tw_g/candidates/TW-G-REGION-SCOPE-CONTRACT.yaml
+    comparison_paths: MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
+    superseded_by: null
+    reason: "Supporting semantic component for the current TW-G mainline; defines region/target/transmission semantics."
+  - candidate_id: D93-G-FORWARD-SAFE-CANDIDATE-BLOCKED
+    relationship_status: HISTORICAL_REFERENCE
+    maturity_state: HISTORICAL_ONLY
+    first_seen_evidence: DATA/D93_G_FINAL_SOURCE_PIT_FREEZE_REPAIR.md
+    latest_valid_evidence: DATA/TW_G_REGION_SCOPE_CONTRACT.md
+    spec_path: MODEL/candidates/modules/tw_g/candidates/D93-G-FORWARD-SAFE-CANDIDATE-BLOCKED.yaml
+    comparison_paths: MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
+    superseded_by: TW-G-V02-P2-P7-CONTRACT
+    reason: "Transparent old-G repair candidate retained for lineage only; no longer the formal G build target."
+  - candidate_id: MARKET-SAFETY-CRASH-RECOVERY-FRAMEWORK
+    relationship_status: DEFERRED
+    maturity_state: DESIGN_ONLY
+    first_seen_evidence: DATA/MARKET_SAFETY_CRASH_RECOVERY_FRAMEWORK.md
+    latest_valid_evidence: DATA/TW_G_REGION_SCOPE_CONTRACT.md
+    spec_path: MODEL/candidates/modules/tw_g/candidates/MARKET-SAFETY-CRASH-RECOVERY-FRAMEWORK.yaml
+    comparison_paths: MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
+    superseded_by: null
+    reason: "Parked future-combination framework; not current runtime behavior."
+  - candidate_id: OLD-G-DIAGNOSTIC-ONLY
+    relationship_status: HISTORICAL_REFERENCE
+    maturity_state: HISTORICAL_ONLY
+    first_seen_evidence: DATA/G_FORMULA_RECOVERY_D93_3B.md
+    latest_valid_evidence: DATA/DATA_PIT_CERTIFICATION_FINAL.md
+    spec_path: MODEL/candidates/modules/tw_g/candidates/OLD-G-DIAGNOSTIC-ONLY.yaml
+    comparison_paths: MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
+    superseded_by: TW-G-V02-P2-P7-CONTRACT
+    reason: "Old G remains diagnostic-only and must not be resurrected as production truth."
