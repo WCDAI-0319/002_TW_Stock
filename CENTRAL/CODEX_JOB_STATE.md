@@ -1,15 +1,15 @@
-status: READY
+status: COMPLETED
 task_id: JOB1-RUN1-FORENSIC-PERFORMANCE-COMPARISON-20260910-10
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: e25c21961f8374cac7080e811911a4ca32d468e3
+input_hash_or_blob: f34327f76f9984b7f55522eb264e8b39c9b90307
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
 
-Active task: forensic comparison of Run One Monster50-style performance against current Run Two Job 1 baseline/finalists before any further tuning.
+Completed task: forensic comparison of Run One Monster50-style performance against current Run Two Job 1 baseline/finalists before any further tuning.
 
 Required focus:
 1. Read Run One root `C:\Users\User\Desktop\OPEN_AI\飆股` as STRICTLY READ ONLY.
@@ -29,3 +29,5 @@ Required output:
 End state exactly one of:
 - `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
 - `JOB_1_RUN1_FORENSIC_BLOCKED`
+
+Final state: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`. The report at `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md` records verified performance semantics, the apples-to-apples bridge, and non-promoted safe concepts. No Job 2 work is authorized.

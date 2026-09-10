@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETED
 watcher_execution: MANUAL
 task_id: JOB1-RUN1-FORENSIC-PERFORMANCE-COMPARISON-20260910-10
 target_repo: WCDAI-0319/002_TW_Stock
@@ -202,3 +202,9 @@ End state exactly one of:
 - `JOB_1_RUN1_FORENSIC_BLOCKED`
 
 Do not start Job 2.
+
+## Completion
+
+Final state: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`.
+
+The completed report is `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`. It verifies Run One D47/D50 performance semantics and identifies PIT-safe concepts for later separately authorized testing. No tuning experiment or Job 2 work was executed.

@@ -2,6 +2,8 @@
 
 ## Entries
 
+- 2026-09-10: `JOB1-RUN1-FORENSIC-PERFORMANCE-COMPARISON-20260910-10` verified the archived Run One D47/D50 ledgers and reports against their backup hashes. D47's 59-row realized-return replay has 17.76% mean, 11.11% median, 59.32% win rate, and PF 3.60, but it is a sparse D23/D31/D36 future-label-evaluated PIT-unverified research cohort; its 1,047.75% equal-unit sum is not NAV. No same-code overlap exists in that ledger. Job 1 is `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`; no historical threshold/pool was promoted and Job 2 remains unauthorized.
+
 - 2026-09-10: `JOB1-PERFORMANCE-TUNE-AND-AUTONOMOUS-RESEARCH-20260910-09` completed bounded Monster50 tuning on the corrected 3,073-trade executable proxy baseline. `RET60_Q20` and `RET60_Q40` are retained as non-frozen selection finalists with explicit capture tradeoffs; early-exit candidates remain defensive comparisons. Job 1 is `JOB_1_TUNING_READY_FOR_USER_DECISION`; Rapid20 remains separate and Job 2 remains unauthorized.
 
 - 2026-09-09: User approved preserving `start_watcher_sync.bat` and `tools/watch_codex_input.ps1` as PGT/Codex communication tools and including them in the default project architecture.

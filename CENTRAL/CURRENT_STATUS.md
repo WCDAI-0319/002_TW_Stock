@@ -1,16 +1,18 @@
 # Current Status
 
-Status: JOB_1_TUNING_READY_FOR_USER_DECISION
+Status: JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION
 
 ## Current Phase
 
-Job 1 tuning is complete at the user-decision gate. Monster50 has a corrected 2018-2025 research-proxy execution ledger using one active position per code, while every raw trigger is retained separately for future stateful position-management research. The bounded tuning package retains `RET60_Q20` and `RET60_Q40` as explicit selection tradeoffs and an early-exit defensive comparison. Rapid20 remains an independent challenger. Job 2 remains unauthorized.
+Job 1 tuning and the requested Run One forensic comparison are complete at the user-decision gate. Monster50 has a corrected 2018-2025 research-proxy execution ledger using one active position per code, while every raw trigger is retained separately for future stateful position-management research. The bounded tuning package retains `RET60_Q20` and `RET60_Q40` as explicit selection tradeoffs and an early-exit defensive comparison. Run One D47/D50's high reported returns are verified as sparse, PIT-unverified, future-label-evaluated research cohorts rather than comparable portfolio results. Rapid20 remains an independent challenger. Job 2 remains unauthorized.
 
 The v2 residual chain supplies dated lifecycle and industry evidence for all 3,766,335 protected 2017-2025 presence rows in 2,276 intervals. Its canonical form is `DATA/derived/monster50_job1/industry_residual_v2_2017_2025.csv`; it retains source/evidence fields and does not reference `DATA/Download`. No present-day/static category output or OHLCV disappearance date was used.
 
 ## Active Task
 
 The applied Run One final component authority map preserves Monster50 D47/D31-D36 as primary, D50-QUALITY/BALANCED as coverage alternatives, and exact D69/D72 Monster50 scopes. `M50-R2-D31STYLE-V1` remains the fresh source-generated research proxy. The completed tuning evidence is in `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md` and `DATA/derived/monster50_job1/tuning_20260910/`.
+
+The forensic comparison is `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`. It verifies D47's 17.76% mean realized return across 59 archived research rows, but rejects direct comparison to the 3,073-trade Run Two baseline because Run One membership and labels are outcome-selected and its exit/price contract differs. The only recommended next Job 1 experiment is a separately authorized next-open D10 failure-state replay; it has not been executed here.
 
 The old 9,345-row Monster50 independent replay is now explicitly classified as signal-level diagnostic evidence rather than executable portfolio trade density. The corrected `ONE_ACTIVE_POSITION_PER_CODE` audit produces **3,073 executable trades** from **9,410 total triggers**. Of those triggers, **6,282** occurred while the same code already had an active position and are retained as `SUPPRESSED_ACTIVE_POSITION`; **55** lack sufficient end-of-sample exit horizon. Corrected executable-trade metrics are 1.51% average return, -2.08% median, PF 1.27, and 41.72% positive rate.
 
