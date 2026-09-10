@@ -48,7 +48,13 @@ def asof_decision_panel(
     for sensor_id, rows in observations.groupby("sensor_id", sort=True):
         source = rows.copy()
         source["available_at"] = pd.to_datetime(source["available_at"], utc=True)
-        source = source.sort_values("available_at")
+        sort_columns = ["available_at"]
+        if "observation_date" in source.columns:
+            source["observation_date"] = pd.to_datetime(source["observation_date"], errors="coerce")
+            sort_columns.append("observation_date")
+        source = source.sort_values(sort_columns, kind="mergesort").drop_duplicates(
+            "available_at", keep="last"
+        )
         target = decisions.copy().sort_values("decision_at")
         joined = pd.merge_asof(
             target,

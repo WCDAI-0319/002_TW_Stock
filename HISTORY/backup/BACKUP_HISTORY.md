@@ -1,5 +1,7 @@
 # Backup History
 
+- `2026-09-10T22-22-45+08-00-job1-twg-source-materialization-r2`: pre-change snapshot for official/public TW-G round 2 source materialization, deterministic replay, and review-gate reconciliation at `HISTORY/backup/2026-09-10T22-22-45+08-00-job1-twg-source-materialization-r2/`.
+
 - `2026-09-10T17-30-00+08-00-job1-m50-ca-accounting-dispatch`: pre-dispatch snapshot for the authorized narrow Monster50 CA Accounting Closure control state at `HISTORY/backup/2026-09-10T17-30-00+08-00-job1-m50-ca-accounting-dispatch/`.
 
 - `2026-09-10T17-17-15+08-00-job1-m50-gpt-review-reconciliation`: pre-change snapshot for GPT review reconciliation of Monster50 CA convention, current status, handoff, and Job 1 G-conditioning roadmap language at `HISTORY/backup/2026-09-10T17-17-15+08-00-job1-m50-gpt-review-reconciliation/`.

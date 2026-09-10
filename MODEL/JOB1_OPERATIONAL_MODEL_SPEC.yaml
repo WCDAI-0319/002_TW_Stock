@@ -218,14 +218,14 @@ component_map:
   g_market_safety:
     authority: TW_G_NEW_MAINLINE
     model: TW-G
-    status: HISTORICAL_DAILY_FOUNDATION_BLOCKED_ON_COVERAGE
+    status: SOURCE_MATERIALIZATION_R2_READY_FOR_GPT_REVIEW
     old_g_gmi: HISTORICAL_DIAGNOSTIC_ONLY
     note: TW-G v0.1/v0.2 formulas are captured in job1_handoff_detail.tw_g_operational_contract.
     current_foundation_contract: MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
     current_foundation_output: DATA/derived/tw_g_job1/historical_daily_foundation_20260910
-    materialized_sensor_count: 4
-    global_operational_date_count: 0
-    g_state_policy_until_review: NA_FAIL_CLOSED
+    materialized_sensor_count: 11
+    global_operational_date_count: 1942
+    g_state_policy_until_review: FROZEN_HISTORICAL_LEDGER_REVIEW_PENDING
 
   m_allocation:
     authority: D79-M-ALLOCATION-SCORING
@@ -360,7 +360,7 @@ job1_handoff_detail:
       P3_10_cross_asset: {pool: P3, name: cross_asset_disorder, weight: 1.5, formula: "RMS abnormal shocks SOX/Nasdaq/USDTWD/USDJPY/US2Y; require >=2 valid abnormal assets", risk: higher_disorder_is_riskier, cadence: daily, velocity: V5, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
       P4_1_inflation: {pool: P4, name: US_inflation_reacceleration, weight: 2.0, formula: "0.60*CorePCEAccel+0.40*CPIAccel", risk: higher_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
       P4_2_us2y: {pool: P4, name: US_2Y_yield_velocity, weight: 2.0, formula: "0.50*LevelPct+0.35*V20Pct+0.15*V5Pct", risk: higher_is_riskier, cadence: daily, velocity: "V5/V20", readiness: A_STRONG_SOURCE_CANDIDATE}
-      P4_3_real10y: {pool: P4, name: US_10Y_real_yield, weight: 1.5, formula: "real yield level plus V20 percentile", risk: higher_is_riskier, cadence: daily, velocity: V20, readiness: A_STRONG_SOURCE_CANDIDATE}
+      P4_3_real10y: {pool: P4, name: US_10Y_real_yield, weight: 1.5, formula: "0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)", risk: higher_is_riskier, cadence: daily, velocity: V20, readiness: PIT_CERTIFIED_MATERIALIZED_R2}
       P4_4a_fed: {pool: P4, name: realized_Fed_tightening, weight: 0.6, formula: "0.70*delta63D(TargetUpperBound)+0.30*delta21D(TargetUpperBound)", risk: higher_is_riskier, cadence: event, velocity: policy_change, readiness: A_STRONG_SOURCE_CANDIDATE}
       P4_4b_forward: {pool: P4, name: forward_policy_trajectory, weight: 0.9, formula: "ExpectedPolicyRate_12M_current_release-ExpectedPolicyRate_12M_previous_release", risk: higher_upward_revision_is_riskier, cadence: release, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, na_override: "NA if no new release"}
       P4_5_curve: {pool: P4, name: yield_curve, weight: 1.0, formula: "risk=-(US10Y-US2Y)", risk: more_inversion_is_riskier, cadence: daily, velocity: V20, readiness: A_STRONG_SOURCE_CANDIDATE}

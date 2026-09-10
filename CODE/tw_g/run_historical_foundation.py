@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,6 +13,13 @@ import pandas as pd
 
 from CODE.tw_g.calendar import load_legacy_taiwan_calendar
 from CODE.tw_g.materialize import materialize_foundation, sha256_file
+from CODE.tw_g.sources import (
+    parse_cbc_usdtwd,
+    parse_cboe_vix,
+    parse_fred_series,
+    parse_nasdaq_history,
+    parse_twse_monthly_market,
+)
 
 
 TRUSTED_INPUT_SHA256 = {
@@ -19,10 +28,37 @@ TRUSTED_INPUT_SHA256 = {
     "run_one_read_only/01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
     "run_one_read_only/02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a",
 }
+ROUND2_TRUSTED_INPUT_SHA256 = {
+    "cbc_usdtwd_2017.html": "cf8791e0d440da00d74db102b350aea2d1df9bafae58ab04e5b2044fc809ae11",
+    "cbc_usdtwd_2018.html": "63a2d3636862bf87ecc74fc87039a2e34c7809f32c063616f639342808c3bf9a",
+    "cbc_usdtwd_2019.html": "4c07f8436af85b5a5482bcb5b362bb098b2093187817fed6f70756a00c581b9e",
+    "cbc_usdtwd_2020.html": "3aa4a8068388390f1e67306a718a187a5110ca4ac82679d6f24def3373605965",
+    "cbc_usdtwd_2021.html": "1288ccf340229331dd7d2bdf1cd0ed98a56502292b78a49a58f7c7b41292584d",
+    "cbc_usdtwd_2022.html": "b80344a69e1965767cabdd8d95123e6f9db0761f840151e883ea01a28300b5e2",
+    "cbc_usdtwd_2023.html": "805f903609771024a43fe9b9ab6f65461a769273063280f3e26e40f3a0b51ceb",
+    "cbc_usdtwd_2024.html": "455f6bd289f140477b1eb597816a227d54c80b54288d37fc1a0510c8f5657e92",
+    "cbc_usdtwd_2025.html": "d6698eea3a2fef7332fae500760e5747b9de7d462b512dba8a005b505ec78351",
+    "cboe_vix_history.csv": "f0ad5e46d3acaf713d419e2c4ac32f1c2f98d64779d1d07108cd8666cc99e1f7",
+    "fred_dexjpus_2016_2025.csv": "fd2f10a7d7073ebbf6dc3a3532363ea1ee9f8ee6c7ce5abb7fe31b866d8747b2",
+    "nasdaq_comp_2017_2025.json": "dde6cc98ef997e2f8d8b80d370aa3dc55184b836fd349d1c8628afc4ab6661c6",
+    "nasdaq_sox_2017_2025.json": "a3892700b106a62d64f9cfb0d3167e515e284e1bc9687373386d1273ffeca9bb",
+    "twse_fmtqik_2017_2025.zip": "cfc97014274eeb8b97570eb6c23145f50c10a30052995de12790a2afba282e4a",
+}
 
 
 def source_hashes_verified(source_hashes: dict[str, str]) -> bool:
     return all(source_hashes.get(name) == expected for name, expected in TRUSTED_INPUT_SHA256.items())
+
+
+def round2_source_hashes_verified(source_hashes: dict[str, str]) -> bool:
+    return all(source_hashes.get(name) == expected for name, expected in ROUND2_TRUSTED_INPUT_SHA256.items())
+
+
+def _aggregate_hash(hashes: dict[str, str], names: list[str]) -> str:
+    digest = hashlib.sha256()
+    for name in sorted(names):
+        digest.update(f"{name}:{hashes[name]}\n".encode("ascii"))
+    return digest.hexdigest()
 
 
 def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determinism: bool = True) -> dict[str, object]:
@@ -41,17 +77,88 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     dates, calendar_hashes = load_legacy_taiwan_calendar(archives, range(2017, 2026))
     fred_l1 = pd.read_csv(fred_path, dtype={"sensor_id": "string", "series_id": "string"})
     certification = pd.read_csv(certification_path, dtype={"sensor_id": "string", "pool": "string"})
+    round2_root = repo_root / "DATA" / "raw" / "tw_g" / "r2_20260910"
+    round2_paths = {name: round2_root / name for name in ROUND2_TRUSTED_INPUT_SHA256}
+    for path in round2_paths.values():
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    round2_hashes = {name: sha256_file(path) for name, path in round2_paths.items()}
+    if not round2_source_hashes_verified(round2_hashes):
+        raise ValueError("TW-G round 2 source evidence hash mismatch")
+    round2_frames = [
+        parse_cboe_vix(round2_paths["cboe_vix_history.csv"].read_bytes(), dates),
+        parse_nasdaq_history(
+            round2_paths["nasdaq_sox_2017_2025.json"].read_bytes(), "SOX", "P3.4", dates
+        ),
+        parse_nasdaq_history(
+            round2_paths["nasdaq_comp_2017_2025.json"].read_bytes(), "COMP", "P3.5", dates
+        ),
+        parse_fred_series(
+            round2_paths["fred_dexjpus_2016_2025.csv"].read_bytes(), "DEXJPUS", "P3.7", dates
+        ),
+        pd.concat(
+            [
+                parse_cbc_usdtwd(round2_paths[f"cbc_usdtwd_{year}.html"].read_bytes(), dates)
+                for year in range(2017, 2026)
+            ],
+            ignore_index=True,
+        ),
+    ]
+    with zipfile.ZipFile(round2_paths["twse_fmtqik_2017_2025.zip"]) as archive:
+        fmtqik_frames = [
+            parse_twse_monthly_market(archive.read(name), dates)
+            for name in sorted(archive.namelist())
+            if name.lower().endswith(".json")
+        ]
+    if len(fmtqik_frames) != 108:
+        raise ValueError(f"TWSE FMTQIK archive expected 108 months, got {len(fmtqik_frames)}")
+    round2_frames.append(pd.concat(fmtqik_frames, ignore_index=True))
+    dfii10 = fred_l1[
+        fred_l1["sensor_id"].eq("P4.3")
+        & fred_l1["series_id"].eq("DFII10")
+        & fred_l1["pit_status"].eq("PIT_CERTIFIED")
+        & fred_l1["quality_status"].eq("OK")
+    ].copy()
+    dfii10 = dfii10.rename(columns={"value": "raw_value"})[
+        [
+            "sensor_id",
+            "observation_date",
+            "available_at",
+            "raw_value",
+            "series_id",
+            "source_id",
+            "source_path_or_url",
+            "vintage",
+        ]
+    ]
+    round2_frames.append(dfii10)
+    round2_observations = pd.concat(round2_frames, ignore_index=True)
     source_hashes = {
         "fred_daily_l1_panel.csv": sha256_file(fred_path),
         "tw_g_source_certification_final.csv": sha256_file(certification_path),
         **{f"run_one_read_only/{name}": digest for name, digest in calendar_hashes.items()},
+        **{f"round2/{name}": digest for name, digest in round2_hashes.items()},
     }
+    source_hashes.update(
+        {
+            "sensor:P3.1": round2_hashes["twse_fmtqik_2017_2025.zip"],
+            "sensor:P3.2": round2_hashes["cboe_vix_history.csv"],
+            "sensor:P3.4": round2_hashes["nasdaq_sox_2017_2025.json"],
+            "sensor:P3.5": round2_hashes["nasdaq_comp_2017_2025.json"],
+            "sensor:P3.6": _aggregate_hash(
+                round2_hashes, [f"cbc_usdtwd_{year}.html" for year in range(2017, 2026)]
+            ),
+            "sensor:P3.7": round2_hashes["fred_dexjpus_2016_2025.csv"],
+            "sensor:P4.3": sha256_file(fred_path),
+        }
+    )
     source_evidence_verified = source_hashes_verified(source_hashes)
     if not source_evidence_verified:
         raise ValueError("TW-G certified source evidence hash mismatch")
     files = materialize_foundation(
         decision_dates=dates,
         fred_l1=fred_l1,
+        round2_observations=round2_observations,
         certification=certification,
         output_dir=output_dir,
         source_hashes=source_hashes,
@@ -64,6 +171,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             replay_files = materialize_foundation(
                 decision_dates=dates,
                 fred_l1=fred_l1,
+                round2_observations=round2_observations,
                 certification=certification,
                 output_dir=Path(temporary_directory),
                 source_hashes=source_hashes,

@@ -180,7 +180,7 @@ Defer/NA: P3.3 VIX term structure until exact route frozen; P3.9 foreign TX futu
 LOCK if release/vintage proof passes:
 - P4.1 US inflation reacceleration 2.0 — first-release/vintage Core CPI + Core PCE.
 - P4.2 US 2Y yield/velocity 2.0
-- P4.3 US 10Y real yield 1.5
+- P4.3 US 10Y real yield 1.5 — `0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)`; this is a new Run Two closure, not recovered legacy authority.
 - P4.4a Realized Fed tightening 0.6
 - P4.5 Yield curve 1.0
 - P4.6 Taiwan policy rate 1.0
@@ -299,11 +299,11 @@ Do not tune thresholds to improve market returns. Historical crises may be used 
 
 A successful materialization does NOT automatically make TW-G a live production model. End for GPT review with one of:
 
-`TW_G_HISTORICAL_DAILY_FOUNDATION_READY_FOR_GPT_REVIEW`
+`TW_G_SOURCE_MATERIALIZATION_R2_READY_FOR_GPT_REVIEW`
 
 or
 
-`TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
+`TW_G_SOURCE_MATERIALIZATION_R2_BLOCKED`
 
 The review packet must state actual date-level coverage by pool, unresolved sources/intervals, exact tests run, and whether every G state row is reproducible from PIT-safe inputs.
 
@@ -311,8 +311,10 @@ No Monster50 D23, G-conditioned tuning, Rapid20 work, Job 2, or 2026 outcome use
 
 ## 9. Current Materialization Result
 
-Status: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`.
+Status: `TW_G_SOURCE_MATERIALIZATION_R2_READY_FOR_GPT_REVIEW`.
 
-The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Four PIT-certified sensors are usable: P2.1, P2.2, P4.2, and P4.5. Maximum pool coverage is P2 30% and P4 25%; P1, P3, P5, P6, and P7 remain 0%. No pool/date reaches 40% operational coverage, so all formal G states and caps remain `NA`.
+The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Eleven sensors are usable: P2.1, P2.2, P3.1, P3.2, P3.4, P3.5, P3.6, P3.7, P4.2, P4.3, and P4.5.
 
-Thirty-eight low-coverage Orange-route observations are retained as non-live route evidence only. They do not override the global readiness gate. Formal TW-G use and Job 1 G conditioning remain blocked pending additional exact-source/PIT materialization and review.
+P3 reaches 65% valid-weight coverage and is operational on 1,942 dates from 2018-01-10 through 2025-12-31. Formal state counts are Green 976, Yellow 749, Orange 217, Red 0, and 252 warm-up `NA`. The daily ledger canonical hash is `954c89101dd17da9e53dac5ee6b216ac11165b5c9bb32a71cc7acc539548c60d`.
+
+This state is ready for GPT review only. Remaining source gaps stay fail-closed and do not authorize Job 1 G conditioning, alpha tuning, or Job 2 without the next explicit user gate.
