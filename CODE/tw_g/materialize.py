@@ -42,6 +42,7 @@ SOURCE_UNITS = {
     "P3.6": "NTD per USD",
     "P3.7": "JPY per USD",
     "P4.3": "Percent",
+    "P4.4a": "Percent",
     "P2.6": "Percent",
 }
 FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE = {
@@ -57,7 +58,6 @@ ACQUISITION_BLOCKED = {
     **{sensor_id: "The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker." for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
     "P2.5": "TWSE MI_MARGN is documented with historical Download CSV, but the dated API produced 72 valid rows then 2,122 HTTP 403 responses; complete cached/throttled acquisition remains blocked.",
     "P3.8": "TWSE T86 documented historical Download CSV exists, but complete reproducible same-scope daily acquisition was not obtained after alternate-host attempts; monthly turnover was not substituted.",
-    "P4.4a": "The official Fed target-range history exists, but the reproducible event extract was not acquired in this execution.",
     "P4.7": "Official DGBAS CPI release pages exist, but the complete release-date historical archive was not acquired in this execution.",
     "P6.1": "Official MOEA historical releases exist, but the complete release-date industrial-production archive was not acquired in this execution.",
     "P6.2": "Official MOF historical export releases exist, but the complete release-date export archive was not acquired in this execution.",
