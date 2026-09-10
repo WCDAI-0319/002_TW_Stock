@@ -28,6 +28,7 @@ Tooling role:
 - `CENTRAL/CODEX_INPUT.md` is the sole human-readable, manual dispatch inbox.
 - `CENTRAL/CODEX_JOB_STATE.md` is the matching machine transaction state.
 - The watcher synchronizes and validates the manual inbox only; it does not launch Codex.
+- `do job` is the default manual execution path. It pulls with `--ff-only`, runs `tools/do_job_preflight.ps1`, and proceeds only when the helper returns `EXECUTE`. The watcher is optional convenience tooling.
 - `CODEX_INPUT_CONFIRM.md`, `CODEX_INPUT_AUTO.md`, CONFIRM mode, AUTO mode, and auto-authorization are superseded legacy architecture, not active authority.
 - Git history and backups are provenance, not current dispatch authority.
 - ChatGPT/PGT dispatches and orchestrates; Codex/local executor performs repository implementation work.
