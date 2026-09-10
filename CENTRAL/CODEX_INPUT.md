@@ -1,108 +1,200 @@
-status: COMPLETED
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-GPT-HANDOFF-UPLOAD-20260910-14
+task_id: JOB1-M50-DATA-FOUNDATION-AUDIT-20260910-15
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
 ## Purpose
-Upload/copy the local-only inputs GPT still needs into the existing ingress lane so GPT can continue execution here.
+Execute only the local/full-data Monster50 Data Foundation Audit required before any further Job 1 alpha tuning.
 
-This is an UPLOAD/HANDOFF task only. Do not tune, backtest, repair models, change strategy rules, or start any follow-on job.
+This task establishes a feature-CA-safe Monster50 research foundation and quantifies holding-path corporate-action contamination. It MUST NOT perform autonomous tuning.
 
-## Destination
-Place all handoff artifacts under a new versioned folder:
+## Read first
+Follow current repo governance/read order, especially:
+- README.md
+- AGENTS.md
+- CENTRAL/SPEC.md
+- CENTRAL/ROADMAP.md
+- CENTRAL/CURRENT_STATUS.md
+- HANDOFF.md
+- CENTRAL/WORKSPACE_POLICY.md
 
-`DATA/Download/GPT_HANDOFF_20260910_14/`
+Run One evidence root is READ ONLY. 2026 remains sealed.
 
-Then commit and push to `main`.
+## Phase 0 — DATA/Download ingress preflight (HARD GATE)
+`DATA/Download/GPT_HANDOFF_20260910_14/` currently contains the completed GPT handoff payload.
 
-## Required handoff items
-Locate and copy, where they actually exist locally, the latest authoritative Run Two TW-G materials needed to reconstruct daily G without guessing. Prioritize:
+Before substantive model work:
+1. Scan every file under DATA/Download/.
+2. Validate HANDOFF_MANIFEST.md and recorded hashes sufficiently for ingestion.
+3. Materialize durable Run One reference/evidence files into an appropriate versioned Run Two evidence location, preserving original local path, SHA256, authority status, and PIT status. Do not present copied Run One material as new Run Two canonical model truth.
+4. For `run_two/SKILLS/rule_audit/SKILL.md`, compare with the existing local canonical skill. If byte-identical, retain canonical source and delete ingress copy. If different, report conflict and fail closed rather than silently overwrite.
+5. Repair active references so no code/spec/output depends on DATA/Download paths.
+6. Delete consumed ingress copies.
+7. Verify DATA/Download/ is empty.
 
-1. latest TW-G market-safety spec / exact contract, including any local files corresponding to or superseding:
-   - `TW_G_V01_MARKET_SAFETY_SPEC.md`
-   - `TW_G_V02_P2_P7_CONTRACT.md`
-   - `DATA_PIT_CERTIFICATION_FINAL.md`
-2. exact later-generation TW-G parameters and formulas, including:
-   - P1-P7 weights `25/15/20/12/12/8/8`
-   - PoolRisk family using `0.70 WeightedMean + 0.30 Top2Tail` when this is the actual latest authority
-   - CoverageFactor / minimum coverage rules
-   - StressBreadth
-   - Velocity / Acceleration / Pressure
-   - Orange / Red escalation rules
-   - Recovery / Wave-2 rules
-   - G state / cap mapping
-   - exact PIT rolling-percentile / lookback / min-history rules
-3. any already-materialized historical daily TW-G sensor/state ledger for 2017-2025, if it exists.
-4. any compact source/coverage manifest mapping each G sensor to its local source and PIT status.
-5. the local `rule_audit` implementation/skill/spec actually used by this repo workflow, if it exists and can be copied as text without modifying its source.
+Do not begin Phase 1 until Download is empty.
 
-## Important authority rule
-Do NOT treat the older `0.60 median + 0.40 max` G construction as current authority. If only that older version is found, label it clearly as superseded evidence and do not present it as latest.
+## Phase 1 — TDD reproduce the confirmed compressed-time feature bug
+Target test file:
+- tests/test_monster50_research_proxy_replay.py
 
-Do not infer missing exact parameters. Missing items must be reported as missing.
+Write failing regression tests BEFORE production code changes for all of:
+- event date through the following 60 sessions cannot emit an eligible signal;
+- first safe post-quarantine ret60 must not reference a pre-event price;
+- first safe post-quarantine rolling feature must use genuine chronological history;
+- quarantined/invalid constituent must not enter same-date industry/market aggregate;
+- no-event sequences remain unchanged;
+- 2026 input remains rejected;
+- quarantine off-by-one semantics are explicitly locked/documented.
 
-## File format constraints
-GPT must be able to read the files directly through GitHub text access.
+Verify the new tests fail on the current implementation for the intended reason.
 
-Use only:
-- `.md`
-- `.yaml` / `.yml`
-- `.json`
-- `.csv`
-- `.txt`
-- source code text files such as `.py`
+Known GPT synthetic reproduction already confirmed the defect:
+- compressed-time first-safe-date ret60 example: -50%
+- chronological-safe ret60: 0%
+- contaminated industry_ret20 example: -25%
+- clean industry_ret20: 0%
 
-Do NOT upload:
-- zip archives
-- parquet
-- pickle
-- databases
-- other binary formats
+Do not treat this synthetic example as the full-data result; reproduce with tests and then run the actual data.
 
-If a text dataset is large, split it into deterministic chunks of at most about 10 MB each, preserving a stable sort order.
+## Phase 2 — Minimal feature-sequence fix
+Primary target:
+- CODE/monster50/research_proxy_replay.py
+- specifically build_research_proxy_snapshot() and only directly necessary helpers/tests
 
-## Manifest
+Required semantics:
+1. preserve full chronological rows per code;
+2. attach dated industry/lifecycle membership without introducing future information;
+3. compute stock-only rolling/return features on the full chronological sequence;
+4. prevent implicit pct_change fill behavior (`fill_method=None` or explicit equivalent);
+5. only after stock feature calculation apply ca_quarantine60 and feature-validity gating;
+6. same-date industry/market aggregates use only clean + feature-valid constituents;
+7. derive industry_rs20 / stock_vs_ind20 from those clean aggregates;
+8. emit only clean eligible rows.
+
+Do NOT change Select thresholds, Entry logic, D44/D42 Exit logic, rank caps, or any strategy tuning parameters.
+
+## Phase 3 — Holding-path corporate-action audit
+Using the existing official/research event ledger used for corporate-action quarantine, quantify contamination for the existing Monster50 executable trade stream and research-label horizons.
+
+For every executable trade, mark at minimum:
+- ENTRY_ON_CA_DATE
+- MID_HOLD_CA_CROSS
+- EXIT_ON_CA_DATE
+- PATH_CA_CLEAN
+
+Use the inclusive audit window:
+`entry_date <= event_date <= exit_date`
+
+Report separately signals whose next-open entry is on the corporate-action event date.
+
+For research labels, mark at minimum:
+- LABEL_HORIZON_CA_CROSS
+- LABEL_PATH_CA_CLEAN
+
+The label audit window begins at the label's next-open entry and continues through its declared forward horizon.
+
+Break down crossing counts by:
+- year
+- code
+- event type where available
+- entry tier
+- exit reason
+- realized-return bucket
+- MFE bucket
+
+IMPORTANT: quantify only. Do NOT invent or silently choose an adjusted-price/cash-distribution convention in this task.
+
+## Phase 4 — Rebuild feature-CA-safe foundation
+Write new versioned outputs under:
+`DATA/derived/monster50_job1/data_foundation_audit_20260910/`
+
+Do not overwrite prior research_proxy_replay or tuning artifacts.
+
+Required compact outputs:
+- feature_ca_safe_candidates_2017_2025.csv
+- feature_ca_safe_trigger_ledger_2017_2025.csv
+- feature_ca_safe_active_trade_ledger_2017_2025.csv
+- trade_ca_path_audit_2017_2025.csv
+- label_ca_path_audit_2017_2025.csv
+- old_vs_feature_ca_safe_metrics.csv
+- yearly_metrics.csv
+- tier_mix.csv
+- exit_reason_metrics.csv
+- ca_crossing_summary.json
+
+If some large row-level file is impractical to Git-track, retain the deterministic local artifact and commit a compact manifest/hash plus the summary required for GPT review. Do not omit the comparison metrics.
+
+Semantic labeling:
+- feature-corrected results: FEATURE_CA_SAFE
+- results still using raw holding-path prices where a CA path crossing exists: PATH_CA_CONVENTION_PENDING
+- path-clean diagnostic subset: PATH_CA_CLEAN_ONLY
+
+Do not call the full PnL 'CA-safe' until the holding-path price convention is resolved.
+
+## Phase 5 — Existing RET60 survivorship only
+Re-evaluate ONLY the already-defined existing gates:
+- RET60_Q20
+- RET60_Q40
+- RET60_Q60
+
+No new Q thresholds.
+
+Report them on:
+1. the feature-corrected executable stream; and
+2. PATH_CA_CLEAN_ONLY diagnostic subset.
+
+Purpose: determine whether the prior ret60 quality-separation finding survives the feature fix. This is NOT a new tuning search.
+
+## Phase 6 — Verification
+Run all relevant Monster50 tests plus the new regression tests.
+
+Verify:
+- compressed-time bridge is gone;
+- no-event regression is unchanged except where a documented bug correction necessarily affects output;
+- 2026 seal remains enforced;
+- one-active-position-per-code semantics remain intact;
+- Run One was not modified;
+- DATA/Download/ is empty before final checkpoint/push;
+- no autonomous follow-on task is created.
+
+Ordinary research/DATA/CODE/test work does not require rule_audit solely by name. If this task changes governance, workflow authority, or durable repository architecture beyond ordinary derived-data materialization, then follow the actual `SKILLS/rule_audit`/backup governance. Otherwise do not broaden the governance change surface.
+
+## Required comparison report
 Create:
-`DATA/Download/GPT_HANDOFF_20260910_14/HANDOFF_MANIFEST.md`
+`RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`
 
-For every copied artifact record:
-- original local path
-- destination path
-- file role
-- bytes
-- row count if tabular
-- SHA256 of source bytes
-- whether copied byte-for-byte or transformed/split
-- authority status: `LATEST_AUTHORITY`, `SUPPORTING_EVIDENCE`, `SUPERSEDED`, or `UNKNOWN`
-- any known PIT limitation
-
-If a source is split, record the source SHA256 plus ordered chunk list and per-chunk SHA256.
+It must answer explicitly:
+1. Was the compressed-time bug reproduced before the fix?
+2. Exact root cause?
+3. Candidate/trigger/executable counts before vs after?
+4. Candidate/trigger overlap/Jaccard where meaningful?
+5. Tier mix before vs after?
+6. Overall and yearly realized metrics before vs after, with PATH_CA_CONVENTION_PENDING clearly marked where applicable?
+7. How many executable trades cross a corporate action?
+8. How many research-label horizons cross a corporate action?
+9. How many next-open entries occur on the event date?
+10. Which exit reasons / return buckets / MFE buckets are most affected?
+11. Do RET60_Q20/Q40/Q60 findings survive?
+12. What exact holding-path price/return convention decision remains for GPT/user?
 
 ## Hard boundaries
-- Do not modify Run One; read only.
-- Do not modify source originals being copied.
-- Do not execute Monster50/Rapid20 tuning.
-- Do not fix CA bugs in this task.
-- Do not run portfolio/Job2 work.
-- Do not inspect or use 2026 outcomes.
-- Do not automatically start another task.
+- No Monster50 autonomous tuning.
+- No new Select/Entry/Exit thresholds.
+- No D23 replacement implementation yet.
+- No G/TW-G implementation or tuning.
+- No Rapid20 work.
+- No Job 2 / sizing / allocation / add-reduce / NAV.
+- No 2026 outcome access.
+- No Run One mutation.
+- No automatic follow-on.
 
 ## Completion
-Update `CENTRAL/CODEX_JOB_STATE.md` to exactly one of:
-- `JOB1_GPT_HANDOFF_UPLOAD_READY_FOR_GPT_REVIEW`
-- `JOB1_GPT_HANDOFF_UPLOAD_BLOCKED`
+End with exactly one status:
+- `JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW`
+- `JOB_1_M50_DATA_FOUNDATION_BLOCKED`
 
-Report the pushed commit SHA and the destination folder.
-
-## Execution Result
-Final state: `JOB1_GPT_HANDOFF_UPLOAD_READY_FOR_GPT_REVIEW`.
-
-Uploaded 30 text artifacts and the required manifest to
-`DATA/Download/GPT_HANDOFF_20260910_14/`. The payload is a byte-for-byte copy
-of the identified local sources; no strategy, model, tuning, backtest, Job 2,
-or 2026 work was performed. No complete materialized 2017-2025 TW-G daily
-sensor/state ledger was available; PIT-certified daily FRED input panels are
-included and labelled as inputs rather than reconstructed TW-G states.
+Update CENTRAL/CODEX_JOB_STATE.md accordingly and report the pushed commit SHA.
