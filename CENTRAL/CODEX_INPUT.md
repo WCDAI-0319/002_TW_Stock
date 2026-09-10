@@ -1,265 +1,160 @@
-status: BLOCKED
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-CORE-TRADE-VALIDATION-PLUS-DOJOB-20260910-06
+task_id: JOB1-COMPLETE-WITH-DEPENDENCY-CLOSURE-20260910-07
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
-Execution result: `JOB1-CORE-TRADE-VALIDATION-PLUS-DOJOB-20260910-06` is `JOB_1_CORE_TRADE_VALIDATION_BLOCKED`. Part A manual workflow preflight was implemented; Part B cannot legally produce a formal trade ledger from the current dependency contract.
+## Mission
+Finish Job 1. Do not stop merely because a required Monster50 dependency is unresolved. Resolve the missing Job 1 dependencies within existing project/PIT/holdout constraints, then produce the final Job 1 performance package for both independent lanes:
 
-## Combined task — optimize `do job` workflow first, then complete Job 1 core trade validation
+- Monster50 = primary/core lane
+- Rapid20 = independent secondary lane / challenger
 
-### Execution order
-1. Optimize and verify the `do job` workflow contract/tooling.
-2. Only after that workflow is stable, execute the Job 1 Monster50 core trade validation.
-3. Do not enter Job 2 or TW-G closure.
-4. 2026 remains sealed.
+Neither lane substitutes for the other. Do not merge/combine them in Job 1.
 
----
+## Global constraints
+- 2017-2025 only for Job 1 research/evaluation.
+- 2026 remains sealed and untouched.
+- No accepted-trade replay as fresh source generation.
+- No present-day/static industry backfill.
+- No year-specific exceptions.
+- No hidden outcome-derived thresholds.
+- No Job 2 portfolio/G/Crash/Recovery/Allocation/Sizing/NAV work.
+- Preserve the completed dated-industry coverage: 3,766,335 protected rows, missing=0, unmapped_codes=[].
+- DATA/Download ingress gate remains mandatory and Download must be empty before substantive work and before push.
 
-# Part A — `do job` workflow optimization
+## Part A — close the remaining Monster50 required dependencies
+Current formal blockers are recorded in `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`:
+1. `raw_market_and_benchmark`
+2. `corporate_action_price_convention`
+3. `fresh_select_entry_generator`
 
-## Goal
-Make `do job` the default manual execution path and remove unnecessary watcher dependence.
+Do not simply re-report these as blockers. Investigate and resolve them from repository/Run One evidence where legally possible.
 
-Desired behavior when the user says `do job`:
+### A1. Raw market + 0050 provenance
+- Identify the authoritative local/raw market and 0050 sources used for 2017-2025 source generation.
+- Verify source fields/date coverage/decision-time availability and document provenance/hash/version sufficiently for PIT certification.
+- If multiple candidate sources exist, reconcile them and choose one canonical convention; do not silently mix conventions.
+- Add validation for missing dates/codes, duplicate rows, impossible OHLC, and benchmark coverage.
 
-`git pull --ff-only origin main`
-→ inspect exactly what the pull changed
-→ classify changed paths
-→ decide whether execution can proceed automatically
-→ run Download ingress gate if needed
-→ execute current READY job only when safe
+### A2. Corporate-action price convention
+- Determine the actual historical price convention in the canonical raw source (adjusted/unadjusted and what adjustments are embedded).
+- Reconcile with Run One Monster50 return/volatility assumptions and current source-generation formulas.
+- Define one explicit Job 1 convention for feature generation, entry/exit prices, return calculations, and corporate actions.
+- Verify that splits/dividends/capital reductions do not create untracked false returns around known action dates where validation data exists.
+- Record the convention canonically and test it.
 
-## Required classification logic
-After pull, compare pre-pull HEAD vs post-pull HEAD and inspect changed paths.
+### A3. Fresh Monster50 Select/Entry generator
+- Recover the formula/feature lineage from current formal specs plus Run One evidence.
+- Build or finish a fresh source-generated decision-time candidate stream from raw market + dated industry features.
+- Do not use D23/D30 accepted/outcome-selected pools as source generation.
+- D31 diagnostic rows may be used only to understand formula lineage, not as the generated candidate set.
+- Formula/threshold ownership must be transparent and outcome-safe.
+- If there are genuinely unresolved threshold choices, use only already-authorized Job 1 research logic and proper in-period validation structure; do not optimize directly on final 2017-2025 aggregate outcome.
 
-### Class A — dispatch-only
-Allowed paths only:
-- `CENTRAL/CODEX_INPUT.md`
-- `CENTRAL/CODEX_JOB_STATE.md`
+### Dependency interaction audit
+These three items are coupled. Before freezing them, verify cross-consistency:
+`price convention -> market features -> industry-relative features -> Select -> Entry -> trade returns`
 
-Behavior:
-- validate task_id/input hash/status consistency
-- if READY and consistent, execute directly
-- no additional user confirmation
+Fail closed on any incompatible source/price/feature convention rather than mixing datasets.
 
-### Class B — dispatch + ingress
-Allowed paths:
-- Class A paths
-- `DATA/Download/**`
+## Part B — finish each Job 1 lane independently
 
-Behavior:
-- validate dispatch consistency
-- run the formal Download ingress gate first
-- validate/canonicalize/repair references/delete consumed ingress
-- require `DATA/Download/` empty
-- then execute the READY job directly
-- no extra user confirmation if no other paths changed
-
-### Class C — anything else
-Examples:
-- `CENTRAL/WORKSPACE_POLICY.md`
-- `CENTRAL/SPEC.md`
-- `CENTRAL/ROADMAP.md`
-- `CENTRAL/CURRENT_STATUS.md`
-- `HANDOFF.md`
-- `README.md`
-- `AGENTS.md`
-- `CODE/**`
-- `MODEL/**`
-- `tests/**`
-- any canonical `DATA/**` outside `DATA/Download/**`
-- any deletion/rename outside the explicitly allowed dispatch/Download paths
-
-Behavior:
-- STOP before executing the job
-- report the exact changed paths and concise reason they are outside the auto-execute set
-- require explicit user confirmation before continuing
-
-## Hard failure conditions
-Always stop and report; never auto-resolve:
-- working tree dirty before pull, except explicitly ignored runtime files
-- `git pull --ff-only` fails
-- merge/rebase required
-- branch/repo identity mismatch
-- CODEX_INPUT / CODEX_JOB_STATE mismatch
-- non-READY dispatch
-- Download ingress validation fails
-- active/stale RUNNING transaction conflict
-
-## Download ingress contract
-Preserve the current hard gate:
-`receive job -> scan Download -> validate -> canonicalize -> repair references/provenance -> delete ingress copies -> verify Download empty -> main job`
-
-No formal artifact may retain a dependency on `DATA/Download/...`.
-
-## Watcher role
-The watcher is OPTIONAL convenience tooling, not required for normal `do job` execution.
-
-Reconcile current documentation/tooling so it is truthful:
-- `do job` manual pull/check/execute is the default path
-- watcher may remain available only as optional sync/preview convenience
-- do not imply watcher launches Codex if it does not
-- remove or correct stale wording in README/AGENTS/WORKSPACE_POLICY as needed
-
-## Implementation constraints
-Because this changes workflow/governance semantics:
-- create the required pre-change backup under `HISTORY/backup/`
-- update `BACKUP_HISTORY.md`
-- make the smallest coherent change; do not redesign unrelated governance
-- add or update tests for path classification / safe-stop behavior if such tooling exists or is created
-- prefer one deterministic local helper/command path over duplicated logic
-
-## Acceptance tests for `do job`
-Demonstrate at minimum:
-1. dispatch-only pull -> auto execute eligible
-2. dispatch + Download pull -> ingress gate then auto execute eligible
-3. pull containing README/governance/code/model change -> STOP and request user confirmation
-4. dirty working tree -> STOP
-5. ff-only failure -> STOP
-6. dispatch/state mismatch -> STOP
-7. Download validation failure -> STOP
-8. watcher absent/not running -> `do job` still works
-
-Do not execute the Job 1 main work until Part A passes these checks.
-
----
-
-# Part B — Job 1 Monster50 core trade validation
-
-## Context
-Industry prerequisite is closed:
-- protected 2017-2025 presence rows: 3,766,335
-- missing_historical_tradable_security_date_industry = 0
-- unmapped_codes = []
-- 2,276 dated intervals
-
-This does not by itself prove Job 1 model quality.
-
-Required Job 1 pipeline:
+### Monster50 primary lane
+Execute the full fresh pipeline:
 `Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`
 
-No portfolio compounding, Allocation, G/Market Safety, Crash, Recovery, Sizing, NAV optimization, Job 2 work, or 2026 outcomes.
+Use current/approved downstream Profit/Exit contracts where valid. Resolve only what Job 1 requires; do not import Job 2 overlays.
 
-## Objective
-Produce a fresh 2017-2025 Monster50 independent trade ledger and a decision-grade KPI package answering:
-1. net expectancy per independent trade
-2. candidate/trade density by year
-3. whether enough high-upside stocks are captured
-4. whether results are stable across years
-5. whether performance depends on a few codes/trades/industries
-6. whether downside/execution is acceptable for a Job 1 freeze
+### Rapid20 secondary lane
+Preserve Rapid20 as a separate source/candidate lane. Complete its Job 1 source/PIT status and performance validation as far as the current contracts permit.
+- Do not demote it merely because Monster50 is primary.
+- Do not use it to substitute for Monster50.
+- If its current best result remains `PIT_PROXY_RESEARCH_ONLY`, clearly show that status and the exact dependency preventing formal freeze.
+- If the missing source/PIT dependency can be closed under current evidence without violating constraints, close it and rerun the lane formally.
 
-Rapid20 remains a secondary challenger and cannot substitute for Monster50 primary results.
-
-## Required trade ledger fields
-At minimum:
-- code
-- signal/select date
-- entry date / price
-- exit date / price
-- holding days
-- gross return
-- net return under current Job 1 cost convention
-- exit reason
-- select/entry trace identifiers or rank/score needed for audit
-- industry at signal/entry date where applicable
-
-## Required KPIs — overall and yearly 2017-2025
+## Part C — required performance tables
+For EACH lane, provide overall and yearly 2017-2025 metrics where formally runnable:
 - trade count
 - unique code count
-- selectable candidate count, where measurable
+- candidate/select count before entry where measurable
 - entry conversion rate
-- mean net return/trade
-- median net return/trade
+- mean net return per trade
+- median net return per trade
 - win rate
 - Profit Factor
 - average winner
 - average loser
 - payoff ratio
-- dispersion measure
-- P10/P25/P75/P90 net-return quantiles
+- return dispersion and P10/P25/P75/P90
 - average/median holding days
+- yearly positive-expectancy count
 
-## High-upside capture audit
-Outcome thresholds are evaluation diagnostics only, never signal inputs.
-
-Report entered trades and unique entered codes achieving:
+### High-upside capture
+For each lane, report entered trades and unique entered codes achieving:
 - >= +10%
 - >= +20%
 - >= +30%
 - >= +50%
 
-If the existing frozen Monster50 label contract supports it, also report opportunity recall/capture:
-- total eligible high-upside opportunities
+Where an existing frozen opportunity-label contract permits retrospective recall evaluation, also report:
+- eligible high-upside opportunities
 - selected
 - entered
 - missed at Select
 - missed at Entry
+- capture/recall rate
 
-Do not invent a new optimized label. If formal recall cannot be computed, state why.
+Do not invent a new winner label just to improve the report.
 
-## Density / concentration / robustness audit
-Report:
-- trades per year
-- monthly trade-count distribution
+### Density / concentration / robustness
+For each formally runnable lane report:
+- trades per year and monthly distribution
 - zero-trade months by year
-- top 5 / top 10 codes share of positive P&L
-- top 5 / top 10 trades share of positive P&L
-- industry concentration of trades and positive P&L
-- best/worst year by per-trade expectancy
-- leave-one-year-out expectancy/PF or equivalent year-exclusion sensitivity
-- result after removing top 5 winning trades
-- result after removing top 10 winning trades
+- top 5/top 10 codes share of positive P&L
+- top 5/top 10 trades share of positive P&L
+- industry concentration
+- best/worst year by expectancy
+- leave-one-year-out expectancy/PF or equivalent sensitivity
+- expectancy/PF after removing top 5 winning trades
+- expectancy/PF after removing top 10 winning trades
 
-## Incumbent comparison
-If a reproducible Monster50 incumbent/champion exists under the same 2017-2025 data and cost convention, include it. Do not compare against stale accepted trades or mismatched conventions.
+This must answer whether the lane finds enough potential stocks broadly or is driven by a few outliers.
 
-At minimum compare:
-- mean/median net return/trade
-- win rate
-- Profit Factor
-- trade count
-- yearly positive-expectancy count
-- high-upside threshold counts
-- concentration sensitivity
+## Part D — final Job 1 decision package
+End Job 1 with one concise comparison table:
 
-If fair comparison is not reproducible, say so explicitly.
+| Lane | Formal status | Mean/trade | Median | Win rate | PF | Trades | Positive years | +20% trades | +50% trades | Density | Outlier dependence | PIT/source status | Recommendation |
 
-## PIT / anti-overfit rules
-- 2017-2025 only
-- 2026 sealed
-- no present-day/static industry backfill
-- no accepted-trade replay as source generation
-- no year-specific exceptions
-- no tuning merely to improve this report unless already authorized by existing Job 1 contract
+Then state separately:
+- Monster50 recommended freeze candidate/status
+- Rapid20 recommended freeze/research candidate/status
+- whether each lane has sufficient candidate density
+- whether each lane captures enough high-upside stocks
+- exact unresolved risks, if any
 
-## Final state
-Do not mark Job 1 complete merely because code/tests run.
+A lane may remain research-only if evidence cannot legally certify it, but that must not prevent completion of the other lane. Do not claim a formal performance number from an uncertified source path without labeling it research-only.
 
-End with exactly one:
-- `JOB_1_CORE_TRADE_VALIDATION_READY_FOR_USER_DECISION`
-- `JOB_1_CORE_TRADE_VALIDATION_BLOCKED`
+## Job completion semantics
+The goal of this dispatch is to COMPLETE Job 1, not to stop at the first repairable dependency.
 
-Final package must include:
-- Recommended Final if evidence supports one
-- up to 3 real candidates only when meaningful alternatives exist
-- KPI comparison
-- candidate density sufficiency judgment
-- high-upside capture sufficiency judgment
-- concentration/outlier dependence judgment
-- robustness/PIT/source status
-- exact blocker if any
+Allowed final state:
+`JOB_1_READY_FOR_USER_DECISION`
 
-## Repo updates
-Use existing canonical paths where possible.
-Update `CENTRAL/CURRENT_STATUS.md` so industry coverage closure alone is not treated as final Job 1 completion if core-trade validation is still pending.
+Use `JOB_1_BLOCKED` only if a blocker is genuinely external/non-reconstructable under current repo + Run One evidence, after documenting exactly what was attempted and why it cannot be closed without new user-provided/external data.
 
-Before checkpoint/push:
+Do not enter Job 2 or TW-G closure.
+
+## do job workflow
+Keep the new `do job` preflight architecture from the previous task. Verify it remains functional, but do not let workflow-tool refinement distract from completing Job 1. Watcher remains optional.
+
+## Required repo updates
+- canonical ledgers/reports under existing Job 1/model result conventions
+- dependency manifest updated only when evidence actually closes a dependency
+- `CENTRAL/CURRENT_STATUS.md` updated to true Job 1 state
+- `CENTRAL/CODEX_JOB_STATE.md` updated to final state
 - relevant tests pass
 - `DATA/Download/` empty
 - 2026 untouched
-- no transient Download references remain
-- do not advance to Job 2
