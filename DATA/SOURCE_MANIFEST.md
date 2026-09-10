@@ -27,7 +27,7 @@ The Monster50 acquisition plan remains planning metadata. TW-G round 2 adds exac
 
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; TWSE FMTQIK; CBOE VIX; Nasdaq SOX/COMP; CBC NTD/USD; FRED DEXJPUS; read-only Run One Taiwan calendar | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_SOURCE_GATE_READY_FOR_GPT_REVIEW` | P3 reaches 65% on 1,942 operational dates; P4.3 uses the exact 70/30 DFII10 closure. Per-source raw/extract hashes and remaining blockers are in the local source manifest and attempt ledger. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; TWSE FMTQIK; CBOE VIX; Nasdaq SOX/COMP; CBC NTD/USD and Interbank Overnight Call-loan; FRED DEXJPUS; read-only Run One Taiwan calendar | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_SOURCE_GATE_READY_FOR_GPT_FREEZE_REVIEW` | Twelve sensors are materialized. CBC call-loan P2.6 is hash-locked across 170 official history pages. Per-source raw/extract hashes, attempts, and final NAs are in the local manifest, attempt ledger, and final NA matrix. |
 
 ## Canonicalized Former Download Inputs
 

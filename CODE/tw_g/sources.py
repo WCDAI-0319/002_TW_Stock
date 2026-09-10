@@ -175,6 +175,56 @@ def parse_cbc_usdtwd(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFr
     )
 
 
+def parse_cbc_call_loan(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    parser = _TableParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    selected: list[list[str]] | None = None
+    for table in parser.tables:
+        if table and len(table[0]) >= 2 and table[0][0] == "Date" and table[0][1] == "Rate":
+            selected = table
+            break
+    if selected is None:
+        raise ValueError("CBC payload missing Date / Rate table")
+    frame = pd.DataFrame(selected[1:], columns=selected[0])
+    return _finalize_source_rows(
+        frame.rename(columns={"Date": "observation_date", "Rate": "raw_value"}),
+        sensor_id="P2.6",
+        series_id="INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
+        source_id="CBC_INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
+        source_url="https://www.cbc.gov.tw/en/lp-696-2.html",
+        decision_dates=decision_dates,
+    )
+
+
+def parse_twse_margin(payload: bytes, observation_date: str, decision_dates: Sequence[str]) -> pd.DataFrame:
+    document = json.loads(payload)
+    if document.get("stat") != "OK":
+        raise ValueError(f"TWSE MI_MARGN response is not OK: {document.get('stat')!r}")
+    tables = document.get("tables") or []
+    if not tables:
+        raise ValueError("TWSE MI_MARGN payload has no tables")
+    fields = tables[0].get("fields") or []
+    rows = tables[0].get("data") or []
+    if "項目" not in fields or "今日餘額" not in fields:
+        raise ValueError("TWSE MI_MARGN summary table missing item/closing balance")
+    item_index = fields.index("項目")
+    closing_index = fields.index("今日餘額")
+    margin_rows = [row for row in rows if len(row) > closing_index and str(row[item_index]).strip() == "融資金額(仟元)"]
+    if len(margin_rows) != 1:
+        raise ValueError("TWSE MI_MARGN payload must contain exactly one financing-amount balance")
+    frame = pd.DataFrame(
+        [{"observation_date": observation_date, "raw_value": str(margin_rows[0][closing_index]).replace(",", "")}]
+    )
+    return _finalize_source_rows(
+        frame,
+        sensor_id="P2.5",
+        series_id="TWSE_MARGIN_FINANCING_AMOUNT_KTWD",
+        source_id="TWSE_MI_MARGN_OFFICIAL",
+        source_url="https://www.twse.com.tw/exchangeReport/MI_MARGN",
+        decision_dates=decision_dates,
+    )
+
+
 def parse_twse_monthly_market(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
     document = json.loads(payload)
     if document.get("stat") != "OK":
@@ -289,6 +339,12 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 raw_formula.append(deleveraging)
                 risk = _percentile(raw_formula)
                 formula_id = "0.70_NEG_D5_LOG_MARGIN_0.30_NEG_D20_LOG_MARGIN"
+            elif sensor_id == "P2.6":
+                median60 = float(pd.Series(raw[max(0, index - 59) : index + 1]).median()) if index >= 59 else None
+                liquidity_stress = 0.60 * (value - median60) + 0.40 * d5 if median60 is not None and d5 is not None else None
+                raw_formula.append(liquidity_stress)
+                risk = _percentile(raw_formula)
+                formula_id = "0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5"
             else:
                 continue
             source = rows.iloc[index]
