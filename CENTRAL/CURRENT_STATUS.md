@@ -1,76 +1,96 @@
 # Current Status
 
-Status: JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION
+Status: JOB_1_GPT_PREWORK
 
 ## Current Phase
 
-Job 1 tuning and the requested Run One forensic comparison are complete at the user-decision gate. Monster50 has a corrected 2018-2025 research-proxy execution ledger using one active position per code, while every raw trigger is retained separately for future stateful position-management research. The bounded tuning package retains `RET60_Q20` and `RET60_Q40` as explicit selection tradeoffs and an early-exit defensive comparison. Run One D47/D50's high reported returns are verified as sparse, PIT-unverified, future-label-evaluated research cohorts rather than comparable portfolio results. Rapid20 remains an independent challenger. Job 2 remains unauthorized.
+Job 1 remains open. The user has authorized autonomous redesign inside Job 1, but requires GPT to complete all feasible analysis/design prework before any new Codex dispatch. `CENTRAL/CODEX_INPUT.md` and `CENTRAL/CODEX_JOB_STATE.md` are currently IDLE; no Codex task is authorized.
 
-The v2 residual chain supplies dated lifecycle and industry evidence for all 3,766,335 protected 2017-2025 presence rows in 2,276 intervals. Its canonical form is `DATA/derived/monster50_job1/industry_residual_v2_2017_2025.csv`; it retains source/evidence fields and does not reference `DATA/Download`. No present-day/static category output or OHLCV disappearance date was used.
+Monster50 and Rapid20 are independent alpha branches. They must be tuned separately through Select -> Entry -> Profit -> Exit and may later expose branch-specific regime parameter surfaces. Cross-branch allocation/sizing/regime control remains Job 2.
 
-## Active Task
+## Monster50 authoritative research baseline
 
-The applied Run One final component authority map preserves Monster50 D47/D31-D36 as primary, D50-QUALITY/BALANCED as coverage alternatives, and exact D69/D72 Monster50 scopes. `M50-R2-D31STYLE-V1` remains the fresh source-generated research proxy. The completed tuning evidence is in `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md` and `DATA/derived/monster50_job1/tuning_20260910/`.
+Executable semantics are `ONE_ACTIVE_POSITION_PER_CODE`:
+- 9,410 total triggers;
+- 3,073 executable non-overlapping trades;
+- 6,282 same-code active-position triggers suppressed but preserved for future Job 2 add/reduce research;
+- 55 insufficient-horizon triggers;
+- mean +1.51%, median -2.08%, win 41.72%, PF 1.27.
 
-The forensic comparison is `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`. It verifies D47's 17.76% mean realized return across 59 archived research rows, but rejects direct comparison to the 3,073-trade Run Two baseline because Run One membership and labels are outcome-selected and its exit/price contract differs. The only recommended next Job 1 experiment is a separately authorized next-open D10 failure-state replay; it has not been executed here.
+Existing non-frozen challengers:
+- `RET60_Q20`: 2,585 trades; mean +1.97%; win 42.71%; PF 1.36.
+- `RET60_Q40`: 2,046 trades; mean +2.50%; win 43.60%; PF 1.46.
 
-The old 9,345-row Monster50 independent replay is now explicitly classified as signal-level diagnostic evidence rather than executable portfolio trade density. The corrected `ONE_ACTIVE_POSITION_PER_CODE` audit produces **3,073 executable trades** from **9,410 total triggers**. Of those triggers, **6,282** occurred while the same code already had an active position and are retained as `SUPPRESSED_ACTIVE_POSITION`; **55** lack sufficient end-of-sample exit horizon. Corrected executable-trade metrics are 1.51% average return, -2.08% median, PF 1.27, and 41.72% positive rate.
+Run One forensic teacher evidence verified sparse realized-return cohorts around +15% to +18% mean/trade, but their upstream D23/D30/D31 membership/threshold selection was future-informed and remains diagnostic only.
 
-Canonical corrected outputs:
+## Critical GPT prework conclusion
 
-- `DATA/derived/monster50_job1/research_proxy_replay_20260910/active_suppressed_trade_ledger_2017_2025.csv`
-- `DATA/derived/monster50_job1/research_proxy_replay_20260910/trigger_signal_ledger_2017_2025.csv`
-- `DATA/derived/monster50_job1/research_proxy_replay_20260910/active_suppression_metrics.json`
+The central Monster50 problem is now identified as an architectural gap rather than merely insufficient D31 parameter tuning.
 
-The trigger ledger preserves repeated-signal ordinal and active-position dates for future add/reduce sizing analysis. Repeated triggers do not currently authorize position-size changes or exit resets.
+Run One D31 consumed preselected D23 pools. Run Two removed the contaminated D23 membership, then applied D31-style shapes directly to a broad source-generated universe with expanding-quantile substitutions. The result is not semantically equivalent to the Run One architecture.
 
-## Job 1 Final Tradeoff
+Current executable tier mix confirms collapse of the intended tier structure:
+- `STRONG_BROAD`: 2,998 / 3,073 trades (~97.6%);
+- `STRONG_CORE`: 74;
+- `WEAK_BROAD`: 1.
 
-Rapid20 is not rejected on the weak Fast baseline. `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` produced 9,599 evaluated 2018-2025 trades, average return 0.97%, median return -3.00%, profit factor 1.13, and 5/8 positive years. It is a research candidate only: its source remains `PIT_PROXY_RESEARCH_ONLY`, the downside is deeper than Fast, and no D62 fast-exit overlay passed incrementally.
+The next Monster50 architecture therefore requires a fresh PIT-safe upstream quality/ignition pool replacing D23. D31/D36 becomes lineage/challenger evidence, not the mandatory architecture center.
 
-Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The corrected position-semantic replay still remains research-only because the raw market/0050 provenance and corporate-action price convention remain uncertified. Any next Job still requires explicit user approval.
+The current `STRONG_BROAD` also uses `industry_rs20 <= expanding 50th percentile`, while `industry_rs20 = industry_ret20 - market_ret20`; this biases selection toward lagging industries and is not semantically equivalent to the recovered Run One absolute D31 cap used inside an already filtered D23 pool. Feature signs/tier meanings must be rediscovered rather than inherited automatically.
 
-## GitHub Verification
+## Profit/Exit diagnosis
 
-Verified by user-provided GitHub screenshot on 2026-09-09:
+Current D44/D42 downstream logic is not the first bottleneck:
+- about 73.9% of corrected Monster50 trades end as D44 proof failures;
+- 1,445 trades are eventual losers with MFE below 10% in the D44 proof-failure bucket;
+- blanket D3/D5 early exits reduced aggregate mean/PF because they cut later winners;
+- activated >=+50% D42 outcomes show strong capture in existing diagnostics.
 
-- repository: `WCDAI-0319/002_TW_Stock`
-- visibility: private
-- branch: `main`
-- remote URL configured locally: `https://github.com/WCDAI-0319/002_TW_Stock.git`
-- observed commit: `f968fde`, `Initial commit`
+Research priority is therefore Select quality -> quality ranking -> Entry confirmation -> runner/profit refinement.
 
-Local CLI note: `git ls-remote --heads origin` is unavailable in this environment because Git lacks the `remote-https` helper; `gh` is not installed.
+## Calendar/regime research contract
 
-## Genesis Backup
+Under the current 252-session warm-up and available 2017-2025 source, 2017 is warm-up rather than a scored execution year. Full 2017 scoring would require a new 2016-or-earlier warm-up source; do not lower the history requirement merely to create 2017 trades.
 
-Status: CREATED
+Research-only partitions:
+- high-opportunity alpha discovery: 2020, 2021, 2023, 2024, 2025;
+- bridge/neutral: 2019;
+- stress: 2018, 2022;
+- warm-up: 2017.
 
-Path: `HISTORY/backup/Genesis_Backup_2026-09-09T00-52-10+08-00/`
+These calendar labels are diagnostic only and may never select a live parameter set.
 
-## Approval Record
+Monster50 strong-five weighted baseline: ~+2.47% mean/trade, ~43.83% win, ~16.11% MFE, ~70.68% proof failure. 2019 bridge is +0.33% mean with 81.59% proof failure. 2018+2022 stress is ~-0.53% mean with ~78.84% proof failure.
 
-User approved bootstrap completion and Job 0 start on 2026-09-09.
-User applied Job 0 decisions on 2026-09-09 via `CENTRAL/CODEX_INPUT.md`: reject Rapid20-first as primary, approve Monster50-first, preserve Rapid20 as challenger, schedule TW-G closure after Job 1 core freeze and before Job 2, and import only `backup`, `rule_audit`, `workspace-hygiene`, and `data`.
+Existing RET60 probes already show regime-dependent parameter sensitivity: Q40 is strongest across the five high-opportunity years, while stricter Q60 behaves better in the stress pair. This supports branch-specific regime parameter surfaces but does not make any existing Q-level final.
 
-## Current Monster50 Gate
+Within a branch, Job 1 may develop one common architecture with up to three parameter surfaces: GOOD / NEUTRAL / STRESS. Architecture, features and state-machine semantics remain common; only parameter values vary. Job 1 must not claim an oracle year-switched combined return. Later Job 2/G will choose or interpolate surfaces using decision-time observable regime state.
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` remains the Monster50 prerequisite authority. Monster50 still requires full raw market/0050 provenance, dated industry membership, corporate-action treatment, and validation of the outcome-safe rebuild. Rapid20 requires source/PIT confirmation before a proxy candidate can be frozen. `monthly_revenue_asof` is optional radar/research and is prohibited from current Monster50 Entry filters.
+## Rapid20 prework blocker
 
-## First Mainline State After Bootstrap Approval
+Rapid20 remains separate. Current D46 Max reports 9,599 independent replay trades, mean +0.97%, median -3.00%, PF 1.13, 5/8 positive years.
 
-`JOB_0_READY` was approved and entered on 2026-09-09, then Job 0 started.
+Code audit confirms the current Rapid20 D46 replay iterates every entry independently and has no same-code active-position suppression. Therefore its trade count/performance is not yet position-semantically comparable to corrected Monster50. The magnitude of overlap is unknown until a full ledger audit is executed.
 
-Job 0 completed its contract inheritance sweep, data meaningfulness audit, skill inheritance audit, source/PIT gap map, Run Two module architecture proposal, and Job 1-5 contract finalization.
+Before Rapid20 tuning, the next executable task must preserve every trigger, apply one-active-position-per-code semantics, and recompute corrected overall/yearly metrics.
 
-## Protected Holdout State
+## Approved pre-Codex research architecture
 
-2026 strategy outcomes are sealed until Job 5. During Jobs 0-4, do not use known 2026 winners, losers, regimes, or anecdotes to choose candidates or rules.
+See `CENTRAL/DISCUSSION_BRIEF.md` for the detailed contract. GPT prework defines:
+- full-universe PIT-safe Monster50 D23 replacement layer;
+- expanded allowlisted decision-time OHLCV/industry-relative feature families;
+- transparent quality score/rule-list plus constrained chronological classifier/ranker challengers;
+- strict label-maturity rules for any future-path training target;
+- immediate versus bounded confirmation Entry designs;
+- common proof/activation/warning/runner Exit state machine;
+- GOOD/NEUTRAL/STRESS parameter-surface contract;
+- Pareto/robustness acceptance criteria;
+- Rapid20 active-overlap audit as a prerequisite before its own tuning.
 
-## Local Root Boundaries
+## Formal source/PIT state
 
-- `RUN_TWO_ROOT = TW_Stock`
-- `RUN_TWO_ROOT` access: WRITE ALLOWED
-- `RUN_ONE_EVIDENCE_ROOT = 飆股`
-- `RUN_ONE_EVIDENCE_ROOT` access: READ ONLY
-- resolved local path: `C:\Users\User\Desktop\OPEN_AI\飆股`
+Research remains proxy-only. Formal freeze still requires full raw market/0050 provenance and adjusted/corporate-action price convention certification. The dated industry interval reconstruction is available, but it does not by itself close the formal market/price-source gate.
+
+## Protected holdout
+
+2026 strategy outcomes remain sealed until Job 5.
