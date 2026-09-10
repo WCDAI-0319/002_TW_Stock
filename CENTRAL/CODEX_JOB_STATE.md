@@ -1,19 +1,23 @@
-status: COMPLETE
-task_id: JOB1-RESIDUAL-V2-COVERAGE-20260910-04
+status: READY
+task_id: JOB1-CORE-TRADE-VALIDATION-20260910-05
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 9fc64135375f17e7b04f64a7c9241182b9a8a66a
+input_hash_or_blob: 1ce72dbad19419f61dde93750b1b0bafa1bb12f9
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `JOB_1_COMPLETED__AWAITING_USER_APPROVAL_FOR_ANY_NEXT_JOB`
+Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-Completed task: validated and canonicalized the 8 segmented ingress CSV files, cleared `DATA/Download`, then reran the protected 3,766,335-row Job 1 industry coverage audit.
+Active task: complete the actual Job 1 Monster50 core trade validation after industry-data prerequisite closure.
 
-Completion evidence:
-- `missing_historical_tradable_security_date_industry = 0`
-- `unmapped_codes = []`
-- 2,276 dated intervals; 0 lifecycle conflicts; 0 event-chain conflicts; 0 failure-report rows.
+Required pipeline:
+`Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`
 
-Job 2 remains unauthorized. The 2026 holdout remains untouched.
+Decision package must cover net expectancy/trade, median, win rate, Profit Factor, yearly density, high-upside capture (+10/+20/+30/+50), concentration/outlier dependence, yearly stability, holding/execution diagnostics, and fair incumbent comparison where reproducible.
+
+Do not enter Job 2. Do not use 2026 outcomes.
+
+End state must be one of:
+- `JOB_1_CORE_TRADE_VALIDATION_READY_FOR_USER_DECISION`
+- `JOB_1_CORE_TRADE_VALIDATION_BLOCKED`
