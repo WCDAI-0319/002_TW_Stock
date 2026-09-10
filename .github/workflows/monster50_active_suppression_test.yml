@@ -15,3 +15,47 @@ jobs:
           python-version: '3.12'
       - run: pip install pandas
       - run: python -m unittest tests.test_monster50_research_proxy_replay
+      - name: Audit existing independent ledger
+        run: |
+          python - <<'PY'
+          import json
+          import pandas as pd
+          from pathlib import Path
+
+          path = Path('DATA/derived/monster50_job1/research_proxy_replay_20260910/independent_trade_ledger_2017_2025.csv')
+          df = pd.read_csv(path, dtype={'code': str}, parse_dates=['signal_date', 'entry_date', 'exit_date'])
+          kept = []
+          suppressed = []
+          for code, block in df.sort_values(['code', 'signal_date']).groupby('code', sort=False):
+              active_exit = None
+              for idx, row in block.iterrows():
+                  if active_exit is not None and row['signal_date'] < active_exit:
+                      suppressed.append(idx)
+                      continue
+                  kept.append(idx)
+                  active_exit = row['exit_date']
+
+          active = df.loc[kept].copy()
+          returns = active['realized_return'].astype(float)
+          positive = returns[returns > 0]
+          negative = returns[returns < 0]
+          result = {
+              'independent_trades': int(len(df)),
+              'active_suppressed_trades': int(len(active)),
+              'suppressed_overlap_triggers': int(len(suppressed)),
+              'suppression_rate_vs_independent': float(len(suppressed) / len(df)),
+              'avg_return': float(returns.mean()),
+              'median_return': float(returns.median()),
+              'profit_factor': float(positive.sum() / abs(negative.sum())) if len(negative) else None,
+              'positive_rate': float((returns > 0).mean()),
+              'high_upside_capture': {
+                  str(level): float((returns >= level).mean())
+                  for level in (0.10, 0.20, 0.30, 0.50)
+              },
+              'yearly_trades': {
+                  str(year): int(count)
+                  for year, count in active.assign(year=active['signal_date'].dt.year).groupby('year').size().items()
+              },
+          }
+          print('ACTIVE_SUPPRESSION_AUDIT=' + json.dumps(result, sort_keys=True))
+          PY
