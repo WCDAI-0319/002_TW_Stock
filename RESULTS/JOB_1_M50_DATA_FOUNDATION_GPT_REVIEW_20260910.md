@@ -63,7 +63,7 @@ This is a verification deficiency, not evidence that the production repair is wr
 
 ## Review Finding 3 — Governance Drift
 
-The completed Codex commit correctly updated the top-level state in `CURRENT_STATUS.md` and `HANDOFF.md`, but both retained stale body text from the prior 3,073-trade PRE_CA_SAFE phase. `CURRENT_STATUS.md` also retained the superseded year-conditioned GOOD/BRIDGE/STRESS development language despite the user-approved `JOB1_G_CONDITIONING_DELTA_20260910.md`.
+The completed Codex commit correctly updated the top-level state in `CURRENT_STATUS.md` and `HANDOFF.md`, but both retained stale body text from the prior 3,073-trade PRE_CA_SAFE phase. `CURRENT_STATUS.md` also retained the superseded year-conditioned GOOD/BRIDGE/STRESS development language despite the user-approved delta now archived at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md` and durably owned by `MODEL/MODULE_CONTRACTS.md`.
 
 `ROADMAP.md` described the later Job 4 G-conditioned recursive stage but did not explicitly reconcile the narrower user-approved Job 1 permission to consume frozen daily G as an exogenous branch condition.
 

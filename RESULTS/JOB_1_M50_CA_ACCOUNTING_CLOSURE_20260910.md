@@ -36,7 +36,7 @@ Executed:
 
 ```powershell
 & C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -m unittest tests.test_monster50_ca_accounting -v
-& C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe tools/run_monster50_ca_accounting_closure.py
+& C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe CODE/monster50/run_ca_accounting_closure.py
 ```
 
 The CA test module passed 10 tests: cash-only, free-stock-only, mixed compounding, entry-day non-entitlement, exit-day entitlement, paid-rights/missing/conflict fail-closed, 2026 rejection, and an independently pinned no-event expected wealth path. The no-event invariant does not generate its expected values by calling the production function.

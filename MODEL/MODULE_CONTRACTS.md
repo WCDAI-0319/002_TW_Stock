@@ -22,6 +22,36 @@ Run One TW-G v0.2 is the formal strong-prior direction for Market Safety: P1-P7 
 
 Do not redesign G from zero merely because source certification is incomplete.
 
+### Job 1 Exogenous G Conditioning
+
+Job 1 may consume the frozen daily TW-G output as an exogenous branch condition after its historical ledger passes source, coverage, PIT, and GPT review. Calendar years remain post-hoc robustness and attribution dimensions only; they may not select live parameters. Monster50, Rapid20, and future alpha branches remain independent and may respond differently to the same G state, but none may redefine or tune G from alpha outcomes.
+
+Allowed read-only signal-date inputs are G state/value or exposure-cap label, P1-P7 risk/state/coverage, StressBreadth, Pressure, velocity/acceleration state, Orange/Red route flags, Recovery state, and PIT/coverage confidence. Branch-local Select/Entry/Profit/Exit parameters may be conditioned on those frozen outputs. Risk posture should tighten monotonically `GREEN -> YELLOW -> ORANGE -> RED` unless an explicit reviewed exception exists. RED may remain a shadow-signal cohort but may not be optimized into an aggressive live-entry state; `RECOVERY_WAVE_2` remains distinct from ordinary Green/Yellow conditioning.
+
+Job 2 retains exclusive ownership of capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding.
+
+#### Latest Approved TW-G Fingerprint
+
+- Pool budgets P1-P7 are `25/15/20/12/12/8/8`.
+- `PoolRisk = 0.70 * WeightedMean + 0.30 * Top2Tail`; Top2Tail is risk-ranked and weight-aware, with explicit one-valid-sensor fallback.
+- The older `0.60 * median + 0.40 * max` aggregation is superseded and prohibited.
+- Pool states are `Healthy <70`, `Weak 70-<90`, `NG >=90` unless later explicit authority supersedes them.
+- CoverageFactor is `1.0` at coverage >=60%, `0.5` at 40-59%, and `0` below 40%. Confidence is High >=80%, Medium 60-79%, Low 40-59%, informational below 40%. Coverage below 60% cannot alone support Red or single-pool collapse.
+- StateScore is Healthy=0, Weak=0.5, NG=1. StressBreadth is P1-P6 `StateScore * CoverageFactor` plus half-weighted P7.
+- Conditioning values are Green `1.00`, Yellow `0.80`, Orange `0.50`, Red `0.00`, Recovery Wave 2 `0.65`.
+- PIT percentile windows are daily 1260/min252, weekly 260/min52, monthly 60/min24, quarterly 20/min16, using expanding PIT warm-up before a full rolling window.
+- Level, V5, V20, and slow-release distributions remain separate. Missing is `NA`, not zero; no winsorization; percentile ties use mid-rank. A 99%+ extreme requires long-history confirmation, and catastrophic state cannot be percentile-only.
+- P1/P5/P6/P7 are primarily Taiwan-internal; P4 is US-rate/policy-led; P3 is US/global-to-Taiwan transmission; P2 is Taiwan liquidity plus US/global credit/funding.
+- G is market safety/outer permission only and does not rank alpha candidates.
+
+If recovered latest-generation authority conflicts with this fingerprint, preserve the conflict and fail closed for GPT review. Known recovery names include `DATA/TW_G_V01_MARKET_SAFETY_SPEC.md`, `DATA/TW_G_V02_P2_P7_CONTRACT.md`, `TW_G_REGION_SCOPE_CONTRACT.md`, and `MARKET_SAFETY_CRASH_RECOVERY_FRAMEWORK.md`; exact targeted recovery from Run One is read only.
+
+#### Historical Daily Ledger Gate
+
+Before Job 1 conditioning, materialize a PIT-safe 2017-2025 daily ledger with date, G state/value, P1-P7 risk/state/coverage, StressBreadth, Pressure, pool velocity/acceleration summaries, Orange/Red route flags, Recovery Wave 2, global coverage/confidence, and PIT/source status. Alpha outcomes, trade PnL, MFE/MAE, future labels, branch results, and calendar-year identity are prohibited inputs. Missing source coverage must remain an explicit gap, never a favorable state or zero.
+
+The dated approval record is preserved at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md` for provenance, not parallel authority.
+
 ## M / Allocation
 
 M owns candidate quality/allocation ranking and distribution of capital within allowed exposure.
