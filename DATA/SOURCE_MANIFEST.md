@@ -23,11 +23,11 @@ Initial source packages are bootstrap provenance. They require Job 0 source/PIT 
 
 ## Job 1 Materialized Sources
 
-The Monster50 acquisition plan remains planning metadata. For TW-G, the historical foundation materializes only the previously PIT-certified FRED subset; it does not promote uncertified Taiwan or macro sources.
+The Monster50 acquisition plan remains planning metadata. TW-G round 2 adds exact public/official market and FX histories while preserving fail-closed treatment for all unmaterialized routes.
 
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | PIT-certified FRED L1 panel plus read-only Run One Taiwan trading-calendar proxy | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_PARTIAL__GLOBAL_STATE_BLOCKED` | P2.1, P2.2, P4.2, and P4.5 are materialized. Maximum pool coverage is P2 30% and P4 25%; no pool/date reaches the 40% operational threshold. The calendar proxy hashes are retained but do not certify market-price sensors. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; TWSE FMTQIK; CBOE VIX; Nasdaq SOX/COMP; CBC NTD/USD; FRED DEXJPUS; read-only Run One Taiwan calendar | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_SOURCE_GATE_READY_FOR_GPT_REVIEW` | P3 reaches 65% on 1,942 operational dates; P4.3 uses the exact 70/30 DFII10 closure. Per-source raw/extract hashes and remaining blockers are in the local source manifest and attempt ledger. |
 
 ## Canonicalized Former Download Inputs
 

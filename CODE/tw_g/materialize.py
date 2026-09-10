@@ -19,6 +19,7 @@ from CODE.tw_g.engine import (
     rolling_pit_percentile,
 )
 from CODE.tw_g.pit import asof_decision_panel, canonical_frame_sha256, reject_forbidden_input_columns
+from CODE.tw_g.sources import build_round2_sensor_risks
 
 
 SUPPORTED_FRED_FORMULAS = {
@@ -32,6 +33,36 @@ EXPECTED_FRED_SERIES = {
     "P2.2": "BAA10Y",
     "P4.2": "DGS2",
     "P4.5": "T10Y2Y",
+}
+SOURCE_UNITS = {
+    "P3.1": "TAIEX index points",
+    "P3.2": "VIX index points",
+    "P3.4": "SOX index points",
+    "P3.5": "Nasdaq Composite index points",
+    "P3.6": "NTD per USD",
+    "P3.7": "JPY per USD",
+    "P4.3": "Percent",
+}
+ROUND2_ATTEMPT_BLOCKERS = {
+    **{
+        sensor_id: "TWSE daily route responds, but the complete survivorship-safe TWSE/TPEx membership and trading-presence chain is not closed."
+        for sensor_id in [
+            "P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.7", "P1.8", "P1.9",
+            "P1.10", "P1.11", "P1.15", "P1.16",
+        ]
+    },
+    "P2.5": "TWSE MI_MARGN daily route responds; full 2017-2025 raw acquisition was not completed in this round.",
+    "P3.8": "TWSE T86 daily route responds and FMTQIK turnover is available; full same-scope daily numerator extraction remains incomplete.",
+    "P4.1": "First-release Core CPI/Core PCE requires ALFRED vintages and exact release timestamps; current-history substitution is prohibited.",
+    "P4.8": "NFCI route exists, but historical revision/vintage availability was not certified.",
+    "P5.1": "Current monthly-revenue open data does not prove company-level historical release-time snapshots or a PIT universe.",
+    "P5.5": "MOEA export-order history is reachable, but exact release-time archive extraction and formula closure remain incomplete.",
+    "P6.1": "MOEA industrial-production history is reachable, but release-time historical extraction is incomplete.",
+    "P6.2": "Official export history route class is identified, but release-time historical extraction is incomplete.",
+    "P6.3": "MOEA retail-sales history is reachable, but release-time historical extraction is incomplete.",
+    "P6.4": "Official unemployment releases are identified, but an exact historical release-time series was not materialized.",
+    "P6.5": "Official payroll/wage releases are identified, but an exact historical release-time series was not materialized.",
+    "P7.1": "TWSE BWIBBU_d responds, but individual P/E and P/B rows do not provide the frozen market aggregate without a same-date weighting denominator.",
 }
 
 
@@ -126,15 +157,23 @@ def materialize_foundation(
     *,
     decision_dates: Sequence[str],
     fred_l1: pd.DataFrame,
+    round2_observations: pd.DataFrame | None = None,
     certification: pd.DataFrame,
     output_dir: Path,
     source_hashes: Mapping[str, str],
     source_evidence_verified: bool,
 ) -> dict[str, Path]:
     reject_forbidden_input_columns(fred_l1.columns)
+    if round2_observations is not None:
+        reject_forbidden_input_columns(round2_observations.columns)
     output_dir.mkdir(parents=True, exist_ok=True)
     dates = sorted({pd.Timestamp(date).strftime("%Y-%m-%d") for date in decision_dates})
-    risk_observations = build_fred_sensor_risks(fred_l1) if source_evidence_verified else pd.DataFrame()
+    risk_frames: list[pd.DataFrame] = []
+    if source_evidence_verified and not fred_l1.empty:
+        risk_frames.append(build_fred_sensor_risks(fred_l1))
+    if source_evidence_verified and round2_observations is not None and not round2_observations.empty:
+        risk_frames.append(build_round2_sensor_risks(round2_observations))
+    risk_observations = pd.concat(risk_frames, ignore_index=True) if risk_frames else pd.DataFrame()
     if dates and not risk_observations.empty:
         final_decision_at = pd.Timestamp(f"{dates[-1]}T09:00:00+08:00").tz_convert("UTC")
         available_at = pd.to_datetime(risk_observations["available_at"], utc=True)
@@ -302,6 +341,7 @@ def materialize_foundation(
     )
     files = {
         "daily_g_ledger": output_dir / "daily_g_ledger_2017_2025.csv",
+        "sensor_risk_observations": output_dir / "sensor_risk_observations.csv",
         "sensor_source_certification_matrix": output_dir / "sensor_source_certification_matrix.csv",
         "date_pool_coverage": output_dir / "date_pool_coverage.csv",
         "pool_state_intermediate": output_dir / "pool_state_intermediate.csv",
@@ -310,6 +350,7 @@ def materialize_foundation(
         "source_manifest": output_dir / "source_manifest.json",
     }
     _write_csv(ledger_frame, files["daily_g_ledger"])
+    _write_csv(risk_observations, files["sensor_risk_observations"])
     _write_csv(source_matrix, files["sensor_source_certification_matrix"])
     _write_csv(coverage_frame, files["date_pool_coverage"])
     _write_csv(pool_frame, files["pool_state_intermediate"])
@@ -322,6 +363,7 @@ def materialize_foundation(
         "source_hashes": dict(sorted(source_hashes.items())),
         "output_frame_sha256": {
             "daily_g_ledger_2017_2025.csv": canonical_frame_sha256(ledger_frame),
+            "sensor_risk_observations.csv": canonical_frame_sha256(risk_observations),
             "sensor_source_certification_matrix.csv": canonical_frame_sha256(source_matrix),
             "date_pool_coverage.csv": canonical_frame_sha256(coverage_frame),
             "pool_state_intermediate.csv": canonical_frame_sha256(pool_frame),
@@ -331,9 +373,45 @@ def materialize_foundation(
         "alpha_or_future_inputs": [],
         "uses_2026_outcomes": False,
         "source_evidence_verified": source_evidence_verified,
+        "materialized_sensor_lineage": _materialized_sensor_lineage(source_matrix, risk_observations),
     }
     files["source_manifest"].write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return files
+
+
+def _materialized_sensor_lineage(source_matrix: pd.DataFrame, risks: pd.DataFrame) -> list[dict[str, object]]:
+    lineage: list[dict[str, object]] = []
+    materialized = source_matrix[source_matrix["actual_status"].eq("PIT_CERTIFIED_MATERIALIZED")]
+    for _, row in materialized.sort_values("sensor_id", kind="mergesort").iterrows():
+        sensor_id = str(row["sensor_id"])
+        sensor_rows = risks[risks["sensor_id"].astype(str).eq(sensor_id)].copy()
+        lineage.append(
+            {
+                "sensor_id": sensor_id,
+                "provider_source_id": row["actual_source_id"],
+                "series_id": row["actual_series_id"],
+                "source_path_or_url": row["actual_source_path_or_url"],
+                "raw_artifact_sha256": row["input_artifact_sha256"],
+                "extract_sha256": canonical_frame_sha256(sensor_rows),
+                "schema": row["schema_contract"],
+                "units": row["units"],
+                "valid_from_available_at": row["valid_from_available_at"],
+                "valid_to_available_at": row["valid_to_available_at"],
+                "available_at_rule": "next Taiwan tradable open after observation",
+                "revision_vintage_notes": (
+                    "Public final current-history DEXJPUS extract; not a preserved decision-time vintage. "
+                    "Next-session timing is enforced and missing dates are not backfilled."
+                    if sensor_id == "P3.7"
+                    else (
+                        "Decision-time certified preserved panel."
+                        if str(row["actual_source_id"]) == "FRED_GRAPH_CSV_PUBLIC"
+                        else "Official/public final daily history; no current-value backfill across missing dates."
+                    )
+                ),
+                "formula_id": row["formula_id"],
+            }
+        )
+    return lineage
 
 
 def _source_certification_matrix(
@@ -375,31 +453,34 @@ def _source_certification_matrix(
             statuses.append("PIT_CERTIFIED_MATERIALIZED")
             starts.append(pd.Timestamp(start).isoformat())
             ends.append(pd.Timestamp(end).isoformat())
-            reasons.append("Certified FRED panel plus frozen deterministic transform.")
+            reasons.append("Accepted exact-source panel plus frozen deterministic transform.")
             actual_series_ids.append(sensor_metadata["series_id"])
             actual_source_ids.append(sensor_metadata["source_id"])
             actual_source_paths.append(sensor_metadata["source_path_or_url"])
-            artifact_hashes.append(source_hashes.get("fred_daily_l1_panel.csv"))
-            units.append("Percent")
-            formula_ids.append(SUPPORTED_FRED_FORMULAS[sensor_id])
-            schema_contracts.append("available_at,observation_date,sensor_id,series_id,value,pit_status,quality_status,vintage")
-        elif sensor_id == "P4.3":
-            statuses.append("NA_FORMULA_AMBIGUOUS")
-            starts.append(None)
-            ends.append(None)
-            reasons.append("Source exists, but the approved level-plus-V20 blend has no exact frozen coefficients.")
-            actual_series_ids.append(None)
-            actual_source_ids.append(None)
-            actual_source_paths.append(None)
-            artifact_hashes.append(None)
-            units.append(None)
-            formula_ids.append(None)
-            schema_contracts.append(None)
+            artifact_hashes.append(
+                source_hashes.get(f"sensor:{sensor_id}", source_hashes.get("fred_daily_l1_panel.csv"))
+            )
+            units.append(SOURCE_UNITS.get(sensor_id, "Percent"))
+            formula_ids.append(
+                sensor_metadata.get("formula_id") or SUPPORTED_FRED_FORMULAS.get(sensor_id)
+            )
+            schema_contracts.append(
+                "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage"
+            )
         else:
-            statuses.append("NA_SOURCE_OR_PIT_NOT_MATERIALIZED")
+            statuses.append(
+                "NA_ROUND2_ATTEMPT_BLOCKED"
+                if sensor_id in ROUND2_ATTEMPT_BLOCKERS
+                else "NA_SOURCE_OR_PIT_NOT_MATERIALIZED"
+            )
             starts.append(None)
             ends.append(None)
-            reasons.append("No accepted date-level source joined for this execution; fail closed as NA.")
+            reasons.append(
+                ROUND2_ATTEMPT_BLOCKERS.get(
+                    sensor_id,
+                    "No accepted date-level source joined for this execution; fail closed as NA.",
+                )
+            )
             actual_series_ids.append(None)
             actual_source_ids.append(None)
             actual_source_paths.append(None)
