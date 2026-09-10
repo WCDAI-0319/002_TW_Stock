@@ -2,9 +2,17 @@
 
 ## Latest Checkpoint
 
-Status: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
+Status: `JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW`
 
 ## Latest Closure
+
+- The completed Monster50 data-foundation audit repaired the compressed-time
+  corporate-action feature defect, rebuilt the fixed-rule 2017-2025 proxy
+  stream to 3,098 executable trades, and consumed `DATA/Download` into durable
+  reference-only evidence. It found 74 trade-path and 265 candidate-label
+  horizon corporate-action crossings; all crossing PnL remains
+  `PATH_CA_CONVENTION_PENDING`. See
+  `RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`.
 
 - The user-approved industry package plus residual v2 materialized 2,276 dated intervals covering all 3,766,335 protected ordinary-equity presence rows. No static/current backfill was used.
 - Historical diagnostic only: Monster50's original independent research-proxy replay produced 9,345 2018-2025 signal-level rows (1.43% average return, -2.16% median, PF 1.25). It is superseded as executable density by the corrected 3,073-trade one-active-position-per-code ledger.

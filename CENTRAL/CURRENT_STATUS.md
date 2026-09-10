@@ -1,15 +1,19 @@
 # Current Status
 
-Status: JOB_1_GPT_PREWORK_COMPLETE__EXECUTION_NOT_AUTHORIZED
+Status: JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW
 
 ## Current Phase
 
 Job 1 remains open. Monster50 and Rapid20 are independent alpha branches and must be tuned separately. Job 2 remains unauthorized. 2026 remains sealed.
 
-GPT has completed the feasible architecture/semantic prework for the next execution phase. The full contract is:
-`RESULTS/JOB_1_GPT_PREWORK_ARCHITECTURE_20260910.md`
+The completed Monster50 data-foundation audit is:
+`RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md`.
 
-`CENTRAL/CODEX_INPUT.md` and `CENTRAL/CODEX_JOB_STATE.md` must remain IDLE until the user separately authorizes the next execution task.
+The fixed-rule feature correction rebuilt the research-proxy baseline to 3,098
+executable trades and documented 74 holding-path corporate-action crossings.
+All-trade results remain `PATH_CA_CONVENTION_PENDING`; the next gate is GPT/user
+review of a certified adjusted-price/cash-distribution convention or an explicit
+path-clean-only research scope. No follow-on work is authorized.
 
 ## Monster50 current baseline — PRE_CA_SAFE provisional evidence
 

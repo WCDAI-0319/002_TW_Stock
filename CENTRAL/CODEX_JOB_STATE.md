@@ -1,15 +1,15 @@
-status: READY
+status: COMPLETED
 task_id: JOB1-M50-DATA-FOUNDATION-AUDIT-20260910-15
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: fba5e7a54646c12d4e8807c9b616b1d0c7b3a1aa
+input_hash_or_blob: dad834df43ccf876eece6c74a1dea5c9fc5636b9
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW`
 
-Active task: Monster50 Data Foundation Audit only.
+Completed task: Monster50 Data Foundation Audit only.
 
 Required order:
 1. consume/canonicalize all current DATA/Download ingress and verify Download empty;
@@ -35,3 +35,9 @@ Required report:
 End exactly one:
 - `JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW`
 - `JOB_1_M50_DATA_FOUNDATION_BLOCKED`
+
+Final state: `JOB_1_M50_DATA_FOUNDATION_READY_FOR_GPT_REVIEW`.
+`RESULTS/JOB_1_M50_DATA_FOUNDATION_AUDIT_20260910.md` records the corrected
+3,098-trade research-proxy stream, 74 holding-path corporate-action crossings,
+265 candidate-label horizon crossings, and the unresolved certified
+holding-path price/return convention. No follow-on task was started.
