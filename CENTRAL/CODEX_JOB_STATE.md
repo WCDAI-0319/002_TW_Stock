@@ -1,20 +1,22 @@
-status: COMPLETE
-task_id: JOB1-TWG-ALL-POOLS-FINAL-SOURCE-CLOSURE-20260910-21
+status: READY
+task_id: JOB1-TWG-FALSE-FINAL-NA-CORRECTION-20260911-22
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 750c587f5a487b17f3d1879f5e6107e8f1a50842
+input_hash_or_blob: 40df28b5195a65711f920aefdc57f474046b41fb
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `COMPLETE`
+Status: `READY`
 
-Completed task: final one-pass P1-P7 TW-G source closure/materialization.
+Active task: correct false TW-G final-NAs and finish verified official historical materialization paths.
 
-Phase 0: completed. The consolidated Download handoff is archived and `DATA/Download/` is empty.
+Phase 0: consume the single consolidated Download handoff, archive ingress, verify Download empty, then execute.
 
-Final: 12 materialized sensors; 32 public/PIT final NAs; 25 formula/denominator final NAs. P3 has 1,942 operational dates; P2 has 333. Formal states Green 890 / Yellow 804 / Orange 248 / Red 0 / NA 252.
+Key correction targets: index-only P1.1-P1.5/P1.16; P2.5; P3.3/P3.8; P4.1/P4.4a/P4.6/P4.7/P4.8; P5.5; P6.1-P6.5; P7.9. Exact source/formula/dependency rules are in the handoff.
 
-Completion result: public/official feasible sources were exhausted, every unresolved sensor is final-NA, and the 2,194-date ledger was regenerated. STOP for GPT freeze review.
+Baseline remains the prior 2,194-date ledger: P1/P5/P6/P7 0 operational, P2 333, P3 1,942, P4 0; Green 890 / Yellow 804 / Orange 248 / Red 0 / NA 252.
 
-Boundaries: no G tuning/redesign, D23/Select, Rapid20, Job2, or 2026 outcomes.
+Completion target: materially correct false source-unavailable classifications, materialize all feasible verified routes, preserve fail-closed genuine formula/dependency gaps, replay deterministically, test + Rule Audit, then STOP for GPT freeze review.
+
+Boundaries: no G tuning/redesign, Monster50 tuning, Rapid20, Job2, or 2026 outcomes.
