@@ -6,25 +6,49 @@ Status: `JOB_1_READY_FOR_USER_DECISION`
 
 | Lane | Completed evidence | Overall result | Formal status | Recommendation |
 | --- | --- | --- | --- | --- |
-| Monster50 primary/core | Fresh `M50-R2-D31STYLE-V1` stream; dated intervals; 60-session event quarantine; next-open D44/D42 ledger | 9,345 2018-2025 trades; 1.43% average; -2.16% median; PF 1.25; +10/+20/+30/+50 capture 20.77%/13.62%/7.75%/3.05% | `PIT_PROXY_RESEARCH_ONLY` | Keep as primary research candidate; do not formal-freeze. |
+| Monster50 primary/core | Fresh `M50-R2-D31STYLE-V1` stream; dated intervals; 60-session event quarantine; next-open D44/D42 replay; active-position suppression audit | **3,073 executable non-overlapping 2018-2025 trades**; 1.51% average; -2.08% median; PF 1.27; +10/+20/+30/+50 capture 20.31%/13.67%/8.23%/3.12% | `PIT_PROXY_RESEARCH_ONLY` | Keep as primary research candidate; do not formal-freeze. |
 | Rapid20 challenger | Existing outcome-safe prior-year D32-style stream; same quarantined proxy source; D46 Max replay | 9,599 2018-2025 trades; 0.97% average; -3.00% median; PF 1.13; 5/8 positive years | `PIT_PROXY_RESEARCH_ONLY` | Retain separately as challenger; do not merge or replace Monster50. |
 
-## Monster50 Yearly Proxy Results
+## Monster50 Position-Semantic Correction
+
+The original 9,345-row `independent_trade_ledger_2017_2025.csv` is retained as a signal-level diagnostic replay, not executable portfolio trade count. Its replay treated each executable signal independently and therefore allowed the same code to open overlapping simulated trades.
+
+The corrected execution semantics are `ONE_ACTIVE_POSITION_PER_CODE`: while a code has an active position, additional Monster50 triggers are retained as signals but do not open another position. A signal on the position's exit date is eligible for next-open re-entry because the prior exit executes at that date's open.
+
+The complete trigger stream contains **9,410 signals**:
+
+- `EXECUTED_ENTRY`: 3,073
+- `SUPPRESSED_ACTIVE_POSITION`: 6,282
+- `INSUFFICIENT_EXIT_HORIZON`: 55
+
+Thus 6,282 overlapping triggers were removed from executable trade counting. Relative to the old independent-trade count, the active-position suppression rate is **67.22%**. These suppressed triggers are not discarded: `trigger_signal_ledger_2017_2025.csv` records their signal date, code, entry tier, active entry/exit dates, and ordinal `suppressed_trigger_index` for future scale-in/scale-out and signal-persistence research.
+
+Canonical corrected artifacts:
+
+- `DATA/derived/monster50_job1/research_proxy_replay_20260910/active_suppressed_trade_ledger_2017_2025.csv`
+- `DATA/derived/monster50_job1/research_proxy_replay_20260910/trigger_signal_ledger_2017_2025.csv`
+- `DATA/derived/monster50_job1/research_proxy_replay_20260910/active_suppression_metrics.json`
+
+The old independent ledger remains intentionally preserved for reproducibility and must not be used as portfolio trade density.
+
+## Monster50 Corrected Yearly Proxy Results
 
 | Year | Trades | Average return | Median return | Positive rate |
 | --- | ---: | ---: | ---: | ---: |
-| 2018 | 905 | 0.61% | -1.94% | 41.10% |
-| 2019 | 1,210 | 0.36% | -1.42% | 41.49% |
-| 2020 | 1,221 | 4.29% | -1.32% | 45.45% |
-| 2021 | 1,220 | 2.79% | -2.23% | 43.93% |
-| 2022 | 1,230 | -1.26% | -3.27% | 36.50% |
-| 2023 | 1,194 | 1.68% | -2.03% | 42.29% |
-| 2024 | 1,210 | 2.25% | -1.82% | 44.55% |
-| 2025 | 1,155 | 0.52% | -3.51% | 39.65% |
+| 2018 | 298 | -0.21% | -3.89% | 39.93% |
+| 2019 | 391 | 0.33% | -1.78% | 39.13% |
+| 2020 | 437 | 4.56% | -0.84% | 46.22% |
+| 2021 | 380 | 1.48% | -3.62% | 41.58% |
+| 2022 | 406 | -0.76% | -3.48% | 35.22% |
+| 2023 | 384 | 1.77% | -1.87% | 42.45% |
+| 2024 | 411 | 2.31% | -1.30% | 45.01% |
+| 2025 | 366 | 1.91% | -2.35% | 43.44% |
 
-Maximum same-day candidates were 5 and maximum per-code trade count was 48. There are no 2026 rows and no duplicate `(signal_date, code)` trades. The ledger contains 41 incomplete D42 horizons; they are retained and labeled rather than silently discarded.
+The correction changes density far more than edge quality: average return rises from the old independent 1.43% to 1.51%, median improves from -2.16% to -2.08%, and PF rises from 1.25 to 1.27. The central issue was therefore duplicated position counting, not disappearance of the observed research edge.
 
-The 1%/5%/95%/99% return percentiles are -31.30%/-20.69%/+38.73%/+66.02%. Removing both 1% tails leaves a 1.08% average return; excluding the 41 incomplete horizons leaves 1.34% across 9,304 trades. The top code (`1475`) contributes 1.06% of aggregate positive return, so the result is not dependent on one code. Reproducible values are in `DATA/derived/monster50_job1/research_proxy_replay_20260910/robustness.json`.
+## Trigger-Ledger Boundary
+
+Repeated triggers are retained only as research observations at this stage. They do **not** yet authorize adding, reducing, pyramiding, resetting exits, or changing position size. Any future use must be tested as a separate stateful sizing/management module using decision-time information only. Recommended interaction dimensions include trigger ordinal × entry tier × current unrealized PnL × holding age; do not promote a single trigger-count rule without cross-analysis.
 
 ## Formal Boundary
 
@@ -34,4 +58,4 @@ No aggregate performance metric selected thresholds or exits. The candidate prot
 
 ## User Decision
 
-Job 1 is complete at its user gate. The available evidence supports retaining Monster50 as the primary research candidate and Rapid20 as a separate challenger while formal certification remains pending. Job 2 is not authorized.
+Job 1 remains at its user gate. The corrected position-semantic evidence supports retaining Monster50 as the primary research candidate and Rapid20 as a separate challenger while formal certification remains pending. Job 2 is not authorized.
