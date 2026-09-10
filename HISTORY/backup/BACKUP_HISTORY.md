@@ -1,5 +1,7 @@
 # Backup History
 
+- `2026-09-10T14-45-00+08-00-job1-gpt-handoff-upload`: pre-change snapshot for the GPT TW-G ingress handoff status reconciliation at `HISTORY/backup/2026-09-10T14-45-00+08-00-job1-gpt-handoff-upload/`.
+
 - `2026-09-10T14-20-00+08-00-job1-run1-forensic-comparison`: pre-change snapshot for Run One forensic comparison conclusion and Job 1 governance reconciliation.
 
 - `2026-09-10T13-30-00+08-00-job1-performance-tuning`: pre-change snapshot for Job 1 performance-tuning execution, conclusion, and governance reconciliation.

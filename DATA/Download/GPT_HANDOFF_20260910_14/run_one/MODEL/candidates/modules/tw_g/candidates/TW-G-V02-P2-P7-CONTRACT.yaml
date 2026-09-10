@@ -1,0 +1,28 @@
+candidate_id: TW-G-V02-P2-P7-CONTRACT
+module: tw_g
+version: 2026-09-06-registry-migration
+candidate_role: PRESERVED_ALTERNATIVE
+maturity_state: FORMULA_COMPLETE
+canonical_model: false
+official_performance_claim: false
+uses_2026_data: false
+parameter_status: CURRENT_CANDIDATE
+rules_or_formula_status: FORMULA_COMPLETE
+rules_or_formula: "Formula-design closure only; no full implementation, backtest, or Canonical promotion."
+inputs_data_contract: "Use only evidence and source/data contracts cited in DATA/DATA_PIT_CERTIFICATION_FINAL.md; do not infer missing parameters."
+timing_pit_available_at_contract: "Use source-provider, available-at, PIT, vintage, and hash proof; unresolved sensors emit NA/fail closed."
+missing_data_policy: "fail_closed_or_historical_only_until_source_proof_exists"
+implementation_paths: []
+test_paths: []
+evidence_paths:
+  - DATA/TW_G_V02_P2_P7_CONTRACT.md
+  - DATA/DATA_PIT_CERTIFICATION_FINAL.md
+validation_paths: 
+  - MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
+strengths: "Preserved because current repo evidence gives a named decision, implementation, comparison, or governance role."
+weaknesses: "Not Canonical; release-grade forward/live promotion remains blocked unless separately approved and validated."
+known_failure_modes_or_weak_years: "Fails closed when P1-P7 source/PIT proof is absent."
+unresolved_fields: "UNRESOLVED fields are limited to cited gap_class and evidence notes."
+superseded_rejected_deferred_context: "Formula-design closure only; no full implementation, backtest, or Canonical promotion."
+comparison_references: 
+  - MODEL/candidates/comparisons/tw_g_candidate_lineage.yaml
