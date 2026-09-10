@@ -1,241 +1,162 @@
-status: COMPLETED
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-PERFORMANCE-TUNE-AND-AUTONOMOUS-RESEARCH-20260910-09
+task_id: JOB1-RUN1-FORENSIC-PERFORMANCE-COMPARISON-20260910-10
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
-## Job 1 — performance tune, winner capture, loser pruning, then bounded autonomous research
+## Job 1 — Run One forensic performance comparison before further tuning
 
-### Current authoritative baseline
-Use the one-active-position-per-code Monster50 semantics now merged to main.
+### Purpose
+Pause additional Job 1 tuning. Read the Run One evidence root at:
 
-Monster50 current research baseline:
+`C:\Users\User\Desktop\OPEN_AI\飆股`
+
+Run One is STRICTLY READ ONLY.
+
+The user remembers that prior Run One Monster50-style research produced materially higher per-trade returns than the current Run Two baseline/finalists. Verify this from evidence rather than memory and explain the exact semantic/data/model differences.
+
+### Current Run Two authoritative comparison baseline
+One-active-position-per-code semantics are authoritative for executable trade density.
+
+Current Monster50 research proxy:
 - trigger signals: 9,410
 - executable non-overlapping trades: 3,073
 - suppressed active-position triggers: 6,282
-- average realized return/trade: ~+1.51%
+- baseline mean realized return/trade: ~+1.51%
 - median: ~-2.08%
 - win rate: ~41.72%
-- Profit Factor: ~1.27
-- +10/+20/+30/+50 realized-return shares: ~20.31% / 13.67% / 8.23% / 3.12%
-- negative-average years under current baseline: 2018 and 2022
+- PF: ~1.27
+- positive years: 6/8
 
-The full trigger ledger must remain preserved for future Job 2 add/reduce-position research. Job 1 must NOT convert repeated triggers into adds/reductions.
+Current tuning finalists:
+- `RET60_Q20`: 2,585 trades; mean ~+1.97%; win ~42.71%; PF ~1.36; 7/8 positive years; retains ~81.67% of baseline >=+20 opportunities and ~75% of >=+50 opportunities.
+- `RET60_Q40`: 2,046 trades; mean ~+2.50%; win ~43.60%; PF ~1.46; 6/8 positive years; retains only ~59.29% of >=+20 and ~53.13% of >=+50 opportunities.
 
-Rapid20 remains a separate independent lane. Do not merge, replace, or use it as a substitute for Monster50. This task primarily tunes Monster50, but final reporting should retain Rapid20 as a separate comparison lane where existing comparable metrics are available.
+Current conclusion package:
+`RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md`
 
-### Objective
-Improve Job 1 stock-selection and trade-management quality before Job 2.
+Current analysis context is in:
+`CENTRAL/DISCUSSION_BRIEF.md`
 
-Primary goals, jointly optimized rather than one metric at a time:
-1. capture more of the upside already present in selected winners;
-2. identify decision-time features shared by strong winners / large-upside trades;
-3. identify early decision-time/path features shared by losers and exit bad trades earlier where robust;
-4. improve win rate, mean net return/trade and Profit Factor without destroying +20%/+50% winner capture or collapsing trade density;
-5. after the above structured work, allow bounded autonomous idea generation for additional Select/Entry/Profit/Exit improvements;
-6. preserve strong-year performance while separately diagnosing weak years; do NOT use known weak-year labels as a fitting input or hide weak years with hindsight regime filters.
+### Main question
+Find the best available Run One evidence answering:
 
-### Hard boundaries
-- 2017-2025 research/development only; 2026 outcomes remain sealed.
-- No Job 2 allocation, sizing, compounding, add/reduce-position logic, portfolio capacity, G/TW-G/Crash/Recovery overlays.
-- Crash/regime may be discussed only as a later hypothesis for weak-year handling; it must not be used to retrospectively exclude 2018/2022 or other weak years in this Job.
-- Keep all 9,410 trigger signals. Suppressed active-position triggers are evidence for Job 2, not executable Job 1 trades.
-- Use 3,073 one-active-position-per-code trades as the executable Monster50 baseline unless a discovered implementation defect requires a clearly documented correction.
-- No year-specific exceptions.
-- No outcome leakage into decision-time features.
-- Do not optimize against exact-point maxima. Require neighborhood/stability evidence.
+> What was the actual per-trade performance of the comparable Monster50 / D31-D36 / D47 / D50 / later Monster50 candidates in Run One, and why does it differ from Run Two's ~1.5-2.5% mean realized return/trade?
 
-## Work structure
-This is one coordinated Job. Logical analysis can be split into three research workstreams plus one coordinator, but avoid concurrent edits to the same files. Coordinator owns final integration and candidate selection.
+Do not assume the metrics are directly comparable. Reconstruct the reporting semantics first.
 
-### Workstream A — Profit / Exit efficiency
-For every executable Monster50 trade compute path-level diagnostics where source data permits:
-- MFE from entry until actual exit
-- MAE from entry until actual exit
-- realized return
-- upside capture efficiency; define carefully for positive MFE, e.g. realized_return / MFE
-- peak-to-exit giveback = MFE - realized_return
-- time to MFE
-- MFE at D2/D3/D5/D10/D20 where horizon permits
-- realized-return versus MFE buckets
-- exit reason × MFE × realized-return matrix
+## Required forensic sweep
+Search Run One broadly, including HISTORY/legacy reports, model result tables, accepted/rejected candidate tables, trade ledgers, notebooks/scripts, archived discussions, D21b-D36, D47/D50, D69/D72 and any final Monster50 comparison packages.
 
-Answer:
-- Are selected winners actually good opportunities but current exits give back too much?
-- Which exit types leave the most unrealized upside?
-- Can robust alternative exit logic raise realized/MFE capture without sacrificing tail winners?
+Prioritize artifacts containing terms/fields such as:
+- Monster50
+- D31 / D32 / D36 / D47 / D50
+- average return / mean return / trade return / Profit_Sum / PF / win rate
+- MFE / MAE / first50 / first20 / hit rate
+- accepted trades / candidate trades / all trades
+- entry / exit / holding days
+- yearly performance
+- 0050 comparison
 
-Test alternative Profit/Exit ideas only if they use information available at that point in time. Include parameter neighborhoods and yearly stability.
-
-### Workstream B — Winner vs loser feature / interaction analysis
-Create outcome groups for diagnostics only, never as signal inputs:
-- losers (<0)
-- small winners 0 to +10%
-- +10% to +20%
-- +20% to +30%
-- +30% to +50%
-- >=+50%
-
-Using only entry/signal-time features already available or newly derived from PIT-safe historical data, compare distributions and interactions across:
-- entry tier: STRONG_CORE / STRONG_BROAD / WEAK_CORE / WEAK_BROAD
-- current candidate rank / ret20 rank
-- industry_rs20
-- stock_vs_ind20
-- vol20
-- ret60
-- vol5_20
-- ret20
-- relevant price/volume/trend/relative-strength features that can be computed PIT-safely
-- industry and market-relative context where already available
-
-Required interaction analysis:
-`Outcome bucket × Entry tier × Rank bucket × Feature bucket × Year`
-
-Also evaluate:
-- Top1 / Top2 / Top3 / Top5 daily candidate quality
-- each entry tier standalone and combinations of tiers
-- whether any current lane is clearly negative or dilutive
-- whether any feature direction in the current D31 reconstruction appears counterintuitive or incorrectly inherited; do not silently flip a sign—show evidence and compare both directions only as research candidates
-
-Goal: identify robust filters/rankers that remove low-quality entries while preserving large winners.
-
-### Workstream C — Early loser detection / failure exits
-For trades that eventually lose, examine the path after entry at D1/D2/D3/D5/D10 and compare with eventual +20% and +50% winners.
-
-Candidate diagnostics should include, where PIT-safe and source-supported:
-- cumulative return
-- drawdown from entry
-- drawdown velocity / acceleration
-- distance from post-entry peak
-- relative strength deterioration
-- volume expansion/decay
-- trend/MA break behavior
-- gap/disorder behavior
-- inability to make new highs
-- proof/MFE progression
-
-Search for early failure states that separate losers from future big winners.
-
-Any proposed early-exit rule must report:
-- how many losing trades exit earlier
-- average loser improvement
-- winners prematurely exited
-- +20/+50 capture retention
-- mean/median return
+### For every relevant Run One result found, capture
+- exact artifact path
+- model/version/candidate name
+- date/range evaluated
+- number of trades
+- whether rows are signals, candidate entries, accepted entries, executable non-overlapping positions, or portfolio transactions
+- mean return/trade
+- median if available
 - win rate
-- PF
-- yearly impact
-- parameter-neighborhood robustness
+- PF if available
+- average winner / loser if available
+- holding period / exit rule
+- whether result uses realized exit return, MFE, forward-high label, first-hit outcome, terminal return, NAV contribution, or another definition
+- whether same-code overlapping entries were permitted
+- whether position sizing/compounding/G/Crash affected the number
+- whether the result was full-universe or only accepted/winner-filtered
+- PIT/leakage status where known
 
-Avoid rules that improve PF only by cutting away future large winners.
+## Required semantic discrepancy analysis
+Explicitly test these hypotheses; do not merely list them:
 
-## Weak-year decomposition
-Before tuning conclusions, explicitly separate yearly results.
+1. **MFE vs realized return**
+   - Was the remembered high Run One return actually MFE / future-high / first50 potential rather than realized exit return?
 
-At minimum analyze 2018 and 2022 versus stronger years, but do NOT assume the year label itself is causal.
+2. **Accepted-path / winner-only selection**
+   - Were Run One tables conditioned on accepted candidates, successful cases, labels, or hindsight-selected pools?
 
-For each weak year report whether underperformance comes mainly from:
-- worse Select quality
-- worse Entry conversion/quality
-- lower MFE opportunity set
-- higher loser frequency
-- deeper/faster failure paths
-- worse exit giveback
-- particular tier/industry/rank concentration
-- broad market/regime context
+3. **Trade overlap semantics**
+   - Did Run One suppress same-code active positions, permit overlapping hypothetical entries, or count only first entries?
 
-The goal is to preserve alpha in good years and identify whether weak-year losses appear plausibly addressable later by TW-G/Crash/regime overlays. Do not apply such overlays in this Job.
+4. **Different Select/Entry universe**
+   - Did Run One use D23/D30 outcome-selected pools, different thresholds, industry definitions, or candidate caps that greatly reduced trade count but concentrated winners?
 
-## Structured tuning stage
-After A/B/C diagnostics, tune only evidence-supported dimensions.
+5. **Exit semantics**
+   - Compare the exact Run One profit/exit path against current Run Two D44/D42 replay. Determine whether Run One held winners substantially longer, exited losers differently, or used a +50/first-hit style diagnostic.
 
-Evaluate a Pareto frontier rather than one scalar optimum. Every serious candidate should include:
-- executable trade count
-- trades/year distribution
-- mean net return/trade
-- median net return/trade
-- win rate
-- Profit Factor
-- average winner / average loser / payoff ratio
-- +10/+20/+30/+50 realized-return shares
-- retention of baseline >=+20 and >=+50 opportunities when meaningfully traceable
-- yearly expectancy 2018-2025
-- positive-year count
-- worst-year expectancy
-- concentration / top-winner dependence
-- leave-one-year-out or equivalent year-exclusion sensitivity
+6. **Price convention**
+   - Check adjusted vs unadjusted price handling, dividends, splits, corporate actions, next-open vs close execution.
 
-Preferred direction:
-- lower low-quality trade density
-- higher win rate
-- materially higher mean return/trade and PF
-- preserve most high-upside capture
+7. **Portfolio/NAV metric confusion**
+   - Determine whether a high Run One number was annual portfolio return / Profit_Sum rather than average trade return.
 
-Do NOT impose an arbitrary win-rate target such as 60% if evidence does not support it.
+8. **Period / cohort differences**
+   - Identify whether Run One metric covers only favorable years, only Monster50 hits, a narrower period, or a specific tier.
 
-## Bounded autonomous research stage
-Only after structured A/B/C tuning is completed, Codex may autonomously propose and test additional Job 1 ideas.
+## Fair comparison requirement
+Construct at least one apples-to-apples bridge table:
 
-Allowed autonomous idea classes:
-- new PIT-safe ranking features
-- new interactions among existing PIT-safe features
-- alternate candidate cap/rank selection
-- robust tier gating
-- confirmation logic at Entry
-- adaptive but PIT-safe Profit/Exit logic based on price/volume/trend/failure state
-- alternative outcome-safe reconstructions inspired by Run One evidence but not copied from outcome-selected accepted paths
+| Metric/semantic | Run One comparable candidate | Run Two Baseline | RET60_Q20 | RET60_Q40 | Comparable? Why/why not |
 
-Not allowed:
-- Job 2 position sizing/add/reduce logic
-- Crash/TW-G regime gating
-- 2026 exposure
-- year-specific rules
-- unlimited brute-force exact-point search
+If the original Run One ledger can be safely re-evaluated under one-active-position-per-code semantics WITHOUT modifying Run One and WITHOUT using 2026, create a derived read-only comparison in Run Two only. Do not mutate or overwrite Run One.
 
-Use progressive funnel:
-Stage A cheap screen -> Stage B yearly/interactions/stability -> Stage C leave-one-year-out / parameter-neighborhood / robustness.
+If exact re-evaluation is impossible, say precisely which source fields/artifacts are missing.
 
-Keep at most 3 serious finalists per lane after pruning dominated candidates.
+## What to bring back into Job 1
+The purpose is not historical documentation only. Extract actionable Run One ideas that may legitimately improve current Job 1, separating them into:
 
-## Final deliverables
-Create a decision-grade Job 1 tune package in canonical RESULTS/MODEL/DATA derived locations, not Download.
+- `SAFE_TO_RETEST`: PIT-safe concepts/rules/features that can be recreated in Run Two without outcome leakage.
+- `DIAGNOSTIC_ONLY`: useful explanation but outcome-selected / post-hoc / not deployable.
+- `REJECT`: invalid, contaminated, or semantically misleading.
 
-At minimum deliver:
-1. baseline vs tuned Monster50 summary table
-2. yearly 2018-2025 table
-3. Entry-tier performance table
-4. Top1/2/3/5 rank-quality table
-5. MFE/MAE/upside-capture/peak-giveback table
-6. winner-vs-loser feature/interactions summary
-7. early-exit candidate comparison
-8. weak-year decomposition for 2018/2022 and comparison to strong years
-9. autonomous research candidates and why they passed/failed
-10. final Pareto table with baseline + up to 3 meaningful finalists
-11. recommendation: which Monster50 candidate(s) to retain for continued Job 1 research/freeze consideration
-12. Rapid20 shown separately, not merged, using existing comparable evidence
+For every `SAFE_TO_RETEST` item state:
+- Run One source path
+- exact idea/rule
+- why it might explain higher return/trade
+- required Run Two inputs
+- whether it targets Select, Entry, Profit, or Exit
+- what metric should improve if the hypothesis is true
 
-Preserve:
-- `trigger_signal_ledger_2017_2025.csv`
-- `active_suppressed_trade_ledger_2017_2025.csv`
-- old independent trade ledger as diagnostic historical evidence
+Do NOT actually launch another broad tuning search in this task. This task is forensic evidence recovery and comparison first.
 
-If a new tuned executable ledger is produced, give it a new explicit versioned path and never overwrite the baseline silently.
+## Weak-year handling boundary
+2018/2022 may be compared diagnostically, but do not apply Crash/TW-G/regime filters here. The user intends weak market years to be handled later by Job 2 / Crash if decision-time evidence supports it. Job 1 should first preserve alpha in good years.
 
-### Success standard
-Do not stop merely because a candidate beats baseline on one aggregate metric.
+## Hard boundaries
+- Run One root is READ ONLY.
+- Do not use 2026 outcomes.
+- Do not start Job 2.
+- Do not add/reduce positions from repeated triggers; those signals remain preserved for Job 2.
+- Do not silently promote any historical Run One outcome-selected rule into the current model.
+- Do not overwrite current Run Two baseline/finalists.
 
-A candidate is meaningful only if the evidence shows a robust tradeoff across return/trade, win rate, PF, high-upside retention, yearly stability and density.
+## Deliverables
+Create:
+1. `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`
+2. a canonical machine-readable comparison table under `DATA/derived/monster50_job1/` if useful
+3. update `CENTRAL/CURRENT_STATUS.md` with the forensic conclusion only; do not change Job 1 finalist status unless evidence proves an implementation defect.
 
-End with exactly one state:
-- `JOB_1_TUNING_READY_FOR_USER_DECISION`
-- `JOB_1_TUNING_BLOCKED`
+The report must end with:
+- the best verified Run One per-trade number(s)
+- whether they are actually apples-to-apples with Run Two
+- the top reasons for the difference
+- up to 5 `SAFE_TO_RETEST` ideas ranked by expected value
+- a recommendation for the next Job 1 experiment, but do not execute it.
 
-Do not authorize or start Job 2.
+End state exactly one of:
+- `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
+- `JOB_1_RUN1_FORENSIC_BLOCKED`
 
-## Completion
-
-Final state: `JOB_1_TUNING_READY_FOR_USER_DECISION`.
-
-The completed package is `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md`. It retains `RET60_Q20` and `RET60_Q40` as non-frozen selection finalists and retains `EARLY_D5_MFE5_DD10` only as a defensive exit comparison. Job 2 is not authorized.
+Do not start Job 2.
