@@ -1,6 +1,8 @@
 # Job 1 Monster50 Final Closure
 
-Status: `MONSTER50_SOURCE_BLOCKED__USER_DECISION_REQUIRED`
+Status: `SUPERSEDED_BY_JOB_1_FINAL_CONCLUSION_PACKAGE_20260910`
+
+Superseded checkpoint. Residual v2 subsequently removed the industry coverage gap, and the fresh research-proxy replay is recorded in `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260910.md`.
 
 The approved reconstruction package produced 2,149 dated intervals at `DATA/derived/monster50_job1/industry_intervals_2017_2025.csv` (SHA256 `8d19b01ff2cb7733d672829d43176a76dc1da1db8c1479d11f1180db9f9fd7ce`).
 

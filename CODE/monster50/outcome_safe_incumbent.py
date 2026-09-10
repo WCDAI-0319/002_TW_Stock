@@ -14,6 +14,8 @@ REQUIRED_COLUMNS = {
 }
 DEFAULT_PROTOCOL = {
     "min_history_rows": 252,
+    "min_history_sessions": 252,
+    "max_candidates_per_day": 5,
     "strong_core_industry_rs20_quantile": 0.50,
     "strong_core_vol20_quantile": 0.50,
     "strong_broad_industry_rs20_quantile": 0.50,
@@ -35,64 +37,67 @@ def generate_d31_style_candidates(snapshot: pd.DataFrame, protocol: dict[str, ob
     config = _validate_protocol(protocol)
     rows = snapshot.copy()
     rows["date"] = pd.to_datetime(rows["date"], errors="raise")
-    records: list[dict[str, object]] = []
-    for date, current in rows.groupby("date", sort=True):
-        history = rows.loc[rows["date"].lt(date)]
-        if len(history) < config["min_history_rows"]:
-            continue
-        thresholds = _thresholds(history, config)
-        records.extend(_select(current, thresholds, config))
-    selected = pd.DataFrame(records)
+    rows = rows.sort_values(["date", "code"], ignore_index=True)
+    rows = _attach_strictly_prior_thresholds(rows, config)
+    selected = _select(rows, config)
     if selected.empty:
         return _empty_output()
     selected["_tier_rank"] = selected["entry_tier"].map({"STRONG_CORE": 0, "STRONG_BROAD": 1, "WEAK_CORE": 2, "WEAK_BROAD": 3})
     return (
         selected.sort_values(["date", "code", "_tier_rank"])
         .drop_duplicates(["date", "code"], keep="first")
-        .drop(columns=["_tier_rank"])
+        .sort_values(["date", "_candidate_rank_ret20", "code"], ascending=[True, False, True])
+        .groupby("date", sort=False, group_keys=False)
+        .head(int(config["max_candidates_per_day"]))
+        .drop(columns=["_tier_rank", "_candidate_rank_ret20"])
         .reset_index(drop=True)
     )
 
 
-def _thresholds(history: pd.DataFrame, config: dict[str, float | int]) -> dict[str, float]:
-    return {
-        key: float(history[feature].quantile(float(config[key])))
-        for key, feature in {
-            "strong_core_industry_rs20_quantile": "industry_rs20",
-            "strong_core_vol20_quantile": "vol20",
-            "strong_broad_industry_rs20_quantile": "industry_rs20",
-            "strong_broad_vol5_20_quantile": "vol5_20",
-            "weak_core_stock_vs_ind20_quantile": "stock_vs_ind20",
-            "weak_core_ret60_quantile": "ret60",
-            "weak_broad_industry_rs20_quantile": "industry_rs20",
-            "weak_broad_ret20_quantile": "ret20",
-        }.items()
-    }
+def _attach_strictly_prior_thresholds(rows: pd.DataFrame, config: dict[str, float | int]) -> pd.DataFrame:
+    """Attach one threshold per date using only rows ending before that date."""
+    result = rows.copy()
+    first_on_date = ~result["date"].duplicated()
+    prior_count = pd.Series(range(len(result)), index=result.index).where(first_on_date).ffill().fillna(0)
+    result["_history_rows"] = prior_count.astype(int)
+    result["_history_sessions"] = pd.factorize(result["date"])[0]
+    for key, feature in {
+        "strong_core_industry_rs20_quantile": "industry_rs20",
+        "strong_core_vol20_quantile": "vol20",
+        "strong_broad_industry_rs20_quantile": "industry_rs20",
+        "strong_broad_vol5_20_quantile": "vol5_20",
+        "weak_core_stock_vs_ind20_quantile": "stock_vs_ind20",
+        "weak_core_ret60_quantile": "ret60",
+        "weak_broad_industry_rs20_quantile": "industry_rs20",
+        "weak_broad_ret20_quantile": "ret20",
+    }.items():
+        expanding = result[feature].expanding(min_periods=1).quantile(float(config[key])).shift(1)
+        result[f"_threshold_{key}"] = expanding.where(first_on_date).ffill()
+    return result
 
 
-def _select(rows: pd.DataFrame, thresholds: dict[str, float], config: dict[str, float | int]) -> list[dict[str, object]]:
+def _select(rows: pd.DataFrame, config: dict[str, float | int]) -> pd.DataFrame:
     conditions = {
-        "STRONG_CORE": rows["industry_rs20"].le(thresholds["strong_core_industry_rs20_quantile"]) & rows["vol20"].le(thresholds["strong_core_vol20_quantile"]),
-        "STRONG_BROAD": rows["industry_rs20"].le(thresholds["strong_broad_industry_rs20_quantile"]) & rows["vol5_20"].ge(thresholds["strong_broad_vol5_20_quantile"]),
-        "WEAK_CORE": rows["stock_vs_ind20"].le(thresholds["weak_core_stock_vs_ind20_quantile"]) & rows["ret60"].le(thresholds["weak_core_ret60_quantile"]),
-        "WEAK_BROAD": rows["industry_rs20"].ge(thresholds["weak_broad_industry_rs20_quantile"]) & rows["ret20"].le(thresholds["weak_broad_ret20_quantile"]),
+        "STRONG_CORE": rows["industry_rs20"].le(rows["_threshold_strong_core_industry_rs20_quantile"]) & rows["vol20"].le(rows["_threshold_strong_core_vol20_quantile"]),
+        "STRONG_BROAD": rows["industry_rs20"].le(rows["_threshold_strong_broad_industry_rs20_quantile"]) & rows["vol5_20"].ge(rows["_threshold_strong_broad_vol5_20_quantile"]),
+        "WEAK_CORE": rows["stock_vs_ind20"].le(rows["_threshold_weak_core_stock_vs_ind20_quantile"]) & rows["ret60"].le(rows["_threshold_weak_core_ret60_quantile"]),
+        "WEAK_BROAD": rows["industry_rs20"].ge(rows["_threshold_weak_broad_industry_rs20_quantile"]) & rows["ret20"].le(rows["_threshold_weak_broad_ret20_quantile"]),
     }
     rule_sha256 = _protocol_sha256(config)
-    output: list[dict[str, object]] = []
+    eligible = rows["_history_rows"].ge(int(config["min_history_rows"])) & rows["_history_sessions"].ge(int(config["min_history_sessions"]))
+    fields = ["date", "code", "ret20"]
+    output = []
     for tier, mask in conditions.items():
-        for _, row in rows.loc[mask].iterrows():
-            output.append(
-                {
-                    "date": row["date"],
-                    "code": str(row["code"]).zfill(4),
-                    "rule_id": RULE_ID,
-                    "entry_tier": tier,
-                    "rule_sha256": rule_sha256,
-                    "decision_time_only": True,
-                    "outcome_safe_rebuild": True,
-                }
-            )
-    return output
+        selected = rows.loc[eligible & mask, fields].copy()
+        selected["code"] = selected["code"].astype(str).str.zfill(4)
+        selected["rule_id"] = RULE_ID
+        selected["entry_tier"] = tier
+        selected["rule_sha256"] = rule_sha256
+        selected["decision_time_only"] = True
+        selected["outcome_safe_rebuild"] = True
+        selected = selected.rename(columns={"ret20": "_candidate_rank_ret20"})
+        output.append(selected)
+    return pd.concat(output, ignore_index=True)
 
 
 def _validate_snapshot(rows: pd.DataFrame) -> None:
@@ -117,10 +122,16 @@ def _validate_protocol(protocol: dict[str, object]) -> dict[str, float | int]:
         raise ValueError(f"unsupported D31-style protocol keys: {unknown}")
     config: dict[str, float | int] = {**DEFAULT_PROTOCOL, **protocol}
     config["min_history_rows"] = int(config["min_history_rows"])
+    config["min_history_sessions"] = int(config["min_history_sessions"])
+    config["max_candidates_per_day"] = int(config["max_candidates_per_day"])
     if config["min_history_rows"] < 1:
         raise ValueError("min_history_rows must be positive")
+    if config["min_history_sessions"] < 1:
+        raise ValueError("min_history_sessions must be positive")
+    if config["max_candidates_per_day"] < 1:
+        raise ValueError("max_candidates_per_day must be positive")
     for key, value in config.items():
-        if key == "min_history_rows":
+        if key in {"min_history_rows", "min_history_sessions", "max_candidates_per_day"}:
             continue
         value = float(value)
         if not 0.0 <= value <= 1.0:

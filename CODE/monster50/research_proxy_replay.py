@@ -1,0 +1,178 @@
+"""Research-only Monster50 proxy features and fixed downstream replay.
+
+This module never certifies a source or a model.  It exists to test the
+outcome-safe D31-style generator against the available quarantined proxy data
+while the formal market/benchmark and adjusted-price dependencies remain open.
+"""
+
+from __future__ import annotations
+
+import pandas as pd
+
+
+REQUIRED_MARKET_COLUMNS = {"date", "code", "open", "high", "low", "close", "volume", "ca_quarantine60"}
+REQUIRED_INTERVAL_COLUMNS = {"code", "industry_code", "valid_from", "valid_to"}
+REQUIRED_CANDIDATE_COLUMNS = {"date", "code", "entry_tier"}
+
+
+def filter_ordinary_equity_rows(rows: pd.DataFrame) -> pd.DataFrame:
+    """Match the protected ordinary-equity universe used for dated intervals."""
+    if "code" not in rows.columns:
+        raise ValueError("market rows missing columns: ['code']")
+    result = rows.copy()
+    result["code"] = result["code"].astype(str).str.zfill(4)
+    return result.loc[result["code"].str.fullmatch(r"\d{4}") & ~result["code"].str.startswith("00")].copy()
+
+
+def build_research_proxy_snapshot(market_rows: pd.DataFrame, intervals: pd.DataFrame) -> pd.DataFrame:
+    """Build dated-industry technical features from a quarantined price proxy.
+
+    Industry and broad-market returns are equal-weight research proxies, not a
+    replacement for the required certified 0050 benchmark.  Every source row
+    must have a valid interval; the function does not infer or backfill one.
+    """
+    _require_columns(market_rows, REQUIRED_MARKET_COLUMNS, "market")
+    _require_columns(intervals, REQUIRED_INTERVAL_COLUMNS, "interval")
+    market = market_rows.copy()
+    market["date"] = pd.to_datetime(market["date"], errors="raise")
+    market["code"] = market["code"].astype(str).str.zfill(4)
+    if market["date"].dt.year.lt(2017).any() or market["date"].dt.year.gt(2025).any():
+        raise ValueError("research proxy market rows must remain within 2017-2025")
+    for column in ("open", "high", "low", "close", "volume"):
+        market[column] = pd.to_numeric(market[column], errors="raise")
+    if market[["open", "high", "low", "close"]].le(0).any().any() or market["volume"].lt(0).any():
+        raise ValueError("market prices and volume must be non-negative with positive prices")
+
+    membership = _attach_dated_industry(market, intervals)
+    clean = membership.loc[~membership["ca_quarantine60"].fillna(True).astype(bool)].copy()
+    clean = clean.sort_values(["code", "date"])
+    clean["ret20"] = clean.groupby("code", sort=False)["close"].pct_change(20)
+    clean["ret60"] = clean.groupby("code", sort=False)["close"].pct_change(60)
+    daily_return = clean.groupby("code", sort=False)["close"].pct_change()
+    clean["vol20"] = daily_return.groupby(clean["code"], sort=False).transform(
+        lambda values: values.rolling(20, min_periods=20).std()
+    )
+    volume_mean5 = clean.groupby("code", sort=False)["volume"].transform(lambda values: values.rolling(5, min_periods=5).mean())
+    volume_mean20 = clean.groupby("code", sort=False)["volume"].transform(lambda values: values.rolling(20, min_periods=20).mean())
+    clean["vol5_20"] = volume_mean5 / volume_mean20
+    clean["industry_ret20"] = clean.groupby(["date", "industry_code"], sort=False)["ret20"].transform("mean")
+    clean["market_ret20"] = clean.groupby("date", sort=False)["ret20"].transform("mean")
+    clean["industry_rs20"] = clean["industry_ret20"] - clean["market_ret20"]
+    clean["stock_vs_ind20"] = clean["ret20"] - clean["industry_ret20"]
+    output = clean.dropna(
+        subset=["industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20"]
+    ).loc[:, ["date", "code", "industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20"]]
+    output["decision_time_only"] = True
+    return output.sort_values(["date", "code"], ignore_index=True)
+
+
+def replay_fixed_research_proxy_trades(candidates: pd.DataFrame, market_rows: pd.DataFrame) -> pd.DataFrame:
+    """Replay D44 and D42 priors with next-open execution on independent trades."""
+    _require_columns(candidates, REQUIRED_CANDIDATE_COLUMNS, "candidate")
+    _require_columns(market_rows, {"date", "code", "open", "high", "low", "close"}, "market")
+    market = market_rows.copy()
+    market["date"] = pd.to_datetime(market["date"], errors="raise")
+    market["code"] = market["code"].astype(str).str.zfill(4)
+    for column in ("open", "high", "low", "close"):
+        market[column] = pd.to_numeric(market[column], errors="raise")
+    records: list[dict[str, object]] = []
+    candidates = candidates.copy()
+    candidates["date"] = pd.to_datetime(candidates["date"], errors="raise")
+    candidates["code"] = candidates["code"].astype(str).str.zfill(4)
+    market_by_code = {code: block.reset_index(drop=True) for code, block in market.sort_values(["code", "date"]).groupby("code", sort=False)}
+    for code, candidate_rows in candidates.groupby("code", sort=False):
+        code_market = market_by_code.get(code)
+        if code_market is None:
+            continue
+        date_positions = pd.Series(code_market.index.to_numpy(), index=code_market["date"])
+        for candidate in candidate_rows.itertuples(index=False):
+            signal_position = date_positions.get(pd.Timestamp(candidate.date))
+            if signal_position is None:
+                continue
+            path = code_market.iloc[int(signal_position) + 1:].reset_index(drop=True)
+            if len(path) < 12:
+                continue
+            entry = path.iloc[0]
+            entry_price = float(entry.open)
+            proof_path = path.iloc[1:11]
+            proof_mfe = float(proof_path["high"].max() / entry_price - 1.0)
+            proof_drawdown = float(proof_path["low"].min() / entry_price - 1.0)
+            if proof_mfe < 0.15 or proof_drawdown <= -0.15:
+                exit_row = path.iloc[11]
+                reason = "D44_PROOF_FAILURE"
+            else:
+                exit_row, reason = _d42_exit(path, entry_price)
+            exit_price = float(exit_row.open)
+            records.append(
+                {
+                    "signal_date": pd.Timestamp(candidate.date),
+                    "code": code,
+                    "entry_tier": candidate.entry_tier,
+                    "entry_date": entry.date,
+                    "entry_price": entry_price,
+                    "exit_date": exit_row.date,
+                    "exit_price": exit_price,
+                    "holding_bd": int(exit_row.name),
+                    "exit_reason": reason,
+                    "realized_return": exit_price / entry_price - 1.0,
+                    "research_only": True,
+                    "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+                }
+            )
+    return pd.DataFrame(
+        records,
+        columns=[
+            "signal_date", "code", "entry_tier", "entry_date", "entry_price", "exit_date", "exit_price",
+            "holding_bd", "exit_reason", "realized_return", "research_only", "source_pit_status",
+        ],
+    )
+
+
+def _attach_dated_industry(market: pd.DataFrame, intervals: pd.DataFrame) -> pd.DataFrame:
+    source = intervals.copy()
+    source["code"] = source["code"].astype(str).str.zfill(4)
+    source["valid_from"] = pd.to_datetime(source["valid_from"], errors="raise")
+    source["valid_to"] = pd.to_datetime(source["valid_to"], errors="raise")
+    market = market.copy()
+    market["_market_row_id"] = range(len(market))
+    merged = market.merge(source[["code", "industry_code", "valid_from", "valid_to"]], on="code", how="left")
+    matched = merged.loc[merged["date"].between(merged["valid_from"], merged["valid_to"], inclusive="both")].copy()
+    matched_counts = matched.groupby("_market_row_id").size()
+    missing = pd.Index(market["_market_row_id"]).difference(matched_counts.index)
+    duplicate = matched_counts[matched_counts.ne(1)]
+    if len(missing) or not duplicate.empty:
+        raise ValueError("market rows require exactly one dated industry interval")
+    return matched.loc[:, [column for column in market.columns if column != "_market_row_id"] + ["industry_code"]]
+
+
+def _d42_exit(path: pd.DataFrame, entry_price: float) -> tuple[pd.Series, str]:
+    if len(path) < 41:
+        return path.iloc[-1], "INCOMPLETE_D42_HORIZON"
+    peak = entry_price
+    hit_node = False
+    for position in range(1, 41):
+        row = path.iloc[position]
+        peak = max(peak, float(row.high))
+        hit_node = hit_node or float(row.high) / entry_price - 1.0 >= 0.30
+        if not hit_node:
+            continue
+        close = float(row.close)
+        ma3 = float(path.iloc[max(0, position - 2):position + 1]["close"].mean())
+        ma5 = float(path.iloc[max(0, position - 4):position + 1]["close"].mean())
+        momentum3 = close / float(path.iloc[position - 3].close) - 1.0 if position >= 3 else 0.0
+        follow_2bd = close / float(path.iloc[position - 2].close) - 1.0 if position >= 2 else 0.0
+        drawdown = close / peak - 1.0
+        close_position = (close - float(row.low)) / (float(row.high) - float(row.low)) if float(row.high) > float(row.low) else 0.5
+        breakdown = close < ma5 or follow_2bd < -0.08 or (momentum3 < -0.03 and drawdown < -0.08)
+        reversal = float(row.close) / float(path.iloc[position - 1].close) - 1.0 < -0.06 and close_position < 0.35
+        if float(row.high) / entry_price - 1.0 >= 0.50:
+            return path.iloc[position + 1], "D42_CONTINUATION_TARGET"
+        if breakdown or reversal:
+            return path.iloc[position + 1], "D42_EXIT_WARNING"
+    return path.iloc[40], "D42_TERMINAL"
+
+
+def _require_columns(frame: pd.DataFrame, required: set[str], label: str) -> None:
+    missing = sorted(required - set(frame.columns))
+    if missing:
+        raise ValueError(f"{label} rows missing columns: {missing}")

@@ -20,4 +20,4 @@ D21b provides next-open future-high research labels. D23 selects pools with futu
 
 ## Source/PIT State
 
-Read-only 2017-2025 OHLCV and official corporate-action events now support quarantined research work, but the current candidate directly consumes historical industry features. Only a one-day industry seed exists; it cannot be statically backfilled into interval membership. User must provide/authorize an interval source or an explicit industry-free challenger before Monster50 validation or freeze.
+Read-only 2017-2025 OHLCV, official corporate-action events, and the user-approved dated-industry reconstruction now support a quarantined research proxy replay. The reconstruction covers the protected ordinary-equity presence universe without static backfill. It remains a versioned reconstruction input rather than `PIT_CERTIFIED`; raw market/0050 provenance and adjusted-price convention are also not certified. `tools/run_monster50_research_proxy.py` therefore produces research evidence only, never a formal Monster50 validation or freeze.

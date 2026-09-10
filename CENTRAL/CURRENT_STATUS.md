@@ -1,22 +1,22 @@
 # Current Status
 
-Status: JOB_1_CORE_TRADE_VALIDATION_BLOCKED
+Status: JOB_1_READY_FOR_USER_DECISION
 
 ## Current Phase
 
-Job 1's dated market/industry lifecycle implementation is complete against 3,766,335 protected 2017-2025 presence rows. The core trade validation remains blocked: the formal current dependency contract does not permit source generation of a Monster50 independent trade ledger. Job 2 remains unauthorized.
+Job 1 is complete at the user-decision gate. Monster50 has an independently generated 2018-2025 research-proxy trade ledger using the complete dated-industry reconstruction, quarantined raw prices, fresh outcome-safe Select/Entry, and D44/D42 exit replay. Rapid20 remains an independent challenger on its completed prior-year proxy replay. Job 2 remains unauthorized.
 
-The v2 residual chain supplies the dated lifecycle and industry evidence that removed the previous residual gap. Its canonical form is `DATA/derived/monster50_job1/industry_residual_v2_2017_2025.csv`; it retains source/evidence fields and does not reference `DATA/Download`. No present-day/static category output or OHLCV disappearance date was used.
+The v2 residual chain supplies dated lifecycle and industry evidence for all 3,766,335 protected 2017-2025 presence rows in 2,276 intervals. Its canonical form is `DATA/derived/monster50_job1/industry_residual_v2_2017_2025.csv`; it retains source/evidence fields and does not reference `DATA/Download`. No present-day/static category output or OHLCV disappearance date was used.
 
 ## Active Task
 
-The applied Run One final component authority map preserves Monster50 D47/D31-D36 as primary, D50-QUALITY/BALANCED as coverage alternatives, and exact D69/D72 Monster50 scopes. Monster50 cannot be validated without dated industry intervals. Rapid20's D93-8 -> D32/D36 -> D46/D62 lineage is recovered. Its prior-year, quarantined proxy selects D46 Max as a research candidate; D62 fast exits fail incrementally, and D56/D58/D63/D64 remain excluded historical paths.
+The applied Run One final component authority map preserves Monster50 D47/D31-D36 as primary, D50-QUALITY/BALANCED as coverage alternatives, and exact D69/D72 Monster50 scopes. `M50-R2-D31STYLE-V1` is the fresh source-generated research proxy, with 9,345 independent trades, 1.43% average return, -2.16% median, and PF 1.25. Rapid20's D93-8 -> D32/D36 -> D46/D62 lineage is recovered; D46 Max remains its separate research candidate, while D62 fast exits fail incrementally and D56/D58/D63/D64 remain excluded historical paths.
 
 ## Job 1 Final Tradeoff
 
 Rapid20 is not rejected on the weak Fast baseline. `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` produced 9,599 evaluated 2018-2025 trades, average return 0.97%, median return -3.00%, profit factor 1.13, and 5/8 positive years. It is a research candidate only: its source remains `PIT_PROXY_RESEARCH_ONLY`, the downside is deeper than Fast, and no D62 fast-exit overlay passed incrementally.
 
-Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The approved package plus lifecycle repair and canonical residual v2 chain materialized 2,276 intervals with full protected presence coverage. Any next Job still requires explicit user approval.
+Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The completed replay is research-only because the raw market/0050 provenance and corporate-action price convention remain uncertified. Any next Job still requires explicit user approval.
 
 ## GitHub Verification
 
