@@ -35,7 +35,7 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
             )
             matrix = pd.read_csv(files["sensor_source_certification_matrix"], keep_default_na=False)
 
-            self.assertEqual("FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE", matrix.iloc[0]["actual_status"])
+            self.assertEqual("TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE", matrix.iloc[0]["actual_status"])
             self.assertNotIn("coefficients", matrix.iloc[0]["actual_reason"])
 
     def test_round2_source_verification_requires_every_fixed_raw_artifact(self):
@@ -75,7 +75,7 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
 
         self.assertEqual(
             {
-                "FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE",
+                "ACQUISITION_BLOCKED",
                 "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN",
             },
             set(matrix["actual_status"]),

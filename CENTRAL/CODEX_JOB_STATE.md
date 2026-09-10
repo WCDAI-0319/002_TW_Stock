@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB1-TWG-FALSE-FINAL-NA-CORRECTION-20260911-22
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 40df28b5195a65711f920aefdc57f474046b41fb
@@ -7,9 +7,9 @@ target_branch: main
 
 # Codex Job State
 
-Status: `READY`
+Status: `COMPLETE`
 
-Active task: correct false TW-G final-NAs and finish verified official historical materialization paths.
+Completed task: corrected false TW-G final-NAs and materialized reproducible official paths.
 
 Phase 0: consume the single consolidated Download handoff, archive ingress, verify Download empty, then execute.
 

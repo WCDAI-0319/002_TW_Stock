@@ -1,0 +1,397 @@
+authority: RUN1_FINAL_SELF_CONTAINED_OPERATIONAL_SPEC
+version: 2026-09-09
+purpose: >-
+  Single-file handoff of the recovered Run One final model/component authority,
+  parameters, formulas, scope, and unresolved fields. A reader must not need to
+  rescan Run One to learn which generation is current or which known parameters
+  apply. Unresolved fields are explicit and MUST NOT be inferred.
+
+usage_rule:
+  read_this_first: true
+  broad_run1_rescan_required: false
+  broad_run1_rescan_forbidden_by_default: true
+  unresolved_policy: FAIL_CLOSED_DO_NOT_INFER
+  historical_artifacts_are: EVIDENCE_NOT_AUTHORITY
+  2026_outcomes: SEALED
+
+component_map:
+  monster50:
+    authority: CURRENT_REBUILT_CORE_STRONG_PRIOR
+    maturity: FORMULA_LAYERED_REQUIRES_FRESH_GENERATOR_ATTACHMENT
+    objective:
+      mother_set_primary: ">= +50% within 20 trading days"
+      mother_set_extended_diagnostic: ">= +50% within 40 trading days"
+      label_use: EX_POST_RESEARCH_ONLY
+      forbidden_live_use:
+        - fixed profit target implied by mother-set label
+        - holding cap implied by mother-set label
+        - ranking/filter input using future labels
+    generation:
+      current: rebuilt_core
+      legacy_superseded:
+        - D20 Type1 taxonomy
+        - D20 industry multiplier ledger
+        - static/current taxonomy backfill
+    select_entry:
+      lineage: D31/D36
+      radar_pools:
+        - M50D23-0001
+        - M50D23-0006
+      feature_family:
+        - industry_rs20
+        - stock_vs_ind20
+        - vol20
+        - ret60
+        - vol5_20
+        - ret10
+        - ret20
+      known_exact_entry_clauses:
+        M50D23-0001_STRONG_IGNITION: "industry_rs20 <= 0.0959404266919 AND vol20 <= 0.0492100778763"
+        M50D23-0001_WEAK_IGNITION: "stock_vs_ind20 <= 0.851934897703 AND ret60 <= 1.11507936508"
+        M50D23-0006_STRONG_IGNITION: "industry_rs20 <= 0.103831121521 AND vol5_20 >= 3.34539545426"
+        M50D23-0006_WEAK_IGNITION: "industry_rs20 >= 0.00873596277146 AND ret20 <= 0.795691408487"
+      recovered_exact_parameters:
+        D36_minimized_set: "8 rules, SHA256 b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b"
+      source_requirement:
+        dated_historical_industry_membership: REQUIRED_FOR_ORIGINAL_D31_SEMANTICS
+        static_present_day_industry_backfill: FORBIDDEN
+      forbidden_entry_fields:
+        - label_mfe_20bd
+        - label_mfe_40bd
+        - first50_day
+        - future return
+        - realized PnL
+        - NAV
+        - MFE/MAE as contemporaneous decision inputs
+    failure_exit:
+      id: D44-FE-D10-MFE15-DD15
+      check_bd: 10
+      min_mfe_by_check: 0.15
+      max_drawdown_by_check: -0.15
+      semantics: >-
+        At D10 proof check, treat insufficient positive excursion or drawdown breach
+        as failure-exit evidence. This is the selected Run One early-failure strong prior.
+    hold_profit_exit:
+      id: D42-HOLD30-EXITWARN
+      trigger_node: 0.30
+      continuation_target: 0.50
+      terminal_horizon_bd: 40
+      warning_signals:
+        EXIT_BREAKDOWN_RISK:
+          rule: "close_vs_ma5 < 0 OR follow_2bd_return < -0.08 OR (momentum3 < -0.03 AND drawdown_from_peak < -0.08)"
+        EXIT_REVERSAL_DAY:
+          rule: "node_day_return < -0.06 AND close_position < 0.35"
+      hold_signals:
+        HOLD_TREND_INTACT: "close_vs_ma3 >= 0 AND momentum3 >= 0 AND drawdown_from_peak >= -0.08"
+        HOLD_PULLBACK_ABOVE_MA5: "close_vs_ma5 >= 0 AND drawdown_from_peak < -0.08"
+      semantics: >-
+        After first +30% node, exit warning states; otherwise continue toward +50%
+        or the 40bd terminal. The +50% node is continuation research logic, not a
+        universal live fixed take-profit mandate outside this recovered rule.
+    repeat_loss_permission_overlay:
+      id: D69-M50-LOSS-LOOP-WEAK-CAP3-ADDON-CAP2-10D
+      lookback_days: 10
+      weak_ignition:
+        block_after_prior_same_code_entries: 3
+      balanced_addon:
+        block_after_prior_same_code_entries: 2
+      strong_ignition: EXCLUDED_FROM_THIS_BLOCK
+      scope: MONSTER50_ONLY
+    company_memory_exit_overlay:
+      id: D72-C6-WEAK-ONLY-REPEAT-D3-GUARDED
+      scope: MONSTER50_WEAK_AND_ADDON_EXIT_ONLY
+      entry_block: false
+      weak_same_code_repeat:
+        base_failure_check_bd: 5
+        tightened_failure_check_bd: 3
+      addon_failure_check_bd: 5
+      strong_scope: NOT_APPLIED
+    checkpoint: D47
+    retained_comparison_alternatives:
+      - D50-QUALITY
+      - D50-BALANCED
+
+  rapid20:
+    authority: CURRENT_GENERATOR_PLUS_POLICY_STRONG_PRIORS
+    maturity: RESEARCH_CANDIDATE_NOT_FROZEN
+    generator:
+      id: RAPID20-D93-8-GENERATED-SCANNER
+      source: raw_OHLCV_plus_prior_year_thresholds
+      benchmark_code: "0050"
+      features:
+        ret60: "close / close.shift(60) - 1"
+        ret10: "close / close.shift(10) - 1"
+        ret20: "close / close.shift(20) - 1"
+        vol20: "daily_return.rolling(20).std()"
+        vol5_20: "volume.rolling(5).mean() / volume.rolling(20).mean()"
+        rs20: "stock_ret20 - 0050_ret20"
+      signal_rule: >-
+        pit_valid == true AND training_end < signal_date AND lane == RAPID_ONLY_V2
+        AND ca_quarantine_clean == true AND each of ret60, ret10, vol20,
+        vol5_20, rs20 >= its prior-year threshold.
+      corporate_action_quarantine_sessions: 60
+      recovered_event_tables_as_signal_source: FORBIDDEN
+      threshold_parameter_status: "2018-2025 exact prior-year values are recorded in job1_handoff_detail.rapid20_prior_year_thresholds; source certification remains pending."
+    select_entry:
+      lineage: D32/D36
+      status: STRONG_PRIOR_REQUIRES_OUTCOME_SAFE_REBUILD
+      note: Exact eight-rule set is recovered in job1_handoff_detail.d36_exact_minimized_set; historical label-derived discovery remains non-forward authority.
+    profit_exit_family:
+      D46_FAST_T30_10BD:
+        id: D46-FAST-T30-10BD
+        family: profit_threshold
+        target_return: 0.30
+        max_hold_bd: 10
+      D46_MAX_T40_20BD:
+        id: D46-MAX-T40-20BD
+        family: profit_threshold
+        target_return: 0.40
+        max_hold_bd: 20
+        run2_current_research_candidate: true
+      D46_BAL_HIT30_TRAIL12_15BD:
+        id: D46-BAL-HIT30-TRAIL12-15BD
+        family: hit30_trail_or_fail_stop
+        activation_return: 0.30
+        trailing_giveback: 0.12
+        fail_check_bd: 5
+        fail_min_mfe: 0.10
+        fail_max_drawdown: -0.10
+        fail_if_check_close_return_lt: 0.0
+        max_hold_bd: 15
+    late_repair_evidence:
+      D58:
+        authority: RECOVERED_POLICY_EVIDENCE_NOT_CURRENT_SOURCE_TRUTH
+        concept: proof_fast_quick_small_loss_exit_for_weak_filler_path
+        historical_specs:
+          D58-QE-05BD-NOIGNITE:
+            check_bd: 5
+            min_mfe: 0.05
+            max_drawdown: -0.08
+            activation_return: 0.30
+            trailing_giveback: 0.12
+            max_hold_bd: 10
+          D58-QE-10BD-MFE-LT10:
+            check_bd: 10
+            min_mfe: 0.10
+            max_drawdown: -0.12
+            activation_return: 0.30
+            trailing_giveback: 0.12
+            max_hold_bd: 10
+        run2_unconditional_next_open_rebuild: NOT_SELECTED
+      D62:
+        authority: DIAGNOSTIC_REPAIR_EVIDENCE
+        concept: no_follow_through_early_exit
+        run2_next_open_rebuild: NOT_SELECTED
+      D63_D64:
+        authority: HISTORICAL_REGRESSION_ONLY
+        selected_historical_C3_example:
+          d1_release_if: "D1 close return <= -0.03"
+          else_d3_release_if: "D3 close return < 0 AND MFE3 < 0.04 AND MAE3 <= -0.05"
+        reason_not_current: winner_damage_and_result_path_dependency
+      D56:
+        authority: SENSITIVITY_ONLY
+        meaning: D36 exclusion coverage sensitivity; not quick-exit owner
+    current_run2_research_candidate:
+      generator_policy: R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1
+      profit_exit: D46-MAX-T40-20BD
+      maturity: PIT_PROXY_RESEARCH_ONLY
+      not_frozen: true
+
+  crash_m10:
+    authority: D93_GENERATED_REPLACEMENT_CANDIDATE
+    generator:
+      semantics: raw_market_data_to_D5_features_to_D7_candidate_stage_permission_regime
+      exact_legacy_schedule: NOT_AUTHORITY
+      candidate_id: M10_CANDIDATE_STAGE_D6_V0
+      data_lane: M10_CANDIDATE_STAGE_D7
+      pit_status: PIT_AMBER
+    policy:
+      id: D68-C4-RED-PLUS-BROAD-STRESS-WEAK
+      RED: BLOCK_ALL
+      BROAD_STRESS: BLOCK_WEAK_OR_ADDON_ONLY
+      otherwise: NO_BROAD_CRASH_BLOCK
+    rejected_or_diagnostic:
+      D76_hard_blocks: REJECTED_FOR_PROMOTION_WINNER_DAMAGE
+      D79E_crash_variants: DIAGNOSTIC
+      D81_recovery_ramp: DIAGNOSTIC
+
+  g_market_safety:
+    authority: TW_G_NEW_MAINLINE
+    model: TW-G
+    status: ALL_POOLS_FOUNDATION_READY_FOR_GPT_FREEZE_REVIEW
+    old_g_gmi: HISTORICAL_DIAGNOSTIC_ONLY
+    note: TW-G v0.1/v0.2 formulas are captured in job1_handoff_detail.tw_g_operational_contract.
+    current_foundation_contract: MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
+    current_foundation_output: DATA/derived/tw_g_job1/historical_daily_foundation_20260910
+    materialized_sensor_count: 12
+    global_operational_date_count: 1942
+    g_state_policy_until_review: FROZEN_HISTORICAL_LEDGER_REVIEW_PENDING
+
+  m_allocation:
+    authority: D79-M-ALLOCATION-SCORING
+    candidate_score_formula: "candidate_score = I * M = M"
+    g_role: OUTER_EXPOSURE_CAP_ONLY
+    g_used_in_candidate_ranking: false
+    i_score: 1.00
+    status: IMPLEMENTED_NON_CANONICAL_DIAGNOSTIC
+    source_status: FORMULA_CONFIRMED_UPSTREAM_INPUTS_NOT_FORWARD_READY
+    exact_mapping_location: job1_handoff_detail.m_allocation_operational_contract
+
+  i_information:
+    authority: FIXED_NEUTRAL_V1
+    value: 1.00
+    real_information_score: DEFERRED
+
+  regression_and_downstream:
+    D73_D74_D75:
+      role: REGRESSION_FREEZE_EVIDENCE
+      deployable_source_truth: false
+    D77_D78:
+      role: JOB2_PORTFOLIO_SIZING_BENCHMARK_EVIDENCE
+      job1_authority: false
+
+parameter_gaps_that_block_claim_of_fully_executable_handoff:
+  - Monster50 dated historical industry membership/source intervals for formal PIT replay
+  - Rapid20 raw OHLCV source certification for formal production use
+
+handoff_completion_rule: >-
+  No reader or Codex session may broadly search Run One for model version selection.
+  Component/version selection is fixed by this file. If implementation needs a parameter
+  listed under parameter_gaps_that_block_claim_of_fully_executable_handoff, recover only
+  that exact parameter/source and append it to this file; do not reopen generation choice.
+
+job1_handoff_detail:
+  d36_exact_minimized_set:
+    source: DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv
+    source_sha256: b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b
+    source_size_bytes: 1743
+    order: strong_before_weak_then_dedupe_date_code_then_exclude
+    monster50: ["industry_rs20 >= 0.110943047988 AND vol20 <= 0.0553190516271", "stock_vs_ind20 >= 0.873432522172 AND ret60 <= 1.01309189875", "ret60 <= 0.856507936508 AND ret20 >= 0.891455634079"]
+    rapid20: ["ret10 >= 0.826013531 AND vol5_20 >= 2.24402608", "vol20 >= 0.068297376 AND vol5_20 >= 2.32529475", "vol5_20 >= 2.63822405 AND rs20 >= 0.912844136", "ret60 <= 0.7512799 AND vol20 >= 0.068297376", "ret60 <= 1.127971075 AND rs20 >= 1.066445085"]
+    historical_selection_boundary: future_mfe_labels_used_only_as_labels
+  rapid20_prior_year_thresholds:
+    source: "Run One DATA/derived/S-M10-001/n100_rapid_only/RAPID20_PIT_THRESHOLDS_PARAM_REBUILD_V1.csv"
+    proof_sha256: 465cfb0d294c4571481be25f26e4638f1e26b289627a30db496aa85d3b2bf205
+    method: PIT_PRIOR_CALENDAR_YEARS
+    rows_2018_2025:
+      2018: [0.36477905511856096, 0.11320757865905762, 0.048567749653011555, 2.0386333107948307, 0.37784796357154893, "2017-01-03", "2017-12-31"]
+      2019: [0.32068967819213867, 0.11423850655555708, 0.051356258336454685, 2.0248446464538574, 0.3846159386634828, "2017-01-03", "2018-12-31"]
+      2020: [0.3297872543334961, 0.11191332340240479, 0.0492927560582757, 2.027970933914184, 0.36214978098869266, "2017-01-03", "2019-12-31"]
+      2021: [0.3862302005290985, 0.1297280192375183, 0.05356277246028185, 2.0395633578300476, 0.4037366956472397, "2017-01-03", "2020-12-31"]
+      2022: [0.4145640373229964, 0.13784985542297312, 0.05561681911349292, 2.0511594772338855, 0.44144685983657844, "2017-01-03", "2021-12-31"]
+      2023: [0.39215683937072754, 0.13409960269927979, 0.05514700207859252, 2.0474663853645314, 0.42862506866455075, "2017-01-03", "2022-12-31"]
+      2024: [0.39929330348968506, 0.13364052772521973, 0.05450301319360729, 2.0567120552062983, 0.42837557315826147, "2017-01-03", "2023-12-31"]
+      2025: [0.4071856737136841, 0.13513517379760742, 0.05459263557568186, 2.0585361242294313, 0.43011110365390814, "2017-01-03", "2024-12-31"]
+    value_order: [ret60, ret10, vol20, vol5_20, rs20, training_start, training_end]
+    pit_valid: true
+    lane: RAPID_ONLY_V2
+  crash_m10_operational_contract:
+    authority_sources: ["Run One DATA/REQUESTS/DATA-REQ-D5-M10-RAW-MARKET-FEATURES.md", "Run One CODE/n100_replay/m10_candidate_stage.py", "Run One DATA/D93_G_M10_FORWARD_CLOSURE.md", "Run One DATA/GIM_CRASH_D68_SIDECAR.md"]
+    d5_feature_layer:
+      id: M10_RAW_MARKET_FEATURES_D5
+      raw_inputs: ["0050 close", "0050 daily returns 1D/2D/3D", "0050 rolling 20D volatility", "0050 close location", "PIT advancer ratio", "PIT decliner ratio", "up-volume ratio", "down-volume ratio"]
+      formulas: {tw50_ret_1d: "close_t/close_t-1-1", tw50_ret_2d: "close_t/close_t-2-1", tw50_ret_3d: "close_t/close_t-3-1", tw50_vol20: "std(daily_return,20)", tw50_close_location: "(close-low)/(high-low), SPEC_GAP if high==low convention is needed", advancer_ratio: "advancers/valid PIT universe", decliner_ratio: "decliners/valid PIT universe", up_volume_ratio: "up-volume/total valid volume", down_volume_ratio: "down-volume/total valid volume"}
+      decision_time: "T close available after close for T+1 execution"
+      pit_source_status: PIT_AMBER
+      missing_rule: "code converts missing feature values to 0.0; production source absence remains SOURCE_MISSING and cannot expand permission"
+    d7_candidate_stage_permission_layer:
+      id: M10_CANDIDATE_STAGE_D6_V0
+      crash_pressure: "clip(0.40*min(max(max(-ret1/vol20,-ret2/(sqrt2*vol20),-ret3/(sqrt3*vol20),0)/3,0),1)+0.30*max(decliner_ratio-advancer_ratio,0)+0.20*down_volume_ratio+0.10*(1-close_location),0,1)"
+      recovery_pressure: "clip(0.35*min(max(max(ret1/vol20,0)/3,0),1)+0.25*advancer_ratio+0.20*up_volume_ratio+0.20*close_location,0,1)"
+      stages: {NORMAL: "crash_pressure < 0.45", LOCAL_SHOCK: "0.45 <= crash_pressure < 0.55", BROAD_STRESS: "0.55 <= crash_pressure < 0.65", EARLY_SYSTEMIC: "0.65 <= crash_pressure < 0.75", CASCADE: "0.75 <= crash_pressure < 0.85", CAPITULATION: "crash_pressure >= 0.85"}
+      candidate_permission: {NORMAL: 1.00, LOCAL_SHOCK: 1.00, BROAD_STRESS: 1.00, EARLY_SYSTEMIC: 0.75, CASCADE: 0.50, CAPITULATION: 0.50}
+      rcr: "candidate_rcr=cumulative_recovery_credit/cumulative_crash_debt; debt begins at EARLY_SYSTEMIC+, cumulative crash adds net_crash, recovery adds net_recovery; RECOVERY_CONFIRMED when rcr>=1.0 and recovery_pressure>=0.50 on 2 of latest 3 observations"
+      schedule_boundary: "generated D5->D7 candidate replacement; archived 2017-2025 schedule is comparison-only"
+    d68_permission_overlay:
+      id: D68-C4-RED-PLUS-BROAD-STRESS-WEAK
+      inputs: ["latest prior D7 candidate_stage/regime", "decision-time entry_tier or weak/addon class"]
+      rule: "RED blocks all; BROAD_STRESS blocks weak/addon only; otherwise no broad crash block"
+      source_status: NON_PIT_DIAGNOSTIC_ONLY
+  m_allocation_operational_contract:
+    authority_sources: ["Run One DATA/GIM_PORTFOLIO_GOVERNOR_D79A.md", "Run One DATA/GIM_PORTFOLIO_GOVERNOR_D79B.md", "Run One CODE/n100_replay/gim_portfolio_governor_d79.py", "Run One DATA/SELECTION_ENTRY_LINEAGE_AUDIT_D93_3C.md"]
+    owner: D79_A_B_FORMULA_CONFIRMED_NON_CANONICAL
+    inputs: [lane, entry_tier, entry_strength, prior_same_key_count_10d, prior_closed_code_losses_60d]
+    precedence_and_buckets: {REPEAT_PRESSURE: "prior_same_key_count_10d>0 OR prior_closed_code_losses_60d>0 => M=0.35", STRONG_BRIDGE_RECLAIM: "else entry_tier contains BRIDGE or RECLAIM => M=0.90", STRONG_IGNITION: "else entry_tier contains STRONG OR entry_strength==strong => M=1.00", MONSTER50_ADDON: "else entry_tier contains ADDON or ADD_ON => M=0.75", MONSTER50_WEAK_IGNITION: "else lane==MONSTER50 AND entry_tier contains WEAK => M=0.65", FILLER20_WEAK_IGNITION: "else lane==FILLER20 AND entry_tier contains WEAK => M=0.55", MISSING_M_FIELDS: "else M=0.00 and no allocation"}
+    score_and_order: "I=1.00; candidate_score=I*M=M; rank descending candidate_score; equal scores have no additional code-level tie-break in D79 code"
+    allocation: "for concurrently active candidates with M>0, target_i=(NAV*G_cap)*candidate_score_i/sum(candidate_score); G is outer exposure cap only and never ranking input"
+    g_interaction_d79b: {GREEN_or_permission_1_00: 1.00, YELLOW_or_permission_lt_1_00: 0.75, RED_or_permission_le_0_50: 0.25}
+    source_pit_status: "FORMULA_CONFIRMED; historical D73 input labels and memory-ledger fields are NON_PIT_DIAGNOSTIC_ONLY until generated"
+  tw_g_operational_contract:
+    authority_sources: ["Run One DATA/TW_G_V01_MARKET_SAFETY_SPEC.md", "Run One DATA/TW_G_V02_P2_P7_CONTRACT.md", "Run One DATA/derived/TW_G_V02_P2_P7_CONTRACT/sensor_contract_matrix.csv", "Run One DATA/derived/TW_G_V02_P2_P7_CONTRACT/source_pit_coverage_matrix.csv"]
+    budgets: {P1: 25, P2: 15, P3: 20, P4: 12, P5: 12, P6: 8, P7: 8}
+    normalization: {risk_direction: "transform so higher is riskier before percentile", percentile: "PIT mid-rank=(count_less+0.5*count_equal)/N; separate level and velocity distributions", daily: "1260 observations/min252; expanding then rolling", weekly: "260/min52; expanding then rolling", monthly: "60/min24; expanding then rolling", quarterly: "20/min16; 16-19 cannot support 95%+ velocity/Red", missing: "NA, no median/forward imputation; renormalize valid weights"}
+    aggregation: {weighted_mean: "sum(weight*risk)/sum(valid weights)", top2_tail: "two highest risks with original weights", pool_risk: "0.70*WeightedMean+0.30*Top2Tail", states: {HEALTHY: "PoolRisk<70", WEAK: "70<=PoolRisk<90", NG: "PoolRisk>=90"}}
+    coverage_and_breadth: {coverage: "valid_sensor_weight/intended_sensor_weight", coverage_factor: {ge_60: 1.0, ge_40_lt_60: 0.5, lt_40: 0.0}, stress_breadth: "sum P1..P6(StateScore*CoverageFactor)+0.5*P7(StateScore*CoverageFactor); Healthy=0, Weak=0.5, NG=1"}
+    actions_and_gates: {caps: {G_GREEN: 1.00, G_YELLOW: 0.80, G_ORANGE: 0.50, G_RED: 0.00, RECOVERY_WAVE_2: 0.65}, yellow: "Orange inactive AND (StressBreadth>=0.5 OR P1/P2/P3 Weak OR core-pool velocity>=75th percentile OR P7 NG plus another non-Healthy pool)", p1_p3_coupling: "P3 Weak/NG then within 1-5d P1 rises>=20, worsens state, or P1Velocity>=90; strong if P3 NG and P1 NG and P1Velocity>=95", p1_velocity: "0.70*pct(P1Risk_t-P1Risk_t-5)+0.30*pct(P1Risk_t-P1Risk_t-20)", p1_acceleration: "5D deterioration rate>1.5x preceding 20D equivalent and P1V5>=90", single_pool_collapse: "3 independent eligible sensors>=95 plus aggregate velocity>=99 plus acceleration and no next-observation material mean reversion", catastrophic: "3 eligible sensors about 99.5-99.9 plus market/liquidity dysfunction; no single sensor direct Red", recovery_wave1: "price rebound>=8% from crash low OR reclaim20DMA OR P1Risk down>=20 from Red peak; marker only", recovery_wave2: "P1 recovery Route A or B, >=3 pools improve>=10, state upgrade in P1/P2/P3, NG count down>=2, pressure down>=40%, fast/single-pool Red off, dominant velocity<90 for 2 valid observations"}
+    sensor_defaults: {available_at: "use only actual observation/release publication timestamp and decision cutoff; later revisions/backfills forbidden", na: "NA/SOURCE_MISSING; no imputation", red: "FAST_RED_EVIDENCE_ELIGIBLE may support multi-sensor evidence; SINGLE_SENSOR_DIRECT_RED=NO unless stated", source_pit: "use listed readiness; certification still pending unless explicit"}
+    sensors:
+      P1_1_200DMA: {pool: P1, name: 200DMA_structure, weight: 3.0, formula: "0.60*(-(Close-MA200)/ATR20)+0.40*(-Slope20(MA200))", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, red: "not eligible alone"}
+      P1_2_50DMA: {pool: P1, name: 50DMA_structure, weight: 3.0, formula: "0.65*(-(Close-MA50)/ATR20)+0.35*(-Slope10(MA50))", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P1_3_20DMA: {pool: P1, name: short_recovery_impulse, weight: 1.5, formula: "-(0.50*Return5D+0.50*((Close-MA20)/ATR20))", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, red: "not eligible alone"}
+      P1_4_drawdown_level: {pool: P1, name: drawdown_level, weight: 2.0, formula: "-(Close/RollingHigh252-1)", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, red: "not eligible alone"}
+      P1_5_drawdown_velocity: {pool: P1, name: drawdown_velocity, weight: 2.5, formula: "0.65*pct(DD_t-DD_t-5)+0.35*pct(DD_t-DD_t-20)", risk: higher_transformed, cadence: daily, velocity: "separate 5D/20D PIT percentiles", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P1_6_hhhl: {pool: P1, name: HH_HL_breakout_failure, weight: 1.5, formula: "0.60*structure break(Close below prior20D low/lower-low)+0.40*breakout failure(Close breaks prior60D high then falls below breakout within5D)", risk: higher_transformed, cadence: daily, velocity: SPEC_GAP, readiness: SPEC_GAP, red: "conditional; exact swing semantics SPEC_GAP"}
+      P1_7_breadth50: {pool: P1, name: Breadth50, weight: 2.0, formula: "1-(PIT constituents Close>MA50/valid PIT constituents)", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P1_8_breadth200: {pool: P1, name: Breadth200, weight: 1.5, formula: "1-(PIT constituents Close>MA200/valid PIT constituents)", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: "not eligible alone"}
+      P1_9_ad: {pool: P1, name: advance_decline_trend, weight: 1.5, formula: "negative 20D cumulative(Advancers-Decliners) momentum with robust dispersion normalization", risk: higher_transformed, cadence: daily, velocity: "20D momentum", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P1_10_nhnl: {pool: P1, name: new_high_new_low, weight: 1.5, formula: "-log((NH52W+1)/(NL52W+1))", risk: higher_transformed, cadence: daily, velocity: "PIT level change", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P1_11_ew_cap: {pool: P1, name: equal_weight_vs_cap_weight, weight: 1.0, formula: "-(Return20(EqualWeight PIT universe)-Return20(TAIEX))", risk: higher_transformed, cadence: daily, velocity: "20D change", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: "not eligible alone"}
+      P1_12_top_contribution: {pool: P1, name: Top5_Top10_return_contribution, weight: 1.0, formula: "Top10 absolute/positive index return contribution share; denominator SPEC_GAP", risk: higher_concentration, cadence: daily, velocity: SPEC_GAP, readiness: SPEC_GAP, red: "not eligible alone"}
+      P1_13_leader_dependence: {pool: P1, name: TSMC_major_leader_dependence, weight: 1.0, formula: "TAIEX-vs-ex-TSMC or PIT-safe leader-dependence proxy", risk: higher_dependence, cadence: daily, velocity: SPEC_GAP, readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: "not eligible alone"}
+      P1_14_leader_fragility: {pool: P1, name: leader_fragility, weight: 0.5, formula: "1-(PIT top leaders above MA50/valid PIT leaders)", risk: higher_fragility, cadence: daily, velocity: "PIT level change", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: "not eligible alone"}
+      P1_15_limit_down: {pool: P1, name: limit_down_breadth, weight: 1.0, formula: "(#Return<=-9%+0.5*#(-9%<Return<=-7%))/valid PIT universe", risk: higher_stress, cadence: daily, velocity: "PIT level change", readiness: C_HISTORICAL_RECONSTRUCTION_DIFFICULT, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P1_16_gap: {pool: P1, name: gap_liquidity_disorder, weight: 0.5, formula: "max(0,(Close_prev-Open_t)/ATR20); breadth-aware gap/volume shock preferred when available", risk: higher_disorder, cadence: daily, velocity: "PIT level change", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, red: FAST_RED_EVIDENCE_ELIGIBLE}
+      P2_1_hy_oas: {pool: P2, name: US_HY_OAS, weight: 3.0, formula: "HY_OAS level plus V5 and V20 deterioration percentiles", risk: higher_is_riskier, cadence: daily, velocity: "V5/V20", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P2_2_baa: {pool: P2, name: US_Baa_Treasury_spread, weight: 1.5, formula: "BAA10Y spread", risk: higher_is_riskier, cadence: daily, velocity: "V5/V20", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P2_3_funding: {pool: P2, name: global_funding_stress, weight: 2.0, formula: "0.60*short_term_funding_spread_stress+0.40*5D deterioration", risk: higher_is_riskier, cadence: daily, velocity: "V5", readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, na_override: "NA unless regime splice certified"}
+      P2_4_sloos: {pool: P2, name: SLOOS_tightening, weight: 1.0, formula: "mean net tightening large/mid C&I and small C&I", risk: higher_is_riskier, cadence: quarterly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P2_5_margin: {pool: P2, name: TW_margin_deleveraging, weight: 3.0, formula: "0.70*(-delta5 log(MarginBalance))+0.30*(-delta20 log(MarginBalance))", risk: higher_is_riskier, cadence: daily, velocity: "D5/D20", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P2_6_interbank: {pool: P2, name: Taiwan_interbank_liquidity, weight: 2.5, formula: "0.60*(InterbankRate-median60D)+0.40*delta5(InterbankRate)", risk: higher_is_riskier, cadence: daily, velocity: "delta5", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P2_7_default: {pool: P2, name: default_delinquency, weight: 2.0, formula: "0.60*delta12M(NPL_or_DelinquencyRatio)+0.40*delta3M", risk: higher_is_riskier, cadence: monthly_or_quarterly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P3_1_rv: {pool: P3, name: Taiwan_realized_volatility, weight: 2.5, formula: "std(TAIEX daily returns,20)*sqrt(252)", risk: higher_is_riskier, cadence: daily, velocity: "V5/V20", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_2_vix: {pool: P3, name: VIX_level_shock, weight: 2.0, formula: "0.65*VIX level percentile+0.35*V5 percentile", risk: higher_is_riskier, cadence: daily, velocity: V5, readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_3_term: {pool: P3, name: VIX_term_structure, weight: 1.5, formula: "VIX_short/VIX_3M", risk: higher_backwardation_is_riskier, cadence: daily, velocity: V5, readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_4_sox: {pool: P3, name: SOX_shock, weight: 3.0, formula: "0.70*max(0,-r1)+0.30*max(0,-r5/sqrt(5))", risk: higher_downside_is_riskier, cadence: daily, velocity: "latest US session before Taiwan cutoff", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_5_nasdaq: {pool: P3, name: Nasdaq_shock, weight: 1.5, formula: "same downside 1D/5D shock structure as SOX", risk: higher_downside_is_riskier, cadence: daily, velocity: "latest US session before Taiwan cutoff", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_6_usdtwd: {pool: P3, name: USD_TWD_velocity_vol, weight: 2.5, formula: "0.60*abs(delta5 log(USDTWD))+0.40*std20 daily log change", risk: higher_move_or_vol_is_riskier, cadence: daily, velocity: "V5/V20", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_7_usdjpy: {pool: P3, name: USD_JPY_carry_unwind, weight: 1.5, formula: "0.65*max(0,-delta1 log(USDJPY))+0.35*max(0,-delta5 log(USDJPY))", risk: higher_yen_strength_shock, cadence: daily, velocity: "V1/V5", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_8_flow: {pool: P3, name: foreign_spot_flow, weight: 2.0, formula: "FlowRatio=ForeignNetBuySell/TWMarketTurnover; 0.70*(-sum5 FlowRatio)+0.30*(-sum20 FlowRatio)", risk: selling_is_riskier, cadence: daily, velocity: "5D/20D", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_9_txo: {pool: P3, name: foreign_TX_futures_positioning, weight: 2.0, formula: "ForeignNetOI/TotalTXOpenInterest; 0.70 level percentile+0.30 delta5 percentile in negative-net direction", risk: higher_short_position_is_riskier, cadence: daily, velocity: delta5, readiness: A_STRONG_SOURCE_CANDIDATE}
+      P3_10_cross_asset: {pool: P3, name: cross_asset_disorder, weight: 1.5, formula: "RMS abnormal shocks SOX/Nasdaq/USDTWD/USDJPY/US2Y; require >=2 valid abnormal assets", risk: higher_disorder_is_riskier, cadence: daily, velocity: V5, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P4_1_inflation: {pool: P4, name: US_inflation_reacceleration, weight: 2.0, formula: "0.60*CorePCEAccel+0.40*CPIAccel", risk: higher_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P4_2_us2y: {pool: P4, name: US_2Y_yield_velocity, weight: 2.0, formula: "0.50*LevelPct+0.35*V20Pct+0.15*V5Pct", risk: higher_is_riskier, cadence: daily, velocity: "V5/V20", readiness: A_STRONG_SOURCE_CANDIDATE}
+      P4_3_real10y: {pool: P4, name: US_10Y_real_yield, weight: 1.5, formula: "0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)", risk: higher_is_riskier, cadence: daily, velocity: V20, readiness: PIT_CERTIFIED_MATERIALIZED_R2}
+      P4_4a_fed: {pool: P4, name: realized_Fed_tightening, weight: 0.6, formula: "0.70*delta63D(TargetUpperBound)+0.30*delta21D(TargetUpperBound)", risk: higher_is_riskier, cadence: event, velocity: policy_change, readiness: A_STRONG_SOURCE_CANDIDATE}
+      P4_4b_forward: {pool: P4, name: forward_policy_trajectory, weight: 0.9, formula: "ExpectedPolicyRate_12M_current_release-ExpectedPolicyRate_12M_previous_release", risk: higher_upward_revision_is_riskier, cadence: release, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING, na_override: "NA if no new release"}
+      P4_5_curve: {pool: P4, name: yield_curve, weight: 1.0, formula: "risk=-(US10Y-US2Y)", risk: more_inversion_is_riskier, cadence: daily, velocity: V20, readiness: A_STRONG_SOURCE_CANDIDATE}
+      P4_6_tw_policy: {pool: P4, name: Taiwan_policy_rate, weight: 1.0, formula: "0.70*delta63D+0.30*delta21D", risk: higher_is_riskier, cadence: event, velocity: policy_change, readiness: A_STRONG_SOURCE_CANDIDATE, na_override: "NA if no update"}
+      P4_7_tw_inflation: {pool: P4, name: Taiwan_inflation, weight: 1.0, formula: "3M annualized inflation-12M inflation", risk: higher_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P4_8_fci: {pool: P4, name: broad_financial_conditions, weight: 2.0, formula: "external broad financial-condition index level; do not rebuild from already-used sensors", risk: higher_tightness_is_riskier, cadence: source_dependent, velocity: release_or_daily_change, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P5_1_revenue: {pool: P5, name: TW_monthly_revenue_breadth, weight: 2.5, formula: "risk=-(0.60*pct positive YoY+0.40*pct accelerating YoY)", risk: lower_breadth_is_riskier, cadence: monthly, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING}
+      P5_2_eps: {pool: P5, name: EPS_revision_breadth, weight: 2.0, formula: "risk=-((upward-downward revisions)/valid covered firms)", risk: lower_breadth_is_riskier, cadence: snapshot, velocity: snapshot_to_snapshot, readiness: FORMULA_FREEZE_SOURCE_PENDING, na_override: SOURCE_MISSING}
+      P5_3_margin: {pool: P5, name: margin_breadth, weight: 1.5, formula: "risk=-(share valid firms operating margin improving QoQ)", risk: lower_breadth_is_riskier, cadence: quarterly, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING}
+      P5_4_guidance: {pool: P5, name: guidance_orders, weight: 1.0, formula: "risk=-((positive guidance-negative guidance)/valid guidance count)", risk: lower_breadth_is_riskier, cadence: release, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING, na_override: SOURCE_MISSING}
+      P5_5_export: {pool: P5, name: export_orders, weight: 1.5, formula: "risk=-(growth+acceleration contract)", risk: lower_growth_is_riskier, cadence: monthly, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING}
+      P5_6_semi: {pool: P5, name: semiconductor_demand_utilization, weight: 1.0, formula: "risk=-(0.50*utilization change+0.50*shipment/order growth)", risk: lower_demand_is_riskier, cadence: release, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING, na_override: SOURCE_MISSING}
+      P5_7_capex: {pool: P5, name: capex_growth, weight: 1.0, formula: "TTM_Capex/lag12M_TTM_Capex-1; contextual, not automatically directional", risk: SPEC_GAP, cadence: quarterly, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING}
+      P5_8_fcf: {pool: P5, name: FCF_Capex_ROI_mismatch, weight: 1.0, formula: "CapexGrowthPct-FCFGrowthPct_or_OperatingCashGrowthPct", risk: higher_mismatch_is_riskier, cadence: quarterly, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING}
+      P5_9_customer: {pool: P5, name: customer_financing_quality, weight: 0.5, formula: "structured concentration/vendor-financing/funding-mismatch indicator", risk: higher_quality_risk, cadence: release, velocity: release_to_release, readiness: FORMULA_FREEZE_SOURCE_PENDING, na_override: SOURCE_MISSING}
+      P6_1_ip: {pool: P6, name: industrial_production, weight: 1.5, formula: "risk=-(0.60*YoY_IP+0.40*delta1M_YoY_IP)", risk: lower_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_2_exports: {pool: P6, name: export_momentum, weight: 1.5, formula: "risk=-(0.60*ExportYoY+0.40*delta1M_ExportYoY)", risk: lower_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_3_retail: {pool: P6, name: retail_sales, weight: 1.0, formula: "risk=-(0.70*RetailYoY+0.30*acceleration)", risk: lower_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_4_unemployment: {pool: P6, name: unemployment, weight: 1.0, formula: "0.60*UnemploymentRate+0.40*delta3M(UnemploymentRate)", risk: higher_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_5_payroll: {pool: P6, name: payroll_wage, weight: 1.0, formula: "risk=-(0.50*EmploymentGrowth+0.50*RealWageGrowth)", risk: lower_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_6_consumer: {pool: P6, name: consumer, weight: 1.0, formula: "risk=-(0.60*ConsumptionGrowth+0.40*ConsumerConfidenceChange)", risk: lower_is_riskier, cadence: release, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_7_delinquency: {pool: P6, name: household_delinquency, weight: 0.5, formula: "0.60*delta12M(delinquency)+0.40*delta3M", risk: higher_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P6_8_bankruptcy: {pool: P6, name: bankruptcy_SME_stress, weight: 0.5, formula: "0.60*BankruptcyYoY+0.40*acceleration", risk: higher_is_riskier, cadence: monthly, velocity: release_to_release, readiness: B_SOURCE_AVAILABLE_PIT_CERT_PENDING}
+      P7_1_valuation: {pool: P7, name: market_valuation, weight: 1.5, formula: "0.60*MarketPE_pct+0.40*MarketPB_pct", risk: higher_is_riskier, cadence: monthly_or_daily, velocity: source_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_2_erp: {pool: P7, name: equity_risk_premium, weight: 1.0, formula: "risk=-(1/MarketPE-TW10YGovYield)", risk: lower_erp_is_riskier, cadence: monthly_or_daily, velocity: V20_or_release, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_3_top10: {pool: P7, name: TSMC_Top10_concentration, weight: 1.0, formula: "Top10 PIT market cap/TotalMarketCap", risk: higher_concentration_is_riskier, cadence: monthly, velocity: monthly_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_4_hhi: {pool: P7, name: sector_concentration, weight: 0.5, formula: "sum(PIT sector market-cap share^2)", risk: higher_HHI_is_riskier, cadence: monthly, velocity: monthly_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_5_margin_level: {pool: P7, name: margin_leverage_level, weight: 1.0, formula: "MarginBalance/TotalMarketCap", risk: higher_is_riskier, cadence: daily, velocity: V20, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_6_options: {pool: P7, name: options_warrant_speculation, weight: 1.0, formula: "0.60*(TXO volume/TX futures volume)+0.40*short-dated/high-turnover speculation ratio", risk: higher_is_riskier, cadence: daily, velocity: V20, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_7_ipo: {pool: P7, name: IPO_speculative_activity, weight: 0.5, formula: "0.50*IPO_count_60D+0.50*median_first20D_turnover_new_listings", risk: higher_is_riskier, cadence: daily, velocity: rolling60D, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_8_unprofitable: {pool: P7, name: unprofitable_stock_mania, weight: 0.5, formula: "market-cap share firms TTM EPS<0 and 60D return top decile", risk: higher_is_riskier, cadence: monthly, velocity: monthly_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_9_foreign: {pool: P7, name: foreign_crowding, weight: 0.5, formula: "market-cap-weighted foreign ownership percentile", risk: higher_is_riskier, cadence: monthly, velocity: monthly_change, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+      P7_10_funding: {pool: P7, name: funding_mismatch, weight: 0.5, formula: "market-cap share firms negative FCF, high net debt, high capex; thresholds SPEC_GAP", risk: higher_is_riskier, cadence: quarterly, velocity: release_to_release, readiness: FORMULA_FREEZE_PIT_RECON_PENDING}
+    source_pit_status: PIT_PARTIAL_GLOBAL_STATE_BLOCKED

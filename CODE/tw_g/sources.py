@@ -109,6 +109,21 @@ def parse_cboe_vix(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFram
     )
 
 
+def parse_cboe_vix3m(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    frame = pd.read_csv(io.BytesIO(payload))
+    required = {"DATE", "CLOSE"}
+    if not required.issubset(frame.columns):
+        raise ValueError(f"CBOE VIX3M payload missing columns: {sorted(required - set(frame.columns))}")
+    return _finalize_source_rows(
+        frame.rename(columns={"DATE": "observation_date", "CLOSE": "raw_value"}),
+        sensor_id="P3.3_RAW",
+        series_id="VIX3M",
+        source_id="CBOE_VIX3M_HISTORY_PUBLIC",
+        source_url="https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+        decision_dates=decision_dates,
+    )
+
+
 def parse_nasdaq_history(
     payload: bytes,
     expected_symbol: str,
@@ -192,6 +207,35 @@ def parse_cbc_call_loan(payload: bytes, decision_dates: Sequence[str]) -> pd.Dat
         series_id="INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
         source_id="CBC_INTERBANK_OVERNIGHT_CALL_LOAN_RATE",
         source_url="https://www.cbc.gov.tw/en/lp-696-2.html",
+        decision_dates=decision_dates,
+    )
+
+
+def parse_cbc_discount_rate(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    parser = _TableParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    selected: list[list[list[str]]] = []
+    for table in parser.tables:
+        if table and len(table[0]) >= 2 and table[0][0] == "EFFECTIVE DATE OF CHANGE" and table[0][1] == "DISCOUNT":
+            selected.append(table)
+    if not selected:
+        raise ValueError("CBC payload missing effective-date discount-rate table")
+    events = pd.concat([pd.DataFrame(table[1:], columns=table[0]) for table in selected], ignore_index=True).rename(
+        columns={"EFFECTIVE DATE OF CHANGE": "event_date", "DISCOUNT": "raw_value"}
+    )
+    events["event_date"] = pd.to_datetime(events["event_date"], errors="coerce")
+    events["raw_value"] = pd.to_numeric(events["raw_value"], errors="coerce")
+    events = events.dropna(subset=["event_date", "raw_value"]).drop_duplicates("event_date", keep="first").sort_values("event_date", kind="mergesort")
+    dates = pd.DataFrame({"observation_date": sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})})
+    dates["decision_timestamp"] = pd.to_datetime(dates["observation_date"])
+    expanded = pd.merge_asof(dates, events, left_on="decision_timestamp", right_on="event_date", direction="backward")
+    expanded = expanded[expanded["observation_date"] > expanded["event_date"].dt.strftime("%Y-%m-%d")]
+    return _finalize_source_rows(
+        expanded,
+        sensor_id="P4.6",
+        series_id="CBC_DISCOUNT_RATE",
+        source_id="CBC_DISCOUNT_RATE_HISTORY",
+        source_url="https://www.cbc.gov.tw/en/lp-695-2-1-60.html",
         decision_dates=decision_dates,
     )
 
@@ -305,6 +349,10 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 v5_pct = _percentile(delta5[: index + 1])
                 risk = 0.65 * level_pct + 0.35 * v5_pct if level_pct is not None and v5_pct is not None else None
                 formula_id = "0.65_LEVEL_PCT_0.35_V5_PCT"
+            elif sensor_id == "P3.3":
+                raw_formula.append(value)
+                risk = _percentile(raw_formula)
+                formula_id = "VIX_OVER_VIX3M"
             elif sensor_id in {"P3.4", "P3.5"}:
                 r1 = log_return
                 r5 = math.log(value / raw[index - 5]) if index >= 5 and value > 0 and raw[index - 5] > 0 else None
@@ -345,6 +393,13 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 raw_formula.append(liquidity_stress)
                 risk = _percentile(raw_formula)
                 formula_id = "0.60_RATE_MINUS_MEDIAN60_0.40_DELTA5"
+            elif sensor_id == "P4.6":
+                d21 = value - raw[index - 21] if index >= 21 else None
+                d63 = value - raw[index - 63] if index >= 63 else None
+                tightening = 0.70 * d63 + 0.30 * d21 if d21 is not None and d63 is not None else None
+                raw_formula.append(tightening)
+                risk = _percentile(raw_formula)
+                formula_id = "0.70_DELTA63_0.30_DELTA21"
             else:
                 continue
             source = rows.iloc[index]

@@ -1,5 +1,7 @@
 # Backup History
 
+- `2026-09-11T00-15-00+08-00-job1-twg-false-final-na-correction`: pre-change snapshot for the official-source reclassification and P3.3/P4.6 correction.
+
 - `2026-09-10T23-55-00+08-00-job1-twg-all-pools-final-source-closure`: pre-change snapshot for the final P1-P7 TW-G source closure, CBC call-loan materialization, terminal NA matrix, output replay, and GPT freeze-review reconciliation at `HISTORY/backup/2026-09-10T23-55-00+08-00-job1-twg-all-pools-final-source-closure/`.
 
 - `2026-09-10T22-22-45+08-00-job1-twg-source-materialization-r2`: pre-change snapshot for official/public TW-G round 2 source materialization, deterministic replay, and review-gate reconciliation at `HISTORY/backup/2026-09-10T22-22-45+08-00-job1-twg-source-materialization-r2/`.
