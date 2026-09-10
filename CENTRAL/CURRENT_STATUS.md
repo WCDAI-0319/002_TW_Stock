@@ -1,12 +1,12 @@
 # Current Status
 
-Status: JOB_1_INDUSTRY_LIFECYCLE_REPAIRED__EXTERNAL_SEED_BLOCKED
+Status: JOB_1_COMPLETED__AWAITING_USER_APPROVAL_FOR_ANY_NEXT_JOB
 
 ## Current Phase
 
-Job 1's dated market/industry lifecycle implementation was repaired and rerun against 3,766,335 protected 2017-2025 presence rows. The static code-to-market defect is removed, 2026 is rejected, official TWSE terminated-listing lifecycle evidence is materialized, and the remaining coverage deficit is fail-closed: 104,582 rows across 120 codes. Job 2 remains unauthorized.
+Job 1's dated market/industry lifecycle implementation is complete against 3,766,335 protected 2017-2025 presence rows. The segmented residual v2 ingress was validated at 124 codes / 154 intervals, canonicalized under `DATA/derived/monster50_job1/`, and removed from `DATA/Download`. The final coverage audit has 2,276 intervals, zero missing presence rows, zero unmapped codes, zero lifecycle conflicts, and zero failure-report rows. Job 2 remains unauthorized.
 
-The residual blocker is external historical source evidence, not an implementation ambiguity. The expected hashed 2017 TWSE/TPEx industry seed snapshot directories are absent from both Run Two and the read-only Run One root. Of the 120 residual codes, 115 have a dated market lifecycle but lack an authorized 2017 industry seed/event chain; 5 lack lifecycle evidence. The complete table is `DATA/derived/monster50_job1/industry_intervals_2017_2025_failures.csv`. No present-day/static category output or OHLCV disappearance date was used to fill the gap.
+The v2 residual chain supplies the dated lifecycle and industry evidence that removed the previous residual gap. Its canonical form is `DATA/derived/monster50_job1/industry_residual_v2_2017_2025.csv`; it retains source/evidence fields and does not reference `DATA/Download`. No present-day/static category output or OHLCV disappearance date was used.
 
 ## Active Task
 
@@ -16,7 +16,7 @@ The applied Run One final component authority map preserves Monster50 D47/D31-D3
 
 Rapid20 is not rejected on the weak Fast baseline. `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` produced 9,599 evaluated 2018-2025 trades, average return 0.97%, median return -3.00%, profit factor 1.13, and 5/8 positive years. It is a research candidate only: its source remains `PIT_PROXY_RESEARCH_ONLY`, the downside is deeper than Fast, and no D62 fast-exit overlay passed incrementally.
 
-Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The approved package plus lifecycle repair materialized 2,149 intervals, but cannot cover the remaining 104,582 required presence rows without forbidden static backfill. This input cannot be removed without changing the controlling candidate definition. The user decision is whether to provide/authorize dated coverage for the 120 residual codes, or authorize a separately specified industry-free Monster50 challenger; neither choice is autonomous.
+Monster50's current D31-style rebuild directly consumes dated industry membership, `industry_rs20`, and `stock_vs_ind20`. The approved package plus lifecycle repair and canonical residual v2 chain materialized 2,276 intervals with full protected presence coverage. Any next Job still requires explicit user approval.
 
 ## GitHub Verification
 

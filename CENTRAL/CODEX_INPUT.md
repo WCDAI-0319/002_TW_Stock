@@ -1,10 +1,12 @@
-status: READY
+status: COMPLETE
 watcher_execution: MANUAL
 task_id: JOB1-RESIDUAL-V2-COVERAGE-20260910-04
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
+
+Execution result: `JOB1-RESIDUAL-V2-COVERAGE-20260910-04` completed. The canonical residual chain covers the protected 2017-2025 presence dataset with `missing_historical_tradable_security_date_industry = 0` and `unmapped_codes = []`. No follow-on Job is authorized by this record.
 
 ## Job 1 — residual v2 segmented ingress + full coverage rerun
 
