@@ -1,47 +1,23 @@
-status: READY
-task_id: JOB1-AUTONOMOUS-RELATIVE-OPTIMUM-SEARCH-20260910-11
+status: IDLE
+task_id: IDLE
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 1d016d94d947662cdcafe36b52698a00bc250f79
+input_hash_or_blob: 3be0246e8ee3bbd8eeaa875ecc34e2dec19d64ca
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
+Status: `IDLE_GPT_PREWORK`
 
-Active task: autonomously search for a materially better, robust Job 1 relative-optimum frontier for Monster50 before any Job 2 transition.
+Previous task `JOB1-AUTONOMOUS-RELATIVE-OPTIMUM-SEARCH-20260910-11` is paused/superseded before execution.
 
-Mandatory context:
-- corrected one-active-position-per-code baseline: 3,073 executable trades from 9,410 trigger signals;
-- all 6,282 repeated active-position triggers remain preserved for future Job 2 add/reduce research and must not become Job 1 entries;
-- existing non-frozen finalists RET60_Q20 and RET60_Q40 remain comparison anchors;
-- Run One D47/D50 sparse high-return cohorts are diagnostic teacher evidence only because their upstream membership was outcome-selected/future-informed;
-- read `CENTRAL/DISCUSSION_BRIEF.md`, current tuning conclusion, and Run One forensic report before research.
+GPT owns the current prework stage. No Codex execution is authorized until a new explicit READY dispatch is published after GPT exhausts feasible analysis/design work.
 
-Authorization:
-- not limited to current D31 structure, RET60 thresholds, existing tiers, ranking, Entry, D44/D42 exact rules, or prior parameter ranges;
-- may redesign PIT-safe Job 1 Select / Entry / Profit / Exit and use low-complexity chronological statistical/ML challengers for interaction discovery;
-- use staged pruning and robustness validation rather than unlimited exact-point brute force.
-
-Desired final frontier:
-- BALANCED candidate where supported;
-- HIGH_PRECISION candidate where supported;
-- HIGH_CAPTURE candidate where supported;
-- at most 3 serious Monster50 finalists after pruning dominated variants.
-
-Hard boundaries:
-- 2017-2025 only; 2026 sealed;
-- Run One read only;
-- no Job 2 allocation/sizing/compounding/add-reduce/G/TW-G/Crash/Recovery execution;
-- no year-specific hindsight rules;
-- no future MFE/first50/accepted membership as live features;
-- no silent model freeze.
-
-Required output:
-`RESULTS/JOB_1_AUTONOMOUS_RELATIVE_OPTIMUM_20260910.md`
-
-End state exactly one of:
-- `JOB_1_RELATIVE_OPTIMUM_READY_FOR_USER_DECISION`
-- `JOB_1_RELATIVE_OPTIMUM_BLOCKED`
-
-Do not start Job 2.
+Current approved direction:
+- tune Monster50, Rapid20 and future alpha branches independently;
+- use stronger years for initial alpha discovery, then progressively add bridge/stress years;
+- allow the same strategy architecture to have regime-dependent parameter surfaces, but never calendar-year-specific live rules;
+- preserve a later interface for Job 2 / G to choose/interpolate parameter surfaces from decision-time observable regime state;
+- 2017 is warm-up under the current 252-session history contract;
+- 2026 remains sealed;
+- no Job 2 execution.
