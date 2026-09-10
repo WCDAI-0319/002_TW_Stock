@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 watcher_execution: MANUAL
 task_id: JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19
 target_repo: WCDAI-0319/002_TW_Stock
@@ -14,9 +14,9 @@ Recommended model: `GPT-5.6 Sol / High`.
 ## Required order
 1. Follow normal repo recovery/read order and pull `main` fast-forward only.
 2. Run `tools/do_job_preflight.ps1` for this exact READY pair.
-3. **Phase 0 first:** inspect and consume ALL `DATA/Download/` ingress. Current consolidated package:
-   `DATA/Download/GPT_HANDOFF_20260910_2020_TWG_HISTORICAL_DAILY_FOUNDATION/`
-4. Read its `HANDOFF_MANIFEST.md`, `TWG_EXECUTION_SPEC.md`, and `ACCEPTANCE_MATRIX.md`; validate against current canonical authority.
+3. **Phase 0 first:** inspect and consume ALL `DATA/Download/` ingress. The consumed consolidated package is archived at:
+   `HISTORY/ingress/JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19/`
+4. Read archived `HANDOFF_MANIFEST.md` and `ACCEPTANCE_MATRIX.md`, plus canonical `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`; validate against current authority.
 5. Canonicalize the user-approved CA-censored research gate and compatible TW-G authority merge. Do not resurrect superseded G parameters.
 6. Remove consumed ingress and verify `DATA/Download/` is empty **before substantive implementation**.
 7. Before governance/model/data-authority/code mutations, execute `SKILLS/backup/SKILL.md` for the affected surface.
@@ -46,3 +46,9 @@ End exactly one:
 - `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
 
 Push and STOP.
+
+## Execution Result
+
+Final state: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`.
+
+The deterministic 2017-2025 foundation and all required fail-closed ledgers were produced, but the accepted source subset reaches only P2 30% and P4 25% maximum coverage. No date reaches an operational 40% pool threshold, so formal G state/cap output remains `NA` pending GPT review and an additional exact-source package.

@@ -2,7 +2,7 @@
 
 Date: 2026-09-10
 
-Status: `GPT_APPROVED_RESEARCH_CONTRACT__SOURCE_MATERIALIZATION_PENDING`
+Status: `CA_CENSORED_RESEARCH_ALLOWED__FORMAL_FREEZE_BLOCKED`
 
 ## Purpose
 
@@ -164,6 +164,14 @@ After implementation, each path must be exactly one of:
 - `CA_COMPLEX_EVENT_FAIL_CLOSED`
 - `CA_SOURCE_MISSING_FAIL_CLOSED`
 - `CA_SOURCE_CONFLICT_FAIL_CLOSED`
+
+## Current Censored-Research Gate
+
+User-approved decision: `CA_CENSORED_RESEARCH_ALLOWED__FORMAL_FREEZE_BLOCKED`.
+
+The corrected foundation contains 3,098 executable trades. The 3,028 `CA_NO_EVENT_PATH` trades are eligible for censored research; 70 strict entitlement-crossing trades remain fail-closed. The label set contains 9,047 CA-clean eligible paths and 250 strict entitlement-crossing fail-closed paths. Official entitlement terms remain missing for 111 historical events, so full-sample formal performance and final freeze remain blocked.
+
+Fail-closed rows may not feed outcome labels, tuning objectives, candidate-quality metrics, or formal performance. CA/censor status may not become a live Select/Entry feature. Every serious comparison must report censor counts, rates, and concentration. This decision does not make CA status a TW-G input and does not block independent TW-G source/materialization work.
 
 ## Non-Goals
 

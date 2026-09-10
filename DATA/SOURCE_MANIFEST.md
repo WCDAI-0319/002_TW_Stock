@@ -23,7 +23,11 @@ Initial source packages are bootstrap provenance. They require Job 0 source/PIT 
 
 ## Job 1 Materialized Sources
 
-No new source is certified by the current acquisition plan. `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` specifies the pending official-source route for the four current scanner dependencies and the optional revenue radar source.
+The Monster50 acquisition plan remains planning metadata. For TW-G, the historical foundation materializes only the previously PIT-certified FRED subset; it does not promote uncertified Taiwan or macro sources.
+
+| ID | Source | Local path | Status | Limitation |
+| --- | --- | --- | --- | --- |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | PIT-certified FRED L1 panel plus read-only Run One Taiwan trading-calendar proxy | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_PARTIAL__GLOBAL_STATE_BLOCKED` | P2.1, P2.2, P4.2, and P4.5 are materialized. Maximum pool coverage is P2 30% and P4 25%; no pool/date reaches the 40% operational threshold. The calendar proxy hashes are retained but do not certify market-price sensors. |
 
 ## Canonicalized Former Download Inputs
 

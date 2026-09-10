@@ -4,6 +4,8 @@
 
 - `2026-09-10T17-17-15+08-00-job1-m50-gpt-review-reconciliation`: pre-change snapshot for GPT review reconciliation of Monster50 CA convention, current status, handoff, and Job 1 G-conditioning roadmap language at `HISTORY/backup/2026-09-10T17-17-15+08-00-job1-m50-gpt-review-reconciliation/`.
 
+- `2026-09-10T20-30-54+08-00-job1-twg-historical-daily-foundation`: pre-change snapshot for the approved TW-G historical daily foundation canonicalization, source/data authority updates, deterministic implementation, and final state reconciliation at `HISTORY/backup/2026-09-10T20-30-54+08-00-job1-twg-historical-daily-foundation/`.
+
 - `2026-09-10T17-05-00+08-00-job1-m50-data-foundation-audit`: pre-change snapshot for the Monster50 feature-CA-safe data-foundation audit and final state reconciliation at `HISTORY/backup/2026-09-10T17-05-00+08-00-job1-m50-data-foundation-audit/`.
 
 - `2026-09-10T14-45-00+08-00-job1-gpt-handoff-upload`: pre-change snapshot for the GPT TW-G ingress handoff status reconciliation at `HISTORY/backup/2026-09-10T14-45-00+08-00-job1-gpt-handoff-upload/`.

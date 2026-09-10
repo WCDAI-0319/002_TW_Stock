@@ -1,26 +1,20 @@
 # Current Status
 
-Status: `GOV_REPO_HYGIENE_WORKFLOW_READY_FOR_GPT_REVIEW`
+Status: `TW_G_HISTORICAL_DAILY_FOUNDATION_BLOCKED`
 
-## Governance Result
+## Execution Result
 
-Repository ownership and the original lightweight GPT/Codex workflow have been repaired. `CENTRAL/` now contains active authority/control and concise recovery aids only. Completed audit evidence is under `RESULTS/`; historical decision/execution streams, the dated G approval record, and consumed ingress are under `HISTORY/`. Model/research runners live with their branch modules under `CODE/`; `tools/` contains operational tooling only.
+The approved Job 1 TW-G historical foundation task completed its deterministic implementation, PIT timing guards, source/coverage accounting, and 2017-2025 replay. The canonical output contains 2,194 Taiwan decision dates from 2017-01-03 through 2025-12-31 and reproduces with identical frame hashes.
 
-The canonical workflow remains:
+Only four sensors are currently both source-certified and exactly implementable: P2.1, P2.2, P4.2, and P4.5. Maximum date-level pool coverage is P2 30% and P4 25%; all other pools are 0%. No date has an operational pool at the 40% threshold, so all formal G states and caps are `NA`. Thirty-eight low-coverage Orange-route observations remain non-live diagnostic evidence only.
 
-`GPT writes CENTRAL/CODEX_INPUT.md + matching CENTRAL/CODEX_JOB_STATE.md + optional DATA/Download payload -> user says do job -> Codex pulls/preflights -> Phase 0 consumes all Download ingress -> task -> tests -> Rule Audit when required -> push -> STOP`
+## Preserved Job 1 State
 
-The superseded Download-to-CODEX_INPUT translation architecture was not implemented. `DATA/Download/` is empty.
+Monster50 censored research is allowed on 3,028 `CA_NO_EVENT_PATH` trades and 9,047 CA-clean labels. The 70 crossing trades, 250 crossing labels, and 111 source-missing events remain fail-closed and continue to block formal full-sample/final freeze.
 
-## Research State Preserved
+## Blockers And Boundary
 
-Job 1 remains at its Monster50 corporate-action review gate. The corrected foundation is 9,410 triggers / 3,098 executable trades; 3,028 no-event paths are economically eligible. Seventy trade paths and 250 label paths across 111 events remain source-missing fail-closed. This governance task makes no CA-censored research decision.
-
-Daily frozen TW-G conditioning remains the approved Job 1 direction only after its source/coverage/PIT ledger passes review. Its durable contract is in `MODEL/MODULE_CONTRACTS.md`.
-
-## Boundaries And Gate
-
-- No model research or tuning was performed.
-- No D23, TW-G implementation/tuning, Rapid20 research, Job 2, or 2026 outcome work was performed.
-- Run One remains read only.
-- STOP for GPT review; no automatic follow-on is authorized.
+- TW-G needs additional exact public/official date-level sources and defensible PIT/revision treatment sufficient to reach operational pool coverage.
+- P4.3 remains `NA_FORMULA_AMBIGUOUS` because the approved level-plus-V20 blend has no exact frozen coefficients.
+- No Monster50 D23/Select tuning, Rapid20 research, Job 2, allocation/sizing/NAV, or 2026 outcome work was performed.
+- Run One remained read only. STOP for GPT review; no automatic follow-on is authorized.
