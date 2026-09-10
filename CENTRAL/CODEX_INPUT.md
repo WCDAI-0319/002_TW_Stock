@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETED
 watcher_execution: MANUAL
 task_id: JOB1-PERFORMANCE-TUNE-AND-AUTONOMOUS-RESEARCH-20260910-09
 target_repo: WCDAI-0319/002_TW_Stock
@@ -233,3 +233,9 @@ End with exactly one state:
 - `JOB_1_TUNING_BLOCKED`
 
 Do not authorize or start Job 2.
+
+## Completion
+
+Final state: `JOB_1_TUNING_READY_FOR_USER_DECISION`.
+
+The completed package is `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md`. It retains `RET60_Q20` and `RET60_Q40` as non-frozen selection finalists and retains `EARLY_D5_MFE5_DD10` only as a defensive exit comparison. Job 2 is not authorized.

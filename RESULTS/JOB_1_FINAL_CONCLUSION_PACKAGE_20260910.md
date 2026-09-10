@@ -1,6 +1,8 @@
 # Job 1 Final Conclusion Package
 
-Status: `JOB_1_READY_FOR_USER_DECISION`
+Status: `SUPERSEDED_BY_JOB_1_TUNING_CONCLUSION_PACKAGE_20260910`
+
+Superseded checkpoint. The completed performance-tuning conclusion is `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md`.
 
 ## Independent Lanes
 
