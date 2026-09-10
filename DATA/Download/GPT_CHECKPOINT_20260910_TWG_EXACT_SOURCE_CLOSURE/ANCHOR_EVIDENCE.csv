@@ -1,0 +1,13 @@
+anchor_id,source_key,evidence,implication
+A01,TWSE_T86,"TWSE official page states information is provided from 2012-05-02",P3.8 covers entire 2017-2025 horizon if bulk extraction succeeds
+A02,TPEX_INST_FLOW,"TPEx official institutional-trading pages state data availability from 2007/2015 depending table",TPEx flow history is not a 2017 availability blocker
+A03,TWSE_BWIBBU,"TWSE official page states P/E dividend yield P/B data available since 2005-09-01 and uses most recent MOPS-filed financials without back-calculation",P7.1 has strong historical/PIT source behavior for 2017-2025
+A04,NASDAQ_SOX,"Nasdaq Index History page exists for SOX with Download and All/10Y history controls",P3.4 exact official index route identified
+A05,NASDAQ_COMP,"Nasdaq Index History page exists for COMP with Download and All/10Y history controls",P3.5 exact index frozen to Nasdaq Composite
+A06,FRED_DEXJPUS,"FRED DEXJPUS identifies source as Federal Reserve H.10; daily noon New York buying rate",P3.7 source identity frequency and clock are explicit
+A07,FRED_NFCI,"FRED NFCI: weekly ending Friday; date range begins 1971-01-08",P4.8 history exists but revision/publication timing still requires PIT treatment
+A08,TAIFEX_INST_FUT,"TAIFEX institutional futures page notes older historical data availability and Historical Data Application route",P3.9 is acquirable but intentionally deferred from MVP
+A09,MOEA_EXPORT_ORDERS,"MOEA export-order releases publish timestamp/date and downloadable historical tables",P5.5 can be release-time PIT materialized
+A10,MOEA_INDUSTRIAL_PRODUCTION,"MOEA maintains historical industrial-production monthly-report archive",P6.1 exact official archive route identified
+A11,RUN2_LISTING_CHAIN,"Run Two audit: 440 post-2017 entries; 0 missing listing date; 0 missing initial industry",P7.7 and candidate P7.4 have materially improved PIT membership inputs
+A12,RUN2_INDUSTRY_EVENTS,"Run Two industry-event audit still shows incomplete official closure in multiple TWSE/TPEx years",P7.4 cannot yet be promoted solely from the listing chain
