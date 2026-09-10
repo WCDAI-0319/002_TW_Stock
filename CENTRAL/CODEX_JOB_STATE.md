@@ -1,33 +1,47 @@
-status: COMPLETED
-task_id: JOB1-RUN1-FORENSIC-PERFORMANCE-COMPARISON-20260910-10
+status: READY
+task_id: JOB1-AUTONOMOUS-RELATIVE-OPTIMUM-SEARCH-20260910-11
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: f34327f76f9984b7f55522eb264e8b39c9b90307
+input_hash_or_blob: 1d016d94d947662cdcafe36b52698a00bc250f79
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
+Status: `READY_FOR_MANUAL_CODEX_EXECUTION`
 
-Completed task: forensic comparison of Run One Monster50-style performance against current Run Two Job 1 baseline/finalists before any further tuning.
+Active task: autonomously search for a materially better, robust Job 1 relative-optimum frontier for Monster50 before any Job 2 transition.
 
-Required focus:
-1. Read Run One root `C:\Users\User\Desktop\OPEN_AI\飆股` as STRICTLY READ ONLY.
-2. Recover actual Run One per-trade / MFE / accepted-trade / portfolio metrics and their exact semantics.
-3. Explain why remembered Run One returns may exceed current Run Two ~1.5-2.5% mean realized return/trade.
-4. Test semantic differences: MFE vs realized, winner/accepted filtering, overlap, Select/Entry universe, exit rules, price convention, portfolio/NAV metrics, period/cohort.
-5. Build an apples-to-apples bridge where possible.
-6. Return up to 5 PIT-safe `SAFE_TO_RETEST` ideas; do not execute another tuning sweep yet.
+Mandatory context:
+- corrected one-active-position-per-code baseline: 3,073 executable trades from 9,410 trigger signals;
+- all 6,282 repeated active-position triggers remain preserved for future Job 2 add/reduce research and must not become Job 1 entries;
+- existing non-frozen finalists RET60_Q20 and RET60_Q40 remain comparison anchors;
+- Run One D47/D50 sparse high-return cohorts are diagnostic teacher evidence only because their upstream membership was outcome-selected/future-informed;
+- read `CENTRAL/DISCUSSION_BRIEF.md`, current tuning conclusion, and Run One forensic report before research.
 
-Current Run Two executable semantics remain one active position per code. All 9,410 trigger signals remain preserved; 6,282 active-position repeated triggers remain future Job 2 evidence.
+Authorization:
+- not limited to current D31 structure, RET60 thresholds, existing tiers, ranking, Entry, D44/D42 exact rules, or prior parameter ranges;
+- may redesign PIT-safe Job 1 Select / Entry / Profit / Exit and use low-complexity chronological statistical/ML challengers for interaction discovery;
+- use staged pruning and robustness validation rather than unlimited exact-point brute force.
 
-Do not use 2026 outcomes. Do not start Job 2, Crash/TW-G, sizing, allocation, compounding, or add/reduce-position logic.
+Desired final frontier:
+- BALANCED candidate where supported;
+- HIGH_PRECISION candidate where supported;
+- HIGH_CAPTURE candidate where supported;
+- at most 3 serious Monster50 finalists after pruning dominated variants.
+
+Hard boundaries:
+- 2017-2025 only; 2026 sealed;
+- Run One read only;
+- no Job 2 allocation/sizing/compounding/add-reduce/G/TW-G/Crash/Recovery execution;
+- no year-specific hindsight rules;
+- no future MFE/first50/accepted membership as live features;
+- no silent model freeze.
 
 Required output:
-`RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`
+`RESULTS/JOB_1_AUTONOMOUS_RELATIVE_OPTIMUM_20260910.md`
 
 End state exactly one of:
-- `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
-- `JOB_1_RUN1_FORENSIC_BLOCKED`
+- `JOB_1_RELATIVE_OPTIMUM_READY_FOR_USER_DECISION`
+- `JOB_1_RELATIVE_OPTIMUM_BLOCKED`
 
-Final state: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`. The report at `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md` records verified performance semantics, the apples-to-apples bridge, and non-promoted safe concepts. No Job 2 work is authorized.
+Do not start Job 2.
