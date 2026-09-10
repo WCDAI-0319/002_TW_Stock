@@ -2,7 +2,7 @@
 
 ## Latest Checkpoint
 
-Status: `JOB_1_TUNING_READY_FOR_USER_DECISION`
+Status: `JOB_1_RUN1_FORENSIC_READY_FOR_USER_DECISION`
 
 ## Latest Closure
 
@@ -10,6 +10,7 @@ Status: `JOB_1_TUNING_READY_FOR_USER_DECISION`
 - Historical diagnostic only: Monster50's original independent research-proxy replay produced 9,345 2018-2025 signal-level rows (1.43% average return, -2.16% median, PF 1.25). It is superseded as executable density by the corrected 3,073-trade one-active-position-per-code ledger.
 - Rapid20 remains an independent `RAPID20_RESEARCH_CANDIDATE_ONLY` on its completed 9,599-trade proxy evidence.
 - Monster50 tuning completed on the corrected 3,073-trade baseline. `RET60_Q20` is the balanced selection finalist; `RET60_Q40` improves mean/PF more but retains only 59.29% / 53.13% of baseline >=+20% / >=+50% opportunities. `EARLY_D5_MFE5_DD10` is defensive-only because it lowers aggregate mean/PF.
+- Run One forensic recovery verified that D47's 59-row 17.76% mean realized return and 1,047.75% equal-unit sum are real diagnostic outputs, but not a comparable portfolio result. D47/D50 cohorts are future-label-evaluated and PIT-unverified; the archived ledger has no same-code overlap. See `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`.
 
 ## Completed Work
 
@@ -29,4 +30,4 @@ Do not promote D31/D36 or D32/D36 historical thresholds: both were outcome-selec
 
 ## State Reconciliation
 
-`RESULTS/JOB_1_MONSTER50_CONCLUSION_PACKAGE.md`, `RESULTS/JOB_1_MONSTER50_FINAL_CLOSURE_20260909.md`, `RESULTS/JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE.md`, and `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260910.md` are superseded checkpoints. The final Job 1 tuning state is recorded in `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md`.
+`RESULTS/JOB_1_MONSTER50_CONCLUSION_PACKAGE.md`, `RESULTS/JOB_1_MONSTER50_FINAL_CLOSURE_20260909.md`, `RESULTS/JOB_1_CORE_TRADE_MODEL_FREEZE_CANDIDATE.md`, and `RESULTS/JOB_1_FINAL_CONCLUSION_PACKAGE_20260910.md` are superseded checkpoints. `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md` remains the tuning conclusion; the latest Job 1 forensic state is `RESULTS/JOB_1_RUN1_FORENSIC_PERFORMANCE_COMPARISON_20260910.md`.
