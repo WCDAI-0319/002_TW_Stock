@@ -7,6 +7,7 @@ Status: `JOB1_SOURCE_AND_G_DATA_COMPLETION_GATED`
 - Monster50's dated-industry hard gap is closed: the current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
 - Rapid20 source certification is `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and remains `PIT_PROXY_RESEARCH_ONLY`. It requires four separate official source inventories: complete TWSE/TPEx OHLCV cache and manifest, independent ordinary-common lifecycle/transfer chain, complete price-discontinuity event ledgers, and full official 0050 continuity inputs.
 - TW-G's contract and engine are frozen for Job 1 research, but historical data is incomplete: 23 of 69 sensors are `PIT_CERTIFIED_MATERIALIZED`; 33 original and 13 `REPLACEMENT_V1` contracts still require exact historical PIT panels. The remaining 46 sensors are date-level `NA` and do not count as materialized coverage.
+- `JOB1-DATA-SOURCE-CLOSURE-20260911-27` remains blocked on those material source panels and inventories; it added no inferred data. Its separate GPT dispatch write-scope guard is integrated into normal preflight.
 
 ## Rapid20 source certification
 
