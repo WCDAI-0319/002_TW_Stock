@@ -1,224 +1,329 @@
-# GPT Handoff — TW-G Final G Closure
+# GPT Handoff — TW-G Final G Closure / Zero Conceptual-NA
 
 Task target: `JOB1-TWG-FINAL-G-CLOSURE-20260911-24`
 
-Purpose: finish TW-G in one last pass. This handoff freezes every remaining formula/denominator that GPT can define without outcome tuning, separates genuine optional/unavailable sensors, and gives Codex one final acquisition/materialization/replay/freeze job. No further formula-closure round is intended.
+Purpose: finish TW-G in one final pass. This revision supersedes the earlier optional-NA doctrine. Every one of the 69 sensors must end with an executable original definition or an explicitly named PIT-safe replacement definition. Permanent sensor-level conceptual blanks are not accepted. Date-level NA remains valid for warm-up, not-yet-published observations, insufficient same-date coverage, or source outages on specific dates.
 
-## 0. Global rules
+## 0. Hard global rules
 
-- Preserve existing pool budgets, aggregation, coverage factors, Yellow/Orange/Red/Recovery rules, PIT windows, and caps exactly.
+- Preserve existing pool budgets, weights, PoolRisk aggregation, CoverageFactor, Yellow/Orange/Red/Pressure/P1xP3/Recovery rules, PIT percentile windows, and caps exactly.
 - 2017-2025 only. 2026 remains sealed.
-- No alpha/PnL/MFE/MAE/future label input.
-- No outcome-tuned parameter search.
-- Missing/unverified = NA; no favorable fill; no current-history backfill.
-- Slow-release data: use original release/vintage if available; first eligible at next Taiwan tradable open after publication/effective time under the conservative contract.
-- Market-wide PIT ordinary-equity universe when required: TWSE+TPEx ordinary common equities only, listed and tradable on the decision date; exclude ETFs, ETNs, warrants, preferred shares, TDRs, funds, CBs and non-common instruments. Use dated listing/termination/transfer chain. A firm contributes only when every required same-date/as-of input is valid.
-- PIT market cap: official issued shares available at decision time multiplied by same-date official close. Never future-backfill shares.
-- Aggregation denominators always use the valid PIT universe for that sensor/date only; emit coverage alongside value.
+- No alpha/PnL/MFE/MAE/future-label input and no outcome-tuned parameter search.
+- Never fill missing with zero/favorable state/current revised history.
+- Slow releases use actual first publication/release/vintage; conservative eligibility is next Taiwan tradable open after publication/effective time unless an earlier decision cutoff is proven.
+- Ordinary-equity PIT universe: TWSE+TPEx ordinary common equities listed and tradable on that decision date; exclude ETF/ETN/warrant/preferred/TDR/fund/CB/non-common instruments. Use dated listing/termination/transfer chain.
+- PIT market cap = issued shares known at decision time * same-date official close. TWSE may use MI_QFIIS issued-share fields plus MI_INDEX close; TPEx may use official Daily Stock Market Value List / issued capital fields. Never future-backfill shares.
+- Every replacement must have a distinct `REPLACEMENT_V1` lineage. Do not silently rename it as the original sensor. If the original source later becomes fully PIT-safe, it may supersede the replacement in a future version, not inside this job.
+- Final target is **0 permanent conceptual NA across 69 sensors**. Date-level NA is allowed and must be reflected in coverage.
 
-## 1. Newly frozen exact formulas / semantics
+## 1. Preserve already materialized sensors
 
-These are new Run Two GPT closures, not recovered legacy parameters. Canonicalize them explicitly if implementation/tests pass.
+Preserve all 23 currently PIT-certified sensors and their hashes/valid intervals. Do not re-derive unless required by deterministic replay. This includes P1.1-P1.5/P1.16, P2.1/P2.2/P2.6, P3.1/P3.2/P3.3/P3.4/P3.5/P3.6/P3.7, P4.2/P4.3/P4.4a/P4.5/P4.6/P4.7, and P6.4.
+
+## 2. Original sensors that GPT has now source-closed
 
 ### P1.6 HH/HL breakout failure — weight 1.5
-Index-only TAIEX rule; no constituent chain required.
-- `structure_break_t = 1` iff `Close_t < min(Close_{t-20:t-1})`, else 0.
-- For each j in t-4..t, define `breakout_level_j = max(High_{j-60:j-1})`; `breakout_j = Close_j > breakout_level_j`.
-- `breakout_failure_t = 1` iff any breakout_j occurred and `Close_t < breakout_level_j` for at least one such j, else 0.
-- raw risk = `0.60*structure_break + 0.40*breakout_failure`.
-- Then apply the normal PIT percentile machinery; higher is riskier.
+Use existing TAIEX OHLC.
+- `structure_break_t = 1` iff `Close_t < min(Close_{t-20:t-1})`.
+- For each j in t-4..t: `breakout_level_j=max(High_{j-60:j-1})`; breakout if `Close_j > breakout_level_j`.
+- `breakout_failure_t=1` iff any such breakout occurred and `Close_t < breakout_level_j`.
+- raw=`0.60*structure_break+0.40*breakout_failure`; normal daily PIT percentile.
 
-### P1.12 Top10 contribution concentration — weight 1.0
-- Universe = PIT ordinary-equity universe with valid market cap and daily return.
-- Prior-session market-cap weights `w_i` normalized across valid firms.
-- Daily absolute contribution `c_i = abs(w_i * r_i)`.
-- Top10 = ten largest prior-session market caps.
-- raw = `sum(c_i for Top10) / sum(c_i for all valid firms)`; NA if denominator=0.
-- Higher concentration is riskier; daily PIT percentile.
+### P1.7/P1.8/P1.9/P1.10/P1.11/P1.15 market breadth
+Sources:
+- TWSE Daily Close / `MI_INDEX`, history from 2004-02-11, CSV.
+- TPEx Daily Stock Quotes, history from 2007-01, CSV.
+- Existing dated listing/type chain determines ordinary-equity PIT universe.
+Formulas remain canonical:
+- P1.7 `1 - share(valid PIT equities Close>MA50)`.
+- P1.8 `1 - share(valid PIT equities Close>MA200)`.
+- P1.9 negative robust-normalized 20D cumulative `(Advancers-Decliners)` trend.
+- P1.10 `-log((NH52W+1)/(NL52W+1))` using same PIT universe.
+- P1.11 `-(Return20(EqualWeight PIT universe)-Return20(TAIEX))`.
+- P1.15 `(#ret<=-9% + 0.5*#(-9%<ret<=-7%))/valid PIT universe`.
+No present-day membership backfill.
+
+### P1.12 Top10 contribution — weight 1.0
+- Prior-session PIT mcap weights across valid ordinary equities.
+- `c_i=abs(w_i*r_i)`; Top10 = ten largest prior-session mcap firms.
+- raw=`sum(c_i Top10)/sum(c_i all)`; denominator 0 => date NA; daily PIT percentile.
 
 ### P1.13 leader dependence — weight 1.0
-- Leader = TSMC 2330 while it is valid/listed; otherwise NA.
-- `R20_cap = 20D return of TAIEX`.
-- `R20_ex2330 = 20D return of a PIT market-cap-weighted ordinary-equity basket excluding 2330`, weights fixed from prior session and rebalanced daily.
-- raw = `abs(R20_cap - R20_ex2330)`.
-- Higher dependence is riskier; daily PIT percentile.
+- Leader 2330 while valid/listed.
+- `R20_cap=TAIEX 20D return`.
+- `R20_ex2330=20D return of prior-session PIT-mcap weighted ordinary-equity basket excluding 2330`, daily rebalance.
+- raw=`abs(R20_cap-R20_ex2330)`; daily PIT percentile.
 
 ### P1.14 leader fragility — weight 0.5
-- Leaders = top 10 PIT market-cap ordinary equities determined using prior-session market cap.
-- For each valid leader require 50-session own-price history.
-- raw risk = `1 - (# leaders Close>MA50 / # valid leaders)`; require >=5 valid leaders, else NA.
-- Higher is riskier; daily PIT percentile.
+- Leaders=top10 prior-session PIT mcap ordinary equities.
+- raw=`1-(#valid leaders Close>MA50/#valid leaders)`; require >=5 leaders; daily PIT percentile.
+
+### P2.4 SLOOS tightening — weight 1.0
+Source: Federal Reserve SLOOS via ALFRED release vintages; use series `DRTSCILM` (large/mid C&I tightening) and `DRTSCIS` (small C&I tightening). Use value first available at each release, never current revised backfill.
+- raw = mean(DRTSCILM, DRTSCIS) when both first-release values valid; one-valid fallback prohibited.
+- release date -> next TW session; quarterly/release PIT percentile.
+
+### P2.5 Taiwan margin deleveraging — weight 3.0
+Source: TWSE MI_MARGN current RWD historical route / official CSV. Resume 724 cached schema-valid objects; use cache/resume/backoff and official CSV download route. Contiguous valid subintervals may materialize with explicit interval; no incomplete-gap pretending.
+- raw canonical=`0.70*(-delta5 log(MarginBalance))+0.30*(-delta20 log(MarginBalance))`.
+
+### P2.7 domestic bank default/delinquency — weight 2.0
+Source: Financial Supervisory Commission / Banking Bureau monthly `Financial Indicators`, table `Non-performing Loan Ratio Statistics`, Domestic Banks. Historical monthly reports explicitly contain 2017 onward and later years.
+- use Domestic Banks NPL ratio only.
+- raw=`0.60*delta12M(NPLRatio)+0.40*delta3M(NPLRatio)`; higher deterioration riskier.
+- publication date of monthly report -> next TW session; monthly PIT percentile.
+
+### P3.8 foreign spot flow — weight 2.0
+Source: TWSE T86 official historical CSV + same-scope TWSE stock turnover. T86 is numerator. Denominator must match TWSE ordinary stock/market scope; document proof before using FMTQIK/MI_INDEX turnover. No monthly substitute.
+- `FlowRatio=ForeignNetBuySell/TWSE_same_scope_turnover`.
+- raw=`0.70*(-sum5 FlowRatio)+0.30*(-sum20 FlowRatio)`; daily PIT percentile.
 
 ### P3.10 cross-asset disorder — weight 1.5
-Components: SOX, Nasdaq Composite, USD/TWD, USD/JPY, US 2Y yield.
-- For each component compute its 1-session absolute shock: abs(log return) for price/FX indices; abs(level change) for US2Y.
-- Convert each shock independently to its own normal daily PIT percentile using the existing daily percentile window.
-- Require >=2 valid components.
-- raw risk = `sqrt(mean(component_shock_percentile^2))` over valid components.
-- Do not reuse already directional P2/P3 risk scores; use raw component shocks to avoid sign/double-count ambiguity.
+Components: SOX, Nasdaq Composite, USD/TWD, USD/JPY, US2Y.
+- 1-session absolute shock: abs(log return) for price/FX; abs(level change) for US2Y.
+- independent daily PIT percentile for each component.
+- require >=2; raw=`sqrt(mean(component_percentile^2))`.
 
 ### P4.1 US inflation reacceleration — weight 2.0
-Use first-release/vintage Core PCE and Core CPI only.
-For each series X:
-- `Accel_X = annualized_3M_log_inflation(X) - 12M_log_inflation(X)`.
-- `annualized_3M_log_inflation = 4*(log(X_t)-log(X_{t-3}))`.
-- `12M_log_inflation = log(X_t)-log(X_{t-12})`.
-- raw risk = `0.60*Accel_CorePCE + 0.40*Accel_CoreCPI`.
-- Available only from the first vintage that contained the observation; actual release/vintage date -> next Taiwan tradable open.
-- Higher is riskier; monthly/release PIT percentile.
+Source: ALFRED first-release/vintage Core PCE and Core CPI.
+For each X: `Accel=4*(log(X_t)-log(X_t-3))-(log(X_t)-log(X_t-12))`.
+raw=`0.60*Accel_CorePCE+0.40*Accel_CoreCPI`; earliest vintage containing observation; monthly PIT percentile.
 
-### P4.8 broad financial conditions / NFCI — weight 2.0
-- Source = Chicago Fed NFCI first-available historical vintage via ALFRED where possible.
-- raw = NFCI level; higher/tighter is riskier.
-- For each observation use the earliest ALFRED vintage containing that value; `available_at = next Taiwan tradable open after that vintage/release date`.
-- Do not use today's revised historical path for past decisions.
-- Weekly/release PIT percentile.
+### P4.8 NFCI — weight 2.0
+Source: Chicago Fed NFCI through earliest ALFRED vintage containing each observation.
+- raw=NFCI level; higher=tighter=riskier; weekly/release PIT percentile.
+
+### P5.1 monthly revenue breadth — weight 2.5
+Source: MOPS historical monthly revenue filings. Prefer actual filing timestamp; conservative fallback M+1/10 after close only where actual time is unavailable and legal reporting deadline supports it.
+- canonical risk=`-(0.60*share positive YoY + 0.40*share accelerating YoY)` over valid PIT ordinary-equity firms.
+- require >=50 firms and report universe/mcap coverage.
 
 ### P5.3 margin breadth — weight 1.5
-- PIT ordinary-equity universe with current and previous-quarter operating margin both available by decision time.
-- `improving_i = 1` iff operating margin_q > operating margin_q-1.
-- breadth = mean(improving_i) across valid firms; require >=50 valid firms and >=20% PIT-universe coverage, else NA.
-- raw risk = `-breadth`; lower breadth is riskier; quarterly/release PIT percentile.
+Source: MOPS/XBRL PIT quarterly filings. MOPS supports four statements and XBRL bulk/single-company documents; listed/OTC IFRS data is available from 2013 onward.
+- improving=operating margin_q > q-1.
+- raw=`-mean(improving)`; require >=50 firms and >=20% PIT-universe coverage.
 
 ### P5.5 export orders — weight 1.5
-- Use official Taiwan export-order monthly first-release value.
-- `YoY_t = X_t/X_{t-12}-1`.
-- `Accel_t = YoY_t - YoY_{t-1}`.
-- raw risk = `-(0.60*YoY_t + 0.40*Accel_t)`.
-- Release date/time -> next Taiwan tradable open; monthly/release PIT percentile.
+Source: MOEA Export Orders monthly original releases / attached ODS/XLSX.
+- YoY=`X_t/X_t-12-1`; Accel=`YoY_t-YoY_t-1`; raw=`-(0.60*YoY+0.40*Accel)`.
 
-### P5.8 FCF/capex ROI mismatch — weight 1.0
-For PIT firms with TTM values available:
-- `CapexGrowth = TTM_Capex / lag12M_TTM_Capex - 1` (use positive cash-out capex magnitude).
-- `FCFGrowth = TTM_FCF / abs(lag12M_TTM_FCF) - sign-adjusted baseline`, implemented as ordinary growth only when both current and lag FCF are positive; otherwise use OperatingCashFlowGrowth if both current/lag OCF positive; if neither comparison valid -> firm NA.
-- firm mismatch = `CapexGrowth - FCFGrowth_or_OCFGrowth`.
-- sensor raw = market-cap-weighted median/weighted mean is prohibited ambiguity: freeze **market-cap-weighted mean** across valid firms, weights normalized on valid firms.
-- Higher mismatch is riskier; quarterly/release PIT percentile.
+### P5.8 FCF/capex mismatch — weight 1.0
+Source: MOPS/XBRL PIT statements and actual filing date.
+- CapexGrowth=`TTM_Capex/lag12M_TTM_Capex-1` using positive capex outflow magnitude.
+- FCFGrowth ordinary growth only when both current/lag FCF positive; else OCFGrowth when both valid positive; else firm NA.
+- firm mismatch=`CapexGrowth-FCFGrowth_or_OCFGrowth`; raw=valid-firm PIT-mcap weighted mean.
 
-### P6.2 export momentum — weight 1.5
-Already formula-complete; freeze explicitly:
-- Source = official MOF monthly exports first-release total export value.
-- `ExportYoY = X_t/X_{t-12}-1`.
-- `Accel = ExportYoY_t-ExportYoY_{t-1}`.
-- raw risk = `-(0.60*ExportYoY + 0.40*Accel)`.
-- Use original release page/attachment and PostDate/release date; next Taiwan tradable open.
+### P6.1 industrial production — weight 1.5
+Source: MOEA `歷年工業生產統計月報`; archive explicitly lists 2017 monthly reports and downloadable tables/full books. Use original monthly attachment and publication date.
+- raw canonical=`-(0.60*YoY_IP+0.40*delta1M_YoY_IP)`.
+
+### P6.2 exports — weight 1.5
+Source: MOF monthly original export release/table; 128 release pages already cached. Finish original attachment cache.
+- `ExportYoY=X_t/X_t-12-1`; Accel=`YoY_t-YoY_t-1`; raw=`-(0.60*YoY+0.40*Accel)`.
 
 ### P6.3 retail sales — weight 1.0
-- Source = official MOEA monthly retail sales first-release total retail-sales value/index, one homogeneous series only; if definition/splice changes, document and splice only if officially reconcilable, otherwise NA across incompatible segment.
-- `RetailYoY = X_t/X_{t-12}-1`.
-- `Accel = RetailYoY_t-RetailYoY_{t-1}`.
-- raw risk = `-(0.70*RetailYoY + 0.30*Accel)`.
-- Original release -> next Taiwan tradable open.
+Sources: MOEA statistical database / monthly wholesale-retail-food-service report; government open-data CSV for retail turnover is also available. Prefer original release attachment for PIT timing.
+- `RetailYoY=X_t/X_t-12-1`; Accel=`YoY_t-YoY_t-1`; raw=`-(0.70*YoY+0.30*Accel)`.
 
 ### P6.5 payroll/wage — weight 1.0
-Use the already-acquired original DGBAS monthly earnings release package.
-- `EmploymentGrowth = EmployeeCount_t/EmployeeCount_{t-12}-1`, using the total industry/employee-count series from the same release family; no month-over-month alternative.
-- `NominalRegularWageGrowth = RegularEarnings_t/RegularEarnings_{t-12}-1`.
-- `CPI_YoY_asof = latest Taiwan CPI YoY value whose release was public by the DGBAS earnings release timestamp/date`; never use a later CPI release.
-- `RealWageGrowth = NominalRegularWageGrowth - CPI_YoY_asof`.
-- raw risk = `-(0.50*EmploymentGrowth + 0.50*RealWageGrowth)`.
-- If either employment, regular earnings, or as-of CPI is missing -> sensor NA for that release.
-- Earnings release PostDate -> next Taiwan tradable open.
+Use already-acquired 108 DGBAS earnings releases/PDFs.
+- EmploymentGrowth=`EmployeeCount_t/EmployeeCount_t-12-1`.
+- NominalRegularWageGrowth=`RegularEarnings_t/RegularEarnings_t-12-1`.
+- CPI_YoY_asof=latest CPI YoY actually public by earnings release date.
+- RealWageGrowth=`NominalRegularWageGrowth-CPI_YoY_asof`.
+- raw=`-(0.50*EmploymentGrowth+0.50*RealWageGrowth)`.
 
-### P7 shared market-aggregation convention
-Unless a sensor below says otherwise, P7.1/P7.3/P7.4/P7.5/P7.7/P7.8 use the PIT TWSE+TPEx ordinary-equity universe. P7.9 is TWSE-only because MI_QFIIS is a TWSE source. Coverage must be reported.
-
-### P7.1 market valuation — weight 1.5
-Use PIT per-stock P/E and P/B observations only.
-- For valid positive P/E firms, aggregate earnings yield `EY = sum(w_i*(1/PE_i))`; `MarketPE = 1/EY` if EY>0.
-- For valid positive P/B firms, aggregate book yield `BY = sum(w_i*(1/PB_i))`; `MarketPB = 1/BY` if BY>0.
-- `w_i` = same-date PIT market-cap weights normalized separately on each valid subset.
-- raw risk = `0.60*PIT_pct(MarketPE)+0.40*PIT_pct(MarketPB)`.
-- Require >=50 valid firms and >=20% universe market-cap coverage for each component used.
+### P7.1 valuation — weight 1.5
+Sources:
+- TWSE BWIBBU daily per-stock P/E/P/B since 2005-09.
+- TPEx daily P/E/P/B since 2007-01.
+- PIT mcap from TWSE issued shares + close and TPEx Daily Stock Market Value List.
+For valid positive PE: `EY=sum(w*(1/PE)); MarketPE=1/EY`. Same for PB. raw=`0.60*Pct(MarketPE)+0.40*Pct(MarketPB)`; require >=50 firms and >=20% mcap coverage.
 
 ### P7.2 equity risk premium — weight 1.0
-- `ERP = 1/MarketPE - TW10YGovYield` using P7.1 MarketPE and official CBC 10-year government-bond yield.
-- CBC documents the 10Y yield as the weighted average yield on the most actively traded 10-year government bonds and daily/next-business-day dissemination.
-- raw risk input = `-ERP`; lower ERP is riskier; PIT percentile.
+Source: CBC official long-term government bond yield. CBC defines 10Y government-bond yield as weighted average yield on the most actively traded 10Y government bonds; daily data, next-business-day dissemination.
+- `ERP=1/MarketPE-TW10YGovYield`; raw input=`-ERP`; PIT percentile.
 
 ### P7.3 Top10 concentration — weight 1.0
-- `Top10Share = sum(market_cap of 10 largest PIT firms) / TotalMarketCap`.
-- raw = Top10Share; higher is riskier; monthly PIT percentile using last valid trading day of month or daily if complete daily shares exist.
-- TSMC share must also be emitted as diagnostic metadata but is not an extra additive score.
+- raw=`sum(mcap top10)/TotalMarketCap`; use PIT mcap; monthly PIT percentile. Emit 2330 share diagnostic separately.
 
 ### P7.4 sector concentration — weight 0.5
-- Use PIT dated industry classification.
-- `SectorShare_s = sum(mcap_i in sector s)/TotalMarketCap`.
-- raw HHI = `sum(SectorShare_s^2)` across valid sectors.
-- Higher is riskier; monthly PIT percentile.
+- Use dated PIT industry chain.
+- HHI=`sum((sector_mcap/total_mcap)^2)`; monthly PIT percentile.
 
 ### P7.5 margin leverage — weight 1.0
-- `raw = TotalMarginPurchaseBalance / TotalMarketCap` using same-market/same-date convention.
-- Prefer TWSE+TPEx only if both margin balances and market caps are available consistently; otherwise compute TWSE-only and label scope explicitly rather than mixing scopes.
-- Higher is riskier; daily PIT percentile; velocity V20.
+- raw=`MarginBalance/TotalMarketCap`, same market/date scope.
+- TWSE-only is acceptable if both numerator/denominator are TWSE-only and labelled; never mix scopes.
 
-### P7.7 IPO/speculative activity — weight 0.5
-- Event universe = first listing of ordinary common equities on TWSE/TPEx only; transfers are not new IPOs.
-- `IPO_count_60D` = count first-listing events in prior 60 Taiwan trading days.
-- For each new listing with 20 valid sessions, `first20D_turnover = mean(daily traded shares / PIT issued shares)` across first 20 tradable sessions.
-- `Turnover60D = median(first20D_turnover)` among eligible listings inside the rolling 60D set; NA if no eligible listing.
-- Convert IPO_count and Turnover60D separately to PIT percentiles; raw risk = `0.50*Pct(IPO_count_60D)+0.50*Pct(Turnover60D)` when both valid; one-valid fallback uses the valid component only.
+### P7.7 IPO/speculation — weight 0.5
+- first ordinary-equity listings only; transfers not IPO.
+- Count60D=number first listings prior60 TW trading days.
+- first20D turnover per eligible listing=`mean(traded shares/PIT issued shares)`; Turnover60D=median among eligible rolling60D listings.
+- separate PIT percentiles; raw=0.50/0.50, one-valid fallback allowed.
 
 ### P7.8 unprofitable-stock mania — weight 0.5
-- PIT financial universe: latest filed TTM EPS available at decision time.
-- Cross-sectional `Return60` computed from price history.
-- `hot_i = 1` iff TTM_EPS_i < 0 AND Return60_i >= PIT-universe 90th percentile Return60 on that date.
-- raw = `sum(mcap_i for hot_i)/sum(mcap_i for all valid PIT firms)`.
-- Require >=50 valid firms and >=20% universe market-cap coverage; higher is riskier; monthly PIT percentile.
+Source: MOPS/XBRL PIT TTM EPS + exchange prices/mcap.
+- hot iff TTM_EPS<0 and Return60 >= same-date PIT-universe 90th percentile.
+- raw=`hot_mcap/valid_universe_mcap`; require >=50 firms and >=20% mcap coverage; monthly PIT percentile.
 
 ### P7.9 foreign crowding — weight 0.5
-- Scope = TWSE ordinary common equities only because source is TWSE MI_QFIIS.
-- `ForeignOwn_i = ForeignHeldShares_i / IssuedShares_i` from same-date official MI_QFIIS fields.
-- `raw = sum(MarketCap_i*ForeignOwn_i)/sum(MarketCap_i)` over valid TWSE firms.
-- MarketCap_i = official same-date close * issued shares available that date.
-- Higher is riskier; monthly PIT percentile; monthly change velocity.
+Source: TWSE MI_QFIIS historical CSV, available since 2004-02-11; includes foreign shareholding/issued-share fields.
+- TWSE ordinary-common scope only.
+- ForeignOwn=`ForeignHeldShares/IssuedShares`; raw=`sum(mcap*ForeignOwn)/sum(mcap)`; monthly PIT percentile.
 
-## 2. Sensors intentionally left NA / optional in final Job 1 G
-Do NOT invent them merely to reach coverage.
-- P2.3 homogeneous global funding splice unavailable.
-- P2.4 SLOOS vintage package not yet PIT-safe.
-- P2.7 official delinquency/default publication-time history unavailable.
-- P3.9 historical TAIFEX position route is manual-application-only for this foundation.
-- P4.4b historical forward policy trajectory/SEP remains optional NA.
-- P5.2 analyst EPS revisions source unresolved.
-- P5.4 guidance/orders NLP taxonomy/source unresolved.
-- P5.6 semiconductor utilization source-combination unresolved.
-- P5.7 standalone capex growth direction is intentionally not scored because high capex is not monotonic risk; P5.8 owns overbuild mismatch.
-- P5.9 customer/vendor financing taxonomy unresolved.
-- P6.6 consumer composite would duplicate/require extra confidence source; leave NA.
-- P6.7 household delinquency exact official homogeneous series unresolved.
-- P6.8 bankruptcy/SME stress homogeneous source unresolved.
-- P7.6 short-dated/options-warrant second component remains definition/source gap.
-- P7.10 funding-mismatch thresholds/taxonomy remain unresolved.
+## 3. Replacement sensors — mandatory `REPLACEMENT_V1`
 
-## 3. Final Codex acquisition/materialization scope
+These replace concepts whose original historical source/taxonomy is not uniquely or reproducibly available. They are not optional.
 
-Use all existing local caches first. Then in ONE execution attempt every remaining feasible path:
+### P2.3R global funding stress replacement — weight 2.0
+ID: `P2.3R_OFR_FUNDING_STRESS_V1`.
+Source: U.S. Treasury Office of Financial Research Financial Stress Index, Funding category. OFR FSI is daily, has a Funding category, history since 2000, and the official page exposes `Download all data`. Data current with a two-business-day publication lag; preserve that lag in available_at. The downloadable file is commonly exposed as OFR `fsi.csv`; discover/hash the official current download target rather than hard-code an unverified inferred URL.
+- FundingLevelPct = daily PIT percentile of Funding category contribution.
+- FundingV5Pct = PIT percentile of `Funding_t-Funding_t-5` in deterioration direction.
+- raw risk=`0.60*FundingLevelPct+0.40*FundingV5Pct`.
 
-1. P2.5 MI_MARGN: resume 724 valid cached responses; use slow sequential/backoff, current TWSE RWD CSV/JSON and any official CSV download path. Partial panel may be materialized only over an explicitly contiguous valid interval if the source/PIT contract accepts sub-intervals; never pretend it covers the full period.
-2. P3.8 T86: acquire official daily T86 and use a denominator with exactly matching TWSE market scope. Prefer official same-date TWSE turnover; if FMTQIK is total TWSE market turnover and matches numerator scope under contract, document that proof before use.
-3. P4.1: acquire ALFRED first-release Core PCE/Core CPI vintages and apply frozen formula above.
-4. P4.8: acquire ALFRED NFCI first-vintage history and apply frozen release mapping above.
-5. P5.3/P5.8: materialize only if PIT filing data already in repo/source catalog can support the frozen formulas without current-report backfill.
-6. P5.5: acquire official MOEA export-order original releases and materialize frozen formula.
-7. P6.1: use official MOEA industrial-production monthly archive; browser-readable archive is authoritative. If direct CLI is Cloudflare-blocked, use official linked downloadable monthly report/table URLs discovered from archive HTML/browser route; cache original attachments.
-8. P6.2: finish the already-cached 128 MOF monthly release pages, acquire their original statistical-table attachments (Excel/ODF), parse total exports, apply frozen formula.
-9. P6.3: same strategy as P6.1 using MOEA retail-sales archive and original downloadable tables; apply frozen formula.
-10. P6.5: parse the already-cached 108 DGBAS earnings PDFs/releases and materialize frozen formula above using P4.7 CPI as-of joins.
-11. P1.6/P1.12-P1.14 and P1.7-P1.11/P1.15: materialize if the existing official OHLC + audited listing/termination chain + any obtainable official constituent/share data satisfy the frozen formulas. Do not block final freeze if constituent-wide official history still cannot be certified; keep those sensors NA with exact reason.
-12. P7.1-P7.5/P7.7-P7.9: materialize using the shared PIT universe and newly frozen denominators if official data is obtainable. Official evidence already verified: TWSE BWIBBU historical data since 2005-09-01; MI_QFIIS since 2004-02-11; CBC publishes official 10Y government-bond yield semantics/timing. P7.9 may remain TWSE-only by contract.
+### P3.9R derivative hedge pressure replacement — weight 2.0
+ID: `P3.9R_TAIFEX_PUTCALL_OI_V1`.
+Source: TAIFEX official Put/Call Ratio table; fields include Put OI, Call OI, Put/Call OI%; TAIFEX also provides free historical options/futures downloads.
+- This is deliberately renamed because it is not foreign-investor-specific.
+- `PCR_OI=PutOpenInterest/CallOpenInterest`.
+- raw=`0.70*Pct(PCR_OI)+0.30*Pct(delta5(PCR_OI))`; higher=more hedge pressure.
 
-## 4. Final validation / freeze rule
+### P4.4bR forward policy expectation replacement — weight 0.9
+ID: `P4.4bR_US2Y_MINUS_FED_TARGET_V1`.
+Sources: FRED `DGS2` and `DFEDTARU`, both Federal Reserve official series.
+- Gap=`DGS2-DFEDTARU`.
+- raw=`0.70*Pct(Gap)+0.30*Pct(Gap_t-Gap_t-20)`; higher future-tightening expectation riskier.
+- US close/release -> next TW session.
 
-This is the last source/formula closure pass for TW-G Job 1.
+### P5.2R earnings momentum breadth replacement — weight 2.0
+ID: `P5.2R_ACTUAL_EPS_MOMENTUM_BREADTH_V1`.
+Source: MOPS/XBRL PIT quarterly filings; XBRL filing infrastructure covers listed/OTC firms and four statements from before 2017.
+For each valid firm using only filings public by decision time:
+- EPSYoY positive indicator: `TTM_EPS_t > TTM_EPS_t-4q`.
+- EPSAccel positive indicator: `(TTM_EPS_t-TTM_EPS_t-4q) > (TTM_EPS_t-1q-TTM_EPS_t-5q)`.
+- raw risk=`-(0.60*share(EPSYoY positive)+0.40*share(EPSAccel positive))`.
+- require >=50 valid firms and >=20% PIT-universe mcap coverage.
 
-After materialization:
-- regenerate the deterministic 2,194-date ledger;
-- report per-sensor terminal status and per-pool/per-year actual coverage;
-- report Green/Yellow/Orange/Red, every Red date and route, P1xP3 coupling, Pressure, Recovery Wave1/Wave2 counts;
-- explicitly inspect the current single Red event and state whether its route mechanically satisfies the frozen contract; do not tune thresholds based on it;
-- run focused tests, full repo suite, deterministic replay/hash, diff check, ownership audit, Rule Audit.
+### P5.4R order/guidance replacement — weight 1.0
+ID: `P5.4R_PMI_ORDERS_OUTLOOK_V1`.
+Source: Taiwan NDC monthly PMI historical ODS/XLSX and original release pages; 2017 pages explicitly attach `PMI歷史資料` and include manufacturing New Orders and future-six-month outlook information.
+- Component A=`PMI New Orders-50`.
+- Component B=`Manufacturing Six-month Outlook-50` where present in historical file/release; if the historical workbook proves that the six-month series is only NMI/nonmanufacturing for a subperiod, use manufacturing New Orders alone for that subperiod and record component coverage, not an invented value.
+- Convert components independently to risk percentiles in negative direction; raw=`0.70*RiskPct(NewOrders)+0.30*RiskPct(Outlook)` when both valid; one-valid fallback uses NewOrders only.
 
-If implementation integrity, PIT, deterministic replay and tests pass, canonicalize TW-G Job 1 foundation as `FROZEN_FOR_JOB1_RESEARCH` even if optional sensors above remain NA. Freeze means formulas/state engine/source manifest for Job 1 research are fixed; it does NOT open 2026 and does NOT authorize Job2. If a true integrity/PIT defect remains, return one consolidated BLOCKED report listing all blockers; do not open another incremental source round automatically.
+### P5.6R electronics-demand replacement — weight 1.0
+ID: `P5.6R_ELECTRONIC_EXPORT_ORDER_STRENGTH_V1`.
+Source: MOEA Export Orders attached ODS/XLSX; official tables contain total orders and Electronic Products orders historically.
+- ElectronicYoY=`Elec_t/Elec_t-12-1`.
+- TotalYoY=`Total_t/Total_t-12-1`.
+- RelativeStrength=`ElectronicYoY-TotalYoY`.
+- raw risk=`-(0.70*ElectronicYoY+0.30*RelativeStrength)`.
+This intentionally measures electronics/semiconductor-specific demand, distinct from P5.5 total orders.
 
-No threshold/cap optimization. No 2026 outcomes. No Monster50/Rapid20 tuning in this job.
+### P5.7R capex overbuild replacement — weight 1.0
+ID: `P5.7R_CAPEX_OVERBUILD_INTENSITY_V1`.
+Source: MOPS/XBRL PIT financials.
+For each valid firm:
+- CapexGrowth=`TTM_Capex/lag12M_TTM_Capex-1`, positive outflow magnitude.
+- RevenueGrowth=`TTM_Revenue/lag12M_TTM_Revenue-1`.
+- firm raw=`max(0, CapexGrowth-RevenueGrowth)`.
+- sensor raw=PIT-mcap weighted mean across valid firms; require >=50 firms and >=20% mcap coverage.
+Higher = capacity spending outrunning realized demand.
+
+### P5.9R receivables/customer-quality replacement — weight 0.5
+ID: `P5.9R_RECEIVABLES_STRESS_V1`.
+Source: MOPS/XBRL PIT balance sheet/income statement.
+For each valid firm:
+- ARGrowth=`Receivables_t/Receivables_t-4q-1`.
+- RevenueGrowth=`TTM_Revenue_t/TTM_Revenue_t-4q-1`.
+- DSO=`365*Receivables/TTM_Revenue` where denominator positive.
+- DSOChange=`DSO_t/DSO_t-4q-1`.
+- firm raw=`0.60*max(0,ARGrowth-RevenueGrowth)+0.40*max(0,DSOChange)`.
+- sensor raw=PIT-mcap weighted mean; require >=50 firms and >=20% mcap coverage.
+
+### P6.6R consumer demand replacement — weight 1.0
+ID: `P6.6R_CARD_SPEND_NMI_OUTLOOK_V1`.
+Sources:
+- FSC/Banking Bureau monthly Credit Card statistics: `Monthly Retail Sales Volume`, monthly publication; historical 2017 reports exist and query service supports date ranges.
+- NDC NMI historical ODS/XLSX: future-six-month outlook.
+- CardYoY=`CardSales_t/CardSales_t-12-1`.
+- Convert `-CardYoY` and `-(NMI_6m-50)` separately to monthly/release PIT risk percentiles.
+- raw=`0.60*CardRiskPct+0.40*NMIOutlookRiskPct`; one-valid fallback allowed only if the other series was not yet published that month.
+
+### P6.7R household delinquency replacement — weight 0.5
+ID: `P6.7R_CREDIT_CARD_DELINQUENCY_V1`.
+Source: FSC/Banking Bureau monthly Credit Card statistics, total-market `Delinquency Ratio (Over 3 Months)`; disclosure is monthly and institutions report prior-month data by the 15th. Historical 2017 onward is available.
+- raw base=DelinquencyRatio.
+- risk input=`0.60*delta12M(DelinquencyRatio)+0.40*delta3M(DelinquencyRatio)`; monthly PIT percentile.
+This is household-credit stress and is distinct from P2.7 domestic-bank systemwide NPL.
+
+### P6.8R business cash-stress replacement — weight 0.5
+ID: `P6.8R_BOUNCED_CHECK_STRESS_V1`.
+Source: CBC `台灣地區票據交換及存款不足退票概況`; long historical monthly table includes insufficient-funds bounced-check count ratio and amount ratio.
+- raw=`0.70*AmountRatio+0.30*CountRatio`; higher=riskier; monthly PIT percentile.
+
+### P7.6R derivatives/warrant speculation replacement — weight 1.0
+ID: `P7.6R_DERIVATIVE_SPECULATION_INTENSITY_V1`.
+Sources:
+- TAIFEX official historical daily/annual futures and options data for TX and TXO volumes.
+- TWSE `MI_INDEX` Market Summary directly reports daily `Warrant` Trade Value and `Stock` Trade Value; historical query/CSV exists, so no per-warrant aggregation is required.
+- Component A=`TXO_volume/TX_futures_volume`.
+- Component B=`TWSE_WarrantTradeValue/TWSE_StockTradeValue`.
+- Convert each to daily PIT percentile; raw=`0.60*Pct(A)+0.40*Pct(B)`.
+
+### P7.10R corporate liquidity mismatch replacement — weight 0.5
+ID: `P7.10R_CORPORATE_LIQUIDITY_GAP_V1`.
+Source: MOPS/XBRL PIT balance sheet + cash-flow statements.
+For each valid firm:
+- `BalanceGap=max(CurrentLiabilities-CashAndCashEquivalents,0)/TotalAssets`.
+- `FCFGap=max(-TTM_FCF,0)/TotalAssets`.
+- firm raw=`0.60*BalanceGap+0.40*FCFGap`.
+- sensor raw=PIT-mcap weighted mean; require >=50 firms and >=20% mcap coverage.
+This replaces the ambiguous short-debt taxonomy with standardized, reproducible short-horizon liquidity pressure.
+
+## 4. Exact official source map researched by GPT
+
+Use these as acquisition starting points; prefer already cached official files when present.
+
+- TWSE daily all-security close/breadth: `https://www.twse.com.tw/zh/trading/historical/mi-index.html` (CSV; since 2004-02-11).
+- TPEx daily stock quotes: `https://www.tpex.org.tw/en-us/mainboard/trading/info/pricing.html` (CSV; since 2007-01, with older historical route available).
+- TPEx daily market value: `https://www.tpex.org.tw/en-us/mainboard/trading/historical/market-value.html` (CSV; since 2007-01-01).
+- TWSE PE/PB: `https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html` (CSV; since 2005-09).
+- TPEx PE/PB: `https://www.tpex.org.tw/en-us/mainboard/trading/info/daily-pe.html` (CSV; since 2007-01).
+- TWSE foreign holdings/issued shares: `https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html` (CSV; since 2004-02-11).
+- TWSE warrant and stock daily aggregate trade value: `MI_INDEX` Market Summary rows `Warrant` and `Stock`.
+- TWSE margin: current RWD `MI_MARGN` plus official historical CSV page; resume local cache with backoff.
+- TWSE foreign flow: T86 official historical CSV; match same-scope turnover.
+- TAIFEX Put/Call OI: official Put/Call Ratio page; historical futures/options annual downloads for TX/TXO volumes.
+- Federal Reserve SLOOS: ALFRED release vintages for `DRTSCILM`, `DRTSCIS`.
+- Fed forward-gap replacement: FRED `DGS2`, `DFEDTARU`.
+- OFR funding stress: `https://www.financialresearch.gov/financial-stress-index/`; official page `Download all data`, daily FSI includes Funding category and publishes with two-business-day lag. Discover/hash the official download target during acquisition.
+- ALFRED inflation/NFCI: first-vintage Core CPI/Core PCE/NFCI.
+- MOPS: `https://mops.twse.com.tw/`; XBRL platform supports bulk documents/single company; listed/OTC IFRS statements from 2013 onward. Use actual filing announcement date/time for PIT.
+- MOEA industrial production archive: `https://www.moea.gov.tw/Mns/dos/content/SubMenu.aspx?menu_id=15702`; explicitly lists 2017 monthly reports and downloadable tables.
+- MOEA retail-sales DB: `https://service.moea.gov.tw/EE521/common/Common.aspx?code=E&no=3`; government open-data retail turnover CSV is dataset 6842; original monthly release attachment is preferred for PIT timing.
+- MOEA export orders: original release pages plus attached ODS/XLSX; tables include total and Electronic Products orders.
+- NDC PMI/NMI: original monthly release pages; 2017 pages attach `PMI歷史資料` and `NMI歷史資料` in ODS/XLSX and carry publication dates.
+- FSC/Banking Bureau NPL: monthly Financial Indicators PDF/table `Non-performing Loan Ratio Statistics`, Domestic Banks; 2017 and later monthly reports exist.
+- FSC/Banking Bureau credit-card query: `https://survey.banking.gov.tw/statis/webMain.aspx?funid=i08&kind=21&sys=210&type=1`; fields include Monthly Retail Sales Volume and Delinquency Ratio; monthly disclosure rule uses prior-month data filed by the 15th.
+- CBC bounced checks: official `台灣地區票據交換及存款不足退票概況`, long historical monthly XLS/PDF with count and amount ratios.
+- CBC 10Y government yield: CBC Interest Rates SDDS; weighted average yield on most actively traded 10Y government bonds, daily and next-business-day dissemination.
+
+## 5. Final execution requirements
+
+1. Consume this handoff first, archive it, verify `DATA/Download/` empty.
+2. Canonicalize every original closure and every `REPLACEMENT_V1` definition exactly; do not tune based on 2017-2025 outcomes.
+3. Reuse current 23 certified sensors/caches. Acquire/materialize all remaining originals and replacements in the same job.
+4. If an official site blocks command-line requests but exposes downloadable files in browser/archive HTML, follow/download the official linked attachment rather than declaring source unavailable.
+5. Partial historical intervals are allowed only when explicitly certified; missing dates remain NA and reduce coverage.
+6. Permanent terminal `TRUE_FINAL_NA`, `ACQUISITION_BLOCKED`, or `FORMULA_NOT_FROZEN` is **not an acceptable final state** for any of the 69 conceptual sensors. A sensor may have date-level NA, but it must have an executable original or `REPLACEMENT_V1` contract and at least a documented acquisition path.
+7. If a source cannot be fully acquired in this execution despite exact source map, retain the executable replacement contract, certify whatever valid interval is acquired, and report the unmaterialized date interval. Do not erase the concept.
+8. Rebuild all 2,194 decision dates. Output per-sensor lineage/original-vs-replacement/status/valid interval; per-pool/per-year coverage; Green/Yellow/Orange/Red; every Red date/route; P1xP3 coupling; Pressure; Recovery Wave1/2 counts.
+9. Mechanically inspect every Red event against frozen route logic and source availability. No threshold/cap tuning.
+10. Run focused tests, deterministic replay/hash, full repo suite, `git diff --check`, ownership audit, Rule Audit.
+11. Freeze as `TW_G_FROZEN_FOR_JOB1_RESEARCH` only if implementation integrity/PIT/tests pass and the 69-sensor conceptual matrix has zero permanent blanks. If a true integrity defect remains, return one consolidated `TW_G_FINAL_G_CLOSURE_BLOCKED` report. Do not open another incremental source round automatically.
+
+## 6. Hard boundaries
+
+No G threshold/cap optimization. No 2026 outcomes. No Monster50/Rapid20 tuning. No Job2/allocation/NAV. Run One remains read only.
