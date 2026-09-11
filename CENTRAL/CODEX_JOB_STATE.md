@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-STRUCTURAL-CLEANUP-20260911-40
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7a9f194e3b85235b20fc86c544032a8d2a217172
