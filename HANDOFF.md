@@ -1,18 +1,17 @@
 # Handoff
 
-Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
+Status: `JOB1_SOURCE_AND_G_DATA_COMPLETION_GATED`
 
 ## Start Here
 
-Read `RESULTS/JOB_1_TWG_FINAL_G_CLOSURE_20260911.md`, then `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/source_manifest.json`, `sensor_source_certification_matrix.csv`, and `coverage_summary_by_pool_year.csv`.
+Read the latest commits, `CENTRAL/CURRENT_STATUS.md`, `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`, `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_RULE_AUDIT_20260911.md`, `RESULTS/JOB_1_TWG_FINAL_G_CLOSURE_20260911.md`, the TW-G sensor matrix and coverage summary, then `DATA/derived/monster50_job1/industry_intervals_2017_2025_audit.json`.
 
-## Frozen Result
+## Current Job 1 truth
 
-- 2,194 deterministic 2017-2025 decision rows with matching replay hashes.
-- 69 concepts have zero permanent conceptual blanks: 23 materialized, 33 original contracts pending exact PIT panels, and 13 explicit `REPLACEMENT_V1` contracts pending exact PIT panels.
-- Pending contracts remain date-level `NA`; they do not count as materialized coverage and cannot alter G state through imputation.
-- State counts are Green 683, Yellow 850, Orange 408, Red 1, and NA 252. The only Red date is 2024-07-19.
+- Monster50's dated-industry audit is closed with zero missing historical tradable-security-date industry rows and zero unresolved codes, market rows, or conflicts.
+- Rapid20 is `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and remains `PIT_PROXY_RESEARCH_ONLY` pending the four official inventories: full TWSE/TPEx OHLCV, independent lifecycle/transfer, full price-discontinuity events, and 0050 continuity inputs.
+- TW-G has 2,194 deterministic 2017-2025 decision rows and 69 concepts with zero permanent conceptual blanks, but only 23 sensors are materialized. The other 33 original and 13 named `REPLACEMENT_V1` contracts await exact PIT panels, remain date-level `NA`, and do not count as materialized coverage.
 
-## Boundary
+## Immediate mainline gate and boundary
 
-This closes only the Job 1 TW-G research contract. No automatic Monster50/Rapid20 tuning, Job 2, allocation/sizing/NAV work, or 2026 outcome use is authorized.
+Complete the remaining 46 TW-G PIT panels under the frozen engine and named source contracts before treating G as materially data-complete. Rapid20's source inventories are a separate blocked materialization task. This does not authorize Monster50/Rapid20 tuning, Job 2, allocation/sizing/NAV work, or 2026 outcome use.

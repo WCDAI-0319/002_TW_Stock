@@ -1,6 +1,12 @@
 # Current Status
 
-Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
+Status: `JOB1_SOURCE_AND_G_DATA_COMPLETION_GATED`
+
+## Job 1 current truth
+
+- Monster50's dated-industry hard gap is closed: the current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
+- Rapid20 source certification is `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and remains `PIT_PROXY_RESEARCH_ONLY`. It requires four separate official source inventories: complete TWSE/TPEx OHLCV cache and manifest, independent ordinary-common lifecycle/transfer chain, complete price-discontinuity event ledgers, and full official 0050 continuity inputs.
+- TW-G's contract and engine are frozen for Job 1 research, but historical data is incomplete: 23 of 69 sensors are `PIT_CERTIFIED_MATERIALIZED`; 33 original and 13 `REPLACEMENT_V1` contracts still require exact historical PIT panels. The remaining 46 sensors are date-level `NA` and do not count as materialized coverage.
 
 ## Rapid20 source certification
 
@@ -17,4 +23,4 @@ Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
 
 ## Next Gate
 
-TW-G is frozen for Job 1 research only. Any downstream use still requires the next explicit user-approved Job gate and must preserve the frozen engine, caps, coverage rules, and unmaterialized date-level NA treatment.
+The singular next mainline gate is materializing the remaining 46 TW-G historical PIT panels under the frozen formulas, engine, caps, thresholds, and original or named `REPLACEMENT_V1` lineage. Contract-only, pending-acquisition, source-ready, formula-frozen, or replacement-contract-only states are not sensor completion. Rapid20 remains a separately authorized source-materialization task once its four official inventories exist. Neither state authorizes Job 2, allocation, sizing, NAV, alpha tuning, or 2026 work.
