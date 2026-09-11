@@ -1,9 +1,12 @@
 status: READY
 task_id: GOV-GOVERNANCE-SEMANTIC-CLEANUP-20260911-36
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 39e5896a114c3466607928452a3ac7ff10893f00
+input_hash_or_blob: e479b42049eea0ac07e72fe8e544041c6a15b14d
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 4db3e8aa929ed82ff28ba5d30bdbc17a74e61984
+dispatch_base_commit: 6fdcd156e448b64f2e51e7b5198339a6ec4fda1d
+dispatch_parent_commit: acffc645d67ccc4e5af58a3b92d401278b9e69c1
 feasibility_status: FEASIBLE
 feasibility_ref: TEMPORARY/GOV_GOVERNANCE_SEMANTIC_CLEANUP_FEASIBILITY_20260911.md
+mainline_job: JOB1
+uses_2026_outcomes: false
