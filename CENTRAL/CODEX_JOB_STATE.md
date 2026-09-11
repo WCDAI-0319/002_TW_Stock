@@ -1,4 +1,4 @@
-status: READY
+﻿status: COMPLETE
 task_id: GOV-GOVERNANCE-SEMANTIC-CLEANUP-20260911-36
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: e479b42049eea0ac07e72fe8e544041c6a15b14d
