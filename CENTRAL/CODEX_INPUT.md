@@ -1,16 +1,16 @@
-﻿status: COMPLETE
+status: READY
 watcher_execution: MANUAL
-task_id: GOV-DISPATCH-BRANCH-MIGRATION-20260911-33
+task_id: JOB1-TWG-46-SENSOR-MATERIALIZATION-CLOSURE-20260911-34
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 2a6aca4601f3169de58b15122876bb4012904203
-ingress: DATA/Download/GPT_HANDOFF_20260911_DISPATCH_BRANCH_MIGRATION/HANDOFF.md
-use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+dispatch_base_commit: f5299998c05fab07d351011cc44867e6bb7ff474
+ingress: DATA/Download/GPT_HANDOFF_20260911_TWG_46_SENSOR_CLOSURE/HANDOFF.md
+use_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/DISPATCH_BRANCH_MIGRATION_FEASIBILITY_20260911.md
+feasibility_ref: TEMPORARY/TWG_46_SENSOR_FEASIBILITY_20260911.md
 
-authority: CENTRAL/WORKSPACE_POLICY.md; current watcher/preflight/tests; existing Skill-First contract.
-target: migrate GPT dispatch control plane from main to gpt-dispatch and enforce feasibility-before-READY.
-delta: Codex backs up and modifies main governance/tooling/tests; remote dispatch is read without merge; add safe transaction ACK; retire stale main Job32 READY.
-boundaries: governance/control-plane only; no TW-G research/data/model truth; no 2026/Job2.
-completion: DISPATCH_BRANCH_MIGRATION_COMPLETE | DISPATCH_BRANCH_MIGRATION_BLOCKED
+authority: Job24 frozen G closure contract; current Job1 status/source evidence.
+target: close the remaining 46 TW-G historical PIT panels and rebuild the full frozen 69-sensor 2017-2025 ledger.
+delta: reuse/acquire official source-family evidence, implement missing acquisition adapters, materialize/certify 33 ORIGINAL + 13 named REPLACEMENT_V1, replay and audit to closure.
+boundaries: preserve frozen G definitions/engine; no alpha tuning; no Monster50/Rapid20 tuning; no 2026; no Job2/allocation/sizing/NAV/optimization/release; no follow-up micro-jobs.
+completion: TWG_46_SENSOR_MATERIALIZATION_CLOSURE_COMPLETE | TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED
