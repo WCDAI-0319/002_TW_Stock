@@ -1,20 +1,28 @@
 # Current Status
 
-Status: `TW_G_FALSE_FINAL_NA_CORRECTION_READY_FOR_GPT_FREEZE_REVIEW`
+Status: `TW_G_ACQUISITION_BREAKER_CLOSURE_READY_FOR_GPT_FREEZE_REVIEW`
 
 ## Execution Result
 
-The false-final-NA correction completed. The deterministic 2017-2025 ledger contains 2,194 Taiwan decision dates and 14 materialized sensors. P3.3 VIX/VIX3M and P4.6 CBC Discount Rate were added; verified but unacquired official routes are now acquisition-blocked rather than called unavailable.
+Job 1 acquisition-breaker closure materially extended the deterministic 2017-2025 TW-G foundation to 23 PIT-certified materialized sensors across 2,194 Taiwan decision dates. The replay is deterministic.
 
-Formal state counts are Green 838, Yellow 842, Orange 262, Red 0, and 252 warm-up `NA`. P4 is operational on 1,879 dates; P4.3 remains exactly `0.70*LevelPct(DFII10)+0.30*V20Pct(DFII10)`.
+Newly materialized in this closure:
 
-## Materialized Sources
+- P1.1-P1.5 and P1.16 from 108 official TAIEX monthly OHLC snapshots.
+- P4.4a realized Fed tightening from FRED/Board DFEDTARU.
+- P4.7 from 106 original DGBAS CPI release-page/ODS pairs, with conservative next-session eligibility.
+- P6.4 from 108 original DGBAS manpower release-page/ODS pairs, with conservative next-session eligibility.
 
-Newly materialized in the final closure: P2.6 CBC Interbank Overnight Call-loan Rate. Previously materialized P3.1, P3.2, P3.4-P3.7, P4.3, P2.1, P2.2, P4.2, and P4.5 remain preserved.
+Formal states are Green 683, Yellow 850, Orange 408, Red 1, and warm-up NA 252. P4 mature-year coverage is 59.17%; P6 mature-year coverage is 12.50% from P6.4 alone. No thresholds, caps, alpha outcomes, or 2026 outcomes changed.
+
+## Remaining Boundaries
+
+- P2.5 is acquisition-blocked after 724 schema-valid TWSE MI_MARGN cached responses; sequential continuation received HTML protection pages and no partial panel was materialized.
+- P3.8 has verified official T86 route probes, but no complete same-scope daily panel; FMTQIK was not substituted.
+- P6.1 and P6.3 remain acquisition-blocked with reproducible command-line Cloudflare HTML 403 evidence.
+- P6.2 has 128 official MOF release pages cached, pending complete original-attachment acquisition and PIT parsing.
+- P6.5 has 108 original DGBAS release PDFs acquired, but its employment-growth and real-wage-deflation semantics are not frozen.
 
 ## Review Boundary
 
-- The historical source/coverage gate is ready for GPT freeze review; this is not automatic approval to condition Job 1 alpha on G.
-- The final matrix records 12 `PIT_CERTIFIED_MATERIALIZED`, 32 `FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE`, and 25 `FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN` rows. P2.5, P3.8, and P7.9 have route-specific final evidence; no proxy was substituted.
-- No Monster50 D23/Select tuning, Rapid20 research, Job 2, allocation/sizing/NAV, or 2026 outcome work was performed.
-- Run One remained read only. STOP for GPT review.
+The source/coverage ledger is ready for GPT freeze review only. No Monster50 or Rapid20 tuning, Job 2 work, allocation/sizing/NAV work, or automatic follow-on is authorized.

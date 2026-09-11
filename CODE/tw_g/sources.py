@@ -5,9 +5,11 @@ from __future__ import annotations
 import io
 import json
 import math
+import zipfile
 from bisect import bisect_right
 from html.parser import HTMLParser
 from typing import Sequence
+from xml.etree import ElementTree
 
 import pandas as pd
 
@@ -269,6 +271,150 @@ def parse_twse_margin(payload: bytes, observation_date: str, decision_dates: Seq
     )
 
 
+def parse_dgbas_cpi_ods(
+    payload: bytes,
+    observation_date: str,
+    release_date: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    namespaces = {
+        "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
+    }
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        content = archive.read("content.xml")
+    root = ElementTree.fromstring(content)
+    rows: list[list[str]] = []
+    for row in root.findall(".//table:table-row", namespaces):
+        values: list[str] = []
+        for cell in row.findall("table:table-cell", namespaces):
+            value = " ".join("".join(cell.itertext()).split())
+            repeat = int(cell.get(f"{{{namespaces['table']}}}number-columns-repeated", "1"))
+            values.extend([value] * repeat)
+        if any(values):
+            rows.append(values)
+
+    index_column: int | None = None
+    for row in rows:
+        if any(value.strip() == "Groups" for value in row):
+            for column, value in enumerate(row):
+                if "Index" in value:
+                    index_column = column
+                    break
+        if index_column is not None:
+            break
+    if index_column is None:
+        raise ValueError("DGBAS CPI ODS is missing the General Index column header")
+    general_index_rows = [row for row in rows if row and row[0].strip() == "General Index"]
+    if len(general_index_rows) != 1:
+        raise ValueError("DGBAS CPI ODS is missing the General Index row")
+
+    index_value: str | None = None
+    for candidate in general_index_rows[0][1:]:
+        try:
+            numeric_candidate = float(candidate.replace(",", ""))
+        except ValueError:
+            continue
+        # DGBAS uses a fixed 1,000-per-mille General Index weight.  Monthly
+        # workbooks vary its merged-cell position, so select the first plausible index.
+        if 0.0 < numeric_candidate < 500.0:
+            index_value = candidate.replace(",", "")
+            break
+    if index_value is None:
+        raise ValueError("DGBAS CPI ODS General Index row is missing a plausible index value")
+
+    available_at = _next_taiwan_session(release_date, decision_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    frame = pd.DataFrame(
+        [{"observation_date": observation_date, "raw_value": index_value}]
+    )
+    output = _finalize_source_rows(
+        frame,
+        sensor_id="P4.7",
+        series_id="DGBAS_CPI_GENERAL_INDEX",
+        source_id="DGBAS_CPI_RELEASE_OFFICIAL",
+        source_url="https://www.dgbas.gov.tw/",
+        decision_dates=decision_dates,
+    )
+    output["available_at"] = available_at
+    output["vintage"] = "public_final_monthly"
+    return output
+
+
+def parse_dgbas_manpower_ods(
+    payload: bytes,
+    observation_date: str,
+    release_date: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    namespaces = {"table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0"}
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        content = archive.read("content.xml")
+    root = ElementTree.fromstring(content)
+    rows: list[list[str]] = []
+    for row in root.findall(".//table:table-row", namespaces):
+        values: list[str] = []
+        for cell in row.findall("table:table-cell", namespaces):
+            value = " ".join("".join(cell.itertext()).split())
+            repeat = int(cell.get(f"{{{namespaces['table']}}}number-columns-repeated", "1"))
+            values.extend([value] * repeat)
+        if any(values):
+            rows.append(values)
+
+    if not any(any(value.strip() == "Unemployment rate" for value in row) for row in rows):
+        raise ValueError("DGBAS manpower ODS is missing the unemployment-rate column")
+    target_month = pd.Timestamp(observation_date).strftime("%b").upper()
+    candidates = [
+        row
+        for row in rows
+        if row and row[0].strip().upper().rstrip(".").startswith(target_month)
+    ]
+    if not candidates:
+        raise ValueError("DGBAS manpower ODS is missing the target-month unemployment-rate row")
+    rate_values: list[str] = []
+    for candidate in candidates[-1][1:]:
+        normalized = candidate.replace(",", "")
+        try:
+            numeric_candidate = float(normalized)
+        except ValueError:
+            continue
+        if 0.0 <= numeric_candidate <= 100.0 and "." in normalized:
+            rate_values.append(normalized)
+    if len(rate_values) < 2:
+        raise ValueError("DGBAS manpower ODS target-month row lacks participation and unemployment rates")
+
+    available_at = _next_taiwan_session(release_date, decision_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+        )
+    frame = pd.DataFrame(
+        [{"observation_date": observation_date, "raw_value": rate_values[1]}]
+    )
+    output = _finalize_source_rows(
+        frame,
+        sensor_id="P6.4",
+        series_id="DGBAS_UNEMPLOYMENT_RATE",
+        source_id="DGBAS_MANPOWER_RELEASE_OFFICIAL",
+        source_url="https://www.dgbas.gov.tw/",
+        decision_dates=decision_dates,
+    )
+    output["available_at"] = available_at
+    output["vintage"] = "public_final_monthly"
+    return output
+
+
 def parse_twse_monthly_market(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
     document = json.loads(payload)
     if document.get("stat") != "OK":
@@ -344,8 +490,8 @@ def build_taiex_p1_risks(ohlc: pd.DataFrame, decision_dates: Sequence[str]) -> p
     return pd.DataFrame(rows)
 
 
-def _percentile(values: list[float | None]) -> float | None:
-    result = rolling_pit_percentile(values, "daily")
+def _percentile(values: list[float | None], frequency: str = "daily") -> float | None:
+    result = rolling_pit_percentile(values, frequency)
     return None if result.percentile is None else float(result.percentile)
 
 
@@ -448,6 +594,19 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 raw_formula.append(tightening)
                 risk = _percentile(raw_formula)
                 formula_id = "0.70_DELTA63_0.30_DELTA21"
+            elif sensor_id == "P4.7":
+                annualized_3m = (value / raw[index - 3]) ** 4 - 1.0 if index >= 3 and raw[index - 3] > 0 else None
+                inflation_12m = value / raw[index - 12] - 1.0 if index >= 12 and raw[index - 12] > 0 else None
+                inflation_spread = annualized_3m - inflation_12m if annualized_3m is not None and inflation_12m is not None else None
+                raw_formula.append(inflation_spread)
+                risk = _percentile(raw_formula, "monthly")
+                formula_id = "ANNUALIZED_3M_CPI_INFLATION_MINUS_12M_CPI_INFLATION"
+            elif sensor_id == "P6.4":
+                delta3 = value - raw[index - 3] if index >= 3 else None
+                unemployment_stress = 0.60 * value + 0.40 * delta3 if delta3 is not None else None
+                raw_formula.append(unemployment_stress)
+                risk = _percentile(raw_formula, "monthly")
+                formula_id = "0.60_UNEMPLOYMENT_RATE_0.40_DELTA3M"
             else:
                 continue
             source = rows.iloc[index]
@@ -463,8 +622,12 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                         "vintage": source["vintage"],
                         "raw_value": value,
                         "value": risk,
-                        "sensor_velocity_percentile": _percentile(delta5[: index + 1]),
-                        "percentile_mode": rolling_pit_percentile(raw[: index + 1], "daily").mode,
+                        "sensor_velocity_percentile": _percentile(
+                            delta5[: index + 1], "monthly" if sensor_id in {"P4.7", "P6.4"} else "daily"
+                        ),
+                        "percentile_mode": rolling_pit_percentile(
+                            raw[: index + 1], "monthly" if sensor_id in {"P4.7", "P6.4"} else "daily"
+                        ).mode,
                         "formula_id": formula_id,
                     }
                 )

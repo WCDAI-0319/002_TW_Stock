@@ -1,19 +1,19 @@
 # Handoff
 
-Status: `TW_G_FALSE_FINAL_NA_CORRECTION_READY_FOR_GPT_FREEZE_REVIEW`
+Status: `TW_G_ACQUISITION_BREAKER_CLOSURE_READY_FOR_GPT_FREEZE_REVIEW`
 
 ## Start Here
 
-Read `RESULTS/JOB_1_TWG_ALL_POOLS_FINAL_SOURCE_CLOSURE_20260910.md`, then `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/source_manifest.json`, `source_attempt_ledger.csv`, and `final_irreducible_na_matrix.csv`.
+Read `RESULTS/JOB_1_TWG_ACQUISITION_BREAKER_CLOSURE_20260911.md`, then `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/source_manifest.json`, `sensor_source_certification_matrix.csv`, and `coverage_summary_by_pool_year.csv`.
 
 ## Current Result
 
-- 2,194 deterministic decision rows; output hashes are recorded for independent replay.
-- Fourteen sensors are materialized, including P3.3 VIX/VIX3M and P4.6 CBC Discount Rate. P3 remains operational on 1,942 dates; P4 is operational on 1,879 dates.
-- Formal states: Green 838, Yellow 842, Orange 262, Red 0, warm-up NA 252.
-- The final matrix contains 32 public/PIT final NAs and 25 formula/denominator final NAs. P2.5, P3.8, and P7.9 are closed without proxy substitution.
-- Accepted sources include provider/series/path identity, raw and extract hashes, schema/units, valid intervals, available-at, and revision/vintage notes.
+- 2,194 deterministic decision rows; the replay match and output hashes are in `deterministic_replay.json`.
+- Twenty-three sensors are PIT-certified materialized. This closure added P1.1-P1.5/P1.16, P4.4a, P4.7, and P6.4.
+- Formal states: Green 683, Yellow 850, Orange 408, Red 1, warm-up NA 252.
+- P4 mature-year coverage is 59.17%; P6 mature-year coverage is 12.50%.
+- P2.5, P3.8, P6.1-P6.3 retain exact route/protection or incomplete-package evidence. P6.5 is source-ready but formula/dependency-blocked.
 
 ## Next Gate
 
-GPT/user freeze review decides whether this frozen historical G ledger passes for later Job 1 exogenous conditioning. No alpha tuning, Job 2, or automatic follow-on is authorized.
+GPT/user freeze review decides whether the improved historical G ledger passes for later Job 1 exogenous conditioning. No alpha tuning, Job 2, or automatic follow-on is authorized.

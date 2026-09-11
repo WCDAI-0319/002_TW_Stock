@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import zipfile
+from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -21,6 +23,8 @@ from CODE.tw_g.sources import (
     parse_cboe_vix3m,
     parse_fred_series,
     parse_nasdaq_history,
+    parse_dgbas_cpi_ods,
+    parse_dgbas_manpower_ods,
     parse_twse_monthly_market,
     parse_twse_taiex_ohlc,
     build_taiex_p1_risks,
@@ -55,6 +59,8 @@ ALL_POOLS_TRUSTED_INPUT_SHA256 = {
     "cbc_discount_pages": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
     "taiex_ohlc_months": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
     "fred_dfedtaru.csv": "61857ad0e23c54a9a0250a64f1de035e0aa502934dfd4318326059478bb4e47d",
+    "dgbas_cpi_release_package": "c79a3b4bddc2967069cb7402a2f8ee0df61e37846c9abd2a83cbb72aec4aa22c",
+    "dgbas_manpower_release_package": "2789e5404c9b6bb6584c59d0000e030af97832deff9d7e7ef46840797f9738fe",
 }
 
 
@@ -81,6 +87,13 @@ def _directory_hash(directory: Path) -> str:
     files = sorted(path for path in directory.iterdir() if path.is_file())
     digest = hashlib.sha256()
     for path in files:
+        digest.update(f"{path.name}:{sha256_file(path)}\n".encode("ascii"))
+    return digest.hexdigest()
+
+
+def _paths_hash(paths: list[Path]) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(paths):
         digest.update(f"{path.name}:{sha256_file(path)}\n".encode("ascii"))
     return digest.hexdigest()
 
@@ -117,6 +130,9 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     acquisition_parent = repo_root / "DATA" / "raw" / "tw_g" / "acquisition_breaker_20260911"
     acquisition_root = acquisition_parent / "taiex_ohlc"
     dfedtaru_path = acquisition_parent / "fred_dfedtaru.csv"
+    dgbas_pages_root = acquisition_parent / "dgbas_release_pages"
+    dgbas_cpi_root = acquisition_parent / "dgbas_release_attachments" / "cpi"
+    dgbas_manpower_root = acquisition_parent / "dgbas_release_attachments" / "manpower"
     correction_paths = {
         "cboe_vix3m.csv": correction_root / "cboe_vix3m.csv",
         "cbc_discount_current.html": correction_root / "cbc_discount_current.html",
@@ -131,6 +147,20 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         raise ValueError(f"TAIEX OHLC acquisition expected 108 monthly files, got {len(taiex_paths)}")
     if not dfedtaru_path.is_file():
         raise FileNotFoundError(dfedtaru_path)
+    dgbas_cpi_paths = sorted(dgbas_cpi_root.glob("*.ods"))
+    if len(dgbas_cpi_paths) != 106:
+        raise ValueError(f"DGBAS CPI acquisition expected 106 ODS attachments, got {len(dgbas_cpi_paths)}")
+    dgbas_cpi_page_paths = [dgbas_pages_root / f"{path.stem}.html" for path in dgbas_cpi_paths]
+    for path in dgbas_cpi_page_paths:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    dgbas_manpower_paths = sorted(dgbas_manpower_root.glob("*.ods"))
+    if len(dgbas_manpower_paths) != 108:
+        raise ValueError(f"DGBAS manpower acquisition expected 108 ODS attachments, got {len(dgbas_manpower_paths)}")
+    dgbas_manpower_page_paths = [dgbas_pages_root / f"{path.stem}.html" for path in dgbas_manpower_paths]
+    for path in dgbas_manpower_page_paths:
+        if not path.is_file():
+            raise FileNotFoundError(path)
     correction_hashes = {name: sha256_file(path) for name, path in correction_paths.items()}
     taiex_hashes = {path.name: sha256_file(path) for path in taiex_paths}
     all_pools_hashes = {
@@ -142,6 +172,8 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         ),
         "taiex_ohlc_months": _aggregate_hash(taiex_hashes, sorted(taiex_hashes)),
         "fred_dfedtaru.csv": sha256_file(dfedtaru_path),
+        "dgbas_cpi_release_package": _paths_hash([*dgbas_cpi_paths, *dgbas_cpi_page_paths]),
+        "dgbas_manpower_release_package": _paths_hash([*dgbas_manpower_paths, *dgbas_manpower_page_paths]),
     }
     if not all_pools_source_hashes_verified(all_pools_hashes):
         raise ValueError("TW-G all-pool source evidence hash mismatch")
@@ -190,6 +222,40 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         ).drop_duplicates("observation_date", keep="first"),
         parse_fred_series(dfedtaru_path.read_bytes(), "DFEDTARU", "P4.4a", dates),
     ]
+    dgbas_cpi_frames = []
+    for attachment_path, page_path in zip(dgbas_cpi_paths, dgbas_cpi_page_paths, strict=True):
+        page_text = page_path.read_text(encoding="utf-8")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", page_text, re.IGNORECASE | re.DOTALL)
+        release_match = re.search(r"PostDate[^0-9]*(20\d{2}-\d{2}-\d{2})", page_text)
+        if title_match is None or release_match is None:
+            raise ValueError(f"DGBAS CPI release metadata is missing for {page_path.name}")
+        period_match = re.search(r"for\s+([A-Za-z]+)\s+(20\d{2})", title_match.group(1))
+        if period_match is None:
+            raise ValueError(f"DGBAS CPI release title lacks a month/year for {page_path.name}")
+        observation_date = datetime.strptime(" ".join(period_match.groups()), "%B %Y").strftime("%Y-%m-01")
+        dgbas_cpi_frames.append(
+            parse_dgbas_cpi_ods(
+                attachment_path.read_bytes(), observation_date, release_match.group(1), dates
+            )
+        )
+    round2_frames.append(pd.concat(dgbas_cpi_frames, ignore_index=True))
+    dgbas_manpower_frames = []
+    for attachment_path, page_path in zip(dgbas_manpower_paths, dgbas_manpower_page_paths, strict=True):
+        page_text = page_path.read_text(encoding="utf-8")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", page_text, re.IGNORECASE | re.DOTALL)
+        release_match = re.search(r"PostDate[^0-9]*(20\d{2}-\d{2}-\d{2})", page_text)
+        if title_match is None or release_match is None:
+            raise ValueError(f"DGBAS manpower release metadata is missing for {page_path.name}")
+        period_match = re.search(r"in\s+([A-Za-z]+)\s+(20\d{2})", title_match.group(1))
+        if period_match is None:
+            raise ValueError(f"DGBAS manpower release title lacks a month/year for {page_path.name}")
+        observation_date = datetime.strptime(" ".join(period_match.groups()), "%B %Y").strftime("%Y-%m-01")
+        dgbas_manpower_frames.append(
+            parse_dgbas_manpower_ods(
+                attachment_path.read_bytes(), observation_date, release_match.group(1), dates
+            )
+        )
+    round2_frames.append(pd.concat(dgbas_manpower_frames, ignore_index=True))
     with zipfile.ZipFile(round2_paths["twse_fmtqik_2017_2025.zip"]) as archive:
         fmtqik_frames = [
             parse_twse_monthly_market(archive.read(name), dates)
@@ -243,6 +309,8 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P4.3": sha256_file(fred_path),
             "sensor:P2.6": all_pools_hashes["cbc_call_loan_pages"],
             "sensor:P4.4a": all_pools_hashes["fred_dfedtaru.csv"],
+            "sensor:P4.7": all_pools_hashes["dgbas_cpi_release_package"],
+            "sensor:P6.4": all_pools_hashes["dgbas_manpower_release_package"],
             "sensor:P4.6": all_pools_hashes["cbc_discount_pages"],
             **{f"sensor:{sensor_id}": all_pools_hashes["taiex_ohlc_months"] for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
         }
