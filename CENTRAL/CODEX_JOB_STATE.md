@@ -1,9 +1,9 @@
-﻿status: COMPLETE
-task_id: GOV-WORKFLOW-SIMPLIFICATION-V2-20260911-35
+status: READY
+task_id: GOV-GOVERNANCE-SEMANTIC-CLEANUP-20260911-36
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 6dbf2c1f89343234e45bce6d4ff9481a74598f81
+input_hash_or_blob: 39e5896a114c3466607928452a3ac7ff10893f00
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 202ec71cef314dc074870ebc96ffe6bfe0dd2355
+dispatch_base_commit: 4db3e8aa929ed82ff28ba5d30bdbc17a74e61984
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/GOV_WORKFLOW_SIMPLIFICATION_V2_FEASIBILITY_20260911.md
+feasibility_ref: TEMPORARY/GOV_GOVERNANCE_SEMANTIC_CLEANUP_FEASIBILITY_20260911.md
