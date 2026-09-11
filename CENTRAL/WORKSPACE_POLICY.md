@@ -8,6 +8,16 @@ Do not routinely read `DATA/Initials/`, archived bootstrap files, original `Init
 
 Run One evidence access should use metadata/path/hash first, targeted semantic read second. Whole-repo semantic reread is prohibited absent a concrete blocker.
 
+## Token-Efficient Authority Flow
+
+- Store a fact once in its owner: contracts in `MODEL/` or `SPEC/`, machine evidence in a table or manifest, conclusions in one primary result, current gates in `CENTRAL/CURRENT_STATUS.md`, structural sequence in `ROADMAP.md`, non-mainline work in `CENTRAL/OPEN_PROBLEMS.md`, and session pointers only in `HANDOFF.md`.
+- Handoffs contain authority pointers, the exact delta, boundaries, and acceptance criteria. They do not repeat frozen tables, formulas, or broad history unless the handoff is the authorized full replacement of that target.
+- Normal recovery is incremental: inspect recent commits, the prior executor relative to `HEAD`, its diff, and only evidence needed for the active gate. Full bootstrap recovery is for a new workspace, reset state, or insufficient authority chain.
+- The dispatch pair contains only active task, state, scope, acceptance token, and needed authority paths. Preflight limits `CODEX_INPUT.md` to 2500 bytes, `CODEX_JOB_STATE.md` to 1200 bytes, and one declared ingress handoff to 5000 bytes; an oversized handoff needs an exact non-empty `payload_exception_reason:` line.
+- Consume frozen authority by verified path and hash; do not copy it into a handoff or re-search/reinterpret it. Record only what reproduces the decision.
+- Each task has one primary human-readable result and, when applicable, one machine-readable table or manifest. Diagnostics reference them rather than duplicating their facts.
+- Verification and backup are scoped to changed ownership and acceptance criteria. Preserve affected originals and manifests, not broad duplicate snapshots of unrelated authority.
+
 ## Folder Ownership
 
 - `CENTRAL/` is limited to active authority/control files and concise current recovery aids. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.

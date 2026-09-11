@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-TOKEN-EFFICIENCY-20260911-28
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 4723a613ce1be61f786d8f5e63dd83ed2f83f7b8
