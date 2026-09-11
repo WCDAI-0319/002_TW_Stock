@@ -22,7 +22,7 @@ if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
 $input = git show "origin/$branch`:CENTRAL/CODEX_INPUT.md"
 if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch task mismatch" }
 if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch is no longer READY" }
-$work = Join-Path ([IO.Path]::GetTempPath()) ("codex-ack-" + [guid]::NewGuid())
+$work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $inputPath = Join-Path $work "CENTRAL/CODEX_INPUT.md"
