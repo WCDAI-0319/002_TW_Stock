@@ -1,40 +1,38 @@
-status: BLOCKED
+status: READY
 watcher_execution: MANUAL
-task_id: JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25
+task_id: GOV-STATUS-RECONCILIATION-20260911-26
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Input
 
 ## Purpose
-Formalize Rapid20's 2017-2025 raw-market/PIT source foundation from official TWSE+TPEx data and replace the inherited `PIT_PROXY_RESEARCH_ONLY` source status. This is source certification only. Do not tune thresholds, generator selection, D32/D36, exits, PnL, NAV, or 2026.
+Reconcile canonical repository management/status documents to the latest verified Job 1 evidence. This is governance/status synchronization only. Do not perform new model research, source acquisition, parameter tuning, backtests, PnL/NAV, allocation/sizing, or any 2026 outcome work.
 
-Recommended model: `GPT-5.6 Terra / High`.
+Recommended model: `GPT-5.6 Terra / Medium`.
 
 ## Required order
 1. Pull `main` fast-forward only and preflight this exact READY pair.
-2. Phase 0 first: consume ALL `DATA/Download/`. Current ingress must be exactly `GPT_HANDOFF_20260911_RAPID20_PIT_SOURCE_CERTIFICATION/HANDOFF.md`; archive it and verify Download empty before substantive work.
-3. Read `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`, `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml`, current Rapid20 code, and the consumed handoff.
-4. Backup affected surfaces.
-5. Build/certify official 2017-2025 TWSE+TPEx ordinary-common-stock OHLCV and independent dated lifecycle/universe exactly as specified. Do not reuse the Monster50 448-code industry set as Rapid20's full-market universe.
-6. Build complete official corporate-action event coverage for raw-price quarantine across TWSE and TPEx; freeze event session plus next 60 trading sessions as unsafe for that stock.
-7. Build official 0050 benchmark history with the handoff's PIT-safe corporate-action continuity convention so ETF distributions cannot mechanically contaminate `rs20`.
-8. Compute the frozen Rapid20 features only from decision-time data and enforce the frozen D93 signal gate.
-9. Load the recovered 2018-2025 annual threshold table verbatim. Never re-search or retune threshold values. Assert `training_end < signal_date` for every emitted candidate.
-10. Produce official-vs-legacy feature and signal-overlap diagnostics on clean overlapping rows, but do not select parameters from those diagnostics.
-11. Run source/schema/CA/universe/PIT tests, deterministic replay, full repo tests, `git diff --check`, ownership audit and final Rule Audit.
-12. Reconcile Rapid20 source status and output one certification package. Push and STOP.
+2. Phase 0 first: consume ALL `DATA/Download/`. Current ingress must be exactly `GPT_HANDOFF_20260911_STATUS_RECONCILIATION/HANDOFF.md`; archive it and verify Download empty before substantive work.
+3. Re-read the latest commits, `CENTRAL/CURRENT_STATUS.md`, `CENTRAL/OPEN_PROBLEMS.md`, `CENTRAL/ROADMAP.md`, root `HANDOFF.md`, the Rapid20 blocker report/audit, the TW-G final closure report, and the Monster50 dated-industry audit referenced by the handoff.
+4. Apply the handoff as a patch specification, not as blind text replacement. Preserve newer repo truth if anything changed after handoff creation.
+5. Update only canonical management/status documents that actually require reconciliation. Do not alter frozen model contracts or research outputs.
+6. Ensure canonical truth clearly distinguishes: (a) Rapid20 Job25 = source certification BLOCKED on missing official source inventories; (b) TW-G contract/engine frozen but only 23/69 sensors materialized and 46 panels still pending; (c) Monster50 dated-industry hard gap closed with zero missing historical tradable-security-date industry rows.
+7. Make the next mainline gate explicit: complete TW-G PIT panel materialization before treating G as data-complete; Rapid20 remains blocked pending its four official source inventories. Do not silently authorize Job 2 or 2026.
+8. Run consistency checks, `git diff --check`, ownership/rule audit as applicable, reconcile `CURRENT_STATUS` / `OPEN_PROBLEMS` / `HANDOFF` / `ROADMAP` so they do not contradict each other, then push and STOP.
 
 ## Acceptance
-- Official TWSE/TPEx 2017-2025 OHLCV source lineage is reproducible with hashes/schema/units.
-- Full-market dated ordinary-equity universe is independently valid; ETFs/ETNs/warrants/TDR/preferred/funds/CB/non-common instruments are excluded.
-- TWSE+TPEx price-discontinuity event families are represented and `e..e+60` stock quarantine is tested.
-- 0050 ex-dividend/ex-right events cannot inject artificial benchmark returns into `rs20`.
-- Frozen feature formulas and recovered threshold values remain unchanged.
-- No 2026 data/outcomes, no outcome tuning, no D32/D36/exit research.
-- Deterministic replay and Rule Audit pass.
+- No canonical file states or implies that TW-G is data-complete while 46 sensors remain unmaterialized.
+- Rapid20 blocker and required source inventories are visible in canonical status/handoff surfaces.
+- Monster50 dated-industry gap is not left as an active blocker.
+- `OPEN_PROBLEMS.md` no longer says there are no open problems while the above blockers exist.
+- Roadmap/current gate is consistent with the latest evidence and does not authorize Job 2/2026.
+- Download ingress is archived/consumed and `DATA/Download/` is empty at completion.
+- No model/source/data research is performed in this governance job.
 
 ## Completion
-`RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`
+End exactly one:
+- `STATUS_RECONCILIATION_COMPLETE`
+- `STATUS_RECONCILIATION_BLOCKED`
 
-The source certification cannot advance: full official 2017-2025 raw caches, independent dated lifecycle/transfer evidence, complete TWSE/TPEx price-discontinuity event ledgers, and full official 0050 continuity inputs are absent. See `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`. Push and STOP.
+Push and STOP.
