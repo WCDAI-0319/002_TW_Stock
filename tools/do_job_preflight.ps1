@@ -46,6 +46,12 @@ $blob = (git hash-object $InboxPath).Trim()
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 
+$dispatchBase = $state.dispatch_base_commit
+if ([string]::IsNullOrWhiteSpace($dispatchBase)) { Stop-Preflight "dispatch_base_commit missing" $ChangedPaths }
+$scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
+$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -Head $afterHead
+if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }
+
 $classA = @($InboxPath, $StatePath)
 $unknown = @($ChangedPaths | Where-Object { $_ -notin $classA -and -not $_.StartsWith("DATA/Download/") })
 if ($unknown.Count) { Stop-Preflight "Class C changed paths require explicit confirmation" $unknown }

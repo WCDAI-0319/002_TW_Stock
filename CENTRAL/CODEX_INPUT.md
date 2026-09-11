@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 watcher_execution: MANUAL
 task_id: JOB1-DATA-SOURCE-CLOSURE-20260911-27
 target_repo: WCDAI-0319/002_TW_Stock
@@ -46,8 +46,6 @@ Recommended model: `GPT-5.6 Terra / High`.
 - `DATA/Download/` empty at completion.
 
 ## Completion
-End exactly one:
-- `JOB1_DATA_SOURCE_CLOSURE_COMPLETE`
-- `JOB1_DATA_SOURCE_CLOSURE_BLOCKED`
+`JOB1_DATA_SOURCE_CLOSURE_BLOCKED`
 
-`COMPLETE` is forbidden if any high-value research artifact is missing/unrecoverable, any G sensor remains contract-only/pending, or Rapid20 remains description/code-only without official historical inventories. If blocked, return one consolidated evidence/blocker table and STOP.
+The consolidated evidence table is `RESULTS/JOB1_DATA_SOURCE_CLOSURE_BLOCKED_20260911.md`. The required material TW-G panels, Rapid20 official inventories, and complete preservation sweep are absent; no contract, URL, or code-only state was promoted to completion. Push and STOP.
