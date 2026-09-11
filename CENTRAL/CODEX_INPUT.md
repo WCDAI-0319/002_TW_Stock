@@ -1,18 +1,19 @@
-﻿status: COMPLETE
-task_id: GOV-READY-PREFLIGHT-MUTATION-BARRIER-20260911-38
+status: READY
+task_id: JOB1-TWG-40-SENSOR-RECOVERY-CLOSURE-20260911-37
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c4a5a540ee3fac26efc9cfea1d6be3f761b2e17d
-dispatch_parent_commit: 82edff2cfcc898db6665beb49c64182b76c48ca6
-ingress: DATA/Download/GPT_HANDOFF_20260911_READY_PREFLIGHT_BARRIER/HANDOFF.md
-use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md
+dispatch_base_commit: 31e1e369f39fc42064518a42a960a32abc0ce2ca
+dispatch_parent_commit: 05f8f4a6c26dc1153c17d121536387d05d44e3b7
+rearm_reason: Job38 completed the preflight-first mutation barrier; prior Job37 was administrative-stale before substantive execution.
+ingress: DATA/Download/GPT_HANDOFF_20260911_TWG_40_SENSOR_RECOVERY/HANDOFF.md
+use_skills: SKILLS/data/SKILL.md
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/GOV_READY_PREFLIGHT_MUTATION_BARRIER_FEASIBILITY_20260911.md
+feasibility_ref: TEMPORARY/TWG_40_SENSOR_RECOVERY_FEASIBILITY_20260911_REARM.md
 mainline_job: JOB1
 uses_2026_outcomes: false
 
-authority: Job36 governance + current do_job preflight/AGENTS/WORKSPACE_POLICY/tests + Job37 stale incident.
-target: enforce a hard preflight-first mutation barrier so a READY dispatch cannot be invalidated by executor repairs or commits before preflight succeeds.
-delta: make do-job preflight the absolute first execution gate; before EXECUTE allow only read/fetch/ff-pull/ignored runtime-copy actions, forbid tracked writes/backup/cleanup/auto-repair/commit; STOP states must remain read-only; add regression tests proving stale/dirty preflight leaves tracked state unchanged. Supersede the stale Job37 transaction only; preserve it for re-arm after this governance fix.
-boundaries: governance/tooling/tests only; no TW-G/Monster50/Rapid20 research or data changes, no 2026, Job2, allocation, sizing, NAV, optimization, release; do not add watcher/ancestry complexity.
-completion: GOV_READY_PREFLIGHT_MUTATION_BARRIER_COMPLETE | GOV_READY_PREFLIGHT_MUTATION_BARRIER_BLOCKED
+authority: CURRENT_STATUS + Job34 blocked result/json + frozen Job24/Job34 TW-G contracts + Job38 preflight barrier.
+target: resume TW-G from 29 materialized / 40 pending and close every feasible historical PIT source family without reopening frozen research.
+delta: validate retained cache; complete non-TWSE families first; retry TWSE/TPEx only through normal official public routes with rate limiting/cache/resume; materialize/fan-out; deterministic replay; if any family remains externally blocked, finish all others then return one consolidated blocker.
+boundaries: preserve frozen formulas/weights/thresholds/caps/engine; no new replacement design, alpha inference, Monster50/Rapid20 tuning, 2026, Job2, allocation/sizing/NAV/optimization/release; no anti-DDoS/CAPTCHA bypass; no paid data without explicit approval; no microjobs.
+completion: TWG_40_SENSOR_RECOVERY_COMPLETE | TWG_40_SENSOR_RECOVERY_BLOCKED
