@@ -1,6 +1,7 @@
 param(
     [string]$RepoPath,
     [string]$Branch = "main",
+    [string]$DispatchBranch = "gpt-dispatch",
     [string]$BeforeHead,
     [switch]$SkipPull,
     [string[]]$ChangedPaths,
@@ -42,33 +43,52 @@ if (-not $SkipPull) {
     if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" }
 }
 $afterHead = (git rev-parse HEAD).Trim()
-if (-not $ChangedPaths) { $ChangedPaths = @(git diff --name-only "$BeforeHead..$afterHead") }
-
-$inbox = Get-Metadata $InboxPath
-$state = Get-Metadata $StatePath
-$blob = (git hash-object $InboxPath).Trim()
-$inputBytes = (Get-Item -LiteralPath $InboxPath).Length
-$stateBytes = (Get-Item -LiteralPath $StatePath).Length
+git fetch origin $DispatchBranch
+if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
+$dispatchHead = (git rev-parse "origin/$DispatchBranch").Trim()
+if (-not $ChangedPaths) { $ChangedPaths = @(git diff --name-only "$afterHead..$dispatchHead") }
+$remoteInboxBlob = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
+if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch input missing on remote branch" $ChangedPaths }
+$remoteStateBlob = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
+if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch state missing on remote branch" $ChangedPaths }
+$runtimeRoot = Join-Path $RepoPath ".codex-watcher/dispatch/bootstrap"
+New-Item -ItemType Directory -Force -Path $runtimeRoot | Out-Null
+$runtimeInbox = Join-Path $runtimeRoot "CODEX_INPUT.md"
+$runtimeState = Join-Path $runtimeRoot "CODEX_JOB_STATE.md"
+git show "origin/$DispatchBranch`:$InboxPath" | Set-Content -LiteralPath $runtimeInbox -Encoding UTF8
+git show "origin/$DispatchBranch`:$StatePath" | Set-Content -LiteralPath $runtimeState -Encoding UTF8
+$inbox = Get-Metadata $runtimeInbox
+$state = Get-Metadata $runtimeState
+$blob = $remoteInboxBlob
+$inputBytes = (Get-Item -LiteralPath $runtimeInbox).Length
+$stateBytes = (Get-Item -LiteralPath $runtimeState).Length
 if ($inputBytes -gt 2500) { Stop-Preflight "CODEX_INPUT.md exceeds 2500-byte dispatch payload limit" $ChangedPaths }
 if ($stateBytes -gt 1200) { Stop-Preflight "CODEX_JOB_STATE.md exceeds 1200-byte dispatch payload limit" $ChangedPaths }
 $ingressPath = $inbox.ingress
 if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
-    if (-not (Test-Path -LiteralPath $ingressPath)) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
-    $handoffBytes = (Get-Item -LiteralPath $ingressPath).Length
-    $hasPayloadException = @(Select-String -LiteralPath $ingressPath -Pattern '^payload_exception_reason:\s*\S' -Encoding UTF8).Count -gt 0
+    $runtimeIngress = Join-Path $runtimeRoot $ingressPath
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $runtimeIngress) | Out-Null
+    git show "origin/$DispatchBranch`:$ingressPath" | Set-Content -LiteralPath $runtimeIngress -Encoding UTF8
+    if ($LASTEXITCODE -ne 0) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
+    $handoffBytes = (Get-Item -LiteralPath $runtimeIngress).Length
+    $hasPayloadException = @(Select-String -LiteralPath $runtimeIngress -Pattern '^payload_exception_reason:\s*\S' -Encoding UTF8).Count -gt 0
     if ($handoffBytes -gt 5000 -and -not $hasPayloadException) { Stop-Preflight "declared handoff exceeds 5000-byte payload limit without payload_exception_reason" $ChangedPaths }
 }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
+$feasibilityRef = $inbox.feasibility_ref
+if ($inbox.feasibility_status -ne "FEASIBLE" -or [string]::IsNullOrWhiteSpace($feasibilityRef)) { Stop-Preflight "READY requires FEASIBLE feasibility proof" $ChangedPaths }
+$feasibilityHeader = (git show "origin/$DispatchBranch`:$feasibilityRef" 2>$null | Select-Object -First 1).Trim()
+if ($feasibilityHeader -ne "status: FEASIBLE") { Stop-Preflight "feasibility proof is missing or non-FEASIBLE" $ChangedPaths }
 $skillReferences = @($inbox.use_skills -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 foreach ($skillPath in $skillReferences) {
     if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) { Stop-Preflight "referenced skill not found: $skillPath" $ChangedPaths }
 }
 
 $dispatchBase = $state.dispatch_base_commit
-if ([string]::IsNullOrWhiteSpace($dispatchBase)) { Stop-Preflight "dispatch_base_commit missing" $ChangedPaths }
+if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead) { Stop-Preflight "dispatch_base_commit must match current main HEAD" $ChangedPaths }
 $scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
-$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -Head $afterHead
+$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -Head $dispatchHead
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }
 
 $classA = @($InboxPath, $StatePath)
@@ -76,4 +96,4 @@ $unknown = @($ChangedPaths | Where-Object { $_ -notin $classA -and -not $_.Start
 if ($unknown.Count) { Stop-Preflight "Class C changed paths require explicit confirmation" $unknown }
 $hasIngress = @($ChangedPaths | Where-Object { $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "B_DISPATCH_PLUS_INGRESS" } else { "A_DISPATCH_ONLY" }
-[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; before_head = $BeforeHead; after_head = $afterHead; changed_paths = @($ChangedPaths); watcher_required = $false } | ConvertTo-Json -Compress
+[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; main_head = $afterHead; dispatch_head = $dispatchHead; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths); watcher_required = $false } | ConvertTo-Json -Compress
