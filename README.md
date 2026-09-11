@@ -1,44 +1,43 @@
-# TW Stock
+# TW_Stock
 
-## Start Here
+Run Two canonical repository. `main` owns research, governance, data, code, tests, and durable project truth. `gpt-dispatch` is a narrow control plane and must never mirror repository truth.
 
-Read order for normal recovery:
+## Default recovery
+
+Read progressively; do not whole-repo scan by default.
 
 1. `README.md`
-2. `HANDOFF.md`
-3. `CENTRAL/CURRENT_STATUS.md`
-4. Handoff-referenced evidence only
+2. `CENTRAL/CURRENT_STATUS.md`
+3. follow the `ACTIVE_TASK` pointer in that file
+4. read only the task-specific exact pointers it lists
 
-Do not read bootstrap archives or raw initial packages during normal work unless a task explicitly requires provenance recovery.
+Read a whole file only when the referenced section is insufficient. Whole-repo semantic scans are reserved for governance audits, unresolved reference failures, or explicit user requests.
 
-## Authority Map
+## Authority map
 
-- `CENTRAL/SPEC.md` owns the project objective, success criteria, and global hard constraints.
-- `CENTRAL/ROADMAP.md` owns the approved mainline sequence.
-- `CENTRAL/CURRENT_STATUS.md` owns current mainline state and blockers.
-- `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
-- `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
-- `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
-- `HANDOFF.md` owns immediate recovery pointers.
+| Concern | Canonical owner |
+| --- | --- |
+| mutable current execution state | `CENTRAL/CURRENT_STATUS.md` |
+| research/model contracts | `CENTRAL/SPEC.md` and canonical files under `MODEL/` |
+| research sequence and user gates | `CENTRAL/ROADMAP.md` |
+| workflow/routing/Git/audit/backup/runtime mechanics | `CENTRAL/WORKSPACE_POLICY.md` |
+| data roles and PIT semantics | `DATA/DATA_CATALOG.md` |
+| concrete source provenance | `DATA/SOURCE_MANIFEST.md` |
+| operational procedures | `SKILLS/*/SKILL.md` |
+| pointer-only recovery aid | `HANDOFF.md` |
+| superseded/historical material | `HISTORY/` |
+| active/retained research evidence | `RESULTS/ACTIVE/` |
 
-## Folder Map
+A mutable fact has one canonical owner. Other files point to it; they do not copy its changing value.
 
-- `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
-- `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
-- `MODEL/` contains current model/module contracts and future model version files.
-- `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
-- `CODE/` contains implementation.
-- `tests/` contains verification.
-- `SKILLS/` contains repo-local skills after explicit inheritance audit.
-- `tools/` contains repository-operational tooling only, including PGT/Codex communication and ownership-audit helpers. Model/research runners live with their modules under `CODE/`.
-- `HISTORY/` contains archived decisions, execution streams, ingress evidence, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
+## Protected research boundaries
 
-## Local Tooling
+- Run One is read-only evidence.
+- Job 2 requires explicit user approval before it starts.
+- 2026 strategy outcomes remain sealed until the authorized forward-check gate.
+- PIT/source discipline is fail-closed and may not be weakened.
+- Job37/TW-G source recovery is `FREE_ONLY`.
+- Frozen formulas, weights, thresholds, caps, NA semantics, and accepted research conclusions are not changed by governance work.
+- Job34 retained raw cache/evidence and Monster50/Rapid20/TW-G provenance remain traceable.
 
-- `do job` is the sole manual execution path: pull, run `tools/do_job_preflight.ps1`, then execute only an eligible READY transaction from `origin/gpt-dispatch`.
-- Preflight is read-only and absolute: a `STOP` result is reported, never repaired by the executor.
-- `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
-
-## Bootstrap State
-
-Bootstrap is complete. Active project truth lives in the formal authority files above; archived bootstrap inputs are provenance only.
+For mechanics, read `CENTRAL/WORKSPACE_POLICY.md`; for current work, read only `CENTRAL/CURRENT_STATUS.md`.

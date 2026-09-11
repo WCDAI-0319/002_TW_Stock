@@ -1,10 +1,16 @@
 ---
 name: cleanup-research-artifacts
-description: Use for an explicitly approved Run Two cleanup after the Temporary Sweep; never use it to tune strategy rules or silently remove evidence.
+description: Remove or archive superseded research artifacts without changing research truth.
 ---
 
 # Cleanup Research Artifacts
 
-Use only in two phases. Phase 1 produces a plan with affected paths, retained authority, backup location, reference scan, and Temporary Sweep status. Phase 2 may move, archive, delete cache, or slim only after explicit user approval (`APPROVE CLEANUP`, `run cleanup`, `cleanup and checkpoint`, `archive this branch`, or `slimdown now`).
+This skill owns HOW only. Follow ownership/lifecycle rules in `CENTRAL/WORKSPACE_POLICY.md`.
 
-Before execution, read `CENTRAL/CURRENT_STATUS.md` and the active dispatch-branch `TEMPORARY/MANIFEST.csv` through its Git-object/runtime copy. Resolve every task-owned temporary entry to `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`, preserving lineage and unique evidence; any unresolved item blocks execution. Create the required scoped backup and manifest, repair active references, verify protected Run One and canonical authority are untouched, and report remaining decisions. This skill never opens 2026 or crosses Job ownership.
+1. Classify each target as active/retained, superseded-with-provenance-value, or discardable/generated.
+2. Protect canonical contracts, active evidence, and unique source/provenance material.
+3. Move superseded evidence that still matters to `HISTORY/`; delete tracked governance/config duplicates when Git history is sufficient.
+4. Repair active references and exact pointers.
+5. Run targeted tests plus `python tools/governance_audit.py` when governance/retrieval surfaces changed.
+
+No mandatory physical backup, Temporary manifest, watcher state, or re-arm is part of this procedure.

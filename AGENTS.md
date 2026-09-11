@@ -1,28 +1,26 @@
 # Agent Operating Contract
 
-## Authority Precedence
+## Recovery
 
-1. Current explicit user instruction
-2. Active repository authority files
-3. Verified evidence and source manifests
-4. Historical logs, backups, and bootstrap archives
+Use `README.md -> CENTRAL/CURRENT_STATUS.md -> ACTIVE_TASK -> exact pointers`. Do not preload HISTORY, all RESULTS, all MODEL files, or the full repository.
 
-## Required Recovery
+## Authority discipline
 
-Use the minimal read order in `README.md`. Keep recovery task-scoped.
+- `CENTRAL/CURRENT_STATUS.md` is the sole owner of mutable current execution facts.
+- `CENTRAL/SPEC.md` and canonical `MODEL/` contracts own research rules.
+- `CENTRAL/ROADMAP.md` owns sequence/gates only.
+- `CENTRAL/WORKSPACE_POLICY.md` owns governance mechanics only.
+- Skills own HOW. They do not restate global policy or current state.
+- `gpt-dispatch` is control-plane receipt state only, never research authority.
 
-## Protected Rules
+When two active artifacts appear to own the same mutable fact, fail closed and repair ownership before continuing.
 
-- Do not treat `DATA/Initials/`, `PROJECT_GOVERNANCE_STANDARD.md`, `PROJECT_MISSION_DIRECTIVE.md`, or original `Initial_Files/` as daily authority after bootstrap archival.
-- Do not promote releases, alter global governance, or change authority ownership without explicit user approval unless a formal authority file delegates that decision.
-- Verify relevant evidence before claiming work is complete, migrated, audited, backed up, pushed, or passing.
+## Protected boundaries
 
-Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
+Governance or maintenance work must not mutate Run One, open 2026, start Job 2 without explicit user approval, weaken PIT/source rules, alter frozen model semantics, or destroy Job34 retained raw evidence. Job37/TW-G recovery remains `FREE_ONLY`.
 
-## Local Tooling
+## Execution behavior
 
-`do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `tools/.runtime/codex/` only as generated local runtime-copy state.
+A successful check continues automatically. A durable checkpoint is created only when it has real recovery value. `COMPLETE`, `BLOCKED`, `ERROR`, and `USER_DECISION` are terminal states and may be reported only after the corresponding durable truth has been published to `main`; the control plane is updated afterward.
 
-Preflight is the absolute first execution gate: before it returns `EXECUTE`, main is read-only except fetch/pull/status/rev-parse/read operations and ignored runtime copies. On `STOP`, report the task and machine reason; never repair, commit, push, or mutate tracked state.
-
-For an applicable repository skill, follow the Skill-First Dispatch Contract in `CENTRAL/WORKSPACE_POLICY.md`; dispatch defines the task and the skill defines the procedure.
+Use targeted reads and machine summaries. Raw machine-verifiable evidence stays with tools/tests unless a human decision needs the detail.

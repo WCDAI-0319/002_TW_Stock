@@ -1,27 +1,36 @@
 # Current Status
 
-mainline_status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
-governance_status: `GOV_STRUCTURAL_CLEANUP_COMPLETE`
+CURRENT_RESEARCH_JOB: `Job 1 — source/PIT closure before formal Core Trade Model continuation`
 
-## Job 1 current truth
+ACTIVE_TASK: `Job37 / TW-G FREE_ONLY source recovery`
 
-- Monster50's dated-industry hard gap remains closed; its current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
-- Rapid20 source certification remains `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and `PIT_PROXY_RESEARCH_ONLY`; it is independent of this checkpoint.
-- TW-G Job34 is closed as a recoverable, non-canonical blocked checkpoint. The preserved foundation contains 29 `PIT_CERTIFIED_MATERIALIZED` sensors, 28 `EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION` sensors, and 12 `REPLACEMENT_V1_CONTRACT_PENDING_ACQUISITION` sensors. The remaining 40 contracts remain date-level `NA` and do not count as coverage.
-- The official raw cache is retained in place at `DATA/raw/tw_g/acquisition_breaker_20260911/`. It has seven schema-valid `MI_INDEX` objects and seven schema-valid `T86` objects, plus 1,784 schema-valid `MI_MARGN` objects. Its complete resume inventory, source hashes, acquisition evidence, and WAF proof are frozen in `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.json` and the scoped backup.
-- The sole blocker is external: TWSE returned an Anti-DDoS browser challenge while the required historical `MI_INDEX` and `T86` cache families were still incomplete. No bypass was attempted, and no further TWSE acquisition is authorized in this checkpoint.
+ACTIVE_BLOCKER: `Required historical PIT source panels are still incomplete for the active TW-G/Rapid20 source gates. Missing or uncertified inputs remain NA/fail-closed; no downstream performance may be used to infer source truth.`
 
-## TW-G checkpoint boundary
+ACTIVE_AUTHORIZATION: `Resume only FREE_ONLY source recovery/materialization and verification needed to close the active Job 1 source gates. No frozen model change, no alpha tuning, no Job 2, and no 2026 strategy-outcome access.`
 
-`DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` is a `BLOCKED_CHECKPOINT_NON_CANONICAL` artifact, not the canonical 69-sensor ledger. It has 2,194 decision dates and a previously verified deterministic replay, but its 40 pending contracts prevent promotion. Do not use it for Job 2, allocation, sizing, NAV, optimization, release, or performance conclusions.
+NEXT_GATE: `Either (a) materialize and certify the required free PIT-compliant source evidence sufficiently to pass the relevant source gates, or (b) publish a durable BLOCKED state with exact unresolved source requirements. Ordinary successful checks continue without a stop or re-arm.`
 
-The precise pending-sensor dependency propagation, frozen source evidence, valid intervals, hashes, and resume procedure are in `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.md`.
+## Exact pointers
 
-## Next Gate
+- TW-G engine/source contract: `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`
+- Cross-module contract: `MODEL/MODULE_CONTRACTS.md`
+- Job sequence/gates: `CENTRAL/ROADMAP.md`
+- Stable data semantics: `DATA/DATA_CATALOG.md`
+- Source provenance registry: `DATA/SOURCE_MANIFEST.md`
+- Active TW-G recovery evidence: `RESULTS/ACTIVE/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.md`
+- Active Rapid20 blocker evidence: `RESULTS/ACTIVE/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`
+- Active Monster50 dependency reference: `RESULTS/ACTIVE/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RECONCILIATION.md`
+- Retained Run One/TW-G ingress evidence: `HISTORY/ingress/tw_g_gpt_handoff_20260910/`
 
-There is no active READY control pair on main. `gpt-dispatch` is the sole dispatch authority. No automatic follow-up, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. A future explicitly authorized recovery must first validate the retained raw cache against the blocked-checkpoint resume manifest, then obtain the missing official data without weakening the frozen contracts.
+Machine hashes/inventories are not part of default recovery; tools may read the exact archived machine evidence referenced by the active recovery summary when verification requires it.
 
-## Governance cleanup checkpoint
+## Hard boundaries
 
-- Job40 moved the tracked TW-G ingress evidence to `HISTORY/ingress/tw_g_gpt_handoff_20260910/`, archived the tracked request and historical plan, and moved active executor runtime semantics to `tools/.runtime/codex/`.
-- The obsolete generated runtime residue was manually removed and final verification completed. See `RESULTS/GOV_STRUCTURAL_CLEANUP_COMPLETE_20260912.md`.
+- Run One remains read-only.
+- Job 2 remains unauthorized until explicit user approval.
+- 2026 holdout remains sealed.
+- PIT/source discipline and FREE_ONLY constraints remain mandatory.
+- Frozen formulas, weights, thresholds, caps, NA semantics, and research conclusions are unchanged.
+- Job34 local retained raw cache/evidence must not be deleted or overwritten; when present its working cache remains under `DATA/raw/tw_g/acquisition_breaker_20260911/` and its durable provenance remains traceable through the pointers above.
+
+`Job37` is a control/recovery transaction label, not a new numbered research stage. Governance/maintenance tasks do not consume research Job numbers.
