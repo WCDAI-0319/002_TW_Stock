@@ -1,5 +1,7 @@
 # Backup History
 
+- `2026-09-11T09-20-00+08-00-job1-final-g-closure`: pre-change snapshot for the final zero-conceptual-NA TW-G contract closure, deterministic replay, and Job 1 G freeze reconciliation at `HISTORY/backup/2026-09-11T09-20-00+08-00-job1-final-g-closure/`.
+
 - `2026-09-11T00-15-00+08-00-job1-twg-false-final-na-correction`: pre-change snapshot for the official-source reclassification and P3.3/P4.6 correction.
 
 - `2026-09-10T23-55-00+08-00-job1-twg-all-pools-final-source-closure`: pre-change snapshot for the final P1-P7 TW-G source closure, CBC call-loan materialization, terminal NA matrix, output replay, and GPT freeze-review reconciliation at `HISTORY/backup/2026-09-10T23-55-00+08-00-job1-twg-all-pools-final-source-closure/`.

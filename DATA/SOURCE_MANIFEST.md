@@ -23,11 +23,11 @@ Initial source packages are bootstrap provenance. They require Job 0 source/PIT 
 
 ## Job 1 Materialized Sources
 
-The Monster50 acquisition plan remains planning metadata. TW-G round 2 adds exact public/official market and FX histories while preserving fail-closed treatment for all unmaterialized routes.
+The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-closed date-level treatment for all unmaterialized routes.
 
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; TWSE TAIEX/FMTQIK; CBOE VIX/VIX3M; Nasdaq SOX/COMP; CBC rates; FRED DFEDTARU/DEXJPUS; original DGBAS CPI and manpower releases; read-only Run One Taiwan calendar | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_SOURCE_GATE_READY_FOR_GPT_FREEZE_REVIEW` | Twenty-three sensors are materialized. P4.7 and P6.4 release packages are hash-locked by the runner. Per-source hashes, attempts, and corrected block classifications are in the local manifest and matrices. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; official TWSE/TPEx, CBOE, Nasdaq, CBC, DGBAS inputs; final GPT contract handoff | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `TW_G_FROZEN_FOR_JOB1_RESEARCH` | Twenty-three sensors are materialized and hash-locked. The 69-concept matrix records 33 executable original and 13 explicit `REPLACEMENT_V1` contracts pending exact PIT panels; they remain date-level NA and do not add coverage. |
 
 ## Canonicalized Former Download Inputs
 

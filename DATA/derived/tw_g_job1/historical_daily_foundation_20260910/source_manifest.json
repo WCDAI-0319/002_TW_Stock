@@ -1,6 +1,8 @@
 {
   "alpha_or_future_inputs": [],
+  "conceptual_sensor_count": 69,
   "contract": "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",
+  "contract_handoff": "HISTORY/ingress/JOB1-TWG-FINAL-G-CLOSURE-20260911-24/HANDOFF.md",
   "decision_rows": 2194,
   "materialized_sensor_lineage": [
     {
@@ -353,16 +355,16 @@
     "coverage_summary_by_pool_year.csv": "754695d6259b56a540e8ae5b2829d4224ec408ed026cb8a704eadb5b8ab90a2f",
     "daily_g_ledger_2017_2025.csv": "52b9150699457e3c5764a7363ecd9d50497c9688b3f3891f2d2b65c4b7ea468d",
     "date_pool_coverage.csv": "7a19352073fda7ae6b63f322f6d37736e7d9a0d66c5b90312143e6d63e5a2ca4",
-    "failure_na_ledger.csv": "da098e0daa6b1872e511493388be5ad8e689f88c831ba91c8e5ee235a8ff2272",
-    "final_irreducible_na_matrix.csv": "da098e0daa6b1872e511493388be5ad8e689f88c831ba91c8e5ee235a8ff2272",
+    "failure_na_ledger.csv": "7bdfcae3f78dd2a58e0beb349d6f1b571a232e7914ae4a12b26be3b982594d13",
     "pool_state_intermediate.csv": "7b562be50b1f75a7b65f807ec1c1cbb76ac75ba0ff8e9856458155c35646be60",
     "sensor_risk_observations.csv": "673537ee992f2f34969148bdc63ee8cbddc6bd0be05439b276862cd96ac7713b",
-    "sensor_source_certification_matrix.csv": "fe7107d3287bbbfe3c68b01ea473a460eebd9e6060df192b57e20bd78bec9354"
+    "sensor_source_certification_matrix.csv": "40c834b216fa35338cf711044d4f33062967db2dd8a47fe5b5963b389f43d075"
   },
   "period": {
     "end": "2025-12-31",
     "start": "2017-01-03"
   },
+  "permanent_conceptual_blank_sensor_ids": [],
   "source_evidence_verified": true,
   "source_hashes": {
     "all_pools/cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
@@ -372,6 +374,7 @@
     "all_pools/dgbas_manpower_release_package": "2789e5404c9b6bb6584c59d0000e030af97832deff9d7e7ef46840797f9738fe",
     "all_pools/fred_dfedtaru.csv": "61857ad0e23c54a9a0250a64f1de035e0aa502934dfd4318326059478bb4e47d",
     "all_pools/taiex_ohlc_months": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
+    "final_g_contract_handoff": "c7d4e5462ba21ba0f2eb345b39919a93ca84611482895317dd945ea0d7f76b5b",
     "fred_daily_l1_panel.csv": "a6e3f0a534b55fe8298c7339da5e0d6857f5d40f713332b94387ed3d5e21a1e2",
     "round2/cbc_usdtwd_2017.html": "cf8791e0d440da00d74db102b350aea2d1df9bafae58ab04e5b2044fc809ae11",
     "round2/cbc_usdtwd_2018.html": "63a2d3636862bf87ecc74fc87039a2e34c7809f32c063616f639342808c3bf9a",

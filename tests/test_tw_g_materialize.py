@@ -7,7 +7,12 @@ import zipfile
 
 import pandas as pd
 
-from CODE.tw_g.materialize import build_fred_sensor_risks, materialize_foundation
+from CODE.tw_g.materialize import (
+    FINAL_G_SENSOR_CONTRACTS,
+    build_fred_sensor_risks,
+    materialize_foundation,
+    permanent_conceptual_blanks,
+)
 from CODE.tw_g.calendar import load_legacy_taiwan_calendar
 from CODE.tw_g.run_historical_foundation import (
     ALL_POOLS_TRUSTED_INPUT_SHA256,
@@ -20,6 +25,31 @@ from CODE.tw_g.pit import canonical_frame_sha256
 
 
 class HistoricalFoundationMaterializationTests(unittest.TestCase):
+    def test_final_g_contract_register_covers_every_pending_concept_and_all_replacements(self):
+        self.assertEqual(46, len(FINAL_G_SENSOR_CONTRACTS))
+        self.assertEqual(
+            {
+                "P2.3R_OFR_FUNDING_STRESS_V1",
+                "P3.9R_TAIFEX_PUTCALL_OI_V1",
+                "P4.4bR_US2Y_MINUS_FED_TARGET_V1",
+                "P5.2R_ACTUAL_EPS_MOMENTUM_BREADTH_V1",
+                "P5.4R_PMI_ORDERS_OUTLOOK_V1",
+                "P5.6R_ELECTRONIC_EXPORT_ORDER_STRENGTH_V1",
+                "P5.7R_CAPEX_OVERBUILD_INTENSITY_V1",
+                "P5.9R_RECEIVABLES_STRESS_V1",
+                "P6.6R_CARD_SPEND_NMI_OUTLOOK_V1",
+                "P6.7R_CREDIT_CARD_DELINQUENCY_V1",
+                "P6.8R_BOUNCED_CHECK_STRESS_V1",
+                "P7.6R_DERIVATIVE_SPECULATION_INTENSITY_V1",
+                "P7.10R_CORPORATE_LIQUIDITY_GAP_V1",
+            },
+            {
+                contract["lineage_id"]
+                for contract in FINAL_G_SENSOR_CONTRACTS.values()
+                if contract["lineage_kind"] == "REPLACEMENT_V1"
+            },
+        )
+
     def test_p4_3_missing_source_does_not_resurrect_superseded_formula_ambiguity(self):
         certification = pd.DataFrame(
             [{"pool": "P4", "sensor_id": "P4.3", "sensor_weight": 1.5, "sensor": "real yield"}]
@@ -35,7 +65,8 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
             )
             matrix = pd.read_csv(files["sensor_source_certification_matrix"], keep_default_na=False)
 
-            self.assertEqual("TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE", matrix.iloc[0]["actual_status"])
+            self.assertEqual("EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION", matrix.iloc[0]["actual_status"])
+            self.assertEqual("ORIGINAL", matrix.iloc[0]["lineage_kind"])
             self.assertNotIn("coefficients", matrix.iloc[0]["actual_reason"])
 
     def test_round2_source_verification_requires_every_fixed_raw_artifact(self):
@@ -55,7 +86,7 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
         hashes["cbc_call_loan_pages"] = "wrong"
         self.assertFalse(all_pools_source_hashes_verified(hashes))
 
-    def test_final_na_matrix_uses_only_terminal_statuses(self):
+    def test_final_g_contract_matrix_has_no_permanent_conceptual_blanks(self):
         certification = pd.DataFrame(
             [
                 {"pool": "P2", "sensor_id": "P2.5", "sensor_weight": 3.0, "sensor": "margin"},
@@ -75,11 +106,43 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
 
         self.assertEqual(
             {
-                "ACQUISITION_BLOCKED",
-                "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN",
+                "EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION",
             },
             set(matrix["actual_status"]),
         )
+        self.assertEqual({"ORIGINAL"}, set(matrix["lineage_kind"]))
+        self.assertEqual([], permanent_conceptual_blanks(matrix))
+        self.assertNotIn("final_irreducible_na_matrix", files)
+
+    def test_required_replacements_remain_versioned_in_the_contract_matrix(self):
+        certification = pd.DataFrame(
+            [
+                {"pool": "P2", "sensor_id": "P2.3", "sensor_weight": 2.0, "sensor": "funding"},
+                {"pool": "P3", "sensor_id": "P3.9", "sensor_weight": 2.0, "sensor": "hedging"},
+                {"pool": "P4", "sensor_id": "P4.4b", "sensor_weight": 0.9, "sensor": "forward policy"},
+            ]
+        )
+        with TemporaryDirectory() as output_directory:
+            files = materialize_foundation(
+                decision_dates=["2020-01-02"],
+                fred_l1=pd.DataFrame(),
+                certification=certification,
+                output_dir=Path(output_directory),
+                source_hashes={"final_g_contract_handoff": "handoff-hash"},
+                source_evidence_verified=True,
+            )
+            matrix = pd.read_csv(files["sensor_source_certification_matrix"], keep_default_na=False)
+
+        self.assertEqual(
+            {
+                "P2.3": "P2.3R_OFR_FUNDING_STRESS_V1",
+                "P3.9": "P3.9R_TAIFEX_PUTCALL_OI_V1",
+                "P4.4b": "P4.4bR_US2Y_MINUS_FED_TARGET_V1",
+            },
+            dict(zip(matrix["sensor_id"], matrix["lineage_id"], strict=True)),
+        )
+        self.assertEqual({"REPLACEMENT_V1"}, set(matrix["lineage_kind"]))
+        self.assertEqual([], permanent_conceptual_blanks(matrix))
 
     def test_new_fred_history_is_not_labeled_as_preserved_decision_time_panel(self):
         dates = pd.bdate_range("2018-01-02", periods=280).strftime("%Y-%m-%d").tolist()

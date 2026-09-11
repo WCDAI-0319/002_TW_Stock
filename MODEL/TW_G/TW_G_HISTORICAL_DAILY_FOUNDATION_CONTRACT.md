@@ -1,6 +1,6 @@
 # TW-G Historical Daily Foundation Contract
 
-Status: `ACTIVE_CANONICAL_JOB1_FOUNDATION_CONTRACT`
+Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
 Task ID: `JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19`
 Recommended Codex model: `GPT-5.6 Sol / High`
 
@@ -297,20 +297,18 @@ Do not tune thresholds to improve market returns. Historical crises may be used 
 
 ## 8. Promotion Gate / Stop Condition
 
-A successful materialization does NOT automatically make TW-G a live production model. End the final source pass for GPT freeze review with:
+A successful materialization does NOT automatically make TW-G a live production model. The final zero-conceptual-NA closure freezes this Job 1 research contract as:
 
-`TW_G_ALL_POOLS_FOUNDATION_READY_FOR_GPT_FREEZE_REVIEW`
+`TW_G_FROZEN_FOR_JOB1_RESEARCH`
 
 The review packet must state actual date-level coverage by pool, unresolved sources/intervals, exact tests run, and whether every G state row is reproducible from PIT-safe inputs.
 
-No Monster50 D23, G-conditioned tuning, Rapid20 work, Job 2, or 2026 outcome use is authorized.
+No Monster50 D23, G-conditioned tuning, Rapid20 work, Job 2, or 2026 outcome use is authorized by this contract alone.
 
 ## 9. Current Materialization Result
 
-Status: `TW_G_ALL_POOLS_FOUNDATION_READY_FOR_GPT_FREEZE_REVIEW`.
+Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`.
 
-The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Twelve sensors are usable: P2.1, P2.2, P2.6, P3.1, P3.2, P3.4, P3.5, P3.6, P3.7, P4.2, P4.3, and P4.5. P2.6 uses the official CBC Interbank Overnight Call-loan Rate and the frozen `0.60*(rate-Median60)+0.40*Delta5` transform.
+The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Twenty-three sensors are PIT-certified materialized; 33 further concepts retain executable original contracts and 13 retain explicitly named `REPLACEMENT_V1` contracts. The certification matrix has 69 concepts and zero permanent conceptual blanks.
 
-P3 reaches 65% valid-weight coverage and is operational on 1,942 dates from 2018-01-10 through 2025-12-31. P2 is operational on 333 dates after P2.6 warm-up. Formal state counts are Green 890, Yellow 804, Orange 248, Red 0, and 252 warm-up `NA`. The daily ledger canonical hash is `6f46236dffe55570c56e1056d5ffdad893e056aa5369b44e070334c1704af14e`.
-
-The final matrix records 32 public/PIT final NAs and 25 formula/denominator final NAs, each with a precise reason. This state is ready for GPT freeze review only and does not authorize Job 1 G conditioning, alpha tuning, or Job 2 without the next explicit user gate.
+The rebuilt ledger is deterministic: Green 683, Yellow 850, Orange 408, Red 1, and 252 warm-up/date-level `NA`. The Red date is `2024-07-19`, with P1xP3 coupling true; it is a mechanical route inspection result, not a tuning target. Unmaterialized contracts remain date-level `NA` and contribute no coverage until their exact PIT panels are independently certified.
