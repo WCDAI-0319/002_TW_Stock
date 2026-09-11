@@ -1,7 +1,7 @@
-﻿status: BLOCKED
-task_id: JOB1-TWG-46-SENSOR-MATERIALIZATION-CLOSURE-20260911-34
+status: SUPERSEDED
+task_id: JOB1-TWG-ACQUISITION-FIRST-CLOSURE-20260911-32
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: f0fa48323e630f21a6f7a4d6b29b7d2dd0348ee5
+input_hash_or_blob: 7e5866ab7d4bab9ea5ce7dc04319a56309aaf3aa
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f5299998c05fab07d351011cc44867e6bb7ff474
+dispatch_base_commit: dd793d820d2dc5142c0ad0937f092cbb4c290543

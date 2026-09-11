@@ -1,27 +1,21 @@
 # Current Status
 
-Status: `JOB1_SOURCE_AND_G_DATA_COMPLETION_GATED`
+Status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
 
 ## Job 1 current truth
 
-- Monster50's dated-industry hard gap is closed: the current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
-- Rapid20 source certification is `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and remains `PIT_PROXY_RESEARCH_ONLY`. It requires four separate official source inventories: complete TWSE/TPEx OHLCV cache and manifest, independent ordinary-common lifecycle/transfer chain, complete price-discontinuity event ledgers, and full official 0050 continuity inputs.
-- TW-G's contract and engine are frozen for Job 1 research, but historical data is incomplete: 23 of 69 sensors are `PIT_CERTIFIED_MATERIALIZED`; 33 original and 13 `REPLACEMENT_V1` contracts still require exact historical PIT panels. The remaining 46 sensors are date-level `NA` and do not count as materialized coverage.
-- `JOB1-DATA-SOURCE-CLOSURE-20260911-27` remains blocked on those material source panels and inventories; it added no inferred data. Its separate GPT dispatch write-scope guard is integrated into normal preflight.
+- Monster50's dated-industry hard gap remains closed; its current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
+- Rapid20 source certification remains `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and `PIT_PROXY_RESEARCH_ONLY`; it is independent of this checkpoint.
+- TW-G Job34 is closed as a recoverable, non-canonical blocked checkpoint. The preserved foundation contains 29 `PIT_CERTIFIED_MATERIALIZED` sensors, 28 `EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION` sensors, and 12 `REPLACEMENT_V1_CONTRACT_PENDING_ACQUISITION` sensors. The remaining 40 contracts remain date-level `NA` and do not count as coverage.
+- The official raw cache is retained in place at `DATA/raw/tw_g/acquisition_breaker_20260911/`. It has seven schema-valid `MI_INDEX` objects and seven schema-valid `T86` objects, plus 1,784 schema-valid `MI_MARGN` objects. Its complete resume inventory, source hashes, acquisition evidence, and WAF proof are frozen in `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.json` and the scoped backup.
+- The sole blocker is external: TWSE returned an Anti-DDoS browser challenge while the required historical `MI_INDEX` and `T86` cache families were still incomplete. No bypass was attempted, and no further TWSE acquisition is authorized in this checkpoint.
 
-## Rapid20 source certification
+## TW-G checkpoint boundary
 
-`JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25` ended `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`. Tested fail-closed source primitives exist, but the repository lacks the complete official 2017-2025 TWSE/TPEx raw cache, independent lifecycle/transfer chain, complete discontinuity-event coverage, and full 0050 continuity inputs required for certification. Rapid20 remains `PIT_PROXY_RESEARCH_ONLY`; see `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`.
+`DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` is a `BLOCKED_CHECKPOINT_NON_CANONICAL` artifact, not the canonical 69-sensor ledger. It has 2,194 decision dates and a previously verified deterministic replay, but its 40 pending contracts prevent promotion. Do not use it for Job 2, allocation, sizing, NAV, optimization, release, or performance conclusions.
 
-## Job 1 TW-G Closure
-
-`JOB1-TWG-FINAL-G-CLOSURE-20260911-24` is complete. The deterministic 2017-2025 TW-G ledger covers 2,194 Taiwan decision dates and replays identically.
-
-- 69 conceptual sensors: 23 `PIT_CERTIFIED_MATERIALIZED`, 33 `EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION`, and 13 `REPLACEMENT_V1_CONTRACT_PENDING_ACQUISITION`.
-- Permanent conceptual blanks: `0`. Pending contracts remain date-level `NA` and contribute no coverage until an exact PIT panel is certified.
-- State counts: Green 683, Yellow 850, Orange 408, Red 1, and NA 252. The sole Red row is 2024-07-19 with P1xP3 coupling; it was mechanically inspected without threshold or cap tuning.
-- No 2026 outcomes, Monster50/Rapid20 tuning, Job 2, allocation, sizing, or NAV work occurred.
+The precise pending-sensor dependency propagation, frozen source evidence, valid intervals, hashes, and resume procedure are in `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.md`.
 
 ## Next Gate
 
-The singular next mainline gate is materializing the remaining 46 TW-G historical PIT panels under the frozen formulas, engine, caps, thresholds, and original or named `REPLACEMENT_V1` lineage. Contract-only, pending-acquisition, source-ready, formula-frozen, or replacement-contract-only states are not sensor completion. Rapid20 remains a separately authorized source-materialization task once its four official inventories exist. Neither state authorizes Job 2, allocation, sizing, NAV, alpha tuning, or 2026 work.
+There is no active READY job on main. No automatic follow-up, dispatch, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. A future explicitly authorized recovery must first validate the retained raw cache against the blocked-checkpoint resume manifest, then obtain the missing official data without weakening the frozen contracts.

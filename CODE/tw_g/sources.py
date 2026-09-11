@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import math
+import re
 import zipfile
 from bisect import bisect_right
 from html.parser import HTMLParser
@@ -415,6 +416,127 @@ def parse_dgbas_manpower_ods(
     return output
 
 
+def parse_dgbas_earnings_html(
+    payload: bytes,
+    observation_date: str,
+    release_date: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    """Extract the two frozen P6.5 inputs from an original DGBAS release page."""
+    text = re.sub(r"\s+", " ", payload.decode("utf-8-sig", errors="strict"))
+    employee_match = re.search(
+        r"total (?:nonagricultural )?payroll employees\s+(?:were|was)\s+([\d, ]+?)\s+thousand",
+        text,
+        re.IGNORECASE,
+    )
+    wage_match = re.search(
+        r"average regular earnings\s+of\s+all\s+employees.*?NT\$\s*([0-9][0-9, ]*[0-9])",
+        text,
+        re.IGNORECASE,
+    ) or re.search(
+        r"average regular earnings\s+(?:was|were)\s+NT\$\s*([0-9][0-9, ]*[0-9])",
+        text,
+        re.IGNORECASE,
+    )
+    if employee_match is None or wage_match is None:
+        raise ValueError("DGBAS earnings release lacks canonical payroll-employment or regular-earnings fields")
+    employee_count = float(employee_match.group(1).replace(",", "").replace(" ", ""))
+    regular_wage = float(wage_match.group(1).replace(",", "").replace(" ", ""))
+    available_at = _next_taiwan_session(release_date, decision_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+        )
+    output = pd.DataFrame(
+        [
+            ("P6.5_EMPLOYMENT", employee_count, "DGBAS_TOTAL_PAYROLL_EMPLOYEES_THOUSAND"),
+            ("P6.5_WAGE", regular_wage, "DGBAS_AVERAGE_REGULAR_EARNINGS_NTD"),
+        ],
+        columns=["sensor_id", "raw_value", "series_id"],
+    )
+    output["observation_date"] = pd.Timestamp(observation_date).strftime("%Y-%m-%d")
+    output["available_at"] = available_at
+    output["source_id"] = "DGBAS_EARNINGS_RELEASE_OFFICIAL"
+    output["source_path_or_url"] = "https://www.dgbas.gov.tw/"
+    output["vintage"] = "public_final_monthly"
+    return output[
+        ["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+    ]
+
+
+def parse_mof_exports_ods(
+    payload: bytes,
+    observation_date: str,
+    release_date: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    """Parse MOF Trade Table 1 total exports at the release's current month.
+
+    The official ODS supplies historical rows too.  ``observation_date`` is
+    derived from its containing release page, so selecting only the target
+    month prevents a later revision of a historical row from being treated as
+    information available at the current release timestamp.
+    """
+    namespaces = {"table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0"}
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        content = archive.read("content.xml")
+    root = ElementTree.fromstring(content)
+    rows: list[list[str]] = []
+    for row in root.findall(".//table:table-row", namespaces):
+        values: list[str] = []
+        for cell in row.findall("table:table-cell", namespaces):
+            value = " ".join("".join(cell.itertext()).split())
+            repeat = int(cell.get(f"{{{namespaces['table']}}}number-columns-repeated", "1"))
+            values.extend([value] * repeat)
+        if any(values):
+            rows.append(values)
+    if not any(any(value.strip().casefold() == "total exports" for value in row) for row in rows):
+        raise ValueError("MOF Table 1 ODS is missing the Total Exports column")
+
+    target_month = pd.Timestamp(observation_date).month
+    month_numbers = {
+        "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
+        "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12,
+    }
+    candidates: list[list[str]] = []
+    for row in rows:
+        labels = [value.strip().upper().rstrip(".")[:3] for value in row[:3] if value.strip()]
+        if any(month_numbers.get(label) == target_month for label in labels):
+            candidates.append(row)
+    if not candidates:
+        raise ValueError("MOF Table 1 ODS is missing the release-month Total Exports row")
+    candidate = candidates[-1]
+    export_value: float | None = None
+    for value in candidate:
+        normalized = value.replace(",", "").strip()
+        try:
+            numeric = float(normalized)
+        except ValueError:
+            continue
+        if numeric > 0:
+            export_value = numeric
+            break
+    if export_value is None:
+        raise ValueError("MOF Table 1 release-month row lacks a positive Total Exports value")
+
+    available_at = _next_taiwan_session(release_date, decision_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+        )
+    output = _finalize_source_rows(
+        pd.DataFrame([{"observation_date": observation_date, "raw_value": export_value}]),
+        sensor_id="P6.2",
+        series_id="MOF_TOTAL_EXPORTS_NTD_MILLION",
+        source_id="MOF_EXPORTS_MONTHLY_OFFICIAL",
+        source_url="https://service.mof.gov.tw/",
+        decision_dates=decision_dates,
+    )
+    output["available_at"] = available_at
+    output["vintage"] = "public_final_monthly"
+    return output
+
+
 def parse_twse_monthly_market(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
     document = json.loads(payload)
     if document.get("stat") != "OK":
@@ -477,17 +599,219 @@ def build_taiex_p1_risks(ohlc: pd.DataFrame, decision_dates: Sequence[str]) -> p
         a, b = _percentile(d5[: index + 1]), _percentile(d20[: index + 1])
         p1_5.append(0.65 * a + 0.35 * b if a is not None and b is not None else None)
     formulas["P1.5"] = pd.Series(p1_5)
+    p1_6 = []
+    closes = frame["close"].astype(float).tolist()
+    highs = frame["high"].astype(float).tolist()
+    for index, close in enumerate(closes):
+        structure_break = index >= 20 and close < min(closes[index - 20 : index])
+        breakout_failure = False
+        for breakout_index in range(max(60, index - 4), index + 1):
+            breakout_level = max(highs[breakout_index - 60 : breakout_index])
+            if closes[breakout_index] > breakout_level and close < breakout_level:
+                breakout_failure = True
+                break
+        p1_6.append(0.60 * float(structure_break) + 0.40 * float(breakout_failure))
+    formulas["P1.6"] = pd.Series(p1_6)
     normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
     rows = []
     for sensor_id, values in formulas.items():
         history = []
         for index, value in enumerate(values):
             history.append(None if pd.isna(value) else float(value))
-            risk = float(value) if sensor_id == "P1.5" else _percentile(history)
+            risk = float(value) if sensor_id == "P1.5" and not pd.isna(value) else _percentile(history)
             available_at = _next_taiwan_session(frame.iloc[index]["observation_date"], normalized_dates)
             if risk is not None and available_at is not None:
-                rows.append({"sensor_id": sensor_id, "available_at": available_at, "observation_date": frame.iloc[index]["observation_date"].strftime("%Y-%m-%d"), "series_id": "TAIEX_OHLC", "source_id": "TWSE_MI_5MINS_HIST_OFFICIAL", "source_path_or_url": "https://www.twse.com.tw/en/indicesReport/MI_5MINS_HIST", "vintage": "public_final_daily", "raw_value": float(value), "value": risk, "sensor_velocity_percentile": None, "percentile_mode": "daily", "formula_id": {"P1.1":"0.60_CLOSE_MINUS_MA200_ATR20_0.40_SLOPE20_MA200_ATR20", "P1.2":"0.65_CLOSE_MINUS_MA50_ATR20_0.35_SLOPE10_MA50_ATR20", "P1.3":"NEG_0.50_RETURN5_0.50_CLOSE_MINUS_MA20_ATR20", "P1.4":"NEG_CLOSE_OVER_ROLLING_HIGH252_PLUS_1", "P1.5":"0.65_PCT_DELTA5_DD_0.35_PCT_DELTA20_DD", "P1.16":"MAX_0_PREV_CLOSE_MINUS_OPEN_ATR20"}[sensor_id]})
+                rows.append({"sensor_id": sensor_id, "available_at": available_at, "observation_date": frame.iloc[index]["observation_date"].strftime("%Y-%m-%d"), "series_id": "TAIEX_OHLC", "source_id": "TWSE_MI_5MINS_HIST_OFFICIAL", "source_path_or_url": "https://www.twse.com.tw/en/indicesReport/MI_5MINS_HIST", "vintage": "public_final_daily", "raw_value": float(value), "value": risk, "sensor_velocity_percentile": None, "percentile_mode": "daily", "formula_id": {"P1.1":"0.60_CLOSE_MINUS_MA200_ATR20_0.40_SLOPE20_MA200_ATR20", "P1.2":"0.65_CLOSE_MINUS_MA50_ATR20_0.35_SLOPE10_MA50_ATR20", "P1.3":"NEG_0.50_RETURN5_0.50_CLOSE_MINUS_MA20_ATR20", "P1.4":"NEG_CLOSE_OVER_ROLLING_HIGH252_PLUS_1", "P1.5":"0.65_PCT_DELTA5_DD_0.35_PCT_DELTA20_DD", "P1.6":"0.60_STRUCTURE_BREAK_0.40_BREAKOUT_FAILURE", "P1.16":"MAX_0_PREV_CLOSE_MINUS_OPEN_ATR20"}[sensor_id]})
     return pd.DataFrame(rows)
+
+
+def build_cross_asset_disorder_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Build P3.10 from only component shocks available at each observation date."""
+    components = {"P3.4", "P3.5", "P3.6", "P3.7", "P4.2"}
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"Cross-asset observations missing columns: {sorted(missing)}")
+    by_date: dict[str, list[tuple[float, pd.Timestamp]]] = {}
+    for sensor_id, group in observations[observations["sensor_id"].isin(components)].groupby("sensor_id", sort=True):
+        rows = group.copy()
+        rows["available_at"] = pd.to_datetime(rows["available_at"], utc=True)
+        rows["raw_value"] = pd.to_numeric(rows["raw_value"], errors="coerce")
+        rows = rows.dropna(subset=["observation_date", "available_at", "raw_value"]).sort_values(
+            ["observation_date", "available_at"], kind="mergesort"
+        )
+        history: list[float | None] = []
+        values = rows["raw_value"].astype(float).tolist()
+        for index, value in enumerate(values):
+            prior = values[index - 1] if index else None
+            shock = (
+                abs(value - prior)
+                if sensor_id == "P4.2" and prior is not None
+                else (
+                    abs(math.log(value / prior))
+                    if prior is not None and value > 0 and prior > 0
+                    else None
+                )
+            )
+            history.append(shock)
+            percentile = _percentile(history)
+            if percentile is not None:
+                row = rows.iloc[index]
+                date = pd.Timestamp(row["observation_date"]).strftime("%Y-%m-%d")
+                by_date.setdefault(date, []).append((percentile, row["available_at"]))
+    raw_history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for observation_date in sorted(by_date):
+        components_for_date = by_date[observation_date]
+        if len(components_for_date) < 2:
+            continue
+        raw_value = math.sqrt(sum(value * value for value, _ in components_for_date) / len(components_for_date))
+        raw_history.append(raw_value)
+        risk = _percentile(raw_history)
+        if risk is None:
+            continue
+        available_at = max(available for _, available in components_for_date)
+        output.append(
+            {
+                "sensor_id": "P3.10",
+                "observation_date": observation_date,
+                "available_at": available_at.isoformat(),
+                "raw_value": raw_value,
+                "value": risk,
+                "series_id": "SOX_COMP_USDTWD_USDJPY_US2Y",
+                "source_id": "MULTI_OFFICIAL_CROSS_ASSET",
+                "source_path_or_url": "component panels: P3.4,P3.5,P3.6,P3.7,P4.2",
+                "vintage": "public_final_daily_components",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "daily",
+                "formula_id": "RMS_PCT_ABS_1D_SHOCK_SOX_COMP_USDTWD_USDJPY_US2Y",
+            }
+        )
+    return pd.DataFrame(output)
+
+
+def build_us2y_minus_fed_target_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize the versioned P4.4b replacement from its two official components."""
+    required = {"sensor_id", "series_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"US2Y/fed-target observations missing columns: {sorted(missing)}")
+    selected = observations[
+        (observations["sensor_id"].eq("P4.2") & observations["series_id"].eq("DGS2"))
+        | (observations["sensor_id"].eq("P4.4a") & observations["series_id"].eq("DFEDTARU"))
+    ].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    by_sensor = {
+        sensor_id: rows.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="last")
+        .set_index("observation_date")
+        for sensor_id, rows in selected.groupby("sensor_id", sort=True)
+    }
+    if set(by_sensor) != {"P4.2", "P4.4a"}:
+        return pd.DataFrame()
+    joined = by_sensor["P4.2"][["raw_value", "available_at"]].join(
+        by_sensor["P4.4a"][["raw_value", "available_at"]],
+        how="inner",
+        lsuffix="_us2y",
+        rsuffix="_target",
+    ).sort_index(kind="mergesort")
+    levels: list[float | None] = []
+    deltas: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for index, (observation_date, row) in enumerate(joined.iterrows()):
+        level = float(row["raw_value_us2y"] - row["raw_value_target"])
+        levels.append(level)
+        delta20 = level - levels[index - 20] if index >= 20 and levels[index - 20] is not None else None
+        deltas.append(delta20)
+        level_percentile = _percentile(levels)
+        delta_percentile = _percentile(deltas)
+        if level_percentile is None or delta_percentile is None:
+            continue
+        risk = 0.70 * level_percentile + 0.30 * delta_percentile
+        output.append(
+            {
+                "sensor_id": "P4.4b",
+                "observation_date": pd.Timestamp(observation_date).strftime("%Y-%m-%d"),
+                "available_at": max(row["available_at_us2y"], row["available_at_target"]).isoformat(),
+                "raw_value": risk,
+                "value": risk,
+                "series_id": "P4.4bR_US2Y_MINUS_FED_TARGET_V1",
+                "source_id": "FRED_DGS2_DFEDTARU",
+                "source_path_or_url": "component panels: DGS2,DFEDTARU",
+                "vintage": "public_final_daily_components",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "daily",
+                "formula_id": "0.70_PCT_DGS2_MINUS_DFEDTARU_0.30_PCT_DELTA20",
+            }
+        )
+    return pd.DataFrame(output)
+
+
+def build_payroll_wage_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize P6.5 using only CPI releases public by each earnings release."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"Payroll/wage observations missing columns: {sorted(missing)}")
+    working = observations.copy()
+    working["available_at"] = pd.to_datetime(working["available_at"], utc=True)
+    working["raw_value"] = pd.to_numeric(working["raw_value"], errors="coerce")
+    working = working.dropna(subset=["observation_date", "available_at", "raw_value"])
+    employment = working[working["sensor_id"].eq("P6.5_EMPLOYMENT")].drop_duplicates("observation_date", keep="last")
+    wages = working[working["sensor_id"].eq("P6.5_WAGE")].drop_duplicates("observation_date", keep="last")
+    payroll = employment.set_index("observation_date").join(
+        wages.set_index("observation_date"), how="inner", lsuffix="_employment", rsuffix="_wage"
+    ).sort_index(kind="mergesort")
+    cpi = working[working["sensor_id"].eq("P4.7")].sort_values(
+        ["observation_date", "available_at"], kind="mergesort"
+    ).drop_duplicates("observation_date", keep="last").reset_index(drop=True)
+    if payroll.empty or cpi.empty:
+        return pd.DataFrame()
+    output: list[dict[str, object]] = []
+    stress_history: list[float | None] = []
+    payroll_rows = {pd.Timestamp(observation_date).strftime("%Y-%m-%d"): row for observation_date, row in payroll.iterrows()}
+    for observation_date in sorted(payroll_rows):
+        row = payroll_rows[observation_date]
+        decision_time = max(row["available_at_employment"], row["available_at_wage"])
+        cpi_asof = cpi[cpi["available_at"] <= decision_time].reset_index(drop=True)
+        prior_observation = (pd.Timestamp(observation_date) - pd.DateOffset(months=12)).strftime("%Y-%m-%d")
+        if prior_observation not in payroll_rows:
+            stress_history.append(None)
+            continue
+        cpi_latest = cpi_asof.iloc[-1]
+        cpi_prior_observation = (pd.Timestamp(cpi_latest["observation_date"]) - pd.DateOffset(months=12)).strftime("%Y-%m-%d")
+        cpi_prior = cpi_asof[cpi_asof["observation_date"].eq(cpi_prior_observation)]
+        if cpi_prior.empty:
+            stress_history.append(None)
+            continue
+        employee_yoy = row["raw_value_employment"] / payroll_rows[prior_observation]["raw_value_employment"] - 1.0
+        wage_yoy = row["raw_value_wage"] / payroll_rows[prior_observation]["raw_value_wage"] - 1.0
+        cpi_yoy = cpi_latest["raw_value"] / cpi_prior.iloc[-1]["raw_value"] - 1.0
+        stress = -(0.50 * employee_yoy + 0.50 * (wage_yoy - cpi_yoy))
+        stress_history.append(stress)
+        value = _percentile(stress_history, "monthly")
+        if value is None:
+            continue
+        cpi_time = cpi_latest["available_at"]
+        output.append(
+            {
+                "sensor_id": "P6.5",
+                "observation_date": pd.Timestamp(observation_date).strftime("%Y-%m-%d"),
+                "available_at": max(decision_time, cpi_time).isoformat(),
+                "raw_value": stress,
+                "value": value,
+                "series_id": "DGBAS_PAYROLL_REGULAR_WAGE_REAL_GROWTH",
+                "source_id": "DGBAS_EARNINGS_CPI_RELEASE_OFFICIAL",
+                "source_path_or_url": "component panels: DGBAS earnings, P4.7 CPI",
+                "vintage": "public_final_monthly_components",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "monthly",
+                "formula_id": "NEG_0.50_EMPLOYMENT_YOY_0.50_NOMINAL_REGULAR_WAGE_YOY_MINUS_CPI_YOY_ASOF",
+            }
+        )
+    return pd.DataFrame(output)
 
 
 def _percentile(values: list[float | None], frequency: str = "daily") -> float | None:
@@ -607,6 +931,14 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 raw_formula.append(unemployment_stress)
                 risk = _percentile(raw_formula, "monthly")
                 formula_id = "0.60_UNEMPLOYMENT_RATE_0.40_DELTA3M"
+            elif sensor_id == "P6.2":
+                yoy = value / raw[index - 12] - 1.0 if index >= 12 and raw[index - 12] > 0 else None
+                prior_yoy = raw[index - 1] / raw[index - 13] - 1.0 if index >= 13 and raw[index - 13] > 0 else None
+                delta1_yoy = yoy - prior_yoy if yoy is not None and prior_yoy is not None else None
+                export_stress = -0.60 * yoy - 0.40 * delta1_yoy if yoy is not None and delta1_yoy is not None else None
+                raw_formula.append(export_stress)
+                risk = _percentile(raw_formula, "monthly")
+                formula_id = "NEG_0.60_EXPORT_YOY_0.40_DELTA1M_EXPORT_YOY"
             else:
                 continue
             source = rows.iloc[index]
