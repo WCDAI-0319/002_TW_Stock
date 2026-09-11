@@ -1,7 +1,7 @@
 status: READY
-task_id: JOB1-TWG-ACQUISITION-FIRST-CLOSURE-20260911-32
+task_id: GOV-DISPATCH-BRANCH-MIGRATION-20260911-33
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7e5866ab7d4bab9ea5ce7dc04319a56309aaf3aa
+input_hash_or_blob: a85b8fcae1d2c2cc978eb6a6d489c3145e6ce341
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: dd793d820d2dc5142c0ad0937f092cbb4c290543
+dispatch_base_commit: 2a6aca4601f3169de58b15122876bb4012904203
