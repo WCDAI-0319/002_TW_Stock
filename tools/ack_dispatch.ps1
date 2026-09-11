@@ -2,12 +2,20 @@ param(
     [Parameter(Mandatory = $true)][string]$TaskId,
     [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED")][string]$Status,
     [Parameter(Mandatory = $true)][string]$InputBlob,
+    [string]$BlockerEvidence,
     [string]$RepoPath
 )
 
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 Set-Location $RepoPath
 $branch = "gpt-dispatch"
+if ($Status -eq "BLOCKED") {
+    if ([string]::IsNullOrWhiteSpace($BlockerEvidence) -or -not (Test-Path -LiteralPath (Join-Path $RepoPath $BlockerEvidence))) { throw "BLOCKED ACK requires an existing blocker evidence package on main" }
+    $tracked = (git ls-tree -r --name-only HEAD -- $BlockerEvidence)
+    if ([string]::IsNullOrWhiteSpace($tracked)) { throw "BLOCKED ACK evidence must be committed in the current main checkpoint" }
+    $evidence = Get-Content -LiteralPath (Join-Path $RepoPath $BlockerEvidence) -Raw
+    if ($evidence -notmatch [regex]::Escape($TaskId) -or $evidence -notmatch "BLOCKED") { throw "BLOCKED ACK evidence must name task and BLOCKED status" }
+}
 git fetch origin $branch
 $remoteBlob = (git rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
 if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
@@ -19,7 +27,7 @@ git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $inputPath = Join-Path $work "CENTRAL/CODEX_INPUT.md"
     $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
-    (Get-Content $inputPath) -replace '^status:\s*READY$', "status: $Status" | Set-Content $inputPath -Encoding UTF8
+    (Get-Content $inputPath | Where-Object { $_ -notmatch '^watcher_execution:' }) -replace '^status:\s*READY$', "status: $Status" | Set-Content $inputPath -Encoding UTF8
     (Get-Content $statePath) -replace '^status:\s*READY$', "status: $Status" | Set-Content $statePath -Encoding UTF8
     $ingress = ($input | Select-String '^ingress:\s*(.+)$').Matches.Groups[1].Value.Trim()
     if ($ingress) { Remove-Item -LiteralPath (Join-Path $work $ingress) -Force }

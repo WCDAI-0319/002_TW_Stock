@@ -8,8 +8,6 @@ import sys
 
 
 CENTRAL_ALLOWED = {
-    "CODEX_INPUT.md",
-    "CODEX_JOB_STATE.md",
     "CURRENT_STATUS.md",
     "DISCUSSION_BRIEF.md",
     "OPEN_PROBLEMS.md",
@@ -32,11 +30,11 @@ def audit_repository_ownership(root: Path) -> list[str]:
         if path.name.startswith(("run_monster50_", "run_rapid20_")):
             violations.append(f"TOOLS_RESEARCH_RUNNER:{path.relative_to(root).as_posix()}")
 
-    download = root / "DATA" / "Download"
-    if download.exists():
-        for path in sorted(download.rglob("*")):
-            if path.is_file():
-                violations.append(f"DOWNLOAD_NOT_EMPTY:{path.relative_to(root).as_posix()}")
+    for transient in (root / "DATA" / "Download", root / "TEMPORARY"):
+        if transient.exists():
+            for path in sorted(transient.rglob("*")):
+                if path.is_file():
+                    violations.append(f"MAIN_TRANSIENT_ARTIFACT:{path.relative_to(root).as_posix()}")
     return violations
 
 

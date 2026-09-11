@@ -4,14 +4,11 @@ This folder contains repository/local operational tooling only. Model and resear
 
 ## Operations
 
-- `do_job_preflight.ps1` validates the canonical dispatch transaction and protects branch/hash/dirty/Class-C boundaries.
+- `do_job_preflight.ps1` validates the independent `gpt-dispatch` transaction, its exact main base, feasibility binding, and allowed transaction paths.
 - `repository_ownership_audit.py` inventories governed folders and fails on wrong-location artifacts or non-empty Download ingress.
 
-## PGT/Codex Communication
+## Dispatch execution
 
-- `watch_codex_input.ps1` watches and synchronizes Codex input control files.
-- `../start_watcher_sync.bat` launches the watcher in sync mode.
-
-Generated watcher runtime state belongs in `.codex-watcher/` and is not Git-tracked.
+`origin/gpt-dispatch` solely owns control files, feasibility, `DATA/Download/**`, and `TEMPORARY/**`. The executor reads them through Git objects into ignored runtime copies; it never checks out or merges that branch. `.codex-watcher/` remains an ignored runtime-copy location only.
 
 These tools do not own project mission, model truth, data truth, or strategy results.

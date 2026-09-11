@@ -1,6 +1,6 @@
 # Current Status
 
-Status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
+Status: `GOV_WORKFLOW_SIMPLIFICATION_V2_COMPLETE`; Job 1 TW-G remains blocked.
 
 ## Job 1 current truth
 
@@ -18,4 +18,4 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-There is no active READY job on main. No automatic follow-up, dispatch, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. A future explicitly authorized recovery must first validate the retained raw cache against the blocked-checkpoint resume manifest, then obtain the missing official data without weakening the frozen contracts.
+There is no active READY control pair on main. `gpt-dispatch` is the sole dispatch authority. No automatic follow-up, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. A future explicitly authorized recovery must first validate the retained raw cache against the blocked-checkpoint resume manifest, then obtain the missing official data without weakening the frozen contracts.

@@ -43,7 +43,9 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "push", "origin", "main")
         self._git(repo, "checkout", "-b", "gpt-dispatch")
         (repo / "TEMPORARY").mkdir(exist_ok=True)
-        (repo / "TEMPORARY" / "proof.md").write_text("status: FEASIBLE\n", encoding="utf-8")
+        (repo / "TEMPORARY" / "proof.md").write_text(
+            f"status: FEASIBLE\ntask_id: TEST\nevaluated_main_commit: {base}\n", encoding="utf-8"
+        )
         input_text = (
             "status: READY\nwatcher_execution: MANUAL\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
             f"dispatch_base_commit: {base}\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
@@ -125,14 +127,14 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertNotEqual(0, code)
             self.assertIn("referenced skill not found", payload["reason"])
 
-    def test_ignores_unreferenced_temporary_worktree_files(self):
+    def test_rejects_main_temporary_worktree_files(self):
         temporary, repo, base = self._dispatch_repo()
         with temporary:
             (repo / "TEMPORARY").mkdir()
             (repo / "TEMPORARY" / "MANIFEST.csv").write_text("path,created_at,topic,artifact_type,purpose,source_or_basis,status\n", encoding="utf-8")
             code, payload = self._preflight(repo, base, test_mode=False)
-            self.assertEqual(0, code)
-            self.assertEqual("EXECUTE", payload["decision"])
+            self.assertNotEqual(0, code)
+            self.assertIn("working tree dirty", payload["reason"])
 
     def test_ack_completes_remote_transaction_once_without_leaving_main(self):
         temporary, repo, base = self._dispatch_repo()
@@ -154,6 +156,28 @@ class DispatchPayloadLimitTests(unittest.TestCase):
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertNotEqual(0, replay.returncode)
+
+    def test_blocked_ack_requires_task_bound_main_checkpoint_evidence(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code)
+            evidence = repo / "RESULTS" / "blocked.md"
+            evidence.parent.mkdir()
+            evidence.write_text("TEST\nBLOCKED\n", encoding="utf-8")
+            evidence.write_text("TEST\nBLOCKED\n", encoding="utf-8")
+            result = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "BLOCKED", "-BlockerEvidence", "RESULTS/blocked.md", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                cwd=repo, capture_output=True, text=True,
+            )
+            self.assertNotEqual(0, result.returncode)
+            self._git(repo, "add", "RESULTS/blocked.md")
+            self._git(repo, "commit", "-m", "bind blocked evidence")
+            result = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "BLOCKED", "-BlockerEvidence", "RESULTS/blocked.md", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                cwd=repo, capture_output=True, text=True,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
 
 
 if __name__ == "__main__":

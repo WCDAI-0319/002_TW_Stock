@@ -26,20 +26,19 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 
 ## Temporary Research-Artifacts Lane
 
-- `TEMPORARY/` is an explicitly non-canonical research-artifact lane, distinct from `DATA/Download/`. GPT may write only `TEMPORARY/**` in addition to dispatch controls; canonical governance, model, code, data, and results remain forbidden to GPT.
-- `TEMPORARY/MANIFEST.csv` is required and owns `path,created_at,topic,artifact_type,purpose,source_or_basis,status`. Status is one of `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
-- Ordinary `do job` does not scan `TEMPORARY/` unless the active task explicitly references it. Cleanup uses the manifest first.
-- Run a Temporary Sweep before a phase/job freeze or close, transition, major milestone/final handoff/checkpoint, explicit consolidation request, or Phase 2 cleanup execution. Resolve every item to promotion, supersession/archive with lineage, or discardable; unresolved items block closure and cleanup execution.
+- `gpt-dispatch/TEMPORARY/` is the sole non-canonical GPT artifact lane, distinct from `gpt-dispatch/DATA/Download/`. Canonical governance, model, code, data, and results remain forbidden to GPT.
+- Its `TEMPORARY/MANIFEST.csv` owns `task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status`; status is `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
+- A Temporary Sweep is required only before canonical promotion, formal phase/job closure, or approved cleanup execution.
 - Cleanup planning may precede sweep closure, but moving, archiving, deleting, or slimming requires the existing explicit user approval gate. Cleanup never deletes a temporary artifact without a manifest disposition and mapping, and never deletes unique evidence.
 
 ## Folder Ownership
 
-- `CENTRAL/` is limited to active authority/control files and concise current recovery aids. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.
+- `CENTRAL/` is limited to active authority and concise current recovery aids; `gpt-dispatch` solely owns active control files. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.
 - `tools/` is limited to repository/local operational tooling. Model and research runners belong with their branch implementation under `CODE/`.
 - `CODE/` owns model/research implementation and branch-local runners.
 - `RESULTS/` owns reports and completed audit evidence, not active governance authority.
 - `HISTORY/` owns archived decisions, logs, superseded evidence, consumed ingress, and backups.
-- `DATA/Download/` is temporary ingress only and must never become canonical truth.
+- Main has no `DATA/Download/` or `TEMPORARY/` lane. `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
 
 Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
 
@@ -51,28 +50,17 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 
 ## Default Local Tool Architecture
 
-The project default structure includes local PGT/Codex communication tooling:
-
-- `start_watcher_sync.bat`
-- `tools/watch_codex_input.ps1`
-- `CENTRAL/CODEX_INPUT.md`
-- `CENTRAL/CODEX_JOB_STATE.md`
-
-Tooling role:
-
-- `gpt-dispatch` owns `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, feasibility artifacts, and transient ingress; `main` never merges those control-plane transactions.
+- `gpt-dispatch` owns `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, feasibility artifacts, `DATA/Download/**`, and `TEMPORARY/**`; main never merges those transactions.
 - `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
 - A READY transaction requires `feasibility_status: FEASIBLE` and a dispatch-branch `feasibility_ref` whose machine header is `status: FEASIBLE`; unknown or blocked feasibility forbids READY and cannot be deferred to executor Phase 0.
-- The watcher synchronizes and validates the manual inbox only; it does not launch Codex.
-- `do job` is the default manual execution path. It pulls with `--ff-only`, runs `tools/do_job_preflight.ps1`, and proceeds only when the helper returns `EXECUTE`. The watcher is optional convenience tooling.
-- `CODEX_INPUT_CONFIRM.md`, `CODEX_INPUT_AUTO.md`, CONFIRM mode, AUTO mode, and auto-authorization are superseded legacy architecture, not active authority.
+- `do job` is the sole normal execution path. It pulls with `--ff-only`, runs `tools/do_job_preflight.ps1`, and continues an eligible READY transaction through terminal `COMPLETE` or evidence-backed `BLOCKED`; ordinary remaining work is never a terminal state.
 - Git history and backups are provenance, not current dispatch authority.
 - ChatGPT/PGT dispatches and orchestrates; Codex/local executor performs repository implementation work.
 - does not own project mission, model truth, data truth, or current strategy results
 - must not mutate Run One evidence
 - must preserve Job 0-5 gates and 2026 holdout discipline
 
-Runtime state/logs under `.codex-watcher/` are generated local artifacts and must not be Git-tracked.
+Runtime copies under `.codex-watcher/` are generated local artifacts and must not be Git-tracked; this name does not imply a watcher service.
 
 ## Run One Boundaries
 
@@ -95,22 +83,22 @@ Do not mutate Run One.
 
 ## Data Download Ingress
 
-`DATA/Download/` is the sole temporary data-ingress lane for GPT/PGT -> Codex/local-executor file transfer. Files in this directory may be Git-tracked temporarily so remote dispatch can synchronize them to the local repo.
+`gpt-dispatch/DATA/Download/` is the sole temporary GPT -> Codex ingress. Files are consumed from remote Git objects/runtime copies and must be archived/canonicalized without a main-side transient lane.
 
 Every Job must run this ingress preflight before substantive work:
 
-1. Scan all files currently under `DATA/Download/`.
+1. Scan the declared remote ingress through Git objects/runtime copies.
 2. Determine each file's canonical destination from the active Job and repository contracts.
 3. Validate the file sufficiently for ingestion, then move/materialize it into the correct canonical location and preserve required provenance/hash/source metadata.
 4. Repair every active reference so no code, spec, manifest, audit, or output depends on a `DATA/Download/...` path.
-5. Delete the consumed ingress copy from `DATA/Download/`.
-6. Verify `DATA/Download/` is empty before substantive Job execution begins.
+5. Delete the consumed ingress copy on `gpt-dispatch` through terminal ACK.
+6. Verify main has no `DATA/Download/` files and the dispatch ingress is removed at terminal ACK.
 
 This ordering is a hard gate: do not perform the main Job first and clean Download afterward. It prevents ghost references to transient ingress paths.
 
-Before any checkpoint/push, verify `DATA/Download/` is empty again. A non-empty Download directory blocks successful checkpoint/push unless the active transaction is explicitly the ingress-delivery commit itself.
+Before any checkpoint/push, verify main has no `DATA/Download/` files. A terminal ACK removes the dispatch ingress.
 
-Do not use `DATA/Download/` as canonical storage. Large CSV/JSON/text inputs are allowed through this lane subject to Git hosting limits; they must still be consumed, canonicalized, and removed before main Job work.
+Do not use ingress as canonical storage. Inputs must be consumed, canonicalized, and removed at terminal ACK.
 
 ## Research Autonomy
 
@@ -156,12 +144,12 @@ Daily Action Plan should include ticker, action, buy/sell/hold/cancel, trigger, 
 
 ## Backup
 
-Governance, workflow, authority-map, repository-structure, or file/folder architecture changes require a backup before mutation after bootstrap is complete.
+Backup owns only scoped snapshot, manifest, rollback note, and backup index. Governance, workflow, authority-map, repository-structure, or file/folder architecture changes require a backup before mutation after bootstrap is complete.
 
 Genesis Backup is required after bootstrap audits and GitHub verification.
 
 ## Audits
 
-Bootstrap requires `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, and final governance/rule audit where applicable.
+Rule Audit owns governance/workflow/authority conflict resolution; Workspace Hygiene owns checkpoint/workspace hygiene; `repository_ownership_audit.py` is a deterministic subcheck. Bootstrap requires `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, and final governance/rule audit where applicable.
 
 Unresolved governance conflicts must be visible in `CENTRAL/CURRENT_STATUS.md` or the relevant audit record.

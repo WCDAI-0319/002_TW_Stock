@@ -9,7 +9,7 @@
 
 ## Required Recovery
 
-Use the read order in `README.md`. Keep recovery minimal and task-scoped.
+Use the minimal read order in `README.md`. Keep recovery task-scoped.
 
 ## Protected Rules
 
@@ -21,6 +21,6 @@ Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 
 ## Local Tooling
 
-`start_watcher_sync.bat` and `tools/watch_codex_input.ps1` are approved PGT/Codex communication tools. Treat `.codex-watcher/` as generated local runtime state.
+`do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `.codex-watcher/` only as generated local runtime-copy state.
 
 For an applicable repository skill, follow the Skill-First Dispatch Contract in `CENTRAL/WORKSPACE_POLICY.md`; dispatch defines the task and the skill defines the procedure.

@@ -1,6 +1,6 @@
 # Handoff
 
-Status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
+Status: `GOV_WORKFLOW_SIMPLIFICATION_V2_COMPLETE`; Job34 remains blocked.
 
 ## Read first
 
@@ -14,6 +14,7 @@ Status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
 - The retained raw source cache is local and intentionally remains under `DATA/raw/tw_g/acquisition_breaker_20260911/`; validate it against the resume inventory before any future work.
 - The derived foundation at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` is a non-canonical blocked checkpoint: 29 materialized sensors and 40 pending contracts. It is not an authorization for downstream research or a replacement for the frozen complete ledger.
 - The active Job34 transaction is closed as `BLOCKED` on `origin/gpt-dispatch`; main retains no executable READY control pair.
+- `do job` reads only a READY transaction from `origin/gpt-dispatch`; main has no dispatch, ingress, or temporary lane.
 - Do not resume acquisition, create a job, or dispatch automatically. A future recovery requires explicit authorization and must preserve the frozen source contracts and blocker propagation recorded in the result.
 
 ## Active boundaries

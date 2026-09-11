@@ -5,12 +5,9 @@
 Read order for normal recovery:
 
 1. `README.md`
-2. `AGENTS.md`
-3. `CENTRAL/SPEC.md`
-4. `CENTRAL/ROADMAP.md`
-5. `CENTRAL/CURRENT_STATUS.md`
-6. `HANDOFF.md`
-7. `CENTRAL/WORKSPACE_POLICY.md` only when workflow semantics are needed
+2. `HANDOFF.md`
+3. `CENTRAL/CURRENT_STATUS.md`
+4. Handoff-referenced evidence only
 
 Do not read bootstrap archives or raw initial packages during normal work unless a task explicitly requires provenance recovery.
 
@@ -26,7 +23,7 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 
 ## Folder Map
 
-- `CENTRAL/` contains active authority, current recovery aids, job dispatch, and PGT/Codex communication control files only.
+- `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
 - `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
 - `MODEL/` contains current model/module contracts and future model version files.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
@@ -38,9 +35,8 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 
 ## Local Tooling
 
-- `do job` is the default manual path: pull, run `tools/do_job_preflight.ps1`, then execute only an eligible READY dispatch.
-- `start_watcher_sync.bat` and `tools/watch_codex_input.ps1` are optional PGT/Codex sync/preview convenience tools; they do not launch Codex.
-- `.codex-watcher/` is generated runtime state/log output and is not Git-tracked.
+- `do job` is the sole manual execution path: pull, run `tools/do_job_preflight.ps1`, then execute only an eligible READY transaction from `origin/gpt-dispatch`.
+- `.codex-watcher/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
 
 ## Bootstrap State
 

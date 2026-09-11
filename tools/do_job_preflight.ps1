@@ -32,7 +32,7 @@ if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
 $dirty = @(git status --porcelain | Where-Object {
     if (-not $_) { return $false }
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    -not $path.StartsWith('.codex-watcher/') -and -not $path.StartsWith('TEMPORARY/')
+    -not $path.StartsWith('.codex-watcher/')
 })
 if ($dirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before pull" $dirty }
 $currentBranch = (git branch --show-current).Trim()
@@ -46,7 +46,6 @@ $afterHead = (git rev-parse HEAD).Trim()
 git fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
 $dispatchHead = (git rev-parse "origin/$DispatchBranch").Trim()
-if (-not $ChangedPaths) { $ChangedPaths = @(git diff --name-only "$afterHead..$dispatchHead") }
 $remoteInboxBlob = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch input missing on remote branch" $ChangedPaths }
 $remoteStateBlob = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
@@ -78,8 +77,11 @@ if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "d
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 $feasibilityRef = $inbox.feasibility_ref
 if ($inbox.feasibility_status -ne "FEASIBLE" -or [string]::IsNullOrWhiteSpace($feasibilityRef)) { Stop-Preflight "READY requires FEASIBLE feasibility proof" $ChangedPaths }
-$feasibilityHeader = (git show "origin/$DispatchBranch`:$feasibilityRef" 2>$null | Select-Object -First 1).Trim()
-if ($feasibilityHeader -ne "status: FEASIBLE") { Stop-Preflight "feasibility proof is missing or non-FEASIBLE" $ChangedPaths }
+$runtimeFeasibility = Join-Path $runtimeRoot "FEASIBILITY.md"
+git show "origin/$DispatchBranch`:$feasibilityRef" | Set-Content -LiteralPath $runtimeFeasibility -Encoding UTF8
+if ($LASTEXITCODE -ne 0) { Stop-Preflight "feasibility proof is missing" $ChangedPaths }
+$feasibility = Get-Metadata $runtimeFeasibility
+if ($feasibility.status -ne "FEASIBLE" -or $feasibility.task_id -ne $inbox.task_id -or $feasibility.evaluated_main_commit -ne $afterHead) { Stop-Preflight "feasibility proof is non-FEASIBLE or bound to another main commit" $ChangedPaths }
 $skillReferences = @($inbox.use_skills -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 foreach ($skillPath in $skillReferences) {
     if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) { Stop-Preflight "referenced skill not found: $skillPath" $ChangedPaths }
@@ -90,10 +92,12 @@ if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead
 $scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
 $scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -Head $dispatchHead
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }
+$scopePayload = $scopeResult | ConvertFrom-Json
+if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
 
 $classA = @($InboxPath, $StatePath)
 $unknown = @($ChangedPaths | Where-Object { $_ -notin $classA -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($unknown.Count) { Stop-Preflight "Class C changed paths require explicit confirmation" $unknown }
 $hasIngress = @($ChangedPaths | Where-Object { $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "B_DISPATCH_PLUS_INGRESS" } else { "A_DISPATCH_ONLY" }
-[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; main_head = $afterHead; dispatch_head = $dispatchHead; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths); watcher_required = $false } | ConvertTo-Json -Compress
+[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; main_head = $afterHead; dispatch_head = $dispatchHead; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress

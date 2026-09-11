@@ -32,17 +32,11 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($headCommit)) {
     Write-GuardResult "INVALID_BASE" -Reason "head does not resolve to a commit"
     exit 1
 }
-git merge-base --is-ancestor $base $headCommit 2>$null
-if ($LASTEXITCODE -ne 0) {
-    Write-GuardResult "INVALID_BASE" -Reason "dispatch base is not an ancestor of head"
-    exit 1
-}
-
-$changed = @(git diff --name-only "$base..$headCommit" | ForEach-Object { $_.Trim() -replace '\\','/' } | Where-Object { $_ })
+$changed = @(git diff-tree --no-commit-id --name-only -r $headCommit | ForEach-Object { $_.Trim() -replace '\\','/' } | Where-Object { $_ })
 $allowedControl = @("CENTRAL/CODEX_INPUT.md", "CENTRAL/CODEX_JOB_STATE.md")
 $forbidden = @($changed | Where-Object { $_ -notin $allowedControl -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($forbidden.Count) {
     Write-GuardResult "FAIL" $changed $forbidden "GPT dispatch range includes forbidden paths"
     exit 1
 }
-Write-GuardResult "PASS" $changed @() "dispatch range is within the allowed write scope"
+Write-GuardResult "PASS" $changed @() "independent dispatch transaction is within the allowed write scope"
