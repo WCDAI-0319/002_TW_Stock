@@ -1,4 +1,4 @@
-status: READY
+﻿status: BLOCKED
 watcher_execution: MANUAL
 task_id: JOB1-TWG-46-SENSOR-MATERIALIZATION-CLOSURE-20260911-34
 target_repo: WCDAI-0319/002_TW_Stock
