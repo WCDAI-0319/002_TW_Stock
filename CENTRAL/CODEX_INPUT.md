@@ -1,5 +1,4 @@
-status: READY
-watcher_execution: MANUAL
+﻿status: COMPLETE
 task_id: GOV-WORKFLOW-SIMPLIFICATION-V2-20260911-35
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
