@@ -1,0 +1,31 @@
+param(
+    [Parameter(Mandatory = $true)][string]$TaskId,
+    [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED")][string]$Status,
+    [Parameter(Mandatory = $true)][string]$InputBlob,
+    [string]$RepoPath
+)
+
+if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
+Set-Location $RepoPath
+$branch = "gpt-dispatch"
+git fetch origin $branch
+$remoteBlob = (git rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
+if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
+$input = git show "origin/$branch`:CENTRAL/CODEX_INPUT.md"
+if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch task mismatch" }
+if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch is no longer READY" }
+$work = Join-Path ([IO.Path]::GetTempPath()) ("codex-ack-" + [guid]::NewGuid())
+git worktree add --detach $work "origin/$branch" | Out-Null
+try {
+    $inputPath = Join-Path $work "CENTRAL/CODEX_INPUT.md"
+    $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
+    (Get-Content $inputPath) -replace '^status:\s*READY$', "status: $Status" | Set-Content $inputPath -Encoding UTF8
+    (Get-Content $statePath) -replace '^status:\s*READY$', "status: $Status" | Set-Content $statePath -Encoding UTF8
+    $ingress = ($input | Select-String '^ingress:\s*(.+)$').Matches.Groups[1].Value.Trim()
+    if ($ingress) { Remove-Item -LiteralPath (Join-Path $work $ingress) -Force }
+    git -C $work add CENTRAL/CODEX_INPUT.md CENTRAL/CODEX_JOB_STATE.md $ingress
+    git -C $work commit -m "ack dispatch $TaskId $Status"
+    git -C $work push origin "HEAD:refs/heads/$branch"
+} finally {
+    git worktree remove --force $work 2>$null
+}

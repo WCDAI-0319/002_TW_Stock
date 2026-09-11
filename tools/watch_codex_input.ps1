@@ -2,7 +2,8 @@ param(
     [switch]$Once,
     [switch]$DryRun,
     [string]$RepoPath,
-    [string]$Branch = "main"
+    [string]$Branch = "main",
+    [string]$DispatchBranch = "gpt-dispatch"
 )
 
 $InboxPath = "CENTRAL/CODEX_INPUT.md"
@@ -115,6 +116,7 @@ function Validate-Inbox {
         if ((Get-MetadataValue $JobState "task_id") -ne $taskId) { $errors += "job state task_id mismatch" }
         if ((Get-MetadataValue $JobState "input_path") -ne $InboxPath) { $errors += "job state input_path mismatch" }
         if ((Get-MetadataValue $JobState "input_hash_or_blob") -ne $RemoteBlob) { $errors += "job state input_hash_or_blob mismatch" }
+        if ((Get-MetadataValue $Inbox "feasibility_status") -ne "FEASIBLE" -or [string]::IsNullOrWhiteSpace((Get-MetadataValue $Inbox "feasibility_ref"))) { $errors += "READY requires FEASIBLE feasibility proof" }
         $jobRepo = Get-MetadataValue $JobState "target_repo"
         $jobBranch = Get-MetadataValue $JobState "target_branch"
         if ($jobRepo -and $jobRepo -ne (Get-MetadataValue $Inbox "target_repo")) { $errors += "job state target_repo mismatch" }
@@ -138,15 +140,14 @@ function Process-Inbox {
         return
     }
 
-    if (-not $DryRun) {
-        Invoke-Git -Arguments @("pull", "--ff-only", $RemoteName, $script:BranchName) | Out-Null
-    }
-    else {
-        Write-WatcherLog "DRY RUN: would pull --ff-only $RemoteName $script:BranchName"
-    }
-
-    $inbox = Parse-Metadata $InboxPath
-    $jobState = Parse-Metadata $JobStatePath
+    $runtime = Join-Path $script:StateDir "dispatch/watcher"
+    New-Item -ItemType Directory -Force -Path $runtime | Out-Null
+    $runtimeInbox = Join-Path $runtime "CODEX_INPUT.md"
+    $runtimeState = Join-Path $runtime "CODEX_JOB_STATE.md"
+    git show "$RemoteName/$script:DispatchBranch`:$InboxPath" | Set-Content $runtimeInbox -Encoding UTF8
+    git show "$RemoteName/$script:DispatchBranch`:$JobStatePath" | Set-Content $runtimeState -Encoding UTF8
+    $inbox = Parse-Metadata $runtimeInbox
+    $jobState = Parse-Metadata $runtimeState
     $validation = Validate-Inbox -Inbox $inbox -JobState $jobState -RemoteBlob $script:RemoteBlob -TargetRepo $script:TargetRepo
     Write-WatcherLog "DISPATCH DETECTED task_id=$($validation.TaskId) status=$($validation.Status)"
     Write-WatcherLog "VALIDATION result=$(if ($validation.IsValid) { 'PASS' } else { 'FAIL' }) ready=$($validation.IsExecutable)"
@@ -165,7 +166,7 @@ function Process-Inbox {
     }
 
     Write-WatcherLog "Preview for $InboxPath task_id=$($validation.TaskId)"
-    Get-Content -LiteralPath $InboxPath -Encoding UTF8 | Select-Object -First $PreviewLineLimit | ForEach-Object { Write-Host $_ }
+    Get-Content -LiteralPath $runtimeInbox -Encoding UTF8 | Select-Object -First $PreviewLineLimit | ForEach-Object { Write-Host $_ }
     Write-WatcherLog "SYNCED $InboxPath task_id=$($validation.TaskId); open Codex and execute the task manually"
     Save-LocalState -Action $(if ($DryRun) { "sync_dry_run" } else { "synced" }) -Blob $script:RemoteBlob -TaskId $validation.TaskId
 }
@@ -173,22 +174,23 @@ function Process-Inbox {
 Set-Location -LiteralPath $RepoPath
 if (-not (Test-Path -LiteralPath ".git")) { throw "Not a git repository: $RepoPath" }
 $script:BranchName = $Branch
+$script:DispatchBranch = $DispatchBranch
 $script:TargetRepo = Get-TargetRepo
 $currentBranch = (Invoke-Git -Arguments @("branch", "--show-current")).Output[0].Trim()
 if ($currentBranch -ne $script:BranchName) { throw "Current branch $currentBranch does not match $script:BranchName" }
 $stateDir = Join-Path $RepoPath $StateDirName
+$script:StateDir = $stateDir
 $logDir = Join-Path $stateDir "logs"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $script:LogFile = Join-Path $logDir ("watcher-" + (Get-Date).ToString("yyyyMMdd") + ".log")
 $script:StateFile = Join-Path $stateDir "state.json"
-$startupInbox = Parse-Metadata $InboxPath
-$startupStatus = Get-MetadataValue $startupInbox "status"
+$startupStatus = "REMOTE_PENDING_FETCH"
 $script:LastHeartbeat = Get-Date
 
 Write-WatcherLog "Watcher ACTIVE repo=$script:TargetRepo branch=$script:BranchName poll_interval_seconds=$PollSeconds inbox_status=$startupStatus"
 
 do {
-    $fetch = Invoke-Git -Arguments @("fetch", $RemoteName, $script:BranchName) -AllowFailure
+    $fetch = Invoke-Git -Arguments @("fetch", $RemoteName, $script:DispatchBranch) -AllowFailure
     if ($fetch.ExitCode -ne 0) {
         Write-WatcherLog "FETCH BLOCKED: $($fetch.Output -join ' ')"
         if ($Once) { break }
@@ -196,15 +198,14 @@ do {
         continue
     }
 
-    $script:RemoteBlob = (Invoke-Git -Arguments @("rev-parse", "$RemoteName/$script:BranchName`:$InboxPath")).Output[0].Trim()
+    $script:RemoteBlob = (Invoke-Git -Arguments @("rev-parse", "$RemoteName/$script:DispatchBranch`:$InboxPath")).Output[0].Trim()
     $state = Read-LocalState
     if ($state.last_seen_blob -ne $script:RemoteBlob) {
         Process-Inbox
     }
     if ($Once) { break }
     if (((Get-Date) - $script:LastHeartbeat).TotalSeconds -ge $HeartbeatSeconds) {
-        $heartbeatInbox = Parse-Metadata $InboxPath
-        $heartbeatStatus = Get-MetadataValue $heartbeatInbox "status"
+        $heartbeatStatus = "REMOTE_DISPATCH"
         Write-WatcherLog "HEARTBEAT watcher active inbox_status=$heartbeatStatus"
         $script:LastHeartbeat = Get-Date
     }
