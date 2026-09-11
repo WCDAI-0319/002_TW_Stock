@@ -128,6 +128,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         raise FileNotFoundError(call_loan_root)
     correction_root = repo_root / "DATA" / "raw" / "tw_g" / "false_final_na_20260911"
     acquisition_parent = repo_root / "DATA" / "raw" / "tw_g" / "acquisition_breaker_20260911"
+    final_g_handoff_path = repo_root / "HISTORY" / "ingress" / "JOB1-TWG-FINAL-G-CLOSURE-20260911-24" / "HANDOFF.md"
     acquisition_root = acquisition_parent / "taiex_ohlc"
     dfedtaru_path = acquisition_parent / "fred_dfedtaru.csv"
     dgbas_pages_root = acquisition_parent / "dgbas_release_pages"
@@ -139,7 +140,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         "cbc_discount_2.html": correction_root / "cbc_discount_2.html",
         "cbc_discount_3.html": correction_root / "cbc_discount_3.html",
     }
-    for path in correction_paths.values():
+    for path in [*correction_paths.values(), final_g_handoff_path]:
         if not path.is_file():
             raise FileNotFoundError(path)
     taiex_paths = sorted(acquisition_root.glob("*.csv"))
@@ -288,6 +289,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     source_hashes = {
         "fred_daily_l1_panel.csv": sha256_file(fred_path),
         "tw_g_source_certification_final.csv": sha256_file(certification_path),
+        "final_g_contract_handoff": sha256_file(final_g_handoff_path),
         **{f"run_one_read_only/{name}": digest for name, digest in calendar_hashes.items()},
         **{f"round2/{name}": digest for name, digest in round2_hashes.items()},
         **{f"all_pools/{name}": digest for name, digest in all_pools_hashes.items()},

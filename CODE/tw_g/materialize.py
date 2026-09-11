@@ -47,57 +47,91 @@ SOURCE_UNITS = {
     "P4.4a": "Percent",
     "P2.6": "Percent",
 }
-FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE = {
-    **{sensor_id: "Official daily index routes were probed, but a complete survivorship-safe constituent membership and trading-presence chain was not obtained; proxies are prohibited." for sensor_id in ["P1.7", "P1.8", "P1.9", "P1.10", "P1.11", "P1.15"]},
-    "P2.3": "No complete official historical funding-stress series with an auditable release clock was obtained; current-series substitution is prohibited.",
-    "P2.4": "The SLOOS route requires first-release vintage values and release timestamps that were not obtained from a PIT-safe public extract.",
-    "P2.7": "No official delinquency/default series with a complete historical publication-time extract was obtained.",
-    "P3.9": "The historical TAIFEX positioning source is manual-application-only for this foundation and therefore not directly reproducible.",
-    "P4.1": "ALFRED first-release inflation vintages and exact release timestamps were not materialized; current revised history is not PIT-safe.",
-    "P5.1": "Current monthly-revenue open data does not establish company-level historical release-time snapshots or a PIT universe.",
+FINAL_G_CONTRACT_HANDOFF = "HISTORY/ingress/JOB1-TWG-FINAL-G-CLOSURE-20260911-24/HANDOFF.md"
+
+
+def _contract(
+    lineage_id: str,
+    formula_id: str,
+    source_id: str,
+    source_path_or_url: str,
+    reason: str,
+    *,
+    replacement: bool = False,
+) -> dict[str, str]:
+    return {
+        "lineage_id": lineage_id,
+        "lineage_kind": "REPLACEMENT_V1" if replacement else "ORIGINAL",
+        "formula_id": formula_id,
+        "source_id": source_id,
+        "source_path_or_url": source_path_or_url,
+        "reason": reason,
+    }
+
+
+# These are conceptual contracts, not evidence of a materialized observation.  A
+# pending contract must therefore remain date-level NA until its exact PIT panel
+# passes the normal source-certification path.
+FINAL_G_SENSOR_CONTRACTS = {
+    "P1.6": _contract("P1.6", "0.60_STRUCTURE_BREAK_0.40_BREAKOUT_FAILURE", "TWSE_MI_INDEX", "https://www.twse.com.tw/zh/trading/historical/mi-index.html", "TAIEX OHLC original formula is frozen; PIT panel remains pending."),
+    "P1.7": _contract("P1.7", "ONE_MINUS_SHARE_CLOSE_ABOVE_MA50", "TWSE_MI_INDEX_TPEX_DAILY_QUOTES", "https://www.twse.com.tw/zh/trading/historical/mi-index.html", "PIT ordinary-equity breadth panel remains pending."),
+    "P1.8": _contract("P1.8", "ONE_MINUS_SHARE_CLOSE_ABOVE_MA200", "TWSE_MI_INDEX_TPEX_DAILY_QUOTES", "https://www.tpex.org.tw/en-us/mainboard/trading/info/pricing.html", "PIT ordinary-equity breadth panel remains pending."),
+    "P1.9": _contract("P1.9", "NEG_ROBUST_NORM_20D_ADVANCERS_MINUS_DECLINERS", "TWSE_MI_INDEX_TPEX_DAILY_QUOTES", "https://www.twse.com.tw/zh/trading/historical/mi-index.html", "PIT advance-decline panel remains pending."),
+    "P1.10": _contract("P1.10", "NEG_LOG_NH52W_PLUS1_OVER_NL52W_PLUS1", "TWSE_MI_INDEX_TPEX_DAILY_QUOTES", "https://www.twse.com.tw/zh/trading/historical/mi-index.html", "PIT 52-week high/low panel remains pending."),
+    "P1.11": _contract("P1.11", "NEG_EQUAL_WEIGHT_RETURN20_MINUS_TAIEX_RETURN20", "TWSE_MI_INDEX_TPEX_DAILY_QUOTES", "https://www.twse.com.tw/zh/trading/historical/mi-index.html", "PIT equal-weight ordinary-equity panel remains pending."),
+    "P1.12": _contract("P1.12", "TOP10_ABS_PRIOR_MCAP_WEIGHTED_RETURN_CONTRIBUTION", "TWSE_MI_QFIIS_MI_INDEX", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT market-cap contribution panel remains pending."),
+    "P1.13": _contract("P1.13", "ABS_TAIEX_RETURN20_MINUS_EX2330_PIT_MCAP_RETURN20", "TWSE_MI_QFIIS_MI_INDEX", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT market-cap basket panel remains pending."),
+    "P1.14": _contract("P1.14", "ONE_MINUS_TOP10_PIT_MCAP_LEADERS_ABOVE_MA50_SHARE", "TWSE_MI_QFIIS_MI_INDEX", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT top-ten leader panel remains pending."),
+    "P1.15": _contract("P1.15", "LIMIT_DOWN_BREADTH_WEIGHTED", "TWSE_MI_INDEX_TPEX_DAILY_QUOTES", "https://www.tpex.org.tw/en-us/mainboard/trading/info/pricing.html", "PIT daily return breadth panel remains pending."),
+    "P2.3": _contract("P2.3R_OFR_FUNDING_STRESS_V1", "0.60_FUNDING_LEVEL_PCT_0.40_FUNDING_DELTA5_PCT", "OFR_FINANCIAL_STRESS_INDEX", "https://www.financialresearch.gov/financial-stress-index/", "Official OFR Funding-category download is the required PIT-safe replacement; panel remains pending.", replacement=True),
+    "P2.4": _contract("P2.4", "MEAN_FIRST_RELEASE_DRTSCILM_DRTSCIS", "ALFRED_SLOOS", "https://alfred.stlouisfed.org/", "ALFRED first-release SLOOS extraction remains pending."),
+    "P2.5": _contract("P2.5", "0.70_NEG_DELTA5_LOG_MARGIN_0.30_NEG_DELTA20_LOG_MARGIN", "TWSE_MI_MARGN", "https://www.twse.com.tw/zh/trading/historical/marginTrading.html", "Official cached MI_MARGN objects require resumable contiguous PIT-panel acquisition."),
+    "P2.7": _contract("P2.7", "0.60_DELTA12M_NPL_0.40_DELTA3M_NPL", "FSC_DOMESTIC_BANK_NPL", "https://www.banking.gov.tw/", "Domestic-bank Financial Indicators release extraction remains pending."),
+    "P3.8": _contract("P3.8", "0.70_NEG_SUM5_FOREIGN_FLOW_RATIO_0.30_NEG_SUM20_FOREIGN_FLOW_RATIO", "TWSE_T86", "https://www.twse.com.tw/zh/trading/foreign/t86.html", "Official T86 numerator plus matched-scope turnover panel remains pending."),
+    "P3.9": _contract("P3.9R_TAIFEX_PUTCALL_OI_V1", "0.70_PCT_PUT_CALL_OI_0.30_PCT_DELTA5", "TAIFEX_PUT_CALL_RATIO", "https://www.taifex.com.tw/cht/3/pcRatio", "Official TAIFEX Put/Call OI replacement panel remains pending.", replacement=True),
+    "P3.10": _contract("P3.10", "RMS_PCT_ABS_1D_SHOCK_SOX_COMP_USDTWD_USDJPY_US2Y", "MULTI_OFFICIAL_CROSS_ASSET", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2", "Frozen cross-asset component contract awaits PIT panel assembly."),
+    "P4.1": _contract("P4.1", "0.60_CORE_PCE_ACCEL_0.40_CORE_CPI_ACCEL", "ALFRED_CORE_PCE_CORE_CPI", "https://alfred.stlouisfed.org/", "Earliest-vintage Core PCE/Core CPI panel remains pending."),
+    "P4.4b": _contract("P4.4bR_US2Y_MINUS_FED_TARGET_V1", "0.70_PCT_DGS2_MINUS_DFEDTARU_0.30_PCT_DELTA20", "FRED_DGS2_DFEDTARU", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,DFEDTARU", "Official Fed forward-expectation replacement panel remains pending.", replacement=True),
+    "P4.8": _contract("P4.8", "NFCI_LEVEL", "ALFRED_NFCI", "https://alfred.stlouisfed.org/", "Earliest-vintage NFCI panel remains pending."),
+    "P5.1": _contract("P5.1", "NEG_0.60_POSITIVE_REVENUE_YOY_SHARE_0.40_ACCELERATING_YOY_SHARE", "MOPS_MONTHLY_REVENUE", "https://mops.twse.com.tw/", "PIT monthly-revenue breadth panel remains pending."),
+    "P5.2": _contract("P5.2R_ACTUAL_EPS_MOMENTUM_BREADTH_V1", "NEG_0.60_TTM_EPS_YOY_POSITIVE_0.40_TTM_EPS_ACCEL_POSITIVE", "MOPS_XBRL", "https://mops.twse.com.tw/", "PIT XBRL EPS-momentum replacement panel remains pending.", replacement=True),
+    "P5.3": _contract("P5.3", "NEG_SHARE_OPERATING_MARGIN_Q_OVER_Q_MINUS_1", "MOPS_XBRL", "https://mops.twse.com.tw/", "PIT XBRL margin-breadth panel remains pending."),
+    "P5.4": _contract("P5.4R_PMI_ORDERS_OUTLOOK_V1", "0.70_RISK_PCT_PMI_NEW_ORDERS_0.30_RISK_PCT_MANUFACTURING_OUTLOOK", "NDC_PMI", "https://index.ndc.gov.tw/n/zh_tw", "Official NDC PMI replacement panel remains pending.", replacement=True),
+    "P5.5": _contract("P5.5", "NEG_0.60_EXPORT_ORDERS_YOY_0.40_DELTA1M_YOY", "MOEA_EXPORT_ORDERS", "https://www.moea.gov.tw/", "Original export-orders attachment extraction remains pending."),
+    "P5.6": _contract("P5.6R_ELECTRONIC_EXPORT_ORDER_STRENGTH_V1", "NEG_0.70_ELECTRONIC_YOY_0.30_ELECTRONIC_MINUS_TOTAL_YOY", "MOEA_EXPORT_ORDERS", "https://www.moea.gov.tw/", "Official electronic export-orders replacement panel remains pending.", replacement=True),
+    "P5.7": _contract("P5.7R_CAPEX_OVERBUILD_INTENSITY_V1", "PIT_MCAP_WEIGHTED_MAX_0_TTM_CAPEX_GROWTH_MINUS_TTM_REVENUE_GROWTH", "MOPS_XBRL", "https://mops.twse.com.tw/", "PIT XBRL capex-overbuild replacement panel remains pending.", replacement=True),
+    "P5.8": _contract("P5.8", "PIT_MCAP_WEIGHTED_CAPEX_GROWTH_MINUS_FCF_OR_OCF_GROWTH", "MOPS_XBRL", "https://mops.twse.com.tw/", "PIT XBRL FCF/capex panel remains pending."),
+    "P5.9": _contract("P5.9R_RECEIVABLES_STRESS_V1", "PIT_MCAP_WEIGHTED_0.60_AR_MINUS_REVENUE_GROWTH_0.40_DSO_CHANGE", "MOPS_XBRL", "https://mops.twse.com.tw/", "PIT XBRL receivables-stress replacement panel remains pending.", replacement=True),
+    "P6.1": _contract("P6.1", "NEG_0.60_IP_YOY_0.40_DELTA1M_IP_YOY", "MOEA_INDUSTRIAL_PRODUCTION", "https://www.moea.gov.tw/Mns/dos/content/SubMenu.aspx?menu_id=15702", "Original industrial-production attachment extraction remains pending."),
+    "P6.2": _contract("P6.2", "NEG_0.60_EXPORT_YOY_0.40_DELTA1M_EXPORT_YOY", "MOF_EXPORTS", "https://www.mof.gov.tw/", "Cached MOF release pages require original-table attachment completion."),
+    "P6.3": _contract("P6.3", "NEG_0.70_RETAIL_YOY_0.30_DELTA1M_RETAIL_YOY", "MOEA_RETAIL_SALES", "https://service.moea.gov.tw/EE521/common/Common.aspx?code=E&no=3", "Original retail-sales attachment extraction remains pending."),
+    "P6.5": _contract("P6.5", "NEG_0.50_EMPLOYMENT_YOY_0.50_NOMINAL_REGULAR_WAGE_YOY_MINUS_CPI_YOY_ASOF", "DGBAS_EARNINGS_RELEASE", "https://www.dgbas.gov.tw/", "Acquired DGBAS earnings releases require PIT table parsing."),
+    "P6.6": _contract("P6.6R_CARD_SPEND_NMI_OUTLOOK_V1", "0.60_RISK_PCT_NEG_CARD_YOY_0.40_RISK_PCT_NEG_NMI_OUTLOOK", "FSC_CREDIT_CARD_NDC_NMI", "https://survey.banking.gov.tw/statis/webMain.aspx?funid=i08&kind=21&sys=210&type=1", "Official card-spend/NMI replacement panel remains pending.", replacement=True),
+    "P6.7": _contract("P6.7R_CREDIT_CARD_DELINQUENCY_V1", "0.60_DELTA12M_DELINQUENCY_0.40_DELTA3M_DELINQUENCY", "FSC_CREDIT_CARD", "https://survey.banking.gov.tw/statis/webMain.aspx?funid=i08&kind=21&sys=210&type=1", "Official credit-card delinquency replacement panel remains pending.", replacement=True),
+    "P6.8": _contract("P6.8R_BOUNCED_CHECK_STRESS_V1", "0.70_BOUNCED_CHECK_AMOUNT_RATIO_0.30_COUNT_RATIO", "CBC_BOUNCED_CHECKS", "https://www.cbc.gov.tw/", "Official CBC bounced-check replacement panel remains pending.", replacement=True),
+    "P7.1": _contract("P7.1", "0.60_PCT_MARKET_PE_0.40_PCT_MARKET_PB", "TWSE_BWIBBU_TPEX_PE_PB", "https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html", "PIT market-cap weighted valuation panel remains pending."),
+    "P7.2": _contract("P7.2", "PCT_NEG_MARKET_EARNINGS_YIELD_MINUS_TW10Y_GOV_YIELD", "CBC_10Y_GOV_YIELD", "https://www.cbc.gov.tw/", "PIT earnings-yield and CBC yield panel remains pending."),
+    "P7.3": _contract("P7.3", "TOP10_PIT_MCAP_SHARE", "TWSE_MI_QFIIS_TPEX_MARKET_VALUE", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT market-cap concentration panel remains pending."),
+    "P7.4": _contract("P7.4", "PIT_INDUSTRY_MCAP_HHI", "TWSE_MI_QFIIS_TPEX_MARKET_VALUE", "https://www.tpex.org.tw/en-us/mainboard/trading/historical/market-value.html", "PIT industry-chain concentration panel remains pending."),
+    "P7.5": _contract("P7.5", "TWSE_MARGIN_BALANCE_OVER_TWSE_TOTAL_MARKET_CAP", "TWSE_MI_MARGN_MI_QFIIS", "https://www.twse.com.tw/zh/trading/historical/marginTrading.html", "Same-scope TWSE margin leverage panel remains pending."),
+    "P7.6": _contract("P7.6R_DERIVATIVE_SPECULATION_INTENSITY_V1", "0.60_PCT_TXO_VOLUME_OVER_TX_VOLUME_0.40_PCT_WARRANT_VALUE_OVER_STOCK_VALUE", "TAIFEX_TWSE_MI_INDEX", "https://www.taifex.com.tw/", "Official derivatives/warrant replacement panel remains pending.", replacement=True),
+    "P7.7": _contract("P7.7", "0.50_PCT_FIRST_LISTINGS_60D_0.50_PCT_MEDIAN_FIRST20D_TURNOVER", "TWSE_TPEX_LISTING_MARKET_VALUE", "https://www.twse.com.tw/", "PIT first-listing and turnover panel remains pending."),
+    "P7.8": _contract("P7.8", "HOT_UNPROFITABLE_STOCK_PIT_MCAP_SHARE", "MOPS_XBRL_TWSE_PRICES", "https://mops.twse.com.tw/", "PIT XBRL unprofitable-mania panel remains pending."),
+    "P7.9": _contract("P7.9", "PIT_MCAP_WEIGHTED_FOREIGN_HELD_OVER_ISSUED_SHARES", "TWSE_MI_QFIIS", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT TWSE foreign-crowding panel remains pending."),
+    "P7.10": _contract("P7.10R_CORPORATE_LIQUIDITY_GAP_V1", "PIT_MCAP_WEIGHTED_0.60_BALANCE_GAP_0.40_FCF_GAP", "MOPS_XBRL", "https://mops.twse.com.tw/", "PIT XBRL corporate-liquidity replacement panel remains pending.", replacement=True),
 }
-ACQUISITION_BLOCKED = {
-    **{sensor_id: "The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker." for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
-    "P2.5": "The current TWSE RWD MI_MARGN route yielded 724 schema-valid cached daily responses after temporary-file recovery, but sequential continuation received HTML protection pages from 2018-12-18 onward; no incomplete panel was materialized.",
-    "P3.8": "The current TWSE RWD T86 route returned schema-valid official probes across 2017, 2020, and 2025, but a complete same-scope daily cache was not acquired without overlapping the MI_MARGN backoff window; FMTQIK was not substituted as a denominator.",
-    "P6.1": "The official MOEA historical industrial-production archive is browser-readable, but command-line requests to the documented route returned reproducible Cloudflare HTML 403 responses; no original monthly snapshot was locally cached.",
-    "P6.2": "The official MOF parent archive and 128 linked monthly release pages were cached, but the per-release original trade-table attachment family has not yet been fully cached and validated for PIT parsing.",
-    "P6.3": "The official MOEA retail-sales archive route returned reproducible Cloudflare HTML 403 responses to command-line acquisition; no original monthly snapshot was locally cached.",
-}
-SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED = {
-    "P4.1": "ALFRED first-release source/vintage routes exist, but the active CorePCE/CoreCPI acceleration semantics are not frozen.",
-    "P4.8": "ALFRED NFCI vintage routes exist, but a reproducible decision-time vintage/release mapping is not frozen.",
-    "P5.5": "Official release history exists, but the active growth-plus-acceleration contract does not freeze coefficients or acceleration semantics.",
-    "P7.9": "Official MI_QFIIS historical holdings source exists, but the market-cap weighting denominator is not frozen.",
-    "P6.5": "The original DGBAS earnings release package was acquired as 108 release pages and PDFs, but the canonical contract does not fix employment-growth period or CPI-deflation timing for RealWageGrowth.",
-}
-FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN = {
-    "P1.6": "The breakout-failure event definition and required adjusted constituent history are not both frozen.",
-    "P1.12": "The top-contribution aggregation denominator and constituent contribution formula are not frozen.",
-    "P1.13": "The leader-dependence denominator and constituent-adjustment formula are not frozen.",
-    "P1.14": "The leader-fragility event formula and adjusted constituent history are not frozen.",
-    "P3.10": "The cross-asset abnormal-shock normalization and component-denominator rule are not frozen.",
-    "P4.4b": "Forward policy trajectory is explicitly not frozen as a historical PIT formula.",
-    "P5.2": "The EPS revision breadth universe, revision window, and denominator are not frozen.",
-    "P5.3": "The margin breadth accounting normalization, universe, and denominator are not frozen.",
-    "P5.4": "The guidance/orders extraction taxonomy and breadth denominator are not frozen.",
-    "P5.6": "The semiconductor demand/utilization source combination and normalization formula are not frozen.",
-    "P5.7": "The capex-growth accounting definition, universe, and denominator are not frozen.",
-    "P5.8": "The FCF/capex ROI accounting normalization and aggregation denominator are not frozen.",
-    "P5.9": "The customer/financing-quality taxonomy and aggregation formula are not frozen.",
-    "P6.6": "The consumer composite source weights and normalization formula are not frozen.",
-    "P6.7": "The household-delinquency series definition and denominator are not frozen.",
-    "P6.8": "The bankruptcy/SME-stress source combination and normalization formula are not frozen.",
-    "P7.1": "TWSE individual P/E and P/B rows do not provide the frozen same-date market aggregate weighting denominator.",
-    "P7.2": "The equity-risk-premium yield, earnings-yield, and aggregation denominator are not frozen.",
-    "P7.3": "The TSMC/Top10 concentration universe, float adjustment, and denominator are not frozen.",
-    "P7.4": "The sector concentration taxonomy, universe, and denominator are not frozen.",
-    "P7.5": "The margin-leverage denominator linking margin balances to the market base is not frozen.",
-    "P7.6": "The options/warrant speculation activity definition and denominator are not frozen.",
-    "P7.7": "The IPO/speculative-activity event universe and turnover denominator are not frozen.",
-    "P7.8": "The unprofitable-stock definition, PIT financial universe, and turnover denominator are not frozen.",
-    "P7.10": "The funding-mismatch source combination and denominator are not frozen.",
-}
+
+
+def permanent_conceptual_blanks(matrix: pd.DataFrame) -> list[str]:
+    terminal = {"TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE", "ACQUISITION_BLOCKED", "SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED", "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN"}
+    return sorted(
+        matrix.loc[
+            matrix["actual_status"].isin(terminal)
+            | matrix["lineage_kind"].isna()
+            | matrix["lineage_id"].isna(),
+            "sensor_id",
+        ].astype(str)
+    )
 
 
 def sha256_file(path: Path) -> str:
@@ -365,6 +399,9 @@ def materialize_foundation(
         ["decision_date", "pool", "valid_weight_coverage", "coverage_factor", "confidence"]
     ].copy()
     source_matrix = _source_certification_matrix(sensor_contracts, risk_observations, source_hashes)
+    conceptual_blanks = permanent_conceptual_blanks(source_matrix)
+    if conceptual_blanks:
+        raise ValueError(f"TW-G conceptual contract blanks: {conceptual_blanks}")
     failure_ledger = _failure_ledger(source_matrix)
     coverage_frame["year"] = coverage_frame["decision_date"].str[:4].astype(int)
     coverage_summary = (
@@ -385,7 +422,6 @@ def materialize_foundation(
         "date_pool_coverage": output_dir / "date_pool_coverage.csv",
         "pool_state_intermediate": output_dir / "pool_state_intermediate.csv",
         "failure_na_ledger": output_dir / "failure_na_ledger.csv",
-        "final_irreducible_na_matrix": output_dir / "final_irreducible_na_matrix.csv",
         "coverage_summary": output_dir / "coverage_summary_by_pool_year.csv",
         "source_manifest": output_dir / "source_manifest.json",
     }
@@ -395,7 +431,6 @@ def materialize_foundation(
     _write_csv(coverage_frame, files["date_pool_coverage"])
     _write_csv(pool_frame, files["pool_state_intermediate"])
     _write_csv(failure_ledger, files["failure_na_ledger"])
-    _write_csv(failure_ledger, files["final_irreducible_na_matrix"])
     _write_csv(coverage_summary, files["coverage_summary"])
     manifest = {
         "contract": "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",
@@ -409,12 +444,14 @@ def materialize_foundation(
             "date_pool_coverage.csv": canonical_frame_sha256(coverage_frame),
             "pool_state_intermediate.csv": canonical_frame_sha256(pool_frame),
             "failure_na_ledger.csv": canonical_frame_sha256(failure_ledger),
-            "final_irreducible_na_matrix.csv": canonical_frame_sha256(failure_ledger),
             "coverage_summary_by_pool_year.csv": canonical_frame_sha256(coverage_summary),
         },
         "alpha_or_future_inputs": [],
         "uses_2026_outcomes": False,
         "source_evidence_verified": source_evidence_verified,
+        "conceptual_sensor_count": int(len(source_matrix)),
+        "permanent_conceptual_blank_sensor_ids": conceptual_blanks,
+        "contract_handoff": FINAL_G_CONTRACT_HANDOFF,
         "materialized_sensor_lineage": _materialized_sensor_lineage(source_matrix, risk_observations),
     }
     files["source_manifest"].write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -488,7 +525,11 @@ def _source_certification_matrix(
     units = []
     formula_ids = []
     schema_contracts = []
+    lineage_kinds = []
+    lineage_ids = []
+    contract_evidence_hashes = []
     for sensor_id in matrix["sensor_id"].astype(str):
+        contract = FINAL_G_SENSOR_CONTRACTS.get(sensor_id)
         if sensor_id in valid_intervals:
             start, end = valid_intervals[sensor_id]
             sensor_metadata = metadata[sensor_id]
@@ -509,32 +550,38 @@ def _source_certification_matrix(
             schema_contracts.append(
                 "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage"
             )
+            lineage_kinds.append(contract["lineage_kind"] if contract else "ORIGINAL")
+            lineage_ids.append(contract["lineage_id"] if contract else sensor_id)
+            contract_evidence_hashes.append(
+                source_hashes.get("final_g_contract_handoff") if contract else None
+            )
         else:
+            contract = contract or _contract(
+                sensor_id,
+                "PRESERVED_ORIGINAL_CONTRACT",
+                "PRESERVED_SOURCE_PATH",
+                FINAL_G_CONTRACT_HANDOFF,
+                "Preserved original contract awaits its exact PIT panel; no value is inferred.",
+            )
             status = (
-                "FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN" if sensor_id in FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN
-                else "ACQUISITION_BLOCKED" if sensor_id in ACQUISITION_BLOCKED
-                else "SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED" if sensor_id in SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED
-                else "TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE"
+                "REPLACEMENT_V1_CONTRACT_PENDING_ACQUISITION"
+                if contract["lineage_kind"] == "REPLACEMENT_V1"
+                else "EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION"
             )
             statuses.append(status)
             starts.append(None)
             ends.append(None)
-            reasons.append(
-                FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN.get(
-                    sensor_id,
-                    ACQUISITION_BLOCKED.get(sensor_id, SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED.get(sensor_id, FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE.get(
-                        sensor_id,
-                        "No accepted date-level source was supplied to this execution; fail closed rather than infer a substitute.",
-                    ))),
-                )
-            )
-            actual_series_ids.append(None)
-            actual_source_ids.append(None)
-            actual_source_paths.append(None)
+            reasons.append(contract["reason"])
+            actual_series_ids.append(contract["lineage_id"])
+            actual_source_ids.append(contract["source_id"])
+            actual_source_paths.append(contract["source_path_or_url"])
             artifact_hashes.append(None)
             units.append(None)
-            formula_ids.append(None)
-            schema_contracts.append(None)
+            formula_ids.append(contract["formula_id"])
+            schema_contracts.append("CONTRACT_ONLY_NO_DATE_LEVEL_VALUES")
+            lineage_kinds.append(contract["lineage_kind"])
+            lineage_ids.append(contract["lineage_id"])
+            contract_evidence_hashes.append(source_hashes.get("final_g_contract_handoff"))
     matrix["actual_status"] = statuses
     matrix["valid_from_available_at"] = starts
     matrix["valid_to_available_at"] = ends
@@ -546,6 +593,9 @@ def _source_certification_matrix(
     matrix["units"] = units
     matrix["formula_id"] = formula_ids
     matrix["schema_contract"] = schema_contracts
+    matrix["lineage_kind"] = lineage_kinds
+    matrix["lineage_id"] = lineage_ids
+    matrix["contract_evidence_sha256"] = contract_evidence_hashes
     return matrix.sort_values(["pool", "sensor_id"], kind="mergesort").reset_index(drop=True)
 
 
@@ -569,7 +619,7 @@ def _failure_ledger(source_matrix: pd.DataFrame) -> pd.DataFrame:
                     "pool": record["pool"],
                     "sensor_id": record["sensor_id"],
                     "status": status,
-                    "interval": "2017-01-01/2025-12-31",
+                    "interval": "date-level NA until exact PIT panel is materialized",
                     "reason": record["actual_reason"],
                 }
             )
