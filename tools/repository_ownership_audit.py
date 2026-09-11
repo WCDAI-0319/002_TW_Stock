@@ -9,6 +9,7 @@ import sys
 
 CENTRAL_ALLOWED = {
     "CURRENT_STATUS.md",
+    "MAINLINE_AUTHORIZATION.json",
     "DISCUSSION_BRIEF.md",
     "OPEN_PROBLEMS.md",
     "ROADMAP.md",

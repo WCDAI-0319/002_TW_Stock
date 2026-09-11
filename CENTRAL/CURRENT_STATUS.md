@@ -1,6 +1,7 @@
 # Current Status
 
-Status: `GOV_WORKFLOW_SIMPLIFICATION_V2_COMPLETE`; Job 1 TW-G remains blocked.
+mainline_status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
+governance_status: `GOV_GOVERNANCE_SEMANTIC_CLEANUP_COMPLETE`
 
 ## Job 1 current truth
 

@@ -1,0 +1,12 @@
+name: governance
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m unittest tests.test_gpt_dispatch_write_scope tests.test_dispatch_payload_limits
+      - run: python tools/repository_ownership_audit.py
+      - run: git diff --check

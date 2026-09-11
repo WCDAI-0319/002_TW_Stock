@@ -30,6 +30,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "config", "user.email", "test@example.invalid")
         self._git(repo, "config", "user.name", "Payload Test")
         (repo / "CENTRAL").mkdir()
+        (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text('{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8")
         (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
         if known_skill:
             (repo / "SKILLS" / "known").mkdir(parents=True)
@@ -48,7 +49,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         )
         input_text = (
             "status: READY\nwatcher_execution: MANUAL\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
-            f"dispatch_base_commit: {base}\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
+            f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
             + (f"use_skills: {use_skills}\n" if use_skills else "")
             + ("#" * input_padding)
         )

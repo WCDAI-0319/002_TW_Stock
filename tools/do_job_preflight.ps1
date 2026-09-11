@@ -10,6 +10,7 @@ param(
 
 $InboxPath = "CENTRAL/CODEX_INPUT.md"
 $StatePath = "CENTRAL/CODEX_JOB_STATE.md"
+$authorizationPath = "CENTRAL/MAINLINE_AUTHORIZATION.json"
 
 if ([string]::IsNullOrWhiteSpace($RepoPath)) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 Set-Location -LiteralPath $RepoPath
@@ -58,6 +59,7 @@ git show "origin/$DispatchBranch`:$InboxPath" | Set-Content -LiteralPath $runtim
 git show "origin/$DispatchBranch`:$StatePath" | Set-Content -LiteralPath $runtimeState -Encoding UTF8
 $inbox = Get-Metadata $runtimeInbox
 $state = Get-Metadata $runtimeState
+$authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 $blob = $remoteInboxBlob
 $inputBytes = (Get-Item -LiteralPath $runtimeInbox).Length
 $stateBytes = (Get-Item -LiteralPath $runtimeState).Length
@@ -74,6 +76,7 @@ if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
     if ($handoffBytes -gt 5000 -and -not $hasPayloadException) { Stop-Preflight "declared handoff exceeds 5000-byte payload limit without payload_exception_reason" $ChangedPaths }
 }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
+if ($inbox.mainline_job -ne $authorization.mainline_job -or [bool]::Parse($inbox.uses_2026_outcomes) -ne $authorization.uses_2026_outcomes) { Stop-Preflight "dispatch job or 2026 authorization mismatch" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 $feasibilityRef = $inbox.feasibility_ref
 if ($inbox.feasibility_status -ne "FEASIBLE" -or [string]::IsNullOrWhiteSpace($feasibilityRef)) { Stop-Preflight "READY requires FEASIBLE feasibility proof" $ChangedPaths }
@@ -90,7 +93,7 @@ foreach ($skillPath in $skillReferences) {
 $dispatchBase = $state.dispatch_base_commit
 if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead) { Stop-Preflight "dispatch_base_commit must match current main HEAD" $ChangedPaths }
 $scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
-$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -Head $dispatchHead
+$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -DispatchParentCommit $feasibility.dispatch_parent_commit -Head $dispatchHead
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }
 $scopePayload = $scopeResult | ConvertFrom-Json
 if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
