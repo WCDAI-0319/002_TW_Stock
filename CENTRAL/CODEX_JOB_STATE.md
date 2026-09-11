@@ -1,11 +1,11 @@
 status: READY
 task_id: GOV-STRUCTURAL-CLEANUP-20260911-40
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: c343b8fe0b728688f7f143a860d587428acc2740
+input_hash_or_blob: 25a3c87847606b0aec8f150c0758966b270c55ff
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 27f4ab68ca8d38c20e9100ad82b7ab456b88947c
-dispatch_parent_commit: 4756f020e3140260e24a28d10db603c5f392f8b6
+dispatch_parent_commit: 508c690aae10efe4fc73b728c1cc5f27b50b884b
 feasibility_status: FEASIBLE
 feasibility_ref: TEMPORARY/GOV_STRUCTURAL_CLEANUP_FEASIBILITY_20260911.md
 mainline_job: JOB1
