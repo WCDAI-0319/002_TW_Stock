@@ -18,6 +18,20 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 - Each task has one primary human-readable result and, when applicable, one machine-readable table or manifest. Diagnostics reference them rather than duplicating their facts.
 - Verification and backup are scoped to changed ownership and acceptance criteria. Preserve affected originals and manifests, not broad duplicate snapshots of unrelated authority.
 
+## Skill-First Dispatch Contract
+
+- Skill owns HOW; dispatch owns WHAT. When an applicable skill exists, a dispatch references it rather than repeating its SOP.
+- Normal dispatch fields are `task_id`, `use_skills`, `authority`, `target`, `delta`, `boundaries`, and `completion`. `use_skills` is an ordered comma-separated list of repository-relative `SKILL.md` paths; an exception needs `skill_exception` and a reason.
+- Preflight stops when a declared skill path is absent. Omitted SOP text never makes a declared skill optional.
+
+## Temporary Research-Artifacts Lane
+
+- `TEMPORARY/` is an explicitly non-canonical research-artifact lane, distinct from `DATA/Download/`. GPT may write only `TEMPORARY/**` in addition to dispatch controls; canonical governance, model, code, data, and results remain forbidden to GPT.
+- `TEMPORARY/MANIFEST.csv` is required and owns `path,created_at,topic,artifact_type,purpose,source_or_basis,status`. Status is one of `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
+- Ordinary `do job` does not scan `TEMPORARY/` unless the active task explicitly references it. Cleanup uses the manifest first.
+- Run a Temporary Sweep before a phase/job freeze or close, transition, major milestone/final handoff/checkpoint, explicit consolidation request, or Phase 2 cleanup execution. Resolve every item to promotion, supersession/archive with lineage, or discardable; unresolved items block closure and cleanup execution.
+- Cleanup planning may precede sweep closure, but moving, archiving, deleting, or slimming requires the existing explicit user approval gate. Cleanup never deletes a temporary artifact without a manifest disposition and mapping, and never deletes unique evidence.
+
 ## Folder Ownership
 
 - `CENTRAL/` is limited to active authority/control files and concise current recovery aids. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.

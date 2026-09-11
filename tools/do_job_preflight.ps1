@@ -28,7 +28,11 @@ function Get-Metadata([string]$Path) {
 }
 
 if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
-$dirty = @(git status --porcelain | Where-Object { $_ -and -not (($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/').StartsWith('.codex-watcher/')) })
+$dirty = @(git status --porcelain | Where-Object {
+    if (-not $_) { return $false }
+    $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
+    -not $path.StartsWith('.codex-watcher/') -and -not $path.StartsWith('TEMPORARY/')
+})
 if ($dirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before pull" $dirty }
 $currentBranch = (git branch --show-current).Trim()
 if ($currentBranch -ne $Branch) { Stop-Preflight "branch mismatch: expected $Branch, got $currentBranch" }
@@ -56,6 +60,10 @@ if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
 }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
+$skillReferences = @($inbox.use_skills -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+foreach ($skillPath in $skillReferences) {
+    if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) { Stop-Preflight "referenced skill not found: $skillPath" $ChangedPaths }
+}
 
 $dispatchBase = $state.dispatch_base_commit
 if ([string]::IsNullOrWhiteSpace($dispatchBase)) { Stop-Preflight "dispatch_base_commit missing" $ChangedPaths }
@@ -64,7 +72,7 @@ $scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -Head
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }
 
 $classA = @($InboxPath, $StatePath)
-$unknown = @($ChangedPaths | Where-Object { $_ -notin $classA -and -not $_.StartsWith("DATA/Download/") })
+$unknown = @($ChangedPaths | Where-Object { $_ -notin $classA -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($unknown.Count) { Stop-Preflight "Class C changed paths require explicit confirmation" $unknown }
 $hasIngress = @($ChangedPaths | Where-Object { $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "B_DISPATCH_PLUS_INGRESS" } else { "A_DISPATCH_ONLY" }

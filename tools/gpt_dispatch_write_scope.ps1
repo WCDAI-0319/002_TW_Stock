@@ -40,7 +40,7 @@ if ($LASTEXITCODE -ne 0) {
 
 $changed = @(git diff --name-only "$base..$headCommit" | ForEach-Object { $_.Trim() -replace '\\','/' } | Where-Object { $_ })
 $allowedControl = @("CENTRAL/CODEX_INPUT.md", "CENTRAL/CODEX_JOB_STATE.md")
-$forbidden = @($changed | Where-Object { $_ -notin $allowedControl -and -not $_.StartsWith("DATA/Download/") })
+$forbidden = @($changed | Where-Object { $_ -notin $allowedControl -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($forbidden.Count) {
     Write-GuardResult "FAIL" $changed $forbidden "GPT dispatch range includes forbidden paths"
     exit 1

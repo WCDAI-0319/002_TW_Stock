@@ -19,7 +19,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "commit", "-m", message)
         return self._git(repo, "rev-parse", "HEAD")
 
-    def _dispatch_repo(self, *, input_padding: int = 0, state_padding: int = 0, handoff_body: str = "delta\n") -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
+    def _dispatch_repo(self, *, input_padding: int = 0, state_padding: int = 0, handoff_body: str = "delta\n", use_skills: str = "", known_skill: bool = False) -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
         temporary = tempfile.TemporaryDirectory()
         repo = Path(temporary.name)
         self._git(repo, "init", "-b", "main")
@@ -27,12 +27,17 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "config", "user.name", "Payload Test")
         (repo / "CENTRAL").mkdir()
         (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
+        if known_skill:
+            (repo / "SKILLS" / "known").mkdir(parents=True)
+            (repo / "SKILLS" / "known" / "SKILL.md").write_text("# Known skill\n", encoding="utf-8")
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text("status: COMPLETE\n", encoding="utf-8")
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text("status: COMPLETE\n", encoding="utf-8")
         base = self._commit(repo, "base")
         input_text = (
             "status: READY\nwatcher_execution: MANUAL\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
-            f"dispatch_base_commit: {base}\ningress: DATA/Download/ONE/HANDOFF.md\n" + ("#" * input_padding)
+            f"dispatch_base_commit: {base}\ningress: DATA/Download/ONE/HANDOFF.md\n"
+            + (f"use_skills: {use_skills}\n" if use_skills else "")
+            + ("#" * input_padding)
         )
         input_path = repo / "CENTRAL" / "CODEX_INPUT.md"
         input_path.write_text(input_text, encoding="utf-8")
@@ -46,9 +51,12 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._commit(repo, "dispatch")
         return temporary, repo, base
 
-    def _preflight(self, repo: Path, base: str) -> tuple[int, dict]:
+    def _preflight(self, repo: Path, base: str, *, test_mode: bool = True) -> tuple[int, dict]:
+        command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(PREFLIGHT), "-RepoPath", str(repo), "-SkipPull", "-BeforeHead", base]
+        if test_mode:
+            command.append("-TestMode")
         result = subprocess.run(
-            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(PREFLIGHT), "-RepoPath", str(repo), "-SkipPull", "-TestMode", "-BeforeHead", base],
+            command,
             cwd=repo,
             capture_output=True,
             text=True,
@@ -87,6 +95,29 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         temporary, repo, base = self._dispatch_repo(handoff_body="payload_exception_reason: exact full-document replacement\n" + "x" * 5001)
         with temporary:
             code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code)
+            self.assertEqual("EXECUTE", payload["decision"])
+
+    def test_allows_a_declared_existing_skill(self):
+        temporary, repo, base = self._dispatch_repo(use_skills="SKILLS/known/SKILL.md", known_skill=True)
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code)
+            self.assertEqual("EXECUTE", payload["decision"])
+
+    def test_rejects_a_missing_declared_skill(self):
+        temporary, repo, base = self._dispatch_repo(use_skills="SKILLS/missing/SKILL.md")
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertNotEqual(0, code)
+            self.assertIn("referenced skill not found", payload["reason"])
+
+    def test_ignores_unreferenced_temporary_worktree_files(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            (repo / "TEMPORARY").mkdir()
+            (repo / "TEMPORARY" / "MANIFEST.csv").write_text("path,created_at,topic,artifact_type,purpose,source_or_basis,status\n", encoding="utf-8")
+            code, payload = self._preflight(repo, base, test_mode=False)
             self.assertEqual(0, code)
             self.assertEqual("EXECUTE", payload["decision"])
 
