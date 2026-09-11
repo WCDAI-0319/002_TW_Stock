@@ -1,34 +1,32 @@
-# Job40 Structural Cleanup — Residual Closure
+# Job40 Structural Cleanup — Resume from durable checkpoint
 
 Task: `GOV-STRUCTURAL-CLEANUP-20260911-40`
-Main base: `27f4ab68ca8d38c20e9100ad82b7ab456b88947c`
+Main base: `e645211d6ff49fbef4589baabcf2d15457bba3c9`
 
 ## Starting truth
 - Same Job40. Do not create Job41.
-- Prior execution retired stale remote branches; current remote branch set is `main`, `gpt-dispatch`, plus stray `__do_not_create__`.
-- `DATA/evidence/tw_g_gpt_handoff_20260910/**` is still tracked and is a live input because `CODE/tw_g/run_historical_foundation.py` sets `evidence_root = repo_root / "DATA" / "evidence" / "tw_g_gpt_handoff_20260910" / "run_one"`.
-- Job34 research truth and official raw cache remain unchanged. Job37 remains `HOLD` under `FREE_ONLY`.
+- Commit `e645211d...` already preserves the Job40 backup snapshot and branch-retirement record. Treat those as completed durable progress; do not recreate them and do not stop because they exist.
+- Prior branch-retirement work removed the old stale branches; only `main`, `gpt-dispatch`, and stray `__do_not_create__` remained at last verification.
+- `DATA/evidence/tw_g_gpt_handoff_20260910/**` is still tracked and is a live TW-G foundation input through `CODE/tw_g/run_historical_foundation.py`.
+- Job34 research truth/raw cache remain unchanged. Job37 remains `HOLD` under `FREE_ONLY`.
 
-## Execute
-1. Preflight first. Do not mutate main before `EXECUTE`. Use backup skill before structural mutation.
-2. Reference-safe evidence migration:
-   - inventory/hash every tracked file under `DATA/evidence/tw_g_gpt_handoff_20260910/**`;
-   - move the tree to `HISTORY/ingress/tw_g_gpt_handoff_20260910/**` without changing bytes;
-   - change `CODE/tw_g/run_historical_foundation.py` and every active reference/catalog/test to the new canonical path;
-   - preserve `EVIDENCE_MANIFEST.md` and provenance.
-3. Prove migration safety before deleting the old lane: verify pre/post file count and SHA256 identity; run the relevant TW-G foundation/path/hash tests; verify trusted-input hash checks still resolve the same files; run deterministic/foundation regression already required by the current TW-G test suite. No formula/source-contract/model changes.
-4. Finish remaining original Job40 cleanup on main: move tracked `DATA/REQUESTS/**` to `HISTORY/requests/**`; migrate runtime `.codex-watcher/` semantics to ignored `tools/.runtime/codex/`; archive the historical Monster50 plan under `HISTORY/plans/`; repair README/WORKSPACE_POLICY/AGENTS/HANDOFF/CURRENT_STATUS/catalog/ownership references; audit tools and delete only proven-dead tools.
-5. Preserve local ignored lanes safely: keep official Job34 `DATA/raw/tw_g/acquisition_breaker_20260911/`; never track large raw bytes. Handle `Initials`, `raw_backup`, or old Download residues only with inventory/hash preservation as required by the original Job40 contract.
-6. Delete stray remote/local branch `__do_not_create__` after confirming it contains no unique material. Desired remote branches: exactly `main` + `gpt-dispatch`.
-7. Verify targeted governance/TW-G tests, full repo tests, ownership/rule/workspace audits, stale-path grep, `git diff --check`, remote branch set, and no large ignored data tracked.
-8. Write one durable Job40 result. Finish only through `tools/finalize_dispatch.ps1`; do not print `COMPLETE` or `BLOCKED` until remote main and gpt-dispatch verification succeeds.
+## Execution rule
+Ordinary checks, passing validations, and internal stage boundaries are not stop points. Continue automatically while work is safe and authorized. Stop only for a genuine irreducible blocker, required user approval, or unrecoverable error. If stopping, publish durable status/reason before terminal output whenever current tooling permits.
+
+## Execute remaining Job40 work
+1. Preflight against this main base; do not redo completed backup/branch-retirement work.
+2. Reference-safe evidence migration: inventory/hash tracked `DATA/evidence/tw_g_gpt_handoff_20260910/**`; move byte-identically to `HISTORY/ingress/tw_g_gpt_handoff_20260910/**`; update `CODE/tw_g/run_historical_foundation.py` plus every active reference/catalog/test; preserve provenance and `EVIDENCE_MANIFEST.md`.
+3. Prove migration safety with pre/post file count + SHA256 identity and relevant TW-G foundation/path/hash/determinism regressions. No formula/source-contract/model changes.
+4. Finish original structural cleanup still outstanding: move tracked `DATA/REQUESTS/**` to `HISTORY/requests/**`; migrate runtime `.codex-watcher/` semantics to ignored `tools/.runtime/codex/`; archive the Monster50 historical plan under `HISTORY/plans/`; reconcile README/WORKSPACE_POLICY/AGENTS/HANDOFF/CURRENT_STATUS/catalog/ownership references; delete only tools proven dead.
+5. Preserve ignored/local data safely. Keep official Job34 `DATA/raw/tw_g/acquisition_breaker_20260911/`; never Git-track large raw bytes.
+6. Verify and delete stray `__do_not_create__` if it has no unique material. Desired remote branch set: exactly `main` + `gpt-dispatch`.
+7. Run targeted governance/TW-G tests, full repo tests, ownership/rule/workspace audits, stale-path grep, `git diff --check`, remote branch verification, and large-data tracking check.
+8. Write one durable Job40 result and finish through `tools/finalize_dispatch.ps1`. Do not print terminal COMPLETE/BLOCKED before remote verification.
 
 ## COMPLETE
-- `DATA/evidence/**` retired with byte/hash-preserving move and live TW-G references repaired.
+- `DATA/evidence/**` retired with byte/hash-preserving migration and live references repaired.
 - Tracked DATA has no `REQUESTS`, `evidence`, `Download`, `Initials`, or `raw_backup` structural lanes.
 - Runtime uses `tools/.runtime/codex/`; docs plan archived; tools audited.
 - Remote branches exactly `main` + `gpt-dispatch`.
 - Job34 cache and Job37 FREE_ONLY HOLD unchanged.
 - Tests/audits/diff checks pass and terminal state is remotely verified.
-
-If an irreducible blocker remains, finish all independent safe cleanup first, write one consolidated BLOCKED result with exact residual path/recovery action, then finalize remotely.
