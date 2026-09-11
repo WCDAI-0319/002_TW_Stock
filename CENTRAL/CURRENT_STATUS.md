@@ -2,6 +2,10 @@
 
 Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
 
+## Rapid20 source certification
+
+`JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25` ended `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`. Tested fail-closed source primitives exist, but the repository lacks the complete official 2017-2025 TWSE/TPEx raw cache, independent lifecycle/transfer chain, complete discontinuity-event coverage, and full 0050 continuity inputs required for certification. Rapid20 remains `PIT_PROXY_RESEARCH_ONLY`; see `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`.
+
 ## Job 1 TW-G Closure
 
 `JOB1-TWG-FINAL-G-CLOSURE-20260911-24` is complete. The deterministic 2017-2025 TW-G ledger covers 2,194 Taiwan decision dates and replays identically.

@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 watcher_execution: MANUAL
 task_id: JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25
 target_repo: WCDAI-0319/002_TW_Stock
@@ -35,8 +35,6 @@ Recommended model: `GPT-5.6 Terra / High`.
 - Deterministic replay and Rule Audit pass.
 
 ## Completion
-End exactly one:
-- `RAPID20_PIT_SOURCE_CERTIFIED_READY_FOR_JOB1_REBUILD`
-- `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`
+`RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`
 
-Push and STOP.
+The source certification cannot advance: full official 2017-2025 raw caches, independent dated lifecycle/transfer evidence, complete TWSE/TPEx price-discontinuity event ledgers, and full official 0050 continuity inputs are absent. See `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`. Push and STOP.
