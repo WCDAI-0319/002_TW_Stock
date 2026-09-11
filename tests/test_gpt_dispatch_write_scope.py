@@ -61,6 +61,17 @@ class GptDispatchWriteScopeTests(unittest.TestCase):
             self.assertEqual("FAIL", payload["status"])
             self.assertEqual(["README.md"], payload["forbidden_paths"])
 
+    def test_allows_temporary_artifacts_after_dispatch_base(self):
+        temporary, repo, base = self._repo_at_base()
+        with temporary:
+            (repo / "TEMPORARY").mkdir()
+            (repo / "TEMPORARY" / "MANIFEST.csv").write_text("path,created_at,topic,artifact_type,purpose,source_or_basis,status\n", encoding="utf-8")
+            self._commit(repo, "temporary dispatch artifact")
+            result = self._guard(repo, base)
+            self.assertEqual(0, result.returncode, result.stderr)
+            payload = json.loads(result.stdout)
+            self.assertEqual("PASS", payload["status"])
+
     def test_rejects_missing_or_invalid_dispatch_base(self):
         temporary, repo, _ = self._repo_at_base()
         with temporary:

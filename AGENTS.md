@@ -22,3 +22,5 @@ Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 ## Local Tooling
 
 `start_watcher_sync.bat` and `tools/watch_codex_input.ps1` are approved PGT/Codex communication tools. Treat `.codex-watcher/` as generated local runtime state.
+
+For an applicable repository skill, follow the Skill-First Dispatch Contract in `CENTRAL/WORKSPACE_POLICY.md`; dispatch defines the task and the skill defines the procedure.
