@@ -1,12 +1,12 @@
 status: READY
-task_id: JOB1-TWG-40-SENSOR-RECOVERY-CLOSURE-20260911-37
+task_id: GOV-READY-PREFLIGHT-MUTATION-BARRIER-20260911-38
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b29d80d247db663ea333fadb9e53afc95711ab40
+input_hash_or_blob: a4cf3411a7ef5d7dd2ce41311c79c160a0d16f5c
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 09e2d86cd298ed92908b905f9dd29e7a1b48dc2e
-dispatch_parent_commit: 7728ee2808fa5bf79a322ff4b49cdb9cc1948e9c
+dispatch_base_commit: c4a5a540ee3fac26efc9cfea1d6be3f761b2e17d
+dispatch_parent_commit: 82edff2cfcc898db6665beb49c64182b76c48ca6
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/TWG_40_SENSOR_RECOVERY_FEASIBILITY_20260911.md
+feasibility_ref: TEMPORARY/GOV_READY_PREFLIGHT_MUTATION_BARRIER_FEASIBILITY_20260911.md
 mainline_job: JOB1
 uses_2026_outcomes: false
