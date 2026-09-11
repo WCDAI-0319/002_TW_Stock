@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: GOV-STRUCTURAL-CLEANUP-20260911-40
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d811f9bf2864f9b27f0c8efe352238ed784a51a4

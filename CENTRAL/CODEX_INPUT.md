@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: GOV-STRUCTURAL-CLEANUP-20260911-40
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
