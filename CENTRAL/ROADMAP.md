@@ -63,6 +63,10 @@ The durable `Job 1 Exogenous G Conditioning` section in `MODEL/MODULE_CONTRACTS.
 
 No portfolio compounding, allocation, GIM optimization, or NAV optimization in Job 1.
 
+### Current Job 1 data gates
+
+Monster50's dated-industry reconstruction hard gap is closed. Rapid20 official PIT source certification remains blocked pending complete official OHLCV, independent lifecycle/transfer, discontinuity-event, and 0050 continuity inventories. TW-G's engine and source contracts are frozen, but the remaining 46 sensors require materially populated historical PIT panels before G can be treated as a data-complete historical conditioning ledger. Formal Monster50/Rapid20 rebuild follows its required source/data gates; Job 2 remains subject to explicit user approval.
+
 Primary objective: maximize net expectancy/trade subject to sufficient density, stability, downside control, concentration sanity, execution feasibility, and PIT/source integrity.
 
 End with user gate.
