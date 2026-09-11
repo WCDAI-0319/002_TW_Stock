@@ -6,7 +6,7 @@ Status: ACTIVE
 
 | File | Size bytes | Zip entries | First observed member(s) | SHA256 |
 | --- | ---: | ---: | --- | --- |
-| `DATA/Initials/Initial_Files/飆股.zip` | 2677759300 | 6560 | `飆股/`; `.codex-watcher/` logs | `97B39647607FF3C6D47DCDEBF3F71D5A6A8F46E600924C788AF0E2BFDCC970DD` |
+| `DATA/Initials/Initial_Files/飆股.zip` | 2677759300 | 6560 | `飆股/`; historical executor logs | `97B39647607FF3C6D47DCDEBF3F71D5A6A8F46E600924C788AF0E2BFDCC970DD` |
 | `DATA/Initials/Initial_Files/yearly_2017.zip` | 8280153 | 1 | `yearly_2017.csv` | `D895D8D992151E52E58254C484270CE4C3BE9F3653151525982EDFC40CADEB9A` |
 | `DATA/Initials/Initial_Files/yearly_2018.zip` | 8701219 | 1 | `yearly_2018.csv` | `41BC0410ED5882F4E2764776AAE95F5F8F2BDE71D0C7CE52B0EB8A149D0FE5AB` |
 | `DATA/Initials/Initial_Files/yearly_2019.zip` | 9003967 | 1 | `yearly_2019.csv` | `6FF9EF9B46B359FB2ECC3A55AD95300AE09C0355C458EDFC78B7AEAA9D2B2438` |
@@ -36,7 +36,7 @@ The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-cl
 | `M50-INDUSTRY-RECONSTRUCTION-20260909` | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | User-approved versioned package; all eight tracked file blobs were preserved by Git rename. | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` |
 | `M50-D35-CONTROLLED-COPY` | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | Controlled copy SHA256 `b7f10c56daa97a0843a48cf716663d0da32affda7d8fa73d7a8cb0695cc2b15b`. | Historical diagnostic evidence only. |
 | `JOB1-DATA-DEPENDENCY-MANIFEST` | `DATA/derived/monster50_job1/JOB1_DATA_DEPENDENCY_MANIFEST.md` | Existing tracked manifest blob preserved by Git rename. | Current dependency inventory. |
-| `TW-G-GPT-HANDOFF-20260910` | `DATA/evidence/tw_g_gpt_handoff_20260910/` | 29 Run One reference/evidence payloads consumed from the completed GPT ingress delivery; each payload's original path, SHA256, authority status, and PIT note are in `EVIDENCE_MANIFEST.md`. | `REFERENCE_ONLY`; not a new Run Two canonical model source and not a materialized daily TW-G state ledger. |
+| `TW-G-GPT-HANDOFF-20260910` | `HISTORY/ingress/tw_g_gpt_handoff_20260910/` | 29 Run One reference/evidence payloads consumed from the completed GPT ingress delivery; each payload's original path, SHA256, authority status, and PIT note are in `EVIDENCE_MANIFEST.md`. | `REFERENCE_ONLY`; not a new Run Two canonical model source and not a materialized daily TW-G state ledger. |
 
 ## Targeted Corporate-Action Closure Sources
 

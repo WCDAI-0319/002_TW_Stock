@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 import subprocess
@@ -47,6 +48,11 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         (repo / "TEMPORARY" / "proof.md").write_text(
             f"status: FEASIBLE\ntask_id: TEST\nevaluated_main_commit: {base}\n", encoding="utf-8"
         )
+        (repo / "TEMPORARY" / "MANIFEST.csv").write_text(
+            "task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status\n"
+            f"TEST,{base},TEMPORARY/proof.md,2026-09-12,test,feasibility,fixture,fixture,TEMPORARY\n",
+            encoding="utf-8",
+        )
         input_text = (
             "status: READY\nwatcher_execution: MANUAL\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
             f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
@@ -85,6 +91,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code)
             self.assertEqual("EXECUTE", payload["decision"])
+            self.assertTrue((repo / "tools" / ".runtime" / "codex" / "CODEX_INPUT.md").is_file())
+            self.assertFalse((repo / ".codex-watcher").exists())
 
     def test_rejects_input_larger_than_default_limit(self):
         temporary, repo, base = self._dispatch_repo(input_padding=2600)
@@ -151,6 +159,9 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self._git(repo, "fetch", "origin", "gpt-dispatch")
             remote_input = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
             self.assertEqual("COMPLETE", remote_input.split(":", 1)[1].strip().splitlines()[0])
+            remote_manifest = self._git(repo, "show", "origin/gpt-dispatch:TEMPORARY/MANIFEST.csv")
+            manifest_row = next(csv.DictReader(remote_manifest.splitlines()))
+            self.assertEqual("SUPERSEDED", manifest_row["status"])
             self.assertEqual("main", self._git(repo, "branch", "--show-current"))
             replay = subprocess.run(
                 ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],

@@ -60,7 +60,7 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 - must not mutate Run One evidence
 - must preserve Job 0-5 gates and 2026 holdout discipline
 
-Runtime copies under `.codex-watcher/` are generated local artifacts and must not be Git-tracked; this name does not imply a watcher service.
+Runtime copies under `tools/.runtime/codex/` are generated local artifacts and must not be Git-tracked; this path does not imply a watcher service.
 
 ## Run One Boundaries
 

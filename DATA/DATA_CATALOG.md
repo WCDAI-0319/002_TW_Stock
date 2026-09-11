@@ -82,13 +82,13 @@ Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ON
 
 ## Job 1 Materialized Source Evidence
 
-The acquisition plan in `DATA/REQUESTS/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` is planning metadata, not materialized evidence. It cannot change a PIT status or satisfy a current Monster50 prerequisite.
+The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` is planning metadata, not materialized evidence. It cannot change a PIT status or satisfy a current Monster50 prerequisite.
 
 | ID | Role | Local path | Period | PIT status | Known limitations |
 | --- | --- | --- | --- | --- | --- |
 | `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | Coverage audit retains a fail-closed residual; no static backfill permitted. |
 | `M50-D35-CONTROLLED-COPY` | controlled historical exclusion-rule evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | historical | `DIAGNOSTIC_ONLY` | Outcome-tainted discovery; not a live inference input. |
-| `TW-G-GPT-HANDOFF-20260910` | consumed GPT handoff Run One reference/evidence package | `DATA/evidence/tw_g_gpt_handoff_20260910/` | historical contracts and PIT input panels | `REFERENCE_ONLY` | Preserves Run One source path, SHA256, authority label, and PIT note in `EVIDENCE_MANIFEST.md`; it is not new Run Two canonical model truth or a materialized daily TW-G state ledger. |
+| `TW-G-GPT-HANDOFF-20260910` | consumed GPT handoff Run One reference/evidence package | `HISTORY/ingress/tw_g_gpt_handoff_20260910/` | historical contracts and PIT input panels | `REFERENCE_ONLY` | Preserves Run One source path, SHA256, authority label, and PIT note in `EVIDENCE_MANIFEST.md`; it is not new Run Two canonical model truth or a materialized daily TW-G state ledger. |
 | `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | deterministic Job 1 TW-G source/coverage/state foundation | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `TW_G_FROZEN_FOR_JOB1_RESEARCH` | Twenty-three sensors are PIT-certified materialized. The remaining 46 concepts are contractually closed as 33 originals and 13 explicit `REPLACEMENT_V1` definitions; without an exact certified source panel they remain date-level NA, never zero or favorable-state imputation. |
 | `M50-CA-ACCOUNTING-CLOSURE-20260910` | targeted Monster50 corporate-action economic-accounting closure | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` | 2017-2025 affected paths | `PIT_PROXY_RESEARCH_ONLY` | Official TWT49U snapshots preserve event date/pre-close/reference-price, but all 111 affected events lack required entitlement terms and are fail-closed; no event is a formal adjusted-price certification. |
 

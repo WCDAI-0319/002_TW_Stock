@@ -21,7 +21,7 @@ Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 
 ## Local Tooling
 
-`do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `.codex-watcher/` only as generated local runtime-copy state.
+`do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `tools/.runtime/codex/` only as generated local runtime-copy state.
 
 Preflight is the absolute first execution gate: before it returns `EXECUTE`, main is read-only except fetch/pull/status/rev-parse/read operations and ignored runtime copies. On `STOP`, report the task and machine reason; never repair, commit, push, or mutate tracked state.
 

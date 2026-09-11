@@ -18,6 +18,7 @@ from CODE.tw_g.run_historical_foundation import (
     ALL_POOLS_TRUSTED_INPUT_SHA256,
     ROUND2_TRUSTED_INPUT_SHA256,
     all_pools_source_hashes_verified,
+    historical_evidence_root,
     round2_source_hashes_verified,
     source_hashes_verified,
 )
@@ -25,6 +26,12 @@ from CODE.tw_g.pit import canonical_frame_sha256
 
 
 class HistoricalFoundationMaterializationTests(unittest.TestCase):
+    def test_historical_evidence_root_is_archived_ingress(self):
+        self.assertEqual(
+            Path("HISTORY/ingress/tw_g_gpt_handoff_20260910/run_one"),
+            historical_evidence_root(Path(".")),
+        )
+
     def test_final_g_contract_register_covers_every_pending_concept_and_all_replacements(self):
         self.assertEqual(46, len(FINAL_G_SENSOR_CONTRACTS))
         self.assertEqual(

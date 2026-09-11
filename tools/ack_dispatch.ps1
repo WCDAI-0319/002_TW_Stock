@@ -31,7 +31,22 @@ try {
     (Get-Content $statePath) -replace '^status:\s*READY$', "status: $Status" | Set-Content $statePath -Encoding UTF8
     $ingress = ($input | Select-String '^ingress:\s*(.+)$').Matches.Groups[1].Value.Trim()
     if ($ingress) { Remove-Item -LiteralPath (Join-Path $work $ingress) -Force }
-    git -C $work add CENTRAL/CODEX_INPUT.md CENTRAL/CODEX_JOB_STATE.md $ingress
+    $manifestPath = Join-Path $work "TEMPORARY/MANIFEST.csv"
+    if (Test-Path -LiteralPath $manifestPath) {
+        $entries = @(Import-Csv -LiteralPath $manifestPath)
+        foreach ($entry in $entries) {
+            if ($entry.task_id -eq $TaskId -and $entry.status -eq "TEMPORARY") {
+                $entry.status = "SUPERSEDED"
+            }
+        }
+        $csv = @($entries | ConvertTo-Csv -NoTypeInformation)
+        [System.IO.File]::WriteAllLines(
+            $manifestPath,
+            [string[]]$csv,
+            (New-Object System.Text.UTF8Encoding($false))
+        )
+    }
+    git -C $work add CENTRAL/CODEX_INPUT.md CENTRAL/CODEX_JOB_STATE.md $ingress TEMPORARY/MANIFEST.csv
     git -C $work commit -m "ack dispatch $TaskId $Status"
     git -C $work push origin "HEAD:refs/heads/$branch"
 } finally {

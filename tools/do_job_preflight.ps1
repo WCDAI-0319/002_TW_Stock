@@ -35,7 +35,7 @@ if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
 $dirty = @(git status --porcelain | Where-Object {
     if (-not $_) { return $false }
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    -not $path.StartsWith('.codex-watcher/')
+    -not $path.StartsWith('tools/.runtime/codex/')
 })
 if ($dirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before pull" $dirty }
 $currentBranch = (git branch --show-current).Trim()
@@ -53,7 +53,7 @@ $remoteInboxBlob = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch input missing on remote branch" $ChangedPaths }
 $remoteStateBlob = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch state missing on remote branch" $ChangedPaths }
-$runtimeRoot = Join-Path $RepoPath ".codex-watcher/dispatch/bootstrap"
+$runtimeRoot = Join-Path $RepoPath "tools/.runtime/codex"
 New-Item -ItemType Directory -Force -Path $runtimeRoot | Out-Null
 $runtimeInbox = Join-Path $runtimeRoot "CODEX_INPUT.md"
 $runtimeState = Join-Path $runtimeRoot "CODEX_JOB_STATE.md"

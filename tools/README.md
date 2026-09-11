@@ -9,6 +9,6 @@ This folder contains repository/local operational tooling only. Model and resear
 
 ## Dispatch execution
 
-`origin/gpt-dispatch` solely owns control files, feasibility, `DATA/Download/**`, and `TEMPORARY/**`. The executor reads them through Git objects into ignored runtime copies; it never checks out or merges that branch. `.codex-watcher/` remains an ignored runtime-copy location only.
+`origin/gpt-dispatch` solely owns control files, feasibility, `DATA/Download/**`, and `TEMPORARY/**`. The executor reads them through Git objects into ignored runtime copies; it never checks out or merges that branch. `tools/.runtime/codex/` remains an ignored runtime-copy location only.
 
 These tools do not own project mission, model truth, data truth, or strategy results.

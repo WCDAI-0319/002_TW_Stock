@@ -37,7 +37,7 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 
 - `do job` is the sole manual execution path: pull, run `tools/do_job_preflight.ps1`, then execute only an eligible READY transaction from `origin/gpt-dispatch`.
 - Preflight is read-only and absolute: a `STOP` result is reported, never repaired by the executor.
-- `.codex-watcher/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
+- `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
 
 ## Bootstrap State
 

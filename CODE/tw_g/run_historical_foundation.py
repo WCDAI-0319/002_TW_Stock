@@ -70,6 +70,11 @@ ALL_POOLS_TRUSTED_INPUT_SHA256 = {
 }
 
 
+def historical_evidence_root(repo_root: Path) -> Path:
+    """Return the archived, immutable Run One evidence package root."""
+    return repo_root / "HISTORY" / "ingress" / "tw_g_gpt_handoff_20260910" / "run_one"
+
+
 def source_hashes_verified(source_hashes: dict[str, str]) -> bool:
     return all(source_hashes.get(name) == expected for name, expected in TRUSTED_INPUT_SHA256.items())
 
@@ -236,7 +241,7 @@ def load_dgbas_earnings_cache(
 
 
 def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determinism: bool = True) -> dict[str, object]:
-    evidence_root = repo_root / "DATA" / "evidence" / "tw_g_gpt_handoff_20260910" / "run_one"
+    evidence_root = historical_evidence_root(repo_root)
     fred_path = evidence_root / "DATA" / "derived" / "DATA_PIT_CERTIFICATION_FINAL" / "fred_daily_l1_panel.csv"
     certification_path = (
         evidence_root / "DATA" / "derived" / "DATA_PIT_CERTIFICATION_FINAL" / "tw_g_source_certification_final.csv"
