@@ -1,40 +1,101 @@
 # Data Catalog
 
-This file owns stable data roles, timing/PIT semantics, formal-input classes, and canonical data locations. Current execution counts/blockers belong only in `CENTRAL/CURRENT_STATUS.md` and current evidence.
+Status: ACTIVE
 
-`DATA/SOURCE_MANIFEST.md` owns source identity, hashes/provenance, and source-specific limitations.
+## Data Authority
 
-## Development boundary
+This file owns data role, provenance class, timing discipline, and formal input status. `DATA/SOURCE_MANIFEST.md` owns concrete source inventory and hashes.
 
-- research/evaluation development window: 2017-2025
-- 2026 strategy outcomes: sealed until the authorized Job 5 forward check
+## Development Boundary
 
-## PIT semantics
+Development and evaluation before forward check:
 
-Only information available by the decision cutoff may feed upstream decisions. Preserve `event_time`, `publication_time`, `available_at`, `decision_time`, `earliest_executable_time`, and `PIT_status` where relevant.
+`2017-01-01` through `2025-12-31`
 
-- EOD-derived values are not usable before the next executable session unless an earlier defensible availability time is proven.
-- Monthly revenue uses the conservative post-M+1/10-close -> next tradable open convention unless a validated contract supersedes it.
-- Financial statements require actual filing/publication availability or a defensible conservative report-specific lag.
-- Historical classifications must be dated; current taxonomy may not be backfilled into history.
-- Corporate-action treatment must be source-defensible; unresolved cases fail closed.
-- Missing/unverified values are `NA`, never favorable-state fill or zero unless a canonical contract explicitly defines zero.
-- Downstream outcome/performance fields never reconstruct missing source, taxonomy, or decision-time truth.
+2026 is sealed until Job 5 except technical checks that do not expose or use strategy outcome.
 
-## Formal input classes
+## Timing / PIT Contracts
 
-`YES`, `NO`, `DIAGNOSTIC_ONLY`, `PENDING_PROVENANCE`, `PENDING_PIT_CHECK`.
+Only information available by the decision cutoff may feed upstream decisions.
 
-## Canonical data families
+Important fields should distinguish `source_time`, `event_time`, `publication_time`, `available_at`, `decision_time`, `earliest_executable_time`, and `PIT_status` where relevant.
 
-| ID/family | Role | Canonical location | Stable status/constraint |
-| --- | --- | --- | --- |
-| Run One bootstrap packages | provenance/reference | `DATA/Initials/` when locally present | read-only reference; formal use requires source/PIT certification |
-| Monster50 dated-industry reconstruction | dated classification evidence | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | versioned reconstruction input; no static current-industry backfill |
-| Monster50 D35 controlled copy | diagnostic exclusion evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | diagnostic only; outcome-tainted discovery is not live input |
-| TW-G consumed handoff evidence | historical reference/provenance | `HISTORY/ingress/tw_g_gpt_handoff_20260910/` | reference only; not model authority or a daily state ledger |
-| TW-G historical daily foundation | deterministic source/state foundation | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | unresolved source intervals remain explicit NA/fail-closed |
-| Monster50 CA closure | corporate-action research evidence | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` | research/PIT proxy until entitlement/source contract is complete |
-| Job34 retained raw cache | resumable raw acquisition cache | `DATA/raw/tw_g/acquisition_breaker_20260911/` when locally present | preserve; never overwrite/delete during governance cleanup |
+A value derived from trading-day close may not be used before the next executable trading time unless a valid earlier decision timestamp is proven.
 
-Artifact row counts, sensor counts, pending counts, and current completion percentages do not belong in this catalog. Store immutable file-level hashes/provenance in the Source Manifest and current execution facts in CURRENT_STATUS/current evidence.
+Monthly revenue conservative contract:
+
+- for revenue month `M`, default availability is after market close on `M+1/10`
+- earliest use is next tradable open
+- individual earlier publication does not automatically justify earlier use under the conservative fixed convention
+- shorthand `M+1/11` is acceptable only when it means next tradable day after `M+1/10` close
+
+Quarterly and annual financial statements may be used only after actual filing/publication availability. If actual historical timestamp is unavailable, use a conservative report-specific statutory lag, record the assumption, and fail closed if timing cannot be defended.
+
+Historical decisions must use classifications valid on the signal date. Do not backfill current industry, theme, or taxonomy into historical decisions.
+
+Price-derived historical features must have sufficiently valid corporate-action treatment. Unverified corporate-action heuristics must be quarantined/flagged.
+
+## Future-Derived Fields Prohibited Upstream
+
+The following are evaluation/attribution only and may not feed Select, Entry, or ranking:
+
+- realized PnL
+- NAV
+- route_return
+- MFE
+- MAE
+- first-hit labels
+- future-return labels
+- false-stop tags
+- completed-path labels unavailable at decision time
+
+Guard tests should prevent accidental upstream use.
+
+## Missing / Uncertified Data
+
+Uncertified, unavailable, or unresolved fields emit `NA`, fail closed where necessary, and must not be silently imputed into formal decisions unless an approved rule permits it.
+
+## Run One Data Meaningfulness Classes
+
+Job 0 classifies Run One data as `MUST_READ`, `STRONG_EVIDENCE`, `DIAGNOSTIC_REFERENCE`, `WORKING_SCRATCH`, `DOWNLOAD_EXCHANGE`, `ARCHIVE_OR_SUPERSEDED`, or `UNKNOWN_PROVENANCE`.
+
+Formal input status is `YES`, `NO`, `DIAGNOSTIC_ONLY`, `PENDING_PROVENANCE`, or `PENDING_PIT_CHECK`.
+
+Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ONLY`, `EXCLUDE`, or `NEEDS_AUDIT`.
+
+`COPY_AS_SOURCE` means approved for formal source use and does not require physical duplication. Prefer path reference, hash, and manifest. Physical copy only when isolation, portability, or immutability requires it.
+
+## Initial File Classification
+
+| File | Role | Provenance | Authority status | Destination | Status | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `DATA/Initials/Initial_Files/yearly_2017.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2017.csv` |
+| `DATA/Initials/Initial_Files/yearly_2018.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2018.csv` |
+| `DATA/Initials/Initial_Files/yearly_2019.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2019.csv` |
+| `DATA/Initials/Initial_Files/yearly_2020.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2020.csv` |
+| `DATA/Initials/Initial_Files/yearly_2021.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2021.csv` |
+| `DATA/Initials/Initial_Files/yearly_2022.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2022.csv` |
+| `DATA/Initials/Initial_Files/yearly_2023.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2023.csv` |
+| `DATA/Initials/Initial_Files/yearly_2024.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2024.csv` |
+| `DATA/Initials/Initial_Files/yearly_2025.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2025.csv` |
+| `DATA/Initials/Initial_Files/飆股.zip` | Run One evidence/workspace pack | user-supplied bootstrap input | evidence only, not authority | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` for targeted Job 0 recovery | large pack, 6560 zip entries, includes prior workspace/log structure |
+
+## Job 1 Materialized Source Evidence
+
+The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` is planning metadata, not materialized evidence. It cannot change a PIT status or satisfy a current Monster50 prerequisite.
+
+| ID | Role | Local path | Period | PIT status | Known limitations |
+| --- | --- | --- | --- | --- | --- |
+| `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | Coverage audit retains a fail-closed residual; no static backfill permitted. |
+| `M50-D35-CONTROLLED-COPY` | controlled historical exclusion-rule evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | historical | `DIAGNOSTIC_ONLY` | Outcome-tainted discovery; not a live inference input. |
+| `TW-G-GPT-HANDOFF-20260910` | consumed GPT handoff Run One reference/evidence package | `HISTORY/ingress/tw_g_gpt_handoff_20260910/` | historical contracts and PIT input panels | `REFERENCE_ONLY` | Preserves Run One source path, SHA256, authority label, and PIT note in `EVIDENCE_MANIFEST.md`; it is not new Run Two canonical model truth or a materialized daily TW-G state ledger. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | deterministic Job 1 TW-G source/coverage/state foundation | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `TW_G_FROZEN_FOR_JOB1_RESEARCH` | Twenty-three sensors are PIT-certified materialized. The remaining 46 concepts are contractually closed as 33 originals and 13 explicit `REPLACEMENT_V1` definitions; without an exact certified source panel they remain date-level NA, never zero or favorable-state imputation. |
+| `M50-CA-ACCOUNTING-CLOSURE-20260910` | targeted Monster50 corporate-action economic-accounting closure | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` | 2017-2025 affected paths | `PIT_PROXY_RESEARCH_ONLY` | Official TWT49U snapshots preserve event date/pre-close/reference-price, but all 111 affected events lack required entitlement terms and are fail-closed; no event is a formal adjusted-price certification. |
+
+| ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `M50-INDUSTRY-SEED-TWSE-20170103` | official historical broad-industry seed | `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | as-of `2017-01-03` | dated seed snapshot | raw JSON payloads, normalized membership CSV, reconciliation JSON, source manifest JSON | not certified for historical decision-time use; do not feed formal scanner | historical endpoint may be revised and has no complete event/listing/delisting chain | `PIT_AMBER` | one date only; current rebuilt D31/D36 requires a certified interval chain. D20 Type1/multiplier lineage is legacy-only. |
+| `M50-0050-TWSE-202501` | official 0050 monthly OHLCV route probe | `DATA/raw/monster50_pit/TWSE/0050/2025-01/` | `2025-01` only | monthly historical response | raw JSON and local source manifest | retrieval from a historical endpoint is not original decision-time availability | full history, raw/adjusted price reconciliation, and corporate-action event ledger are absent | `PIT_AMBER` | 15 rows only; do not feed a formal scanner, benchmark result, or price-derived feature pipeline. |
+| `M50-LEGACY-OHLCV-2017-2025` | recovered nested Run One annual OHLCV packages | read-only `飆股/HISTORY/legacy_sources/` | 2017-2025 | daily | `date,code,name,volume,open,high,low,close` | research proxy only; original availability unknown | vendor, revisions, and corporate-action treatment are absent | `PIT_PROXY_RESEARCH_ONLY` | official 2017-01-03 anchor has 951 exact common rows; usable only with corporate-action quarantine for research validation, never formal certification. |
+| `M50-MARKET-TWSE-20170103` | official listed-market day response | `DATA/raw/monster50_pit/TWSE/market/2017-01-03/` | `2017-01-03` | daily | raw response plus normalized OHLCV | historical endpoint retrieval does not prove original availability | raw/adjusted reconciliation absent | `PIT_AMBER` | 982 rows; source bytes/hash are recorded. Do not use for formal scanner or full-period validation. |
+| `TWSE-TWT49U-EXRIGHT-2017-2025` | official ex-right/ex-dividend reference-price events | ignored `DATA/raw/monster50_pit/TWSE/ex_right/<year>/` | 2017-2025 | event | raw response plus normalized event rows | event-date close then next session; historical retrieval does not prove original availability | source revision/vintage risk remains | `PIT_PROXY_RESEARCH_ONLY` | 9,002 events; only use to quarantine the event date and next 60 trading sessions in raw-price research replay, never as formal adjusted-price certification. |

@@ -1,7 +1,14 @@
-# Tools
+# Local Tools
 
-Operational verification only. Tools do not own project truth.
+This folder contains repository/local operational tooling only. Model and research runners live with their branch modules under `CODE/monster50/` and `CODE/rapid20/`.
 
-- `governance_audit.py`: deterministic semantic/structure checks for the governance invariants that can be machine-verified.
+## Operations
 
-Runtime/watchers, ACK/finalizer choreography, dispatch payload byte limits, and duplicate state writers are retired. Machine evidence stays in tool/test output; surface only concise summaries to the LLM unless a failure needs detail.
+- `do_job_preflight.ps1` validates the independent `gpt-dispatch` transaction, its exact main base, feasibility binding, and allowed transaction paths.
+- `repository_ownership_audit.py` inventories governed folders and fails on wrong-location artifacts or non-empty Download ingress.
+
+## Dispatch execution
+
+`origin/gpt-dispatch` solely owns control files, feasibility, `DATA/Download/**`, and `TEMPORARY/**`. The executor reads them through Git objects into ignored runtime copies; it never checks out or merges that branch. `tools/.runtime/codex/` remains an ignored runtime-copy location only.
+
+These tools do not own project mission, model truth, data truth, or strategy results.

@@ -1,12 +1,10 @@
 ---
 name: research
-description: Diagnose or test a scoped Run Two research hypothesis without canonical promotion.
+description: Use for a scoped Run Two diagnosis, attribution, or candidate hypothesis; not for PIT ingestion, optimization, release, or canonical promotion.
 ---
 
 # Research
 
-This skill owns HOW only. Read the active task and exact research contracts first. Define the problem, evidence, interaction hypothesis where relevant, frozen modules, PIT limits, and deliverable. Diagnose before proposing changes; keep unassigned modules frozen.
+Start with a Problem Brief: problem, evidence, primary/secondary/interaction attribution, frozen modules, allowed scope, PIT limits, deliverable, and user decision. A candidate is evidence only, stored under the owning `RESULTS/` or `DATA/derived/` path, and may not become canonical.
 
-Current/recovery-relevant evidence goes to the owning `RESULTS/ACTIVE/` or `DATA/derived/` path. Superseded material leaves the active retrieval surface according to `CENTRAL/WORKSPACE_POLICY.md`.
-
-A research result is evidence, not authority. Hand a validated candidate to the next applicable skill/gate rather than silently promoting it.
+Research is confined to its assigned Job and never uses 2026 outcomes before Job 5. Diagnose before proposing a change; keep unassigned modules frozen; record caveats and interactions. Hand off a validated hypothesis to `SKILLS/optimize/SKILL.md`, not directly to release.

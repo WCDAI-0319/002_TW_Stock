@@ -1,15 +1,21 @@
 ---
 name: backup
-description: Preserve irreplaceable non-Git material before a destructive transformation.
+description: Use when Run Two work affects governance files, workflow rules, authority maps, repository structure, file/folder architecture, or other policy-owned project shape.
 ---
 
-# Backup
+# Backup Skill
 
-This skill owns HOW to preserve irreplaceable untracked/raw/binary material. Whether backup is needed is owned by `CENTRAL/WORKSPACE_POLICY.md`.
+Use this skill before the first mutation in a task that changes governance, workflow, authority ownership, repository structure, file/folder architecture, or policy-owned project shape.
 
-1. Confirm the target cannot be reconstructed from Git history or source provenance.
-2. Copy only the irreplaceable material to non-active archival storage.
-3. Record source path, destination, reason, and hash/provenance.
-4. Verify the copy before destructive work.
+Do not trigger this skill for ordinary strategy research, ordinary candidate/model content edits, normal DATA/RESULTS generation, ordinary CODE/tests edits, or routine mission work unless those changes also touch governance, workflow, or structure.
 
-Do not duplicate ordinary tracked text/config/code; use Git history for rollback. Do not create a second current-state or authority document.
+## Procedure
+
+1. Create one timestamped folder under `HISTORY/backup/`.
+2. Copy every pre-change file in scope into that folder, preserving relative paths where practical.
+3. Record a manifest with source path, backup path, action, and pre-change hash or provenance note.
+4. Record purpose, scope, rollback note, and post-change verification status.
+5. Maintain `HISTORY/backup/BACKUP_HISTORY.md` as a thin index when backups become recurring.
+6. After changes, scan for architecture conflicts, stale pointers, duplicate authority, dead references, and backup coverage gaps.
+
+`CENTRAL/WORKSPACE_POLICY.md` owns when backup is required. This skill owns the default procedure.

@@ -1,91 +1,155 @@
 # Workspace Policy
 
-This file owns governance mechanics only: routing, Git, audit, backup, runtime, checkpoint, terminal publication, and context-retrieval behavior. Research formulas and current execution facts belong elsewhere.
+## Read Minimization
 
-## 1. Artifact ownership registry
+Use the normal recovery read order in `README.md`, then read only current-task referenced artifacts.
 
-| Artifact | Type | Canonical owner | Active location | Lifecycle | Writer policy |
-| --- | --- | --- | --- | --- | --- |
-| current execution truth | mutable state | `CENTRAL/CURRENT_STATUS.md` | `CENTRAL/` | overwrite on material state change | one coordinator/writer for the active task |
-| research contract | normative research | `CENTRAL/SPEC.md` + canonical `MODEL/` contract | `CENTRAL/`, `MODEL/` | frozen/versioned | explicit authorized research change only |
-| research sequence/gates | normative sequence | `CENTRAL/ROADMAP.md` | `CENTRAL/` | stable; change only when roadmap changes | coordinator with user gate where required |
-| governance mechanics | normative governance | `CENTRAL/WORKSPACE_POLICY.md` | `CENTRAL/` | stable/versioned by Git | governance maintainer |
-| recovery navigation | pointer aid | `README.md`, `HANDOFF.md` | root | thin; pointer changes only | governance maintainer; no mutable facts |
-| agent procedure routing | operating interface | `AGENTS.md` | root | thin | governance maintainer; no mutable facts |
-| data role/PIT semantics | stable data registry | `DATA/DATA_CATALOG.md` | `DATA/` | append/revise stable definitions | data work only |
-| source identity/provenance | stable source registry | `DATA/SOURCE_MANIFEST.md` | `DATA/` | append/revise provenance | data work only |
-| procedure | HOW-only skill | each `SKILLS/*/SKILL.md` | `SKILLS/` | procedural | skill maintainer; references global policy |
-| active research evidence | task/result evidence | producing task | `RESULTS/ACTIVE/` | retained while current/recovery-relevant | producing task; never authority over contracts/state |
-| superseded/historical evidence | archive | Git history or `HISTORY/` | `HISTORY/` | immutable/read-only | append/archive only |
-| code/test/tool implementation | executable | owning module/tool | `CODE/`, `tests/`, `tools/` | normal Git lifecycle | task owner within scope |
-| dispatch receipt | control-plane state | `gpt-dispatch:CONTROL_STATE.md` | `gpt-dispatch` only | replace per terminal/control transition | control-plane writer only; pointer to main truth |
-| runtime/cache | ephemeral | none | local ignored/temp storage only | disposable | never authority, never required for recovery |
+Do not routinely read `DATA/Initials/`, archived bootstrap files, original `Initial_Files/`, `CENTRAL/OPEN_PROBLEMS.md`, or `HISTORY/`.
 
-A mutable fact has one canonical owner only. References may name the owner/path but must not copy changing values such as active blocker, authorization, next gate, current counts, or terminal research state.
+Run One evidence access should use metadata/path/hash first, targeted semantic read second. Whole-repo semantic reread is prohibited absent a concrete blocker.
 
-## 2. Branch and routing model
+## Token-Efficient Authority Flow
 
-- `main` is the only canonical branch for project/research/governance/data/code truth.
-- `gpt-dispatch` is a narrow control plane. Its tracked tree is only `CONTROL_STATE.md`; it must not mirror main, carry research files, payload copies, mutable blockers, or model/data truth.
-- A control receipt points to the published main commit/status. It is not a second authority.
-- Governance/maintenance tasks use descriptive IDs, not research Job numbers.
+- Store a fact once in its owner: contracts in `MODEL/` or `SPEC/`, machine evidence in a table or manifest, conclusions in one primary result, current gates in `CENTRAL/CURRENT_STATUS.md`, structural sequence in `ROADMAP.md`, non-mainline work in `CENTRAL/OPEN_PROBLEMS.md`, and session pointers only in `HANDOFF.md`.
+- Handoffs contain authority pointers, the exact delta, boundaries, and acceptance criteria. They do not repeat frozen tables, formulas, or broad history unless the handoff is the authorized full replacement of that target.
+- Normal recovery is incremental: inspect recent commits, the prior executor relative to `HEAD`, its diff, and only evidence needed for the active gate. Full bootstrap recovery is for a new workspace, reset state, or insufficient authority chain.
+- The dispatch pair contains only active task, state, scope, acceptance token, and needed authority paths. Preflight limits `CODEX_INPUT.md` to 2500 bytes, `CODEX_JOB_STATE.md` to 1200 bytes, and one declared ingress handoff to 5000 bytes; an oversized handoff needs an exact non-empty `payload_exception_reason:` line.
+- Consume frozen authority by verified path and hash; do not copy it into a handoff or re-search/reinterpret it. Record only what reproduces the decision.
+- Each task has one primary human-readable result and, when applicable, one machine-readable table or manifest. Diagnostics reference them rather than duplicating their facts.
+- Verification and backup are scoped to changed ownership and acceptance criteria. Preserve affected originals and manifests, not broad duplicate snapshots of unrelated authority.
 
-## 3. Progressive disclosure and token economy
+## Skill-First Dispatch Contract
 
-Default recovery is `README -> CURRENT_STATUS -> ACTIVE_TASK -> exact pointers`.
+- Skill owns HOW; dispatch owns WHAT. When an applicable skill exists, a dispatch references it rather than repeating its SOP.
+- Normal dispatch fields are `task_id`, `use_skills`, `authority`, `target`, `delta`, `boundaries`, and `completion`. `use_skills` is an ordered comma-separated list of repository-relative `SKILL.md` paths; an exception needs `skill_exception` and a reason.
+- Preflight stops when a declared skill path is absent. Omitted SOP text never makes a declared skill optional.
 
-Prefer pointer-first and section-first reads. Read whole files only when a referenced section is insufficient. Whole-repo scans are exceptions for governance audits, unresolved reference repair, or explicit user requests.
+## Temporary Research-Artifacts Lane
 
-Machine-verifiable evidence is checked by programs/tests. The LLM consumes the concise pass/fail summary plus only decision-relevant failures; raw listings and full machine evidence are not copied into prompts by default.
+- `gpt-dispatch/TEMPORARY/` is the sole non-canonical GPT artifact lane, distinct from `gpt-dispatch/DATA/Download/`. Canonical governance, model, code, data, and results remain forbidden to GPT.
+- Its `TEMPORARY/MANIFEST.csv` owns `task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status`; status is `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
+- A Temporary Sweep is required only before canonical promotion, formal phase/job closure, or approved cleanup execution.
+- Cleanup planning may precede sweep closure, but moving, archiving, deleting, or slimming requires the existing explicit user approval gate. Cleanup never deletes a temporary artifact without a manifest disposition and mapping, and never deletes unique evidence.
 
-There are no small byte-count limits for dispatch/recovery documents. Efficiency comes from single ownership, narrow pointers, archival separation, and progressive disclosure.
+## Folder Ownership
 
-## 4. Authorization and feasibility
+- `CENTRAL/` is limited to active authority and concise current recovery aids; `gpt-dispatch` solely owns active control files. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.
+- `tools/` is limited to repository/local operational tooling. Model and research runners belong with their branch implementation under `CODE/`.
+- `CODE/` owns model/research implementation and branch-local runners.
+- `RESULTS/` owns reports and completed audit evidence, not active governance authority.
+- `HISTORY/` owns archived decisions, logs, superseded evidence, consumed ingress, and backups.
+- Main has no `DATA/Download/` or `TEMPORARY/` lane. `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
 
-Before a task mutates the repository, confirm that the requested change is feasible with available permissions/tools and does not cross a protected research gate.
+Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
 
-Authorization is semantic and scope-based. Do not bind a task to an exact source SHA that becomes stale because the task itself publishes progress. SHA checks are only concurrency guards immediately before publishing.
+## Bootstrap Gate
 
-A dirty local worktree is not by itself a semantic blocker. Protect unrelated user changes, operate in isolated scope where possible, and block only when safe attribution/merge is impossible.
+Normal mainline work may begin only after bootstrap reaches the user approval gate.
 
-Normal progress and durable checkpoints within one authorized task do not require repeated re-arm. New scope, a protected user gate, or a terminal USER_DECISION may require fresh authorization.
+Bootstrap must complete governance skeleton, Mission migration, Initial Files classification, `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, final governance/rule audit where applicable, bootstrap archival under `DATA/Initials/`, Git exclusion for `DATA/Initials/`, GitHub repository identity verification, and Genesis Backup.
 
-## 5. Check, checkpoint, terminal
+## Default Local Tool Architecture
 
-- `check`: verify an invariant/test/gate. PASS means continue automatically.
-- `checkpoint`: durable recovery point only when losing the state would be costly or the task is about to cross a meaningful boundary. A routine stage is not a checkpoint.
-- terminal states are only `COMPLETE`, `BLOCKED`, `ERROR`, `USER_DECISION`.
+- `gpt-dispatch` owns `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, feasibility artifacts, `DATA/Download/**`, and `TEMPORARY/**`; main never merges those transactions.
+- `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
+- A READY transaction requires `feasibility_status: FEASIBLE` and a dispatch-branch `feasibility_ref` whose machine header is `status: FEASIBLE`; unknown or blocked feasibility forbids READY and cannot be deferred to executor Phase 0.
+- `do job` is the sole normal execution path. It pulls with `--ff-only`, runs `tools/do_job_preflight.ps1`, and continues an eligible READY transaction through terminal `COMPLETE` or evidence-backed `BLOCKED`; ordinary remaining work is never a terminal state.
+- Git history and backups are provenance, not current dispatch authority.
+- ChatGPT/PGT dispatches and orchestrates; Codex/local executor performs repository implementation work.
+- does not own project mission, model truth, data truth, or current strategy results
+- must not mutate Run One evidence
+- must preserve Job 0-5 gates and 2026 holdout discipline
 
-A terminal state must be published in durable remote truth before execution stops. Publish/update `main` first; then publish the control receipt on `gpt-dispatch`; then remote-verify both refs. Never display a terminal state while GitHub still exposes an earlier READY/current state.
+Runtime copies under `tools/.runtime/codex/` are generated local artifacts and must not be Git-tracked; this path does not imply a watcher service.
 
-No ACK/finalizer/watcher choreography is required. A successful ordinary check is not a stop and does not require a second command.
+## Run One Boundaries
 
-## 6. Backup and rollback
+Run One repository:
 
-Tracked text/config/code rollback uses Git history by default. Do not create duplicate physical backups for ordinary tracked files.
+`https://github.com/WCDAI-0319/001_stock-strategy`
 
-Physical backup is reserved for irreplaceable untracked/raw/binary material that will be destructively transformed and cannot be reconstructed from Git/source provenance. Such backup belongs outside active retrieval and must have a minimal provenance note.
+Run One is evidence, research history, failure memory, regression reference, source/PIT/data-gap record, and source of validated contracts/reusable code/tests/skills where independently verified.
 
-Historical duplicate tracked backups are not active authority and need not be carried forward in the current tree; prior Git commits preserve them.
+Run One is not writable workspace, automatic Run Two architecture authority, or automatic formal-performance truth.
 
-## 7. RESULTS and HISTORY
+Formal local roots:
 
-`RESULTS/ACTIVE/` contains only current or recovery-relevant research evidence. It is not a permanent audit log.
+- `RUN_ONE_EVIDENCE_ROOT = 飆股`
+- `RUN_ONE_EVIDENCE_ROOT` access: READ ONLY
+- `RUN_TWO_ROOT = TW_Stock`
+- `RUN_TWO_ROOT` access: WRITE ALLOWED
 
-When evidence becomes superseded and still has provenance value, move it out of the active retrieval surface to `HISTORY/`. If Git history already preserves a tracked governance/config artifact and no independent evidentiary value exists, deletion is preferred over another archive copy.
+Do not mutate Run One.
 
-`HISTORY/` is never loaded by default and never overrides active authority.
+## Data Download Ingress
 
-## 8. Audit semantics
+`gpt-dispatch/DATA/Download/` is the sole temporary GPT -> Codex ingress. Files are consumed from remote Git objects/runtime copies and must be archived/canonicalized without a main-side transient lane.
 
-Governance audit must check semantics, not only filenames/byte size. At minimum verify canonical-owner uniqueness, no duplicate mutable state, no retired-path references in the active surface, RESULTS/HISTORY separation, skill/routing consistency, CURRENT_STATUS pointer correctness, and protected research gates.
+Every Job must run this ingress preflight before substantive work:
 
-Use `python tools/governance_audit.py` for the machine-verifiable subset. Report only its summary unless a failure needs repair.
+1. Scan the declared remote ingress through Git objects/runtime copies.
+2. Determine each file's canonical destination from the active Job and repository contracts.
+3. Validate the file sufficiently for ingestion, then move/materialize it into the correct canonical location and preserve required provenance/hash/source metadata.
+4. Repair every active reference so no code, spec, manifest, audit, or output depends on a `DATA/Download/...` path.
+5. Delete the consumed ingress copy on `gpt-dispatch` through terminal ACK.
+6. Verify main has no `DATA/Download/` files and the dispatch ingress is removed at terminal ACK.
 
-## 9. Git publication
+This ordering is a hard gate: do not perform the main Job first and clean Download afterward. It prevents ghost references to transient ingress paths.
 
-Before publish: run relevant tests, full repository tests when feasible, `python tools/governance_audit.py`, and `git diff --check`.
+Before any checkpoint/push, verify main has no `DATA/Download/` files. A terminal ACK removes the dispatch ingress.
 
-After publish: verify the remote `main` SHA. For terminal publication, update `gpt-dispatch:CONTROL_STATE.md` to point to that SHA, then verify the remote gpt-dispatch SHA/tree.
+Do not use ingress as canonical storage. Inputs must be consumed, canonicalized, and removed at terminal ACK.
 
-Do not treat a successful local check as durable truth until the required remote publication is complete.
+## Research Autonomy
+
+Strategy-content research is autonomous within constraints. Agents may propose hypotheses, formulas, module challengers, interaction tests, and repair strategies.
+
+Agents may not bypass PIT/source constraints, anti-overfit rules, validation gates, user approval, traceability, path/write boundaries, or 2026 holdout.
+
+## Coordinator Authority
+
+Coordinator may review outputs, check gates, detect conflicts, recommend GO/STOP, recommend candidates, and prepare next-job packages.
+
+Coordinator may not substitute for user approval, self-authorize job transitions, treat recommendations as consent, or choose final on the user's behalf.
+
+## Champion / Challenger Standard
+
+Validated/reproducible strong priors are mandatory incumbents/champions and must be included in comparison. They are not automatically frozen authority.
+
+Challenge only with concrete failure, PIT/source defect, materially different credible hypothesis, or meaningful chance to improve return, robustness, density, or execution.
+
+Replacement requires `CLEAR_ROBUST_WIN`: relevant Stage C validation passes; improvement is not one exceptional year or a few trades; primary KPI improves broadly across years/regimes or shows comparable structural advantage; no material worsening of downside, execution, concentration, parameter stability, PIT, or source; trade-offs are explicit.
+
+## Interaction Analysis
+
+When modules interact, use attribution, ablation, staged factorial, sequential conditional optimization, and frozen-module comparisons.
+
+Important interactions include Select x Entry, Select x G, Entry x G, Profit x Exit, Exit x G, Crash x Recovery, Crash x G, Market Safety x Allocation, Crash x Sizing, Allocation x capital utilization, and Profit x holding period.
+
+## Execution And Liquidity
+
+No fixed stock-selection liquidity threshold exists by default.
+
+Use execution-feasibility constraints such as ADV/turnover fraction, slippage, price limits, suspension, and fill feasibility.
+
+Routine daily smart-order actions should be `<=5` preferred; if Top5 materially harms performance, test 6-10. Routine maximum is `<=10/day`. Mandatory risk-reduction/exit orders are exempt.
+
+Daily Action Plan should include ticker, action, buy/sell/hold/cancel, trigger, limit/execution constraint, size, priority, validity, cancel condition, reason, market state, crash/risk state, and model version.
+
+## Git Discipline
+
+- Confirm repository identity before connecting or pushing to a remote.
+- Do not push merely because remote connectivity succeeds.
+- Do not mix unrelated work into a checkpoint.
+
+## Backup
+
+Backup owns only scoped snapshot, manifest, rollback note, and backup index. Governance, workflow, authority-map, repository-structure, or file/folder architecture changes require a backup before mutation after bootstrap is complete.
+
+Genesis Backup is required after bootstrap audits and GitHub verification.
+
+## Audits
+
+Rule Audit owns governance/workflow/authority conflict resolution; Workspace Hygiene owns checkpoint/workspace hygiene; `repository_ownership_audit.py` is a deterministic subcheck. Bootstrap requires `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, and final governance/rule audit where applicable.
+
+Unresolved governance conflicts must be visible in `CENTRAL/CURRENT_STATUS.md` or the relevant audit record.

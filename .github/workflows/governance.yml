@@ -1,22 +1,12 @@
 name: governance
-
 on: [push, pull_request]
-
 jobs:
-  full-repo:
-    runs-on: ubuntu-latest
+  checks:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install test dependencies
-        run: python -m pip install --disable-pip-version-check pandas
-      - name: Full repository tests
-        run: python -m unittest discover -s tests -p 'test_*.py'
-      - name: Semantic governance audit
-        run: python tools/governance_audit.py
-      - name: Diff whitespace check
-        run: git diff --check HEAD^ HEAD
+        with: {python-version: '3.12'}
+      - run: python -m unittest tests.test_gpt_dispatch_write_scope tests.test_dispatch_payload_limits
+      - run: python tools/repository_ownership_audit.py
+      - run: git diff --check

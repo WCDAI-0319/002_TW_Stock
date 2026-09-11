@@ -1,10 +1,7 @@
-# Latest Model Pointer
+# Latest Model
 
-This file is pointer-only and owns no model values or mutable execution status.
+Status: `NO_FROZEN_MODEL__JOB_1_TUNING_READY_FOR_USER_DECISION`
 
-- Cross-module canonical contracts: `MODEL/MODULE_CONTRACTS.md`
-- Frozen Run One/Run Two research boundary: `CENTRAL/SPEC.md`
-- Current execution/research gate: `CENTRAL/CURRENT_STATUS.md`
-- Module-specific authority: follow the exact canonical paths referenced by `MODEL/MODULE_CONTRACTS.md`
+No Run Two model version is frozen. Monster50's `M50-R2-D31STYLE-V1` is the primary research candidate after the corrected 3,073-trade 2018-2025 one-active-position-per-code proxy replay. `RET60_Q20` and `RET60_Q40` are tuning finalists, not versions or promotions. Rapid20's `R20-R2-D32STYLE-PRIOR-YEAR-PROXY-V1` plus `D46-MAX-T40-20BD` remains the independent challenger. Neither lane is formal because its source/PIT chain remains proxy-only. The current conclusion is `RESULTS/JOB_1_TUNING_CONCLUSION_PACKAGE_20260910.md`.
 
-Historical candidate/result narratives live in `HISTORY/results/` or Git history; they do not become model authority by appearing in a result file.
+Current module contracts are owned by `MODEL/MODULE_CONTRACTS.md`.

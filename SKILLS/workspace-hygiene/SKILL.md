@@ -1,12 +1,43 @@
 ---
 name: workspace-hygiene
-description: Inspect repository hygiene without changing research truth.
+description: Use for Run Two workspace audits of git status, untracked files, ignored cache/temp files, oversized artifacts, folder-role drift, backup manifests, and checkpoint readiness. Do not use to move files, cleanup, tune strategy rules, or release models.
 ---
 
-# Workspace Hygiene
+# Workspace Hygiene Skill
 
-This skill owns HOW to inspect hygiene. Folder roles and lifecycle rules are in `CENTRAL/WORKSPACE_POLICY.md`.
+Use this skill to inspect the Run Two repo without changing research state.
 
-Check targeted scope for generated cache/temp residue, wrong-location artifacts, stale active references, unexpectedly large tracked outputs, and superseded material left in active retrieval. Prefer exact paths and Git metadata over full-content reads.
+## Scope
 
-Return only `OK`, `WARN`, or `ACTIONABLE` with exact paths. Do not move/delete evidence, tune models, promote releases, mutate Run One, or publish terminal state.
+Workspace hygiene is an audit, not cleanup.
+
+It may report:
+
+- Git status and untracked files.
+- Ignored cache/temp files.
+- Oversized generated artifacts.
+- Folder-role drift against `README.md` and `CENTRAL/WORKSPACE_POLICY.md`.
+- Empty placeholder folders or scaffolds without a stated policy reason.
+- Missing backup manifests for governance/structure changes.
+- Stale `HANDOFF.md` checkpoint state.
+- Unexpected files in retired or wrong-role locations.
+
+It must not:
+
+- Move files.
+- Delete research evidence.
+- Modify model rules.
+- Tune strategy parameters.
+- Promote releases.
+- Mutate Run One.
+- Push to remote.
+
+## Output
+
+Report:
+
+- `OK`: clean or expected.
+- `WARN`: needs user or later cleanup decision.
+- `ACTIONABLE`: specific cleanup/policy fix recommended.
+
+If cleanup is needed, hand off to a later approved cleanup task.
