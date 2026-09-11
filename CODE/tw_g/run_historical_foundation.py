@@ -25,9 +25,15 @@ from CODE.tw_g.sources import (
     parse_nasdaq_history,
     parse_dgbas_cpi_ods,
     parse_dgbas_manpower_ods,
+    parse_dgbas_earnings_html,
+    parse_mof_exports_ods,
+    parse_twse_margin,
     parse_twse_monthly_market,
     parse_twse_taiex_ohlc,
     build_taiex_p1_risks,
+    build_cross_asset_disorder_risks,
+    build_us2y_minus_fed_target_risks,
+    build_payroll_wage_risks,
 )
 
 
@@ -98,6 +104,137 @@ def _paths_hash(paths: list[Path]) -> str:
     return digest.hexdigest()
 
 
+def load_twse_margin_cache(cache_root: Path, decision_dates: list[str]) -> pd.DataFrame:
+    """Load only schema-valid official MI_MARGN cache objects in observation-date order."""
+    paths = sorted(
+        path
+        for path in cache_root.glob("*.json")
+        if re.fullmatch(r"\d{8}", path.stem)
+    )
+    frames = [
+        parse_twse_margin(
+            path.read_bytes(),
+            f"{path.stem[:4]}-{path.stem[4:6]}-{path.stem[6:8]}",
+            decision_dates,
+        )
+        for path in paths
+    ]
+    if not frames:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    result = pd.concat(frames, ignore_index=True)
+    if result["observation_date"].duplicated().any():
+        raise ValueError("TWSE MI_MARGN cache has duplicate observation dates")
+    return result.sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+
+
+def load_mof_exports_cache(
+    attachment_root: Path, release_pages_root: Path, decision_dates: list[str]
+) -> pd.DataFrame:
+    """Load original MOF Table 1 objects with their release-page PIT timing."""
+    frames: list[pd.DataFrame] = []
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    if not normalized_dates:
+        return pd.DataFrame()
+    for attachment_path in sorted(attachment_root.glob("*.ods")):
+        metadata_path = attachment_path.with_suffix(".ods.metadata.json")
+        if not metadata_path.is_file():
+            raise FileNotFoundError(metadata_path)
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8-sig"))
+        if metadata.get("response_sha256") != sha256_file(attachment_path):
+            raise ValueError(f"MOF Table 1 attachment hash mismatch: {attachment_path.name}")
+        release_page = release_pages_root / str(metadata.get("release_page", ""))
+        if not release_page.is_file():
+            raise FileNotFoundError(release_page)
+        page_text = release_page.read_text(encoding="utf-8", errors="strict")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", page_text, re.IGNORECASE | re.DOTALL)
+        release_match = re.search(r"Release date.{0,20}?(20\d{2}-\d{2}-\d{2})", page_text, re.IGNORECASE | re.DOTALL)
+        if title_match is None or release_match is None:
+            raise ValueError(f"MOF Table 1 release metadata is missing for {release_page.name}")
+        period_match = re.search(
+            r"\b([A-Za-z]{3,9})\.?\s+(20\d{2})\b", title_match.group(1), re.IGNORECASE
+        )
+        if period_match is None:
+            raise ValueError(f"MOF Table 1 release title lacks a month/year for {release_page.name}")
+        month_name, year = period_match.groups()
+        observation_date = datetime.strptime(f"{month_name[:3]} {year}", "%b %Y").strftime("%Y-%m-01")
+        if not (normalized_dates[0] <= observation_date <= normalized_dates[-1]):
+            continue
+        frames.append(
+            parse_mof_exports_ods(
+                attachment_path.read_bytes(), observation_date, release_match.group(1), decision_dates
+            )
+        )
+    if not frames:
+        return pd.DataFrame(
+            columns=["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+        )
+    result = pd.concat(frames, ignore_index=True)
+    if result["observation_date"].duplicated().any():
+        raise ValueError("MOF Table 1 cache has duplicate release-month observations")
+    return result.sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+
+
+def load_dgbas_earnings_cache(
+    attachment_root: Path, release_pages_root: Path, decision_dates: list[str]
+) -> pd.DataFrame:
+    """Load the stable 2017-2023 DGBAS payroll/wage release representation.
+
+    The 2024 release redesign changes both the published population and the
+    headline fields.  It is deliberately excluded until a versioned contract
+    defines how to bridge that discontinuity; no later field is backfilled.
+    """
+    frames: list[pd.DataFrame] = []
+    for metadata_path in sorted(attachment_root.glob("*.pdf.metadata.json")):
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8-sig"))
+        attachment_path = Path(str(metadata_path).removesuffix(".metadata.json"))
+        if not attachment_path.is_file() or metadata.get("response_sha256") != sha256_file(attachment_path):
+            raise ValueError(f"DGBAS earnings attachment hash mismatch: {metadata_path.name}")
+        page_id = str(metadata.get("page_id", ""))
+        page_path = release_pages_root / f"{page_id}.html"
+        if not page_path.is_file():
+            raise FileNotFoundError(page_path)
+        title = str(metadata.get("title", ""))
+        period_match = re.search(r"\b([A-Za-z]{3,9})\s+(20\d{2})\b", title)
+        if period_match is None:
+            raise ValueError(f"DGBAS earnings title lacks a month/year: {metadata_path.name}")
+        month_name, year = period_match.groups()
+        if int(year) > 2023:
+            continue
+        page_text = page_path.read_text(encoding="utf-8", errors="strict")
+        release_match = re.search(r"PostDate[^0-9]*(20\d{2}-\d{2}-\d{2})", page_text)
+        if release_match is None:
+            raise ValueError(f"DGBAS earnings page lacks PostDate: {page_path.name}")
+        observation_date = datetime.strptime(f"{month_name[:3]} {year}", "%b %Y").strftime("%Y-%m-01")
+        try:
+            frames.append(
+                parse_dgbas_earnings_html(
+                    page_text.encode("utf-8"), observation_date, release_match.group(1), decision_dates
+                )
+            )
+        except ValueError as exc:
+            if "lacks canonical payroll-employment or regular-earnings fields" not in str(exc):
+                raise ValueError(f"DGBAS earnings parser rejected {page_path.name}: {exc}") from exc
+    if not frames:
+        return pd.DataFrame(
+            columns=["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+        )
+    result = pd.concat(frames, ignore_index=True)
+    if result.duplicated(["sensor_id", "observation_date"]).any():
+        raise ValueError("DGBAS earnings cache has duplicate monthly component observations")
+    return result.sort_values(["sensor_id", "observation_date"], kind="mergesort").reset_index(drop=True)
+
+
 def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determinism: bool = True) -> dict[str, object]:
     evidence_root = repo_root / "DATA" / "evidence" / "tw_g_gpt_handoff_20260910" / "run_one"
     fred_path = evidence_root / "DATA" / "derived" / "DATA_PIT_CERTIFICATION_FINAL" / "fred_daily_l1_panel.csv"
@@ -134,6 +271,10 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     dgbas_pages_root = acquisition_parent / "dgbas_release_pages"
     dgbas_cpi_root = acquisition_parent / "dgbas_release_attachments" / "cpi"
     dgbas_manpower_root = acquisition_parent / "dgbas_release_attachments" / "manpower"
+    dgbas_earnings_root = acquisition_parent / "dgbas_release_attachments" / "earnings"
+    margin_root = acquisition_parent / "twse_margin_json"
+    mof_exports_root = acquisition_parent / "mof_export_orders_table1"
+    mof_release_pages_root = acquisition_parent / "mof_export_orders"
     correction_paths = {
         "cboe_vix3m.csv": correction_root / "cboe_vix3m.csv",
         "cbc_discount_current.html": correction_root / "cbc_discount_current.html",
@@ -148,6 +289,29 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         raise ValueError(f"TAIEX OHLC acquisition expected 108 monthly files, got {len(taiex_paths)}")
     if not dfedtaru_path.is_file():
         raise FileNotFoundError(dfedtaru_path)
+    if not margin_root.is_dir():
+        raise FileNotFoundError(margin_root)
+    if not mof_exports_root.is_dir() or not mof_release_pages_root.is_dir():
+        raise FileNotFoundError("MOF Table 1 cache roots are missing")
+    margin_paths = sorted(
+        path
+        for path in margin_root.glob("*.json")
+        if re.fullmatch(r"\d{8}", path.stem)
+    )
+    if not margin_paths:
+        raise ValueError("TWSE MI_MARGN acquisition has no schema-candidate cache objects")
+    mof_export_paths = sorted(mof_exports_root.glob("*.ods"))
+    mof_export_metadata_paths = [path.with_suffix(".ods.metadata.json") for path in mof_export_paths]
+    for path in mof_export_metadata_paths:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    mof_export_page_paths = [
+        mof_release_pages_root / str(json.loads(path.read_text(encoding="utf-8-sig")).get("release_page", ""))
+        for path in mof_export_metadata_paths
+    ]
+    for path in mof_export_page_paths:
+        if not path.is_file():
+            raise FileNotFoundError(path)
     dgbas_cpi_paths = sorted(dgbas_cpi_root.glob("*.ods"))
     if len(dgbas_cpi_paths) != 106:
         raise ValueError(f"DGBAS CPI acquisition expected 106 ODS attachments, got {len(dgbas_cpi_paths)}")
@@ -160,6 +324,20 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         raise ValueError(f"DGBAS manpower acquisition expected 108 ODS attachments, got {len(dgbas_manpower_paths)}")
     dgbas_manpower_page_paths = [dgbas_pages_root / f"{path.stem}.html" for path in dgbas_manpower_paths]
     for path in dgbas_manpower_page_paths:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    dgbas_earnings_paths = sorted(dgbas_earnings_root.glob("*.pdf"))
+    if len(dgbas_earnings_paths) != 108:
+        raise ValueError(f"DGBAS earnings acquisition expected 108 PDF attachments, got {len(dgbas_earnings_paths)}")
+    dgbas_earnings_metadata_paths = [path.with_suffix(".pdf.metadata.json") for path in dgbas_earnings_paths]
+    for path in dgbas_earnings_metadata_paths:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    dgbas_earnings_page_paths = [
+        dgbas_pages_root / f"{json.loads(path.read_text(encoding='utf-8-sig')).get('page_id', '')}.html"
+        for path in dgbas_earnings_metadata_paths
+    ]
+    for path in dgbas_earnings_page_paths:
         if not path.is_file():
             raise FileNotFoundError(path)
     correction_hashes = {name: sha256_file(path) for name, path in correction_paths.items()}
@@ -222,6 +400,9 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             ignore_index=True,
         ).drop_duplicates("observation_date", keep="first"),
         parse_fred_series(dfedtaru_path.read_bytes(), "DFEDTARU", "P4.4a", dates),
+        load_twse_margin_cache(margin_root, dates),
+        load_mof_exports_cache(mof_exports_root, mof_release_pages_root, dates),
+        load_dgbas_earnings_cache(dgbas_earnings_root, dgbas_pages_root, dates),
     ]
     dgbas_cpi_frames = []
     for attachment_path, page_path in zip(dgbas_cpi_paths, dgbas_cpi_page_paths, strict=True):
@@ -286,6 +467,27 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     ]
     round2_frames.append(dfii10)
     round2_observations = pd.concat(round2_frames, ignore_index=True)
+    cross_asset_fred = fred_l1[
+        fred_l1["sensor_id"].eq("P4.2")
+        & fred_l1["series_id"].eq("DGS2")
+        & fred_l1["pit_status"].eq("PIT_CERTIFIED")
+        & fred_l1["quality_status"].eq("OK")
+    ].rename(columns={"value": "raw_value"})[
+        [
+            "sensor_id",
+            "observation_date",
+            "available_at",
+            "raw_value",
+            "series_id",
+            "source_id",
+            "source_path_or_url",
+            "vintage",
+        ]
+    ]
+    cross_asset_inputs = pd.concat([round2_observations, cross_asset_fred], ignore_index=True)
+    cross_asset_risks = build_cross_asset_disorder_risks(cross_asset_inputs)
+    us2y_minus_fed_target_risks = build_us2y_minus_fed_target_risks(cross_asset_inputs)
+    payroll_wage_risks = build_payroll_wage_risks(round2_observations)
     source_hashes = {
         "fred_daily_l1_panel.csv": sha256_file(fred_path),
         "tw_g_source_certification_final.csv": sha256_file(certification_path),
@@ -314,6 +516,23 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P4.7": all_pools_hashes["dgbas_cpi_release_package"],
             "sensor:P6.4": all_pools_hashes["dgbas_manpower_release_package"],
             "sensor:P4.6": all_pools_hashes["cbc_discount_pages"],
+            "sensor:P2.5": _paths_hash(margin_paths),
+            "sensor:P6.2": _paths_hash([*mof_export_paths, *mof_export_metadata_paths, *mof_export_page_paths]),
+            "sensor:P6.5": _paths_hash([*dgbas_earnings_paths, *dgbas_earnings_metadata_paths, *dgbas_earnings_page_paths, *dgbas_cpi_paths, *dgbas_cpi_page_paths]),
+            "sensor:P3.10": _aggregate_hash(
+                {
+                    "sox": round2_hashes["nasdaq_sox_2017_2025.json"],
+                    "comp": round2_hashes["nasdaq_comp_2017_2025.json"],
+                    "usdtwd": _aggregate_hash(round2_hashes, [f"cbc_usdtwd_{year}.html" for year in range(2017, 2026)]),
+                    "usdjpy": round2_hashes["fred_dexjpus_2016_2025.csv"],
+                    "us2y": sha256_file(fred_path),
+                },
+                ["sox", "comp", "usdtwd", "usdjpy", "us2y"],
+            ),
+            "sensor:P4.4b": _aggregate_hash(
+                {"us2y": sha256_file(fred_path), "target": all_pools_hashes["fred_dfedtaru.csv"]},
+                ["us2y", "target"],
+            ),
             **{f"sensor:{sensor_id}": all_pools_hashes["taiex_ohlc_months"] for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
         }
     )
@@ -324,7 +543,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         decision_dates=dates,
         fred_l1=fred_l1,
         round2_observations=round2_observations,
-        additional_risks=p1_risks,
+        additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks], ignore_index=True),
         certification=certification,
         output_dir=output_dir,
         source_hashes=source_hashes,
@@ -338,7 +557,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
                 decision_dates=dates,
                 fred_l1=fred_l1,
                 round2_observations=round2_observations,
-                additional_risks=p1_risks,
+                additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks], ignore_index=True),
                 certification=certification,
                 output_dir=Path(temporary_directory),
                 source_hashes=source_hashes,

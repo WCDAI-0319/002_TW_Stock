@@ -1,15 +1,23 @@
 # Handoff
 
-Status: `JOB1_SOURCE_AND_G_DATA_COMPLETION_GATED`
+Status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
 
-## Next session
+## Read first
 
-Read the latest commits, then `CENTRAL/CURRENT_STATUS.md`. Use its authority
-paths and acceptance criteria; inspect only the delta needed for the active gate.
+1. `CENTRAL/CURRENT_STATUS.md`
+2. `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.md`
+3. `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.json`
+4. `HISTORY/backup/2026-09-11T20-37-22+08-00-twg-46-sensor-materialization-closure-blocked/BACKUP_MANIFEST.md`
+
+## Recovery boundary
+
+- The retained raw source cache is local and intentionally remains under `DATA/raw/tw_g/acquisition_breaker_20260911/`; validate it against the resume inventory before any future work.
+- The derived foundation at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` is a non-canonical blocked checkpoint: 29 materialized sensors and 40 pending contracts. It is not an authorization for downstream research or a replacement for the frozen complete ledger.
+- The active Job34 transaction is closed as `BLOCKED` on `origin/gpt-dispatch`; main retains no executable READY control pair.
+- Do not resume acquisition, create a job, or dispatch automatically. A future recovery requires explicit authorization and must preserve the frozen source contracts and blocker propagation recorded in the result.
 
 ## Active boundaries
 
 - Rapid20 PIT source gate: `RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md`
-- TW-G source coverage gate: `RESULTS/JOB_1_TWG_FINAL_G_CLOSURE_20260911.md`
+- TW-G blocked checkpoint: `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.md`
 - Monster 0 audit gate: `RESULTS/JOB_1_CURRENT_MONSTER50_DEPENDENCY_RULE_AUDIT.md`
-- Do not create Job2, 2026 results, or performance outputs while these gates remain.

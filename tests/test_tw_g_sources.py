@@ -2,6 +2,8 @@ import io
 import json
 import unittest
 import zipfile
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 
@@ -16,12 +18,131 @@ from CODE.tw_g.sources import (
     parse_nasdaq_history,
     parse_dgbas_cpi_ods,
     parse_dgbas_manpower_ods,
+    parse_dgbas_earnings_html,
+    parse_mof_exports_ods,
     parse_twse_margin,
     parse_twse_monthly_market,
+    build_taiex_p1_risks,
+    build_cross_asset_disorder_risks,
+    build_us2y_minus_fed_target_risks,
+    build_payroll_wage_risks,
 )
+from CODE.tw_g.run_historical_foundation import load_twse_margin_cache
 
 
 class Round2SourceTests(unittest.TestCase):
+    def test_us2y_minus_fed_target_uses_no_component_before_both_are_available(self):
+        dates = pd.bdate_range("2019-01-02", periods=320)
+        observations = pd.concat(
+            [
+                pd.DataFrame(
+                    {
+                        "sensor_id": sensor_id,
+                        "observation_date": dates.strftime("%Y-%m-%d"),
+                        "available_at": [f"{date.strftime('%Y-%m-%d')}T{hour:02d}:00:00+00:00" for date in dates],
+                        "raw_value": [base + (index % modulus) for index in range(len(dates))],
+                        "series_id": series_id,
+                        "source_id": "OFFICIAL_FIXTURE",
+                        "source_path_or_url": f"fixture://{series_id}",
+                        "vintage": "fixture",
+                    }
+                )
+                for sensor_id, series_id, base, modulus, hour in [
+                    ("P4.2", "DGS2", 2.0, 11, 1),
+                    ("P4.4a", "DFEDTARU", 1.0, 7, 5),
+                ]
+            ],
+            ignore_index=True,
+        )
+
+        rows = build_us2y_minus_fed_target_risks(observations)
+        last = rows.iloc[-1]
+
+        self.assertEqual("P4.4b", last["sensor_id"])
+        self.assertEqual("2020-03-24T05:00:00+00:00", last["available_at"])
+        self.assertGreaterEqual(last["value"], 0.0)
+        self.assertLessEqual(last["value"], 100.0)
+
+    def test_cross_asset_disorder_waits_for_component_history_and_uses_latest_availability(self):
+        dates = pd.bdate_range("2019-01-02", periods=600)
+        observations = pd.concat(
+            [
+                pd.DataFrame(
+                    {
+                        "sensor_id": sensor_id,
+                        "observation_date": dates.strftime("%Y-%m-%d"),
+                        "available_at": [f"{date.strftime('%Y-%m-%d')}T{hour:02d}:00:00+00:00" for date in dates],
+                        "raw_value": [base + (index % modulus) for index in range(len(dates))],
+                        "series_id": sensor_id,
+                        "source_id": "OFFICIAL_FIXTURE",
+                        "source_path_or_url": f"fixture://{sensor_id}",
+                        "vintage": "fixture",
+                    }
+                )
+                for sensor_id, base, modulus, hour in [
+                    ("P3.4", 100.0, 17, 1),
+                    ("P3.5", 200.0, 13, 2),
+                    ("P3.6", 30.0, 7, 3),
+                    ("P3.7", 110.0, 11, 4),
+                    ("P4.2", 2.0, 5, 5),
+                ]
+            ],
+            ignore_index=True,
+        )
+
+        rows = build_cross_asset_disorder_risks(observations)
+        last = rows.iloc[-1]
+
+        self.assertEqual("P3.10", last["sensor_id"])
+        self.assertEqual("2021-04-20T05:00:00+00:00", last["available_at"])
+        self.assertGreaterEqual(last["raw_value"], 0.0)
+        self.assertLessEqual(last["raw_value"], 100.0)
+        self.assertIsNotNone(last["value"])
+
+    def test_taiex_breakout_failure_uses_only_prior_highs_and_current_close(self):
+        dates = pd.bdate_range("2020-01-02", periods=320)
+        close = [100.0] * len(dates)
+        close[300] = 110.0
+        close[304] = 90.0
+        ohlc = pd.DataFrame(
+            {
+                "observation_date": dates,
+                "open": close,
+                "high": close,
+                "low": close,
+                "close": close,
+            }
+        )
+
+        rows = build_taiex_p1_risks(ohlc, dates.strftime("%Y-%m-%d").tolist())
+        last = rows[(rows["sensor_id"] == "P1.6") & (rows["observation_date"] == dates[304].strftime("%Y-%m-%d"))].iloc[0]
+
+        self.assertEqual(1.0, last["raw_value"])
+        self.assertIsNotNone(last["value"])
+
+    def test_margin_cache_loader_retains_official_raw_date_and_next_session_timing(self):
+        payload = json.dumps(
+            {
+                "stat": "OK",
+                "tables": [
+                    {
+                        "fields": ["項目", "買進", "賣出", "現金(券)償還", "前日餘額", "今日餘額"],
+                        "data": [["融資金額(仟元)", "1", "2", "3", "100", "101"]],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        with TemporaryDirectory() as directory:
+            cache = Path(directory)
+            (cache / "20200102.json").write_bytes(payload)
+
+            rows = load_twse_margin_cache(cache, ["2020-01-02", "2020-01-03"])
+
+        self.assertEqual(["2020-01-02"], rows["observation_date"].tolist())
+        self.assertEqual(["2020-01-03T09:00:00+08:00"], rows["available_at"].tolist())
+        self.assertEqual([101.0], rows["raw_value"].tolist())
+
     def test_dgbas_cpi_ods_uses_general_index_and_next_session_after_release(self):
         content = b'''<?xml version="1.0" encoding="UTF-8"?>
         <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
@@ -72,6 +193,41 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual("P6.4", rows.iloc[0]["sensor_id"])
         self.assertEqual("2017-03-23T09:00:00+08:00", rows.iloc[0]["available_at"])
         self.assertAlmostEqual(3.95, rows.iloc[0]["raw_value"])
+
+    def test_mof_exports_ods_uses_current_month_total_exports_and_release_timing(self):
+        content = b'''<?xml version="1.0" encoding="UTF-8"?>
+        <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+          xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+          xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">
+          <office:body><office:spreadsheet><table:table table:name="Table 1">
+            <table:table-row><table:table-cell><text:p>Year &amp; Month</text:p></table:table-cell><table:table-cell><text:p>Total Exports</text:p></table:table-cell></table:table-row>
+            <table:table-row><table:table-cell><text:p>Aug.</text:p></table:table-cell><table:table-cell><text:p>40,334.6</text:p></table:table-cell><table:table-cell><text:p>2.0</text:p></table:table-cell></table:table-row>
+          </table:table></office:spreadsheet></office:body>
+        </office:document-content>'''
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("content.xml", content)
+
+        rows = parse_mof_exports_ods(
+            buffer.getvalue(), "2022-08-01", "2022-09-23", ["2022-09-23", "2022-09-26"]
+        )
+
+        self.assertEqual("P6.2", rows.iloc[0]["sensor_id"])
+        self.assertEqual("2022-08-01", rows.iloc[0]["observation_date"])
+        self.assertEqual("2022-09-26T09:00:00+08:00", rows.iloc[0]["available_at"])
+        self.assertAlmostEqual(40334.6, rows.iloc[0]["raw_value"])
+
+    def test_dgbas_earnings_html_uses_payroll_employment_and_regular_earnings(self):
+        payload = b'''<html><body><p>At the end of April, the total payroll employees was 7,517 thousand.
+        The average regular earnings was NT$ 39,826 in April.</p></body></html>'''
+
+        rows = parse_dgbas_earnings_html(
+            payload, "2017-04-01", "2017-05-10", ["2017-05-10", "2017-05-11"]
+        )
+
+        self.assertEqual(["P6.5_EMPLOYMENT", "P6.5_WAGE"], rows["sensor_id"].tolist())
+        self.assertEqual([7517.0, 39826.0], rows["raw_value"].tolist())
+        self.assertTrue((rows["available_at"] == "2017-05-11T09:00:00+08:00").all())
 
     def test_twse_monthly_market_parser_converts_roc_date_and_tai_ex_close(self):
         payload = json.dumps(
@@ -311,6 +467,66 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual(1, len(risks))
         self.assertEqual("0.60_UNEMPLOYMENT_RATE_0.40_DELTA3M", risks.iloc[-1]["formula_id"])
         self.assertAlmostEqual(3.26, risks.iloc[-1]["raw_value"])
+
+    def test_exports_stress_uses_frozen_yoy_and_one_month_yoy_delta_formula(self):
+        dates = pd.date_range("2018-01-01", periods=38, freq="MS").strftime("%Y-%m-%d").tolist()
+        base = pd.DataFrame(
+            {
+                "sensor_id": "P6.2",
+                "observation_date": dates,
+                "available_at": [f"{date}T09:00:00+08:00" for date in dates],
+                "raw_value": [100.0 + float(index * index) for index in range(38)],
+                "series_id": "MOF_TOTAL_EXPORTS_NTD_MILLION",
+                "source_id": "MOF_EXPORTS_MONTHLY_OFFICIAL",
+                "source_path_or_url": "fixture://mof-exports",
+                "vintage": "public_final_monthly",
+            }
+        )
+
+        risks = build_round2_sensor_risks(base)
+
+        self.assertEqual("NEG_0.60_EXPORT_YOY_0.40_DELTA1M_EXPORT_YOY", risks.iloc[-1]["formula_id"])
+        self.assertGreaterEqual(risks.iloc[-1]["value"], 0.0)
+        self.assertLessEqual(risks.iloc[-1]["value"], 100.0)
+
+    def test_payroll_wage_risk_uses_only_cpi_available_by_each_earnings_release(self):
+        dates = pd.date_range("2018-01-01", periods=39, freq="MS")
+        earnings = pd.concat(
+            [
+                pd.DataFrame(
+                    {
+                        "sensor_id": sensor_id,
+                        "observation_date": dates.strftime("%Y-%m-%d"),
+                        "available_at": [f"{date.strftime('%Y-%m-%d')}T10:00:00+08:00" for date in dates],
+                        "raw_value": [base + index for index in range(len(dates))],
+                        "series_id": sensor_id,
+                        "source_id": "DGBAS_EARNINGS_RELEASE_OFFICIAL",
+                        "source_path_or_url": "fixture://earnings",
+                        "vintage": "public_final_monthly",
+                    }
+                )
+                for sensor_id, base in [("P6.5_EMPLOYMENT", 7500.0), ("P6.5_WAGE", 40000.0)]
+            ],
+            ignore_index=True,
+        )
+        cpi = pd.DataFrame(
+            {
+                "sensor_id": "P4.7",
+                "observation_date": dates.strftime("%Y-%m-%d"),
+                "available_at": [f"{date.strftime('%Y-%m-%d')}T09:00:00+08:00" for date in dates],
+                "raw_value": [100.0 + 0.2 * index for index in range(len(dates))],
+                "series_id": "DGBAS_CPI_GENERAL_INDEX",
+                "source_id": "DGBAS_CPI_RELEASE_OFFICIAL",
+                "source_path_or_url": "fixture://cpi",
+                "vintage": "public_final_monthly",
+            }
+        )
+
+        risks = build_payroll_wage_risks(pd.concat([earnings, cpi], ignore_index=True))
+
+        self.assertEqual("P6.5", risks.iloc[-1]["sensor_id"])
+        self.assertEqual("NEG_0.50_EMPLOYMENT_YOY_0.50_NOMINAL_REGULAR_WAGE_YOY_MINUS_CPI_YOY_ASOF", risks.iloc[-1]["formula_id"])
+        self.assertEqual("2021-03-01T02:00:00+00:00", risks.iloc[-1]["available_at"])
 
     def test_vix_term_structure_uses_vix_over_vix3m(self):
         dates = pd.bdate_range("2018-01-02", periods=300).strftime("%Y-%m-%d").tolist()
