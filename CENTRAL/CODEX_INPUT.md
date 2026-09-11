@@ -1,19 +1,18 @@
 status: READY
-task_id: JOB1-TWG-40-SENSOR-RECOVERY-CLOSURE-20260911-37
+task_id: GOV-TERMINAL-FINALIZE-KNOWN-BLOCKER-20260911-39
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 31e1e369f39fc42064518a42a960a32abc0ce2ca
-dispatch_parent_commit: 05f8f4a6c26dc1153c17d121536387d05d44e3b7
-rearm_reason: Job38 completed the preflight-first mutation barrier; prior Job37 was administrative-stale before substantive execution.
-ingress: DATA/Download/GPT_HANDOFF_20260911_TWG_40_SENSOR_RECOVERY/HANDOFF.md
-use_skills: SKILLS/data/SKILL.md
+dispatch_parent_commit: d921d01a351e1b82143f55ad700f893563bdaaea
+ingress: DATA/Download/GPT_HANDOFF_20260911_TERMINAL_FINALIZE/HANDOFF.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/TWG_40_SENSOR_RECOVERY_FEASIBILITY_20260911_REARM.md
+feasibility_ref: TEMPORARY/GOV_TERMINAL_FINALIZE_KNOWN_BLOCKER_FEASIBILITY_20260911.md
 mainline_job: JOB1
 uses_2026_outcomes: false
 
-authority: CURRENT_STATUS + Job34 blocked result/json + frozen Job24/Job34 TW-G contracts + Job38 preflight barrier.
-target: resume TW-G from 29 materialized / 40 pending and close every feasible historical PIT source family without reopening frozen research.
-delta: validate retained cache; complete non-TWSE families first; retry TWSE/TPEx only through normal official public routes with rate limiting/cache/resume; materialize/fan-out; deterministic replay; if any family remains externally blocked, finish all others then return one consolidated blocker.
-boundaries: preserve frozen formulas/weights/thresholds/caps/engine; no new replacement design, alpha inference, Monster50/Rapid20 tuning, 2026, Job2, allocation/sizing/NAV/optimization/release; no anti-DDoS/CAPTCHA bypass; no paid data without explicit approval; no microjobs.
-completion: TWG_40_SENSOR_RECOVERY_COMPLETE | TWG_40_SENSOR_RECOVERY_BLOCKED
+authority: Job38 governance + current do_job_preflight/ack_dispatch + Job37 non-durable BLOCKED incident + explicit FREE_ONLY user policy.
+target: make COMPLETE/BLOCKED impossible to present before durable main evidence, main push, dispatch ACK push, and remote verification; remember only confirmed exact-task blockers cheaply.
+delta: add one deterministic terminal finalizer; require durable evidence for both terminal states; return NOT_TERMINAL on any finalize/push/ACK/remote-verify failure; add a tiny machine-readable exact-task known-blocker registry checked by preflight; mark current Job37 READY superseded/held for FREE_ONLY source review, not research BLOCKED.
+boundaries: governance/tooling/tests only; no TW-G research, source replacement, model changes, 2026, Job2, allocation, sizing, NAV, optimization or release; no large source matrix or per-job verbose metadata.
+completion: GOV_TERMINAL_FINALIZE_KNOWN_BLOCKER_COMPLETE | GOV_TERMINAL_FINALIZE_KNOWN_BLOCKER_BLOCKED

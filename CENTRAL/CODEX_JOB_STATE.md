@@ -1,12 +1,12 @@
 status: READY
-task_id: JOB1-TWG-40-SENSOR-RECOVERY-CLOSURE-20260911-37
+task_id: GOV-TERMINAL-FINALIZE-KNOWN-BLOCKER-20260911-39
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 28e6ec19e8151ae18814c5b0c5fec3416d4341fc
+input_hash_or_blob: f3d542ab694d9f78ff511c6b89f807a3dd968230
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 31e1e369f39fc42064518a42a960a32abc0ce2ca
-dispatch_parent_commit: 05f8f4a6c26dc1153c17d121536387d05d44e3b7
+dispatch_parent_commit: d921d01a351e1b82143f55ad700f893563bdaaea
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/TWG_40_SENSOR_RECOVERY_FEASIBILITY_20260911_REARM.md
+feasibility_ref: TEMPORARY/GOV_TERMINAL_FINALIZE_KNOWN_BLOCKER_FEASIBILITY_20260911.md
 mainline_job: JOB1
 uses_2026_outcomes: false
