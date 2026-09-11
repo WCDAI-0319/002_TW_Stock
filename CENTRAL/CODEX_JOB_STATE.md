@@ -1,7 +1,9 @@
-status: SUPERSEDED
-task_id: JOB1-TWG-ACQUISITION-FIRST-CLOSURE-20260911-32
+status: READY
+task_id: GOV-WORKFLOW-SIMPLIFICATION-V2-20260911-35
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7e5866ab7d4bab9ea5ce7dc04319a56309aaf3aa
+input_hash_or_blob: 6dbf2c1f89343234e45bce6d4ff9481a74598f81
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: dd793d820d2dc5142c0ad0937f092cbb4c290543
+dispatch_base_commit: 202ec71cef314dc074870ebc96ffe6bfe0dd2355
+feasibility_status: FEASIBLE
+feasibility_ref: TEMPORARY/GOV_WORKFLOW_SIMPLIFICATION_V2_FEASIBILITY_20260911.md
