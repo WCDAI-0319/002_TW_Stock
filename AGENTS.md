@@ -23,4 +23,6 @@ Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 
 `do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `.codex-watcher/` only as generated local runtime-copy state.
 
+Preflight is the absolute first execution gate: before it returns `EXECUTE`, main is read-only except fetch/pull/status/rev-parse/read operations and ignored runtime copies. On `STOP`, report the task and machine reason; never repair, commit, push, or mutate tracked state.
+
 For an applicable repository skill, follow the Skill-First Dispatch Contract in `CENTRAL/WORKSPACE_POLICY.md`; dispatch defines the task and the skill defines the procedure.

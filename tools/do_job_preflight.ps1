@@ -16,7 +16,8 @@ if ([string]::IsNullOrWhiteSpace($RepoPath)) { $RepoPath = (Resolve-Path (Join-P
 Set-Location -LiteralPath $RepoPath
 
 function Stop-Preflight([string]$Reason, [string[]]$Paths = @()) {
-    [pscustomobject]@{ decision = "STOP"; reason = $Reason; changed_paths = @($Paths) } | ConvertTo-Json -Compress
+    $head = (git rev-parse HEAD 2>$null).Trim()
+    [pscustomobject]@{ decision = "STOP"; reason = $Reason; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; changed_paths = @($Paths) } | ConvertTo-Json -Compress
     exit 2
 }
 
@@ -91,6 +92,7 @@ foreach ($skillPath in $skillReferences) {
 }
 
 $dispatchBase = $state.dispatch_base_commit
+$script:dispatchBase = $dispatchBase
 if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead) { Stop-Preflight "dispatch_base_commit must match current main HEAD" $ChangedPaths }
 $scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
 $scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -DispatchParentCommit $feasibility.dispatch_parent_commit -Head $dispatchHead
