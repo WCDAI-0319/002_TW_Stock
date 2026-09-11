@@ -11,6 +11,7 @@ param(
 $InboxPath = "CENTRAL/CODEX_INPUT.md"
 $StatePath = "CENTRAL/CODEX_JOB_STATE.md"
 $authorizationPath = "CENTRAL/MAINLINE_AUTHORIZATION.json"
+$knownBlockersPath = "CENTRAL/KNOWN_BLOCKERS.json"
 
 if ([string]::IsNullOrWhiteSpace($RepoPath)) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 Set-Location -LiteralPath $RepoPath
@@ -77,6 +78,7 @@ if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
     if ($handoffBytes -gt 5000 -and -not $hasPayloadException) { Stop-Preflight "declared handoff exceeds 5000-byte payload limit without payload_exception_reason" $ChangedPaths }
 }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
+if (Test-Path $knownBlockersPath) { $known = Get-Content $knownBlockersPath -Raw | ConvertFrom-Json; if (@($known.blockers | Where-Object {$_.task_id -eq $inbox.task_id -and $_.status -eq 'HOLD'}).Count) { Stop-Preflight "known blocker HOLD for task; resolve registry row before re-arm" $ChangedPaths } }
 if ($inbox.mainline_job -ne $authorization.mainline_job -or [bool]::Parse($inbox.uses_2026_outcomes) -ne $authorization.uses_2026_outcomes) { Stop-Preflight "dispatch job or 2026 authorization mismatch" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 $feasibilityRef = $inbox.feasibility_ref
