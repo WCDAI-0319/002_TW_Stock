@@ -27,7 +27,7 @@ The Monster50 acquisition plan remains planning metadata. TW-G round 2 adds exac
 
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; TWSE FMTQIK; CBOE VIX/VIX3M; Nasdaq SOX/COMP; CBC NTD/USD, Interbank Overnight Call-loan, and Discount Rate; FRED DEXJPUS; read-only Run One Taiwan calendar | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_SOURCE_GATE_READY_FOR_GPT_FREEZE_REVIEW` | Fourteen sensors are materialized. The new VIX3M and CBC Discount pages are hash-locked by the runner. Per-source hashes, attempts, and corrected block classifications are in the local manifest and matrices. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; TWSE TAIEX/FMTQIK; CBOE VIX/VIX3M; Nasdaq SOX/COMP; CBC rates; FRED DFEDTARU/DEXJPUS; original DGBAS CPI and manpower releases; read-only Run One Taiwan calendar | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `PIT_SOURCE_GATE_READY_FOR_GPT_FREEZE_REVIEW` | Twenty-three sensors are materialized. P4.7 and P6.4 release packages are hash-locked by the runner. Per-source hashes, attempts, and corrected block classifications are in the local manifest and matrices. |
 
 ## Canonicalized Former Download Inputs
 

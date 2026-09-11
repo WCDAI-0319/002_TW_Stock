@@ -317,17 +317,47 @@
       "units": "Percent",
       "valid_from_available_at": "2018-04-20T01:00:00+00:00",
       "valid_to_available_at": "2025-12-31T01:00:00+00:00"
+    },
+    {
+      "available_at_rule": "next Taiwan tradable open after observation",
+      "extract_sha256": "90d5c5ddfb207cbce769d1cbe6d1175edeb1a32cf78ef02600bab975f59c5e11",
+      "formula_id": "ANNUALIZED_3M_CPI_INFLATION_MINUS_12M_CPI_INFLATION",
+      "provider_source_id": "DGBAS_CPI_RELEASE_OFFICIAL",
+      "raw_artifact_sha256": "c79a3b4bddc2967069cb7402a2f8ee0df61e37846c9abd2a83cbb72aec4aa22c",
+      "revision_vintage_notes": "Official/public final daily history; no current-value backfill across missing dates.",
+      "schema": "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage",
+      "sensor_id": "P4.7",
+      "series_id": "DGBAS_CPI_GENERAL_INDEX",
+      "source_path_or_url": "https://www.dgbas.gov.tw/",
+      "units": "CPI index points",
+      "valid_from_available_at": "2020-03-09T01:00:00+00:00",
+      "valid_to_available_at": "2025-12-08T01:00:00+00:00"
+    },
+    {
+      "available_at_rule": "next Taiwan tradable open after observation",
+      "extract_sha256": "67a597540bd68ae6ec5ec67bf490ef13e3523b760b5ce38ef1fd348e63addd98",
+      "formula_id": "0.60_UNEMPLOYMENT_RATE_0.40_DELTA3M",
+      "provider_source_id": "DGBAS_MANPOWER_RELEASE_OFFICIAL",
+      "raw_artifact_sha256": "2789e5404c9b6bb6584c59d0000e030af97832deff9d7e7ef46840797f9738fe",
+      "revision_vintage_notes": "Official/public final daily history; no current-value backfill across missing dates.",
+      "schema": "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage",
+      "sensor_id": "P6.4",
+      "series_id": "DGBAS_UNEMPLOYMENT_RATE",
+      "source_path_or_url": "https://www.dgbas.gov.tw/",
+      "units": "Unemployment rate percent",
+      "valid_from_available_at": "2019-04-23T01:00:00+00:00",
+      "valid_to_available_at": "2025-12-23T01:00:00+00:00"
     }
   ],
   "output_frame_sha256": {
-    "coverage_summary_by_pool_year.csv": "49c516716d683b52604ca0631f4104d19c060a83b04a4ed53280d5928b0b4c6b",
-    "daily_g_ledger_2017_2025.csv": "dd4aa923322cf1ca6b045ec651859ca8b736e56d47fbaac0b9578b8e0f4e03e9",
-    "date_pool_coverage.csv": "e97e76283f62bc641d3002291fce1e464d135d51a4ebce970e6cbad3712bd964",
-    "failure_na_ledger.csv": "dbf3d087c4da80ac8cbcfaedd1f7fca759bc5d51c19d8cc81b49e2e3477f9321",
-    "final_irreducible_na_matrix.csv": "dbf3d087c4da80ac8cbcfaedd1f7fca759bc5d51c19d8cc81b49e2e3477f9321",
-    "pool_state_intermediate.csv": "eeae5ac3e481dca2b21dca88a477ea314dd0128d5cbbe866ecf930eeaa16945b",
-    "sensor_risk_observations.csv": "d134efdf0e5cb24339beb3ec0ce5b2e8cb8f747335fc18adb348f2d963b1c309",
-    "sensor_source_certification_matrix.csv": "e157f1d33cb259a772088ee28788416c475f74fadd555c8c3c07e203b1f03460"
+    "coverage_summary_by_pool_year.csv": "754695d6259b56a540e8ae5b2829d4224ec408ed026cb8a704eadb5b8ab90a2f",
+    "daily_g_ledger_2017_2025.csv": "52b9150699457e3c5764a7363ecd9d50497c9688b3f3891f2d2b65c4b7ea468d",
+    "date_pool_coverage.csv": "7a19352073fda7ae6b63f322f6d37736e7d9a0d66c5b90312143e6d63e5a2ca4",
+    "failure_na_ledger.csv": "da098e0daa6b1872e511493388be5ad8e689f88c831ba91c8e5ee235a8ff2272",
+    "final_irreducible_na_matrix.csv": "da098e0daa6b1872e511493388be5ad8e689f88c831ba91c8e5ee235a8ff2272",
+    "pool_state_intermediate.csv": "7b562be50b1f75a7b65f807ec1c1cbb76ac75ba0ff8e9856458155c35646be60",
+    "sensor_risk_observations.csv": "673537ee992f2f34969148bdc63ee8cbddc6bd0be05439b276862cd96ac7713b",
+    "sensor_source_certification_matrix.csv": "fe7107d3287bbbfe3c68b01ea473a460eebd9e6060df192b57e20bd78bec9354"
   },
   "period": {
     "end": "2025-12-31",
@@ -338,6 +368,8 @@
     "all_pools/cbc_call_loan_pages": "2fea4d543dbdd92436fcfed8c8bf088908442006b93f2b12e8b36a52169f0025",
     "all_pools/cbc_discount_pages": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
     "all_pools/cboe_vix3m.csv": "9a99a8266db598e54b1b85f826e32af46c9aae589aeae2dde93fdbe3313f5f5b",
+    "all_pools/dgbas_cpi_release_package": "c79a3b4bddc2967069cb7402a2f8ee0df61e37846c9abd2a83cbb72aec4aa22c",
+    "all_pools/dgbas_manpower_release_package": "2789e5404c9b6bb6584c59d0000e030af97832deff9d7e7ef46840797f9738fe",
     "all_pools/fred_dfedtaru.csv": "61857ad0e23c54a9a0250a64f1de035e0aa502934dfd4318326059478bb4e47d",
     "all_pools/taiex_ohlc_months": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
     "fred_daily_l1_panel.csv": "a6e3f0a534b55fe8298c7339da5e0d6857f5d40f713332b94387ed3d5e21a1e2",
@@ -374,6 +406,8 @@
     "sensor:P4.3": "a6e3f0a534b55fe8298c7339da5e0d6857f5d40f713332b94387ed3d5e21a1e2",
     "sensor:P4.4a": "61857ad0e23c54a9a0250a64f1de035e0aa502934dfd4318326059478bb4e47d",
     "sensor:P4.6": "7398af2486549cca1e438543c7e53aa06a1edd0fc32832ec4d45f9dce606dde2",
+    "sensor:P4.7": "c79a3b4bddc2967069cb7402a2f8ee0df61e37846c9abd2a83cbb72aec4aa22c",
+    "sensor:P6.4": "2789e5404c9b6bb6584c59d0000e030af97832deff9d7e7ef46840797f9738fe",
     "tw_g_source_certification_final.csv": "90645dda9b8e7908d69380580893d9151772ddf253b42c0ac55834874a46813e"
   },
   "uses_2026_outcomes": false

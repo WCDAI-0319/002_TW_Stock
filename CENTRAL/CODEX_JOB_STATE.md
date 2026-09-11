@@ -1,20 +1,16 @@
-status: READY
+status: COMPLETE
 task_id: JOB1-TWG-ACQUISITION-BREAKER-CLOSURE-20260911-23
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 601d2edbdce47bc0b09ae8f7ae2aed551ca0be50
+input_hash_or_blob: aecc55e616de1df02a8bc59ea8372d4d3ba593b1
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `READY`
+Status: `COMPLETE`
 
-Active task: close remaining TW-G acquisition blockers using exact official routes supplied by GPT.
+Final task state: `TW_G_ACQUISITION_BREAKER_CLOSURE_READY_FOR_GPT_FREEZE_REVIEW`
 
-Phase 0: consume the single consolidated `GPT_HANDOFF_20260911_TWG_ACQUISITION_BREAKER_CLOSURE/HANDOFF.md`, archive ingress, verify Download empty, then execute.
+Completed: deterministic 2,194-date replay; P1.1-P1.5/P1.16, P4.4a, P4.7, and P6.4 acquisition/materialization; exact remaining source evidence reconciliation.
 
-Primary targets: P1.1-P1.5/P1.16 monthly TAIEX OHLC; P2.5 margin; P3.8 foreign flow; P4.4a DFEDTARU; P4.7 CPI releases; P6.1-P6.5 official original-release archives.
-
-Completion target: materially improve true multi-pool coverage without changing G thresholds/caps, preserve genuine formula/dependency blocks, deterministic 2,194-date replay, tests + Rule Audit, then STOP for GPT freeze review.
-
-Boundaries: no Monster50/Rapid20 tuning, Job2, or 2026 outcomes.
+Stop condition: pushed for GPT freeze review. No automatic follow-on.

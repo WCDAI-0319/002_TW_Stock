@@ -1,5 +1,7 @@
+import io
 import json
 import unittest
+import zipfile
 
 import pandas as pd
 
@@ -12,12 +14,65 @@ from CODE.tw_g.sources import (
     parse_cboe_vix3m,
     parse_fred_series,
     parse_nasdaq_history,
+    parse_dgbas_cpi_ods,
+    parse_dgbas_manpower_ods,
     parse_twse_margin,
     parse_twse_monthly_market,
 )
 
 
 class Round2SourceTests(unittest.TestCase):
+    def test_dgbas_cpi_ods_uses_general_index_and_next_session_after_release(self):
+        content = b'''<?xml version="1.0" encoding="UTF-8"?>
+        <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+          xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+          xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">
+          <office:body><office:spreadsheet><table:table table:name="CPI">
+            <table:table-row><table:table-cell><text:p>Groups</text:p></table:table-cell><table:table-cell><text:p>Weight</text:p></table:table-cell><table:table-cell><text:p>Index of March 2022</text:p></table:table-cell></table:table-row>
+            <table:table-row><table:table-cell><text:p>General Index</text:p></table:table-cell><table:table-cell><text:p>1,000.00</text:p></table:table-cell><table:table-cell><text:p>106.33</text:p></table:table-cell></table:table-row>
+          </table:table></office:spreadsheet></office:body>
+        </office:document-content>'''
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("content.xml", content)
+
+        rows = parse_dgbas_cpi_ods(
+            buffer.getvalue(),
+            "2022-03-01",
+            "2022-04-08",
+            ["2022-04-08", "2022-04-11"],
+        )
+
+        self.assertEqual("P4.7", rows.iloc[0]["sensor_id"])
+        self.assertEqual("2022-03-01", rows.iloc[0]["observation_date"])
+        self.assertEqual("2022-04-11T09:00:00+08:00", rows.iloc[0]["available_at"])
+        self.assertAlmostEqual(106.33, rows.iloc[0]["raw_value"])
+
+    def test_dgbas_manpower_ods_uses_target_month_unemployment_rate(self):
+        content = b'''<?xml version="1.0" encoding="UTF-8"?>
+        <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+          xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+          xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">
+          <office:body><office:spreadsheet><table:table table:name="Manpower">
+            <table:table-row><table:table-cell><text:p>Year &amp; month</text:p></table:table-cell><table:table-cell><text:p>Labor force participation rate</text:p></table:table-cell><table:table-cell><text:p>Unemployment rate</text:p></table:table-cell></table:table-row>
+            <table:table-row><table:table-cell><text:p>FEB.</text:p></table:table-cell><table:table-cell><text:p>58.75</text:p></table:table-cell><table:table-cell><text:p>3.95</text:p></table:table-cell></table:table-row>
+          </table:table></office:spreadsheet></office:body>
+        </office:document-content>'''
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("content.xml", content)
+
+        rows = parse_dgbas_manpower_ods(
+            buffer.getvalue(),
+            "2017-02-01",
+            "2017-03-22",
+            ["2017-03-22", "2017-03-23"],
+        )
+
+        self.assertEqual("P6.4", rows.iloc[0]["sensor_id"])
+        self.assertEqual("2017-03-23T09:00:00+08:00", rows.iloc[0]["available_at"])
+        self.assertAlmostEqual(3.95, rows.iloc[0]["raw_value"])
+
     def test_twse_monthly_market_parser_converts_roc_date_and_tai_ex_close(self):
         payload = json.dumps(
             {
@@ -214,6 +269,48 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual(16, len(risks))
         self.assertEqual("0.70_DELTA63_0.30_DELTA21", risks.iloc[-1]["formula_id"])
         self.assertAlmostEqual(50.0, risks.iloc[-1]["value"])
+
+    def test_cpi_spread_uses_frozen_three_month_annualized_minus_twelve_month_inflation(self):
+        dates = pd.date_range("2020-01-01", periods=37, freq="MS").strftime("%Y-%m-%d").tolist()
+        base = pd.DataFrame(
+            {
+                "sensor_id": "P4.7",
+                "observation_date": dates,
+                "available_at": [f"{date}T09:00:00+08:00" for date in dates],
+                "raw_value": [100.0 + float(index) for index in range(37)],
+                "series_id": "DGBAS_CPI_GENERAL_INDEX",
+                "source_id": "DGBAS_CPI_RELEASE_OFFICIAL",
+                "source_path_or_url": "fixture://dgbas-cpi",
+                "vintage": "public_final_monthly",
+            }
+        )
+
+        risks = build_round2_sensor_risks(base)
+
+        self.assertEqual(2, len(risks))
+        self.assertEqual("ANNUALIZED_3M_CPI_INFLATION_MINUS_12M_CPI_INFLATION", risks.iloc[-1]["formula_id"])
+        self.assertAlmostEqual(136.0, risks.iloc[-1]["raw_value"])
+
+    def test_unemployment_stress_uses_frozen_level_and_three_month_change_formula(self):
+        dates = pd.date_range("2020-01-01", periods=27, freq="MS").strftime("%Y-%m-%d").tolist()
+        base = pd.DataFrame(
+            {
+                "sensor_id": "P6.4",
+                "observation_date": dates,
+                "available_at": [f"{date}T09:00:00+08:00" for date in dates],
+                "raw_value": [3.0 + 0.01 * index for index in range(27)],
+                "series_id": "DGBAS_UNEMPLOYMENT_RATE",
+                "source_id": "DGBAS_MANPOWER_RELEASE_OFFICIAL",
+                "source_path_or_url": "fixture://dgbas-manpower",
+                "vintage": "public_final_monthly",
+            }
+        )
+
+        risks = build_round2_sensor_risks(base)
+
+        self.assertEqual(1, len(risks))
+        self.assertEqual("0.60_UNEMPLOYMENT_RATE_0.40_DELTA3M", risks.iloc[-1]["formula_id"])
+        self.assertAlmostEqual(3.26, risks.iloc[-1]["raw_value"])
 
     def test_vix_term_structure_uses_vix_over_vix3m(self):
         dates = pd.bdate_range("2018-01-02", periods=300).strftime("%Y-%m-%d").tolist()

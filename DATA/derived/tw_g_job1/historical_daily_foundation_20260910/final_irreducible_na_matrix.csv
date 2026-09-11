@@ -19,7 +19,7 @@ P2,P2.1,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2024-08-21T01:00:00+00:00,Fro
 P2,P2.2,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-01-05T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
 P2,P2.3,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,No complete official historical funding-stress series with an auditable release clock was obtained; current-series substitution is prohibited.
 P2,P2.4,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,The SLOOS route requires first-release vintage values and release timestamps that were not obtained from a PIT-safe public extract.
-P2,P2.5,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"TWSE MI_MARGN is documented with historical Download CSV, but the dated API produced 72 valid rows then 2,122 HTTP 403 responses; complete cached/throttled acquisition remains blocked."
+P2,P2.5,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The current TWSE RWD MI_MARGN route yielded 724 schema-valid cached daily responses after temporary-file recovery, but sequential continuation received HTML protection pages from 2018-12-18 onward; no incomplete panel was materialized."
 P2,P2.6,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2017-01-03T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
 P2,P2.7,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,No official delinquency/default series with a complete historical publication-time extract was obtained.
 P3,P3.1,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-02-07T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
@@ -30,7 +30,7 @@ P3,P3.4,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-01-10T01:00:00+00:00,Fro
 P3,P3.5,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-01-10T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
 P3,P3.6,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-02-05T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
 P3,P3.7,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2017-01-11T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
-P3,P3.8,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"TWSE T86 documented historical Download CSV exists, but complete reproducible same-scope daily acquisition was not obtained after alternate-host attempts; monthly turnover was not substituted."
+P3,P3.8,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The current TWSE RWD T86 route returned schema-valid official probes across 2017, 2020, and 2025, but a complete same-scope daily cache was not acquired without overlapping the MI_MARGN backoff window; FMTQIK was not substituted as a denominator."
 P3,P3.9,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,The historical TAIFEX positioning source is manual-application-only for this foundation and therefore not directly reproducible.
 P4,P4.1,SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED,2017-01-01/2025-12-31,"ALFRED first-release source/vintage routes exist, but the active CorePCE/CoreCPI acceleration semantics are not frozen."
 P4,P4.2,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-02-02T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
@@ -39,7 +39,7 @@ P4,P4.4a,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2017-01-03T01:00:00+00:00,Fr
 P4,P4.4b,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,Forward policy trajectory is explicitly not frozen as a historical PIT formula.
 P4,P4.5,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-01-04T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
 P4,P4.6,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2018-04-20T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
-P4,P4.7,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"Official DGBAS CPI release pages exist, but the complete release-date historical archive was not acquired in this execution."
+P4,P4.7,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2020-03-09T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
 P4,P4.8,SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED,2017-01-01/2025-12-31,"ALFRED NFCI vintage routes exist, but a reproducible decision-time vintage/release mapping is not frozen."
 P5,P5.1,TRUE_FINAL_NA_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,2017-01-01/2025-12-31,Current monthly-revenue open data does not establish company-level historical release-time snapshots or a PIT universe.
 P5,P5.2,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,"The EPS revision breadth universe, revision window, and denominator are not frozen."
@@ -50,11 +50,11 @@ P5,P5.6,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The sem
 P5,P5.7,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,"The capex-growth accounting definition, universe, and denominator are not frozen."
 P5,P5.8,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The FCF/capex ROI accounting normalization and aggregation denominator are not frozen.
 P5,P5.9,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The customer/financing-quality taxonomy and aggregation formula are not frozen.
-P6,P6.1,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"Official MOEA historical releases exist, but the complete release-date industrial-production archive was not acquired in this execution."
-P6,P6.2,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"Official MOF historical export releases exist, but the complete release-date export archive was not acquired in this execution."
-P6,P6.3,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"Official MOEA historical releases exist, but the complete release-date retail-sales archive was not acquired in this execution."
-P6,P6.4,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"Official DGBAS unemployment releases exist, but the complete release-date archive was not acquired in this execution."
-P6,P6.5,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"Official DGBAS payroll/earnings releases exist, but the complete release-date archive was not acquired in this execution."
+P6,P6.1,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The official MOEA historical industrial-production archive is browser-readable, but command-line requests to the documented route returned reproducible Cloudflare HTML 403 responses; no original monthly snapshot was locally cached."
+P6,P6.2,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,"The official MOF parent archive and 128 linked monthly release pages were cached, but the per-release original trade-table attachment family has not yet been fully cached and validated for PIT parsing."
+P6,P6.3,ACQUISITION_BLOCKED,2017-01-01/2025-12-31,The official MOEA retail-sales archive route returned reproducible Cloudflare HTML 403 responses to command-line acquisition; no original monthly snapshot was locally cached.
+P6,P6.4,NA_OUTSIDE_VALID_INTERVAL_OR_WARMUP,before 2019-04-23T01:00:00+00:00,Frozen percentile minimum history and source valid interval are enforced.
+P6,P6.5,SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED,2017-01-01/2025-12-31,"The original DGBAS earnings release package was acquired as 108 release pages and PDFs, but the canonical contract does not fix employment-growth period or CPI-deflation timing for RealWageGrowth."
 P6,P6.6,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The consumer composite source weights and normalization formula are not frozen.
 P6,P6.7,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The household-delinquency series definition and denominator are not frozen.
 P6,P6.8,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,2017-01-01/2025-12-31,The bankruptcy/SME-stress source combination and normalization formula are not frozen.

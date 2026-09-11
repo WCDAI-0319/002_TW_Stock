@@ -40,6 +40,8 @@ SOURCE_UNITS = {
     "P3.4": "SOX index points",
     "P3.5": "Nasdaq Composite index points",
     "P3.6": "NTD per USD",
+    "P4.7": "CPI index points",
+    "P6.4": "Unemployment rate percent",
     "P3.7": "JPY per USD",
     "P4.3": "Percent",
     "P4.4a": "Percent",
@@ -56,20 +58,18 @@ FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE = {
 }
 ACQUISITION_BLOCKED = {
     **{sensor_id: "The index-level formula is frozen, but the official TAIEX OHLC route required for ATR/drawdown inputs was not reproducibly acquired in this execution; constituent membership is not the blocker." for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
-    "P2.5": "TWSE MI_MARGN is documented with historical Download CSV, but the dated API produced 72 valid rows then 2,122 HTTP 403 responses; complete cached/throttled acquisition remains blocked.",
-    "P3.8": "TWSE T86 documented historical Download CSV exists, but complete reproducible same-scope daily acquisition was not obtained after alternate-host attempts; monthly turnover was not substituted.",
-    "P4.7": "Official DGBAS CPI release pages exist, but the complete release-date historical archive was not acquired in this execution.",
-    "P6.1": "Official MOEA historical releases exist, but the complete release-date industrial-production archive was not acquired in this execution.",
-    "P6.2": "Official MOF historical export releases exist, but the complete release-date export archive was not acquired in this execution.",
-    "P6.3": "Official MOEA historical releases exist, but the complete release-date retail-sales archive was not acquired in this execution.",
-    "P6.4": "Official DGBAS unemployment releases exist, but the complete release-date archive was not acquired in this execution.",
-    "P6.5": "Official DGBAS payroll/earnings releases exist, but the complete release-date archive was not acquired in this execution.",
+    "P2.5": "The current TWSE RWD MI_MARGN route yielded 724 schema-valid cached daily responses after temporary-file recovery, but sequential continuation received HTML protection pages from 2018-12-18 onward; no incomplete panel was materialized.",
+    "P3.8": "The current TWSE RWD T86 route returned schema-valid official probes across 2017, 2020, and 2025, but a complete same-scope daily cache was not acquired without overlapping the MI_MARGN backoff window; FMTQIK was not substituted as a denominator.",
+    "P6.1": "The official MOEA historical industrial-production archive is browser-readable, but command-line requests to the documented route returned reproducible Cloudflare HTML 403 responses; no original monthly snapshot was locally cached.",
+    "P6.2": "The official MOF parent archive and 128 linked monthly release pages were cached, but the per-release original trade-table attachment family has not yet been fully cached and validated for PIT parsing.",
+    "P6.3": "The official MOEA retail-sales archive route returned reproducible Cloudflare HTML 403 responses to command-line acquisition; no original monthly snapshot was locally cached.",
 }
 SOURCE_READY_FORMULA_OR_DEPENDENCY_BLOCKED = {
     "P4.1": "ALFRED first-release source/vintage routes exist, but the active CorePCE/CoreCPI acceleration semantics are not frozen.",
     "P4.8": "ALFRED NFCI vintage routes exist, but a reproducible decision-time vintage/release mapping is not frozen.",
     "P5.5": "Official release history exists, but the active growth-plus-acceleration contract does not freeze coefficients or acceleration semantics.",
     "P7.9": "Official MI_QFIIS historical holdings source exists, but the market-cap weighting denominator is not frozen.",
+    "P6.5": "The original DGBAS earnings release package was acquired as 108 release pages and PDFs, but the canonical contract does not fix employment-growth period or CPI-deflation timing for RealWageGrowth.",
 }
 FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN = {
     "P1.6": "The breakout-failure event definition and required adjusted constituent history are not both frozen.",
