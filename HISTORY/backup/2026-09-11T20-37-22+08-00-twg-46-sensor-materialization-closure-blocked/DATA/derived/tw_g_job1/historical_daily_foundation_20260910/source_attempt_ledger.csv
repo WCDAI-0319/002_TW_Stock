@@ -1,0 +1,23 @@
+tier,route,sensors,endpoint,attempt_result,materialization_status,blocker_or_note
+Tier1,TWSE_FMTQIK,P3.1,https://www.twse.com.tw/exchangeReport/FMTQIK,2017-2025 monthly raw responses acquired,MATERIALIZED,108 monthly payloads; T-close eligible next Taiwan tradable open
+Tier1,CBOE_VIX,P3.2,https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv,full history acquired,MATERIALIZED,official close eligible next Taiwan tradable open
+Tier1,NASDAQ_SOX,P3.4,https://api.nasdaq.com/api/quote/SOX/historical,2017-2025 history acquired,MATERIALIZED,official index history; latest completed US close only
+Tier1,NASDAQ_COMP,P3.5,https://api.nasdaq.com/api/quote/COMP/historical,2017-2025 history acquired,MATERIALIZED,official index history; latest completed US close only
+Tier1,CBC_USDTWD,P3.6,https://www.cbc.gov.tw/en/lp-4237-2.html,2017-2025 annual daily pages acquired,MATERIALIZED,official interbank close eligible next Taiwan tradable open
+Tier1,CBC_CALL_LOAN,P2.6,https://www.cbc.gov.tw/en/lp-696-2.html,170 official history pages acquired and hash-locked,MATERIALIZED,5,896 daily rates; next Taiwan tradable open; frozen Median60/Delta5 formula
+Tier1,FRED_DEXJPUS,P3.7,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS,2016-2025 history acquired,MATERIALIZED,Fed H.10 identity preserved; next Taiwan session
+Tier1,FRED_DFII10,P4.3,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10,preserved certified panel verified,MATERIALIZED,exact 0.70 LevelPct plus 0.30 V20Pct closure
+Tier1,TWSE_MI_INDEX_TPEX,P1.1|P1.2|P1.3|P1.4|P1.5|P1.7|P1.8|P1.9|P1.10|P1.11|P1.15|P1.16,https://www.twse.com.tw/exchangeReport/MI_INDEX,TWSE route response verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete survivorship-safe adjusted membership/trading-presence chain unavailable; proxies prohibited
+Tier1,TWSE_T86,P3.8,https://www.twse.com.tw/rwd/en/fund/T86,dated response verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,full same-scope daily foreign-flow and turnover extract blocked; monthly turnover is not a substitute
+Tier1,TWSE_BWIBBU,P7.1,https://www.twse.com.tw/exchangeReport/BWIBBU_d,dated response verified,FINAL_NA_FORMULA_OR_DENOMINATOR_NOT_FROZEN,individual PE/PB rows lack frozen same-date market aggregate weighting denominator
+Tier2,TWSE_MI_MARGN,P2.5,https://www.twse.com.tw/exchangeReport/MI_MARGN,"72 valid then 2,122 HTTP 403 responses across 2,194 dated requests",FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete reproducible daily raw panel unavailable
+Tier2,ALFRED_CORE_INFLATION,P4.1,https://alfred.stlouisfed.org/,route class verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,first-release vintages and exact release timestamps not materialized
+Tier2,FRED_NFCI,P4.8,https://fred.stlouisfed.org/series/NFCI,series route verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,historical revision/vintage availability not certified
+Tier2,MOPS_MONTHLY_REVENUE,P5.1,https://data.gov.tw/dataset/94026,current open-data route verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,no historical company-level release-time snapshots or PIT universe proof
+Tier2,MOEA_EXPORT_ORDERS,P5.5,https://service.moea.gov.tw/EE520/investigate/InvestigateBA.aspx?lang=E,official query route verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete release-time historical archive not directly materialized
+Tier2,MOEA_INDUSTRIAL_PRODUCTION,P6.1,https://service.moea.gov.tw/EE520/investigate/InvestigateDB.aspx?lang=E,official query route verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete release-time historical archive not directly materialized
+Tier2,MOF_EXPORTS,P6.2,official Taiwan trade-statistics route class,route class identified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete release-time historical archive not directly materialized
+Tier2,MOEA_RETAIL_SALES,P6.3,https://www.moea.gov.tw/Mns/dos_e/home/Home.aspx,official query route verified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete release-time historical archive not directly materialized
+Tier2,DGBAS_UNEMPLOYMENT,P6.4,official DGBAS labor-statistics route class,route class identified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete historical release-time series not directly materialized
+Tier2,DGBAS_PAYROLL_WAGE,P6.5,official DGBAS earnings-statistics route class,route class identified,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,complete historical release-time series not directly materialized
+Tier2,TWSE_MI_QFIIS,P7.9,official TWSE MI_QFIIS endpoint variants,direct endpoint variants probed,FINAL_NA_PUBLIC_SOURCE_UNAVAILABLE_OR_NOT_PIT_SAFE,historical foreign-holdings public route not directly obtainable

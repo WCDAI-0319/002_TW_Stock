@@ -1,0 +1,17 @@
+sensor,weight,formula_or_status,single_pool_collapse_role
+200dma_structure,3.0,"0.6*(-(Close-MA200)/ATR20)+0.4*(-Slope20(MA200))",not_eligible_alone
+50dma_structure,3.0,"0.65*(-(Close-MA50)/ATR20)+0.35*(-Slope10(MA50))",eligible
+20dma_recovery_impulse,1.5,"Impulse20=0.5*Return5D+0.5*((Close-MA20)/ATR20); RawRisk=-Impulse20",not_eligible_alone
+drawdown_level,2.0,"DD=Close/RollingHigh252-1; RawRisk=-DD",not_eligible_alone
+drawdown_velocity,2.5,"0.65*pct(DDVel5 risk)+0.35*pct(DDVel20 risk)",eligible
+hh_hl_breakout_failure,1.5,"0.6*structure_break+0.4*breakout_failure_rate; exact swing semantics SPEC_GAP",conditional_after_spec_gap_closed
+breadth50,2.0,"1 - (# constituents Close>MA50 / # valid PIT constituents)",eligible
+breadth200,1.5,"1 - (# constituents Close>MA200 / # valid PIT constituents)",not_eligible_alone
+advance_decline_trend,1.5,"negative 20D AD momentum / robust dispersion",eligible
+new_high_new_low,1.5,"-log((NH+1)/(NL+1))",eligible
+equal_weight_vs_cap_weight,1.0,"-(Return20(EqualWeight PIT universe)-Return20(TAIEX))",not_eligible_alone
+top_contribution_concentration,1.0,"Top10 absolute/positive index contribution share; denominator must be documented",not_eligible_alone
+tsmc_leader_dependence,1.0,"TAIEX-vs-ex-TSMC or leader-dependence proxy from PIT-safe data",source_pit_blocker
+leader_fragility,0.5,"1 - (# PIT top leaders above MA50 / valid leader count)",not_eligible_alone
+limit_down_breadth,1.0,"(# Return<=-9% + 0.5*# -9%<Return<=-7%) / valid PIT universe",eligible
+gap_liquidity_disorder,0.5,"max(0,(Close_prev-Open_t)/ATR20); prefer breadth-aware gap/volume shock",eligible
