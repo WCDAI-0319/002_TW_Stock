@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB1-TWG-PIT-MATERIALIZATION-CLOSURE-20260911-30
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: da29f2ee583caac12ecd6019bd0a70ef6e4a0fb7
