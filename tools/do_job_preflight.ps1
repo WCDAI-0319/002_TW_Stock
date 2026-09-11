@@ -43,6 +43,17 @@ if (-not $ChangedPaths) { $ChangedPaths = @(git diff --name-only "$BeforeHead..$
 $inbox = Get-Metadata $InboxPath
 $state = Get-Metadata $StatePath
 $blob = (git hash-object $InboxPath).Trim()
+$inputBytes = (Get-Item -LiteralPath $InboxPath).Length
+$stateBytes = (Get-Item -LiteralPath $StatePath).Length
+if ($inputBytes -gt 2500) { Stop-Preflight "CODEX_INPUT.md exceeds 2500-byte dispatch payload limit" $ChangedPaths }
+if ($stateBytes -gt 1200) { Stop-Preflight "CODEX_JOB_STATE.md exceeds 1200-byte dispatch payload limit" $ChangedPaths }
+$ingressPath = $inbox.ingress
+if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
+    if (-not (Test-Path -LiteralPath $ingressPath)) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
+    $handoffBytes = (Get-Item -LiteralPath $ingressPath).Length
+    $hasPayloadException = @(Select-String -LiteralPath $ingressPath -Pattern '^payload_exception_reason:\s*\S' -Encoding UTF8).Count -gt 0
+    if ($handoffBytes -gt 5000 -and -not $hasPayloadException) { Stop-Preflight "declared handoff exceeds 5000-byte payload limit without payload_exception_reason" $ChangedPaths }
+}
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 
