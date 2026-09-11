@@ -1,43 +1,84 @@
-# Delta — TEMPORARY research asset lane + Run One cleanup skill port
+# Delta — Run One -> Run Two Skill Inheritance Closure
 
-Task: `GOV-TEMPORARY-CLEANUP-GATE-20260911-29`
+Task: `GOV-SKILL-INHERITANCE-CLOSURE-20260911-29`
 
 ## Authority
-- Run One cleanup authority (READ ONLY): `WCDAI-0319/001_stock-strategy@3eaf096651849d3e6dc683afe5a3330b492987de:SKILLS/cleanup-research-artifacts/SKILL.md`
-- Run Two: `CENTRAL/WORKSPACE_POLICY.md`, `AGENTS.md`, `README.md`, `SKILLS/workspace-hygiene/SKILL.md`, `tools/gpt_dispatch_write_scope.ps1`, `tools/do_job_preflight.ps1` and their tests.
+- Run Two `CENTRAL/ROADMAP.md` Job 0 requires Skill Inheritance Audit for 10 Run One skills.
+- Run One skill authority is READ ONLY at `WCDAI-0319/001_stock-strategy@3eaf096651849d3e6dc683afe5a3330b492987de:SKILLS/**`.
+- Run Two authority: `CENTRAL/WORKSPACE_POLICY.md`, `README.md`, `AGENTS.md`, existing `SKILLS/**`, dispatch/preflight tools and tests.
 
-## Delta
-1. Port/adapt the existing Run One `cleanup-research-artifacts` skill into Run Two as `SKILLS/cleanup-research-artifacts/SKILL.md`. Preserve its core semantics: current-state sync, two-phase approval, classify, backup/archive rather than delete research evidence, repoint references, signposts, verification. Adapt only paths/ownership to Run Two.
-2. Add root `TEMPORARY/` as GPT research-artifact preservation lane, distinct from `DATA/Download/`.
-   - GPT may write generated intermediate research files here immediately.
-   - Codex must NOT read/scan `TEMPORARY/**` by default during normal `do job`.
-   - Keep a compact `TEMPORARY/MANIFEST.csv` with at least: `path,created_at,topic,artifact_type,purpose,source_or_basis,status`.
-   - Status vocabulary: `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, `DISCARDABLE`.
-3. Expand GPT dispatch write allowlist to include `TEMPORARY/**` in addition to the existing control pair and `DATA/Download/**`; keep all canonical/model/result/code surfaces forbidden to GPT.
-4. Define mandatory `Temporary Sweep` triggers:
-   - Job/phase freeze or close;
-   - transition to next phase/job;
-   - major research milestone close / final handoff or checkpoint;
-   - explicit user request to consolidate stage outputs;
-   - **before execution of `cleanup-research-artifacts` skill**.
-5. Temporary Sweep behavior:
-   - Read `TEMPORARY/MANIFEST.csv` first; do not blindly open every file.
-   - Classify each unresolved item as promote to canonical durable path, archive/supersede with lineage, or discardable.
-   - Never delete unique research evidence.
-   - Produce a compact promotion/archive mapping and ensure canonical references are repaired.
-   - `unresolved > 0` blocks phase close and blocks cleanup execution.
-6. Cleanup hard pre-gate:
-   - cleanup skill may plan while unresolved Temporary items exist, but Phase 2 execution (move/archive/delete/slim) MUST NOT start until Temporary Sweep finishes with unresolved=0.
-   - cleanup must not directly delete `TEMPORARY/**` without the sweep disposition/mapping.
-7. Make `SKILLS/workspace-hygiene/SKILL.md` hand off actual cleanup to `SKILLS/cleanup-research-artifacts/SKILL.md`, matching Run One semantics.
-8. Keep Job28 token-efficiency rules: store once/reference everywhere, delta-only handoffs, incremental reads, compact dispatch. Do not duplicate large policy text across docs; place ownership rules once and reference them.
+## 1. Close the 10-skill inheritance audit
+Run One inventory:
+`backup`, `cleanup-research-artifacts`, `data`, `optimize`, `performance`, `profit_sum`, `release`, `research`, `rule_audit`, `workspace-hygiene`.
+
+Produce one compact inheritance matrix with: Run One skill, Run Two disposition, Run Two path, adaptation summary, dependency/Job ownership.
+
+Existing Run Two skills:
+- `backup`
+- `data`
+- `rule_audit`
+- `workspace-hygiene`
+
+For these four: compare against Run One and PRESERVE the Run Two-adapted version unless a concrete missing semantic is proven. Do not overwrite them with Run One text.
+
+Missing Run Two skills to adapt and add:
+- `cleanup-research-artifacts`
+- `research`
+- `optimize`
+- `performance`
+- `profit_sum`
+- `release`
+
+Do not verbatim-copy stale Run One paths/authority. Adapt to Run Two Job0-Job5 ownership, 2026 holdout, Run One read-only boundary, current MODEL/DATA/RESULTS/HISTORY ownership, explicit user gates, and Job28 token-efficient `store once, reference everywhere` rules.
+
+Minimum dependency semantics to preserve:
+- `workspace-hygiene -> cleanup-research-artifacts`
+- `research -> optimize -> performance -> user approval -> release`
+- `profit_sum` is comparison/attribution, not rule optimization; align yearly-reset behavior with Run Two Job 2 where applicable.
+- Research/optimize/performance/release must not silently cross Run Two Job ownership or open 2026 early.
+
+## 2. TEMPORARY research-artifact lane
+Add root `TEMPORARY/` as GPT-generated intermediate research artifact preservation, distinct from `DATA/Download/`.
+- GPT may write `TEMPORARY/**`; canonical/model/code/result/governance surfaces remain forbidden except existing dispatch controls.
+- Codex does not read/scan TEMPORARY by default during ordinary `do job`.
+- Maintain compact `TEMPORARY/MANIFEST.csv`: `path,created_at,topic,artifact_type,purpose,source_or_basis,status`.
+- statuses: `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, `DISCARDABLE`.
+- Expand GPT write-scope guard/tests to allow `TEMPORARY/**`.
+
+## 3. Mandatory Temporary Sweep
+Trigger before:
+- Job/phase freeze or close;
+- next phase/job transition;
+- major research milestone close, final handoff or checkpoint;
+- explicit user stage-consolidation request;
+- **Phase 2 execution of `cleanup-research-artifacts`**.
+
+Sweep rules:
+- read manifest first, not every artifact blindly;
+- resolve each item to promote, archive/supersede with lineage, or discardable;
+- never delete unique research evidence;
+- repair canonical references after promotion;
+- unresolved > 0 blocks phase close and cleanup execution.
+
+Cleanup keeps the Run One two-phase approval model. Planning may occur before sweep closure; move/archive/delete/slim execution may not. Cleanup may not directly delete TEMPORARY without disposition/mapping.
+
+## 4. Governance integration
+- Update `workspace-hygiene` so ACTIONABLE cleanup points to the actual cleanup skill.
+- Put rules in their single owning surfaces; README/AGENTS/HANDOFF should use concise pointers, not duplicate policy.
+- Backup before governance/skill/architecture mutation.
+- No model/data research truth changes in this Job.
 
 ## Verification
-- Tests prove GPT guard accepts `TEMPORARY/**` and rejects canonical paths.
-- Tests/inspection prove normal preflight does not ingest TEMPORARY by default.
-- Cleanup skill contains explicit Temporary Sweep pre-gate and preserves its two-phase user approval gate.
-- Workspace policy/README/AGENTS contain concise pointers only, with no contradictory ownership.
-- `DATA/Download/` empty at completion; archive this ingress.
+- 10/10 inheritance matrix has no unclassified skill.
+- Six missing skills exist as Run Two adapters and pass path/ownership review.
+- Four existing skills are not regressed by Run One overwrite.
+- GPT guard accepts TEMPORARY and still rejects canonical paths.
+- normal preflight ignores TEMPORARY unless active task explicitly references it.
+- cleanup has Temporary Sweep hard pre-gate plus explicit user approval gate.
+- `DATA/Download/` empty after ingress archival.
+
+## Final hard gate — Rule Audit
+After all Job29 changes and tests, execute `SKILLS/rule_audit/SKILL.md` over the resulting governance/skills/workflow/file architecture. Re-scan after repairs. `Total Unresolved` must equal `0`; otherwise Job29 is BLOCKED. Record the final rule-audit result in the single primary Job29 result.
 
 ## Completion
-`TEMPORARY_CLEANUP_GATE_COMPLETE` or `TEMPORARY_CLEANUP_GATE_BLOCKED`.
+`SKILL_INHERITANCE_CLOSURE_COMPLETE` only if all verification passes and final Rule Audit PASSes with `Total Unresolved = 0`; otherwise `SKILL_INHERITANCE_CLOSURE_BLOCKED`.
