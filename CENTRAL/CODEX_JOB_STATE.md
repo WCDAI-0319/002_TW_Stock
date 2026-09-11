@@ -1,18 +1,20 @@
-status: COMPLETE
-task_id: JOB1-TWG-FINAL-G-CLOSURE-20260911-24
+status: READY
+task_id: JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: f7b7e28f424064fbb78230cf2477014a13009583
+input_hash_or_blob: a1b84f75cd7d3ce40f126e616a387c2b36ae7de6
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 
 # Codex Job State
 
-Status: `COMPLETE`
+Status: `READY`
 
-Completed task: final TW-G Job 1 closure under zero-conceptual-NA contract.
+Active task: Rapid20 official 2017-2025 PIT/raw-market source certification.
 
-Final task state: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
+Phase 0: consume the single `GPT_HANDOFF_20260911_RAPID20_PIT_SOURCE_CERTIFICATION/HANDOFF.md`, archive ingress, verify Download empty, then execute.
 
-Phase 0 consumed `GPT_HANDOFF_20260911_TWG_FINAL_G_CLOSURE/HANDOFF.md`, archived it under the task ID, and verified `DATA/Download/` empty. The deterministic 2,194-date replay passed. The 69-concept matrix has 23 PIT-certified materialized sensors, 33 executable original contracts pending exact PIT panels, 13 explicit `REPLACEMENT_V1` contracts pending exact PIT panels, and zero permanent conceptual blanks.
+Frozen boundaries: generator `RAPID20-D93-8-GENERATED-SCANNER`; benchmark 0050; recovered 2018-2025 prior-year threshold table unchanged; no threshold search, D32/D36, exits, PnL/NAV, or 2026 outcomes.
 
-Pending contracts remain date-level NA, add no coverage, and cannot cause favorable-state imputation. No threshold/cap tuning, 2026 outcomes, Monster50/Rapid20 tuning, Job 2, allocation, sizing, or NAV work occurred.
+Primary certification scope: official TWSE+TPEx full-market ordinary-equity OHLCV; independent lifecycle/universe; complete raw-price corporate-action quarantine; PIT-safe 0050 continuity benchmark; frozen feature replay; threshold temporal certification; official-vs-legacy diagnostics; tests + Rule Audit.
+
+Completion target: `RAPID20_PIT_SOURCE_CERTIFIED_READY_FOR_JOB1_REBUILD` or one consolidated `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`, then STOP.
