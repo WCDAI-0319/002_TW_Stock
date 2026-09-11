@@ -1,4 +1,4 @@
-status: READY
+﻿status: COMPLETE
 watcher_execution: MANUAL
 task_id: GOV-DISPATCH-BRANCH-MIGRATION-20260911-33
 target_repo: WCDAI-0319/002_TW_Stock

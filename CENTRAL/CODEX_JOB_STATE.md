@@ -1,4 +1,4 @@
-status: READY
+﻿status: COMPLETE
 task_id: GOV-DISPATCH-BRANCH-MIGRATION-20260911-33
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: a85b8fcae1d2c2cc978eb6a6d489c3145e6ce341
