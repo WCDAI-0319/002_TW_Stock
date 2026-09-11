@@ -60,8 +60,9 @@ The project default structure includes local PGT/Codex communication tooling:
 
 Tooling role:
 
-- `CENTRAL/CODEX_INPUT.md` is the sole human-readable, manual dispatch inbox.
-- `CENTRAL/CODEX_JOB_STATE.md` is the matching machine transaction state.
+- `gpt-dispatch` owns `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, feasibility artifacts, and transient ingress; `main` never merges those control-plane transactions.
+- `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
+- A READY transaction requires `feasibility_status: FEASIBLE` and a dispatch-branch `feasibility_ref` whose machine header is `status: FEASIBLE`; unknown or blocked feasibility forbids READY and cannot be deferred to executor Phase 0.
 - The watcher synchronizes and validates the manual inbox only; it does not launch Codex.
 - `do job` is the default manual execution path. It pulls with `--ff-only`, runs `tools/do_job_preflight.ps1`, and proceeds only when the helper returns `EXECUTE`. The watcher is optional convenience tooling.
 - `CODEX_INPUT_CONFIRM.md`, `CODEX_INPUT_AUTO.md`, CONFIRM mode, AUTO mode, and auto-authorization are superseded legacy architecture, not active authority.

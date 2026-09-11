@@ -1,4 +1,4 @@
-status: READY
+status: SUPERSEDED
 task_id: JOB1-TWG-ACQUISITION-FIRST-CLOSURE-20260911-32
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7e5866ab7d4bab9ea5ce7dc04319a56309aaf3aa

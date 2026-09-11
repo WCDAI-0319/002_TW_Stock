@@ -1,10 +1,10 @@
-status: READY
+status: SUPERSEDED
 watcher_execution: MANUAL
 task_id: JOB1-TWG-ACQUISITION-FIRST-CLOSURE-20260911-32
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: dd793d820d2dc5142c0ad0937f092cbb4c290543
-ingress: DATA/Download/GPT_HANDOFF_20260911_TWG_ACQUISITION_FIRST_CLOSURE/HANDOFF.md
+ingress_archive: HISTORY/ingress/JOB1-TWG-ACQUISITION-FIRST-CLOSURE-20260911-32/HANDOFF.md
 use_skills: SKILLS/data/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority: Job24 frozen G closure contract; TEMPORARY/TWG_FEASIBILITY_SCAN_20260911.md; current TW-G evidence.

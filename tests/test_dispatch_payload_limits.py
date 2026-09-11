@@ -8,11 +8,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFLIGHT = ROOT / "tools" / "do_job_preflight.ps1"
+ACK = ROOT / "tools" / "ack_dispatch.ps1"
 
 
 class DispatchPayloadLimitTests(unittest.TestCase):
     def _git(self, repo: Path, *args: str) -> str:
-        return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+        result = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True)
+        if result.returncode:
+            raise RuntimeError(f"git {' '.join(args)} failed: {result.stderr.strip()}")
+        return result.stdout.strip()
 
     def _commit(self, repo: Path, message: str) -> str:
         self._git(repo, "add", "-A")
@@ -33,9 +37,16 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text("status: COMPLETE\n", encoding="utf-8")
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text("status: COMPLETE\n", encoding="utf-8")
         base = self._commit(repo, "base")
+        remote = repo.parent / f"{repo.name}-origin.git"
+        self._git(repo, "init", "--bare", str(remote))
+        self._git(repo, "remote", "add", "origin", str(remote))
+        self._git(repo, "push", "origin", "main")
+        self._git(repo, "checkout", "-b", "gpt-dispatch")
+        (repo / "TEMPORARY").mkdir(exist_ok=True)
+        (repo / "TEMPORARY" / "proof.md").write_text("status: FEASIBLE\n", encoding="utf-8")
         input_text = (
             "status: READY\nwatcher_execution: MANUAL\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
-            f"dispatch_base_commit: {base}\ningress: DATA/Download/ONE/HANDOFF.md\n"
+            f"dispatch_base_commit: {base}\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
             + (f"use_skills: {use_skills}\n" if use_skills else "")
             + ("#" * input_padding)
         )
@@ -49,6 +60,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text(state_text, encoding="utf-8")
         (repo / "DATA" / "Download" / "ONE" / "HANDOFF.md").write_text(handoff_body, encoding="utf-8")
         self._commit(repo, "dispatch")
+        self._git(repo, "push", "origin", "gpt-dispatch")
+        self._git(repo, "checkout", "main")
         return temporary, repo, base
 
     def _preflight(self, repo: Path, base: str, *, test_mode: bool = True) -> tuple[int, dict]:
@@ -120,6 +133,27 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base, test_mode=False)
             self.assertEqual(0, code)
             self.assertEqual("EXECUTE", payload["decision"])
+
+    def test_ack_completes_remote_transaction_once_without_leaving_main(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code)
+            self.assertEqual("main", self._git(repo, "branch", "--show-current"))
+            result = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", payload["dispatch_head"] and self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                cwd=repo, capture_output=True, text=True,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+            self._git(repo, "fetch", "origin", "gpt-dispatch")
+            remote_input = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
+            self.assertEqual("COMPLETE", remote_input.split(":", 1)[1].strip().splitlines()[0])
+            self.assertEqual("main", self._git(repo, "branch", "--show-current"))
+            replay = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                cwd=repo, capture_output=True, text=True,
+            )
+            self.assertNotEqual(0, replay.returncode)
 
 
 if __name__ == "__main__":
