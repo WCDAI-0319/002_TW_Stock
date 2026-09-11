@@ -1,7 +1,7 @@
 # Current Status
 
 mainline_status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
-governance_status: `GOV_STRUCTURAL_CLEANUP_BLOCKED`
+governance_status: `GOV_STRUCTURAL_CLEANUP_COMPLETE`
 
 ## Job 1 current truth
 
@@ -24,4 +24,4 @@ There is no active READY control pair on main. `gpt-dispatch` is the sole dispat
 ## Governance cleanup checkpoint
 
 - Job40 moved the tracked TW-G ingress evidence to `HISTORY/ingress/tw_g_gpt_handoff_20260910/`, archived the tracked request and historical plan, and moved active executor runtime semantics to `tools/.runtime/codex/`.
-- The remaining Job40 blocker is local-only: the obsolete generated `.codex-watcher/` directory could not be removed because the local execution safety policy rejected the requested deletion. It contains no authority or canonical evidence and remains ignored solely as a cleanup residue. See `RESULTS/GOV_STRUCTURAL_CLEANUP_BLOCKED_20260912.md`.
+- The obsolete generated runtime residue was manually removed and final verification completed. See `RESULTS/GOV_STRUCTURAL_CLEANUP_COMPLETE_20260912.md`.
