@@ -1,11 +1,11 @@
-status: BLOCKED
+status: READY
 task_id: GOV-STRUCTURAL-CLEANUP-20260911-40
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: d811f9bf2864f9b27f0c8efe352238ed784a51a4
+input_hash_or_blob: 7a9f194e3b85235b20fc86c544032a8d2a217172
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: e645211d6ff49fbef4589baabcf2d15457bba3c9
-dispatch_parent_commit: c33a71dc91b5f50ca162d53427eb576b0de62725
+dispatch_base_commit: 6abe80c219e5057625508447a9e84eb1cd7df38f
+dispatch_parent_commit: af910f7d0e4bcf33afae2ae457e13b76972b88c7
 feasibility_status: FEASIBLE
 feasibility_ref: TEMPORARY/GOV_STRUCTURAL_CLEANUP_FEASIBILITY_20260911.md
 mainline_job: JOB1
