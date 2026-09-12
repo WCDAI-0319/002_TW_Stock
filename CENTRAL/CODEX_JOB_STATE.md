@@ -1,9 +1,10 @@
 status: READY
 task_id: GOV-EXECUTOR-TOKEN-EFFICIENCY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 920f0fbd1d1bd706fa0d945f6ad265b1109004d7
+input_hash_or_blob: 7e9f2dab4ec5c1bb4fd2fd0d53d2161220b4d4f6
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: fd749dee91b2efa77bbe3cef4a41f205602d50c2
-mainline_job: GOVERNANCE
+dispatch_parent_commit: f63b63cfa587b2738aec541ac6b48b31e027a61f
+mainline_job: JOB1
 uses_2026_outcomes: false
