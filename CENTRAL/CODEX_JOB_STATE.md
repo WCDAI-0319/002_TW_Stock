@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV-EXECUTOR-TOKEN-EFFICIENCY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 50fb533845247ec988ab7a60fed282f4a7d65dc3
@@ -8,5 +8,3 @@ dispatch_base_commit: a2d9b1684b5b3eb0354f9894beefc144daa63fc6
 dispatch_parent_commit: 419afbfda8b40a542d4b7652262af01692f64b27
 mainline_job: JOB1
 uses_2026_outcomes: false
-running_main_base: a2d9b1684b5b3eb0354f9894beefc144daa63fc6
-running_input_blob: 50fb533845247ec988ab7a60fed282f4a7d65dc3
