@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB45-TWG3-FREE-ONLY-SEMANTIC-EQUIVALENT-RECOVERY-20260913
+status: READY
+task_id: JOB46-GOV-CURRENT-STATUS-SYNC-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 9c75504de832f784fbc09f8be13d3102ab861469
+input_hash_or_blob: 4a3e42afb2dc6ffc371cd0cc64ebe297787ecc97
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 04f5b65413878d499cce32535721256b081aa69e
-dispatch_parent_commit: 447ad187ce2f8e45e6e9052fa16d1e8a7bb10e42
+dispatch_base_commit: f954301cec8d46bdc65034b78e41d66fb5336b14
+dispatch_parent_commit: ba254b0bae0ce89016d1529b07fdd47eaf7901c9
 mainline_job: JOB1
 uses_2026_outcomes: false
