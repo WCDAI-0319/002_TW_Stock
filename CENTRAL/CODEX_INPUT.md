@@ -1,56 +1,70 @@
-status: COMPLETE
-task_id: GOV-EXECUTOR-TOKEN-EFFICIENCY-20260912
+status: READY
+task_id: JOB38-TWG3-INTEGRITY-REPAIR-20260912
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: a2d9b1684b5b3eb0354f9894beefc144daa63fc6
-dispatch_parent_commit: 419afbfda8b40a542d4b7652262af01692f64b27
+dispatch_base_commit: 177baec428f4be2b2c99cc26f3df03bef4b67d80
+dispatch_parent_commit: 16016ccc67d25be518f50e4c77d6f8357198d1d9
 mainline_job: JOB1
 uses_2026_outcomes: false
 
-use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/backup/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
-- CENTRAL/WORKSPACE_POLICY.md
+- MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
+- DATA/derived/tw_g_job1/historical_daily_foundation_job37b_20260912/sensor_source_certification_matrix.csv
+- DATA/Download/TW_G3_INTEGRITY_REPAIR_CONTRACT_20260912.md on gpt-dispatch (GPT-approved task delta; ingest/promote to canonical main documentation before implementation)
 - CENTRAL/CURRENT_STATUS.md
-- CENTRAL/DISCUSSION_BRIEF.md
-- SKILLS/data/SKILL.md
-- existing do-job / dispatch tooling and its focused tests
-- Job37B dispatch and checkpoint are audit evidence only; do not resume TW-G research
+- CENTRAL/WORKSPACE_POLICY.md
+- CODE/tw_g/sources.py
+- CODE/tw_g/materialize.py
+- CODE/tw_g/run_historical_foundation.py
+- CODE/tw_g/engine.py only as frozen behavior reference; do not intentionally modify
+- tests/test_tw_g_sources.py
+- tests/test_tw_g_materialize.py
+- tests/test_tw_g_engine.py
+- tests/test_tw_g_pit.py
 
 target:
-Refactor the existing executor/dispatch governance to make executor activity observable and materially reduce repeated context/token work, without creating a second governance system or changing research/model truth.
+Repair semantic/source/PIT integrity of the existing tuned 69-slot TW-G without redesigning or retuning G. TW_G3 is an integrity-clean version of the existing architecture, not a new Core-only model.
 
 delta:
-- Preserve task lifecycle READY -> RUNNING -> COMPLETE/BLOCKED/FAILED. Add executor_status with only RUNNING and PENDING while task status is RUNNING. RUNNING means actively executing; PENDING means the executor has returned to the user and is waiting for input. PENDING is transient/zero-side-effect: no checkpoint, brief, push, or task-lifecycle transition solely because it is pending.
-- Continue from PENDING resumes the same task/workspace directly, sets executor_status back to RUNNING, does not reacquire the do-job lock, and must not perform broad recovery reads when current context/workspace is intact.
-- Stop means the current round is intentionally closed. Do not run brief-and-push first. Stop performs the existing check-and-push/terminal-closure responsibilities once: scoped verification, reconcile affected canonical owners, checkpoint/push, and terminal ACK. Do not misclassify a user stop as an exhausted research blocker; preserve a precise user-stopped/authorization-withdrawn reason within the existing terminal representation rather than inventing another task lifecycle state.
-- Keep brief-and-push as an exceptional recovery/handoff tool for session/executor/context transfer, not a normal Pending/Continue/Stop step.
-- Enforce the existing Skill-owns-HOW / dispatch-owns-WHAT and incremental-read rules. Do not duplicate rules already present in WORKSPACE_POLICY or skills. Dispatch content that already has a canonical owner must use exact path plus section/hash/filter/pointer where practical; inline only the task-specific delta, scope, boundaries, and acceptance information not already owned elsewhere.
-- Add focused compliance validation/tests so a dispatch patterned like Job37B cannot silently re-inline large existing HOW/authority content. Do not impose arbitrary byte limits; validate responsibility/duplication structure instead.
-- For large tables/manifests, consume the narrowest useful slice first (exact rows/section/filter/delta); escalate to full-file or broader repo reads only when the narrower authority is insufficient. Reuse the existing incremental-read architecture rather than creating a parallel read system.
-- Replace open-ended mega-job execution guidance with bounded dependency/source-family execution units when work spans many shared source families. Parallel agents are optional, not default: use them only for genuinely independent scopes without substantial shared-context or write overlap. Do not hard-code an agent count.
-- Verification policy: use focused tests/replay during intermediate source-family work; reserve full-system/full-ledger replay for phase/terminal gates or when a dependency change requires it. Preserve correctness gates; do not weaken PIT/source/model validation.
-- Acquisition routing: user/GPT attachments continue through gpt-dispatch/DATA/Download. Codex network acquisition must not use Windows Downloads or other paths outside RUN_TWO_ROOT as a staging lane. Exploratory/unaccepted acquisition may use a controlled local temporary lane inside RUN_TWO_ROOT; accepted durable source raw may go directly to DATA/raw with provenance/hash. Do not force durable raw through an unnecessary extra copy stage.
-- Managed TEMPORARY is non-blocking by default. Presence alone must not block a later job. Only unmanaged, ownership-ambiguous, conflicting, or active-owned temporary state may block task start. Reuse the existing TEMPORARY manifest model when present; do not require TEMPORARY to be empty at terminal closure. This must not weaken tracked-worktree cleanliness or evidence preservation.
-- Fix do-job preflight observability: remote dispatch metadata must be fetched/read before a local dirty-worktree STOP is reported, so a hygiene blocker cannot cause stale dispatch-state reporting. This must not weaken the clean-worktree execution gate or mutate the worktree before that gate passes.
-- Because this changes governance/workflow/authority behavior, first perform the required scoped Backup before mutation. After implementation run focused lifecycle/dispatch tests, workspace-hygiene checks, then the applicable Rule Audit. Repair any conflict caused by this patch within scope.
+- First ingest DATA/Download/TW_G3_INTEGRITY_REPAIR_CONTRACT_20260912.md and promote its approved delta into a canonical MODEL/TW_G integrity contract/manifest owner following repo conventions. Do not treat gpt-dispatch as canonical model truth after promotion.
+- Preserve all 69 original sensor slots and original weights. Add/maintain two independent per-slot statuses: semantic integrity and source/PIT integrity. Semantic completeness and data completeness must never be collapsed into one status.
+- Add a machine-readable 69-slot integrity manifest carrying at least: pool, sensor_id, original_semantics, original_weight, current_series_id, lineage_kind, semantic_integrity, source_pit_integrity, valid_from, valid_to, repair_action, evidence/source pointer.
+- Default rule: any sensor not explicitly listed in the approved exception registry keeps original semantics/formula/weight; work is source/PIT completion only.
+- Restore/fail-close semantic-break slots exactly as approved: P3.9, P4.4b, P5.2, P5.4, P5.6, P5.7. Current replacement series may remain sidecar evidence where useful but must not silently occupy the original tuned slot.
+- Preserve explicitly allowed proxy inheritance for P2.3 and P6.7, with source/PIT certification tracked separately.
+- Keep P5.9, P6.8, P7.10 current near-proxy series as sidecar only unless original semantics are reproducibly recovered; otherwise original slot remains fail-closed NA.
+- Repair/clarify P1.6, P1.16, P6.6, P7.6 exactly per approved contract: recover P1.6 exact semantics or fail-close; narrow P1.16 semantic label without retuning formula; repair P6.6 toward original consumer semantics without retuning; record P7.6 hedge-contamination limitation without redesigning its frozen formula.
+- Add focused regression tests before/with implementation so semantic-break replacements cannot inherit original slots without explicit approval and frozen engine invariants remain unchanged.
+- After semantic integrity is protected, continue historical 2017-2025 PIT completion by bounded dependency/source-family units. Use focused verification between units; reserve full-system/full-ledger replay for phase/terminal gates or dependency-required cases.
+- For every missing interval distinguish STRUCTURAL_NOT_ELIGIBLE from ACQUISITION_OR_MATERIALIZATION_GAP. Do not shrink coverage denominators merely because current materialization begins late.
+- Produce a terminal audit that reports: 69-slot semantic status, source/PIT valid intervals, structural vs acquisition gaps, approved proxies, sidecar proxies, unresolved fail-closed slots, materialized counts, and explicit zero-drift proof for frozen G behavior.
 
 boundaries:
-- Governance/tooling only. Do not resume Job37B or acquire remaining TW-G sensors.
-- Do not change Monster50, Rapid20, TW-G formulas, weights, thresholds, pool semantics, PIT standards, allocation, NAV, performance, or release logic.
-- Job2 remains unauthorized; 2026 remains sealed; Run One remains read-only.
-- Do not delete Job37B evidence or the retained Windows Downloads files as part of this task.
-- Do not create a new manifest/state machine/read architecture when the existing owner can be extended.
+- This is explicit authorization for a new Job1 TW-G integrity-repair task after the prior Job37B user stop; it is not authorization to resume Job37B indiscriminately.
+- Do not use 2026 outcomes or any downstream PnL/performance to select sources, replacements, formulas, thresholds, weights, or repair actions.
+- Do not reduce the model to 28/27/26 Core sensors. Do not add a Stage Engine or new family scoring layer.
+- Do not retune sensor weights, pool budgets, PoolRisk, percentiles, coverage/confidence, velocity/acceleration, Yellow/Orange/Red, Pressure, Single-Pool Collapse, Cross-Pool Fast Red, P1xP3 coupling, or Recovery Wave 2.
+- Do not intentionally modify CODE/tw_g/engine.py. If a nonbehavioral edit becomes unavoidable, stop and report before doing it.
+- Do not change Monster50, Rapid20 alpha logic, allocation, NAV, release logic, or Job2. Job2 remains unauthorized; 2026 remains sealed.
+- Do not convert acquisition gaps into structural ineligibility to inflate coverage.
+- Do not delete prior Job37B evidence; retain provenance for accepted and sidecar series.
+- Follow current executor PENDING/Continue/Stop governance. Use bounded source-family units; parallelism only for genuinely independent scopes with no shared write contention.
 
 acceptance:
-- Existing task lifecycle remains intact and executor RUNNING/PENDING semantics plus Continue/Stop behavior are deterministic and tested.
-- Pending has zero governance side effects; Continue resumes without new lock/broad reread; Stop performs one terminal check-and-push closure without prior brief-and-push.
-- Job37B-style HOW/authority duplication is prevented by focused dispatch compliance checks while exact task-specific deltas remain expressible.
-- Narrow pointer/filter reads, bounded execution guidance, focused-vs-full verification, and acquisition staging boundaries are represented in their existing canonical owners without duplicated policy text.
-- Managed non-conflicting TEMPORARY does not block a later job merely because files exist; unmanaged/conflicting temporary state still blocks safely.
-- Dirty-worktree preflight still blocks execution but reports current remote dispatch state rather than stale local tracking state.
-- Backup exists; focused tests pass; workspace hygiene passes or reports only explained pre-existing items; Rule Audit reports no unresolved conflict introduced by this task.
-- Push the completed governance checkpoint to main and publish terminal dispatch ACK.
+- Required scoped Backup exists before mutation.
+- Canonical TW_G3 integrity contract exists on main and matches the approved dispatch delta.
+- Machine-readable integrity manifest covers 69/69 original slots with separate semantic and source/PIT statuses.
+- P3.9/P4.4b/P5.2/P5.4/P5.6/P5.7 semantic breaks are restored to original semantics or fail-closed NA; unapproved replacements do not occupy original tuned slots.
+- P2.3 and P6.7 approved proxy inheritance is explicit and traceable.
+- P5.9/P6.8/P7.10 near proxies remain sidecar unless original semantics are recovered.
+- P1.6/P1.16/P6.6/P7.6 treatment matches the approved integrity contract without model retuning.
+- Historical PIT repair reports real valid intervals and distinguishes structural from acquisition/materialization gaps.
+- Frozen 69-slot weights and G engine behavior are unchanged; invariant/snapshot tests prove zero intentional drift.
+- Focused TW-G tests pass; applicable workspace hygiene and Rule Audit pass with no unresolved conflict introduced by this task.
+- Final result separates semantic completeness from data completeness and does not claim contract-complete == data-complete.
+- Push terminal checkpoint to main and publish terminal dispatch ACK.
 
-completion: GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE | GOV_EXECUTOR_TOKEN_EFFICIENCY_BLOCKED | GOV_EXECUTOR_TOKEN_EFFICIENCY_FAILED
+completion: JOB38_TWG3_INTEGRITY_REPAIR_COMPLETE | JOB38_TWG3_INTEGRITY_REPAIR_BLOCKED | JOB38_TWG3_INTEGRITY_REPAIR_FAILED
