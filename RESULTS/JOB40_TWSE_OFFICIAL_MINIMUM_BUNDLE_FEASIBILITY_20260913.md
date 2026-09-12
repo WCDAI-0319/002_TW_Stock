@@ -39,13 +39,13 @@ The public product pages set per-month list prices and show historical ordering 
 | --- | --- | ---: | --- | --- |
 | `MIN_COST_MAX_COVERAGE` | all seven products above | 17,500/month | all feasible price/flow/margin/holding paths; P7.1 and complete P7.9 remain conditional | `QUOTE_FIRST` |
 | `MIN_COST_CORE_GAPS` | all except TWSE A08E | 16,000/month | P1 breadth paths, P2.5, P3.8, P7.5 and conditional reconstruction; omits foreign-holding crowding | `QUOTE_FIRST` |
-| `NO_EXPENSIVE_REDUNDANCY` | same seven low-cost products; explicitly excludes prepared high/low, TPEx all-trades report, and specialty index constituents | 17,500/month | same feasible coverage as maximum bundle | `DO_NOT_BUY_RECONSTRUCTABLE` for excluded products |
+| `NO_EXPENSIVE_REDUNDANCY` | same seven low-cost products; explicitly excludes prepared high/low, TPEx all-trades report, order-book data, and specialty index constituents | 17,500/month | same feasible coverage as maximum bundle | `QUOTE_FIRST`; each exclusion has its own decision below |
 
 ## Expensive-product reconstruction test
 
-- Do not buy TWSE Record Highs and Lows (NT$3,000/month): A05E closes plus an audited contemporaneous universe can calculate the frozen rolling high/low construct.
-- Do not buy TPEx all-trades reports (NT$50,000/month) or TWSE order-book products: neither is needed by an original TW-G3 consumer when end-of-day quote, balance, and institutional files suffice.
-- Do not buy the TWSE semiconductor constituent product (NT$30,000/month): it begins 2023-11-01, misses most of the period, and is a sector index rather than a full-market concentration source.
+- Do not buy TWSE Record Highs and Lows (NT$3,000/month; [official product](https://eshop.twse.com.tw/en/product/detail/765ac8c59b6a44eb80d790e53ee92809)): A05E closes plus an audited contemporaneous universe can calculate the frozen rolling high/low construct. `DO_NOT_BUY_RECONSTRUCTABLE`.
+- Do not buy the TPEx all-trades report (STKRPQSTK, NT$50,000/month; [official product](https://eshop.tpex.org.tw/zh/product/detail/E982FB3B7484B8AD66AF83E6F31F0CDB)) or TWSE Order Book Log (H1E, NT$10,000/month; [official product](https://eshop.twse.com.tw/en/product/detail/000000006795e6940167a13bd382003f)): neither is needed by an original TW-G3 consumer when end-of-day quote, balance, and institutional files suffice. `DO_NOT_BUY_NO_INCREMENTAL_VALUE`.
+- Do not buy the TWSE Semiconductor Industry Index Constituents File (NT$30,000/month; [official product](https://eshop.twse.com.tw/en/product/detail/000000008a9d693c018b46021f860095)): it begins 2023-11-01, misses most of the period, and is a sector index rather than a full-market concentration source. `DO_NOT_BUY_NO_INCREMENTAL_VALUE`.
 - Conditional reconstruction of P7.3/P7.4 uses daily price plus issued shares and the existing audited listing/lifecycle/industry intervals. It must fail closed unless the TPEx field dictionary and every decision-time join preserve original denominator, membership, taxonomy, and availability timing.
 
 ## User decision table

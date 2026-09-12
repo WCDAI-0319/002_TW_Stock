@@ -36,9 +36,13 @@
       "product_ids":["TWSE_A05E","TWSE_A18E","TWSE_A03E","TWSE_A23E","TWSE_A08E","TPEX_BASIC","TPEX_STATISTICS"],
       "current_monthly_internal_list_total_ntd":17500,
       "historical_2017_2025_total":"QUOTE_REQUIRED",
-      "excluded_products":["TWSE_Record_Highs_and_Lows","TPEx_all_trade_report","TWSE_order_book_products","TWSE_semiconductor_index_constituents"],
-      "exclusion_basis":"Either reconstructable from lower-cost EOD raw fields or unavailable for the required full period.",
-      "decision":"DO_NOT_BUY_RECONSTRUCTABLE"
+      "excluded_products":[
+        {"id":"TWSE_RECORD_HIGHS_LOWS","name":"Record Highs and Lows in TWSE","monthly_internal_ntd":3000,"decision":"DO_NOT_BUY_RECONSTRUCTABLE","basis":"A05E plus the audited contemporaneous universe can calculate the frozen rolling construct.","source_url":"https://eshop.twse.com.tw/en/product/detail/765ac8c59b6a44eb80d790e53ee92809"},
+        {"id":"TPEX_ALL_TRADES_STKRPQSTK","name":"買賣日報表-全部(不含權證)","monthly_internal_ntd":50000,"decision":"DO_NOT_BUY_NO_INCREMENTAL_VALUE","basis":"No original TW-G3 consumer requires it after the lower-cost EOD quote, balance, and institutional files are available.","source_url":"https://eshop.tpex.org.tw/zh/product/detail/E982FB3B7484B8AD66AF83E6F31F0CDB"},
+        {"id":"TWSE_H1E_ORDER_BOOK_LOG","name":"Order book log","monthly_internal_ntd":10000,"decision":"DO_NOT_BUY_NO_INCREMENTAL_VALUE","basis":"Intraday order-book depth is outside the frozen EOD input requirement.","source_url":"https://eshop.twse.com.tw/en/product/detail/000000006795e6940167a13bd382003f"},
+        {"id":"TWSE_SEMICONDUCTOR_CONSTITUENTS","name":"Semiconductor Industry Index Constituents File","monthly_internal_ntd":30000,"decision":"DO_NOT_BUY_NO_INCREMENTAL_VALUE","basis":"The product starts 2023-11-01 and is not a full-market historical concentration source.","source_url":"https://eshop.twse.com.tw/en/product/detail/000000008a9d693c018b46021f860095"}
+      ],
+      "decision":"QUOTE_FIRST"
     }
   ],
   "official_source_urls":[

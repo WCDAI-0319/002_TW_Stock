@@ -26,7 +26,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-Job40 has completed its feasibility-only scope without purchase, retuning, or external-result use. `gpt-dispatch` is the sole dispatch authority. No automatic follow-up, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. The only identified next decision is whether the user wants a non-binding consolidated quote; any later source-recovery task must validate delivered official data and the TW-G3 manifest without weakening frozen contracts.
+Job40 has completed its feasibility-only scope without purchase, retuning, or external-result use. `gpt-dispatch` is the sole dispatch authority. No automatic follow-up, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. The only identified next decision is whether the user authorizes sending the non-binding inquiry draft; any later source-recovery task must validate delivered official data and the TW-G3 manifest without weakening frozen contracts.
 
 ## Governance checkpoint
 
