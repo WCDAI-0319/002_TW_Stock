@@ -14,6 +14,7 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 - `HANDOFF.md` is a stable recovery aid, not a status register. `CENTRAL/DISCUSSION_BRIEF.md` is discussion/recovery context, not current authority. `CENTRAL/OPEN_PROBLEMS.md` remains the non-mainline backlog owner.
 - Handoffs contain authority pointers, the exact delta, boundaries, and acceptance criteria. They do not repeat frozen tables, formulas, or broad history unless the handoff is the authorized full replacement of that target.
 - Normal recovery is incremental: inspect recent commits, the prior executor relative to `HEAD`, its diff, and only evidence needed for the active gate. Full bootstrap recovery is for a new workspace, reset state, or insufficient authority chain.
+- Large tables and manifests start from the narrowest exact row, section, hash, or filter; broaden only when that slice cannot decide the active gate. Dispatches cite their canonical owner rather than re-inline its HOW.
 - The dispatch pair contains only active task, state, scope, acceptance token, and needed authority paths. Integrity, declared path existence, and write scope are required; arbitrary small payload-byte limits are not.
 - Consume frozen authority by verified path and hash; do not copy it into a handoff or re-search/reinterpret it. Record only what reproduces the decision.
 - Each task has one primary human-readable result and, when applicable, one machine-readable table or manifest. Diagnostics reference them rather than duplicating their facts.
@@ -29,6 +30,7 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 
 - `gpt-dispatch/TEMPORARY/` is the non-canonical execution/control scratch lane, distinct from `gpt-dispatch/DATA/Download/`. Use it only when intermediate work has real recovery value; trivial scratch files need no manifest ceremony. Canonical governance, model, code, data, and results remain forbidden to GPT.
 - Its `TEMPORARY/MANIFEST.csv` owns `task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status`; status is `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
+- A managed, fully mapped `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE` temporary set is non-blocking. Unmanaged, ambiguous, conflicting, or `TEMPORARY` active-owned files fail closed at preflight.
 - A Temporary Sweep is required only before canonical promotion, formal phase/job closure, or approved cleanup execution.
 - Cleanup planning may precede sweep closure, but moving, archiving, deleting, or slimming requires the existing explicit user approval gate. Cleanup never deletes a temporary artifact without a manifest disposition and mapping, and never deletes unique evidence.
 
@@ -39,7 +41,7 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 - `CODE/` owns model/research implementation and branch-local runners.
 - `RESULTS/` owns reports and completed audit evidence, not active governance authority.
 - `HISTORY/` owns archived decisions, logs, superseded evidence, legacy ingress records, and backups. `HISTORY/ingress/` is retired as a normal workflow lane: do not add newly consumed transport there. Existing items remain only when durable value is active or uncertain and must be classified in the applicable result before any deletion.
-- Main has no `DATA/Download/` or `TEMPORARY/` lane. `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
+- Main has no `DATA/Download/` lane. A local managed `TEMPORARY/` scratch lane is permitted only under the manifest contract; `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
 
 Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
 
@@ -54,7 +56,9 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 - `gpt-dispatch` authoritatively owns only `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, `DATA/Download/**`, and `TEMPORARY/**`; inherited repository files on that branch are a non-authoritative snapshot. Main never merges dispatch transactions.
 - `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
 - Feasibility is available for dispatches that need it, but is not mandatory for every READY transaction. When declared as a `FEASIBLE` reference, it must validate against the task and starting main commit; a declared required feasibility proof may not be deferred to execution.
-- `do job` is the sole normal execution path. At task start it validates the exact main base and a READY pair, then atomically publishes `READY → RUNNING` on `origin/gpt-dispatch`. A second executor rejects a RUNNING task without rewriting it. Legal commits made by that same task do not self-stale it. Ordinary checks, fixes, and task-owned changes continue without checkpoint/push/stop; only a genuine `COMPLETE`, evidence-backed `BLOCKED`, or evidence-backed `FAILED` first creates a durable main checkpoint and then publishes the matching terminal dispatch state.
+- `do job` is the sole normal execution path. At task start it reads fresh remote dispatch metadata before evaluating local hygiene, validates the exact main base and a READY pair, then atomically publishes `READY → RUNNING` on `origin/gpt-dispatch` with `executor_status: RUNNING`. A RUNNING task may be `PENDING` only while awaiting user input; that activity marker has no main checkpoint, terminal ACK, or lifecycle side effect. `Continue` restores `executor_status: RUNNING` without reacquiring the lock or broad recovery. A second executor rejects a RUNNING task without rewriting it. Legal commits made by that same task do not self-stale it. Ordinary checks, fixes, and task-owned changes continue without checkpoint/push/stop; only a genuine `COMPLETE`, evidence-backed `BLOCKED`, or evidence-backed `FAILED` first creates a durable main checkpoint and then publishes the matching terminal dispatch state. A user stop records authorization withdrawal precisely within that terminal evidence; it is not a claim that a research path was exhausted.
+- Open-ended work is executed as bounded dependency or source-family units. Focused checks/replays are normal during those units; full-system replay is reserved for phase/terminal gates or a dependency change that requires it. Parallel agents are optional only for independent non-overlapping scopes.
+- Codex acquisition stays inside `RUN_TWO_ROOT`: unaccepted acquisition may use managed `TEMPORARY/`, while accepted durable raw may be written directly to `DATA/raw` with provenance. Windows Downloads is not a Codex staging lane.
 - Git history and backups are provenance, not current dispatch authority.
 - ChatGPT/PGT dispatches and orchestrates; Codex/local executor performs repository implementation work.
 - does not own project mission, model truth, data truth, or current strategy results

@@ -1,7 +1,7 @@
 # Current Status
 
 mainline_status: `JOB37B_USER_DIRECTED_STOPPED_AWAITING_FUTURE_AUTHORIZATION`
-governance_status: `GOV_ARCHITECTURE_REFACTOR_COMPLETE`
+governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
 
@@ -24,5 +24,5 @@ Job37B was user-stopped after its checkpoint and will be terminally acknowledged
 
 ## Governance checkpoint
 
-- The historical Job40 cleanup is complete. The current maintenance task is rebuilding the dispatch lifecycle and authority routing only; it does not authorize research work.
+- The executor token-efficiency maintenance task is complete: executor activity is observable through transient `RUNNING`/`PENDING`, managed superseded temporary state is non-blocking, remote dispatch metadata is observed before a hygiene STOP, and verbatim authority duplication has a focused compliance gate. It does not authorize research work.
 - The completed architecture refactor result and final audit are `RESULTS/GOV_ARCHITECTURE_REFACTOR_20260912.md` and `RESULTS/GOV_ARCHITECTURE_REFACTOR_RULE_AUDIT_20260912.md`.

@@ -1,0 +1,39 @@
+param(
+    [Parameter(Mandatory = $true)][ValidateSet("PENDING", "CONTINUE")][string]$Action,
+    [Parameter(Mandatory = $true)][string]$TaskId,
+    [Parameter(Mandatory = $true)][string]$InputBlob,
+    [string]$RepoPath
+)
+
+if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
+Set-Location -LiteralPath $RepoPath
+$branch = "gpt-dispatch"
+git fetch origin $branch
+$remoteBlob = (git rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
+if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
+$input = git show "origin/$branch`:CENTRAL/CODEX_INPUT.md"
+$state = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
+if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch task mismatch" }
+if (($input | Select-String '^status:\s*READY$').Count -ne 1 -or ($state | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not an active RUNNING task" }
+$current = @($state | Select-String '^executor_status:\s*(RUNNING|PENDING)$')
+$currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Value } else { "RUNNING" }
+if ($Action -eq "PENDING" -and $currentValue -ne "RUNNING") { throw "executor is not RUNNING" }
+if ($Action -eq "CONTINUE" -and $currentValue -ne "PENDING") { throw "executor is not PENDING" }
+$next = if ($Action -eq "PENDING") { "PENDING" } else { "RUNNING" }
+$work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
+git worktree add --detach $work "origin/$branch" | Out-Null
+try {
+    $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
+    $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' })
+    $updated = @()
+    foreach ($line in $lines) {
+        $updated += $line
+        if ($line -match '^status:\s*RUNNING$') { $updated += "executor_status: $next" }
+    }
+    [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
+    git -C $work add CENTRAL/CODEX_JOB_STATE.md
+    git -C $work commit -m "set executor $TaskId $next" | Out-Null
+    git -C $work push origin "HEAD:refs/heads/$branch"
+} finally {
+    git worktree remove --force $work 2>$null
+}

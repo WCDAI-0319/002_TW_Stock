@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PREFLIGHT = ROOT / "tools" / "do_job_preflight.ps1"
 ACK = ROOT / "tools" / "ack_dispatch.ps1"
+EXECUTOR_STATUS = ROOT / "tools" / "set_executor_status.ps1"
 
 
 class DispatchPayloadLimitTests(unittest.TestCase):
@@ -147,6 +148,51 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base, test_mode=False)
             self.assertNotEqual(0, code)
             self.assertIn("working tree dirty", payload["reason"])
+
+    def test_managed_superseded_temporary_artifacts_do_not_block_preflight(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            scratch = repo / "TEMPORARY"
+            scratch.mkdir()
+            (scratch / "replay.csv").write_text("derived replay\n", encoding="utf-8")
+            (scratch / "MANIFEST.csv").write_text(
+                "task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status\n"
+                f"OLD,{base},TEMPORARY/replay.csv,2026-09-12,test,replay,superseded fixture,fixture,SUPERSEDED\n",
+                encoding="utf-8",
+            )
+            code, payload = self._preflight(repo, base, test_mode=False)
+            self.assertEqual(0, code, payload)
+            self.assertEqual("EXECUTE", payload["decision"])
+
+    def test_dirty_stop_reports_fresh_remote_dispatch_metadata(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            (repo / "unmanaged.txt").write_text("dirty\n", encoding="utf-8")
+            code, payload = self._preflight(repo, base, test_mode=False)
+            self.assertNotEqual(0, code)
+            self.assertIn("working tree dirty", payload["reason"])
+            self.assertEqual("TEST", payload["remote_task_id"])
+            self.assertEqual("READY", payload["remote_dispatch_status"])
+
+    def test_pending_then_continue_updates_only_executor_activity(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code, payload)
+            input_blob = self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
+            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "RUNNING")):
+                result = subprocess.run(
+                    [
+                        "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
+                        "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
+                    ],
+                    cwd=repo, capture_output=True, text=True,
+                )
+                self.assertEqual(0, result.returncode, result.stderr)
+                self._git(repo, "fetch", "origin", "gpt-dispatch")
+                state = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
+                self.assertIn("status: RUNNING", state)
+                self.assertIn("executor_status: " + expected, state)
 
     def test_ack_completes_remote_transaction_once_without_leaving_main(self):
         temporary, repo, base = self._dispatch_repo()

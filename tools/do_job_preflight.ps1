@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RepoPath
 
 function Stop-Preflight([string]$Reason, [string[]]$Paths = @()) {
     $head = (git rev-parse HEAD 2>$null).Trim()
-    [pscustomobject]@{ decision = "STOP"; reason = $Reason; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; changed_paths = @($Paths) } | ConvertTo-Json -Compress
+    [pscustomobject]@{ decision = "STOP"; reason = $Reason; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; remote_task_id = $script:remoteTaskId; remote_dispatch_status = $script:remoteDispatchStatus; changed_paths = @($Paths) } | ConvertTo-Json -Compress
     exit 2
 }
 
@@ -37,6 +37,24 @@ function Copy-RemoteText([string]$ObjectPath, [string]$Destination) {
     return $LASTEXITCODE
 }
 
+function Test-ManagedTemporaryRoot {
+    $temporaryRoot = Join-Path $RepoPath "TEMPORARY"
+    $manifestPath = Join-Path $temporaryRoot "MANIFEST.csv"
+    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return $false }
+    try { $entries = @(Import-Csv -LiteralPath $manifestPath) } catch { return $false }
+    $requiredColumns = @("task_id", "main_base_commit", "path", "created_at", "topic", "artifact_type", "purpose", "source_or_basis", "status")
+    if ($null -eq $entries) { return $false }
+    foreach ($entry in $entries) {
+        foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
+        if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
+        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not $entry.path.Replace("\\", "/").StartsWith("TEMPORARY/")) { return $false }
+    }
+    $expected = @($entries | ForEach-Object { $_.path.Replace("\\", "/") })
+    if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return $false }
+    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { "TEMPORARY/" + $_.FullName.Substring($temporaryRoot.Length + 1).Replace("\\", "/") })
+    return (@($actual | Where-Object { $_ -notin $expected }).Count -eq 0 -and @($expected | Where-Object { $_ -notin $actual }).Count -eq 0)
+}
+
 function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob) {
     git fetch origin $DispatchBranch
     $currentInput = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
@@ -46,8 +64,8 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
     git worktree add --detach $work "origin/$DispatchBranch" | Out-Null
     try {
         $statePath = Join-Path $work $StatePath
-        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' })
-        $updated = @("status: RUNNING") + $lines + @("running_main_base: $MainBase", "running_input_blob: $InputBlob")
+        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' })
+        $updated = @("status: RUNNING") + $lines + @("executor_status: RUNNING", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
         [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
         git -C $work add $StatePath
         git -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
@@ -58,17 +76,9 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
 }
 
 if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
-$dirty = @(git status --porcelain | Where-Object {
-    if (-not $_) { return $false }
-    $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    -not $path.StartsWith('tools/.runtime/codex/')
-})
-if ($dirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $dirty }
 $currentBranch = (git branch --show-current).Trim()
 if ($currentBranch -ne $Branch) { Stop-Preflight "branch mismatch: expected $Branch, got $currentBranch" }
 if ([string]::IsNullOrWhiteSpace($BeforeHead)) { $BeforeHead = (git rev-parse HEAD).Trim() }
-if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
-$afterHead = (git rev-parse HEAD).Trim()
 git fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
 $dispatchHead = (git rev-parse "origin/$DispatchBranch").Trim()
@@ -82,8 +92,23 @@ $runtimeState = Join-Path $runtimeRoot "CODEX_JOB_STATE.md"
 if ((Copy-RemoteText $InboxPath $runtimeInbox) -ne 0 -or (Copy-RemoteText $StatePath $runtimeState) -ne 0) { Stop-Preflight "dispatch control pair cannot be read from remote Git objects" }
 $inbox = Get-Metadata $runtimeInbox
 $state = Get-Metadata $runtimeState
+$script:remoteTaskId = $state.task_id
+$script:remoteDispatchStatus = $state.status
 $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 $script:dispatchBase = $state.dispatch_base_commit
+
+$dirty = @(git status --porcelain --untracked-files=all | Where-Object {
+    if (-not $_) { return $false }
+    $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
+    -not $path.StartsWith('tools/.runtime/codex/')
+})
+$blockingDirty = @($dirty | Where-Object {
+    $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
+    -not ($path.StartsWith('TEMPORARY/') -and (Test-ManagedTemporaryRoot))
+})
+if ($blockingDirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $blockingDirty }
+if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
+$afterHead = (git rev-parse HEAD).Trim()
 
 if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
@@ -105,6 +130,12 @@ if (-not [string]::IsNullOrWhiteSpace($feasibilityRef)) {
 }
 foreach ($skillPath in @($inbox.required_skills -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
     if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) { Stop-Preflight "required safety skill not found: $skillPath" $ChangedPaths }
+}
+$dispatchCompliance = Join-Path $PSScriptRoot "validate_dispatch_content.ps1"
+$workspacePolicy = Join-Path $RepoPath "CENTRAL/WORKSPACE_POLICY.md"
+if ((Test-Path -LiteralPath $dispatchCompliance -PathType Leaf) -and (Test-Path -LiteralPath $workspacePolicy -PathType Leaf)) {
+    & $dispatchCompliance -InputPath $runtimeInbox -AuthorityPath $workspacePolicy | Out-Null
+    if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch repeats canonical authority content; use an exact authority pointer instead" $ChangedPaths }
 }
 
 $ingressPath = $inbox.ingress

@@ -36,6 +36,7 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 ## Local Tooling
 
 - `do job` is the sole manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it.
+- A RUNNING task may expose transient `executor_status: PENDING` while awaiting user input; `Continue` resumes that same lock without a second preflight.
 - Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
 - `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
 
