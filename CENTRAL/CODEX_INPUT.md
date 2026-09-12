@@ -1,19 +1,19 @@
-status: COMPLETE
-task_id: GOV-STRUCTURAL-CLEANUP-20260911-40
+status: READY
+task_id: GOV-ARCHITECTURE-REFRACTOR-20260912
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 6abe80c219e5057625508447a9e84eb1cd7df38f
-dispatch_parent_commit: af910f7d0e4bcf33afae2ae457e13b76972b88c7
-rearm_reason: Same Job40 final verification after the user physically removed the obsolete local .codex-watcher runtime residue.
-ingress: DATA/Download/GPT_HANDOFF_20260911_STRUCTURAL_CLEANUP_FINAL/HANDOFF.md
-use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md
+dispatch_base_commit: 82216c32cd82ea4f87454257b4f49db13017b1b4
+dispatch_parent_commit: 8c59c86fb41c2b5c81ff058fb7ededaf76b22a16
+ingress: DATA/Download/GPT_HANDOFF_20260912_GOV_ARCHITECTURE_REFACTOR/HANDOFF.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/GOV_STRUCTURAL_CLEANUP_FEASIBILITY_20260911.md
+feasibility_ref: TEMPORARY/GOV_ARCHITECTURE_REFACTOR_FEASIBILITY_20260912.md
 mainline_job: JOB1
 uses_2026_outcomes: false
 
-authority: RESULTS/GOV_STRUCTURAL_CLEANUP_BLOCKED_20260912.md + current main checkpoint 6abe80c + explicit user confirmation to finish Job40.
-target: verify the sole local blocker is gone and close the same Job40 as COMPLETE if all final checks pass.
-delta: do not redo structural migrations; verify .codex-watcher is absent, remove only stale tracked references/warnings to that retired runtime if any, refresh Job40 status/result, run final checks, then finalize remotely.
-boundaries: no strategy/model/research changes; no Job37 work; preserve Job34 cache and Job37 FREE_ONLY HOLD.
-completion: GOV_STRUCTURAL_CLEANUP_COMPLETE | GOV_STRUCTURAL_CLEANUP_BLOCKED
+authority: explicit user approval after line-by-line governance review; full implementation contract is the declared DATA/Download handoff.
+target: perform one coherent governance/workflow refactor without changing research truth; first main mutation must be the scoped backup required by the handoff.
+workflow: keep CODEX_INPUT and CODEX_JOB_STATE distinct; implement a real durable RUNNING lock, then execute continuously. Ordinary checks do not push or stop. Only genuine terminal COMPLETE/BLOCKED/FAILED creates checkpoint + remote publish + stop.
+data_flow: keep DATA/Download as GPT→Codex inbox and TEMPORARY as execution scratch. Retire HISTORY/ingress from normal flow; after backup, canonicalize durable unique content, delete pure transport duplicates, keep uncertain items.
+boundaries: no Job37 execution, no Job2, no 2026 outcomes, no model/research retuning; preserve Run One read-only, PIT/source rules, Job34 raw cache/evidence, and Monster50/Rapid20/TW-G contracts.
+completion: GOV_ARCHITECTURE_REFACTOR_COMPLETE | GOV_ARCHITECTURE_REFACTOR_BLOCKED | GOV_ARCHITECTURE_REFACTOR_FAILED
