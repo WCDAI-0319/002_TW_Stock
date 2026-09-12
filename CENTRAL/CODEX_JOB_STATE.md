@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB44-TWG3-ALL-ACTIONABLE-RECOVERY-SWEEP-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 32e0bc790490ab941b5c965ab3c9c92e9d812983
@@ -8,3 +8,6 @@ dispatch_base_commit: 09dcb0e0d6587f94e132f66f0e83da9766f7b1f3
 dispatch_parent_commit: 8e1435d3a738974fe3e19f55afa0db9ab6732342
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: RUNNING
+running_main_base: 09dcb0e0d6587f94e132f66f0e83da9766f7b1f3
+running_input_blob: 32e0bc790490ab941b5c965ab3c9c92e9d812983
