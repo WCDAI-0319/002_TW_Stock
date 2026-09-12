@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)][string]$TaskId,
-    [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED")][string]$Status,
+    [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED", "FAILED")][string]$Status,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$BlockerEvidence,
     [string]$RepoPath
@@ -9,12 +9,12 @@ param(
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 Set-Location $RepoPath
 $branch = "gpt-dispatch"
-if ($Status -eq "BLOCKED") {
+if ($Status -ne "COMPLETE") {
     if ([string]::IsNullOrWhiteSpace($BlockerEvidence) -or -not (Test-Path -LiteralPath (Join-Path $RepoPath $BlockerEvidence))) { throw "BLOCKED ACK requires an existing blocker evidence package on main" }
     $tracked = (git ls-tree -r --name-only HEAD -- $BlockerEvidence)
     if ([string]::IsNullOrWhiteSpace($tracked)) { throw "BLOCKED ACK evidence must be committed in the current main checkpoint" }
     $evidence = Get-Content -LiteralPath (Join-Path $RepoPath $BlockerEvidence) -Raw
-    if ($evidence -notmatch [regex]::Escape($TaskId) -or $evidence -notmatch "BLOCKED") { throw "BLOCKED ACK evidence must name task and BLOCKED status" }
+    if ($evidence -notmatch [regex]::Escape($TaskId) -or $evidence -notmatch $Status) { throw "$Status ACK evidence must name task and terminal status" }
 }
 git fetch origin $branch
 $remoteBlob = (git rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
@@ -22,13 +22,18 @@ if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
 $input = git show "origin/$branch`:CENTRAL/CODEX_INPUT.md"
 if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch task mismatch" }
 if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch is no longer READY" }
+$remoteState = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
+if (($remoteState | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
+if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $inputPath = Join-Path $work "CENTRAL/CODEX_INPUT.md"
     $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
-    (Get-Content $inputPath | Where-Object { $_ -notmatch '^watcher_execution:' }) -replace '^status:\s*READY$', "status: $Status" | Set-Content $inputPath -Encoding UTF8
-    (Get-Content $statePath) -replace '^status:\s*READY$', "status: $Status" | Set-Content $statePath -Encoding UTF8
+    $updatedInput = @((Get-Content $inputPath) -replace '^status:\s*READY$', "status: $Status")
+    $updatedState = @((Get-Content $statePath | Where-Object { $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' }) -replace '^status:\s*RUNNING$', "status: $Status")
+    [System.IO.File]::WriteAllLines($inputPath, [string[]]$updatedInput, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllLines($statePath, [string[]]$updatedState, (New-Object System.Text.UTF8Encoding($false)))
     $ingress = ($input | Select-String '^ingress:\s*(.+)$').Matches.Groups[1].Value.Trim()
     if ($ingress) { Remove-Item -LiteralPath (Join-Path $work $ingress) -Force }
     $manifestPath = Join-Path $work "TEMPORARY/MANIFEST.csv"

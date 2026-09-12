@@ -31,80 +31,98 @@ function Get-Metadata([string]$Path) {
     $result
 }
 
+function Copy-RemoteText([string]$ObjectPath, [string]$Destination) {
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Destination) | Out-Null
+    git show "origin/$DispatchBranch`:$ObjectPath" | Set-Content -LiteralPath $Destination -Encoding UTF8
+    return $LASTEXITCODE
+}
+
+function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob) {
+    git fetch origin $DispatchBranch
+    $currentInput = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
+    $currentState = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
+    if ($currentInput -ne $InputBlob -or $currentState -ne $ExpectedStateBlob) { throw "dispatch changed while acquiring RUNNING lock" }
+    $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
+    git worktree add --detach $work "origin/$DispatchBranch" | Out-Null
+    try {
+        $statePath = Join-Path $work $StatePath
+        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' })
+        $updated = @("status: RUNNING") + $lines + @("running_main_base: $MainBase", "running_input_blob: $InputBlob")
+        [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
+        git -C $work add $StatePath
+        git -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
+        git -C $work push origin "HEAD:refs/heads/$DispatchBranch" | Out-Null
+    } finally {
+        git worktree remove --force $work 2>$null
+    }
+}
+
 if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
 $dirty = @(git status --porcelain | Where-Object {
     if (-not $_) { return $false }
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
     -not $path.StartsWith('tools/.runtime/codex/')
 })
-if ($dirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before pull" $dirty }
+if ($dirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $dirty }
 $currentBranch = (git branch --show-current).Trim()
 if ($currentBranch -ne $Branch) { Stop-Preflight "branch mismatch: expected $Branch, got $currentBranch" }
 if ([string]::IsNullOrWhiteSpace($BeforeHead)) { $BeforeHead = (git rev-parse HEAD).Trim() }
-if (-not $SkipPull) {
-    git pull --ff-only origin $Branch
-    if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" }
-}
+if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
 $afterHead = (git rev-parse HEAD).Trim()
 git fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
 $dispatchHead = (git rev-parse "origin/$DispatchBranch").Trim()
 $remoteInboxBlob = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
-if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch input missing on remote branch" $ChangedPaths }
 $remoteStateBlob = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
-if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch state missing on remote branch" $ChangedPaths }
+if ([string]::IsNullOrWhiteSpace($remoteInboxBlob) -or [string]::IsNullOrWhiteSpace($remoteStateBlob)) { Stop-Preflight "dispatch control pair missing on remote branch" $ChangedPaths }
+
 $runtimeRoot = Join-Path $RepoPath "tools/.runtime/codex"
-New-Item -ItemType Directory -Force -Path $runtimeRoot | Out-Null
 $runtimeInbox = Join-Path $runtimeRoot "CODEX_INPUT.md"
 $runtimeState = Join-Path $runtimeRoot "CODEX_JOB_STATE.md"
-git show "origin/$DispatchBranch`:$InboxPath" | Set-Content -LiteralPath $runtimeInbox -Encoding UTF8
-git show "origin/$DispatchBranch`:$StatePath" | Set-Content -LiteralPath $runtimeState -Encoding UTF8
+if ((Copy-RemoteText $InboxPath $runtimeInbox) -ne 0 -or (Copy-RemoteText $StatePath $runtimeState) -ne 0) { Stop-Preflight "dispatch control pair cannot be read from remote Git objects" }
 $inbox = Get-Metadata $runtimeInbox
 $state = Get-Metadata $runtimeState
 $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
-$blob = $remoteInboxBlob
-$inputBytes = (Get-Item -LiteralPath $runtimeInbox).Length
-$stateBytes = (Get-Item -LiteralPath $runtimeState).Length
-if ($inputBytes -gt 2500) { Stop-Preflight "CODEX_INPUT.md exceeds 2500-byte dispatch payload limit" $ChangedPaths }
-if ($stateBytes -gt 1200) { Stop-Preflight "CODEX_JOB_STATE.md exceeds 1200-byte dispatch payload limit" $ChangedPaths }
-$ingressPath = $inbox.ingress
-if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
-    $runtimeIngress = Join-Path $runtimeRoot $ingressPath
-    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $runtimeIngress) | Out-Null
-    git show "origin/$DispatchBranch`:$ingressPath" | Set-Content -LiteralPath $runtimeIngress -Encoding UTF8
-    if ($LASTEXITCODE -ne 0) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
-    $handoffBytes = (Get-Item -LiteralPath $runtimeIngress).Length
-    $hasPayloadException = @(Select-String -LiteralPath $runtimeIngress -Pattern '^payload_exception_reason:\s*\S' -Encoding UTF8).Count -gt 0
-    if ($handoffBytes -gt 5000 -and -not $hasPayloadException) { Stop-Preflight "declared handoff exceeds 5000-byte payload limit without payload_exception_reason" $ChangedPaths }
-}
+$script:dispatchBase = $state.dispatch_base_commit
+
+if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
-if (Test-Path $knownBlockersPath) { $known = Get-Content $knownBlockersPath -Raw | ConvertFrom-Json; if (@($known.blockers | Where-Object {$_.task_id -eq $inbox.task_id -and $_.status -eq 'HOLD'}).Count) { Stop-Preflight "known blocker HOLD for task; resolve registry row before re-arm" $ChangedPaths } }
+if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $remoteInboxBlob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 if ($inbox.mainline_job -ne $authorization.mainline_job -or [bool]::Parse($inbox.uses_2026_outcomes) -ne $authorization.uses_2026_outcomes) { Stop-Preflight "dispatch job or 2026 authorization mismatch" $ChangedPaths }
-if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $blob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
-$feasibilityRef = $inbox.feasibility_ref
-if ($inbox.feasibility_status -ne "FEASIBLE" -or [string]::IsNullOrWhiteSpace($feasibilityRef)) { Stop-Preflight "READY requires FEASIBLE feasibility proof" $ChangedPaths }
-$runtimeFeasibility = Join-Path $runtimeRoot "FEASIBILITY.md"
-git show "origin/$DispatchBranch`:$feasibilityRef" | Set-Content -LiteralPath $runtimeFeasibility -Encoding UTF8
-if ($LASTEXITCODE -ne 0) { Stop-Preflight "feasibility proof is missing" $ChangedPaths }
-$feasibility = Get-Metadata $runtimeFeasibility
-if ($feasibility.status -ne "FEASIBLE" -or $feasibility.task_id -ne $inbox.task_id -or $feasibility.evaluated_main_commit -ne $afterHead) { Stop-Preflight "feasibility proof is non-FEASIBLE or bound to another main commit" $ChangedPaths }
-$skillReferences = @($inbox.use_skills -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-foreach ($skillPath in $skillReferences) {
-    if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) { Stop-Preflight "referenced skill not found: $skillPath" $ChangedPaths }
+if (Test-Path $knownBlockersPath) {
+    $known = Get-Content $knownBlockersPath -Raw | ConvertFrom-Json
+    if (@($known.blockers | Where-Object {$_.task_id -eq $inbox.task_id -and $_.status -eq 'HOLD'}).Count) { Stop-Preflight "known blocker HOLD for task; resolve registry row before re-arm" $ChangedPaths }
 }
 
 $dispatchBase = $state.dispatch_base_commit
-$script:dispatchBase = $dispatchBase
-if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead) { Stop-Preflight "dispatch_base_commit must match current main HEAD" $ChangedPaths }
+if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead) { Stop-Preflight "dispatch_base_commit must match main HEAD at task start" $ChangedPaths }
+$feasibilityRef = $inbox.feasibility_ref
+if (-not [string]::IsNullOrWhiteSpace($feasibilityRef)) {
+    $runtimeFeasibility = Join-Path $runtimeRoot "FEASIBILITY.md"
+    if ((Copy-RemoteText $feasibilityRef $runtimeFeasibility) -ne 0) { Stop-Preflight "declared feasibility proof is missing" $ChangedPaths }
+    $feasibility = Get-Metadata $runtimeFeasibility
+    if ($inbox.feasibility_status -eq "FEASIBLE" -and ($feasibility.status -ne "FEASIBLE" -or $feasibility.task_id -ne $inbox.task_id -or $feasibility.evaluated_main_commit -ne $afterHead)) { Stop-Preflight "declared feasibility proof is invalid" $ChangedPaths }
+}
+foreach ($skillPath in @($inbox.required_skills -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+    if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) { Stop-Preflight "required safety skill not found: $skillPath" $ChangedPaths }
+}
+
+$ingressPath = $inbox.ingress
+if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
+    $runtimeIngress = Join-Path $runtimeRoot $ingressPath
+    if ((Copy-RemoteText $ingressPath $runtimeIngress) -ne 0) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
+}
 $scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
-$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -DispatchParentCommit $feasibility.dispatch_parent_commit -Head $dispatchHead
+$scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -DispatchParentCommit $state.dispatch_parent_commit -Head $dispatchHead
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }
 $scopePayload = $scopeResult | ConvertFrom-Json
 if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
+$unknown = @($ChangedPaths | Where-Object { $_ -and $_ -notin @($InboxPath, $StatePath) -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
+if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the control-plane write scope" $unknown }
 
-$classA = @($InboxPath, $StatePath)
-$unknown = @($ChangedPaths | Where-Object { $_ -notin $classA -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
-if ($unknown.Count) { Stop-Preflight "Class C changed paths require explicit confirmation" $unknown }
-$hasIngress = @($ChangedPaths | Where-Object { $_.StartsWith("DATA/Download/") }).Count -gt 0
-$classification = if ($hasIngress) { "B_DISPATCH_PLUS_INGRESS" } else { "A_DISPATCH_ONLY" }
-[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; main_head = $afterHead; dispatch_head = $dispatchHead; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress
+try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
+git fetch origin $DispatchBranch
+$runningHead = (git rev-parse "origin/$DispatchBranch").Trim()
+$hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0
+$classification = if ($hasIngress) { "DISPATCH_PLUS_INGRESS" } else { "DISPATCH_ONLY" }
+[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress

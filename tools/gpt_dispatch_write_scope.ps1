@@ -34,10 +34,17 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($headCommit)) {
     exit 1
 }
 if (-not [string]::IsNullOrWhiteSpace($DispatchParentCommit)) {
-    $actualParent = (git rev-parse "$headCommit^" 2>$null).Trim()
-    if ($actualParent -ne $DispatchParentCommit) { Write-GuardResult "INVALID_BASE" -Reason "dispatch parent does not match exactly one atomic transaction"; exit 1 }
+    $parent = (git rev-parse --verify "$DispatchParentCommit^{commit}" 2>$null).Trim()
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($parent)) { Write-GuardResult "INVALID_BASE" -Reason "dispatch parent does not resolve to a commit"; exit 1 }
+    git merge-base --is-ancestor $parent $headCommit
+    if ($LASTEXITCODE -ne 0) { Write-GuardResult "INVALID_BASE" -Reason "dispatch parent is not an ancestor of dispatch head"; exit 1 }
+    $diffRange = "$parent..$headCommit"
+} else {
+    # Legacy callers without an explicit dispatch parent must still inspect
+    # the complete transaction relative to its declared main base.
+    $diffRange = "$base..$headCommit"
 }
-$changed = @(git diff-tree --no-commit-id --name-only -r $headCommit | ForEach-Object { $_.Trim() -replace '\\','/' } | Where-Object { $_ })
+$changed = @(git diff --name-only $diffRange | ForEach-Object { $_.Trim() -replace '\\','/' } | Where-Object { $_ })
 $allowedControl = @("CENTRAL/CODEX_INPUT.md", "CENTRAL/CODEX_JOB_STATE.md")
 $forbidden = @($changed | Where-Object { $_ -notin $allowedControl -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($forbidden.Count) {

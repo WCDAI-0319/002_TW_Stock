@@ -23,6 +23,6 @@ Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 
 `do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `tools/.runtime/codex/` only as generated local runtime-copy state.
 
-Preflight is the absolute first execution gate: before it returns `EXECUTE`, main is read-only except fetch/pull/status/rev-parse/read operations and ignored runtime copies. On `STOP`, report the task and machine reason; never repair, commit, push, or mutate tracked state.
+Preflight is the absolute first execution gate: before it returns `EXECUTE`, main is read-only except fetch/pull/status/rev-parse/read operations and ignored runtime copies. `EXECUTE` means the remote READY pair was atomically converted to a durable `RUNNING` lock. On `STOP`, report the task and machine reason; never repair, commit, push, or mutate tracked state. After the lock, task-owned legal changes and ordinary checks continue without re-preflight until a genuinely terminal durable publish.
 
 For an applicable repository skill, follow the Skill-First Dispatch Contract in `CENTRAL/WORKSPACE_POLICY.md`; dispatch defines the task and the skill defines the procedure.

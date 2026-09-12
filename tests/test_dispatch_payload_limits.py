@@ -54,7 +54,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             encoding="utf-8",
         )
         input_text = (
-            "status: READY\nwatcher_execution: MANUAL\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
+            "status: READY\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
             f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
             + (f"use_skills: {use_skills}\n" if use_skills else "")
             + ("#" * input_padding)
@@ -92,30 +92,29 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual(0, code)
             self.assertEqual("EXECUTE", payload["decision"])
             self.assertTrue((repo / "tools" / ".runtime" / "codex" / "CODEX_INPUT.md").is_file())
-            self.assertFalse((repo / ".codex-watcher").exists())
 
-    def test_rejects_input_larger_than_default_limit(self):
+    def test_allows_large_input_when_control_integrity_is_valid(self):
         temporary, repo, base = self._dispatch_repo(input_padding=2600)
         with temporary:
             code, payload = self._preflight(repo, base)
-            self.assertNotEqual(0, code)
-            self.assertIn("CODEX_INPUT.md exceeds", payload["reason"])
+            self.assertEqual(0, code)
+            self.assertEqual("EXECUTE", payload["decision"])
 
-    def test_rejects_state_larger_than_default_limit(self):
+    def test_allows_large_state_when_control_integrity_is_valid(self):
         temporary, repo, base = self._dispatch_repo(state_padding=1300)
         with temporary:
             code, payload = self._preflight(repo, base)
-            self.assertNotEqual(0, code)
-            self.assertIn("CODEX_JOB_STATE.md exceeds", payload["reason"])
+            self.assertEqual(0, code)
+            self.assertEqual("EXECUTE", payload["decision"])
 
-    def test_rejects_large_handoff_without_explicit_exception_reason(self):
+    def test_allows_large_handoff_without_size_exception_ceremony(self):
         temporary, repo, base = self._dispatch_repo(handoff_body="x" * 5001)
         with temporary:
             code, payload = self._preflight(repo, base)
-            self.assertNotEqual(0, code)
-            self.assertIn("handoff exceeds", payload["reason"])
+            self.assertEqual(0, code)
+            self.assertEqual("EXECUTE", payload["decision"])
 
-    def test_allows_large_handoff_only_when_exception_reason_is_explicit(self):
+    def test_allows_large_handoff_with_optional_exception_reason(self):
         temporary, repo, base = self._dispatch_repo(handoff_body="payload_exception_reason: exact full-document replacement\n" + "x" * 5001)
         with temporary:
             code, payload = self._preflight(repo, base)
@@ -129,12 +128,12 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual(0, code)
             self.assertEqual("EXECUTE", payload["decision"])
 
-    def test_rejects_a_missing_declared_skill(self):
+    def test_allows_a_missing_optional_skill_reference(self):
         temporary, repo, base = self._dispatch_repo(use_skills="SKILLS/missing/SKILL.md")
         with temporary:
             code, payload = self._preflight(repo, base)
-            self.assertNotEqual(0, code)
-            self.assertIn("referenced skill not found", payload["reason"])
+            self.assertEqual(0, code)
+            self.assertEqual("EXECUTE", payload["decision"])
 
     def test_rejects_main_temporary_worktree_files(self):
         temporary, repo, base = self._dispatch_repo()
@@ -159,6 +158,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self._git(repo, "fetch", "origin", "gpt-dispatch")
             remote_input = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
             self.assertEqual("COMPLETE", remote_input.split(":", 1)[1].strip().splitlines()[0])
+            remote_state = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
+            self.assertEqual("COMPLETE", remote_state.split(":", 1)[1].strip().splitlines()[0])
             remote_manifest = self._git(repo, "show", "origin/gpt-dispatch:TEMPORARY/MANIFEST.csv")
             manifest_row = next(csv.DictReader(remote_manifest.splitlines()))
             self.assertEqual("SUPERSEDED", manifest_row["status"])
@@ -190,6 +191,31 @@ class DispatchPayloadLimitTests(unittest.TestCase):
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_failed_ack_requires_committed_evidence_and_then_terminalizes_remote_pair(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code)
+            evidence = repo / "RESULTS" / "failed.md"
+            evidence.parent.mkdir()
+            evidence.write_text("TEST\nFAILED\n", encoding="utf-8")
+            command = [
+                "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK),
+                "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "FAILED",
+                "-BlockerEvidence", "RESULTS/failed.md", "-InputBlob",
+                self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"),
+            ]
+            rejected = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+            self.assertNotEqual(0, rejected.returncode)
+            self.assertIn("RUNNING", self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md"))
+            self._git(repo, "add", "RESULTS/failed.md")
+            self._git(repo, "commit", "-m", "bind failed evidence")
+            accepted = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+            self.assertEqual(0, accepted.returncode, accepted.stderr)
+            self._git(repo, "fetch", "origin", "gpt-dispatch")
+            self.assertIn("status: FAILED", self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"))
+            self.assertIn("status: FAILED", self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md"))
 
 
 if __name__ == "__main__":

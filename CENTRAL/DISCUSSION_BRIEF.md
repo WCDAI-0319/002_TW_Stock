@@ -1,6 +1,8 @@
 # Discussion Brief
 
-Status: `CURRENT_RECOVERY_AID`
+Status: `DISCUSSION_AND_HISTORICAL_RECOVERY_AID`
+
+This brief is not current authority. Read `CENTRAL/CURRENT_STATUS.md` for mutable state and the cited results for historical conclusions.
 
 ## Current Decision Surface
 

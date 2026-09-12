@@ -8,12 +8,13 @@ Do not routinely read `DATA/Initials/`, archived bootstrap files, original `Init
 
 Run One evidence access should use metadata/path/hash first, targeted semantic read second. Whole-repo semantic reread is prohibited absent a concrete blocker.
 
-## Token-Efficient Authority Flow
+## Authority Routing And Token-Efficient Recovery
 
-- Store a fact once in its owner: contracts in `MODEL/` or `SPEC/`, machine evidence in a table or manifest, conclusions in one primary result, current gates in `CENTRAL/CURRENT_STATUS.md`, structural sequence in `ROADMAP.md`, non-mainline work in `CENTRAL/OPEN_PROBLEMS.md`, and session pointers only in `HANDOFF.md`.
+- A mutable fact has one canonical owner. Current project state belongs in `CENTRAL/CURRENT_STATUS.md`; dispatch instruction in `origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md`; dispatch execution state in `origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md`; formal model rules in `MODEL/`; data semantics and PIT rules in `DATA/DATA_CATALOG.md`; source, hash, and provenance facts in `DATA/SOURCE_MANIFEST.md`; terminal task result in `RESULTS/`; and durable decisions, plans, and requests in their appropriate `HISTORY/` zone. File responsibility, not human identity, determines the workflow allowed to update it; the user remains highest authority.
+- `HANDOFF.md` is a stable recovery aid, not a status register. `CENTRAL/DISCUSSION_BRIEF.md` is discussion/recovery context, not current authority. `CENTRAL/OPEN_PROBLEMS.md` remains the non-mainline backlog owner.
 - Handoffs contain authority pointers, the exact delta, boundaries, and acceptance criteria. They do not repeat frozen tables, formulas, or broad history unless the handoff is the authorized full replacement of that target.
 - Normal recovery is incremental: inspect recent commits, the prior executor relative to `HEAD`, its diff, and only evidence needed for the active gate. Full bootstrap recovery is for a new workspace, reset state, or insufficient authority chain.
-- The dispatch pair contains only active task, state, scope, acceptance token, and needed authority paths. Preflight limits `CODEX_INPUT.md` to 2500 bytes, `CODEX_JOB_STATE.md` to 1200 bytes, and one declared ingress handoff to 5000 bytes; an oversized handoff needs an exact non-empty `payload_exception_reason:` line.
+- The dispatch pair contains only active task, state, scope, acceptance token, and needed authority paths. Integrity, declared path existence, and write scope are required; arbitrary small payload-byte limits are not.
 - Consume frozen authority by verified path and hash; do not copy it into a handoff or re-search/reinterpret it. Record only what reproduces the decision.
 - Each task has one primary human-readable result and, when applicable, one machine-readable table or manifest. Diagnostics reference them rather than duplicating their facts.
 - Verification and backup are scoped to changed ownership and acceptance criteria. Preserve affected originals and manifests, not broad duplicate snapshots of unrelated authority.
@@ -21,12 +22,12 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 ## Skill-First Dispatch Contract
 
 - Skill owns HOW; dispatch owns WHAT. When an applicable skill exists, a dispatch references it rather than repeating its SOP.
-- Normal dispatch fields are `task_id`, `use_skills`, `authority`, `target`, `delta`, `boundaries`, and `completion`. `use_skills` is an ordered comma-separated list of repository-relative `SKILL.md` paths; an exception needs `skill_exception` and a reason.
-- Preflight stops when a declared skill path is absent. Omitted SOP text never makes a declared skill optional.
+- Normal dispatch fields are `task_id`, `use_skills`, `authority`, `target`, `delta`, `boundaries`, and `completion`. `use_skills` is an ordered comma-separated list of repository-relative `SKILL.md` paths.
+- A declared `use_skills` reference guides the executor but does not itself make a READY transaction invalid. A dispatch may declare `required_skills` when a named skill is necessary for safety or correctness; preflight stops only if such a required path is absent.
 
 ## Temporary Research-Artifacts Lane
 
-- `gpt-dispatch/TEMPORARY/` is the sole non-canonical GPT artifact lane, distinct from `gpt-dispatch/DATA/Download/`. Canonical governance, model, code, data, and results remain forbidden to GPT.
+- `gpt-dispatch/TEMPORARY/` is the non-canonical execution/control scratch lane, distinct from `gpt-dispatch/DATA/Download/`. Use it only when intermediate work has real recovery value; trivial scratch files need no manifest ceremony. Canonical governance, model, code, data, and results remain forbidden to GPT.
 - Its `TEMPORARY/MANIFEST.csv` owns `task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status`; status is `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
 - A Temporary Sweep is required only before canonical promotion, formal phase/job closure, or approved cleanup execution.
 - Cleanup planning may precede sweep closure, but moving, archiving, deleting, or slimming requires the existing explicit user approval gate. Cleanup never deletes a temporary artifact without a manifest disposition and mapping, and never deletes unique evidence.
@@ -37,7 +38,7 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 - `tools/` is limited to repository/local operational tooling. Model and research runners belong with their branch implementation under `CODE/`.
 - `CODE/` owns model/research implementation and branch-local runners.
 - `RESULTS/` owns reports and completed audit evidence, not active governance authority.
-- `HISTORY/` owns archived decisions, logs, superseded evidence, consumed ingress, and backups.
+- `HISTORY/` owns archived decisions, logs, superseded evidence, legacy ingress records, and backups. `HISTORY/ingress/` is retired as a normal workflow lane: do not add newly consumed transport there. Existing items remain only when durable value is active or uncertain and must be classified in the applicable result before any deletion.
 - Main has no `DATA/Download/` or `TEMPORARY/` lane. `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
 
 Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
@@ -50,10 +51,10 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 
 ## Default Local Tool Architecture
 
-- `gpt-dispatch` owns `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, feasibility artifacts, `DATA/Download/**`, and `TEMPORARY/**`; main never merges those transactions.
+- `gpt-dispatch` authoritatively owns only `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, `DATA/Download/**`, and `TEMPORARY/**`; inherited repository files on that branch are a non-authoritative snapshot. Main never merges dispatch transactions.
 - `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
-- A READY transaction requires `feasibility_status: FEASIBLE` and a dispatch-branch `feasibility_ref` whose machine header is `status: FEASIBLE`; unknown or blocked feasibility forbids READY and cannot be deferred to executor Phase 0.
-- `do job` is the sole normal execution path. It pulls with `--ff-only`, runs `tools/do_job_preflight.ps1`, and continues an eligible READY transaction through terminal `COMPLETE` or evidence-backed `BLOCKED`; ordinary remaining work is never a terminal state.
+- Feasibility is available for dispatches that need it, but is not mandatory for every READY transaction. When declared as a `FEASIBLE` reference, it must validate against the task and starting main commit; a declared required feasibility proof may not be deferred to execution.
+- `do job` is the sole normal execution path. At task start it validates the exact main base and a READY pair, then atomically publishes `READY → RUNNING` on `origin/gpt-dispatch`. A second executor rejects a RUNNING task without rewriting it. Legal commits made by that same task do not self-stale it. Ordinary checks, fixes, and task-owned changes continue without checkpoint/push/stop; only a genuine `COMPLETE`, evidence-backed `BLOCKED`, or evidence-backed `FAILED` first creates a durable main checkpoint and then publishes the matching terminal dispatch state.
 - Git history and backups are provenance, not current dispatch authority.
 - ChatGPT/PGT dispatches and orchestrates; Codex/local executor performs repository implementation work.
 - does not own project mission, model truth, data truth, or current strategy results
@@ -83,22 +84,22 @@ Do not mutate Run One.
 
 ## Data Download Ingress
 
-`gpt-dispatch/DATA/Download/` is the sole temporary GPT -> Codex ingress. Files are consumed from remote Git objects/runtime copies and must be archived/canonicalized without a main-side transient lane.
+`gpt-dispatch/DATA/Download/` is the sole temporary GPT -> Codex attachment inbox. Files are consumed from remote Git objects/runtime copies without a main-side transient lane.
 
 Every Job must run this ingress preflight before substantive work:
 
 1. Scan the declared remote ingress through Git objects/runtime copies.
 2. Determine each file's canonical destination from the active Job and repository contracts.
-3. Validate the file sufficiently for ingestion, then move/materialize it into the correct canonical location and preserve required provenance/hash/source metadata.
+3. Validate the file sufficiently for ingestion, then route it through `TEMPORARY/` only if it has execution-time recovery value; otherwise materialize it into the correct canonical location or delete it after required provenance/hash/source metadata is preserved.
 4. Repair every active reference so no code, spec, manifest, audit, or output depends on a `DATA/Download/...` path.
 5. Delete the consumed ingress copy on `gpt-dispatch` through terminal ACK.
-6. Verify main has no `DATA/Download/` files and the dispatch ingress is removed at terminal ACK.
+6. Verify main has no `DATA/Download/` files and the dispatch inbox copy is removed at terminal ACK.
 
 This ordering is a hard gate: do not perform the main Job first and clean Download afterward. It prevents ghost references to transient ingress paths.
 
 Before any checkpoint/push, verify main has no `DATA/Download/` files. A terminal ACK removes the dispatch ingress.
 
-Do not use ingress as canonical storage. Inputs must be consumed, canonicalized, and removed at terminal ACK.
+Do not use the inbox as canonical storage and do not archive new consumed transport into `HISTORY/ingress/`. The normal lifecycle is `Download → TEMPORARY if needed → canonical location or delete`; terminal ACK removes consumed inbox content.
 
 ## Research Autonomy
 

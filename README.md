@@ -5,9 +5,9 @@
 Read order for normal recovery:
 
 1. `README.md`
-2. `HANDOFF.md`
-3. `CENTRAL/CURRENT_STATUS.md`
-4. Handoff-referenced evidence only
+2. `CENTRAL/CURRENT_STATUS.md`
+3. the active `origin/gpt-dispatch` control pair, when a task is active
+4. only the exact authority or evidence pointers needed for that task
 
 Do not read bootstrap archives or raw initial packages during normal work unless a task explicitly requires provenance recovery.
 
@@ -19,7 +19,7 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
-- `HANDOFF.md` owns immediate recovery pointers.
+- `HANDOFF.md` is a recovery aid containing stable pointers; it is not a second current-state registry.
 
 ## Folder Map
 
@@ -31,12 +31,12 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 - `tests/` contains verification.
 - `SKILLS/` contains repo-local skills after explicit inheritance audit.
 - `tools/` contains repository-operational tooling only, including PGT/Codex communication and ownership-audit helpers. Model/research runners live with their modules under `CODE/`.
-- `HISTORY/` contains archived decisions, execution streams, ingress evidence, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
+- `HISTORY/` contains archived decisions, execution streams, legacy ingress records, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
 
 ## Local Tooling
 
-- `do job` is the sole manual execution path: pull, run `tools/do_job_preflight.ps1`, then execute only an eligible READY transaction from `origin/gpt-dispatch`.
-- Preflight is read-only and absolute: a `STOP` result is reported, never repaired by the executor.
+- `do job` is the sole manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it.
+- Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
 - `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
 
 ## Bootstrap State
