@@ -243,6 +243,8 @@ NA: P7.6, P7.10 until exact source/formula contracts exist.
 
 ## 5. Source acceptance gate
 
+For JOB42 source/PIT recovery, `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md` is the controlling tier and source-independence policy. It supersedes an official-only interpretation of this gate without changing any original sensor contract or G behavior. The requirements below remain mandatory for every Tier A/B/C promotion.
+
 A sensor may contribute to formal daily coverage only when its source proves applicable items:
 1. 2017-2025 coverage or explicit valid sub-intervals;
 2. provider/series/path identifier plus raw/extract hash;
