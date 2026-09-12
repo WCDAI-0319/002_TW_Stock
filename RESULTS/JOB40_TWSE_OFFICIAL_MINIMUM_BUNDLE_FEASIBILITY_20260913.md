@@ -2,8 +2,8 @@
 
 Status: `RESEARCH_COMPLETE_QUOTE_REQUIRED`
 
-Task: `JOB40-TWSE-OFFICIAL-MINIMUM-BUNDLE-FEASIBILITY-20260913`  
-Period assessed: 2017-01-01 through 2025-12-31  
+Task: `JOB40-TWSE-OFFICIAL-MINIMUM-BUNDLE-FEASIBILITY-20260913`
+Period assessed: 2017-01-01 through 2025-12-31
 Decision scope: official-source feasibility only; no purchase, subscription, account creation, quote submission, model change, or PIT promotion occurred.
 
 ## Decision
@@ -69,6 +69,6 @@ The public product pages set per-month list prices and show historical ordering 
 - [TPEx basic-stock product](https://eshop.tpex.org.tw/zh/product/detail/BCDDCDFD315841EC011ED99B91DD528E)
 - [TPEx stock-statistics product](https://eshop.tpex.org.tw/zh/product/detail/703BD71401F177340A45B08188F82BAD)
 
-Machine-readable matrix: `RESULTS/JOB40_TWSE_OFFICIAL_PRODUCT_FIELD_SENSOR_MATRIX_20260913.csv`  
-Machine-readable bundle comparison: `RESULTS/JOB40_TWSE_OFFICIAL_BUNDLE_COMPARISON_20260913.json`  
+Machine-readable matrix: `RESULTS/JOB40_TWSE_OFFICIAL_PRODUCT_FIELD_SENSOR_MATRIX_20260913.csv`
+Machine-readable bundle comparison: `RESULTS/JOB40_TWSE_OFFICIAL_BUNDLE_COMPARISON_20260913.json`
 Non-binding inquiry: `RESULTS/JOB40_TWSE_TPEX_CONSOLIDATED_INQUIRY_DRAFT_20260913.md`
