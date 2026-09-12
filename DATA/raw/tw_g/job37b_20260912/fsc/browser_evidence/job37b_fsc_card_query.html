@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <!-- 系統開發:金諄資訊股份有限公司 (02) 2759-6506 -->
+
+
+    <title>信用卡查詢條件設定</title>
+    <style type="text/css">
+        a:link {
+            color: #000;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #000;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:active {
+            text-decoration: none;
+            color: #333;
+        }
+
+        select {
+            border-top-color: #D9ECFF;
+            border-right-color: #D9ECFF;
+            border-bottom-color: #D9ECFF;
+            border-left-color: #D9ECFF;
+        }
+
+        body {
+            background-color: #FFFBF4;
+
+            margin-top: 0;
+            margin-bottom: 0;
+            margin-right: 0;
+            margin-left: 50;
+            color: #000000;
+
+        }
+
+        td,
+        th {
+            font-size: small;
+        }
+
+        .fldcls,
+        .fldcls,
+        .codecls,
+        .codecls td {
+            color: #3D3D1F;
+            background-color: #CDCBBE;
+            font-weight: bold;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        td select{
+            margin-bottom: 0.5rem;
+        }
+
+        .titlecls {
+            font-size: 1.625em;
+            font-weight: bold;
+            color: #000066;
+        }
+
+        .h2 {
+            font-size: 1.625em;
+            font-weight: bold;
+            color: #000066;
+            margin-top: 0px;
+            margin-bottom: 0px;
+
+        }
+
+        .stybtn {
+            font-weight: normal;
+            color: #000099;
+            background-color: #D2D2FF;
+            background-position: center center;
+            font-size: medium;
+        }
+
+        .msgcls {
+            color: #CC3300;
+            font-size: small;
+        }
+
+        .clscodchk0 {
+            display: none;
+
+        }
+    </style>
+</head>
+
+
+<script language="JavaScript" src="js/stcom.js"></script>
+<script language="JavaScript" src="js/treefolder.js"></script>
+
+<noscript>
+    <p>本網頁使用金諄共通性script可是您的瀏覽器並不支援</p>
+</noscript>
+<script language="JavaScript">
+    
+
+ var cycledef=41 
+ var cyclekind=1 
+ var ymmark=0 
+ var ymfrom=95 
+ var ymto=0 
+ var ymlastmm=0 
+ var ymlastym=0 
+ var ymsummode=1 
+ var ymdefterm=13 
+ var outmodekind=0 
+ var outmodedef=1 
+ var HtmlMaxCol=25 
+ var geoMark=0 
+ var ymlist=[] 
+ parm1=parm1 
+
+
+    var seltype = 1;       //check處理
+    var outModeType = 0;	//顯示圖表之型態
+    GRowNm = "(橫)";
+    GColNm = "(直)";
+    var gcsvKind = 1;
+    function openLink() {
+        var ltotcnt = 1;
+        var lcnt = 0;
+        var ltext;
+
+        //HtmlMaxCol
+        lcnt = getCheckCount(document.form1.fldchk);
+        if (lcnt == 0) { lcnt = 1; }
+        ltotcnt = lcnt;
+
+        //if (document.form1.codchk0!="undefined") {
+        ltext = ",document.form1.codchk0"
+        if (ltext.length > 5) {
+            lcnt = getCheckCount(document.form1.codchk0);
+            if (lcnt == 0) { lcnt = 1; }
+            ltotcnt = ltotcnt * lcnt;
+        }
+        ltext = ",''"
+        if (ltext.length > 5) {
+            lcnt = getCheckCount(document.form1.codchk1);
+            if (lcnt == 0) { lcnt = 1; }
+            ltotcnt = ltotcnt * lcnt;
+        }
+
+        if (ltotcnt > 300) {
+            alert("選取輸出之項目數超過系統限制 ( 選取數:" + ltotcnt + " : 本查詢限制數 300 )");
+            return false;
+        }
+
+
+        var lothurl = "compmode=" + document.form1.unitmode.value + document.form1.compmode.value;
+
+        openUrl(220, 21, '1', 'i08', '9500', '11506', document.form1.ymf, document.form1.ymt, document.form1.cycle, document.form1.outmode, document.form1.parm1, document.form1.parm2, document.form1.parm3, document.form1.parm4, document.form1.parm5, lothurl, document.form1.outkind,document.form1.fldchk,document.form1.codchk0,'')
+    }
+
+
+</script>
+<noscript>
+    <p>本網頁使用金諄共通性script可是您的瀏覽器並不支援</p>
+</noscript>
+
+<body tracingsrc="imageback1.gif" tracingopacity="30"
+    onLoad="JavaScript:setCycle(2,document.form1.cycle,'41');setYmList(document.form1.ymf,document.form1.ymt,'9500','11506',document.form1.yyf,document.form1.yyt,document.form1.mmf,document.form1.mmt);setSWFoutMode(0,'',document.form1.outmode);setOutKind(2,1,document.form1.outkind);setCompMode(1,document.form1.compmode,document.form1.unitmode);">
+
+
+
+    <form name="form1" action>
+        <table role="presentation" width=80%>
+            <tr>
+                <td width=5%><label for="center">&nbsp;</label><input tabindex='2'  id="center" type="button" value="查詢"
+                        onClick="javascript:openLink();"></input></td>
+                <td class="titlecls" width=50% align=center>
+                    <div class="h2">信用卡</div>
+                </td>
+                <td width=5%> 　</td>
+            </tr>
+        </table>
+        <table role="presentation">
+            <tr valign="bottom">
+                <td align=right><label for="yyf">統&nbsp;&nbsp;計&nbsp;&nbsp;期</label></td>
+                <td>
+                    <select  tabindex='1' name="ymf" id="ymf" onChange="JavaScript:checkYm(1,ymf,ymt)" disabled
+                        style="display:none"></select>
+                        <label for="ymf">&nbsp;</label>
+                    <select tabindex='1' name="ymt" id="ymt" onChange="JavaScript:checkYm(2,ymf,ymt)" disabled style="display:none">
+                    </select> 
+                        <label for="ymt">&nbsp;</label>
+                    <select tabindex='1' name="yyf" id="yyf"
+                        onChange="JavaScript:checkYm(1,ymf,ymt,0,0,yyf,yyt,mmf,mmt)" title="起始年"></select><label for="yyf">年</label>
+                    <select tabindex='1' name="mmf" id="mmf"
+                        onChange="JavaScript:checkYm(1,ymf,ymt,0,0,yyf,yyt,mmf,mmt)" title="起始月"></select><label for="mmf">月</label>
+                    <span><label for="yyt">至</label></span>
+                    <select tabindex='1' name="yyt" id="yyt" onChange="JavaScript:checkYm(2,ymf,ymt,0,0,yyf,yyt,mmf,mmt)" title="迄年">
+                    </select><label for="yyt">年</label>
+                    <select tabindex='1' name="mmt" id="mmt" title="迄月" 
+                        onChange="JavaScript:checkYm(2,ymf,ymt,0,0,yyf,yyt,mmf,mmt)"></select><label for="mmt">月</label>
+                </td>
+                <td>&nbsp;&nbsp;</td>
+                <td align=right><label for="cycle">年&nbsp;&nbsp;月&nbsp;&nbsp;別</label></td>
+                <td><select tabindex='1' id="cycle" name="cycle"
+                        onChange="JavaScript:setYmList(ymf,ymt,'9500','11506',yyf,yyt,mmf,mmt);"> </select></td>
+                <td align=right style="display:none"><label for="unitmode">輸出單位</label></td>
+                <td style="display:none"><select tabindex='1' id="unitmode" name="unitmode"></select></td>
+            </tr>
+            <tr valign="bottom">
+                <td align=right><label for="outkind">輸出格式</label></td>
+                <td><select tabindex='1' id="outkind" name="outkind"></select></td>
+                <td>&nbsp;&nbsp;</td>
+                <td align=right><label for="compmode">計算模式</label></td>
+                <td><select tabindex='1' id="compmode" name="compmode"></select></td>
+                <td align=right><label for="outmode">輸出模式</label></td>
+                <td><select tabindex='1' id="outmode" name="outmode"></select></td>
+            </tr>
+        </table>
+
+
+        <table role="presentation" align="left" width=99%>
+            <tr>
+                <td class="fldcls" width=30%>統計項 </td>
+                <td class="codecls" colspan=5> 複分類 </td>
+
+
+            </tr>
+            <tr valign="top">
+                <script>
+
+                    var lcnt = 0;
+                    var lcnt2 = 0;
+                    var ltree = new Array();
+                    var lparidx = new Array();
+                    var llevel = new Array();
+                    var lattr2 = new Array();
+                    var lattr = 0;
+                    var lpar = 0;
+                    var lkind = 0;
+                    var lname = "";
+                    var lcheckhtml = "";
+                    var lout;
+                </script>
+                
+
+                    <td valign=top align=left>
+                        <script>
+
+                            treeForm = document.form1;
+                            checkName = "fldchk";
+                            checkIdx = 0;
+                            preHtmlMk = 1;
+                            lparidx[0] = lcnt;
+                            ltree[lcnt] = setFolderPlus("<b>信用卡</b>", "", "", "");
+
+
+                            
+
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217330:0/0/0/$code1$/0/' id='226217330:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217330:0/0/0/$code1$/0/'>流通卡數(張)</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217340:0/0/0/$code1$/0/' id='226217340:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217340:0/0/0/$code1$/0/'>有效卡數(張)</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217350:0/0/0/$code1$/0/' id='226217350:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217350:0/0/0/$code1$/0/'>本月發卡數(張)</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217360:0/0/0/$code1$/0/' id='226217360:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217360:0/0/0/$code1$/0/'>本月停卡數(張)</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217370:0/0/0/$code1$/0/' id='226217370:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217370:0/0/0/$code1$/0/'>循環信用餘額</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217380:0/0/0/$code1$/0/' id='226217380:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217380:0/0/0/$code1$/0/'>本月簽帳金額</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217390:0/0/0/$code1$/0/' id='226217390:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217390:0/0/0/$code1$/0/'>本月預借現金金額</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217400:0/0/0/$code1$/0/' id='226217400:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217400:0/0/0/$code1$/0/'>逾期帳款比率(%)</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217420:0/0/0/$code1$/0/' id='226217420:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217420:0/0/0/$code1$/0/'>備抵呆帳提足率(%)</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217430:0/0/0/$code1$/0/' id='226217430:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217430:0/0/0/$code1$/0/'>本月轉銷呆帳金額</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217440:0/0/0/$code1$/0/' id='226217440:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217440:0/0/0/$code1$/0/'>循環信用利息收入</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217450:0/0/0/$code1$/0/' id='226217450:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217450:0/0/0/$code1$/0/'>簽帳手續費收入</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217460:0/0/0/$code1$/0/' id='226217460:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217460:0/0/0/$code1$/0/'>預借現金手續費</label>","","",lcheckhtml);
+
+
+                            
+                                lattr=getVal("0");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=fldchk type=checkbox value='226217470:0/0/0/$code1$/0/' id='226217470:0/0/0/$code1$/0/' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label tabindex='1' for='226217470:0/0/0/$code1$/0/'>收單特約商店家數</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+                            initializeDoc(ltree[firstEntries]);
+                            firstEntries = nEntries;
+                        </script>
+                    </td>
+
+                
+                
+                    <td valign=top align=left width=70%>
+                        <script>
+
+
+                            treeForm = document.form1;
+                            checkName = "codchk0";
+                            checkIdx = 0;
+                            preHtmlMk = 1;
+                            lcnt++;
+                            lparidx[0] = lcnt;
+                            ltree[lcnt] = setFolderPlus("<b>機構別</b>", "", "", "");
+                            llevel[lcnt] = 900;
+
+                            
+
+                                lattr=getVal("10");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("1");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:99999' id='320011000:99999' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:99999'>總計</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("11");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("1");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:20000' id='320011000:20000' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:20000'>本國銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:23200' id='320011000:23200' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:23200'>＊金控子銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:23100' id='320011000:23100' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:23100'>＊非金控子銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:23300' id='320011000:23300' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:23300'>◎公股銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:23400' id='320011000:23400' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:23400'>◎非公股銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:4' id='320011000:4' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:4'>004 臺灣銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:5' id='320011000:5' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:5'>005 臺灣土地銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:6' id='320011000:6' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:6'>006 合作金庫商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:7' id='320011000:7' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:7'>007 第一商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:8' id='320011000:8' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:8'>008 華南商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:9' id='320011000:9' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:9'>009 彰化商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:11' id='320011000:11' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:11'>011 上海商業儲蓄銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:12' id='320011000:12' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:12'>012 台北富邦銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:13' id='320011000:13' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:13'>013 國泰世華商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:16' id='320011000:16' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:16'>016 高雄銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:17' id='320011000:17' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:17'>017 兆豐國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:21' id='320011000:21' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:21'>021 花旗(臺灣)商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:50' id='320011000:50' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:50'>050 臺灣中小企業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:52' id='320011000:52' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:52'>052 渣打國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:53' id='320011000:53' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:53'>053 台中商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:54' id='320011000:54' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:54'>054 京城商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:81' id='320011000:81' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:81'>081 匯豐(台灣)商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:101' id='320011000:101' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:101'>101 瑞興商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:102' id='320011000:102' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:102'>102 華泰商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:103' id='320011000:103' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:103'>103 臺灣新光商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:108' id='320011000:108' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:108'>108 陽信商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:118' id='320011000:118' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:118'>118 板信商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:147' id='320011000:147' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:147'>147 三信商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:803' id='320011000:803' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:803'>803 聯邦商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:805' id='320011000:805' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:805'>805 遠東國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:806' id='320011000:806' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:806'>806 元大商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:807' id='320011000:807' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:807'>807 永豐商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:808' id='320011000:808' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:808'>808 玉山商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:809' id='320011000:809' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:809'>809 凱基商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:810' id='320011000:810' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:810'>810 星展(台灣)商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:812' id='320011000:812' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:812'>812 台新國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:816' id='320011000:816' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:816'>816 安泰商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:822' id='320011000:822' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:822'>822 中國信託商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:823' id='320011000:823' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:823'>823 將來商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:824' id='320011000:824' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:824'>824 連線商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:826' id='320011000:826' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:826'>826 樂天國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:1' id='320011000:1' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:1'>001 中央信託局</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:2' id='320011000:2' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:2'>002 中國農民銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:327' id='320011000:327' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:327'>327 澳盛(台灣)商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:51' id='320011000:51' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:51'>051 臺北國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:151' id='320011000:151' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:151'>151 第七商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:90810' id='320011000:90810' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:90810'>810 寶華商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:804' id='320011000:804' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:804'>804 中華商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:814' id='320011000:814' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:814'>814 大眾商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:815' id='320011000:815' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:815'>815 日盛國際商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:825' id='320011000:825' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:825'>825 慶豐商業銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("11");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("1");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:999' id='320011000:999' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:999'>外國銀行在臺分行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:39' id='320011000:39' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:39'>039 澳盛銀行在台分行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:78' id='320011000:78' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:78'>078 新加坡商星展銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:83' id='320011000:83' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:83'>083 英商渣打銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:324' id='320011000:324' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:324'>324 美商花旗銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:325' id='320011000:325' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:325'>325 香港上海匯豐銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:90039' id='320011000:90039' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:90039'>039 荷商荷蘭銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:320' id='320011000:320' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:320'>320 法商佳信銀行</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("11");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("1");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:10001' id='320011000:10001' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:10001'>信用合作社</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:115' id='320011000:115' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:115'>115 基隆市第二信用合作社</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:204' id='320011000:204' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:204'>204 高雄市第三信用合作社</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("11");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("1");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:30000' id='320011000:30000' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:30000'>信託投資公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:44' id='320011000:44' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:44'>044 亞洲信託投資公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("11");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("1");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:50000' id='320011000:50000' checked>";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:50000'>信用卡公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:956' id='320011000:956' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:956'>956 財團法人聯合信用卡處理中心</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:960' id='320011000:960' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:960'>960 台灣樂天信用卡股份有限公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:973' id='320011000:973' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:973'>973 永豐信用卡(股)公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:974' id='320011000:974' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:974'>974 友邦國際信用卡(股)公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:975' id='320011000:975' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:975'>975 台灣美國運通國際(股)公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:976' id='320011000:976' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:976'>976 台灣大來國際信用卡(股)公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:978' id='320011000:978' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:978'>978 台灣永旺信用卡(股)公司</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                                lattr=getVal("2");
+                                lpar = lattr %10;
+                                lcnt++;
+                                llevel[lcnt]=lattr;
+                                lattr2[lcnt]=getVal("0");
+	if (lattr2[lcnt]>0) {lcnt2++;}
+	if (lattr>=10) {lparidx[lpar + 1] = lcnt;}
+                                lcheckhtml="<input tabindex='1' name=codchk0 type=checkbox value='320011000:979' id='320011000:979' >";
+                                ltree[lcnt]=insertTree(lattr,ltree[lparidx[lpar]],"<label for='320011000:979'>979 香港商台灣環匯亞太信用卡</label>","","",lcheckhtml);
+
+
+                            
+
+                            
+
+                            initializeDoc(ltree[firstEntries]);
+                            firstEntries = nEntries;
+                        </script>
+                    </td>
+
+
+                
+            </tr>
+            <script>
+                for (lwi = 1; lwi <= lcnt; lwi++) {
+                    if (lcnt2 == 0) {		 //沒有設定展開層級及系統自動預設
+                        if (llevel[lwi] >= 10 && llevel[lwi] < 13) {		//只開啟第 1, 2 層
+                            clickOnNode(lwi);
+                        }
+                    } else {
+                        if (lattr2[lwi] > 0 && llevel[lwi] >= 10) {
+                            clickOnNode(lwi);
+                        }
+                        if (llevel[lwi] >= 900) {
+                            clickOnNode(lwi);
+                            clickOnNode(lwi);
+                        }
+                    }
+                }
+
+            </script>
+            <tr>
+                <td align=left colspan=2>
+                    <br><br><br>
+                    <p class="msgcls">** 點選樹狀結構之名稱時，可同步 (選取/取消) 所屬層級</p>
+                    <p></p>
+                    <input tabindex='1' type="text" id="parm1" name="parm1" value="" style="visibility: hidden"><label
+                        for="parm1">&nbsp;</label>
+                    <input tabindex='1' type="text" id="parm2" name="parm2" value="" style="visibility: hidden"><label
+                        for="parm2">&nbsp;</label>
+                    <input tabindex='1' type="text" id="parm3" name="parm3" value="" style="visibility: hidden"><label
+                        for="parm3">&nbsp;</label>
+                    <input tabindex='1' type="text" id="parm4" name="parm4" value="" style="visibility: hidden"><label
+                        for="parm4">&nbsp;</label>
+                    <input tabindex='1' type="text" id="parm5" name="parm5" value="" style="visibility: hidden"><label
+                        for="parm5">&nbsp;</label>
+
+
+
+                </td>
+            </tr>
+        </table>
+
+        <table role="presentation"  align="left" >
+<tr>
+</tr>
+</table>
+
+
+
+</form>
+</body>
+<script>
+        var anodeIconA3 = document.getElementsByTagName('a');
+        
+        for (let i=0; i<anodeIconA3.length; i++) {
+            anodeIconA3[i].setAttribute('tabindex','1');
+        }
+</script>
+</html>
