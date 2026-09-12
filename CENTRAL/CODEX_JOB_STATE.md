@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB42-TWG3-EVIDENCE-TIER-DUAL-TRACK-RECOVERY-20260913
+status: READY
+task_id: JOB43-TWG3-P5-P7-DEEP-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: bcf5350d276dc3d9bb1f263bbd1a0656427f72a0
+input_hash_or_blob: aab23202792779bf61402c5cbf2c585b7a03ba47
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: cbc2c7ca3157fa18e05483c0004fcb48a3a0cc87
-dispatch_parent_commit: 3f38bd30c181d0cd5836a9a1a681d3305acdbb2b
+dispatch_base_commit: 0ca262822a2cd2728623bee9aa153726c75c1a3a
+dispatch_parent_commit: 90ff5fdb1013ee80e4737c98d987fb00ed65ab6b
 mainline_job: JOB1
 uses_2026_outcomes: false
