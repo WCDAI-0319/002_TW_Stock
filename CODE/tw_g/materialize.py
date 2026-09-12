@@ -49,6 +49,16 @@ SOURCE_UNITS = {
 }
 FINAL_G_CONTRACT_HANDOFF = "HISTORY/ingress/JOB1-TWG-FINAL-G-CLOSURE-20260911-24/HANDOFF.md"
 
+# Retained series for these slots are evidence only.  They cannot feed an
+# original tuned slot until its exact semantics are reproducibly recovered.
+SEMANTIC_FAIL_CLOSED_SENSOR_IDS = frozenset(
+    {
+        "P1.6", "P3.9", "P4.4b", "P5.2", "P5.4", "P5.6", "P5.7",
+        "P5.9", "P6.6", "P6.8", "P7.10",
+    }
+)
+PROXY_ALLOWED_SENSOR_IDS = frozenset({"P2.3", "P6.7"})
+
 
 def _contract(
     lineage_id: str,
@@ -114,7 +124,7 @@ FINAL_G_SENSOR_CONTRACTS = {
     "P7.3": _contract("P7.3", "TOP10_PIT_MCAP_SHARE", "TWSE_MI_QFIIS_TPEX_MARKET_VALUE", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT market-cap concentration panel remains pending."),
     "P7.4": _contract("P7.4", "PIT_INDUSTRY_MCAP_HHI", "TWSE_MI_QFIIS_TPEX_MARKET_VALUE", "https://www.tpex.org.tw/en-us/mainboard/trading/historical/market-value.html", "PIT industry-chain concentration panel remains pending."),
     "P7.5": _contract("P7.5", "TWSE_MARGIN_BALANCE_OVER_TWSE_TOTAL_MARKET_CAP", "TWSE_MI_MARGN_MI_QFIIS", "https://www.twse.com.tw/zh/trading/historical/marginTrading.html", "Same-scope TWSE margin leverage panel remains pending."),
-    "P7.6": _contract("P7.6R_DERIVATIVE_SPECULATION_INTENSITY_V1", "0.60_PCT_TXO_VOLUME_OVER_TX_VOLUME_0.40_PCT_WARRANT_VALUE_OVER_STOCK_VALUE", "TAIFEX_TWSE_MI_INDEX", "https://www.taifex.com.tw/", "Official derivatives/warrant replacement panel remains pending.", replacement=True),
+    "P7.6": _contract("P7.6", "0.60_PCT_TXO_VOLUME_OVER_TX_VOLUME_0.40_PCT_WARRANT_VALUE_OVER_STOCK_VALUE", "TAIFEX_TWSE_MI_INDEX", "https://www.taifex.com.tw/", "Frozen formula is retained with recorded TXO/TX hedge-demand contamination; PIT panel remains pending."),
     "P7.7": _contract("P7.7", "0.50_PCT_FIRST_LISTINGS_60D_0.50_PCT_MEDIAN_FIRST20D_TURNOVER", "TWSE_TPEX_LISTING_MARKET_VALUE", "https://www.twse.com.tw/", "PIT first-listing and turnover panel remains pending."),
     "P7.8": _contract("P7.8", "HOT_UNPROFITABLE_STOCK_PIT_MCAP_SHARE", "MOPS_XBRL_TWSE_PRICES", "https://mops.twse.com.tw/", "PIT XBRL unprofitable-mania panel remains pending."),
     "P7.9": _contract("P7.9", "PIT_MCAP_WEIGHTED_FOREIGN_HELD_OVER_ISSUED_SHARES", "TWSE_MI_QFIIS", "https://www.twse.com.tw/en/trading/foreign/mi-qfiis.html", "PIT TWSE foreign-crowding panel remains pending."),
@@ -251,6 +261,10 @@ def materialize_foundation(
         final_decision_at = pd.Timestamp(f"{dates[-1]}T09:00:00+08:00").tz_convert("UTC")
         available_at = pd.to_datetime(risk_observations["available_at"], utc=True)
         risk_observations = risk_observations[available_at <= final_decision_at].reset_index(drop=True)
+    if not risk_observations.empty:
+        risk_observations = risk_observations[
+            ~risk_observations["sensor_id"].astype(str).isin(SEMANTIC_FAIL_CLOSED_SENSOR_IDS)
+        ].reset_index(drop=True)
     if risk_observations.empty:
         decision_panel = pd.DataFrame(columns=["decision_date", "sensor_id", "value"])
     else:
@@ -528,9 +542,35 @@ def _source_certification_matrix(
     lineage_kinds = []
     lineage_ids = []
     contract_evidence_hashes = []
+    gap_classifications = []
     for sensor_id in matrix["sensor_id"].astype(str):
         contract = FINAL_G_SENSOR_CONTRACTS.get(sensor_id)
-        if sensor_id in valid_intervals:
+        if sensor_id in SEMANTIC_FAIL_CLOSED_SENSOR_IDS:
+            contract = contract or _contract(
+                sensor_id,
+                "PRESERVED_ORIGINAL_CONTRACT",
+                "PRESERVED_SOURCE_PATH",
+                FINAL_G_CONTRACT_HANDOFF,
+                "Preserved original contract awaits its exact PIT panel; no value is inferred.",
+            )
+            statuses.append("SEMANTIC_FAIL_CLOSED_NA")
+            starts.append(None)
+            ends.append(None)
+            reasons.append(
+                "Current series is retained only as sidecar evidence; the original tuned slot is fail-closed pending reproducible original semantics."
+            )
+            actual_series_ids.append(contract["lineage_id"])
+            actual_source_ids.append(contract["source_id"])
+            actual_source_paths.append(contract["source_path_or_url"])
+            artifact_hashes.append(None)
+            units.append(None)
+            formula_ids.append(contract["formula_id"])
+            schema_contracts.append("SEMANTIC_FAIL_CLOSED_NO_DATE_LEVEL_VALUES")
+            lineage_kinds.append("ORIGINAL" if sensor_id == "P1.6" else "SIDECAR_ONLY")
+            lineage_ids.append(sensor_id)
+            contract_evidence_hashes.append(source_hashes.get("final_g_contract_handoff"))
+            gap_classifications.append("ACQUISITION_OR_MATERIALIZATION_GAP")
+        elif sensor_id in valid_intervals:
             start, end = valid_intervals[sensor_id]
             sensor_metadata = metadata[sensor_id]
             statuses.append("PIT_CERTIFIED_MATERIALIZED")
@@ -550,11 +590,16 @@ def _source_certification_matrix(
             schema_contracts.append(
                 "available_at,observation_date,sensor_id,series_id,raw_value,value,source_id,source_path_or_url,vintage"
             )
-            lineage_kinds.append(contract["lineage_kind"] if contract else "ORIGINAL")
+            lineage_kinds.append(
+                "PROXY_ALLOWED"
+                if sensor_id in PROXY_ALLOWED_SENSOR_IDS
+                else (contract["lineage_kind"] if contract else "ORIGINAL")
+            )
             lineage_ids.append(contract["lineage_id"] if contract else sensor_id)
             contract_evidence_hashes.append(
                 source_hashes.get("final_g_contract_handoff") if contract else None
             )
+            gap_classifications.append("NONE")
         else:
             contract = contract or _contract(
                 sensor_id,
@@ -579,9 +624,14 @@ def _source_certification_matrix(
             units.append(None)
             formula_ids.append(contract["formula_id"])
             schema_contracts.append("CONTRACT_ONLY_NO_DATE_LEVEL_VALUES")
-            lineage_kinds.append(contract["lineage_kind"])
+            lineage_kinds.append(
+                "PROXY_ALLOWED"
+                if sensor_id in PROXY_ALLOWED_SENSOR_IDS
+                else contract["lineage_kind"]
+            )
             lineage_ids.append(contract["lineage_id"])
             contract_evidence_hashes.append(source_hashes.get("final_g_contract_handoff"))
+            gap_classifications.append("ACQUISITION_OR_MATERIALIZATION_GAP")
     matrix["actual_status"] = statuses
     matrix["valid_from_available_at"] = starts
     matrix["valid_to_available_at"] = ends
@@ -596,6 +646,7 @@ def _source_certification_matrix(
     matrix["lineage_kind"] = lineage_kinds
     matrix["lineage_id"] = lineage_ids
     matrix["contract_evidence_sha256"] = contract_evidence_hashes
+    matrix["gap_classification"] = gap_classifications
     return matrix.sort_values(["pool", "sensor_id"], kind="mergesort").reset_index(drop=True)
 
 

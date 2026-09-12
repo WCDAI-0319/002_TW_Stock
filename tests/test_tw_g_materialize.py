@@ -47,7 +47,6 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
                 "P6.6R_CARD_SPEND_NMI_OUTLOOK_V1",
                 "P6.7R_CREDIT_CARD_DELINQUENCY_V1",
                 "P6.8R_BOUNCED_CHECK_STRESS_V1",
-                "P7.6R_DERIVATIVE_SPECULATION_INTENSITY_V1",
                 "P7.10R_CORPORATE_LIQUIDITY_GAP_V1",
             },
             {
@@ -121,7 +120,7 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
         self.assertEqual([], permanent_conceptual_blanks(matrix))
         self.assertNotIn("final_irreducible_na_matrix", files)
 
-    def test_required_replacements_remain_versioned_in_the_contract_matrix(self):
+    def test_semantic_break_replacements_are_fail_closed_in_the_contract_matrix(self):
         certification = pd.DataFrame(
             [
                 {"pool": "P2", "sensor_id": "P2.3", "sensor_weight": 2.0, "sensor": "funding"},
@@ -143,12 +142,16 @@ class HistoricalFoundationMaterializationTests(unittest.TestCase):
         self.assertEqual(
             {
                 "P2.3": "P2.3R_OFR_FUNDING_STRESS_V1",
-                "P3.9": "P3.9R_TAIFEX_PUTCALL_OI_V1",
-                "P4.4b": "P4.4bR_US2Y_MINUS_FED_TARGET_V1",
+                "P3.9": "P3.9",
+                "P4.4b": "P4.4b",
             },
             dict(zip(matrix["sensor_id"], matrix["lineage_id"], strict=True)),
         )
-        self.assertEqual({"REPLACEMENT_V1"}, set(matrix["lineage_kind"]))
+        self.assertEqual("PROXY_ALLOWED", matrix.loc[matrix["sensor_id"].eq("P2.3"), "lineage_kind"].iloc[0])
+        self.assertEqual(
+            {"SEMANTIC_FAIL_CLOSED_NA"},
+            set(matrix.loc[matrix["sensor_id"].isin(["P3.9", "P4.4b"]), "actual_status"]),
+        )
         self.assertEqual([], permanent_conceptual_blanks(matrix))
 
     def test_new_fred_history_is_not_labeled_as_preserved_decision_time_panel(self):
