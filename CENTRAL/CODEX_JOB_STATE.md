@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-ONE-TIME-RULE-AUDIT-20260912
+status: READY
+task_id: JOB37-TWG-FREE-ONLY-SENSOR-RECOVERY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 75e249c481d3c0107956bda1295d56f056214464
+input_hash_or_blob: 688e5ce24233c73d9f0231b62abc4a6b4f407abc
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 82b9dcbd61a1f714cbf981f9da7e9d177f413ae8
-dispatch_parent_commit: 8461973cdbbd6de9efcbe465723b6d3b74e08eea
+dispatch_base_commit: 2797517e19403c1411c81f6d4c19d0f26b7353ef
+dispatch_parent_commit: 1cc981b705672837e427c315d365d5e2190b96be
 mainline_job: JOB1
 uses_2026_outcomes: false
