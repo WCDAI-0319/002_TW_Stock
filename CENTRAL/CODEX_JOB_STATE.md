@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB44-TWG3-ALL-ACTIONABLE-RECOVERY-SWEEP-20260913
+status: READY
+task_id: JOB45-TWG3-FREE-ONLY-SEMANTIC-EQUIVALENT-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 32e0bc790490ab941b5c965ab3c9c92e9d812983
+input_hash_or_blob: 9c75504de832f784fbc09f8be13d3102ab861469
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 09dcb0e0d6587f94e132f66f0e83da9766f7b1f3
-dispatch_parent_commit: 8e1435d3a738974fe3e19f55afa0db9ab6732342
+dispatch_base_commit: 04f5b65413878d499cce32535721256b081aa69e
+dispatch_parent_commit: 447ad187ce2f8e45e6e9052fa16d1e8a7bb10e42
 mainline_job: JOB1
 uses_2026_outcomes: false
