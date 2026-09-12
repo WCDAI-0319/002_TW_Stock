@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB43-TWG3-P5-P7-DEEP-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: aab23202792779bf61402c5cbf2c585b7a03ba47
@@ -8,6 +8,3 @@ dispatch_base_commit: 0ca262822a2cd2728623bee9aa153726c75c1a3a
 dispatch_parent_commit: 90ff5fdb1013ee80e4737c98d987fb00ed65ab6b
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: RUNNING
-running_main_base: 0ca262822a2cd2728623bee9aa153726c75c1a3a
-running_input_blob: aab23202792779bf61402c5cbf2c585b7a03ba47
