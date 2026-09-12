@@ -1,10 +1,10 @@
-status: BLOCKED
-task_id: JOB37-TWG-FREE-ONLY-SENSOR-RECOVERY-20260912
+status: READY
+task_id: JOB37B-TWG-END-TO-END-RECOVERY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 688e5ce24233c73d9f0231b62abc4a6b4f407abc
+input_hash_or_blob: f419c0923911b258d5b5f5cc4553ff24296ed5a3
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 2797517e19403c1411c81f6d4c19d0f26b7353ef
-dispatch_parent_commit: 1cc981b705672837e427c315d365d5e2190b96be
+dispatch_base_commit: d4e4053643a555749ed4e0c33229ad6d1f24df58
+dispatch_parent_commit: 441d4c89932ed0c611b461bc394f32109bcb665b
 mainline_job: JOB1
 uses_2026_outcomes: false
