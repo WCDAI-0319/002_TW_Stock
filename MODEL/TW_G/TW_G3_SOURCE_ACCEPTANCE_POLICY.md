@@ -1,7 +1,7 @@
 # TW-G3 source acceptance policy
 
-Owner: `MODEL/TW_G/`  
-Effective task: `JOB42-TWG3-EVIDENCE-TIER-DUAL-TRACK-RECOVERY-20260913`  
+Owner: `MODEL/TW_G/`
+Effective task: `JOB42-TWG3-EVIDENCE-TIER-DUAL-TRACK-RECOVERY-20260913`
 Scope: source/PIT certification only. This policy never changes a sensor's original semantics, formula, weight, pool budget, threshold, or engine behavior.
 
 ## Canonical policy
