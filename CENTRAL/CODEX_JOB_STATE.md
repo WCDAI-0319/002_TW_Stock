@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB45-TWG3-FREE-ONLY-SEMANTIC-EQUIVALENT-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 9c75504de832f784fbc09f8be13d3102ab861469
@@ -8,6 +8,3 @@ dispatch_base_commit: 04f5b65413878d499cce32535721256b081aa69e
 dispatch_parent_commit: 447ad187ce2f8e45e6e9052fa16d1e8a7bb10e42
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: RUNNING
-running_main_base: 04f5b65413878d499cce32535721256b081aa69e
-running_input_blob: 9c75504de832f784fbc09f8be13d3102ab861469
