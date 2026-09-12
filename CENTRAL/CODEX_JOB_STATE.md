@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB41-TWG3-FREE-ONLY-OFFICIAL-SOURCE-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: fc410cb0b2dd529baa90fcabf781da460aa0b844
@@ -8,3 +8,6 @@ dispatch_base_commit: b112f23b6544bfff05aab4372cbc9f4d0f80a3cd
 dispatch_parent_commit: 89bd3a0d3a70a35f1518e1374d739f48d8865f11
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: RUNNING
+running_main_base: b112f23b6544bfff05aab4372cbc9f4d0f80a3cd
+running_input_blob: fc410cb0b2dd529baa90fcabf781da460aa0b844
