@@ -3,6 +3,7 @@
 Task: `GOV-ONE-TIME-RULE-AUDIT-20260912`
 Terminal: `GOV_ONE_TIME_RULE_AUDIT_PASS`
 Status: `PASS`
+Dispatch terminal status: `COMPLETE`
 
 ## Scope and classification
 
