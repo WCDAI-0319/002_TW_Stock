@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB43-TWG3-P5-P7-DEEP-RECOVERY-20260913
+status: READY
+task_id: JOB44-TWG3-ALL-ACTIONABLE-RECOVERY-SWEEP-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: aab23202792779bf61402c5cbf2c585b7a03ba47
+input_hash_or_blob: 32e0bc790490ab941b5c965ab3c9c92e9d812983
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 0ca262822a2cd2728623bee9aa153726c75c1a3a
-dispatch_parent_commit: 90ff5fdb1013ee80e4737c98d987fb00ed65ab6b
+dispatch_base_commit: 09dcb0e0d6587f94e132f66f0e83da9766f7b1f3
+dispatch_parent_commit: 8e1435d3a738974fe3e19f55afa0db9ab6732342
 mainline_job: JOB1
 uses_2026_outcomes: false
