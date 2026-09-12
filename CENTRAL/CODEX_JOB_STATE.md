@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB37-TWG-FREE-ONLY-SENSOR-RECOVERY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 688e5ce24233c73d9f0231b62abc4a6b4f407abc
@@ -8,3 +8,5 @@ dispatch_base_commit: 2797517e19403c1411c81f6d4c19d0f26b7353ef
 dispatch_parent_commit: 1cc981b705672837e427c315d365d5e2190b96be
 mainline_job: JOB1
 uses_2026_outcomes: false
+running_main_base: 2797517e19403c1411c81f6d4c19d0f26b7353ef
+running_input_blob: 688e5ce24233c73d9f0231b62abc4a6b4f407abc
