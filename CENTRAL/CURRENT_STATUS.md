@@ -1,11 +1,12 @@
 # Current Status
 
-mainline_status: `JOB38_TWG3_INTEGRITY_REPAIR_COMPLETE`
+mainline_status: `JOB39_TWG3_SOURCE_FAMILY_EXHAUSTIVE_RECOVERY_BLOCKED`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
 
 - TW-G3 is the integrity-clean, still-tuned 69-slot Job1 state engine. Its canonical integrity manifest separates semantic integrity from source/PIT integrity for every original slot. The approved semantic breaks are fail-closed and retained only as sidecar evidence; P2.3 and P6.7 are the only explicitly allowed proxy inheritances.
+- JOB39 closed every source/provider family with a durable 69-slot consumer map. TWSE/TPEx is `BLOCKED_EXTERNAL_UNRESOLVED` because the official historical MI_INDEX/T86 route remains Anti-DDoS challenged with incomplete retained coverage. The other families have recorded success, no-valid-source, or commercial-required reopen conditions; see `RESULTS/JOB39_TWG3_SOURCE_FAMILY_EXHAUSTION_20260913.json`.
 - The TW-G3 deterministic 2017-2025 replay is at `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/`: 33 PIT-certified materialized slots, 11 semantic-fail-closed slots, and 25 original-contract acquisition/materialization gaps. All 36 non-materialized/fail-closed intervals remain `NA` and are explicitly classified `ACQUISITION_OR_MATERIALIZATION_GAP`; none was converted to structural ineligibility.
 - Monster50's dated-industry hard gap remains closed; its current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
 - Rapid20 source certification remains `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and `PIT_PROXY_RESEARCH_ONLY`; it is independent of this checkpoint.
