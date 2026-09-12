@@ -1,7 +1,7 @@
 # JOB41 TW-G3 free-only official-source recovery
 
-Task: `JOB41-TWG3-FREE-ONLY-OFFICIAL-SOURCE-RECOVERY-20260913`  
-Dispatch input: `fc410cb0b2dd529baa90fcabf781da460aa0b844`  
+Task: `JOB41-TWG3-FREE-ONLY-OFFICIAL-SOURCE-RECOVERY-20260913`
+Dispatch input: `fc410cb0b2dd529baa90fcabf781da460aa0b844`
 Scope: 2017–2025 TW-G3 source/PIT recovery only; spend `NT$0`; no purchase, quote, inquiry, trial, checkout, or change to formulas, weights, engines, semantics, or 2026/Job 2 work.
 
 ## Decision
