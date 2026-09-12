@@ -1,0 +1,92 @@
+{
+  "task_id": "JOB41-TWG3-FREE-ONLY-OFFICIAL-SOURCE-RECOVERY-20260913",
+  "dispatch_input_blob": "fc410cb0b2dd529baa90fcabf781da460aa0b844",
+  "period": "2017-2025",
+  "spend_ntd": 0,
+  "uses_2026_outcomes": false,
+  "accepted_free_routes": [],
+  "family_records": [
+    {
+      "family_id": "TWSE_TPEX",
+      "previous_state": "BLOCKED_EXTERNAL_UNRESOLVED",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.6", "P1.7", "P1.8", "P1.9", "P1.10", "P1.11", "P1.12", "P1.13", "P1.14", "P1.15", "P1.16", "P2.5", "P3.1", "P3.8", "P7.1", "P7.3", "P7.4", "P7.5", "P7.7", "P7.9"],
+      "exact_reopen_reason": "JOB41 contract required a new genuinely official free bulk/archive/API/version route after JOB39/40; only current/daily open-data metadata was found.",
+      "rejection": "No reproducible 2017-2025 original bulk archive or new endpoint; prior MI_INDEX/T86 Anti-DDoS and incomplete-cache problem remains.",
+      "future_reopen_condition": "new official versioned bulk endpoint/file with required coverage and PIT release evidence, or explicit user-authorized access route"
+    },
+    {
+      "family_id": "TAIFEX",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P3.9", "P7.6"],
+      "exact_reopen_reason": "TAIFEX OAS and public institutional-history routes were checked as potential newer free delivery mechanisms.",
+      "rejection": "Official documentation limits the relevant public history to three years and directs older history to application; no full 2017-2025 original foreign-TX panel is freely available.",
+      "future_reopen_condition": "new official free historical bulk release containing original foreign-institution TX futures positioning with dated releases"
+    },
+    {
+      "family_id": "MOPS_XBRL",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P5.1", "P5.3", "P5.7", "P5.8", "P5.9", "P7.8", "P7.10"],
+      "exact_reopen_reason": "Potential official MOPS/XBRL dated bulk filing archive was sought.",
+      "rejection": "No new dated filing bundle with historical PIT universe, filing timestamp, taxonomy, and fact provenance was identified.",
+      "future_reopen_condition": "dated official filing bundle with PIT universe and fact provenance"
+    },
+    {
+      "family_id": "MOEA_MOF",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P5.5", "P6.1", "P6.2", "P6.3"],
+      "exact_reopen_reason": "Official dated statistical-release attachment archives were checked.",
+      "rejection": "No complete 2017-2025 release-timestamped attachment series proving the frozen original-semantic panels was found.",
+      "future_reopen_condition": "official dated attachment series with release timestamps and complete historical tables"
+    },
+    {
+      "family_id": "FSC",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P2.7", "P6.6", "P6.7"],
+      "exact_reopen_reason": "Official publication and catalog routes were checked for a dated release archive containing the original confidence component.",
+      "rejection": "No new route supplied that component together with a certifiable historical release clock.",
+      "future_reopen_condition": "official dated monthly release archive with original consumer-confidence component"
+    },
+    {
+      "family_id": "CBC",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P2.6", "P3.6", "P4.6", "P6.8", "P7.2"],
+      "exact_reopen_reason": "CBC historical interest-rate table and SDDS release documentation were checked for the 10-year PIT component.",
+      "rejection": "A current historical snapshot and current schedule do not establish the complete historical vintage/release mapping; bankruptcy/business-closure original semantics are also absent.",
+      "future_reopen_condition": "official dated Taiwan 10-year release series and bankruptcy/business-closure source"
+    },
+    {
+      "family_id": "DGBAS",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P4.7", "P6.4", "P6.5"],
+      "exact_reopen_reason": "Official SDDS and release-calendar paths were checked for a dated attachment/vintage archive.",
+      "rejection": "They document timing and revisions but do not provide complete historical original release attachments with publication timestamps.",
+      "future_reopen_condition": "complete official dated release attachments with publication timestamps"
+    },
+    {
+      "family_id": "US_PUBLIC_MACRO",
+      "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
+      "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
+      "consumers": ["P2.1", "P2.2", "P2.3", "P2.4", "P3.7", "P3.10", "P4.1", "P4.2", "P4.3", "P4.4a", "P4.4b", "P4.5", "P4.8"],
+      "exact_reopen_reason": "Official Federal Reserve historical SEP archive was checked for an original dot-trajectory extraction.",
+      "rejection": "Individual projections are publicly released only after five years, leaving the required 2021-2025 original dot trajectory unrecovered at this task date.",
+      "future_reopen_condition": "historical official SEP/dot machine-readable extraction with decision-time release mapping and full required-period availability"
+    },
+    {
+      "family_id": "COMMERCIAL_STRUCTURED",
+      "previous_state": "COMMERCIAL_REQUIRED",
+      "closure_state": "COMMERCIAL_REQUIRED",
+      "consumers": ["P5.2", "P5.4", "P5.6"],
+      "exact_reopen_reason": "Not reopened: the task forbids paid actions and generic free semantic substitutions.",
+      "rejection": "No free substitute is permitted for the original commercial semantics.",
+      "future_reopen_condition": "explicit user authorization for a compliant commercial source"
+    }
+  ],
+  "terminal_state": "COMPLETE_NO_FREE_ROUTE_RECOVERED"
+}

@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB40_TWSE_OFFICIAL_MINIMUM_BUNDLE_FEASIBILITY_COMPLETE`
+mainline_status: `JOB41_TWG3_FREE_ONLY_OFFICIAL_SOURCE_RECOVERY_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -8,6 +8,7 @@ governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 - TW-G3 is the integrity-clean, still-tuned 69-slot Job1 state engine. Its canonical integrity manifest separates semantic integrity from source/PIT integrity for every original slot. The approved semantic breaks are fail-closed and retained only as sidecar evidence; P2.3 and P6.7 are the only explicitly allowed proxy inheritances.
 - JOB39 closed every source/provider family with a durable 69-slot consumer map. TWSE/TPEx is `BLOCKED_EXTERNAL_UNRESOLVED` because the official historical MI_INDEX/T86 route remains Anti-DDoS challenged with incomplete retained coverage. The other families have recorded success, no-valid-source, or commercial-required reopen conditions; see `RESULTS/JOB39_TWG3_SOURCE_FAMILY_EXHAUSTION_20260913.json`.
 - JOB40 completed a no-purchase official-product feasibility study for the JOB39 TWSE/TPEx reopen condition. The minimum identifiable low-cost raw bundle has a current public internal-use list-price reference of NT$17,500/month, but its 2017-2025 historical total and several field dictionaries require one consolidated non-binding quote. The study does not certify coverage or authorize a purchase; see `RESULTS/JOB40_TWSE_OFFICIAL_MINIMUM_BUNDLE_FEASIBILITY_20260913.md` and its matrix, bundle comparison, and inquiry draft.
+- JOB41 completed the final free-only, official-source-family recovery check without purchase, quote, inquiry, download, or engine/manifest change. No genuinely new qualifying free route was found: TWSE/TPEx open-data metadata lacks the required reproducible historical bulk archive; TAIFEX official history remains incomplete/free only for a limited window; and the remaining official families still lack the frozen original-semantic, full-period PIT evidence. The exact evidence and per-family reopen conditions are in `RESULTS/JOB41_TWG3_FREE_ONLY_OFFICIAL_SOURCE_RECOVERY_20260913.md` and `RESULTS/JOB41_TWG3_FREE_ONLY_OFFICIAL_SOURCE_CLOSURE_20260913.json`.
 - The TW-G3 deterministic 2017-2025 replay is at `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/`: 33 PIT-certified materialized slots, 11 semantic-fail-closed slots, and 25 original-contract acquisition/materialization gaps. All 36 non-materialized/fail-closed intervals remain `NA` and are explicitly classified `ACQUISITION_OR_MATERIALIZATION_GAP`; none was converted to structural ineligibility.
 - Monster50's dated-industry hard gap remains closed; its current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
 - Rapid20 source certification remains `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and `PIT_PROXY_RESEARCH_ONLY`; it is independent of this checkpoint.
@@ -26,7 +27,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-Job40 has completed its feasibility-only scope without purchase, retuning, or external-result use. `gpt-dispatch` is the sole dispatch authority. No automatic follow-up, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. The only identified next decision is whether the user authorizes sending the non-binding inquiry draft; any later source-recovery task must validate delivered official data and the TW-G3 manifest without weakening frozen contracts.
+Job41 has completed the permitted free-only recovery scope without purchase, retuning, external-result use, or a recovered source. `gpt-dispatch` is the sole dispatch authority. No automatic follow-up, Job 2, 2026 work, allocation, sizing, NAV, or performance work is authorized. Any later source-recovery task must begin only from a genuinely new qualifying official route or an explicitly user-authorized commercial route, then validate delivered data and the TW-G3 manifest without weakening frozen contracts.
 
 ## Governance checkpoint
 
