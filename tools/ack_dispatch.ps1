@@ -34,8 +34,15 @@ try {
     $updatedState = @((Get-Content $statePath | Where-Object { $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' }) -replace '^status:\s*RUNNING$', "status: $Status")
     [System.IO.File]::WriteAllLines($inputPath, [string[]]$updatedInput, (New-Object System.Text.UTF8Encoding($false)))
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updatedState, (New-Object System.Text.UTF8Encoding($false)))
-    $ingress = ($input | Select-String '^ingress:\s*(.+)$').Matches.Groups[1].Value.Trim()
-    if ($ingress) { Remove-Item -LiteralPath (Join-Path $work $ingress) -Force }
+    $ingressMatch = @($input | Select-String '^ingress:\s*(.+)$')
+    $ingress = if ($ingressMatch.Count -eq 1) { $ingressMatch[0].Matches[0].Groups[1].Value.Trim() } else { "" }
+    $pathsToStage = @("CENTRAL/CODEX_INPUT.md", "CENTRAL/CODEX_JOB_STATE.md")
+    if ($ingress) {
+        $ingressPath = Join-Path $work $ingress
+        if (-not (Test-Path -LiteralPath $ingressPath -PathType Leaf)) { throw "declared dispatch ingress is missing during ACK" }
+        Remove-Item -LiteralPath $ingressPath -Force
+        $pathsToStage += $ingress
+    }
     $manifestPath = Join-Path $work "TEMPORARY/MANIFEST.csv"
     if (Test-Path -LiteralPath $manifestPath) {
         $entries = @(Import-Csv -LiteralPath $manifestPath)
@@ -51,9 +58,13 @@ try {
             (New-Object System.Text.UTF8Encoding($false))
         )
     }
-    git -C $work add CENTRAL/CODEX_INPUT.md CENTRAL/CODEX_JOB_STATE.md $ingress TEMPORARY/MANIFEST.csv
+    if (Test-Path -LiteralPath $manifestPath -PathType Leaf) { $pathsToStage += "TEMPORARY/MANIFEST.csv" }
+    git -C $work add -- $pathsToStage
+    if ($LASTEXITCODE -ne 0) { throw "ACK staging failed" }
     git -C $work commit -m "ack dispatch $TaskId $Status"
+    if ($LASTEXITCODE -ne 0) { throw "ACK commit failed" }
     git -C $work push origin "HEAD:refs/heads/$branch"
+    if ($LASTEXITCODE -ne 0) { throw "ACK push failed" }
 } finally {
     git worktree remove --force $work 2>$null
 }

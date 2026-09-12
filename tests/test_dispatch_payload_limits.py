@@ -24,7 +24,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "commit", "-m", message)
         return self._git(repo, "rev-parse", "HEAD")
 
-    def _dispatch_repo(self, *, input_padding: int = 0, state_padding: int = 0, handoff_body: str = "delta\n", use_skills: str = "", known_skill: bool = False) -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
+    def _dispatch_repo(self, *, input_padding: int = 0, state_padding: int = 0, handoff_body: str = "delta\n", use_skills: str = "", known_skill: bool = False, with_ingress: bool = True) -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
         temporary = tempfile.TemporaryDirectory()
         repo = Path(temporary.name)
         self._git(repo, "init", "-b", "main")
@@ -32,7 +32,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "config", "user.name", "Payload Test")
         (repo / "CENTRAL").mkdir()
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text('{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8")
-        (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
+        if with_ingress:
+            (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
         if known_skill:
             (repo / "SKILLS" / "known").mkdir(parents=True)
             (repo / "SKILLS" / "known" / "SKILL.md").write_text("# Known skill\n", encoding="utf-8")
@@ -55,7 +56,9 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         )
         input_text = (
             "status: READY\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
-            f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\ningress: DATA/Download/ONE/HANDOFF.md\nfeasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
+            f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\n"
+            + ("ingress: DATA/Download/ONE/HANDOFF.md\n" if with_ingress else "")
+            + "feasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
             + (f"use_skills: {use_skills}\n" if use_skills else "")
             + ("#" * input_padding)
         )
@@ -67,7 +70,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             f"input_hash_or_blob: {blob}\ntarget_repo: test/repo\ntarget_branch: main\ndispatch_base_commit: {base}\n"
         ) + ("#" * state_padding)
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text(state_text, encoding="utf-8")
-        (repo / "DATA" / "Download" / "ONE" / "HANDOFF.md").write_text(handoff_body, encoding="utf-8")
+        if with_ingress:
+            (repo / "DATA" / "Download" / "ONE" / "HANDOFF.md").write_text(handoff_body, encoding="utf-8")
         self._commit(repo, "dispatch")
         self._git(repo, "push", "origin", "gpt-dispatch")
         self._git(repo, "checkout", "main")
@@ -169,6 +173,19 @@ class DispatchPayloadLimitTests(unittest.TestCase):
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertNotEqual(0, replay.returncode)
+
+    def test_ack_completes_a_dispatch_without_an_ingress_path(self):
+        temporary, repo, base = self._dispatch_repo(with_ingress=False)
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code)
+            result = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                cwd=repo, capture_output=True, text=True,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+            self._git(repo, "fetch", "origin", "gpt-dispatch")
+            self.assertIn("status: COMPLETE", self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md"))
 
     def test_blocked_ack_requires_task_bound_main_checkpoint_evidence(self):
         temporary, repo, base = self._dispatch_repo()
