@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB40-TWSE-OFFICIAL-MINIMUM-BUNDLE-FEASIBILITY-20260913
+status: READY
+task_id: JOB41-TWG3-FREE-ONLY-OFFICIAL-SOURCE-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 50fd05262048135d2cfa5ba0c8a259683606b1d1
+input_hash_or_blob: fc410cb0b2dd529baa90fcabf781da460aa0b844
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c771548ea5e42cc2e4971abc1912268d0f142e24
-dispatch_parent_commit: d1dd1bf966deeddbd6c4d2afdcfe3b0d5f6bba5a
+dispatch_base_commit: b112f23b6544bfff05aab4372cbc9f4d0f80a3cd
+dispatch_parent_commit: 89bd3a0d3a70a35f1518e1374d739f48d8865f11
 mainline_job: JOB1
 uses_2026_outcomes: false
