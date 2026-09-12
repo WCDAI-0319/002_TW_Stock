@@ -1,7 +1,7 @@
 # JOB43 P5/P7 deep recovery execution
 
-Task: `JOB43-TWG3-P5-P7-DEEP-RECOVERY-20260913`  
-Input: `aab23202792779bf61402c5cbf2c585b7a03ba47`  
+Task: `JOB43-TWG3-P5-P7-DEEP-RECOVERY-20260913`
+Input: `aab23202792779bf61402c5cbf2c585b7a03ba47`
 Period: 2017-2025; spend: `NT$0`.
 
 ## Decision
