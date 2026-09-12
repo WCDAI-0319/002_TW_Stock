@@ -27,7 +27,7 @@ The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-cl
 
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; official TWSE/TPEx, CBOE, Nasdaq, CBC, DGBAS inputs; final GPT contract handoff | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `TW_G_FROZEN_FOR_JOB1_RESEARCH` | Twenty-three sensors are materialized and hash-locked. The 69-concept matrix records 33 executable original and 13 explicit `REPLACEMENT_V1` contracts pending exact PIT panels; they remain date-level NA and do not add coverage. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; official TWSE/TPEx, CBOE, Nasdaq, CBC, DGBAS inputs; final GPT contract handoff | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Twenty-nine sensors are materialized and hash-locked. The 69-concept matrix records 28 pending ORIGINAL and 12 explicit `REPLACEMENT_V1` contracts awaiting exact PIT panels; they remain date-level NA and do not add coverage. |
 
 ## Canonicalized Former Download Inputs
 
