@@ -1,7 +1,7 @@
 status: READY
 task_id: JOB42-TWG3-EVIDENCE-TIER-DUAL-TRACK-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 35bb0f67733dfea3f612025a46edf43acecd70ca
+input_hash_or_blob: bcf5350d276dc3d9bb1f263bbd1a0656427f72a0
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: cbc2c7ca3157fa18e05483c0004fcb48a3a0cc87
