@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-ARCHITECTURE-REFRACTOR-20260912
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7d5676ac1c29142f1faf45754ddcaeb6c5e4172b
@@ -10,3 +10,5 @@ feasibility_status: FEASIBLE
 feasibility_ref: TEMPORARY/GOV_ARCHITECTURE_REFACTOR_FEASIBILITY_20260912.md
 mainline_job: JOB1
 uses_2026_outcomes: false
+running_main_base: 82216c32cd82ea4f87454257b4f49db13017b1b4
+running_input_blob: 7d5676ac1c29142f1faf45754ddcaeb6c5e4172b
