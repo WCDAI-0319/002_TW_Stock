@@ -34,6 +34,8 @@ from CODE.tw_g.sources import (
     build_cross_asset_disorder_risks,
     build_us2y_minus_fed_target_risks,
     build_payroll_wage_risks,
+    build_sloos_tightening_risks,
+    parse_alfred_initial_release_zip,
 )
 
 
@@ -278,6 +280,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     dgbas_manpower_root = acquisition_parent / "dgbas_release_attachments" / "manpower"
     dgbas_earnings_root = acquisition_parent / "dgbas_release_attachments" / "earnings"
     margin_root = acquisition_parent / "twse_margin_json"
+    sloos_root = repo_root / "DATA" / "raw" / "tw_g" / "job37_20260912" / "alfred"
     mof_exports_root = acquisition_parent / "mof_export_orders_table1"
     mof_release_pages_root = acquisition_parent / "mof_export_orders"
     correction_paths = {
@@ -296,6 +299,13 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         raise FileNotFoundError(dfedtaru_path)
     if not margin_root.is_dir():
         raise FileNotFoundError(margin_root)
+    sloos_paths = {
+        "DRTSCILM": sloos_root / "DRTSCILM_initial_release_2017_2025.zip",
+        "DRTSCIS": sloos_root / "DRTSCIS_initial_release_2017_2025.zip",
+    }
+    for path in sloos_paths.values():
+        if not path.is_file():
+            raise FileNotFoundError(path)
     if not mof_exports_root.is_dir() or not mof_release_pages_root.is_dir():
         raise FileNotFoundError("MOF Table 1 cache roots are missing")
     margin_paths = sorted(
@@ -409,6 +419,19 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         load_mof_exports_cache(mof_exports_root, mof_release_pages_root, dates),
         load_dgbas_earnings_cache(dgbas_earnings_root, dgbas_pages_root, dates),
     ]
+    sloos_observations = pd.concat(
+        [
+            parse_alfred_initial_release_zip(
+                path.read_bytes(),
+                component_id=f"P2.4_{series_id}",
+                series_id=series_id,
+                decision_dates=dates,
+            )
+            for series_id, path in sloos_paths.items()
+        ],
+        ignore_index=True,
+    )
+    sloos_risks = build_sloos_tightening_risks(sloos_observations)
     dgbas_cpi_frames = []
     for attachment_path, page_path in zip(dgbas_cpi_paths, dgbas_cpi_page_paths, strict=True):
         page_text = page_path.read_text(encoding="utf-8")
@@ -503,6 +526,8 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     }
     source_hashes.update(
         {
+            "job37/alfred/DRTSCILM_initial_release_2017_2025.zip": sha256_file(sloos_paths["DRTSCILM"]),
+            "job37/alfred/DRTSCIS_initial_release_2017_2025.zip": sha256_file(sloos_paths["DRTSCIS"]),
             "sensor:P3.1": round2_hashes["twse_fmtqik_2017_2025.zip"],
             "sensor:P3.2": round2_hashes["cboe_vix_history.csv"],
             "sensor:P3.3": _aggregate_hash(
@@ -517,6 +542,13 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P3.7": round2_hashes["fred_dexjpus_2016_2025.csv"],
             "sensor:P4.3": sha256_file(fred_path),
             "sensor:P2.6": all_pools_hashes["cbc_call_loan_pages"],
+            "sensor:P2.4": _aggregate_hash(
+                {
+                    series_id: sha256_file(path)
+                    for series_id, path in sloos_paths.items()
+                },
+                list(sloos_paths),
+            ),
             "sensor:P4.4a": all_pools_hashes["fred_dfedtaru.csv"],
             "sensor:P4.7": all_pools_hashes["dgbas_cpi_release_package"],
             "sensor:P6.4": all_pools_hashes["dgbas_manpower_release_package"],
@@ -548,7 +580,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         decision_dates=dates,
         fred_l1=fred_l1,
         round2_observations=round2_observations,
-        additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks], ignore_index=True),
+        additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks, sloos_risks], ignore_index=True),
         certification=certification,
         output_dir=output_dir,
         source_hashes=source_hashes,
@@ -562,7 +594,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
                 decision_dates=dates,
                 fred_l1=fred_l1,
                 round2_observations=round2_observations,
-                additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks], ignore_index=True),
+                additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks, sloos_risks], ignore_index=True),
                 certification=certification,
                 output_dir=Path(temporary_directory),
                 source_hashes=source_hashes,

@@ -1,0 +1,76 @@
+{
+  "task_id": "JOB37-TWG-FREE-ONLY-SENSOR-RECOVERY-20260912",
+  "terminal_status": "JOB37_PARTIAL_RECOVERY_AWAITING_CONTRACT_DECISION",
+  "dispatch_terminal_ack": "BLOCKED",
+  "decision_dates": 2194,
+  "recovery_counts": {
+    "pending_contracts_at_start": 40,
+    "newly_materialized": 1,
+    "still_pending": 39
+  },
+  "resume_integrity": {
+    "retained_derived_artifacts_sha256_match": true,
+    "anti_ddos_evidence_sha256_match": true,
+    "raw_inventory_file_counts_and_bytes_match": true,
+    "mi_margn_reuse": "REJECTED_INTEGRITY_MISMATCH",
+    "p2_5_expected_source_hash": "63570a632bd1aa470bab0ce7445296c8f89118bb280cb00b2db7a9737a4b4fb8",
+    "p2_5_current_source_hash": "330f2d9f1b159c220ad7a7512c4aa3e087f267504c807fd43420f802d7dedb8c",
+    "replay_internal_deterministic": true,
+    "replay_matches_job34_checkpoint": false
+  },
+  "recovered_sensor": {
+    "sensor_id": "P2.4",
+    "route_disposition": "OFFICIAL_FREE_EXACT",
+    "source_family": "ALFRED_SLOOS_INITIAL_RELEASE",
+    "raw_artifact_sha256": {
+      "DRTSCILM": "639af8cdfef88ccbdc762ab7e79a6aaba57481f4d118a7d0cbcc5c8c337178ed",
+      "DRTSCIS": "f644e18233dc0540e99ab2339a541205459577c8e2906689902cfce08da369c6"
+    },
+    "available_at_rule": "later of the two actual release dates, then next Taiwan decision session",
+    "valid_available_at": ["2020-11-10T01:00:00+00:00", "2025-11-04T01:00:00+00:00"],
+    "noncanonical_replay_path": "DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912"
+  },
+  "source_family_matrix": [
+    {
+      "source_family": "TWSE_MI_INDEX_MI_QFIIS_T86_BWIBBU_TPEX_MARKET_DATA",
+      "route_disposition": "TEMPORARILY_TECHNICALLY_BLOCKED",
+      "sensors": ["P1.7", "P1.8", "P1.9", "P1.10", "P1.11", "P1.12", "P1.13", "P1.14", "P1.15", "P3.8", "P7.1", "P7.2", "P7.3", "P7.4", "P7.5", "P7.6", "P7.7", "P7.9"],
+      "available_at_rule": "Exchange publication, then the frozen next-session or stated component rule.",
+      "materialization_state": "NO_CERTIFIED_PANEL",
+      "blocker_evidence": "Job34 preserved TWSE browser challenge and seven-object MI_INDEX/T86 coverage; MI_MARGN replay hash mismatch prevents cache reuse."
+    },
+    {
+      "source_family": "ALFRED_FIRST_RELEASE_SLOOS_CORE_PCE_CORE_CPI_NFCI",
+      "route_disposition": "OFFICIAL_FREE_EXACT",
+      "sensors": ["P4.1", "P4.8"],
+      "available_at_rule": "Actual initial-release or earliest-vintage timestamp, then next Taiwan decision session.",
+      "materialization_state": "NO_ACQUIRED_PROVENANCE_PAYLOAD",
+      "blocker_evidence": "ALFRED documents first-release and real-time-period downloads; executor HTTP request was closed by remote host before payload capture."
+    },
+    {
+      "source_family": "OFR_TAIFEX_NDC_MOEA_OFFICIAL_RELEASES",
+      "route_disposition": "OFFICIAL_FREE_EXACT",
+      "sensors": ["P2.3", "P3.9", "P5.4", "P5.5", "P5.6", "P6.1", "P6.3"],
+      "available_at_rule": "Frozen official release/publication timestamp rule per contract.",
+      "materialization_state": "NO_CERTIFIED_PANEL",
+      "blocker_evidence": "No complete 2017-2025 raw payload plus release-timestamp evidence was acquired in this attempt."
+    },
+    {
+      "source_family": "MOPS_FSC_CBC_COMPANY_AND_FINANCIAL_PIT_CHAIN",
+      "route_disposition": "SOURCE_EXISTS_BUT_PIT_NOT_DEFENSIBLE",
+      "sensors": ["P2.7", "P5.1", "P5.2", "P5.3", "P5.7", "P5.8", "P5.9", "P6.6", "P6.7", "P6.8", "P7.8", "P7.10"],
+      "available_at_rule": "Actual filing/release timestamp; market-cap-weighted contracts additionally require the same contemporaneous exchange universe.",
+      "materialization_state": "FAIL_CLOSED_DATE_LEVEL_NA",
+      "blocker_evidence": "Current repository lacks complete contemporaneous release/filing and matched-universe proof; required exchange inputs are technically blocked."
+    }
+  ],
+  "replay": {
+    "deterministic_replay_match": true,
+    "materialized": 30,
+    "original_pending": 27,
+    "replacement_pending": 12
+  },
+  "canonical_promotion": "PROHIBITED",
+  "uses_2026_outcomes": false,
+  "job2_authorized": false
+}

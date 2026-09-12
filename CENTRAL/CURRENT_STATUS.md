@@ -1,15 +1,16 @@
 # Current Status
 
-mainline_status: `JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED`
+mainline_status: `JOB37_TWG_FREE_ONLY_SENSOR_RECOVERY_PARTIAL_AWAITING_CONTRACT_DECISION`
 governance_status: `GOV_ARCHITECTURE_REFACTOR_COMPLETE`
 
 ## Job 1 current truth
 
 - Monster50's dated-industry hard gap remains closed; its current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
 - Rapid20 source certification remains `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and `PIT_PROXY_RESEARCH_ONLY`; it is independent of this checkpoint.
-- TW-G Job34 is closed as a recoverable, non-canonical blocked checkpoint. The preserved foundation contains 29 `PIT_CERTIFIED_MATERIALIZED` sensors, 28 `EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION` sensors, and 12 `REPLACEMENT_V1_CONTRACT_PENDING_ACQUISITION` sensors. The remaining 40 contracts remain date-level `NA` and do not count as coverage.
+- TW-G Job37 is a recoverable, non-canonical partial checkpoint. Its frozen full replay contains 30 `PIT_CERTIFIED_MATERIALIZED` sensors, 27 `EXECUTABLE_ORIGINAL_CONTRACT_PENDING_ACQUISITION` sensors, and 12 `REPLACEMENT_V1_CONTRACT_PENDING_ACQUISITION` sensors. The remaining 39 contracts remain date-level `NA` and do not count as coverage.
 - The official raw cache is retained in place at `DATA/raw/tw_g/acquisition_breaker_20260911/`. It has seven schema-valid `MI_INDEX` objects and seven schema-valid `T86` objects, plus 1,784 schema-valid `MI_MARGN` objects. Its complete resume inventory, source hashes, acquisition evidence, and WAF proof are frozen in `RESULTS/JOB1_TWG_46_SENSOR_MATERIALIZATION_CLOSURE_BLOCKED_20260911.json` and the scoped backup.
 - The sole blocker is external: TWSE returned an Anti-DDoS browser challenge while the required historical `MI_INDEX` and `T86` cache families were still incomplete. No bypass was attempted, and no further TWSE acquisition is authorized in this checkpoint.
+- Job37 validated the retained Job34 derived artifacts and Anti-DDoS proof byte-for-byte, but rejected reuse of the `MI_MARGN` raw family: its current replay source hash differs from Job34's frozen `sensor:P2.5` hash. It lawfully recovered frozen P2.4 from two ALFRED first-release exports; the result is hash-recorded, PIT-timed, and deterministic, but remains non-canonical with 39 pending contracts. See `RESULTS/JOB37_TWG_FREE_ONLY_SENSOR_RECOVERY_BLOCKED_20260912.md` and its machine-readable dependency manifest.
 
 ## TW-G checkpoint boundary
 

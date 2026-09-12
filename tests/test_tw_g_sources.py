@@ -11,6 +11,8 @@ from CODE.tw_g.sources import (
     build_round2_sensor_risks,
     parse_cbc_call_loan,
     parse_cbc_discount_rate,
+    parse_alfred_initial_release_zip,
+    build_sloos_tightening_risks,
     parse_cbc_usdtwd,
     parse_cboe_vix,
     parse_cboe_vix3m,
@@ -31,6 +33,54 @@ from CODE.tw_g.run_historical_foundation import load_twse_margin_cache
 
 
 class Round2SourceTests(unittest.TestCase):
+
+    def test_alfred_initial_release_parser_uses_release_not_observation_date(self):
+        payload = io.BytesIO()
+        with zipfile.ZipFile(payload, "w") as archive:
+            archive.writestr(
+                "obs.,_initial_release_only.csv",
+                "period_start_date,DRTSCILM,realtime_start_date\n2017-01-01,1.4,2017-02-06\n",
+            )
+
+        result = parse_alfred_initial_release_zip(
+            payload.getvalue(),
+            component_id="P2.4_DRTSCILM",
+            series_id="DRTSCILM",
+            decision_dates=["2017-02-06", "2017-02-07", "2017-02-08"],
+        )
+
+        self.assertEqual(result.loc[0, "observation_date"], "2017-01-01")
+        self.assertEqual(result.loc[0, "raw_value"], 1.4)
+        self.assertEqual(result.loc[0, "available_at"], "2017-02-07T09:00:00+08:00")
+        self.assertEqual(result.loc[0, "vintage"], "alfred_initial_release")
+
+    def test_sloos_risk_requires_both_first_release_components(self):
+        rows = []
+        for index, observation_date in enumerate(pd.date_range("2017-01-01", periods=16, freq="QS")):
+            available_at = (observation_date + pd.Timedelta(days=35)).tz_localize("Asia/Taipei").isoformat()
+            for component_id, series_id, raw_value in [
+                ("P2.4_DRTSCILM", "DRTSCILM", float(index)),
+                ("P2.4_DRTSCIS", "DRTSCIS", float(index + 2)),
+            ]:
+                rows.append(
+                    {
+                        "sensor_id": component_id,
+                        "observation_date": observation_date.strftime("%Y-%m-%d"),
+                        "available_at": available_at,
+                        "raw_value": raw_value,
+                        "series_id": series_id,
+                        "source_id": "ALFRED_INITIAL_RELEASE",
+                        "source_path_or_url": "https://alfred.stlouisfed.org/",
+                        "vintage": "alfred_initial_release",
+                    }
+                )
+
+        result = build_sloos_tightening_risks(pd.DataFrame(rows))
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result.loc[0, "sensor_id"], "P2.4")
+        self.assertEqual(result.loc[0, "raw_value"], 16.0)
+        self.assertEqual(pd.Timestamp(result.loc[0, "available_at"]), pd.Timestamp(rows[-1]["available_at"]))
+        self.assertTrue(build_sloos_tightening_risks(pd.DataFrame(rows[:-1])).empty)
     def test_us2y_minus_fed_target_uses_no_component_before_both_are_available(self):
         dates = pd.bdate_range("2019-01-02", periods=320)
         observations = pd.concat(

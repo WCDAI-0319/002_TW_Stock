@@ -27,7 +27,8 @@ The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-cl
 
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; official TWSE/TPEx, CBOE, Nasdaq, CBC, DGBAS inputs; final GPT contract handoff | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Twenty-nine sensors are materialized and hash-locked. The 69-concept matrix records 28 pending ORIGINAL and 12 explicit `REPLACEMENT_V1` contracts awaiting exact PIT panels; they remain date-level NA and do not add coverage. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | preserved PIT-certified FRED panel; official TWSE/TPEx, CBOE, Nasdaq, CBC, DGBAS inputs; final GPT contract handoff | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Job37 confirms derived-artifact and WAF-proof hashes, but marks raw `MI_MARGN` non-reusable after its replay source hash diverged from Job34. It is superseded as the current recovery artifact by the Job37 checkpoint. |
+| `TW-G-JOB37-ALFRED-SLOOS-INITIAL-RELEASE-20260912` | official ALFRED initial-release exports for DRTSCILM and DRTSCIS | `DATA/raw/tw_g/job37_20260912/alfred/` and `DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912/` | `PIT_CERTIFIED` for P2.4 only | Raw SHA256 values and available-at interval are in `RESULTS/JOB37_TWG_FREE_ONLY_SENSOR_RECOVERY_DEPENDENCY_MANIFEST_20260912.json`; the frozen dual-component formula is materialized, but the overall TW-G checkpoint remains non-canonical. |
 
 ## Canonicalized Former Download Inputs
 

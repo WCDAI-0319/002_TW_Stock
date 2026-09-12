@@ -97,6 +97,54 @@ def _finalize_source_rows(
     ].sort_values("observation_date", kind="mergesort").reset_index(drop=True)
 
 
+def parse_alfred_initial_release_zip(
+    payload: bytes,
+    *,
+    component_id: str,
+    series_id: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    """Read ALFRED's initial-release export without backdating availability."""
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        names = [name for name in archive.namelist() if name.endswith("_initial_release_only.csv")]
+        if len(names) != 1:
+            raise ValueError("ALFRED initial-release archive must contain exactly one observation CSV")
+        frame = pd.read_csv(archive.open(names[0]))
+    required = {"period_start_date", series_id, "realtime_start_date"}
+    if not required.issubset(frame.columns):
+        raise ValueError(f"ALFRED initial-release CSV missing columns: {sorted(required - set(frame.columns))}")
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    output = frame[["period_start_date", series_id, "realtime_start_date"]].rename(
+        columns={"period_start_date": "observation_date", series_id: "raw_value", "realtime_start_date": "release_date"}
+    )
+    output["observation_date"] = pd.to_datetime(output["observation_date"], errors="coerce")
+    output["release_date"] = pd.to_datetime(output["release_date"], errors="coerce")
+    output["raw_value"] = pd.to_numeric(output["raw_value"], errors="coerce")
+    output = output.dropna(subset=["observation_date", "release_date", "raw_value"])
+    output["available_at"] = output["release_date"].map(
+        lambda value: _next_taiwan_session(value, normalized_dates)
+    )
+    output = output.dropna(subset=["available_at"])
+    output["observation_date"] = output["observation_date"].dt.strftime("%Y-%m-%d")
+    output["sensor_id"] = component_id
+    output["series_id"] = series_id
+    output["source_id"] = "ALFRED_INITIAL_RELEASE"
+    output["source_path_or_url"] = f"https://alfred.stlouisfed.org/series/downloaddata?seid={series_id}"
+    output["vintage"] = "alfred_initial_release"
+    return output[
+        [
+            "sensor_id",
+            "observation_date",
+            "available_at",
+            "raw_value",
+            "series_id",
+            "source_id",
+            "source_path_or_url",
+            "vintage",
+        ]
+    ].sort_values(["available_at", "observation_date"], kind="mergesort").reset_index(drop=True)
+
+
 def parse_cboe_vix(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
     frame = pd.read_csv(io.BytesIO(payload))
     required = {"DATE", "CLOSE"}
@@ -809,6 +857,57 @@ def build_payroll_wage_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 "sensor_velocity_percentile": None,
                 "percentile_mode": "monthly",
                 "formula_id": "NEG_0.50_EMPLOYMENT_YOY_0.50_NOMINAL_REGULAR_WAGE_YOY_MINUS_CPI_YOY_ASOF",
+            }
+        )
+    return pd.DataFrame(output)
+
+
+def build_sloos_tightening_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize frozen P2.4 only where both ALFRED first-release components exist."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"SLOOS observations missing columns: {sorted(missing)}")
+    selected = observations[observations["sensor_id"].isin({"P2.4_DRTSCILM", "P2.4_DRTSCIS"})].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    components = {
+        sensor_id: rows.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="last")
+        .set_index("observation_date")
+        for sensor_id, rows in selected.groupby("sensor_id", sort=True)
+    }
+    if set(components) != {"P2.4_DRTSCILM", "P2.4_DRTSCIS"}:
+        return pd.DataFrame()
+    joined = components["P2.4_DRTSCILM"][["raw_value", "available_at"]].join(
+        components["P2.4_DRTSCIS"][["raw_value", "available_at"]],
+        how="inner",
+        lsuffix="_large_mid",
+        rsuffix="_small",
+    ).sort_index(kind="mergesort")
+    history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for observation_date, row in joined.iterrows():
+        raw_value = float((row["raw_value_large_mid"] + row["raw_value_small"]) / 2.0)
+        history.append(raw_value)
+        risk = _percentile(history, "quarterly")
+        if risk is None:
+            continue
+        output.append(
+            {
+                "sensor_id": "P2.4",
+                "observation_date": pd.Timestamp(observation_date).strftime("%Y-%m-%d"),
+                "available_at": max(row["available_at_large_mid"], row["available_at_small"]).isoformat(),
+                "raw_value": raw_value,
+                "value": risk,
+                "series_id": "MEAN_DRTSCILM_DRTSCIS",
+                "source_id": "ALFRED_SLOOS_INITIAL_RELEASE",
+                "source_path_or_url": "component panels: DRTSCILM,DRTSCIS",
+                "vintage": "alfred_initial_release",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "quarterly",
+                "formula_id": "MEAN_FIRST_RELEASE_DRTSCILM_DRTSCIS",
             }
         )
     return pd.DataFrame(output)
