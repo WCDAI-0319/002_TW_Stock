@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB37B-TWG-END-TO-END-RECOVERY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f419c0923911b258d5b5f5cc4553ff24296ed5a3
@@ -8,3 +8,5 @@ dispatch_base_commit: d4e4053643a555749ed4e0c33229ad6d1f24df58
 dispatch_parent_commit: 441d4c89932ed0c611b461bc394f32109bcb665b
 mainline_job: JOB1
 uses_2026_outcomes: false
+running_main_base: d4e4053643a555749ed4e0c33229ad6d1f24df58
+running_input_blob: f419c0923911b258d5b5f5cc4553ff24296ed5a3
