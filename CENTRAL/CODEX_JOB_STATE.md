@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB38-TWG3-INTEGRITY-REPAIR-20260912
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f4ea1bd818d35886f264b0dbc151a670915b5542
@@ -8,3 +8,6 @@ dispatch_base_commit: 177baec428f4be2b2c99cc26f3df03bef4b67d80
 dispatch_parent_commit: 16016ccc67d25be518f50e4c77d6f8357198d1d9
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: RUNNING
+running_main_base: 177baec428f4be2b2c99cc26f3df03bef4b67d80
+running_input_blob: f4ea1bd818d35886f264b0dbc151a670915b5542
