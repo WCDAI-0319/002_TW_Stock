@@ -7,8 +7,8 @@ dispatch_parent_commit: 3f38bd30c181d0cd5836a9a1a681d3305acdbb2b
 mainline_job: JOB1
 uses_2026_outcomes: false
 
-use_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup-research-artifacts/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
 - RESULTS/JOB41_TWG3_FREE_ONLY_OFFICIAL_SOURCE_RECOVERY_20260913.md
@@ -40,6 +40,7 @@ boundaries:
 - No Job2, allocation, sizing, NAV, optimization, alpha tuning, Monster50/Rapid20 redesign, release or performance research.
 - Missing observations remain NA; do not relabel acquisition gaps as structural ineligibility to inflate coverage.
 - Required scoped Backup before canonical mutation; Temporary Sweep/workspace hygiene before terminal checkpoint.
+- Cleanup is not authorized by this dispatch. `SKILLS/cleanup-research-artifacts/SKILL.md` is inherited only as workflow context and may execute only after a separate explicit cleanup approval.
 
 acceptance:
 - All 25 source gaps are assessed once by source family; all 11 semantic gaps are audited against exact original semantics.
