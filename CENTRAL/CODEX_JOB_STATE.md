@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-ONE-TIME-RULE-AUDIT-20260912
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 75e249c481d3c0107956bda1295d56f056214464
@@ -8,3 +8,5 @@ dispatch_base_commit: 82b9dcbd61a1f714cbf981f9da7e9d177f413ae8
 dispatch_parent_commit: 8461973cdbbd6de9efcbe465723b6d3b74e08eea
 mainline_job: JOB1
 uses_2026_outcomes: false
+running_main_base: 82b9dcbd61a1f714cbf981f9da7e9d177f413ae8
+running_input_blob: 75e249c481d3c0107956bda1295d56f056214464
