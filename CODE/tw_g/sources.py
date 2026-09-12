@@ -990,7 +990,15 @@ def parse_mof_exports_ods(
             values.extend([value] * repeat)
         if any(values):
             rows.append(values)
-    if not any(any(value.strip().casefold() == "total exports" for value in row) for row in rows):
+    export_column: int | None = None
+    for row in rows:
+        for column, value in enumerate(row):
+            if value.strip().casefold() == "total exports":
+                export_column = column
+                break
+        if export_column is not None:
+            break
+    if export_column is None:
         raise ValueError("MOF Table 1 ODS is missing the Total Exports column")
 
     target_month = pd.Timestamp(observation_date).month
@@ -1007,15 +1015,14 @@ def parse_mof_exports_ods(
         raise ValueError("MOF Table 1 ODS is missing the release-month Total Exports row")
     candidate = candidates[-1]
     export_value: float | None = None
-    for value in candidate:
-        normalized = value.replace(",", "").strip()
+    if len(candidate) > export_column:
+        normalized = candidate[export_column].replace(",", "").strip()
         try:
             numeric = float(normalized)
         except ValueError:
-            continue
-        if numeric > 0:
+            numeric = None
+        if numeric is not None and numeric > 0:
             export_value = numeric
-            break
     if export_value is None:
         raise ValueError("MOF Table 1 release-month row lacks a positive Total Exports value")
 
@@ -1105,7 +1112,7 @@ def build_taiex_p1_risks(ohlc: pd.DataFrame, decision_dates: Sequence[str]) -> p
     for index, close in enumerate(closes):
         structure_break = index >= 20 and close < min(closes[index - 20 : index])
         breakout_failure = False
-        for breakout_index in range(max(60, index - 4), index + 1):
+        for breakout_index in range(max(60, index - 5), index + 1):
             breakout_level = max(highs[breakout_index - 60 : breakout_index])
             if closes[breakout_index] > breakout_level and close < breakout_level:
                 breakout_failure = True

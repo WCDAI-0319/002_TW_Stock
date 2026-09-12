@@ -205,6 +205,30 @@ def load_mof_exports_cache(
     return result.sort_values("observation_date", kind="mergesort").reset_index(drop=True)
 
 
+def load_mof_normalized_panel(path: Path) -> pd.DataFrame:
+    """Load the JOB45 as-released MOF Table-1 NTD panel with its PIT dates."""
+    frame = pd.read_csv(path)
+    required = {"observation_date", "release_date", "available_at", "raw_value_ntd_million"}
+    missing = required - set(frame.columns)
+    if missing:
+        raise ValueError(f"MOF normalized panel missing columns: {sorted(missing)}")
+    frame = frame.rename(columns={"raw_value_ntd_million": "raw_value"}).copy()
+    frame["observation_date"] = pd.to_datetime(frame["observation_date"], errors="coerce")
+    frame["available_at"] = pd.to_datetime(frame["available_at"], errors="coerce")
+    frame["raw_value"] = pd.to_numeric(frame["raw_value"], errors="coerce")
+    frame = frame.dropna(subset=["observation_date", "available_at", "raw_value"])
+    if frame["observation_date"].duplicated().any() or (frame["raw_value"] <= 0).any():
+        raise ValueError("MOF normalized panel has duplicate dates or non-positive NTD exports")
+    frame["sensor_id"] = "P6.2"
+    frame["series_id"] = "MOF_TOTAL_EXPORTS_NTD_MILLION"
+    frame["source_id"] = "MOF_EXPORTS_MONTHLY_OFFICIAL_TABLE1_NTD"
+    frame["source_path_or_url"] = "https://www.mof.gov.tw/Eng/singlehtml/259?cntId=57876"
+    frame["vintage"] = "official_release_table1_ntd_as_released"
+    return frame[
+        ["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]
+    ].sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+
+
 def load_dgbas_earnings_cache(
     attachment_root: Path, release_pages_root: Path, decision_dates: list[str]
 ) -> pd.DataFrame:
@@ -304,6 +328,9 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     cbc_bounced_checks_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "cbc_bounced_checks" / "release_pages"
     mof_exports_root = acquisition_parent / "mof_export_orders_table1"
     mof_release_pages_root = acquisition_parent / "mof_export_orders"
+    job45_mof_root = repo_root / "DATA" / "raw" / "tw_g" / "job45_semantic_equivalent_20260913" / "p6_2_mof_external_trade"
+    job45_mof_panel_path = job45_mof_root / "p6_2_normalized_ntd_million_2017_2025.csv"
+    job45_mof_metadata_path = job45_mof_root / "p6_2_release_metadata_2017_2025.json"
     correction_paths = {
         "cboe_vix3m.csv": correction_root / "cboe_vix3m.csv",
         "cbc_discount_current.html": correction_root / "cbc_discount_current.html",
@@ -367,6 +394,12 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         raise ValueError(f"TAIFEX Put/Call OI acquisition expected 108 monthly exports, got {len(taifex_paths)}")
     if not mof_exports_root.is_dir() or not mof_release_pages_root.is_dir():
         raise FileNotFoundError("MOF Table 1 cache roots are missing")
+    if not job45_mof_panel_path.is_file() or not job45_mof_metadata_path.is_file():
+        raise FileNotFoundError("JOB45 MOF NTD normalized panel or provenance metadata is missing")
+    job45_mof_page_paths = sorted((job45_mof_root / "release_pages").glob("*.html"))
+    job45_mof_attachment_paths = sorted((job45_mof_root / "table1_attachments").glob("*.ods"))
+    if len(job45_mof_page_paths) != 108 or len(job45_mof_attachment_paths) != 108:
+        raise ValueError("JOB45 MOF Table 1 raw package must contain 108 release pages and 108 attachments")
     margin_paths = sorted(
         path
         for path in margin_root.glob("*.json")
@@ -559,7 +592,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         ).drop_duplicates("observation_date", keep="first"),
         parse_fred_series(dfedtaru_path.read_bytes(), "DFEDTARU", "P4.4a", dates),
         load_twse_margin_cache(margin_root, dates),
-        load_mof_exports_cache(mof_exports_root, mof_release_pages_root, dates),
+        load_mof_normalized_panel(job45_mof_panel_path),
         load_dgbas_earnings_cache(dgbas_earnings_root, dgbas_pages_root, dates),
         pd.concat(
             [parse_taifex_put_call_oi(path.read_bytes(), dates) for path in taifex_paths],
@@ -763,7 +796,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
             "sensor:P6.4": all_pools_hashes["dgbas_manpower_release_package"],
             "sensor:P4.6": all_pools_hashes["cbc_discount_pages"],
             "sensor:P2.5": _paths_hash(margin_paths),
-            "sensor:P6.2": _paths_hash([*mof_export_paths, *mof_export_metadata_paths, *mof_export_page_paths]),
+            "sensor:P6.2": _paths_hash([job45_mof_panel_path, job45_mof_metadata_path, *job45_mof_page_paths, *job45_mof_attachment_paths]),
             "sensor:P6.5": _paths_hash([*dgbas_earnings_paths, *dgbas_earnings_metadata_paths, *dgbas_earnings_page_paths, *dgbas_cpi_paths, *dgbas_cpi_page_paths]),
             "sensor:P3.10": _aggregate_hash(
                 {
@@ -779,7 +812,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
                 {"us2y": sha256_file(fred_path), "target": all_pools_hashes["fred_dfedtaru.csv"]},
                 ["us2y", "target"],
             ),
-            **{f"sensor:{sensor_id}": all_pools_hashes["taiex_ohlc_months"] for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.16"]},
+            **{f"sensor:{sensor_id}": all_pools_hashes["taiex_ohlc_months"] for sensor_id in ["P1.1", "P1.2", "P1.3", "P1.4", "P1.5", "P1.6", "P1.16"]},
         }
     )
     source_evidence_verified = source_hashes_verified(source_hashes)

@@ -53,7 +53,7 @@ FINAL_G_CONTRACT_HANDOFF = "HISTORY/ingress/JOB1-TWG-FINAL-G-CLOSURE-20260911-24
 # original tuned slot until its exact semantics are reproducibly recovered.
 SEMANTIC_FAIL_CLOSED_SENSOR_IDS = frozenset(
     {
-        "P1.6", "P3.9", "P4.4b", "P5.2", "P5.4", "P5.6", "P5.7",
+        "P3.9", "P4.4b", "P5.2", "P5.4", "P5.6", "P5.7",
         "P5.9", "P6.6", "P6.8", "P7.10",
     }
 )

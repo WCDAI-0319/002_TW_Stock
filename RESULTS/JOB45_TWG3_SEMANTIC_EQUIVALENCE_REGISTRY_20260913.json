@@ -1,0 +1,50 @@
+{
+  "task_id": "JOB45-TWG3-FREE-ONLY-SEMANTIC-EQUIVALENT-RECOVERY-20260913",
+  "policy": "MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md",
+  "promotions": [
+    {
+      "sensor_id": "P1.6",
+      "classification": "SEMANTIC_EQUIVALENT",
+      "target_construct": "hh_hl_breakout_failure",
+      "mapping": "0.60 close below prior 20-session close low plus 0.40 close below prior 60-session high breakout level within five following sessions; higher value is higher risk.",
+      "source_tier": "A",
+      "source": "TWSE MI_5MINS historical OHLC retained panel",
+      "raw_sha256": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
+      "available_at": "next Taiwan tradable open",
+      "valid_interval": "2018-01-10T09:00:00+08:00 through 2025-12-31T09:00:00+08:00",
+      "replay": "deterministic_replay_match=true",
+      "why_not_exact": "Run One described component combination as approximate and left swing convention as SPEC_GAP."
+    },
+    {
+      "sensor_id": "P6.2",
+      "classification": "EXACT_ORIGINAL",
+      "target_construct": "export_momentum",
+      "mapping": "Official MOF Table-1 explicitly counted in N.T. Dollars, current release-month total exports; frozen -0.60 YoY -0.40 delta1M YoY formula.",
+      "source_tier": "A",
+      "source": "MOF monthly External Trade release pages and Table-1 attachments",
+      "raw_attachment_aggregate_sha256": "aa40d51d4257eaf64b4ae439cbe7dbcb26ddbdd970689d27c1f998c55090ddee",
+      "raw_page_aggregate_sha256": "76fa6dcbe85f9c779d75faef257b6a0669e7bbb7412fbd25025f5a63a15ea6f4",
+      "normalized_sha256": "755f05436905ff2be817b6842ecbdd7e51e52b24a26f259598580a9581ec7e94",
+      "metadata_sha256": "d9111a2e815538aa4547317b25afb1f11076984b6e80df0540811b24fb201110",
+      "available_at": "next Taiwan session after each dated official release",
+      "valid_interval": "2020-02-27T00:00:00+00:00 through 2025-12-18T00:00:00+00:00",
+      "replay": "deterministic_replay_match=true"
+    }
+  ],
+  "near_proxy_rejections": [
+    "P3.9 TAIFEX put/call OI",
+    "P5.2 EPS momentum",
+    "P5.4 PMI orders/outlook",
+    "P5.6 electronic export orders",
+    "P5.7 capex overbuild",
+    "P5.9 receivables/DSO",
+    "P6.6 card/NMI",
+    "P6.8 bounced checks/all-company dissolution",
+    "P7.10 corporate liquidity"
+  ],
+  "terminal": {
+    "near_proxy_promotions": 0,
+    "actionable_now": 0,
+    "promotions": 2
+  }
+}

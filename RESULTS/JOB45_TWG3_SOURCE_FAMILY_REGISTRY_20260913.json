@@ -1,0 +1,67 @@
+{
+  "task_id": "JOB45-TWG3-FREE-ONLY-SEMANTIC-EQUIVALENT-RECOVERY-20260913",
+  "families": [
+    {
+      "family_id": "TWSE_TAIEX_OHLC",
+      "tier": "A",
+      "consumers": [
+        "P1.1-P1.6",
+        "P1.16"
+      ],
+      "outcome": "CERTIFIED_SEMANTIC_EQUIVALENT_P1.6",
+      "raw_sha256": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
+      "pit": "retained certified OHLC, next Taiwan open"
+    },
+    {
+      "family_id": "MOF_EXTERNAL_TRADE_TABLE1_NTD",
+      "tier": "A",
+      "consumers": [
+        "P6.2"
+      ],
+      "outcome": "CERTIFIED_EXACT",
+      "pages": 108,
+      "attachments": 108,
+      "page_aggregate_sha256": "76fa6dcbe85f9c779d75faef257b6a0669e7bbb7412fbd25025f5a63a15ea6f4",
+      "attachment_aggregate_sha256": "aa40d51d4257eaf64b4ae439cbe7dbcb26ddbdd970689d27c1f998c55090ddee",
+      "normalized_sha256": "755f05436905ff2be817b6842ecbdd7e51e52b24a26f259598580a9581ec7e94",
+      "pit": "explicit dated official release, next Taiwan session"
+    },
+    {
+      "family_id": "TWSE_TPEX_HISTORICAL_QUERY",
+      "tier": "A",
+      "consumers": [
+        "P1.7-P1.15",
+        "P2.5",
+        "P3.8",
+        "P7.1-P7.5",
+        "P7.7",
+        "P7.9"
+      ],
+      "outcome": "HARD_BLOCKED_FREE_ONLY",
+      "pit": "per-date query/current reconstruction lacks historical publication/vintage, universe/lifecycle and replay proof"
+    },
+    {
+      "family_id": "FED_SEP",
+      "tier": "A",
+      "consumers": [
+        "P4.4b"
+      ],
+      "outcome": "HARD_BLOCKED_FREE_ONLY",
+      "pit": "official releases exist but frozen ExpectedPolicyRate_12M horizon selector is undefined; no invented interpolation"
+    },
+    {
+      "family_id": "DGBAS_EARNINGS",
+      "tier": "A",
+      "consumers": [
+        "P6.5"
+      ],
+      "outcome": "HARD_BLOCKED_FREE_ONLY",
+      "pit": "2024 population/headline redesign lacks approved deterministic continuity and CPI-as-of bridge"
+    }
+  ],
+  "terminal": {
+    "certified_families": 2,
+    "provisional_or_rejected_families": 3,
+    "actionable_now": 0
+  }
+}

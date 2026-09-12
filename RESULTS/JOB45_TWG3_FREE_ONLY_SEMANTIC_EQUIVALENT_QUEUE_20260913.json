@@ -1,0 +1,992 @@
+{
+  "task_id": "JOB45-TWG3-FREE-ONLY-SEMANTIC-EQUIVALENT-RECOVERY-20260913",
+  "input_blob": "9c75504de832f784fbc09f8be13d3102ab861469",
+  "period": "2017-01-01 through 2025-12-31",
+  "policy": "MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md",
+  "queue_phase": "FINAL_AFTER_ALL_FREE_AUTHORIZED_ACTIONS",
+  "entries": [
+    {
+      "sensor_id": "P1.6",
+      "pool": "P1",
+      "original_semantics": "hh_hl_breakout_failure",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Corrected breakout-failure measurement from 0–4 to 0–5 sessions; retained TWSE OHLC source; full deterministic replay passed."
+      ],
+      "final_state": "CERTIFIED_EQUIVALENT",
+      "equivalence_class": "SEMANTIC_EQUIVALENT",
+      "candidate": "P1.6E_PRIOR20_CLOSE_LOW__PRIOR60_BREAK_FAIL_5SESSIONS",
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "2025-12-31T09:00:00+08:00",
+        "valid_from": "2018-01-10T09:00:00+08:00"
+      },
+      "source_pit_integrity_after": "COMPLETE",
+      "blocker": null,
+      "reopen_condition": null
+    },
+    {
+      "sensor_id": "P1.7",
+      "pool": "P1",
+      "original_semantics": "breadth50",
+      "weight": 2.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.8",
+      "pool": "P1",
+      "original_semantics": "breadth200",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.9",
+      "pool": "P1",
+      "original_semantics": "advance_decline_trend",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.10",
+      "pool": "P1",
+      "original_semantics": "new_high_new_low",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.11",
+      "pool": "P1",
+      "original_semantics": "equal_weight_vs_cap_weight",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.12",
+      "pool": "P1",
+      "original_semantics": "top_contribution_concentration",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.13",
+      "pool": "P1",
+      "original_semantics": "tsmc_leader_dependence",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.14",
+      "pool": "P1",
+      "original_semantics": "leader_fragility",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P1.15",
+      "pool": "P1",
+      "original_semantics": "limit_down_breadth",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete public grid plus survivorship-safe TWSE+TPEx universe/lifecycle and publication/vintage evidence.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P2.5",
+      "pool": "P2",
+      "original_semantics": "tw_margin_deleveraging",
+      "weight": 3.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "2024-07-11T01:00:00+00:00",
+        "valid_from": "2018-04-24T01:00:00+00:00"
+      },
+      "after_interval": {
+        "valid_to": "2024-07-11T01:00:00+00:00",
+        "valid_from": "2018-04-24T01:00:00+00:00"
+      },
+      "source_pit_integrity_after": "COMPLETE",
+      "blocker": "Pre-2018 and post-2024 gaps: no reconciled frozen raw lineage, unobstructed complete daily route, or dated vintage evidence.",
+      "reopen_condition": "Unobstructed documented full daily official route, reconciled raw lineage and historical release/vintage proof."
+    },
+    {
+      "sensor_id": "P3.8",
+      "pool": "P3",
+      "original_semantics": "foreign_spot_flow",
+      "weight": 2.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "Matched-scope historical foreign-flow/turnover/universe and PIT release timing are unproven.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P3.9",
+      "pool": "P3",
+      "original_semantics": "foreign_tx_futures_positioning",
+      "weight": 2.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Bounded official endpoint check completed; current snapshot/query lacks free complete historical source access and required PIT release mapping."
+      ],
+      "final_state": "ACCESS_BLOCKED",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "Candidate is noncanonical; free TAIFEX history lacks complete ForeignNetOI/TotalTXOI roll/denominator/release proof.",
+      "reopen_condition": "Official complete dated ForeignNetOI/TotalTXOI panel with roll, denominator and release mapping."
+    },
+    {
+      "sensor_id": "P4.4b",
+      "pool": "P4",
+      "original_semantics": "forward_policy_trajectory",
+      "weight": 0.9,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Official Fed SEP pages establish a direct candidate, but the frozen ExpectedPolicyRate_12M horizon selector is undefined; policy prohibits inventing interpolation/tie-break."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No authoritative 12-month SEP horizon selector.",
+      "reopen_condition": "Authoritative selector/horizon mapping plus complete dated SEP release set."
+    },
+    {
+      "sensor_id": "P5.1",
+      "pool": "P5",
+      "original_semantics": "tw_monthly_revenue_breadth",
+      "weight": 2.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No dated complete filing bundle with first-publication timestamps, amendments, facts, taxonomy and universe.",
+      "reopen_condition": "Dated official filing bundle with versions, timestamps, facts and universe."
+    },
+    {
+      "sensor_id": "P5.2",
+      "pool": "P5",
+      "original_semantics": "eps_revision_breadth",
+      "weight": 2.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No free PIT analyst revision snapshots with taxonomy, universe and timestamps.",
+      "reopen_condition": "Compliant PIT analyst snapshots with taxonomy, coverage and timestamps."
+    },
+    {
+      "sensor_id": "P5.3",
+      "pool": "P5",
+      "original_semantics": "margin_breadth",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No dated complete filing bundle with first-publication timestamps, amendments, facts, taxonomy and universe.",
+      "reopen_condition": "Dated official filing bundle with versions, timestamps, facts and universe."
+    },
+    {
+      "sensor_id": "P5.4",
+      "pool": "P5",
+      "original_semantics": "guidance_orders",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No structured PIT guidance/orders taxonomy and disclosure feed.",
+      "reopen_condition": "Structured historical original guidance/orders feed and frozen taxonomy."
+    },
+    {
+      "sensor_id": "P5.5",
+      "pool": "P5",
+      "original_semantics": "export_orders",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "Official direct route WAF and no free immutable dated attachment/version manifest.",
+      "reopen_condition": "Freely reachable dated official attachment/version chain or compliant authorization without bypass."
+    },
+    {
+      "sensor_id": "P5.6",
+      "pool": "P5",
+      "original_semantics": "semiconductor_demand_utilization",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No reproducible utilization/shipment methodology and PIT panel.",
+      "reopen_condition": "Original methodology-defined utilization/shipment panel with complete releases."
+    },
+    {
+      "sensor_id": "P5.7",
+      "pool": "P5",
+      "original_semantics": "capex_growth",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No exact deterministic contextual capex transform or PIT filing universe.",
+      "reopen_condition": "Authoritative exact transform plus dated PIT filings/universe."
+    },
+    {
+      "sensor_id": "P5.8",
+      "pool": "P5",
+      "original_semantics": "fcf_capex_roi_mismatch",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No dated complete filing bundle with first-publication timestamps, amendments, facts, taxonomy and universe.",
+      "reopen_condition": "Dated official filing bundle with versions, timestamps, facts and universe."
+    },
+    {
+      "sensor_id": "P5.9",
+      "pool": "P5",
+      "original_semantics": "customer_financing_quality",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No unique original construct, components, weights or thresholds.",
+      "reopen_condition": "Authoritative single construct/transform plus PIT-native disclosures."
+    },
+    {
+      "sensor_id": "P6.1",
+      "pool": "P6",
+      "original_semantics": "industrial_production",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "Official direct route WAF and no free immutable dated attachment/version manifest.",
+      "reopen_condition": "Freely reachable dated official attachment/version chain or compliant authorization without bypass."
+    },
+    {
+      "sensor_id": "P6.2",
+      "pool": "P6",
+      "original_semantics": "export_momentum",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Acquired 108 official release pages and 108 Table-1 attachments; selected NTD current-month value and release availability; full deterministic replay passed."
+      ],
+      "final_state": "CERTIFIED_EXACT",
+      "equivalence_class": "EXACT_ORIGINAL",
+      "candidate": "MOF_TABLE1_NTD_AS_RELEASED",
+      "before_interval": {
+        "valid_to": "2025-12-18T01:00:00+00:00",
+        "valid_from": "2024-03-19T01:00:00+00:00"
+      },
+      "after_interval": {
+        "valid_to": "2025-12-18T00:00:00+00:00",
+        "valid_from": "2020-02-27T00:00:00+00:00"
+      },
+      "source_pit_integrity_after": "COMPLETE",
+      "blocker": null,
+      "reopen_condition": null
+    },
+    {
+      "sensor_id": "P6.3",
+      "pool": "P6",
+      "original_semantics": "retail_sales",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "Official direct route WAF and no free immutable dated attachment/version manifest.",
+      "reopen_condition": "Freely reachable dated official attachment/version chain or compliant authorization without bypass."
+    },
+    {
+      "sensor_id": "P6.5",
+      "pool": "P6",
+      "original_semantics": "payroll_wage",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Exact DGBAS release grids and parser checked; 2024 redesign changes population/headline field and no approved continuity/CPI-as-of bridge exists."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "2024-02-20T01:00:00+00:00",
+        "valid_from": "2022-10-13T01:00:00+00:00"
+      },
+      "after_interval": {
+        "valid_to": "2024-02-20T01:00:00+00:00",
+        "valid_from": "2022-10-13T01:00:00+00:00"
+      },
+      "source_pit_integrity_after": "COMPLETE",
+      "blocker": "Unfrozen population continuity and CPI vintage mapping across 2024 redesign.",
+      "reopen_condition": "Approved deterministic continuity and CPI-as-of rule."
+    },
+    {
+      "sensor_id": "P6.6",
+      "pool": "P6",
+      "original_semantics": "consumer_household_confidence",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Construct-preserving private consumption plus NCU CCI candidate checked; aligned complete versioned PIT chains absent."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PARTIAL",
+      "blocker": "No aligned complete CCI and companion-consumption PIT/revision/release clocks.",
+      "reopen_condition": "Publisher CCI versioned timestamped manifest plus matching consumption PIT manifest."
+    },
+    {
+      "sensor_id": "P6.8",
+      "pool": "P6",
+      "original_semantics": "bankruptcy_sme_stress",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No continuous native SME bankruptcy/business-closure taxonomy and PIT history.",
+      "reopen_condition": "Native continuous dated SME bankruptcy/business-closure release series."
+    },
+    {
+      "sensor_id": "P7.1",
+      "pool": "P7",
+      "original_semantics": "market_valuation",
+      "weight": 1.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete PIT valuation date grid/publication chain.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.2",
+      "pool": "P7",
+      "original_semantics": "equity_risk_premium",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No CBC Taiwan 10Y vintage chain paired to certified matched-scope earnings yield.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.3",
+      "pool": "P7",
+      "original_semantics": "tsmc_top10_concentration",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No contemporaneous TWSE+TPEx shares/universe and Top10 formula inputs.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.4",
+      "pool": "P7",
+      "original_semantics": "sector_concentration",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No dated industry join for required cross-market universe.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.5",
+      "pool": "P7",
+      "original_semantics": "margin_leverage_level",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No same-convention total-market-cap denominator/release timing.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.6",
+      "pool": "P7",
+      "original_semantics": "options_warrant_speculation",
+      "weight": 1.0,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Bounded official endpoint check completed; current snapshot/query lacks free complete historical source access and required PIT release mapping."
+      ],
+      "final_state": "ACCESS_BLOCKED",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No full official history and frozen hedge-contamination constraint.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.7",
+      "pool": "P7",
+      "original_semantics": "ipo_speculative_activity",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No complete dated lifecycle/listing plus first-20D turnover.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.8",
+      "pool": "P7",
+      "original_semantics": "unprofitable_stock_mania",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No PIT first-publication filings/universe.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.9",
+      "pool": "P7",
+      "original_semantics": "foreign_crowding",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No matched market-cap/universe/release chain.",
+      "reopen_condition": "Complete documented first-party historical panel with original semantics, PIT/vintage, universe and replay proof."
+    },
+    {
+      "sensor_id": "P7.10",
+      "pool": "P7",
+      "original_semantics": "funding_mismatch",
+      "weight": 0.5,
+      "job44_state": "HARD_BLOCKED",
+      "initial_state": "ACTIONABLE_NOW",
+      "actions_taken": [
+        "Targeted free-source and semantic-equivalence review completed; no candidate passed construct identity, risk direction, PIT/vintage, provenance and replay gates."
+      ],
+      "final_state": "HARD_BLOCKED_FREE_ONLY",
+      "equivalence_class": "NEAR_PROXY_OR_DIFFERENT_CONSTRUCT",
+      "candidate": null,
+      "before_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "after_interval": {
+        "valid_to": "",
+        "valid_from": ""
+      },
+      "source_pit_integrity_after": "PENDING",
+      "blocker": "No authoritative funding-mismatch thresholds/construct and PIT filing/market-cap universe.",
+      "reopen_condition": "Authoritative thresholds plus dated first-release filings and PIT market-cap universe."
+    }
+  ],
+  "final_counts": {
+    "CERTIFIED_EQUIVALENT": 1,
+    "CERTIFIED_EXACT": 1,
+    "ACTIONABLE_NOW": 0,
+    "ACCESS_BLOCKED": 2,
+    "HARD_BLOCKED_FREE_ONLY": 35
+  },
+  "terminal_assertion": "All 39 reopened rows adjudicated; zero ACTIONABLE_NOW; no near proxy promoted."
+}
