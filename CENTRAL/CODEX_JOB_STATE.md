@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-EXECUTOR-TOKEN-EFFICIENCY-20260912
+status: READY
+task_id: JOB38-TWG3-INTEGRITY-REPAIR-20260912
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 50fb533845247ec988ab7a60fed282f4a7d65dc3
+input_hash_or_blob: f4ea1bd818d35886f264b0dbc151a670915b5542
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: a2d9b1684b5b3eb0354f9894beefc144daa63fc6
-dispatch_parent_commit: 419afbfda8b40a542d4b7652262af01692f64b27
+dispatch_base_commit: 177baec428f4be2b2c99cc26f3df03bef4b67d80
+dispatch_parent_commit: 16016ccc67d25be518f50e4c77d6f8357198d1d9
 mainline_job: JOB1
 uses_2026_outcomes: false
