@@ -1,0 +1,53 @@
+{
+  "task_id": "JOB40-TWSE-OFFICIAL-MINIMUM-BUNDLE-FEASIBILITY-20260913",
+  "period": "2017-01-01/2025-12-31",
+  "purchase_or_binding_action": false,
+  "pricing_rule": "Current public monthly internal-use list prices are reference values only. No 2017-2025 total is calculated because public ordering pages do not prove that archives are billed as 108 monthly subscriptions.",
+  "products": [
+    {"id":"TWSE_A05E","name":"Daily Quotes","provider":"TWSE","start":"1992-01-04","frequency":"daily","monthly_internal_ntd":1000,"fields":["OHLC","volume","value","transactions","issued_securities","P/E"],"historical_ordering":"one online order up to five years; total price unknown"},
+    {"id":"TWSE_A18E","name":"A List of Up or Down Limit Price of All Stocks","provider":"TWSE","start":"2004-03-01","frequency":"daily","monthly_internal_ntd":1500,"fields":["limit_up","limit_down","reference_price","issued_shares","listed_shares"],"historical_ordering":"one online order up to five years; total price unknown"},
+    {"id":"TWSE_A03E","name":"Margin Transaction Summary","provider":"TWSE","start":"2004-03-01","frequency":"daily","monthly_internal_ntd":1000,"fields":["margin_purchase_balances","margin_purchase_flows","short_sale_balances"],"historical_ordering":"one online order up to five years; total price unknown"},
+    {"id":"TWSE_A23E","name":"Daily Trading Details of Foreign and Institutional Investors","provider":"TWSE","start":"2004-10-01","frequency":"daily","monthly_internal_ntd":1500,"fields":["foreign_buy","foreign_sell","institutional_buy_sell","net_difference"],"historical_ordering":"one online order up to five years; total price unknown"},
+    {"id":"TWSE_A08E","name":"Summary of Invested Amount of Foreign Investors","provider":"TWSE","start":"2004-03-01","frequency":"monthly","monthly_internal_ntd":1500,"fields":["shares_issued","shares_held","percentage_held"],"historical_ordering":"one online order up to five years; total price unknown"},
+    {"id":"TPEX_BASIC","name":"上櫃股票基本資料","provider":"TPEx","start":"relevant_daily_quote_files_2015-11-16","frequency":"daily","monthly_internal_ntd":1000,"fields":["daily_quotes","T30_limit_table","T48_corporate_action_list"],"historical_ordering":"older-month historical selection; total price unknown"},
+    {"id":"TPEX_STATISTICS","name":"上櫃股票統計資料","provider":"TPEx","start":"relevant_files_2010_or_2015","frequency":"daily","monthly_internal_ntd":10000,"fields":["STKOFI","STKPEYIPBR","STKDMARGIN","STKBIG3SUMYN","STKBIG3DDTLN"],"historical_ordering":"older-month historical selection; total price unknown"}
+  ],
+  "bundles": [
+    {
+      "name":"MIN_COST_MAX_COVERAGE",
+      "product_ids":["TWSE_A05E","TWSE_A18E","TWSE_A03E","TWSE_A23E","TWSE_A08E","TPEX_BASIC","TPEX_STATISTICS"],
+      "current_monthly_internal_list_total_ntd":17500,
+      "historical_2017_2025_total":"QUOTE_REQUIRED",
+      "potentially_supported_consumers":["P1.7","P1.8","P1.9","P1.10","P1.11","P1.15","P2.5","P3.8","P7.3","P7.4","P7.5","P7.7","P7.9"],
+      "remaining_or_conditional":["P1.6_semantic_fail_close","P7.1_TWSE_PE_PB_product_unknown","P7.6_contract_limited","TPEx_share_and_holding_field_confirmation","audited_listing_lifecycle_industry_join","PIT_replay"],
+      "decision":"QUOTE_FIRST"
+    },
+    {
+      "name":"MIN_COST_CORE_GAPS",
+      "product_ids":["TWSE_A05E","TWSE_A18E","TWSE_A03E","TWSE_A23E","TPEX_BASIC","TPEX_STATISTICS"],
+      "current_monthly_internal_list_total_ntd":16000,
+      "historical_2017_2025_total":"QUOTE_REQUIRED",
+      "potentially_supported_consumers":["P1.7","P1.8","P1.9","P1.10","P1.11","P1.15","P2.5","P3.8","P7.3","P7.4","P7.5","P7.7"],
+      "remaining_or_conditional":["P7.9_omitted","P7.1_TWSE_PE_PB_product_unknown","P1.6_semantic_fail_close","P7.6_contract_limited","PIT_replay"],
+      "decision":"QUOTE_FIRST"
+    },
+    {
+      "name":"NO_EXPENSIVE_REDUNDANCY",
+      "product_ids":["TWSE_A05E","TWSE_A18E","TWSE_A03E","TWSE_A23E","TWSE_A08E","TPEX_BASIC","TPEX_STATISTICS"],
+      "current_monthly_internal_list_total_ntd":17500,
+      "historical_2017_2025_total":"QUOTE_REQUIRED",
+      "excluded_products":["TWSE_Record_Highs_and_Lows","TPEx_all_trade_report","TWSE_order_book_products","TWSE_semiconductor_index_constituents"],
+      "exclusion_basis":"Either reconstructable from lower-cost EOD raw fields or unavailable for the required full period.",
+      "decision":"DO_NOT_BUY_RECONSTRUCTABLE"
+    }
+  ],
+  "official_source_urls":[
+    "https://eshop.twse.com.tw/en/product/detail/ef7b7785e2cb4793baca3644c8a74d4e",
+    "https://eshop.twse.com.tw/en/product/detail/ef0142bc23a14aa0b1543f0fb37c497d",
+    "https://eshop.twse.com.tw/en/product/detail/b97250fdaacf42a299612595781e0eea",
+    "https://eshop.twse.com.tw/en/product/detail/6edec1b6e62345cb9f1244acbbcefae0",
+    "https://eshop.twse.com.tw/en/product/detail/02ef8b0a9b884e4b8397fa4cb441fd94",
+    "https://eshop.tpex.org.tw/zh/product/detail/BCDDCDFD315841EC011ED99B91DD528E",
+    "https://eshop.tpex.org.tw/zh/product/detail/703BD71401F177340A45B08188F82BAD"
+  ]
+}
