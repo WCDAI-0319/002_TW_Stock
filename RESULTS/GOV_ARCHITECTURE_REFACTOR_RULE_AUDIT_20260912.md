@@ -1,6 +1,6 @@
 # GOV Architecture Refactor Rule Audit — 2026-09-12
 
-Task: `GOV-ARCHITECTURE-REFACTOR-20260912`
+Task: `GOV-ARCHITECTURE-REFRACTOR-20260912`
 Status: `PASS`
 
 ## Scope

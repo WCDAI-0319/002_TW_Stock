@@ -1,6 +1,6 @@
 # GOV Architecture Refactor — 2026-09-12
 
-Task: `GOV-ARCHITECTURE-REFACTOR-20260912`
+Task: `GOV-ARCHITECTURE-REFRACTOR-20260912`
 Terminal status: `GOV_ARCHITECTURE_REFACTOR_COMPLETE`
 
 ## Delivered architecture

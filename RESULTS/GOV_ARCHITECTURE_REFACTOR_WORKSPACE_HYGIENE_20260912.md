@@ -1,6 +1,6 @@
 # GOV Architecture Refactor Workspace Hygiene — 2026-09-12
 
-Task: `GOV-ARCHITECTURE-REFACTOR-20260912`
+Task: `GOV-ARCHITECTURE-REFRACTOR-20260912`
 Status: `OK`
 
 - Git worktree contains only the expected governance/tool/test/result changes and the scoped backup before checkpoint.
