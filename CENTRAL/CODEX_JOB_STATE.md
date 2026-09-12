@@ -1,10 +1,9 @@
-status: BLOCKED
-task_id: JOB37B-TWG-END-TO-END-RECOVERY-20260912
+status: READY
+task_id: GOV-EXECUTOR-TOKEN-EFFICIENCY-20260912
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: f419c0923911b258d5b5f5cc4553ff24296ed5a3
+input_hash_or_blob: 920f0fbd1d1bd706fa0d945f6ad265b1109004d7
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: d4e4053643a555749ed4e0c33229ad6d1f24df58
-dispatch_parent_commit: 441d4c89932ed0c611b461bc394f32109bcb665b
-mainline_job: JOB1
+dispatch_base_commit: fd749dee91b2efa77bbe3cef4a41f205602d50c2
+mainline_job: GOVERNANCE
 uses_2026_outcomes: false
