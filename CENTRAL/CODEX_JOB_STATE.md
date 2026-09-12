@@ -1,12 +1,10 @@
-status: COMPLETE
-task_id: GOV-ARCHITECTURE-REFRACTOR-20260912
+status: READY
+task_id: GOV-ONE-TIME-RULE-AUDIT-20260912
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7d5676ac1c29142f1faf45754ddcaeb6c5e4172b
+input_hash_or_blob: 75e249c481d3c0107956bda1295d56f056214464
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 82216c32cd82ea4f87454257b4f49db13017b1b4
-dispatch_parent_commit: 8c59c86fb41c2b5c81ff058fb7ededaf76b22a16
-feasibility_status: FEASIBLE
-feasibility_ref: TEMPORARY/GOV_ARCHITECTURE_REFACTOR_FEASIBILITY_20260912.md
+dispatch_base_commit: 82b9dcbd61a1f714cbf981f9da7e9d177f413ae8
+dispatch_parent_commit: 8461973cdbbd6de9efcbe465723b6d3b74e08eea
 mainline_job: JOB1
 uses_2026_outcomes: false
