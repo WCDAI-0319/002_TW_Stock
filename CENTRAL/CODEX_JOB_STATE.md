@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB39-TWG3-SOURCE-FAMILY-EXHAUSTIVE-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 58601fcf31f2d6bda0c733dd4f52a8365665ec0d
@@ -8,3 +8,6 @@ dispatch_base_commit: c63cb68d834110d26cef54695ab05b6366eb70d0
 dispatch_parent_commit: d83711342e1af33e6e9f00c750e6fb29df0604cd
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: RUNNING
+running_main_base: c63cb68d834110d26cef54695ab05b6366eb70d0
+running_input_blob: 58601fcf31f2d6bda0c733dd4f52a8365665ec0d
