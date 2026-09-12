@@ -15,7 +15,7 @@ The required governed-folder inventory was performed at direct-child level; `too
 | README Responsibility Violations | 0 |
 | Rule/Authority Duplications | 0 |
 | Responsibility Overlaps | 0 |
-| Legacy Residues | 0 |
+| Legacy Residues | 12 local, untracked `DATA/Download/GPT_HANDOFF_*` directories; noncanonical and excluded from canonical rule-conflict total under the no-cleanup dispatch boundary |
 | Wrong-location Artifacts | 0 |
 | Version/Generation Conflicts | 0 |
 | Dead/Stale References | 0 |
@@ -26,6 +26,6 @@ The required governed-folder inventory was performed at direct-child level; `too
 | User Decisions Required | 0 |
 | Total Unresolved | 0 |
 
-Status: `PASS`.
+Status: `PASS` for canonical rule ownership; the twelve local legacy residues are a separately reported, nonblocking workspace-hygiene `WARN`, not an unresolved canonical rule conflict.
 
 Rationale: `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md` owns the explicit JOB42 source-tier policy, while the established historical-foundation contract retains the detailed data/PIT gate and only points to that policy. `RESULTS/` owns completed certification evidence; `CENTRAL/CURRENT_STATUS.md` holds only the current pointer. The pre-mutation backup supplies rollback provenance.
