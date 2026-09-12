@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB42-TWG3-EVIDENCE-TIER-DUAL-TRACK-RECOVERY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: bcf5350d276dc3d9bb1f263bbd1a0656427f72a0
@@ -8,6 +8,3 @@ dispatch_base_commit: cbc2c7ca3157fa18e05483c0004fcb48a3a0cc87
 dispatch_parent_commit: 3f38bd30c181d0cd5836a9a1a681d3305acdbb2b
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: RUNNING
-running_main_base: cbc2c7ca3157fa18e05483c0004fcb48a3a0cc87
-running_input_blob: bcf5350d276dc3d9bb1f263bbd1a0656427f72a0
