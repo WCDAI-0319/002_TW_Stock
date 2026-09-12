@@ -30,11 +30,24 @@ from CODE.tw_g.sources import (
     parse_twse_margin,
     parse_twse_monthly_market,
     parse_twse_taiex_ohlc,
+    parse_taifex_put_call_oi,
+    parse_ofr_funding_fsi,
+    parse_fsc_domestic_npl_release,
+    parse_fsc_credit_card_delinquency_release,
+    parse_fsc_credit_card_retail_sales_release,
+    parse_ndc_nmi_outlook_release_xlsx,
+    parse_ndc_pmi_orders_outlook_release_xlsx,
+    parse_cbc_bounced_check_release,
     build_taiex_p1_risks,
     build_cross_asset_disorder_risks,
     build_us2y_minus_fed_target_risks,
     build_payroll_wage_risks,
     build_sloos_tightening_risks,
+    build_us_inflation_reacceleration_risks,
+    build_bounced_check_risks,
+    build_credit_card_delinquency_risks,
+    build_card_spend_nmi_outlook_risks,
+    build_pmi_orders_outlook_risks,
     parse_alfred_initial_release_zip,
 )
 
@@ -281,6 +294,14 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     dgbas_earnings_root = acquisition_parent / "dgbas_release_attachments" / "earnings"
     margin_root = acquisition_parent / "twse_margin_json"
     sloos_root = repo_root / "DATA" / "raw" / "tw_g" / "job37_20260912" / "alfred"
+    taifex_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "taifex"
+    alfred_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "alfred"
+    ofr_path = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "ofr" / "fsi.csv"
+    fsc_npl_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "fsc" / "npl_release_html"
+    fsc_credit_card_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "fsc" / "credit_card_release_html"
+    ndc_nmi_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "ndc_nmi_release_xlsx"
+    ndc_pmi_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "ndc_pmi_release_xlsx"
+    cbc_bounced_checks_root = repo_root / "DATA" / "raw" / "tw_g" / "job37b_20260912" / "cbc_bounced_checks" / "release_pages"
     mof_exports_root = acquisition_parent / "mof_export_orders_table1"
     mof_release_pages_root = acquisition_parent / "mof_export_orders"
     correction_paths = {
@@ -306,6 +327,44 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     for path in sloos_paths.values():
         if not path.is_file():
             raise FileNotFoundError(path)
+    inflation_paths = {
+        "PCEPILFE": alfred_root / "PCEPILFE_initial_release_all_vintages.zip",
+        "CPILFESL": alfred_root / "CPILFESL_initial_release_all_vintages.zip",
+    }
+    for path in inflation_paths.values():
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    nfci_path = alfred_root / "NFCI_initial_release_2017_2025.zip"
+    if not nfci_path.is_file():
+        raise FileNotFoundError(nfci_path)
+    if not ofr_path.is_file():
+        raise FileNotFoundError(ofr_path)
+    fsc_npl_paths = sorted(fsc_npl_root.glob("npl_release_20??????????.html"))
+    if len(fsc_npl_paths) != 104:
+        raise ValueError(f"FSC NPL acquisition expected 104 release pages, got {len(fsc_npl_paths)}")
+    fsc_credit_card_paths = sorted(fsc_credit_card_root.glob("card_release_20??????????.html"))
+    if len(fsc_credit_card_paths) != 121:
+        raise ValueError(
+            f"FSC credit-card acquisition expected 121 release pages, got {len(fsc_credit_card_paths)}"
+        )
+    ndc_nmi_paths = {
+        "2018-01-02": ndc_nmi_root / "20180102_nmi_history_release.xlsx",
+        "2020-01-02": ndc_nmi_root / "20200102_nmi_history_release.xlsx",
+    }
+    if not all(path.is_file() for path in ndc_nmi_paths.values()):
+        raise FileNotFoundError("NDC NMI dated-release attachment acquisition is incomplete")
+    ndc_pmi_paths = {
+        "2018-01-02": ndc_pmi_root / "20180102_pmi_history_release.xlsx",
+        "2020-01-02": ndc_pmi_root / "20200102_pmi_history_release.xlsx",
+    }
+    if not all(path.is_file() for path in ndc_pmi_paths.values()):
+        raise FileNotFoundError("NDC PMI dated-release attachment acquisition is incomplete")
+    cbc_bounced_check_paths = sorted(cbc_bounced_checks_root.glob("20??-??-??_*.html"))
+    if len(cbc_bounced_check_paths) != 109:
+        raise ValueError(f"CBC bounced-check acquisition expected 109 release pages, got {len(cbc_bounced_check_paths)}")
+    taifex_paths = sorted(taifex_root.glob("taifex_put_call_oi_20????.csv"))
+    if len(taifex_paths) != 108:
+        raise ValueError(f"TAIFEX Put/Call OI acquisition expected 108 monthly exports, got {len(taifex_paths)}")
     if not mof_exports_root.is_dir() or not mof_release_pages_root.is_dir():
         raise FileNotFoundError("MOF Table 1 cache roots are missing")
     margin_paths = sorted(
@@ -390,6 +449,90 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     if taiex_ohlc["observation_date"].duplicated().any() or not (taiex_ohlc["high"] >= taiex_ohlc[["open", "close", "low"]].max(axis=1)).all() or not (taiex_ohlc["low"] <= taiex_ohlc[["open", "close", "high"]].min(axis=1)).all():
         raise ValueError("TAIEX OHLC integrity check failed")
     p1_risks = build_taiex_p1_risks(taiex_ohlc, dates)
+    fsc_npl = pd.concat(
+        [parse_fsc_domestic_npl_release(path.read_bytes(), dates) for path in fsc_npl_paths],
+        ignore_index=True,
+    )
+    fsc_npl = (
+        fsc_npl.sort_values(["available_at", "observation_date"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="first")
+        .sort_values("observation_date", kind="mergesort")
+        .reset_index(drop=True)
+    )
+    if (
+        len(fsc_npl) != 97
+        or fsc_npl["observation_date"].iat[0] != "2017-10-31"
+        or fsc_npl["observation_date"].iat[-1] != "2025-10-31"
+        or not fsc_npl["raw_value"].between(0.0, 1.0).all()
+    ):
+        raise ValueError("FSC NPL release panel integrity check failed")
+    fsc_credit_card = pd.concat(
+        [parse_fsc_credit_card_delinquency_release(path.read_bytes(), dates) for path in fsc_credit_card_paths],
+        ignore_index=True,
+    )
+    if (
+        len(fsc_credit_card) != 120
+        or fsc_credit_card["observation_date"].iat[0] != "2015-11-30"
+        or fsc_credit_card["observation_date"].iat[-1] != "2025-10-31"
+        or fsc_credit_card["observation_date"].duplicated().any()
+        or not fsc_credit_card["raw_value"].between(0.0, 1.0).all()
+    ):
+        raise ValueError("FSC credit-card release panel integrity check failed")
+    fsc_credit_card_sales = pd.concat(
+        [parse_fsc_credit_card_retail_sales_release(path.read_bytes(), dates) for path in fsc_credit_card_paths],
+        ignore_index=True,
+    )
+    if (
+        len(fsc_credit_card_sales) != 120
+        or fsc_credit_card_sales["observation_date"].iat[0] != "2015-11-30"
+        or fsc_credit_card_sales["observation_date"].iat[-1] != "2025-10-31"
+        or fsc_credit_card_sales["observation_date"].duplicated().any()
+        or not fsc_credit_card_sales["raw_value"].between(1.0, 1000.0).all()
+    ):
+        raise ValueError("FSC credit-card retail-sales panel integrity check failed")
+    ndc_nmi = pd.concat(
+        [
+            parse_ndc_nmi_outlook_release_xlsx(path.read_bytes(), release_date=release_date, decision_dates=dates)
+            for release_date, path in ndc_nmi_paths.items()
+        ],
+        ignore_index=True,
+    )
+    if (
+        len(ndc_nmi) != 106
+        or ndc_nmi["observation_date"].iat[0] != "2014-08-31"
+        or ndc_nmi["observation_date"].iat[-1] != "2019-12-31"
+        or not ndc_nmi["raw_value"].between(0.0, 100.0).all()
+    ):
+        raise ValueError("NDC NMI dated-release attachment panel integrity check failed")
+    ndc_pmi = pd.concat(
+        [
+            parse_ndc_pmi_orders_outlook_release_xlsx(path.read_bytes(), release_date=release_date, decision_dates=dates)
+            for release_date, path in ndc_pmi_paths.items()
+        ],
+        ignore_index=True,
+    )
+    if (
+        len(ndc_pmi) != 312
+        or set(ndc_pmi["sensor_id"]) != {"P5.4_ORDERS", "P5.4_OUTLOOK"}
+        or ndc_pmi.groupby("sensor_id")["observation_date"].min().to_dict()
+        != {"P5.4_ORDERS": "2012-07-31", "P5.4_OUTLOOK": "2012-07-31"}
+        or ndc_pmi.groupby("sensor_id")["observation_date"].max().to_dict()
+        != {"P5.4_ORDERS": "2019-12-31", "P5.4_OUTLOOK": "2019-12-31"}
+        or not ndc_pmi["raw_value"].between(0.0, 100.0).all()
+    ):
+        raise ValueError("NDC PMI dated-release attachment panel integrity check failed")
+    cbc_bounced_checks = pd.concat(
+        [parse_cbc_bounced_check_release(path.read_bytes(), dates) for path in cbc_bounced_check_paths],
+        ignore_index=True,
+    )
+    if (
+        len(cbc_bounced_checks) != 216
+        or set(cbc_bounced_checks["sensor_id"]) != {"P6.8_COUNT", "P6.8_AMOUNT"}
+        or cbc_bounced_checks["observation_date"].min() != "2016-12-31"
+        or cbc_bounced_checks["observation_date"].max() != "2025-11-30"
+        or not cbc_bounced_checks["raw_value"].between(0.0, 1.0).all()
+    ):
+        raise ValueError("CBC bounced-check release panel integrity check failed")
     round2_frames = [
         vix,
         term[["sensor_id", "observation_date", "available_at", "raw_value", "series_id", "source_id", "source_path_or_url", "vintage"]],
@@ -418,6 +561,17 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         load_twse_margin_cache(margin_root, dates),
         load_mof_exports_cache(mof_exports_root, mof_release_pages_root, dates),
         load_dgbas_earnings_cache(dgbas_earnings_root, dgbas_pages_root, dates),
+        pd.concat(
+            [parse_taifex_put_call_oi(path.read_bytes(), dates) for path in taifex_paths],
+            ignore_index=True,
+        ),
+        parse_ofr_funding_fsi(ofr_path.read_bytes(), dates),
+        fsc_npl,
+        fsc_credit_card,
+        fsc_credit_card_sales,
+        ndc_nmi,
+        ndc_pmi,
+        cbc_bounced_checks,
     ]
     sloos_observations = pd.concat(
         [
@@ -432,6 +586,27 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         ignore_index=True,
     )
     sloos_risks = build_sloos_tightening_risks(sloos_observations)
+    inflation_observations = pd.concat(
+        [
+            parse_alfred_initial_release_zip(
+                path.read_bytes(),
+                component_id=f"P4.1_{series_id}",
+                series_id=series_id,
+                decision_dates=dates,
+            )
+            for series_id, path in inflation_paths.items()
+        ],
+        ignore_index=True,
+    )
+    inflation_risks = build_us_inflation_reacceleration_risks(inflation_observations)
+    round2_frames.append(
+        parse_alfred_initial_release_zip(
+            nfci_path.read_bytes(),
+            component_id="P4.8",
+            series_id="NFCI",
+            decision_dates=dates,
+        )
+    )
     dgbas_cpi_frames = []
     for attachment_path, page_path in zip(dgbas_cpi_paths, dgbas_cpi_page_paths, strict=True):
         page_text = page_path.read_text(encoding="utf-8")
@@ -516,6 +691,10 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
     cross_asset_risks = build_cross_asset_disorder_risks(cross_asset_inputs)
     us2y_minus_fed_target_risks = build_us2y_minus_fed_target_risks(cross_asset_inputs)
     payroll_wage_risks = build_payroll_wage_risks(round2_observations)
+    credit_card_delinquency_risks = build_credit_card_delinquency_risks(round2_observations)
+    card_spend_nmi_outlook_risks = build_card_spend_nmi_outlook_risks(round2_observations)
+    pmi_orders_outlook_risks = build_pmi_orders_outlook_risks(round2_observations)
+    bounced_check_risks = build_bounced_check_risks(round2_observations)
     source_hashes = {
         "fred_daily_l1_panel.csv": sha256_file(fred_path),
         "tw_g_source_certification_final.csv": sha256_file(certification_path),
@@ -528,6 +707,18 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         {
             "job37/alfred/DRTSCILM_initial_release_2017_2025.zip": sha256_file(sloos_paths["DRTSCILM"]),
             "job37/alfred/DRTSCIS_initial_release_2017_2025.zip": sha256_file(sloos_paths["DRTSCIS"]),
+            "job37b/taifex/put_call_oi_monthly_exports": _paths_hash(taifex_paths),
+            "job37b/ofr/fsi.csv": sha256_file(ofr_path),
+            "job37b/fsc/npl_release_html": _directory_hash(fsc_npl_root),
+            "job37b/fsc/credit_card_release_html": _directory_hash(fsc_credit_card_root),
+            "job37b/ndc_nmi_release_xlsx": _directory_hash(ndc_nmi_root),
+            "job37b/ndc_pmi_release_xlsx": _directory_hash(ndc_pmi_root),
+            "job37b/cbc_bounced_checks/release_pages": _directory_hash(cbc_bounced_checks_root),
+            **{
+                f"job37b/alfred/{series_id}_initial_release_all_vintages.zip": sha256_file(path)
+                for series_id, path in inflation_paths.items()
+            },
+            "job37b/alfred/NFCI_initial_release_2017_2025.zip": sha256_file(nfci_path),
             "sensor:P3.1": round2_hashes["twse_fmtqik_2017_2025.zip"],
             "sensor:P3.2": round2_hashes["cboe_vix_history.csv"],
             "sensor:P3.3": _aggregate_hash(
@@ -549,6 +740,24 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
                 },
                 list(sloos_paths),
             ),
+            "sensor:P4.1": _aggregate_hash(
+                {series_id: sha256_file(path) for series_id, path in inflation_paths.items()},
+                list(inflation_paths),
+            ),
+            "sensor:P4.8": sha256_file(nfci_path),
+            "sensor:P3.9": _paths_hash(taifex_paths),
+            "sensor:P2.3": sha256_file(ofr_path),
+            "sensor:P2.7": _directory_hash(fsc_npl_root),
+            "sensor:P6.7": _directory_hash(fsc_credit_card_root),
+            "sensor:P6.6": _aggregate_hash(
+                {
+                    "fsc_credit_card": _directory_hash(fsc_credit_card_root),
+                    "ndc_nmi": _directory_hash(ndc_nmi_root),
+                },
+                ["fsc_credit_card", "ndc_nmi"],
+            ),
+            "sensor:P5.4": _directory_hash(ndc_pmi_root),
+            "sensor:P6.8": _directory_hash(cbc_bounced_checks_root),
             "sensor:P4.4a": all_pools_hashes["fred_dfedtaru.csv"],
             "sensor:P4.7": all_pools_hashes["dgbas_cpi_release_package"],
             "sensor:P6.4": all_pools_hashes["dgbas_manpower_release_package"],
@@ -580,7 +789,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
         decision_dates=dates,
         fred_l1=fred_l1,
         round2_observations=round2_observations,
-        additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks, sloos_risks], ignore_index=True),
+        additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks, pmi_orders_outlook_risks, card_spend_nmi_outlook_risks, credit_card_delinquency_risks, bounced_check_risks, sloos_risks, inflation_risks], ignore_index=True),
         certification=certification,
         output_dir=output_dir,
         source_hashes=source_hashes,
@@ -594,7 +803,7 @@ def run(repo_root: Path, run_one_root: Path, output_dir: Path, *, verify_determi
                 decision_dates=dates,
                 fred_l1=fred_l1,
                 round2_observations=round2_observations,
-                additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks, sloos_risks], ignore_index=True),
+                additional_risks=pd.concat([p1_risks, cross_asset_risks, us2y_minus_fed_target_risks, payroll_wage_risks, pmi_orders_outlook_risks, card_spend_nmi_outlook_risks, credit_card_delinquency_risks, bounced_check_risks, sloos_risks, inflation_risks], ignore_index=True),
                 certification=certification,
                 output_dir=Path(temporary_directory),
                 source_hashes=source_hashes,

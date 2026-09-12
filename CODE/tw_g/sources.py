@@ -8,6 +8,7 @@ import math
 import re
 import zipfile
 from bisect import bisect_right
+from html import unescape
 from html.parser import HTMLParser
 from typing import Sequence
 from xml.etree import ElementTree
@@ -216,6 +217,457 @@ def parse_fred_series(
         series_id=series_id,
         source_id="FRED_GRAPH_CSV_PUBLIC",
         source_url=f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
+        decision_dates=decision_dates,
+    )
+
+
+def parse_ofr_funding_fsi(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    """Read OFR's Funding contribution with the published two-business-day lag."""
+    frame = pd.read_csv(io.BytesIO(payload), dtype=str)
+    required = {"Date", "Funding"}
+    if not required.issubset(frame.columns):
+        raise ValueError(f"OFR FSI payload missing columns: {sorted(required - set(frame.columns))}")
+    frame = frame[["Date", "Funding"]].rename(columns={"Date": "observation_date", "Funding": "raw_value"})
+    frame["observation_date"] = pd.to_datetime(frame["observation_date"], errors="coerce")
+    frame["raw_value"] = pd.to_numeric(frame["raw_value"], errors="coerce")
+    frame = frame.dropna(subset=["observation_date", "raw_value"]).sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+    # OFR states that the FSI is published with data current from two business
+    # days prior.  Advancing through actual OFR observation dates preserves
+    # exchange holidays instead of approximating them with a calendar weekday.
+    frame["publication_date"] = frame["observation_date"].shift(-2)
+    frame = frame.dropna(subset=["publication_date"])
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    frame["available_at"] = frame["publication_date"].map(
+        lambda value: _next_taiwan_session(value, normalized_dates)
+    )
+    frame = frame.dropna(subset=["available_at"])
+    frame["observation_date"] = frame["observation_date"].dt.strftime("%Y-%m-%d")
+    frame["sensor_id"] = "P2.3"
+    frame["series_id"] = "OFR_FSI_FUNDING"
+    frame["source_id"] = "OFR_FINANCIAL_STRESS_INDEX"
+    frame["source_path_or_url"] = "https://www.financialresearch.gov/financial-stress-index/"
+    frame["vintage"] = "official_two_business_day_lag"
+    return frame[
+        [
+            "sensor_id",
+            "observation_date",
+            "available_at",
+            "raw_value",
+            "series_id",
+            "source_id",
+            "source_path_or_url",
+            "vintage",
+        ]
+    ].reset_index(drop=True)
+
+
+def parse_fsc_domestic_npl_release(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    """Read one FSC domestic-bank NPL release without backdating its availability."""
+    text = unescape(re.sub(r"<[^>]+>", " ", payload.decode("utf-8", errors="strict")))
+    text = " ".join(text.replace("&nbsp;", " ").split())
+    heading = re.search(
+        r"NPL Ratio for Domestic Banks as of the End of ([A-Za-z]+) (\d{4})",
+        text,
+        re.IGNORECASE,
+    )
+    if heading is None:
+        raise ValueError("FSC NPL release missing its observation-month heading")
+    release_date = re.search(
+        rf"{re.escape(heading.group(0))}\s+(\d{{4}}-\d{{2}}-\d{{2}})", text, re.IGNORECASE
+    )
+    if release_date is None:
+        raise ValueError("FSC NPL release missing its publication date")
+    ratio_start = re.search(r"average NPL ratio", text, re.IGNORECASE)
+    if ratio_start is None:
+        raise ValueError("FSC NPL release missing its domestic-bank average NPL ratio")
+    sentence_tail = text[ratio_start.start() :]
+    sentence_end = re.search(r"\b(?:previous month\.|The coverage ratios?\b|The asset quality\b)", sentence_tail, re.IGNORECASE)
+    sentence = sentence_tail[: sentence_end.end() if sentence_end is not None else 700]
+    ratio = re.search(
+        r"(?:to a figure of|reached|kept flat at|remained at|fell to|rose to|was)\s*(\d+(?:\.\d+)?)\s*%?",
+        sentence,
+        re.IGNORECASE,
+    )
+    if ratio is None:
+        raise ValueError("FSC NPL release has no numeric domestic-bank NPL ratio")
+    observation_month = pd.Timestamp(f"{heading.group(1)} 1, {heading.group(2)}")
+    observation_date = observation_month + pd.offsets.MonthEnd(0)
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    available_at = _next_taiwan_session(release_date.group(1), normalized_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    rows = [(observation_date, float(ratio.group(1)))]
+    previous_ratio = re.search(r"\b(?:from|down from)\s+(\d+(?:\.\d+)?)\s*%?", sentence, re.IGNORECASE)
+    if previous_ratio is not None:
+        rows.append((observation_date - pd.offsets.MonthEnd(1), float(previous_ratio.group(1))))
+    elif re.search(r"\bkept flat at\s+\d+(?:\.\d+)?\s*%.*\bprevious month\b", sentence, re.IGNORECASE):
+        rows.append((observation_date - pd.offsets.MonthEnd(1), float(ratio.group(1))))
+    return pd.DataFrame(
+        [
+            {
+                "sensor_id": "P2.7",
+                "observation_date": pd.Timestamp(observed).strftime("%Y-%m-%d"),
+                "available_at": available_at,
+                "raw_value": value,
+                "series_id": "DOMESTIC_BANK_NPL_RATIO",
+                "source_id": "FSC_DOMESTIC_BANK_NPL",
+                "source_path_or_url": "https://www.banking.gov.tw/en/",
+                "vintage": "official_release_page",
+            }
+            for observed, value in rows
+        ]
+    )
+
+
+def parse_fsc_credit_card_delinquency_release(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    """Read one FSC credit-card release using its published release date."""
+    decoded = payload.decode("utf-8", errors="strict")
+    text = unescape(re.sub(r"<[^>]+>", " ", decoded))
+    text = " ".join(text.replace("&nbsp;", " ").split())
+    heading = re.search(
+        r"Statistics of Credit Card.*?as of ([A-Za-z]+) (\d{4})", text, re.IGNORECASE
+    )
+    if heading is None:
+        raise ValueError("FSC credit-card release missing its observation-month heading")
+    release_date = re.search(
+        r'contentdate">\s*(20\d{2}-\d{2}-\d{2})', decoded, re.IGNORECASE
+    )
+    if release_date is None:
+        raise ValueError("FSC credit-card release missing its publication date")
+    delinquency = re.search(
+        r"Average ratio of delinquency credit.*?"
+        r"(?:was|is|reached|stood at|remained at)\s*(\d+(?:\.\d+)?)\s*%",
+        text,
+        re.IGNORECASE,
+    )
+    if delinquency is None:
+        raise ValueError("FSC credit-card release has no numeric delinquency ratio")
+    observation_month = pd.Timestamp(f"{heading.group(1)} 1, {heading.group(2)}")
+    observation_date = observation_month + pd.offsets.MonthEnd(0)
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    available_at = _next_taiwan_session(release_date.group(1), normalized_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    return pd.DataFrame(
+        [
+            {
+                "sensor_id": "P6.7",
+                "observation_date": observation_date.strftime("%Y-%m-%d"),
+                "available_at": available_at,
+                "raw_value": float(delinquency.group(1)),
+                "series_id": "CREDIT_CARD_DELINQUENCY_RATIO",
+                "source_id": "FSC_CREDIT_CARD",
+                "source_path_or_url": "https://www.banking.gov.tw/en/home.jsp?id=87&parentpath=0,86",
+                "vintage": "official_release_page",
+            }
+        ]
+    )
+
+
+def parse_fsc_credit_card_retail_sales_release(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    """Read one FSC credit-card release's current monthly retail-sales amount."""
+    decoded = payload.decode("utf-8", errors="strict")
+    text = unescape(re.sub(r"<[^>]+>", " ", decoded))
+    text = " ".join(text.replace("&nbsp;", " ").split())
+    heading = re.search(
+        r"Statistics of Credit Card.*?as of ([A-Za-z]+) (\d{4})", text, re.IGNORECASE
+    )
+    if heading is None:
+        raise ValueError("FSC credit-card release missing its observation-month heading")
+    release_date = re.search(
+        r'contentdate">\s*(20\d{2}-\d{2}-\d{2})', decoded, re.IGNORECASE
+    )
+    if release_date is None:
+        raise ValueError("FSC credit-card release missing its publication date")
+    retail_sales = re.search(
+        r"amount of monthly retail sales was(?: approximately)?\s*NT\$\s*([\d,.]+)\s*billion",
+        text,
+        re.IGNORECASE,
+    )
+    if retail_sales is None:
+        raise ValueError("FSC credit-card release has no numeric monthly retail-sales amount")
+    observation_month = pd.Timestamp(f"{heading.group(1)} 1, {heading.group(2)}")
+    observation_date = observation_month + pd.offsets.MonthEnd(0)
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    available_at = _next_taiwan_session(release_date.group(1), normalized_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    return pd.DataFrame(
+        [
+            {
+                "sensor_id": "P6.6_CARD",
+                "observation_date": observation_date.strftime("%Y-%m-%d"),
+                "available_at": available_at,
+                "raw_value": float(retail_sales.group(1).replace(",", "")),
+                "series_id": "CREDIT_CARD_MONTHLY_RETAIL_SALES_NTD_BILLION",
+                "source_id": "FSC_CREDIT_CARD",
+                "source_path_or_url": "https://www.banking.gov.tw/en/home.jsp?id=87&parentpath=0,86",
+                "vintage": "official_release_page",
+            }
+        ]
+    )
+
+
+def parse_ndc_nmi_outlook_release_xlsx(
+    payload: bytes,
+    *,
+    release_date: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    """Read the all-industry NMI six-month outlook from a dated NDC attachment.
+
+    Each history value remains unavailable until the attachment's own publication
+    date.  This deliberately avoids treating the attachment as a backfilled
+    historical series.
+    """
+    frame = pd.read_excel(io.BytesIO(payload), sheet_name=0, header=None)
+    if frame.empty or frame.shape[1] < 2:
+        raise ValueError("NDC NMI attachment has no tabular data")
+    header = frame.iloc[0].fillna("").astype(str)
+    candidates = [
+        index
+        for index, value in enumerate(header)
+        if "未來六個月" in re.sub(r"\s+", "", value)
+        and any(label in re.sub(r"\s+", "", value) for label in ("景氣狀況", "展望"))
+    ]
+    if len(candidates) != 1:
+        raise ValueError("NDC NMI attachment must contain exactly one six-month outlook column")
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    available_at = _next_taiwan_session(release_date, normalized_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    rows = frame.iloc[1:, [0, candidates[0]]].copy()
+    rows.columns = ["observation_date", "raw_value"]
+    rows["observation_date"] = pd.to_datetime(rows["observation_date"], errors="coerce")
+    rows["raw_value"] = pd.to_numeric(rows["raw_value"], errors="coerce")
+    rows = rows.dropna(subset=["observation_date", "raw_value"])
+    rows["observation_date"] = rows["observation_date"] + pd.offsets.MonthEnd(0)
+    rows["observation_date"] = rows["observation_date"].dt.strftime("%Y-%m-%d")
+    rows["sensor_id"] = "P6.6_NMI"
+    rows["available_at"] = available_at
+    rows["series_id"] = "NMI_SIX_MONTH_OUTLOOK"
+    rows["source_id"] = "NDC_NMI"
+    rows["source_path_or_url"] = "official dated NDC PMI/NMI release attachment"
+    rows["vintage"] = f"official_release_attachment_{release_date}"
+    return rows[
+        [
+            "sensor_id",
+            "observation_date",
+            "available_at",
+            "raw_value",
+            "series_id",
+            "source_id",
+            "source_path_or_url",
+            "vintage",
+        ]
+    ].sort_values("observation_date", kind="mergesort").reset_index(drop=True)
+
+
+def parse_ndc_pmi_orders_outlook_release_xlsx(
+    payload: bytes,
+    *,
+    release_date: str,
+    decision_dates: Sequence[str],
+) -> pd.DataFrame:
+    """Read dated NDC PMI new-orders and six-month outlook attachment values."""
+    frame = pd.read_excel(io.BytesIO(payload), sheet_name=0, header=None)
+    if frame.empty or frame.shape[1] < 3:
+        raise ValueError("NDC PMI attachment has no tabular data")
+    header = frame.iloc[0].fillna("").astype(str)
+
+    def find_column(*terms: str) -> int:
+        candidates = [
+            index
+            for index, value in enumerate(header)
+            if all(term in re.sub(r"\s+", "", value) for term in terms)
+        ]
+        if len(candidates) != 1:
+            raise ValueError(f"NDC PMI attachment must contain exactly one column for {terms}")
+        return candidates[0]
+
+    normalized_header = [re.sub(r"\s+", "", value) for value in header]
+    orders_candidates = [
+        index for index, value in enumerate(normalized_header) if value == "新增訂單數量"
+    ]
+    if len(orders_candidates) != 1:
+        raise ValueError("NDC PMI attachment must contain exactly one total new-orders column")
+    orders_column = orders_candidates[0]
+    outlook_column = find_column("未來六個月")
+    if outlook_column == orders_column:
+        raise ValueError("NDC PMI attachment has ambiguous orders/outlook columns")
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    available_at = _next_taiwan_session(release_date, normalized_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    output: list[pd.DataFrame] = []
+    for sensor_id, series_id, column in [
+        ("P5.4_ORDERS", "PMI_NEW_ORDERS", orders_column),
+        ("P5.4_OUTLOOK", "PMI_SIX_MONTH_OUTLOOK", outlook_column),
+    ]:
+        rows = frame.iloc[1:, [0, column]].copy()
+        rows.columns = ["observation_date", "raw_value"]
+        rows["observation_date"] = pd.to_datetime(rows["observation_date"], errors="coerce")
+        rows["raw_value"] = pd.to_numeric(rows["raw_value"], errors="coerce")
+        rows = rows.dropna(subset=["observation_date", "raw_value"])
+        rows["observation_date"] = (rows["observation_date"] + pd.offsets.MonthEnd(0)).dt.strftime("%Y-%m-%d")
+        rows["sensor_id"] = sensor_id
+        rows["available_at"] = available_at
+        rows["series_id"] = series_id
+        rows["source_id"] = "NDC_PMI"
+        rows["source_path_or_url"] = "official dated NDC PMI/NMI release attachment"
+        rows["vintage"] = f"official_release_attachment_{release_date}"
+        output.append(
+            rows[
+                [
+                    "sensor_id",
+                    "observation_date",
+                    "available_at",
+                    "raw_value",
+                    "series_id",
+                    "source_id",
+                    "source_path_or_url",
+                    "vintage",
+                ]
+            ]
+        )
+    return pd.concat(output, ignore_index=True).sort_values(
+        ["sensor_id", "observation_date"], kind="mergesort"
+    ).reset_index(drop=True)
+
+
+def parse_cbc_bounced_check_release(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    """Read one CBC monthly bounced-check release with its actual publication date."""
+    text = unescape(re.sub(r"<[^>]+>", " ", payload.decode("utf-8", errors="strict")))
+    text = " ".join(text.replace("&nbsp;", " ").split())
+    heading = re.search(r"(\d{2,3})年(\d{1,2})月存款不足退票概況\s+發布日期：\s*(20\d{2}-\d{2}-\d{2})", text)
+    if heading is None:
+        raise ValueError("CBC bounced-check release missing its ROC observation month or publication date")
+
+    def current_ratio(label: str) -> float:
+        match = re.search(label, text)
+        if match is None:
+            raise ValueError(f"CBC bounced-check release missing {label}")
+        section = text[match.start() :]
+        sentence_end = section.find("。")
+        section = section[: sentence_end if sentence_end >= 0 else 600]
+        ratio = re.search(r"(?:升為|降為|為)\s*(\d+(?:\.\d+)?)\s*[％%]", section)
+        if ratio is None:
+            raise ValueError(f"CBC bounced-check release has no current ratio for {label}")
+        return float(ratio.group(1))
+
+    roc_year, month, release_date = heading.groups()
+    observation_date = pd.Timestamp(year=int(roc_year) + 1911, month=int(month), day=1) + pd.offsets.MonthEnd(0)
+    normalized_dates = sorted({pd.Timestamp(value).strftime("%Y-%m-%d") for value in decision_dates})
+    available_at = _next_taiwan_session(release_date, normalized_dates)
+    if available_at is None:
+        return pd.DataFrame(
+            columns=[
+                "sensor_id",
+                "observation_date",
+                "available_at",
+                "raw_value",
+                "series_id",
+                "source_id",
+                "source_path_or_url",
+                "vintage",
+            ]
+        )
+    count_ratio = current_ratio(r"存款不足(?:毛)?退票張數")
+    amount_ratio = current_ratio(r"存款不足(?:毛)?退票金額")
+    return pd.DataFrame(
+        [
+            {
+                "sensor_id": sensor_id,
+                "observation_date": observation_date.strftime("%Y-%m-%d"),
+                "available_at": available_at,
+                "raw_value": raw_value,
+                "series_id": series_id,
+                "source_id": "CBC_BOUNCED_CHECKS",
+                "source_path_or_url": "https://www.cbc.gov.tw/",
+                "vintage": "official_monthly_release_page",
+            }
+            for sensor_id, series_id, raw_value in [
+                ("P6.8_COUNT", "BOUNCED_CHECK_COUNT_RATIO", count_ratio),
+                ("P6.8_AMOUNT", "BOUNCED_CHECK_AMOUNT_RATIO", amount_ratio),
+            ]
+        ]
+    )
+
+
+def parse_taifex_put_call_oi(payload: bytes, decision_dates: Sequence[str]) -> pd.DataFrame:
+    """Parse TAIFEX's official monthly Put/Call OI CSV export.
+
+    TAIFEX supplies the historical export in Big5.  The observation is a
+    completed exchange trading day, so it is deliberately eligible no earlier
+    than the next Taiwan decision session.
+    """
+    # TAIFEX terminates data rows with an extra delimiter.  Restricting the
+    # parsed fields prevents pandas from misclassifying the date as an index.
+    frame = pd.read_csv(io.BytesIO(payload), encoding="big5", usecols=range(7), index_col=False)
+    required = {"日期", "買賣權未平倉量比率%"}
+    if not required.issubset(frame.columns):
+        raise ValueError(f"TAIFEX Put/Call OI CSV missing columns: {sorted(required - set(frame.columns))}")
+    return _finalize_source_rows(
+        frame.rename(columns={"日期": "observation_date", "買賣權未平倉量比率%": "raw_value"}),
+        sensor_id="P3.9",
+        series_id="TXO_PUT_CALL_OPEN_INTEREST_RATIO",
+        source_id="TAIFEX_PUT_CALL_OI_OFFICIAL",
+        source_url="https://www.taifex.com.tw/cht/3/pcRatioDown",
         decision_dates=decision_dates,
     )
 
@@ -913,9 +1365,283 @@ def build_sloos_tightening_risks(observations: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(output)
 
 
+def build_us_inflation_reacceleration_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize frozen P4.1 from ALFRED's first-release Core PCE and CPI."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"US inflation observations missing columns: {sorted(missing)}")
+    selected = observations[observations["sensor_id"].isin({"P4.1_PCEPILFE", "P4.1_CPILFESL"})].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    components = {
+        sensor_id: rows.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="last")
+        .set_index("observation_date")
+        for sensor_id, rows in selected.groupby("sensor_id", sort=True)
+    }
+    if set(components) != {"P4.1_PCEPILFE", "P4.1_CPILFESL"}:
+        return pd.DataFrame()
+    joined = components["P4.1_PCEPILFE"][["raw_value", "available_at"]].join(
+        components["P4.1_CPILFESL"][["raw_value", "available_at"]],
+        how="inner",
+        lsuffix="_pce",
+        rsuffix="_cpi",
+    ).sort_index(kind="mergesort")
+    pce = joined["raw_value_pce"].astype(float).tolist()
+    cpi = joined["raw_value_cpi"].astype(float).tolist()
+    history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for index, (observation_date, row) in enumerate(joined.iterrows()):
+        acceleration: float | None = None
+        if index >= 12 and all(value > 0.0 for value in [pce[index], pce[index - 3], pce[index - 12], cpi[index], cpi[index - 3], cpi[index - 12]]):
+            pce_acceleration = 4.0 * (math.log(pce[index]) - math.log(pce[index - 3])) - (
+                math.log(pce[index]) - math.log(pce[index - 12])
+            )
+            cpi_acceleration = 4.0 * (math.log(cpi[index]) - math.log(cpi[index - 3])) - (
+                math.log(cpi[index]) - math.log(cpi[index - 12])
+            )
+            acceleration = 0.60 * pce_acceleration + 0.40 * cpi_acceleration
+        history.append(acceleration)
+        risk = _percentile(history, "monthly")
+        if risk is None or acceleration is None:
+            continue
+        output.append(
+            {
+                "sensor_id": "P4.1",
+                "observation_date": pd.Timestamp(observation_date).strftime("%Y-%m-%d"),
+                "available_at": max(row["available_at_pce"], row["available_at_cpi"]).isoformat(),
+                "raw_value": acceleration,
+                "value": risk,
+                "series_id": "CORE_PCE_CORE_CPI_ACCELERATION",
+                "source_id": "ALFRED_CORE_PCE_CORE_CPI_INITIAL_RELEASE",
+                "source_path_or_url": "component panels: PCEPILFE,CPILFESL",
+                "vintage": "alfred_initial_release",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "monthly",
+                "formula_id": "0.60_CORE_PCE_ACCEL_0.40_CORE_CPI_ACCEL",
+            }
+        )
+    return pd.DataFrame(output)
+
+
 def _percentile(values: list[float | None], frequency: str = "daily") -> float | None:
     result = rolling_pit_percentile(values, frequency)
     return None if result.percentile is None else float(result.percentile)
+
+
+def build_bounced_check_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize P6.8R from CBC's count and amount bounced-check ratios."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"CBC bounced-check observations missing columns: {sorted(missing)}")
+    selected = observations[observations["sensor_id"].isin({"P6.8_COUNT", "P6.8_AMOUNT"})].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    components = {
+        sensor_id: rows.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="last")
+        .set_index("observation_date")
+        for sensor_id, rows in selected.groupby("sensor_id", sort=True)
+    }
+    if set(components) != {"P6.8_COUNT", "P6.8_AMOUNT"}:
+        return pd.DataFrame()
+    joined = components["P6.8_COUNT"][["raw_value", "available_at"]].join(
+        components["P6.8_AMOUNT"][["raw_value", "available_at"]],
+        how="inner",
+        lsuffix="_count",
+        rsuffix="_amount",
+    ).sort_index(kind="mergesort")
+    history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for observation_date, row in joined.iterrows():
+        stress = 0.70 * float(row["raw_value_amount"]) + 0.30 * float(row["raw_value_count"])
+        history.append(stress)
+        risk = _percentile(history, "monthly")
+        if risk is None:
+            continue
+        output.append(
+            {
+                "sensor_id": "P6.8",
+                "observation_date": pd.Timestamp(observation_date).strftime("%Y-%m-%d"),
+                "available_at": max(row["available_at_count"], row["available_at_amount"]).isoformat(),
+                "raw_value": stress,
+                "value": risk,
+                "series_id": "CBC_BOUNCED_CHECK_STRESS",
+                "source_id": "CBC_BOUNCED_CHECKS",
+                "source_path_or_url": "component panels: P6.8_COUNT,P6.8_AMOUNT",
+                "vintage": "official_monthly_release_page",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "monthly",
+                "formula_id": "0.70_BOUNCED_CHECK_AMOUNT_RATIO_0.30_COUNT_RATIO",
+            }
+        )
+    return pd.DataFrame(output)
+
+
+def build_credit_card_delinquency_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize P6.7R from official FSC monthly credit-card delinquency releases."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"Credit-card delinquency observations missing columns: {sorted(missing)}")
+    selected = observations[observations["sensor_id"].eq("P6.7")].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    selected = (
+        selected.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="first")
+        .reset_index(drop=True)
+    )
+    history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    raw = selected["raw_value"].astype(float).tolist()
+    for index, row in selected.iterrows():
+        value = raw[index]
+        delta12 = value - raw[index - 12] if index >= 12 else None
+        delta3 = value - raw[index - 3] if index >= 3 else None
+        stress = 0.60 * delta12 + 0.40 * delta3 if delta12 is not None and delta3 is not None else None
+        history.append(stress)
+        risk = _percentile(history, "monthly")
+        if risk is None:
+            continue
+        output.append(
+            {
+                "sensor_id": "P6.7",
+                "observation_date": pd.Timestamp(row["observation_date"]).strftime("%Y-%m-%d"),
+                "available_at": row["available_at"].isoformat(),
+                "raw_value": stress,
+                "value": risk,
+                "series_id": "CREDIT_CARD_DELINQUENCY_STRESS",
+                "source_id": "FSC_CREDIT_CARD",
+                "source_path_or_url": "official release pages: FSC credit-card monthly statistics",
+                "vintage": "official_monthly_release_page",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "monthly",
+                "formula_id": "0.60_DELTA12M_DELINQUENCY_0.40_DELTA3M_DELINQUENCY",
+            }
+        )
+    return pd.DataFrame(output)
+
+
+def build_card_spend_nmi_outlook_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize P6.6R only after both dated component releases are available."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"Card-spend/NMI observations missing columns: {sorted(missing)}")
+    selected = observations[observations["sensor_id"].isin({"P6.6_CARD", "P6.6_NMI"})].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected["observation_date"] = pd.to_datetime(selected["observation_date"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    components = {
+        sensor_id: rows.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="first")
+        .set_index("observation_date")
+        for sensor_id, rows in selected.groupby("sensor_id", sort=True)
+    }
+    if set(components) != {"P6.6_CARD", "P6.6_NMI"}:
+        return pd.DataFrame()
+    joined = components["P6.6_CARD"][["raw_value", "available_at"]].join(
+        components["P6.6_NMI"][["raw_value", "available_at"]],
+        how="inner",
+        lsuffix="_card",
+        rsuffix="_nmi",
+    ).sort_index(kind="mergesort")
+    card_history: list[float | None] = []
+    nmi_history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for observation_date, row in joined.iterrows():
+        prior_date = observation_date - pd.offsets.MonthEnd(12)
+        prior = joined.loc[prior_date] if prior_date in joined.index else None
+        card_yoy = (
+            float(row["raw_value_card"]) / float(prior["raw_value_card"]) - 1.0
+            if prior is not None and float(prior["raw_value_card"]) > 0.0
+            else None
+        )
+        card_history.append(None if card_yoy is None else -card_yoy)
+        nmi_history.append(-float(row["raw_value_nmi"]))
+        card_risk = _percentile(card_history, "monthly")
+        nmi_risk = _percentile(nmi_history, "monthly")
+        if card_risk is None or nmi_risk is None:
+            continue
+        output.append(
+            {
+                "sensor_id": "P6.6",
+                "observation_date": observation_date.strftime("%Y-%m-%d"),
+                "available_at": max(row["available_at_card"], row["available_at_nmi"]).isoformat(),
+                "raw_value": 0.60 * card_risk + 0.40 * nmi_risk,
+                "value": 0.60 * card_risk + 0.40 * nmi_risk,
+                "series_id": "CARD_SPEND_NMI_OUTLOOK_STRESS",
+                "source_id": "FSC_CREDIT_CARD_NDC_NMI",
+                "source_path_or_url": "component release panels: FSC credit card, NDC NMI",
+                "vintage": "official_component_release_pages",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "monthly",
+                "formula_id": "0.60_RISK_PCT_NEG_CARD_YOY_0.40_RISK_PCT_NEG_NMI_OUTLOOK",
+            }
+        )
+    return pd.DataFrame(output)
+
+
+def build_pmi_orders_outlook_risks(observations: pd.DataFrame) -> pd.DataFrame:
+    """Materialize P5.4R from dated official PMI attachment snapshots."""
+    required = {"sensor_id", "observation_date", "available_at", "raw_value"}
+    missing = required - set(observations.columns)
+    if missing:
+        raise ValueError(f"PMI orders/outlook observations missing columns: {sorted(missing)}")
+    selected = observations[observations["sensor_id"].isin({"P5.4_ORDERS", "P5.4_OUTLOOK"})].copy()
+    selected["available_at"] = pd.to_datetime(selected["available_at"], utc=True)
+    selected["raw_value"] = pd.to_numeric(selected["raw_value"], errors="coerce")
+    selected["observation_date"] = pd.to_datetime(selected["observation_date"], errors="coerce")
+    selected = selected.dropna(subset=["observation_date", "available_at", "raw_value"])
+    components = {
+        sensor_id: rows.sort_values(["observation_date", "available_at"], kind="mergesort")
+        .drop_duplicates("observation_date", keep="first")
+        .set_index("observation_date")
+        for sensor_id, rows in selected.groupby("sensor_id", sort=True)
+    }
+    if set(components) != {"P5.4_ORDERS", "P5.4_OUTLOOK"}:
+        return pd.DataFrame()
+    joined = components["P5.4_ORDERS"][["raw_value", "available_at"]].join(
+        components["P5.4_OUTLOOK"][["raw_value", "available_at"]],
+        how="inner",
+        lsuffix="_orders",
+        rsuffix="_outlook",
+    ).sort_index(kind="mergesort")
+    orders_history: list[float | None] = []
+    outlook_history: list[float | None] = []
+    output: list[dict[str, object]] = []
+    for observation_date, row in joined.iterrows():
+        orders_history.append(-float(row["raw_value_orders"]))
+        outlook_history.append(-float(row["raw_value_outlook"]))
+        orders_risk = _percentile(orders_history, "monthly")
+        outlook_risk = _percentile(outlook_history, "monthly")
+        if orders_risk is None or outlook_risk is None:
+            continue
+        stress = 0.70 * orders_risk + 0.30 * outlook_risk
+        output.append(
+            {
+                "sensor_id": "P5.4",
+                "observation_date": observation_date.strftime("%Y-%m-%d"),
+                "available_at": max(row["available_at_orders"], row["available_at_outlook"]).isoformat(),
+                "raw_value": stress,
+                "value": stress,
+                "series_id": "PMI_ORDERS_OUTLOOK_STRESS",
+                "source_id": "NDC_PMI",
+                "source_path_or_url": "official dated NDC PMI release attachments",
+                "vintage": "official_release_attachment",
+                "sensor_velocity_percentile": None,
+                "percentile_mode": "monthly",
+                "formula_id": "0.70_RISK_PCT_PMI_NEW_ORDERS_0.30_RISK_PCT_MANUFACTURING_OUTLOOK",
+            }
+        )
+    return pd.DataFrame(output)
 
 
 def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
@@ -992,6 +1718,27 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                 raw_formula.append(unwind)
                 risk = _percentile(raw_formula)
                 formula_id = "0.65_YEN_STRENGTH_D1_0.35_YEN_STRENGTH_D5"
+            elif sensor_id == "P3.9":
+                level_pct = _percentile(raw[: index + 1])
+                delta5_pct = _percentile(delta5[: index + 1])
+                risk = 0.70 * level_pct + 0.30 * delta5_pct if level_pct is not None and delta5_pct is not None else None
+                formula_id = "0.70_PCT_PUT_CALL_OI_0.30_PCT_DELTA5"
+            elif sensor_id == "P2.3":
+                level_pct = _percentile(raw[: index + 1])
+                delta5_pct = _percentile(delta5[: index + 1])
+                risk = 0.60 * level_pct + 0.40 * delta5_pct if level_pct is not None and delta5_pct is not None else None
+                formula_id = "0.60_FUNDING_LEVEL_PCT_0.40_FUNDING_DELTA5_PCT"
+            elif sensor_id == "P2.7":
+                delta12 = value - raw[index - 12] if index >= 12 else None
+                delta3 = value - raw[index - 3] if index >= 3 else None
+                npl_stress = 0.60 * delta12 + 0.40 * delta3 if delta12 is not None and delta3 is not None else None
+                raw_formula.append(npl_stress)
+                risk = _percentile(raw_formula, "monthly")
+                formula_id = "0.60_DELTA12M_NPL_0.40_DELTA3M_NPL"
+            elif sensor_id == "P4.8":
+                raw_formula.append(value)
+                risk = _percentile(raw_formula, "weekly")
+                formula_id = "NFCI_LEVEL"
             elif sensor_id == "P4.3":
                 level_pct = _percentile(raw[: index + 1])
                 v20_pct = _percentile(delta20[: index + 1])
@@ -1054,10 +1801,10 @@ def build_round2_sensor_risks(observations: pd.DataFrame) -> pd.DataFrame:
                         "raw_value": value,
                         "value": risk,
                         "sensor_velocity_percentile": _percentile(
-                            delta5[: index + 1], "monthly" if sensor_id in {"P4.7", "P6.4"} else "daily"
+                            delta5[: index + 1], "monthly" if sensor_id in {"P2.7", "P4.7", "P6.4"} else "weekly" if sensor_id == "P4.8" else "daily"
                         ),
                         "percentile_mode": rolling_pit_percentile(
-                            raw[: index + 1], "monthly" if sensor_id in {"P4.7", "P6.4"} else "daily"
+                            raw[: index + 1], "monthly" if sensor_id in {"P2.7", "P4.7", "P6.4"} else "weekly" if sensor_id == "P4.8" else "daily"
                         ).mode,
                         "formula_id": formula_id,
                     }

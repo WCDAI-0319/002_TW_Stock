@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import pandas as pd
+import openpyxl
 
 from CODE.tw_g.sources import (
     build_round2_sensor_risks,
@@ -28,11 +29,129 @@ from CODE.tw_g.sources import (
     build_cross_asset_disorder_risks,
     build_us2y_minus_fed_target_risks,
     build_payroll_wage_risks,
+    parse_taifex_put_call_oi,
+    build_us_inflation_reacceleration_risks,
+    parse_ofr_funding_fsi,
+    parse_fsc_domestic_npl_release,
+    parse_fsc_credit_card_delinquency_release,
+    parse_fsc_credit_card_retail_sales_release,
+    parse_ndc_nmi_outlook_release_xlsx,
+    parse_ndc_pmi_orders_outlook_release_xlsx,
+    parse_cbc_bounced_check_release,
+    build_bounced_check_risks,
+    build_credit_card_delinquency_risks,
+    build_card_spend_nmi_outlook_risks,
+    build_pmi_orders_outlook_risks,
 )
 from CODE.tw_g.run_historical_foundation import load_twse_margin_cache
 
 
 class Round2SourceTests(unittest.TestCase):
+
+    def test_ndc_nmi_release_xlsx_uses_explicit_release_date_and_outlook_column(self):
+        workbook = openpyxl.Workbook()
+        sheet = workbook.active
+        sheet.title = "臺灣非製造業 NMI"
+        sheet.append([None, "臺灣非製造業 NMI", "商業活動", "未來六個月 的景氣狀況"])
+        sheet.append([pd.Timestamp("2017-11-01"), 53.0, 52.0, 48.5])
+        payload = io.BytesIO()
+        workbook.save(payload)
+
+        result = parse_ndc_nmi_outlook_release_xlsx(
+            payload.getvalue(),
+            release_date="2017-12-01",
+            decision_dates=["2017-12-01", "2017-12-04"],
+        )
+
+        self.assertEqual(result.loc[0, "sensor_id"], "P6.6_NMI")
+        self.assertEqual(result.loc[0, "observation_date"], "2017-11-30")
+        self.assertEqual(result.loc[0, "available_at"], "2017-12-04T09:00:00+08:00")
+        self.assertEqual(result.loc[0, "raw_value"], 48.5)
+
+    def test_card_spend_nmi_outlook_risk_waits_for_yoy_and_both_release_clocks(self):
+        months = pd.date_range("2015-01-31", periods=40, freq="ME")
+        card = pd.DataFrame(
+            {
+                "sensor_id": "P6.6_CARD",
+                "observation_date": months.strftime("%Y-%m-%d"),
+                "available_at": (months + pd.offsets.Day(10)).strftime("%Y-%m-%dT09:00:00+08:00"),
+                "raw_value": [100.0 + index for index in range(len(months))],
+            }
+        )
+        nmi = pd.DataFrame(
+            {
+                "sensor_id": "P6.6_NMI",
+                "observation_date": months.strftime("%Y-%m-%d"),
+                "available_at": (months + pd.offsets.Day(2)).strftime("%Y-%m-%dT09:00:00+08:00"),
+                "raw_value": [55.0 - index * 0.25 for index in range(len(months))],
+            }
+        )
+
+        result = build_card_spend_nmi_outlook_risks(pd.concat([card, nmi], ignore_index=True))
+
+        self.assertEqual(result.iloc[0]["observation_date"], "2017-12-31")
+        self.assertEqual(result.iloc[0]["available_at"], "2018-01-10T01:00:00+00:00")
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P6.6")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.60_RISK_PCT_NEG_CARD_YOY_0.40_RISK_PCT_NEG_NMI_OUTLOOK")
+
+    def test_ndc_pmi_attachment_and_replacement_use_dated_release_clock(self):
+        workbook = openpyxl.Workbook()
+        sheet = workbook.active
+        sheet.append([None, "台灣製造業 PMI", "新增訂單數量", "未來六個月 展望"])
+        for index, month in enumerate(pd.date_range("2014-01-01", periods=30, freq="MS")):
+            sheet.append([month, 50.0, 60.0 - index * 0.2, 58.0 - index * 0.1])
+        payload = io.BytesIO()
+        workbook.save(payload)
+
+        observations = parse_ndc_pmi_orders_outlook_release_xlsx(
+            payload.getvalue(),
+            release_date="2016-07-01",
+            decision_dates=["2016-07-01", "2016-07-04"],
+        )
+        result = build_pmi_orders_outlook_risks(observations)
+
+        self.assertEqual(set(observations["sensor_id"]), {"P5.4_ORDERS", "P5.4_OUTLOOK"})
+        self.assertEqual(observations.iloc[0]["available_at"], "2016-07-04T09:00:00+08:00")
+        self.assertEqual(result.iloc[0]["sensor_id"], "P5.4")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.70_RISK_PCT_PMI_NEW_ORDERS_0.30_RISK_PCT_MANUFACTURING_OUTLOOK")
+
+    def test_taifex_put_call_oi_parser_uses_next_taiwan_session(self):
+        payload = (
+            "日期,賣權成交量,買權成交量,買賣權成交量比率%,賣權未平倉量,買權未平倉量,買賣權未平倉量比率%\n"
+            "2017/01/03,1,2,50.0,100,120,83.33,\n"
+            "2017/01/04,1,2,50.0,100,120,83.33,\n"
+        ).encode("big5")
+
+        result = parse_taifex_put_call_oi(payload, ["2017-01-03", "2017-01-04", "2017-01-05"])
+
+        self.assertEqual(result["sensor_id"].unique().tolist(), ["P3.9"])
+        self.assertEqual(result.loc[0, "observation_date"], "2017-01-03")
+        self.assertAlmostEqual(result.loc[0, "raw_value"], 83.33)
+        self.assertEqual(result.loc[0, "available_at"], "2017-01-04T09:00:00+08:00")
+        self.assertEqual(result.loc[0, "source_id"], "TAIFEX_PUT_CALL_OI_OFFICIAL")
+
+    def test_round2_builds_taifex_put_call_replacement_after_pit_warmup(self):
+        dates = pd.bdate_range("2017-01-03", periods=270)
+        observations = pd.DataFrame(
+            {
+                "sensor_id": "P3.9",
+                "observation_date": dates.strftime("%Y-%m-%d"),
+                "available_at": (dates + pd.offsets.BDay(1)).strftime("%Y-%m-%dT09:00:00+08:00"),
+                "raw_value": [80.0 + (index % 31) for index in range(len(dates))],
+                "series_id": "TXO_PUT_CALL_OPEN_INTEREST_RATIO",
+                "source_id": "TAIFEX_PUT_CALL_OI_OFFICIAL",
+                "source_path_or_url": "https://www.taifex.com.tw/cht/3/pcRatioDown",
+                "vintage": "official_final_daily",
+            }
+        )
+
+        result = build_round2_sensor_risks(observations)
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P3.9")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.70_PCT_PUT_CALL_OI_0.30_PCT_DELTA5")
+        self.assertGreaterEqual(result.iloc[-1]["value"], 0.0)
+        self.assertLessEqual(result.iloc[-1]["value"], 100.0)
 
     def test_alfred_initial_release_parser_uses_release_not_observation_date(self):
         payload = io.BytesIO()
@@ -81,6 +200,232 @@ class Round2SourceTests(unittest.TestCase):
         self.assertEqual(result.loc[0, "raw_value"], 16.0)
         self.assertEqual(pd.Timestamp(result.loc[0, "available_at"]), pd.Timestamp(rows[-1]["available_at"]))
         self.assertTrue(build_sloos_tightening_risks(pd.DataFrame(rows[:-1])).empty)
+
+    def test_us_inflation_reacceleration_uses_first_release_components_and_frozen_formula(self):
+        rows = []
+        dates = pd.date_range("2017-01-01", periods=72, freq="MS")
+        for index, observation_date in enumerate(dates):
+            for component_id, series_id, base, growth in [
+                ("P4.1_PCEPILFE", "PCEPILFE", 100.0, 0.0020),
+                ("P4.1_CPILFESL", "CPILFESL", 200.0, 0.0025),
+            ]:
+                rows.append(
+                    {
+                        "sensor_id": component_id,
+                        "observation_date": observation_date.strftime("%Y-%m-%d"),
+                        "available_at": (observation_date + pd.Timedelta(days=35)).tz_localize("Asia/Taipei").isoformat(),
+                        "raw_value": base * (1.0 + growth) ** index,
+                        "series_id": series_id,
+                        "source_id": "ALFRED_INITIAL_RELEASE",
+                        "source_path_or_url": "https://alfred.stlouisfed.org/",
+                        "vintage": "alfred_initial_release",
+                    }
+                )
+
+        result = build_us_inflation_reacceleration_risks(pd.DataFrame(rows))
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P4.1")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.60_CORE_PCE_ACCEL_0.40_CORE_CPI_ACCEL")
+        self.assertAlmostEqual(result.iloc[-1]["raw_value"], 0.0, places=12)
+        self.assertEqual(result.iloc[-1]["percentile_mode"], "monthly")
+        pce_only = [row for row in rows if row["sensor_id"] == "P4.1_PCEPILFE"]
+        self.assertTrue(build_us_inflation_reacceleration_risks(pd.DataFrame(pce_only)).empty)
+
+    def test_ofr_funding_parser_preserves_two_business_day_publication_lag(self):
+        payload = (
+            "Date,OFR FSI,Credit,Equity valuation,Safe assets,Funding,Volatility\n"
+            "2017-01-02,0,0,0,0,0.1,0\n"
+            "2017-01-03,0,0,0,0,0.2,0\n"
+            "2017-01-04,0,0,0,0,0.3,0\n"
+            "2017-01-05,0,0,0,0,0.4,0\n"
+        ).encode("utf-8")
+
+        result = parse_ofr_funding_fsi(payload, ["2017-01-02", "2017-01-03", "2017-01-04", "2017-01-05", "2017-01-06"])
+
+        self.assertEqual(result["observation_date"].tolist(), ["2017-01-02", "2017-01-03"])
+        self.assertEqual(result.loc[0, "available_at"], "2017-01-05T09:00:00+08:00")
+        self.assertEqual(result.loc[0, "source_id"], "OFR_FINANCIAL_STRESS_INDEX")
+
+    def test_ofr_funding_risk_uses_frozen_level_and_deterioration_percentiles(self):
+        dates = pd.bdate_range("2017-01-02", periods=1300)
+        observations = pd.DataFrame(
+            {
+                "sensor_id": "P2.3",
+                "observation_date": dates.strftime("%Y-%m-%d"),
+                "available_at": [f"{date.strftime('%Y-%m-%d')}T01:00:00+00:00" for date in dates],
+                "raw_value": [float(index % 17) for index in range(len(dates))],
+                "series_id": "OFR_FSI_FUNDING",
+                "source_id": "OFR_FINANCIAL_STRESS_INDEX",
+                "source_path_or_url": "https://www.financialresearch.gov/financial-stress-index/",
+                "vintage": "official_two_business_day_lag",
+            }
+        )
+
+        result = build_round2_sensor_risks(observations)
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P2.3")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.60_FUNDING_LEVEL_PCT_0.40_FUNDING_DELTA5_PCT")
+        self.assertGreaterEqual(result.iloc[-1]["value"], 0.0)
+        self.assertLessEqual(result.iloc[-1]["value"], 100.0)
+
+    def test_nfci_risk_uses_weekly_pit_level_percentile(self):
+        dates = pd.date_range("2017-01-06", periods=270, freq="W-FRI")
+        observations = pd.DataFrame(
+            {
+                "sensor_id": "P4.8",
+                "observation_date": dates.strftime("%Y-%m-%d"),
+                "available_at": [f"{date.strftime('%Y-%m-%d')}T01:00:00+00:00" for date in dates],
+                "raw_value": [float(index % 19) for index in range(len(dates))],
+                "series_id": "NFCI",
+                "source_id": "ALFRED_INITIAL_RELEASE",
+                "source_path_or_url": "https://alfred.stlouisfed.org/series/downloaddata?seid=NFCI",
+                "vintage": "alfred_initial_release",
+            }
+        )
+
+        result = build_round2_sensor_risks(observations)
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P4.8")
+        self.assertEqual(result.iloc[-1]["formula_id"], "NFCI_LEVEL")
+        self.assertEqual(result.iloc[-1]["percentile_mode"], "ROLLING_5Y_PIT")
+
+    def test_fsc_npl_release_uses_announcement_date_not_month_end(self):
+        payload = b"""
+        <html><body>
+          <h1>NPL Ratio for Domestic Banks as of the End of January 2020</h1>
+          <p>2020-03-03</p>
+          <p>The average NPL ratio of the 38 banks fell to 0.22% down from 0.21%
+          at the end of the previous month.</p>
+        </body></html>
+        """
+
+        result = parse_fsc_domestic_npl_release(
+            payload, ["2020-03-03", "2020-03-04", "2020-03-05"]
+        )
+
+        self.assertEqual(result.loc[0, "sensor_id"], "P2.7")
+        self.assertEqual(result.loc[0, "observation_date"], "2020-01-31")
+        self.assertEqual(result.loc[0, "available_at"], "2020-03-04T09:00:00+08:00")
+        self.assertAlmostEqual(result.loc[0, "raw_value"], 0.22)
+        self.assertEqual(result.loc[0, "source_id"], "FSC_DOMESTIC_BANK_NPL")
+
+    def test_fsc_npl_risk_uses_frozen_monthly_deltas(self):
+        dates = pd.date_range("2017-01-31", periods=80, freq="ME")
+        observations = pd.DataFrame(
+            {
+                "sensor_id": "P2.7",
+                "observation_date": dates.strftime("%Y-%m-%d"),
+                "available_at": [f"{date.strftime('%Y-%m-%d')}T09:00:00+08:00" for date in dates],
+                "raw_value": [0.20 + (index % 11) * 0.01 for index in range(len(dates))],
+                "series_id": "DOMESTIC_BANK_NPL_RATIO",
+                "source_id": "FSC_DOMESTIC_BANK_NPL",
+                "source_path_or_url": "https://www.banking.gov.tw/",
+                "vintage": "official_release_page",
+            }
+        )
+
+        result = build_round2_sensor_risks(observations)
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P2.7")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.60_DELTA12M_NPL_0.40_DELTA3M_NPL")
+        self.assertEqual(result.iloc[-1]["percentile_mode"], "ROLLING_5Y_PIT")
+
+    def test_fsc_credit_card_release_uses_announcement_date_not_month_end(self):
+        payload = b"""
+        <html><body>
+          <h1>Statistics of Credit Card, Cash Card &amp; Electronic Payment
+          Institutions Business Operation as of January 2020</h1>
+          <div class=\"contentdate\">2020-03-05</div>
+          <p>Average ratio of delinquency credit (pass-due over three months)
+          against account receivables (including non-accrual amounts) was 0.24%
+          (0.23% at the end of December 2019).</p>
+        </body></html>
+        """
+
+        result = parse_fsc_credit_card_delinquency_release(
+            payload, ["2020-03-05", "2020-03-06", "2020-03-09"]
+        )
+
+        self.assertEqual(result.loc[0, "sensor_id"], "P6.7")
+        self.assertEqual(result.loc[0, "observation_date"], "2020-01-31")
+        self.assertEqual(result.loc[0, "available_at"], "2020-03-06T09:00:00+08:00")
+        self.assertAlmostEqual(result.loc[0, "raw_value"], 0.24)
+        self.assertEqual(result.loc[0, "source_id"], "FSC_CREDIT_CARD")
+
+    def test_credit_card_delinquency_risk_uses_frozen_monthly_deltas(self):
+        dates = pd.date_range("2017-01-31", periods=80, freq="ME")
+        observations = pd.DataFrame(
+            {
+                "sensor_id": "P6.7",
+                "observation_date": dates.strftime("%Y-%m-%d"),
+                "available_at": [f"{date.strftime('%Y-%m-%d')}T09:00:00+08:00" for date in dates],
+                "raw_value": [0.20 + (index % 11) * 0.01 for index in range(len(dates))],
+                "series_id": "CREDIT_CARD_DELINQUENCY_RATIO",
+                "source_id": "FSC_CREDIT_CARD",
+                "source_path_or_url": "https://www.banking.gov.tw/en/",
+                "vintage": "official_release_page",
+            }
+        )
+
+        result = build_credit_card_delinquency_risks(observations)
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P6.7")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.60_DELTA12M_DELINQUENCY_0.40_DELTA3M_DELINQUENCY")
+        self.assertEqual(result.iloc[-1]["percentile_mode"], "monthly")
+        self.assertGreaterEqual(result.iloc[-1]["value"], 0.0)
+        self.assertLessEqual(result.iloc[-1]["value"], 100.0)
+
+    def test_cbc_bounced_check_release_uses_current_roc_month_and_next_session(self):
+        payload = """
+        <html><body>
+          <h1>106年1月存款不足退票概況</h1><p>發布日期：2017-02-24</p>
+          <p>存款不足毛退票張數共計1萬張，占票據交換張數之比率由0.19％升為0.22％；
+          存款不足毛退票金額78億元，占票據交換金額之比率為0.58％。</p>
+        </body></html>
+        """.encode("utf-8")
+
+        result = parse_cbc_bounced_check_release(
+            payload, ["2017-02-24", "2017-02-27", "2017-02-28"]
+        )
+
+        self.assertEqual(result["observation_date"].unique().tolist(), ["2017-01-31"])
+        self.assertEqual(result["available_at"].unique().tolist(), ["2017-02-27T09:00:00+08:00"])
+        self.assertEqual(result.set_index("sensor_id").loc["P6.8_COUNT", "raw_value"], 0.22)
+        self.assertEqual(result.set_index("sensor_id").loc["P6.8_AMOUNT", "raw_value"], 0.58)
+        self.assertEqual(result["source_id"].unique().tolist(), ["CBC_BOUNCED_CHECKS"])
+
+    def test_bounced_check_risk_uses_frozen_amount_and_count_weights(self):
+        dates = pd.date_range("2017-01-31", periods=80, freq="ME")
+        rows = []
+        for index, observation_date in enumerate(dates):
+            for sensor_id, base, modulus in [("P6.8_COUNT", 0.05, 7), ("P6.8_AMOUNT", 0.20, 11)]:
+                rows.append(
+                    {
+                        "sensor_id": sensor_id,
+                        "observation_date": observation_date.strftime("%Y-%m-%d"),
+                        "available_at": f"{observation_date.strftime('%Y-%m-%d')}T09:00:00+08:00",
+                        "raw_value": base + (index % modulus) * 0.01,
+                        "series_id": sensor_id,
+                        "source_id": "CBC_BOUNCED_CHECKS",
+                        "source_path_or_url": "https://www.cbc.gov.tw/",
+                        "vintage": "official_monthly_release_page",
+                    }
+                )
+
+        result = build_bounced_check_risks(pd.DataFrame(rows))
+
+        self.assertFalse(result.empty)
+        self.assertEqual(result.iloc[-1]["sensor_id"], "P6.8")
+        self.assertEqual(result.iloc[-1]["formula_id"], "0.70_BOUNCED_CHECK_AMOUNT_RATIO_0.30_COUNT_RATIO")
+        self.assertEqual(result.iloc[-1]["percentile_mode"], "monthly")
+        self.assertGreaterEqual(result.iloc[-1]["value"], 0.0)
+        self.assertLessEqual(result.iloc[-1]["value"], 100.0)
+
     def test_us2y_minus_fed_target_uses_no_component_before_both_are_available(self):
         dates = pd.bdate_range("2019-01-02", periods=320)
         observations = pd.concat(
