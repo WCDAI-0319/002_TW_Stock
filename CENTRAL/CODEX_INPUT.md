@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB39-TWG3-SOURCE-FAMILY-EXHAUSTIVE-RECOVERY-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
