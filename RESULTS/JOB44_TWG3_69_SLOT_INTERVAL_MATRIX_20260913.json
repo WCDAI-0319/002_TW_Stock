@@ -1,0 +1,1685 @@
+{
+  "task_id": "JOB44-TWG3-ALL-ACTIONABLE-RECOVERY-SWEEP-20260913",
+  "input_blob": "32e0bc790490ab941b5c965ab3c9c92e9d812983",
+  "baseline_replay": {
+    "output_hashes": {
+      "coverage_summary_by_pool_year.csv": "dab95c72ea65f5d2b3685009797af1046e9fc8b2a41696a48767638b2aab0ea5",
+      "daily_g_ledger_2017_2025.csv": "8a9a9d6e4051b08d90ae9844af8b68de9be6e103a0d22e8ad5c25328a84c96b6",
+      "date_pool_coverage.csv": "89af95cad03c2f0a32682ad790462be5982aaa962a323f36be9a87668aefb47b",
+      "failure_na_ledger.csv": "4c0fe6a89cd165027797aaed199dea8d08b8274d5df7c78d331ccd49fd23c538",
+      "pool_state_intermediate.csv": "71b896f55aa974ad5d13d5bdb6fc1d275b2573f8c6ace329fb0a3defc431e5fc",
+      "sensor_risk_observations.csv": "57531fe6427c841280ecf8d4ae93ec7f7120b0b0339cac92a1f7914222becb81",
+      "sensor_source_certification_matrix.csv": "dd1e399745eb56f7623d2927813016f0d04babba62c766fad69570e7bd0acb98"
+    },
+    "decision_rows": 2194,
+    "deterministic_replay_match": true
+  },
+  "promotion_count": 0,
+  "rows": [
+    {
+      "pool": "P1",
+      "sensor_id": "P1.1",
+      "semantics": "200dma_structure",
+      "weight": 3.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-11-30T09:00:00+08:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-11-30T09:00:00+08:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "252-session rolling-high warmup."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.2",
+      "semantics": "50dma_structure",
+      "weight": 3.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-04-16T09:00:00+08:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-04-16T09:00:00+08:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "50DMA/ATR and expanding PIT warmup."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.3",
+      "semantics": "20dma_recovery_impulse",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-02-06T09:00:00+08:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-02-06T09:00:00+08:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "20DMA/ATR and expanding PIT warmup."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.4",
+      "semantics": "drawdown_level",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2019-01-16T09:00:00+08:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2019-01-16T09:00:00+08:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "252-session drawdown warmup."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.5",
+      "semantics": "drawdown_velocity",
+      "weight": 2.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-01-10T09:00:00+08:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-01-10T09:00:00+08:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Drawdown and expanding PIT warmup."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.6",
+      "semantics": "hh_hl_breakout_failure",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "FORMULA_SPEC_GAP"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.7",
+      "semantics": "breadth50",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.8",
+      "semantics": "breadth200",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.9",
+      "semantics": "advance_decline_trend",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.10",
+      "semantics": "new_high_new_low",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.11",
+      "semantics": "equal_weight_vs_cap_weight",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.12",
+      "semantics": "top_contribution_concentration",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.13",
+      "semantics": "tsmc_leader_dependence",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.14",
+      "semantics": "leader_fragility",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.15",
+      "semantics": "limit_down_breadth",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed shared official TWSE BWIBBU historical anchor retrieval; endpoint date access did not supply complete date-grid, cross-market PIT universe, lifecycle, or publication-version proof."
+    },
+    {
+      "pool": "P1",
+      "sensor_id": "P1.16",
+      "semantics": "overnight_downside_gap_shock",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-02-06T09:00:00+08:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T09:00:00+08:00",
+          "valid_from": "2018-02-06T09:00:00+08:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Return/ATR and expanding PIT warmup."
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.1",
+      "semantics": "us_hy_oas",
+      "weight": 3.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2024-08-21T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2024-08-21T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Retained certified provider availability boundary."
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.2",
+      "semantics": "us_baa_treasury_spread",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-05T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-05T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Spread and PIT warmup."
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.3",
+      "semantics": "global_funding_stress",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        },
+        "semantic": "PROXY_ALLOWED"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": null
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.4",
+      "semantics": "sloos_tightening",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-11-04T01:00:00+00:00",
+          "valid_from": "2020-11-10T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-11-04T01:00:00+00:00",
+          "valid_from": "2020-11-10T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified first-release availability/PIT boundary."
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.5",
+      "semantics": "tw_margin_deleveraging",
+      "weight": 3.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2024-07-11T01:00:00+00:00",
+          "valid_from": "2018-04-24T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "2024-07-11T01:00:00+00:00",
+          "valid_from": "2018-04-24T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Executed bounded official 44-date post-gap MI_MARGN grid plus 2017 anchor/archive check; no source-lineage, full coverage or historic-vintage promotion proof."
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.6",
+      "semantics": "taiwan_interbank_liquidity",
+      "weight": 2.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified series/PIT warmup boundary."
+    },
+    {
+      "pool": "P2",
+      "sensor_id": "P2.7",
+      "semantics": "default_delinquency",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-05T01:00:00+00:00",
+          "valid_from": "2020-11-06T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-05T01:00:00+00:00",
+          "valid_from": "2020-11-06T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Monthly delta/PIT warmup boundary."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.1",
+      "semantics": "taiwan_realized_volatility",
+      "weight": 2.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-07T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-07T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "20-session volatility and PIT warmup."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.2",
+      "semantics": "vix_level_shock",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified existing PIT interval."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.3",
+      "semantics": "vol_term_structure",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified existing PIT interval."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.4",
+      "semantics": "sox_shock",
+      "weight": 3.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-10T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-10T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Return/PIT warmup."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.5",
+      "semantics": "nasdaq_shock",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-10T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-10T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Return/PIT warmup."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.6",
+      "semantics": "usd_twd_velocity_vol",
+      "weight": 2.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-05T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-05T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Return/volatility/PIT warmup."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.7",
+      "semantics": "usd_jpy_carry_unwind",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-11T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-11T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified existing PIT interval."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.8",
+      "semantics": "foreign_spot_flow",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Retrieved official 2020 MI_QFIIS historic CSV anchor; original FlowRatio still lacks matched turnover numerator/denominator, cross-market universe and available-at release chain."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.9",
+      "semantics": "foreign_tx_futures_positioning",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P3",
+      "sensor_id": "P3.10",
+      "semantics": "cross_asset_disorder",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2019-01-03T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2019-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Cross-asset input/PIT warmup."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.1",
+      "semantics": "us_inflation_reacceleration",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-08T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-08T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "As-of carry-forward: no later 2025 release could be decision-time available."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.2",
+      "semantics": "us_2y_yield_velocity",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-02T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-02T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Raw starts 2017; frozen risk needs daily PIT minimum 252. Manifest start matches first valid risk."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.3",
+      "semantics": "us_10y_real_yield",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-02T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-02-02T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Frozen formula replay: 1,977/1,977 overlap values match; 2017 raw is insufficient for V20 plus daily PIT minimum."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.4a",
+      "semantics": "realized_fed_tightening",
+      "weight": 0.6,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2017-01-03T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified existing PIT interval."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.4b",
+      "semantics": "forward_policy_trajectory",
+      "weight": 0.9,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.5",
+      "semantics": "yield_curve",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-04T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-01-04T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Raw starts 2017; manifest start matches first valid risk after formula/PIT warmup."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.6",
+      "semantics": "taiwan_policy_rate",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-04-20T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-31T01:00:00+00:00",
+          "valid_from": "2018-04-20T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Delta63/Delta21 then daily PIT minimum warmup; CBC decision grid confirms 2017 carry-forward."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.7",
+      "semantics": "taiwan_inflation",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-08T01:00:00+00:00",
+          "valid_from": "2020-03-09T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-08T01:00:00+00:00",
+          "valid_from": "2020-03-09T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "12-month inflation spread plus 24-month PIT warmup; DGBAS release grid validates prehistory."
+    },
+    {
+      "pool": "P4",
+      "sensor_id": "P4.8",
+      "semantics": "broad_financial_conditions",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-26T01:00:00+00:00",
+          "valid_from": "2018-01-05T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-26T01:00:00+00:00",
+          "valid_from": "2018-01-05T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "ALFRED initial-release certified interval and weekly PIT warmup; terminal tail is as-of carry-forward."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.1",
+      "semantics": "tw_monthly_revenue_breadth",
+      "weight": 2.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOPS archive evidence and ran bounded Wayback CDX check; retrospective filing output has no complete as-filed first-publication/amendment/version/universe proof."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.2",
+      "semantics": "eps_revision_breadth",
+      "weight": 2.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.3",
+      "semantics": "margin_breadth",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOPS archive evidence and ran bounded Wayback CDX check; retrospective filing output has no complete as-filed first-publication/amendment/version/universe proof."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.4",
+      "semantics": "guidance_orders",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.5",
+      "semantics": "export_orders",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOEA 403 evidence and made bounded dated-attachment archive check; no freely reachable immutable attachment/version chain."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.6",
+      "semantics": "semiconductor_demand_utilization",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.7",
+      "semantics": "capex_growth",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.8",
+      "semantics": "fcf_capex_roi_mismatch",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOPS archive evidence and ran bounded Wayback CDX check; retrospective filing output has no complete as-filed first-publication/amendment/version/universe proof."
+    },
+    {
+      "pool": "P5",
+      "sensor_id": "P5.9",
+      "semantics": "customer_financing_quality",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.1",
+      "semantics": "industrial_production",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOEA 403 evidence and made bounded dated-attachment archive check; no freely reachable immutable attachment/version chain."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.2",
+      "semantics": "export_momentum",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-18T01:00:00+00:00",
+          "valid_from": "2024-03-19T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "2025-12-18T01:00:00+00:00",
+          "valid_from": "2024-03-19T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Retrieved dated official MoF historical release sample and bounded release-family check; did not establish complete first-publication/versioned 2017-2025 panel."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.3",
+      "semantics": "retail_sales",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOEA 403 evidence and made bounded dated-attachment archive check; no freely reachable immutable attachment/version chain."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.4",
+      "semantics": "unemployment",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-23T01:00:00+00:00",
+          "valid_from": "2019-04-23T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-23T01:00:00+00:00",
+          "valid_from": "2019-04-23T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Delta3 plus monthly PIT warmup; DGBAS release grid validates prehistory."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.5",
+      "semantics": "payroll_wage",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2024-02-20T01:00:00+00:00",
+          "valid_from": "2022-10-13T01:00:00+00:00"
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "2024-02-20T01:00:00+00:00",
+          "valid_from": "2022-10-13T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Enumerated official DGBAS release grid and historical PDFs; current archive lacks the missing complete PIT/revision proof and retained series ends before terminal period."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.6",
+      "semantics": "consumer_household_confidence",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PARTIAL",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "REPAIR_REQUIRED"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.7",
+      "semantics": "household_delinquency",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "COMPLETE",
+        "interval": {
+          "valid_to": "2025-12-12T01:00:00+00:00",
+          "valid_from": "2018-12-07T01:00:00+00:00"
+        },
+        "semantic": "PROXY_ALLOWED"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "CERTIFIED",
+        "interval": {
+          "valid_to": "2025-12-12T01:00:00+00:00",
+          "valid_from": "2018-12-07T01:00:00+00:00"
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_OR_WARMUP_BOUNDARY",
+      "action_summary": "Certified proxy delta12/delta3 and PIT warmup; terminal tail is as-of carry-forward."
+    },
+    {
+      "pool": "P6",
+      "sensor_id": "P6.8",
+      "semantics": "bankruptcy_sme_stress",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.1",
+      "semantics": "market_valuation",
+      "weight": 1.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Rechecked official TWSE historical valuation route; no complete PIT date grid or historical publication/revision timing."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.2",
+      "semantics": "equity_risk_premium",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Rechecked CBC route; Taiwan 10Y vintage chain and matched market-cap-weighted earnings-yield panel remain absent."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.3",
+      "semantics": "tsmc_top10_concentration",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Expanded TPEx historical market-value anchors through 2017-2025; TWSE+TPEx contemporaneous shares/universe and Top10 formula grid remain absent."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.4",
+      "semantics": "sector_concentration",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Expanded TPEx historical market-value anchors; dated industry joins across required historical cross-market universe remain absent."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.5",
+      "semantics": "margin_leverage_level",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Retrieved official MI_MARGN anchors and bounded grid; same-convention total-market-cap denominator and timing remain unproven."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.6",
+      "semantics": "options_warrant_speculation",
+      "weight": 1.0,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Rechecked TAIFEX route; no full 2017-2025 source and frozen hedge-contamination limitation remains."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.7",
+      "semantics": "ipo_speculative_activity",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Rechecked available lifecycle/listing evidence; no complete dated TWSE/TPEx lifecycle plus first-20D turnover."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.8",
+      "semantics": "unprofitable_stock_mania",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Reused JOB43 MOPS/PIT filings closure; no first-publication filing universe."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.9",
+      "semantics": "foreign_crowding",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "ORIGINAL_OK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Retrieved official MI_QFIIS historic anchor; no matched market-cap/universe/release chain."
+    },
+    {
+      "pool": "P7",
+      "sensor_id": "P7.10",
+      "semantics": "funding_mismatch",
+      "weight": 0.5,
+      "before": {
+        "source_pit": "PENDING",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        },
+        "semantic": "SEMANTIC_BREAK"
+      },
+      "after": {
+        "promoted": false,
+        "terminal_state": "HARD_BLOCKED",
+        "interval": {
+          "valid_to": "",
+          "valid_from": ""
+        }
+      },
+      "interval_disposition": "UNCHANGED_CERTIFIED_SUBINTERVAL__UNRESOLVED_EXTENSION_HARD_BLOCKED",
+      "action_summary": "Targeted semantic cross-check against preserved candidate lineage, current integrity manifest and JOB41/JOB43 closure evidence; candidates are expressly non-canonical and cannot repair the original slot."
+    }
+  ],
+  "coverage_before_after": {
+    "P6": "existing certified coverage unchanged; P6.2/P6.5 extension not promoted",
+    "P5": "0 positive-weight dates unchanged",
+    "P2": "existing certified coverage unchanged; P2.5 extension not promoted",
+    "P7": "0 positive-weight dates unchanged",
+    "P1": "1942 positive-weight dates unchanged",
+    "P4": "existing certified coverage unchanged; P4.3 frozen replay exact-overlap verified",
+    "P3": "2194 positive-weight dates unchanged"
+  }
+}

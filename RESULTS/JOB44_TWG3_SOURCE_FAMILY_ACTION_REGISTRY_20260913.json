@@ -1,0 +1,138 @@
+{
+  "task_id": "JOB44-TWG3-ALL-ACTIONABLE-RECOVERY-SWEEP-20260913",
+  "policy": "OFFICIAL_PREFERRED + VERIFIED_NON_OFFICIAL_FALLBACK",
+  "accepted_promotions": [],
+  "families": [
+    {
+      "family_id": "TWSE_TPEX_HISTORICAL_QUERY",
+      "tier": "A",
+      "work_state": "HARD_BLOCKED",
+      "consumers": [
+        "P1.7-P1.15",
+        "P3.8",
+        "P7.1",
+        "P7.3-P7.5",
+        "P7.7",
+        "P7.9"
+      ],
+      "actions": [
+        "2020 TWSE BWIBBU and MI_QFIIS anchors",
+        "2017-2025 TPEx market-value anchors",
+        "44-date 2024 MI_MARGN grid"
+      ],
+      "evidence_hashes": [
+        "23D1C54111004D663B2452429195E70290426402D8D76D15A0B5CE478BDA41F8",
+        "ABFE7F1037E6A6F7CE63C18A011F5A4A099F163BE77E4C15A85E41648A3B5CB5",
+        "B778F46876D94C2EF9AEC8009A40888750B0D202EBFC6B88D2022BD03AA3464A",
+        "7A550B19C25597C2784A90DECF0DE49BEB8E7730BD3FBD6C78E82AA3E5D486DA"
+      ],
+      "pit_result": "No full date-grid, survivorship-safe universe, publication/vintage or required joins."
+    },
+    {
+      "family_id": "MOPS_TWSE_FILINGS",
+      "tier": "A",
+      "work_state": "HARD_BLOCKED",
+      "consumers": [
+        "P5.1",
+        "P5.3",
+        "P5.8",
+        "P7.8"
+      ],
+      "actions": [
+        "Reused JOB43 archive retrieval and bounded CDX route."
+      ],
+      "pit_result": "No first-publication/amendment/version/fact/universe proof."
+    },
+    {
+      "family_id": "MOEA_MOF_DGBAS_MACRO_RELEASES",
+      "tier": "A",
+      "work_state": "HARD_BLOCKED_OR_EXISTING_CERTIFIED",
+      "consumers": [
+        "P5.5",
+        "P6.1",
+        "P6.2",
+        "P6.3",
+        "P6.4",
+        "P6.5",
+        "P4.7"
+      ],
+      "actions": [
+        "DGBAS release-grid and historical-PDF checks",
+        "MoF dated release sample",
+        "bounded MOEA archive route"
+      ],
+      "evidence_hashes": [
+        "CD28AD296B5C5C845431B4F50C828D48E5CA90247083F88DBB7791BE15FB2341",
+        "15B80DC4FB1B481149107E3C9C5CB4361BFAA1B1BF9A3E9249646FD929C07BB4"
+      ],
+      "pit_result": "Existing P4.7/P6.4 retained certified warmups; unresolved source consumers lack immutable version/revision chain."
+    },
+    {
+      "family_id": "CBC_FRED_ALFRED",
+      "tier": "A",
+      "work_state": "EXISTING_CERTIFIED_WITH_SPECIFIC_HARD_BLOCKERS",
+      "consumers": [
+        "P4.2",
+        "P4.3",
+        "P4.5",
+        "P4.6",
+        "P4.8",
+        "P7.2"
+      ],
+      "actions": [
+        "P4.3 frozen formula replay",
+        "CBC 2016-2018 decision-grid anchors",
+        "ALFRED NFCI endpoint check"
+      ],
+      "evidence_hashes": [
+        "B88542FCF663D0B94152446B33BE3BFDD5EA691C2E95F5C0156EE97D5141B8F7",
+        "5A85EEFAA7B8E960CD794DB4B9559EF4C6B0C8762EC8A36A246006C368F14811",
+        "727EBE7CF832A59295C61427E308EA4237C6EC52D462C618714092249C37478E"
+      ],
+      "pit_result": "P4.2/P4.3/P4.5/P4.6/P4.8 warmups certified; P7.2 lacks matched CBC vintage/earnings-yield construction."
+    },
+    {
+      "family_id": "TAIFEX_FOREIGN_TX",
+      "tier": "A",
+      "work_state": "HARD_BLOCKED",
+      "consumers": [
+        "P3.9",
+        "P7.6"
+      ],
+      "pit_result": "No full original 2017-2025 panel/roll/denominator/release mapping; P7.6 has retained hedge contamination."
+    },
+    {
+      "family_id": "NCU_CCI_AND_COMPANION",
+      "tier": "B",
+      "work_state": "HARD_BLOCKED",
+      "consumers": [
+        "P6.6"
+      ],
+      "pit_result": "JOB43 NCU report archive lacks revision/time/companion alignment."
+    },
+    {
+      "family_id": "SEMANTIC_SPECIFICATION",
+      "tier": "N/A",
+      "work_state": "HARD_BLOCKED",
+      "consumers": [
+        "P1.6",
+        "P3.9",
+        "P4.4b",
+        "P5.2",
+        "P5.4",
+        "P5.6",
+        "P5.7",
+        "P5.9",
+        "P6.6",
+        "P6.8",
+        "P7.10"
+      ],
+      "pit_result": "Preserved v0.1/v0.2 formulas are explicitly noncanonical candidates; no exact-original recovery."
+    }
+  ],
+  "terminal": {
+    "promotions": 0,
+    "actionable_now": 0,
+    "need_user": 0
+  }
+}
