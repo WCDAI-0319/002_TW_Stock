@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB37-TWG-FREE-ONLY-SENSOR-RECOVERY-20260912
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
