@@ -1,10 +1,10 @@
-status: BLOCKED
-task_id: JOB39-TWG3-SOURCE-FAMILY-EXHAUSTIVE-RECOVERY-20260913
+status: READY
+task_id: JOB40-TWSE-OFFICIAL-MINIMUM-BUNDLE-FEASIBILITY-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 58601fcf31f2d6bda0c733dd4f52a8365665ec0d
+input_hash_or_blob: 50fd05262048135d2cfa5ba0c8a259683606b1d1
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c63cb68d834110d26cef54695ab05b6366eb70d0
-dispatch_parent_commit: d83711342e1af33e6e9f00c750e6fb29df0604cd
+dispatch_base_commit: c771548ea5e42cc2e4971abc1912268d0f142e24
+dispatch_parent_commit: d1dd1bf966deeddbd6c4d2afdcfe3b0d5f6bba5a
 mainline_job: JOB1
 uses_2026_outcomes: false
