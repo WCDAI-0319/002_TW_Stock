@@ -29,8 +29,8 @@
       "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
       "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
       "consumers": ["P5.1", "P5.3", "P5.7", "P5.8", "P5.9", "P7.8", "P7.10"],
-      "exact_reopen_reason": "Potential official MOPS/XBRL dated bulk filing archive was sought.",
-      "rejection": "No new dated filing bundle with historical PIT universe, filing timestamp, taxonomy, and fact provenance was identified.",
+      "exact_reopen_reason": "The official MOPS IFRS/XBRL route https://mops.twse.com.tw/mops/web/t05st10_ifrs was checked on 2026-09-13 for a newly published dated bulk filing archive.",
+      "rejection": "Direct retrieval resolved to MOPS's official error page rather than a dated bulk archive, so it supplies no new historical PIT universe, filing timestamp, taxonomy, or fact provenance.",
       "future_reopen_condition": "dated official filing bundle with PIT universe and fact provenance"
     },
     {
@@ -47,8 +47,8 @@
       "previous_state": "EXHAUSTED_NO_VALID_SOURCE",
       "closure_state": "EXHAUSTED_NO_NEW_FREE_ROUTE",
       "consumers": ["P2.7", "P6.6", "P6.7"],
-      "exact_reopen_reason": "Official publication and catalog routes were checked for a dated release archive containing the original confidence component.",
-      "rejection": "No new route supplied that component together with a certifiable historical release clock.",
+      "exact_reopen_reason": "The official FSC index https://www.fsc.gov.tw/ch/home.jsp?id=924&parentpath=0%2C4 and indicator panel https://stat.fsc.gov.tw/ were checked on 2026-09-13 for a dated archive containing the original confidence component.",
+      "rejection": "The routes publish financial/banking/market indicators but no original consumer-confidence component or dated 2017-2025 release archive, so they cannot certify the required release clock.",
       "future_reopen_condition": "official dated monthly release archive with original consumer-confidence component"
     },
     {
@@ -79,7 +79,7 @@
       "future_reopen_condition": "historical official SEP/dot machine-readable extraction with decision-time release mapping and full required-period availability"
     },
     {
-      "family_id": "COMMERCIAL_STRUCTURED",
+      "family_id": "COMMERCIAL_STRUCTURED_ORIGINAL_SEMANTICS",
       "previous_state": "COMMERCIAL_REQUIRED",
       "closure_state": "COMMERCIAL_REQUIRED",
       "consumers": ["P5.2", "P5.4", "P5.6"],
