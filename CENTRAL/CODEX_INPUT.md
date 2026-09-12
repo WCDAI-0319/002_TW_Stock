@@ -2,8 +2,8 @@ status: READY
 task_id: GOV-EXECUTOR-TOKEN-EFFICIENCY-20260912
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: fd749dee91b2efa77bbe3cef4a41f205602d50c2
-dispatch_parent_commit: f63b63cfa587b2738aec541ac6b48b31e027a61f
+dispatch_base_commit: a2d9b1684b5b3eb0354f9894beefc144daa63fc6
+dispatch_parent_commit: 419afbfda8b40a542d4b7652262af01692f64b27
 mainline_job: JOB1
 uses_2026_outcomes: false
 
@@ -32,6 +32,7 @@ delta:
 - Replace open-ended mega-job execution guidance with bounded dependency/source-family execution units when work spans many shared source families. Parallel agents are optional, not default: use them only for genuinely independent scopes without substantial shared-context or write overlap. Do not hard-code an agent count.
 - Verification policy: use focused tests/replay during intermediate source-family work; reserve full-system/full-ledger replay for phase/terminal gates or when a dependency change requires it. Preserve correctness gates; do not weaken PIT/source/model validation.
 - Acquisition routing: user/GPT attachments continue through gpt-dispatch/DATA/Download. Codex network acquisition must not use Windows Downloads or other paths outside RUN_TWO_ROOT as a staging lane. Exploratory/unaccepted acquisition may use a controlled local temporary lane inside RUN_TWO_ROOT; accepted durable source raw may go directly to DATA/raw with provenance/hash. Do not force durable raw through an unnecessary extra copy stage.
+- Managed TEMPORARY is non-blocking by default. Presence alone must not block a later job. Only unmanaged, ownership-ambiguous, conflicting, or active-owned temporary state may block task start. Reuse the existing TEMPORARY manifest model when present; do not require TEMPORARY to be empty at terminal closure. This must not weaken tracked-worktree cleanliness or evidence preservation.
 - Fix do-job preflight observability: remote dispatch metadata must be fetched/read before a local dirty-worktree STOP is reported, so a hygiene blocker cannot cause stale dispatch-state reporting. This must not weaken the clean-worktree execution gate or mutate the worktree before that gate passes.
 - Because this changes governance/workflow/authority behavior, first perform the required scoped Backup before mutation. After implementation run focused lifecycle/dispatch tests, workspace-hygiene checks, then the applicable Rule Audit. Repair any conflict caused by this patch within scope.
 
@@ -47,6 +48,7 @@ acceptance:
 - Pending has zero governance side effects; Continue resumes without new lock/broad reread; Stop performs one terminal check-and-push closure without prior brief-and-push.
 - Job37B-style HOW/authority duplication is prevented by focused dispatch compliance checks while exact task-specific deltas remain expressible.
 - Narrow pointer/filter reads, bounded execution guidance, focused-vs-full verification, and acquisition staging boundaries are represented in their existing canonical owners without duplicated policy text.
+- Managed non-conflicting TEMPORARY does not block a later job merely because files exist; unmanaged/conflicting temporary state still blocks safely.
 - Dirty-worktree preflight still blocks execution but reports current remote dispatch state rather than stale local tracking state.
 - Backup exists; focused tests pass; workspace hygiene passes or reports only explained pre-existing items; Rule Audit reports no unresolved conflict introduced by this task.
 - Push the completed governance checkpoint to main and publish terminal dispatch ACK.
