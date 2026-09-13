@@ -1,0 +1,73 @@
+{
+  "candidate_count": 16,
+  "discovery_family_evidence": {
+    "credit_liquidity": {
+      "access_class": "PUBLIC_FREE",
+      "availability_rule": "ALFRED initial release then next Taiwan session",
+      "evidence_id": "D56R-CL-01",
+      "reason": "existing PIT-certified baseline, not genuinely new information",
+      "replay_status": "EXISTING_P2_4_DUPLICATE",
+      "source_path": "DATA/SOURCE_MANIFEST.md#TW-G-JOB37-ALFRED-SLOOS-INITIAL-RELEASE-20260912",
+      "status": "NO_QUALIFYING_DISCOVERY_FOUND"
+    },
+    "global_transmission": {
+      "access_class": "PUBLIC_FREE",
+      "availability_rule": "existing source-specific rule",
+      "evidence_id": "D56R-GT-01",
+      "reason": "CBOE/Nasdaq/FRED/CBC references identify no distinct new observable",
+      "replay_status": "BASELINE_REUSE_ONLY",
+      "source_path": "DATA/SOURCE_MANIFEST.md#TW-G-HISTORICAL-DAILY-FOUNDATION-20260910",
+      "status": "NO_QUALIFYING_DISCOVERY_FOUND"
+    },
+    "macro_leading": {
+      "access_class": "PUBLIC_FREE",
+      "availability_rule": "existing ALFRED release rule",
+      "evidence_id": "D56R-ML-01",
+      "reason": "known SLOOS is existing P2.4; DGBAS family lacks a distinct dated candidate route",
+      "replay_status": "BASELINE_DUPLICATE_OR_UNSPECIFIED",
+      "source_path": "DATA/SOURCE_MANIFEST.md#TW-G-JOB37-ALFRED-SLOOS-INITIAL-RELEASE-20260912",
+      "status": "NO_QUALIFYING_DISCOVERY_FOUND"
+    },
+    "market_internals": {
+      "access_class": "PUBLIC_FREE",
+      "availability_rule": "historical availability unproven",
+      "evidence_id": "D56R-MI-01",
+      "reason": "one-day MI_INDEX and legacy OHLCV cannot certify a full historical panel",
+      "replay_status": "PIT_AMBER_SINGLE_DAY",
+      "source_path": "DATA/DATA_CATALOG.md#M50-MARKET-TWSE-20170103",
+      "status": "NO_QUALIFYING_DISCOVERY_FOUND"
+    },
+    "positioning_leverage": {
+      "access_class": "PUBLIC_FREE",
+      "availability_rule": "unusable until source provenance/replay closes",
+      "evidence_id": "D56R-PL-01",
+      "reason": "MI_MARGN hash diverged and historical access remains unproven",
+      "replay_status": "NON_REUSABLE_OR_INCOMPLETE",
+      "source_path": "DATA/DATA_CATALOG.md#TW-G-HISTORICAL-DAILY-FOUNDATION-20260910",
+      "status": "NO_QUALIFYING_DISCOVERY_FOUND"
+    },
+    "volatility_tail_risk": {
+      "access_class": "PUBLIC_FREE",
+      "availability_rule": "existing source-specific rule",
+      "evidence_id": "D56R-VT-01",
+      "reason": "CBOE/Nasdaq foundation references do not prove a distinct tail-risk candidate",
+      "replay_status": "BASELINE_REUSE_ONLY",
+      "source_path": "DATA/SOURCE_MANIFEST.md#TW-G-HISTORICAL-DAILY-FOUNDATION-20260910",
+      "status": "NO_QUALIFYING_DISCOVERY_FOUND"
+    }
+  },
+  "inventory_sha256": "c6202977b7b949ecb2acb36d149cd4270322793e26a245ea712e75aa91e9938d",
+  "label_access_before_freeze": false,
+  "new_discovery_count": 0,
+  "per_family_discovery_counts": {
+    "credit_liquidity": 0,
+    "global_transmission": 0,
+    "macro_leading": 0,
+    "market_internals": 0,
+    "positioning_leverage": 0,
+    "volatility_tail_risk": 0
+  },
+  "seed_count": 16,
+  "task_id": "JOB56R-G5-INFORMATION-DISCOVERY-REPAIR-20260913",
+  "uses_2026": false
+}

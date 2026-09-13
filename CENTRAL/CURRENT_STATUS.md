@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB56_G5_INFORMATION_FOUNDATION_COMPLETE`
+mainline_status: `JOB56R_G5_INFORMATION_DISCOVERY_REPAIR_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB56 is terminal: `G5_INFORMATION_FOUNDATION_INSUFFICIENT`. The frozen 16-concept information inventory had zero nonredundant PIT-certified deterministic features after C2 was rejected as a duplicate of existing P2.6, so no labels or G5 model work ran. Terminal status sync requires token `JOB56`. The next user gate is whether to separately authorize a free-only source route capable of yielding the fixed minimum eight nonredundant certified features across four families; no JOB57 tournament is authorized. The 2026 holdout remains sealed.
+JOB56R is terminal: `G5_INFORMATION_FOUNDATION_INSUFFICIENT`. It repaired JOB56's hard-coded discovery defect and completed bounded free-only pre-label discovery across six required phenomena; each has explicit `NO_QUALIFYING_DISCOVERY_FOUND` evidence, and no quota was filled mechanically. The 16 seed concepts plus zero qualifying discoveries still yield zero nonredundant certified deterministic features, so labels and G5 model work did not run. Terminal status sync requires token `JOB56R`. The next user gate is whether to separately authorize a broader free-only discovery/search scope capable of meeting the unchanged 8-feature / 4-family gate; no JOB57 tournament is authorized. The 2026 holdout remains sealed.
 
 ## Governance checkpoint
 
