@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB56C-G5-IMMEDIATE-FREE-SOURCE-CLOSURE-20260913
+status: READY
+task_id: JOB56D-G5-CLOSURE-AND-FALLBACK-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 3f15a0dbeaa7fbf5b70aa7341e2007870bb9c833
+input_hash_or_blob: eb27374ad3dc747af1732388626bc184bd7b6710
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 10a923aaa7ff2ded4fbcf5b17deb4e8d01f8e8a8
-dispatch_parent_commit: 8493e6ce6e0c04f9ed8cfae7be2d2338c0950786
+dispatch_base_commit: d6e86ecd422f4b3c1e2a413228df015046f7fc8d
+dispatch_parent_commit: a8528974d7609f34431230566dbb28d1eacd8dda
 mainline_job: JOB1
 uses_2026_outcomes: false
