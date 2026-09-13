@@ -1,0 +1,16 @@
+{
+  "task_id": "JOB54-G-INFORMATION-EXPANSION-20260913",
+  "independent_review": {
+    "candidate_budget": {"frozen_total": 16, "maximum_total": 16, "maximum_per_family": 4, "replacement_after_failure": false, "status": "PASS"},
+    "pit_source": {"pit_certified_materialized": 0, "maximum_materialized": 12, "status": "PASS_FAIL_CLOSED"},
+    "leakage": {"used_2026_rows": 0, "ex_post_feature_rows": 0, "training_only_probe_config_hash": "54f0fc8b3b3001d98a344948bcafe34381da5d6776b7a9d383d84b683b0736f7", "status": "PASS"},
+    "scope": {"g5_tournament_run": false, "engine_changed": false, "job2_started": false, "status": "PASS"}
+  },
+  "family_verdicts": [
+    {"family": "Credit_Liquidity", "source_pit": "NON_CERTIFIED", "semantic_status": "POTENTIALLY_NONREDUNDANT_BUT_UNRESOLVED", "incremental_status": "NOT_TESTED_NO_CERTIFIED_SERIES", "stability": "NOT_EVALUABLE", "verdict": "NEEDS_SOURCE_CLOSURE"},
+    {"family": "Positioning_Internals", "source_pit": "NON_CERTIFIED", "semantic_status": "MIXED_P4_REDUNDANT_OTHERS_UNRESOLVED", "incremental_status": "NOT_TESTED_NO_CERTIFIED_SERIES", "stability": "NOT_EVALUABLE", "verdict": "NEEDS_SOURCE_CLOSURE"},
+    {"family": "Global_Transmission", "source_pit": "NON_CERTIFIED", "semantic_status": "MIXED_G4_REDUNDANT_OTHERS_UNRESOLVED", "incremental_status": "NOT_TESTED_NO_CERTIFIED_SERIES", "stability": "NOT_EVALUABLE", "verdict": "NEEDS_SOURCE_CLOSURE"},
+    {"family": "Macro_Leading", "source_pit": "NON_CERTIFIED", "semantic_status": "MIXED_M1_REDUNDANT_OTHERS_UNRESOLVED", "incremental_status": "NOT_TESTED_NO_CERTIFIED_SERIES", "stability": "NOT_EVALUABLE", "verdict": "NEEDS_SOURCE_CLOSURE"}
+  ],
+  "terminal_recommendation": "G5_INFORMATION_EXPANSION_NEEDS_SOURCE_CLOSURE"
+}

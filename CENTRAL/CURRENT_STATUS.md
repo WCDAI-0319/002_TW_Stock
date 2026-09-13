@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB53_GOV_AGENT_REUSE_FIRST_COMPLETE`
+mainline_status: `JOB54_G_INFORMATION_EXPANSION_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,10 +36,11 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB53 is terminal: the detailed Reuse-First Agent Policy is owned only by `CENTRAL/WORKSPACE_POLICY.md`; AGENTS.md has only its pointer. It prefers same-lineage/domain resume, delta-only continuation, compact-baton replacement when resume is unavailable, and parallel waves only for independent work. Terminal status sync requires token `JOB53`. The next user gate is whether to authorize a distinct research direction with independent source/PIT closure; the 2026 holdout remains sealed, and no automatic Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
+JOB54 is terminal: information expansion returned `G5_INFORMATION_EXPANSION_NEEDS_SOURCE_CLOSURE`. The frozen 16-row four-family inventory yielded zero PIT-certified 2017--2025 series, so no lawful incremental probe or G5 tournament ran. Terminal status sync requires token `JOB54`. The next user gate is whether to authorize source/PIT closure for one or more frozen concepts; the 2026 holdout remains sealed, and no automatic G5, Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
 
 ## Governance checkpoint
 
+- JOB54 ran the information-first G expansion funnel without changing TW-G3/RED/G4: source/PIT closure failed closed for all nonredundant candidates, no failed candidate was replaced, and no 2026 outcome or G5 model work occurred. See `RESULTS/JOB54_G_INFORMATION_EXPANSION_20260913.md`.
 - JOB53 added the authoritative Reuse-First Agent Policy: useful same-domain agents are resumed with delta-only context, replacements use compact task-local batons when needed, and genuinely independent new agents are dispatched in one parallel wave. It creates no global registry, watcher, or daemon and does not weaken safety or verification requirements.
 - The executor token-efficiency maintenance task is complete: executor activity is observable through transient `RUNNING`/`PENDING`, managed superseded temporary state is non-blocking, remote dispatch metadata is observed before a hygiene STOP, and verbatim authority duplication has a focused compliance gate. It does not authorize research work.
 - The completed architecture refactor result and final audit are `RESULTS/GOV_ARCHITECTURE_REFACTOR_20260912.md` and `RESULTS/GOV_ARCHITECTURE_REFACTOR_RULE_AUDIT_20260912.md`.

@@ -1,0 +1,17 @@
+candidate_id,stage1_classification,source_tier,source_evidence,pit_status,coverage_2017_2025,available_at_rule,materialized,decision
+C1,NEW_INFORMATION_CANDIDATE,A,cbc_taibor.html,PIT_OR_SOURCE_BLOCKED,unproven,11:30 same-day fixing but dated full archive not established,False,FAIL_CLOSED_ARCHIVE
+C2,NEW_INFORMATION_CANDIDATE,A,CBC official route,PIT_OR_SOURCE_BLOCKED,unproven,dated monthly publication required,False,FAIL_CLOSED_RELEASE_ARCHIVE
+C3,NEW_INFORMATION_CANDIDATE,B,FRED_ALFRED_vintage_route,PIT_OR_SOURCE_BLOCKED,unproven,ALFRED vintage and next Taiwan session required,False,FAIL_CLOSED_VINTAGE
+C4,PIT_OR_SOURCE_BLOCKED,A,CBC official route,PIT_OR_SOURCE_BLOCKED,unproven,unproven,False,STAGE1_BLOCKED
+P1,PIT_OR_SOURCE_BLOCKED,A,TWSE historical service,PIT_OR_SOURCE_BLOCKED,unproven,unproven,False,NO_PURCHASE
+P2,PIT_OR_SOURCE_BLOCKED,A,TWSE historical service,PIT_OR_SOURCE_BLOCKED,unproven,unproven,False,NO_PURCHASE
+P3,PIT_OR_SOURCE_BLOCKED,A,taifex_institutional_oi.html,PIT_OR_SOURCE_BLOCKED,partial only,public history limited to three years; older history application required,False,FAIL_CLOSED_HISTORICAL_WINDOW
+P4,REDUNDANT_WITH_EXISTING_G,NA,ledger stress_breadth,DEPRECATED,not applicable,not applicable,False,SEMANTIC_REDUNDANCY
+G1,NEW_INFORMATION_CANDIDATE,A,cboe_vix_history.html,PIT_OR_SOURCE_BLOCKED,unproven,US close then next Taiwan decision but dated/vintage evidence not established,False,FAIL_CLOSED_VINTAGE
+G2,NEW_INFORMATION_CANDIDATE,A,CBOE SKEW public page,PIT_OR_SOURCE_BLOCKED,unproven,US close then next Taiwan decision; source-use and historical vintage evidence incomplete,False,FAIL_CLOSED_SOURCE_RIGHTS
+G3,PIT_OR_SOURCE_BLOCKED,A,CBC FX archive,PIT_OR_SOURCE_BLOCKED,complete raw years but semantic crosswalk unresolved,next Taiwan decision after 17:00 close,False,FAIL_CLOSED_SEMANTIC_DEDUP
+G4,REDUNDANT_WITH_EXISTING_G,NA,Nasdaq input named in historical foundation,DEPRECATED,not applicable,not applicable,False,SEMANTIC_REDUNDANCY
+M1,REDUNDANT_WITH_EXISTING_G,NA,DGBAS input named in historical foundation,DEPRECATED,not applicable,not applicable,False,SEMANTIC_REDUNDANCY
+M2,NEW_INFORMATION_CANDIDATE,B,CIER dated PDF archive,PIT_OR_SOURCE_BLOCKED,unproven,per-release timestamp/vintage required,False,FAIL_CLOSED_ARCHIVE
+M3,NEW_INFORMATION_CANDIDATE,A,MOF Customs trade route,PIT_OR_SOURCE_BLOCKED,unproven,dated official release/vintage required,False,FAIL_CLOSED_VINTAGE
+M4,PIT_OR_SOURCE_BLOCKED,A,NDC official route,PIT_OR_SOURCE_BLOCKED,unproven,dated release/vintage archive required,False,STAGE1_BLOCKED

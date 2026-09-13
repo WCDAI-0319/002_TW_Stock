@@ -1,0 +1,44 @@
+{
+  "task_id": "JOB54-G-INFORMATION-EXPANSION-20260913",
+  "holdout": "2026-01-01 onward rejected",
+  "baseline": {
+    "ledger": "DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv",
+    "ledger_sha256": "674c408e5f89dcfb2e2ba8eda9ab909e4336418035cbf5ab60206454a177614b",
+    "close_panel": "DATA/derived/tw_g_job48/taiex_close_2017_2025.csv",
+    "close_panel_sha256": "7be4c22b3d1608a689a44f37c26652777fd7ab7e4f31fde4eed4d8749dab278f",
+    "event_registry": "DATA/derived/tw_g_job48/red_event_registry_2017_2025.csv",
+    "event_registry_sha256": "ef93efda1e973848b816366e8bcf638a86b2bcd367a5586114461ce75457b866",
+    "engine_sha256": "b3e1bb07f88dee4481bb1cd05c44e7ad7f3d72f78db38d2948f60eeac41b16a4"
+  },
+  "labels": {
+    "dense_downside": [20, 60, 120],
+    "strict_prepeak_sessions": "1-20 before peak",
+    "extended_prepeak_sessions": "21-40 before peak",
+    "development_event": "E001",
+    "control_event": "E003",
+    "primary_events": ["E002", "E004", "E005"]
+  },
+  "folds": {"development": 2018, "control": 2021, "primary": [2020, 2022, 2024], "train_rule": "decision_date year < test year"},
+  "availability_rules": {
+    "daily": "available no earlier than the next trading-session decision after the documented observation close",
+    "weekly": "available no earlier than the next trading-session decision after documented release timestamp",
+    "monthly": "available no earlier than the next trading-session decision after documented publication timestamp; missing historical publication/vintage evidence fails closed",
+    "revision": "historical final/revised values cannot stand in for contemporaneous vintage without an auditable vintage or release evidence chain"
+  },
+  "frozen_probe": {
+    "baseline_features": "JOB52 permitted causal ledger interface only; legacy G3 outputs and ex-post labels excluded",
+    "model": "fixed ridge diagnostic, lambda=5, separate risk heads for negative forward_max_drawdown_20/60/120 and fixed logistic heads for strict/extended prepeak hazards",
+    "transform": "candidate sign and median/MAD scaling fit on training fold only; no per-family threshold or architecture search",
+    "warning": "equal-rank mean of strict/extended hazard heads; alert at its training-only 90th percentile",
+    "metrics": "identical eligible rows only: Spearman, equal-count-bin calibration MAE/monotonicity, event lead/hit, calm warning days/episodes, occupancy/whipsaw, fold hashes",
+    "comparisons": ["baseline", "baseline_plus_one_series", "baseline_plus_one_family_representation"]
+  },
+  "incremental_gate": {
+    "source_pit": "CERTIFIED under source acceptance policy before outcome testing",
+    "dense": "pooled incremental Spearman >= 0.02 on at least two of DD20/DD60/DD120, none below -0.01; calibration MAE improves >=2% on at least two horizons and worsens <=2% on every horizon",
+    "warning_burden": "calm warning days increase <=5/252 and episodes increase <=0.5/252 versus baseline",
+    "event": "valid strict 1-20 contribution on at least two of E002/E004/E005; 21-40 is supporting only and cannot substitute",
+    "robustness": "dense incremental contribution nonnegative in at least three complete outer folds for two horizons and after each leave-one-primary-event summary"
+  },
+  "budget": {"acquisition_total_max": 16, "acquisition_per_family_max": 4, "pit_materialized_max": 12, "replacement_after_failure": false}
+}
