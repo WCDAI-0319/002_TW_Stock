@@ -1,0 +1,41 @@
+{
+  "task_id": "JOB59R-G-C1-C5-FUSION-VALIDATION-20260914",
+  "stage": "FROZEN_BEFORE_SCORING",
+  "inherited_job58_contract_sha256": "fed8f06e7ca2a97ed2453baa86bebbf26f371c4b6e721568950e22e4e2c3c9d7",
+  "reused_event_registry_sha256": "ef93efda1e973848b816366e8bcf638a86b2bcd367a5586114461ce75457b866",
+  "reused_control_registry_sha256": "71d3a29e99f3d9163bb3064e62ec6d1992275a1e0e1cf7a1facddaa9cd2fd17f",
+  "engine_sha256": "b3e1bb07f88dee4481bb1cd05c44e7ad7f3d72f78db38d2948f60eeac41b16a4",
+  "fusion": {
+    "fusions": [
+      {
+        "candidate_id": "F1_C1_ENTRY_C5_EXIT",
+        "red_structural_confirmation": false,
+        "c5_hysteresis_after_red_only": true,
+        "confirmation_floor": 0.38
+      },
+      {
+        "candidate_id": "F2_C1_ENTRY_C5_EXIT_CONFIRM",
+        "red_structural_confirmation": true,
+        "c5_hysteresis_after_red_only": true,
+        "confirmation_floor": 0.38
+      },
+      {
+        "candidate_id": "F3_C1_FAST_WITH_C5_HYSTERESIS",
+        "red_structural_confirmation": false,
+        "c5_hysteresis_after_red_only": false,
+        "confirmation_floor": 0.38
+      }
+    ],
+    "entry": "C1_FAST_DAMAGE thresholds and one-step escalation unchanged",
+    "exit": "C5_RECOVERY_AWARE two-session hysteresis",
+    "F2_gate": "structural_stress >= 0.38 immediately before RED",
+    "parameters_selected_on_outcomes": false
+  },
+  "comparators": [
+    "TWG3",
+    "C1_FAST_DAMAGE",
+    "C5_RECOVERY_AWARE"
+  ],
+  "uses_2026": false,
+  "contract_sha256": "c55d2f46a86ec020363eecf88eac5a4968d3b14b37b53fe3a72636fc3ca1634d"
+}

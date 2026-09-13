@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB58R_G_CRASH_REGIME_CANDIDATE_TOURNAMENT_COMPLETE`
+mainline_status: `JOB59R_G_C1_C5_FUSION_VALIDATION_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB58R completed the separately authorized existing-foundation crash-regime tournament and returns `G_TOURNAMENT_READY_FOR_USER_SELECTION`. The exact frozen C1..C5 roster and immutable TW-G3 benchmark were evaluated on the same state-level event/control framework. C1 provides earliest full primary-event defence (3/3, median 7 sessions from peak) at 0.83% calm-Red burden; C5 provides 3/3 coverage with 0.42% calm-Red burden and shorter 4.3-day Red exit; TW-G3, C3 and C4 remain conservative non-dominated references. C2 is dominated by C5. All five challengers remain research-only: no canonical G is selected or promoted. The first remaining gate is explicit user selection among the documented trade-offs; absent that decision, the Job1 coordinator/mainline review of the existing `BLOCKED_EXTERNAL_UNRESOLVED` TWSE/TPEx MI_INDEX/T86 source condition remains next. It does not declare Job1 complete or authorize Job2. The 2026 holdout remains sealed.
+JOB59R completed the bounded C1 x C5 fusion validation and returns `G_FUSION_READY_FOR_USER_SELECTION`. F1/F2/F3 retain C1's 3/3 primary-event, 7-session median RED timing while reducing calm RED from C1's 0.83% to 0.69%; their 8.7-day RED exit is between C1's 12.0 and C5's 4.3 days. No fusion triggered RED on a frozen temporary-shock control. F2 is empirically identical to F1 on this sample. All are research-only and no canonical G is selected or promoted. The first remaining gate is explicit user selection; absent it, the prior Job1 source-condition review remains next. 2026 remains sealed.
 
 ## Governance checkpoint
 
