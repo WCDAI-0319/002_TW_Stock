@@ -1,66 +1,77 @@
-status: COMPLETE
-task_id: JOB56D-G5-CLOSURE-AND-FALLBACK-20260913
+status: READY
+task_id: JOB57R-G-EXISTING-FOUNDATION-VALIDATION-TUNING-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: d6e86ecd422f4b3c1e2a413228df015046f7fc8d
-dispatch_parent_commit: a8528974d7609f34431230566dbb28d1eacd8dda
+dispatch_base_commit: d9ebcd968791ac80ff8304b908e6b6114416e8f2
+dispatch_parent_commit: 0cbbe41c2201ed72082015cf6bc0209317e83ebe
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB56D
+terminal_status_sync_token: JOB57R
 
-use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
-- approved G5 clean-rebuild design already consumed
-- RESULTS/JOB54_G_INFORMATION_EXPANSION_20260913.md
-- RESULTS/JOB55_G5_SOURCE_PIT_CLOSURE_20260913.md
-- RESULTS/JOB56_G5_INFORMATION_FOUNDATION_20260913.md
-- RESULTS/JOB56R_G5_INFORMATION_DISCOVERY_REPAIR_20260913.md
-- RESULTS/JOB56B_G5_BROAD_FREE_DISCOVERY_20260913.md
-- RESULTS/JOB56C_G5_IMMEDIATE_FREE_SOURCE_CLOSURE_20260913.md
 - CENTRAL/CURRENT_STATUS.md
+- RESULTS/JOB48_TWG_RED_LINE_RECOVERY_AND_RESUME_20260913.md and its official 2017-2025 TAIEX close/event-label artifacts
+- RESULTS/JOB50_TWG_RED_PREPEAK_REEVALUATION_20260913.md
+- RESULTS/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_20260913.md
+- RESULTS/JOB52_STAGE0_G4_CONTRACT_20260913.json through RESULTS/JOB52_STAGE6_G4_TERMINAL_20260913.md
+- CODE/tw_g/g4_research.py
+- CODE/tw_g/g4_safety.py
+- DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/
+- TW-G3 canonical engine/state artifacts referenced by CURRENT_STATUS
+- RESULTS/JOB56D_G5_CLOSURE_AND_FALLBACK_20260913.md; G5 data-foundation branch stays closed
 - CENTRAL/WORKSPACE_POLICY.md
-- canonical TW-G3 engine/state artifacts already referenced by CURRENT_STATUS
 
 target:
-Formally close the current G5 clean-rebuild research branch under the user-approved immediate-free-only boundary, preserve TW-G3 as canonical, retire JOB57/JOB58 for this run, and return control to the remaining Run Two Job1 mainline gate. This is a closure/governance task only; do not perform new research, source acquisition, model work, or Job2 work.
+Validate whether the existing G information foundation has useful future-downside safety signal and tune exactly one constrained continuous-Safety challenger against immutable TW-G3. This is an existing-foundation research/tuning task only. Do not reopen G5 source discovery or acquire new data.
 
 delta:
-- Consolidate JOB54 -> JOB56C into one compact closure artifact that distinguishes data/foundation infeasibility from model failure.
-- Record the exact closure statement: G5_FOUNDATION_NOT_FEASIBLE_UNDER_IMMEDIATE_FREE_ONLY.
-- State explicitly that this does NOT mean the G5 modeling architecture was disproven; the model tournament never became admissible because the fixed information-foundation gate was never met.
-- Preserve TW-G3 as the canonical G engine/state baseline. Do not alter formulas, weights, thresholds, engine behavior, or existing source certifications.
-- Mark JOB57 and JOB58 CLOSED_NOT_STARTED_FOR_THIS_RUN. They require an explicit future reopen decision with a materially different admissible-data boundary; they are not pending automatic next steps.
-- Preserve all JOB54-JOB56C evidence and reopen conditions so future work can resume without repeating broad discovery.
-- Do not reopen application/manual-review sources; the user explicitly excluded those routes for this run.
-- Do not perform any new candidate discovery, source search, acquisition, PIT materialization, predictive label access, screening, SafetyScore fitting, calibration, tournament, promotion, or robustness work.
-- Update CENTRAL/CURRENT_STATUS.md so the first Next Gate returns to the remaining Job1 coordinator/mainline review. Do not declare Job1 complete unless existing canonical evidence independently supports it; do not start Job2.
-- If another non-G5 Job1 blocker remains, name it precisely from existing canonical status/evidence rather than creating new research work.
-- Keep 2026 completely sealed.
-- Produce a compact machine-readable closure summary in addition to the human-readable result so future agents can distinguish CLOSED, REOPENABLE_WITH_CHANGED_DATA_BOUNDARY, and CANONICAL_FALLBACK.
-- Run terminal rule audit, workspace hygiene, and Temporary Sweep. Verify CODE/tw_g/engine.py remains byte-identical to JOB56D start.
+- Preserve TW-G3 as the immutable benchmark and canonical baseline during this job. Do not alter its formulas, weights, thresholds, state behavior, source semantics, or engine.
+- Reuse only the frozen 2017-2025 information/features, causal timing rules, labels, and research artifacts already available to JOB52/TW-G3 at dispatch start. No new source, candidate family, feature acquisition, or 2026 data is allowed.
+- Keep the G5 closure intact: the 8-feature/4-family G5 foundation gate is not the gate for this task because this task does not claim a G5 clean rebuild. It asks only whether the existing admissible/research foundation can produce a better G signal than TW-G3.
+- First reproduce/freeze the JOB52 benchmark results and exact feature/provenance boundary. Preserve source-integrity flags; do not silently upgrade PIT_AMBER inputs to certified status.
+- Evaluate TW-G3 and the frozen JOB52 candidates on one common chronological framework before tuning. Report pre-peak warning, calm-period warning burden, DD20/DD60/DD120 downside association, recovery/re-entry lag, event/year concentration, and leave-one-event-out stability.
+- Tune exactly ONE challenger, initialized from the strongest JOB52 warning candidate (B1 or the exact equivalent identified in JOB52 evidence). The architecture family must be frozen before new tuning outcomes are inspected.
+- Allowed tuning dimensions are bounded to existing-model parameters only: regularization/feature shrinkage within the frozen feature set, horizon-loss weighting around the already approved 20D > 60D > 120D priority, bounded calibration, temporal smoothing/persistence/hysteresis, and warning thresholds derived from training folds. No feature search, no new transformations beyond JOB52-approved transforms, no architecture tournament, and no post-event hand tuning.
+- Preserve the approved Safety interpretation: continuous 0-100, higher safer; 20D carries highest horizon weight, then 60D, then 120D; future max drawdown is primary and 10/15/20% tail discrimination is auxiliary. Misses and false alarms are treated symmetrically in the balanced evaluation.
+- Use nested/expanding chronological OOS so tuning choices are made on training/validation history only. Historical OOS results must not be rewritten by final full-period calibration.
+- Hard evaluation dimensions: (1) primary pre-peak warning coverage for major/severe episodes, (2) calm-period false-warning burden, (3) monotonic/rank association with future DD20/DD60/DD120, (4) recovery and meaningful re-entry lag, (5) cross-event/year stability, (6) LOEO robustness.
+- Explicitly compare against the known JOB52 B1 weakness: warning coverage alone is insufficient if calm-warning burden remains high or future-downside association remains near zero.
+- Do not use downstream PnL, allocation, sizing, NAV, Profit_Sum, or strategy returns to choose/tune G. Selection is G-signal-only.
+- Produce exactly one tuned challenger artifact and one comparison table versus TW-G3 and frozen JOB52 baselines. No second challenger may be introduced after seeing results.
+- Terminal recommendation is exactly one of:
+  G_EXISTING_FOUNDATION_CHALLENGER_READY_FOR_ROBUSTNESS
+  TWG3_REMAINS_BEST_AVAILABLE
+- `G_EXISTING_FOUNDATION_CHALLENGER_READY_FOR_ROBUSTNESS` means research candidate only, not canonical promotion. If any winning result depends on PIT_AMBER or otherwise non-canonical source inputs, record that dependency explicitly and keep it research-only pending a later robustness/provenance decision.
+- If the challenger does not show a balanced improvement across warning quality, downside association, recovery behavior, and robustness, return TWG3_REMAINS_BEST_AVAILABLE; do not lower floors post hoc.
+- Do not execute the former G5 JOB57/JOB58 plan. JOB57R is a separate bounded existing-foundation study authorized by the user after JOB56D closure.
+- Follow JOB53 Reuse-First policy. Use at most two independent analysis lanes plus one coordinator and avoid duplicate broad repo reads.
+- Run focused tests/checks plus terminal rule audit, workspace hygiene, and Temporary Sweep. Verify CODE/tw_g/engine.py remains byte-identical to JOB57R start.
 
 boundaries:
-- Governance/closure only.
-- No new source access, application, email/contact, paid data, credentials, or user-supplied files.
-- No new data acquisition or derived panels.
-- No predictive labels, G5 model fitting, JOB57/JOB58 execution, or G promotion.
-- No Job2, allocation, sizing, NAV, PnL, Profit_Sum, optimization, release, or strategy tuning.
-- No 2026 observations/outcomes.
-- No unrelated cleanup or refactor.
+- 2026 remains completely sealed.
+- No source search/acquisition, no application/manual-review routes, no paid data, no user-supplied new data.
+- No new feature family or architecture tournament.
+- No canonical G promotion in this job.
+- No Job2, allocation, sizing, NAV, PnL, Profit_Sum, release, portfolio optimization, or strategy-parameter tuning.
+- Do not modify canonical TW-G3 formulas/weights/thresholds/state behavior or CODE/tw_g/engine.py.
+- No unrelated cleanup or governance refactor.
 
 acceptance:
-- Create RESULTS/JOB56D_G5_CLOSURE_AND_FALLBACK_20260913.md with the evidence chain JOB54 -> JOB56C and exact closure rationale.
-- Create RESULTS/JOB56D_G5_CLOSURE_SUMMARY_20260913.json recording at minimum: closure_state, canonical_fallback, job57_state, job58_state, reopen_condition, uses_2026=false, and evidence references.
-- Closure state is exactly G5_FOUNDATION_NOT_FEASIBLE_UNDER_IMMEDIATE_FREE_ONLY.
-- Canonical fallback is TW-G3; no engine/model/source-semantic mutation occurs.
-- JOB57 and JOB58 are recorded CLOSED_NOT_STARTED_FOR_THIS_RUN, not FAILED.
-- CURRENT_STATUS first Next Gate points back to the remaining Job1 mainline/coordinator gate and does not authorize Job2.
-- Existing JOB54-JOB56C artifacts remain intact and discoverable; no redundant restatement of large evidence tables.
-- Rule audit, workspace hygiene, and Temporary Sweep pass or precise blockers are recorded.
-- CODE/tw_g/engine.py remains byte-identical to JOB56D start.
+- JOB52/TW-G3 baseline metrics are reproduced under a common chronological evaluation contract before challenger tuning conclusions.
+- One and only one challenger architecture/family is frozen before tuning outcome inspection; tuning search is bounded and recorded.
+- 2017-2025 only; no 2026 observation, label, or outcome is read.
+- No new feature/source is introduced; feature provenance and PIT status remain explicit.
+- Comparison includes pre-peak warnings, calm false-warning burden, DD20/DD60/DD120 association, recovery/re-entry lag, concentration, chronological OOS, and LOEO robustness.
+- No downstream portfolio-performance metric participates in tuning or selection.
+- Terminal recommendation is exactly G_EXISTING_FOUNDATION_CHALLENGER_READY_FOR_ROBUSTNESS or TWG3_REMAINS_BEST_AVAILABLE.
+- If challenger wins, it is stored as a research candidate with complete parameter/config/hash/provenance evidence and is NOT promoted canonical in this job.
+- If TW-G3 wins, no further automatic G tuning is authorized.
+- CENTRAL/CURRENT_STATUS.md synchronizes to JOB57R terminal truth and first Next Gate before terminal ACK.
+- Relevant tests/checks and terminal audits pass or exact blockers are recorded; engine remains byte-identical.
 - Push only the terminal main checkpoint, then publish matching gpt-dispatch terminal ACK.
 
-completion: JOB56D_G5_CLOSURE_AND_FALLBACK_COMPLETE | JOB56D_G5_CLOSURE_AND_FALLBACK_BLOCKED | JOB56D_G5_CLOSURE_AND_FALLBACK_FAILED
+completion: JOB57R_G_EXISTING_FOUNDATION_VALIDATION_TUNING_COMPLETE | JOB57R_G_EXISTING_FOUNDATION_VALIDATION_TUNING_BLOCKED | JOB57R_G_EXISTING_FOUNDATION_VALIDATION_TUNING_FAILED
