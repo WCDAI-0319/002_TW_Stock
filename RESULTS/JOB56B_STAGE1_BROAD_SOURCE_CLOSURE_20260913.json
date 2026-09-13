@@ -1,0 +1,11 @@
+{
+  "task_id": "JOB56B-G5-BROAD-FREE-DISCOVERY-20260913",
+  "stage0_path": "RESULTS/JOB56B_STAGE0_BROAD_DISCOVERY_FREEZE_20260913.json",
+  "external_discovery_executed": true,
+  "source_gate": "FAIL_CLOSED",
+  "family_counts": {"credit_liquidity": 4, "positioning_leverage": 4, "market_internals": 4, "global_transmission": 4, "macro_leading": 4, "volatility_tail_risk": 4},
+  "certified_count": 0,
+  "reason": "Every frozen slot has a public route record, but none has a preserved 2017-2025 original-byte hash, dated release/vintage chain, causal available_at mapping, and deterministic replay in this task.",
+  "known_access_or_semantic_blockers": ["TAIFEX older OI history requires application", "Cboe SKEW source-rights/vintage route unresolved", "NFCI/USD-TWD/VIX/Nasdaq and several Taiwan routes overlap existing controls", "TWSE historical availability/replay remains unproven"],
+  "uses_2026": false
+}
