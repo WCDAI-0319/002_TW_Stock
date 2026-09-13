@@ -1,70 +1,62 @@
-status: BLOCKED
-task_id: JOB47-TWG-RED-LINE-PREDICTIVE-TUNING-20260913
+status: READY
+task_id: JOB48-TWG-TAIEX-CLOSE-RECOVERY-AND-RED-RESUME-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 4cd3ed7c13b9c59fb507c2141dba35b45ab25186
-dispatch_parent_commit: e3664a651f71f00157a21cb7e11860df9bb903a5
+dispatch_base_commit: 4c5d901e420c15119cd2de988acf030b938cb9bb
+dispatch_parent_commit: 81e4245d381bcae572613b30b4afe0897093e3d3
 mainline_job: JOB1
 uses_2026_outcomes: false
 
-use_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 required_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
-- DATA/Download/JOB47_TWG_PREDICTIVE_EARLY_RISK_DESIGN_20260913.md on gpt-dispatch (user-approved design)
-- DATA/Download/JOB47_TWG_RED_LINE_IMPLEMENTATION_PLAN_20260913.md on gpt-dispatch (implementation plan)
-- MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
-- MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md
+- RESULTS/JOB47_TWG_RED_LINE_PREDICTIVE_TUNING_20260913.md
+- DATA/Download/JOB48_TAIIEX_CLOSE_RECOVERY_AND_JOB47_RESUME_CONTRACT_20260913.md on gpt-dispatch
+- DATA/Download/JOB47_TWG_PREDICTIVE_EARLY_RISK_DESIGN_20260913.md on gpt-dispatch
+- DATA/Download/JOB47_TWG_RED_LINE_IMPLEMENTATION_PLAN_20260913.md on gpt-dispatch
 - MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md
+- MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md
+- MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
 - MODEL/MODULE_CONTRACTS.md
-- RESULTS/JOB45_TWG3_FREE_ONLY_SEMANTIC_EQUIVALENT_RECOVERY_20260913.md
-- RESULTS/JOB45_TWG3_69_SLOT_INTERVAL_MATRIX_20260913.json
 - CENTRAL/CURRENT_STATUS.md
 - CENTRAL/WORKSPACE_POLICY.md
 
 target:
-Execute the approved JOB47 RED-first predictive tuning study. Preserve the original four-state semantics and TW-G3 as immutable champion; tune and validate only the RED boundary as a severe/systemic full-exit line using PIT-safe 2017-2025 Taiwan-market future outcomes as supervised labels. Complete the objective event registry, chronological walk-forward validation, champion evaluation, Challenger A/B/C, ablation/event-exclusion robustness, and final champion-vs-challenger recommendation in this single job.
+Clear JOB47's explicit blockers, recover/certify a canonical free 2017-2025 TAIEX close panel, then immediately resume and complete the approved RED-first predictive study. Challenger A and B are formal winner-eligible; Challenger C is sensitivity-only and must not block A/B or canonical recommendation.
 
 delta:
-- Ingest the approved JOB47 design and implementation plan exactly; do not reopen design choices unless execution exposes a genuine contradiction/blocker.
-- Freeze an objective non-overlapping 2017-2025 Taiwan broad-market drawdown registry before tuning. Severity bands: 10-15% correction diagnostic, 15-20% major drawdown, >=20% severe crash. These are outcome labels, not RED trigger definitions.
-- Keep `CODE/tw_g/engine.py` behavior immutable as the TW-G3 champion. Candidate logic must live in isolated JOB47 research modules/configs until a later user-approved promotion.
-- Build 5/20/60-trading-day future-risk labels; primary supervised target is imminent 15%+ major drawdown risk at the 20-day horizon. 20%+ severe crash is a required separate challenge metric.
-- Primary model selection must be chronological expanding walk-forward with test years 2020-2025 and train dates strictly earlier than each test year. 2017-2019 are descriptive/warm-up history. Event-exclusion checks are secondary robustness and must be labeled non-chronological when they use later history.
-- Challenger A: bounded coordinate/block tuning of existing RED-route thresholds/persistence under the frozen search space in the implementation plan. Preserve Green/Yellow/Orange semantics except reading incumbent Orange as Pressure-RED prerequisite.
-- Challenger B: deterministic L2-regularized pool-level supervised RED risk model using only PIT-safe pool/state/coverage/Pressure/velocity/acceleration/route/missingness features.
-- Challenger C: deterministic L2-regularized sensor-level supervised RED risk model using only currently PIT-certified/materialized sensor values and explicit missingness/availability indicators.
-- Standardization, imputation and threshold selection are fit on training folds only. Missing numeric values may become zero only after train-only standardization and paired missingness indicators; no future-derived fill.
-- Evaluate every candidate on RED timing/protection, 15%+/20%+ recall, misses, false RED count/days, 10-15% corrections escalated to RED, false-RED missed upside, persistence/whipsaw, 5/20/60-day RED-vs-non-RED separation, calibration/discrimination where applicable.
-- Run route/pool/sensor-family ablation and event-exclusion robustness. Identify dependence on one fragile source family or one historical event.
-- Apply the plan's explicit `CLEAR_ROBUST_WIN` gate. If mixed, return `TRADEOFF_NOT_CLEAR_WINNER`; if no material improvement, return `NO_CLEAR_WINNER`.
-- Use three independent domains plus coordinator where supported: A event/labels/splits/leakage; B Challenger A+B; C Challenger C/ablation/false-RED; coordinator owns definitions, anti-leakage, frozen finalists and terminal recommendation.
-- Continue through all currently executable JOB47 work; do not stop after event-registry creation, one challenger, or a provisional intermediate result.
-- Produce one concise primary human result plus compact machine-readable comparison/timing/ablation artifacts and deterministic replay hashes.
-- Update `CENTRAL/CURRENT_STATUS.md` only at terminal to record the JOB47 recommendation and next user gate; do not canonically replace RED.
+- Ingest `DATA/Download/JOB48_TAIIEX_CLOSE_RECOVERY_AND_JOB47_RESUME_CONTRACT_20260913.md` as the task-specific user-approved delta.
+- Recover a canonical TAIEX daily close panel for 2017-2025 with observation_date, positive close, available_at, provider/source identity, reference/path/URL, source tier, acquisition/as-of time, schema/units, revision/vintage treatment, and raw/extract hashes.
+- Follow `OFFICIAL_PREFERRED + VERIFIED_NON_OFFICIAL_FALLBACK`. Attempt free public/authorized Tier A routes first; if unavailable/incomplete, exhaust targeted Tier B/C routes allowed by policy. Tier C requires two independent evidence chains. Tier D remains diagnostic only.
+- Target only the TAIEX close/label dependency; do not restart broad 69-sensor discovery.
+- Validate unique monotonic dates, coverage through 2025-12-31, no 2026 rows, anchor agreement across early/mid/late and stress periods, deterministic normalization/hash, and conservative available-at semantics.
+- If close certification succeeds, continue without another stop: freeze the objective event registry and 5/20/60-day labels, run chronological 2020-2025 walk-forward, evaluate TW-G3 champion, tune Challenger A, train/evaluate Challenger B, run ablation/event-exclusion/false-RED/opportunity-cost analysis, and produce the terminal RED recommendation.
+- A and B may use canonical TW-G3 decision-time ledger/state fields under existing PIT/available-at rules. They may not reach into uncertified raw sensor values merely to improve fit.
+- Resolve Challenger C policy as follows: C is sensitivity-only. Run C5_STRICT from the five fully PIT_CERTIFIED slots and, where practical, C34_PROVISIONAL from all 34 observed/materialized slots with the 29 PIT_AMBER_EXPLICIT_GAP slots explicitly flagged. Neither C variant is winner-eligible; C34 must always be labeled PROVISIONAL_SENSITIVITY_ONLY.
+- Preserve Green/Yellow/Orange/Recovery incumbent semantics; tune only RED. Preserve TW-G3 and `CODE/tw_g/engine.py` as immutable champion.
+- Use the existing JOB47 `CLEAR_ROBUST_WIN` / `TRADEOFF_NOT_CLEAR_WINNER` / `NO_CLEAR_WINNER` terminal decision logic, but winner eligibility is A/B only.
+- Continue all free authorized work in this one task. A failed source family or C sensitivity limitation must not stop A/B while another actionable path remains.
+- If terminal status updates `CENTRAL/CURRENT_STATUS.md`, use Backup Skill before that governance-file mutation; ordinary research/model/data/code work does not broaden the backup trigger.
+- Temporary Sweep/workspace hygiene before terminal checkpoint.
 
 boundaries:
-- Total spend NT$0. No purchase, subscription, paid trial, checkout, or paid-only data.
+- Total spend NT$0; no purchase, subscription, quote-dependent paid route, paid trial, checkout, or paid-only data.
 - Public/authorized access only; no anti-bot/anti-DDoS bypass or unauthorized credentials.
-- 2026 remains completely sealed. Reject any input row dated 2026-01-01 or later.
-- No Monster50/Rapid20 trade outcomes, PnL, hit rate, MFE/MAE, allocation, sizing, NAV, compounding, or Job2 results as G features or labels.
-- No canonical MODEL/G promotion, release, or replacement in JOB47 even if a challenger wins. A winner is recommendation-only pending explicit user approval.
-- Do not separately tune Yellow, Orange, Recovery, allocation, sizing, Crash Permission, or portfolio behavior.
-- Do not fabricate the 35 unavailable/fail-closed slots or use near proxies to improve predictive fit.
-- New source recovery is incidental only and must pass existing semantic/source/PIT certification before use; do not turn JOB47 back into a broad source-search job.
-- Ordinary research/CODE/DATA changes do not trigger governance backup. If governance/authority structure is changed, follow Backup Skill before mutation.
-- Temporary Sweep before terminal checkpoint; do not delete/move research evidence without separate cleanup approval.
+- 2026 remains sealed; reject any row >= 2026-01-01 for labels/features/model selection.
+- No Monster50/Rapid20 PnL, alpha, hit rate, MFE/MAE, allocation, sizing, NAV, compounding, Job2, or portfolio outcomes in G tuning.
+- No canonical RED/G promotion or release in this task; terminal winner is recommendation-only.
+- Do not tune Yellow, Orange, Recovery, allocation, sizing, Crash Permission, or portfolio behavior.
+- Do not relabel PIT_AMBER sensor slots as PIT_CERTIFIED.
+- Do not let Challenger C block A/B completion.
 
 acceptance:
-- Objective event registry is frozen before tuning and contains every mechanically detected 10%+ episode with 15%+/20%+ severity labels.
-- Walk-forward splits are reproducible, chronological, and prove 2026 exclusion.
-- TW-G3 champion RED performance is evaluated without intentional `CODE/tw_g/engine.py` drift.
-- Challenger A, B and C all reach frozen finalist or evidence-backed BLOCKED state; no candidate is silently skipped.
-- Every finalist has untouched chronological test-year results plus full-period diagnostic replay and deterministic hashes.
-- Per-event table reports peak-to-RED trading days, drawdown at first RED, drawdown already suffered, remaining drawdown, persistence and misses.
-- False-RED/opportunity-cost, 10-15% correction discrimination, 15%+/20%+ recall, 5/20/60-day separation, ablation and event-exclusion evidence are published.
-- Final result is exactly one of CLEAR_ROBUST_WIN, TRADEOFF_NOT_CLEAR_WINNER, or NO_CLEAR_WINNER with champion-vs-challenger evidence.
-- No 2026 outcome is accessed; no alpha/PnL leakage; no canonical RED promotion; no Job2 work.
-- Focused tests and full relevant TW-G tests pass, workspace hygiene is reported, and terminal checkpoint is pushed to main with matching dispatch ACK.
+- Canonical TAIEX close panel is either CERTIFIED with full provenance/hash/schema/available_at evidence or exhaustively BLOCKED with precise free-route reopen conditions.
+- If close panel is CERTIFIED, the objective 2017-2025 event registry and 5/20/60-day labels are materialized and deterministic.
+- A and B receive full chronological walk-forward and final diagnostic replay, with per-event RED timing/protection, 15%+/20%+ recall, false RED/opportunity cost, 10-15% correction discrimination, risk separation, ablation, event-exclusion and sensitivity evidence.
+- C5/C34 are reported as sensitivity only and cannot alter the A/B winner decision.
+- TW-G3 champion code shows zero intentional drift; 2026 and strategy-PnL leakage checks pass.
+- Terminal result is one of CLEAR_ROBUST_WIN, TRADEOFF_NOT_CLEAR_WINNER, NO_CLEAR_WINNER if A/B complete; otherwise evidence-backed BLOCKED/FAILED with exact reason.
+- Push terminal checkpoint to main and publish matching terminal dispatch ACK.
 
-completion: JOB47_TWG_RED_LINE_PREDICTIVE_TUNING_COMPLETE | JOB47_TWG_RED_LINE_PREDICTIVE_TUNING_BLOCKED | JOB47_TWG_RED_LINE_PREDICTIVE_TUNING_FAILED
+completion: JOB48_TWG_TAIEX_CLOSE_RECOVERY_AND_RED_RESUME_COMPLETE | JOB48_TWG_TAIEX_CLOSE_RECOVERY_AND_RED_RESUME_BLOCKED | JOB48_TWG_TAIEX_CLOSE_RECOVERY_AND_RED_RESUME_FAILED
