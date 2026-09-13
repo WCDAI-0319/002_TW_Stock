@@ -19,6 +19,8 @@ Use the minimal read order in `README.md`. Keep recovery task-scoped.
 
 Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 
+Agent delegation, reuse, compact-baton fallback, and parallel-dispatch rules are owned solely by `CENTRAL/WORKSPACE_POLICY.md` under **Agent Reuse And Parallel Dispatch**.
+
 ## Local Tooling
 
 `do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `tools/.runtime/codex/` only as generated local runtime-copy state.

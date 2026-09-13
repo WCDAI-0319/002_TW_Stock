@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_COMPLETE`
+mainline_status: `JOB53_GOV_AGENT_REUSE_FIRST_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,9 +36,10 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB52 is terminal: G4 research returned `G4_RESEARCH_NO_ROBUST_IMPROVEMENT`; its continuous 0--100 candidate score is not promoted and TW-G3 RED remains immutable. Terminal status sync requires token `JOB52`. The next user gate is whether to authorize a distinct research direction with independent source/PIT closure; the 2026 holdout remains sealed, and no automatic Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
+JOB53 is terminal: the detailed Reuse-First Agent Policy is owned only by `CENTRAL/WORKSPACE_POLICY.md`; AGENTS.md has only its pointer. It prefers same-lineage/domain resume, delta-only continuation, compact-baton replacement when resume is unavailable, and parallel waves only for independent work. Terminal status sync requires token `JOB53`. The next user gate is whether to authorize a distinct research direction with independent source/PIT closure; the 2026 holdout remains sealed, and no automatic Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
 
 ## Governance checkpoint
 
+- JOB53 added the authoritative Reuse-First Agent Policy: useful same-domain agents are resumed with delta-only context, replacements use compact task-local batons when needed, and genuinely independent new agents are dispatched in one parallel wave. It creates no global registry, watcher, or daemon and does not weaken safety or verification requirements.
 - The executor token-efficiency maintenance task is complete: executor activity is observable through transient `RUNNING`/`PENDING`, managed superseded temporary state is non-blocking, remote dispatch metadata is observed before a hygiene STOP, and verbatim authority duplication has a focused compliance gate. It does not authorize research work.
 - The completed architecture refactor result and final audit are `RESULTS/GOV_ARCHITECTURE_REFACTOR_20260912.md` and `RESULTS/GOV_ARCHITECTURE_REFACTOR_RULE_AUDIT_20260912.md`.

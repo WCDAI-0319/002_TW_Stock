@@ -67,6 +67,16 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 
 Runtime copies under `tools/.runtime/codex/` are generated local artifacts and must not be Git-tracked; this path does not imply a watcher service.
 
+## Agent Reuse And Parallel Dispatch
+
+This section is the sole detailed owner of Reuse-First Agent Policy. The coordinator owns decomposition, shared definitions, integration, conflict detection, and the reuse-versus-new-agent decision; workers do not broaden scope or spawn cascades without a task need.
+
+- When the runtime can resume an existing child agent or thread, and new work remains in the same task lineage and problem domain, resume that handle before spawning a replacement. Continuation instructions are delta-only: goal, method, new constraints/delta, and exact artifact/state pointers. Do not resend broad task history unless the prior context is demonstrably insufficient.
+- When resumption is unavailable, failed, untrustworthy, or intentionally reset, create a replacement from the smallest task-local compact baton or state manifest that permits recovery. Do not require a persistent global agent registry, watcher, daemon, or background service; manage any compact baton under the existing temporary-artifact rules and supersede or remove it when no longer needed.
+- Create a new agent only for a genuinely independent problem domain, independent review/validation, an intentional context reset, or a failed/unavailable prior agent. A stage, fold, candidate, or small substep change alone does not justify a new agent in the same domain. Related or shared-state work remains with one owner or runs sequentially.
+- If two or more new independent agents can work without shared-state or sequential dependency, dispatch them as one parallel wave. Agent count is not the target metric: optimize repeated-context ratio through useful reuse, focused scopes, and the minimum self-contained context for each new domain.
+- Reuse-first reduces repeated initialization and context transfer, but never relaxes PIT, safety, verification, or genuinely independent-review requirements. Parallel dispatch remains appropriate only for independent non-overlapping scopes.
+
 ## Run One Boundaries
 
 Run One repository:
