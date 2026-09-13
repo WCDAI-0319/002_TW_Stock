@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB55_G5_SOURCE_PIT_CLOSURE_COMPLETE`
+mainline_status: `JOB56_G5_INFORMATION_FOUNDATION_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB55 is terminal: `G5_SOURCE_CLOSURE_NEEDS_USER_DECISION`. The exact 16-row frozen inventory has zero certified 2017--2025 deterministic replays; P1, P2, P3, and G2 retain only authorization-dependent routes, while the other 12 are hard-blocked. Terminal status sync requires token `JOB55`. The next user gate is whether to authorize a compliant source-rights/access route for one or more of P1, P2, P3, or G2; any G5 tournament remains separately gated even if a later series is certified. The 2026 holdout remains sealed, and no automatic G5, Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
+JOB56 is terminal: `G5_INFORMATION_FOUNDATION_INSUFFICIENT`. The frozen 16-concept information inventory had zero nonredundant PIT-certified deterministic features after C2 was rejected as a duplicate of existing P2.6, so no labels or G5 model work ran. Terminal status sync requires token `JOB56`. The next user gate is whether to separately authorize a free-only source route capable of yielding the fixed minimum eight nonredundant certified features across four families; no JOB57 tournament is authorized. The 2026 holdout remains sealed.
 
 ## Governance checkpoint
 
