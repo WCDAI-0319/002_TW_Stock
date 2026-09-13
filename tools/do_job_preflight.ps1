@@ -65,7 +65,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
     try {
         $statePath = Join-Path $work $StatePath
         $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' })
-        $updated = @("status: RUNNING") + $lines + @("executor_status: RUNNING", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
+        $updated = @("status: RUNNING") + $lines + @("executor_status: ACTIVE", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
         [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
         git -C $work add $StatePath
         git -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
