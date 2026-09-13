@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB58R-G-CRASH-REGIME-CANDIDATE-TOURNAMENT-20260913
+status: READY
+task_id: JOB59R-G-C1-C5-FUSION-VALIDATION-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: e777243abc4033441457185b0ba2a34689db134f
+input_hash_or_blob: 03e26a91d7664b8dc00a00795fc014567bfc100c
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: dd04628ce2247e272a126daca628178f3d48b38e
-dispatch_parent_commit: eb7a14081bf24a8c128e0910021d18b5a61577a2
+dispatch_base_commit: 3146c583919e7206cf165e2bdcc886fda8f592a1
+dispatch_parent_commit: 71d531320cc9f20175e4eddd210503300d56d488
 mainline_job: JOB1
 uses_2026_outcomes: false
