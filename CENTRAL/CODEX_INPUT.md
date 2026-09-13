@@ -1,59 +1,69 @@
-status: COMPLETE
-task_id: JOB50-TWG-RED-PREPEAK-REEVALUATION-20260913
+status: READY
+task_id: JOB51-GOV-EXECUTOR-PREPEAK-RESEARCH-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c06d30ea67ed133f8c29a26e5c6341c9c457538c
-dispatch_parent_commit: 39e4f79d1e08a29f414bc89aba558a5ac48a1944
+dispatch_base_commit: f701bd9cee581d75a4e302ef833e2dabe04a4a7a
+dispatch_parent_commit: 9a502692c708d1a183f42a982d546e57e464d091
 mainline_job: JOB1
 uses_2026_outcomes: false
+terminal_status_sync_required: true
+terminal_status_sync_token: JOB51
 
-use_skills: SKILLS/research/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/research/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
-- DATA/Download/JOB50_TWG_RED_PREPEAK_REEVALUATION_CONTRACT_20260913.md on gpt-dispatch
-- DATA/Download/JOB50_TWG_RED_PREPEAK_REEVALUATION_PLAN_20260913.md on gpt-dispatch
-- RESULTS/JOB48_TWG_RED_LINE_RECOVERY_AND_RESUME_20260913.md
-- RESULTS/JOB48_TWG_RED_LINE_COMPARISON_20260913.json
+- DATA/Download/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_DESIGN_20260913.md on gpt-dispatch
+- DATA/Download/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_PLAN_20260913.md on gpt-dispatch
+- RESULTS/JOB50_TWG_RED_PREPEAK_REEVALUATION_20260913.md
+- RESULTS/JOB50_TWG_RED_PREPEAK_SUMMARY_20260913.json
+- RESULTS/JOB50_TWG_RED_PREPEAK_EVENT_MATRIX_20260913.csv
 - RESULTS/JOB48_TWG_RED_TIMING_20260913.csv
 - DATA/derived/tw_g_job48/red_event_registry_2017_2025.csv
 - CENTRAL/CURRENT_STATUS.md
+- CENTRAL/WORKSPACE_POLICY.md
+- tools/do_job_preflight.ps1
+- tools/set_executor_status.ps1
+- tools/finalize_dispatch.ps1
 
 target:
-Re-evaluate the frozen JOB48 Champion, Challenger A, and Challenger B RED outputs using the user-approved pre-peak event-level objective. RED success means warning before the ex-post market peak of a later >=15% / >=20% crash episode, not merely predicting a large drawdown inside a fixed 20-day future window. This job is evaluation-only.
+In one bounded job, close the known terminal-governance and executor-activity defects, then continue TW-G RED research with a pre-peak hypothesis tournament. Preserve TW-G3 as immutable champion and return only a recommendation for a later user decision.
 
 delta:
-- Execute the approved JOB50 contract and plan exactly.
-- Keep all JOB48 Champion/A/B daily signal series frozen. Do not tune, retrain, refit, search thresholds, or change features.
-- Use the ex-post event peak only as an evaluation anchor. It must never enter any model feature or decision-time input.
-- Primary pre-peak success window is strictly 1-20 trading days before an eligible major/severe event peak. Also report 21-40-day extended warning and >40-day very-early precursor separately.
-- Peak-day/post-peak RED is not a pre-peak hit; classify it separately as late/protective behavior.
-- Primary OOS scoring uses eligible major/severe peaks in JOB48 chronological test years 2020-2025. The 2018 major event is descriptive/warm-up only. The 2021 10-15% correction is diagnostic only.
-- Classify contiguous RED episodes into PREPEAK_PRIMARY, PREPEAK_EXTENDED, VERY_EARLY_PRECURSOR, POSTPEAK_PROTECTIVE, CORRECTION_ESCALATION, or UNATTACHED_FALSE. Do not mechanically count all non-primary RED days as false.
-- For each model report per-event first/closest RED lead, pre-peak hit recall, extended recall, index distance from future peak, remaining avoidable peak-to-trough drawdown, post-peak-only misses, unattached false episodes/days, correction escalation, persistence and whipsaw.
-- Re-evaluate Champion/A/B only; C remains sensitivity-only and does not need winner scoring here.
-- Output exactly one evidence recommendation: PREPEAK_EVIDENCE_SUPPORTS_B_NEXT_HYPOTHESIS, PREPEAK_EVIDENCE_SUPPORTS_CHAMPION_RETENTION, or PREPEAK_EVIDENCE_INCONCLUSIVE.
-- A may be marked RESEARCH_PATH_CLOSED only if frozen evidence shows no credible pre-peak advantage versus champion and materially greater warning burden.
-- Continue through all executable JOB50 work to terminal state. Do not stop on a progress-only update. If runtime interruption forces a nonterminal stop, state it explicitly and preserve the existing RUNNING lock for Continue; do not imply background execution.
+- Execute the approved JOB51 design and implementation plan exactly.
+- Before governance/workflow mutation, create the scoped backup required by Backup Skill.
+- Governance lane: eliminate the stale-Next-Gate class of bug by adding a reusable terminal current-status consistency validator and wiring it into finalize before terminal ACK. Use dispatch metadata `terminal_status_sync_token`; for this job it is JOB51.
+- Executor lane: separate lifecycle from activity. Lifecycle remains READY/RUNNING/COMPLETE|BLOCKED|FAILED. Activity becomes ACTIVE/INTERRUPTED/PENDING. Preflight writes ACTIVE. Nonterminal executor stop must publish INTERRUPTED unless genuinely awaiting user input, which uses PENDING. Continue resumes either state to ACTIVE without a new preflight.
+- Explicitly document the host-boundary limitation: repo tooling can record/validate activity transitions but cannot autonomously detect an out-of-band model-turn end without the executor invoking the helper. Do not imply background execution or a watcher exists.
+- Repair `CENTRAL/CURRENT_STATUS.md` so JOB50 stale Next Gate is removed; at JOB51 terminal, current truth and first Next Gate paragraph must both synchronize to JOB51 before ACK.
+- Research lane: A stays closed. Run immutable Champion versus H1 Temporal Pool Synchronization, H2 State-Transition Hazard, and H3 Interpretable Precursor Rule.
+- Primary objective is RED in the strict 1-20 trading sessions before an ex-post >=15% / >=20% crash peak. Peak is evaluation-only and never a feature. Extended 21-40-day warning is secondary.
+- Primary event-chronological OOS challenge sequence is the 2020, 2022, and 2024 peaks; 2018 is prior warm-up/training history; 2021 correction is a negative/correction-discrimination challenge.
+- H1/H2 may use only existing PIT-safe pool/state/coverage/Pressure/route/missingness features and causal temporal transforms fit inside training folds. H3 must freeze a small bounded rule grid before OOS scoring. No sensor-level amber features or new source recovery.
+- A challenger is a `CREDIBLE_NEXT_HYPOTHESIS` only if it hits at least 2/3 primary OOS events inside 1-20 sessions, remains non-fragile under leave-one-event sensitivity, and calm false-warning burden is no more than 25% above Champion and no more than 5% of calm OOS days.
+- Emit exactly one research recommendation: PREPEAK_HYPOTHESIS_FOUND, PREPEAK_NO_CREDIBLE_HYPOTHESIS, or PREPEAK_EVIDENCE_MIXED.
+- Use independent lanes/agents where supported: governance+executor; H1+H2; H3+false-warning robustness; coordinator owns definitions, leakage control, final comparison, status synchronization and terminal recommendation.
+- Continue all currently executable work to terminal. A progress-only response is not terminal. If execution must stop nonterminal, publish executor_status INTERRUPTED before responding so Continue can resume the same lock.
 
 boundaries:
-- No model tuning/retraining/refitting/search or canonical RED promotion.
-- No changes to TW-G weights, formulas, thresholds, routes, state semantics, Yellow/Orange/Recovery, or `CODE/tw_g/engine.py` behavior.
-- No new sensors or source recovery.
-- No Monster50/Rapid20 outcomes, PnL, allocation, sizing, NAV, Job2, release, or performance conclusions beyond this RED evaluation.
-- 2026 remains completely sealed; reject any input row dated 2026-01-01 or later.
-- Do not mutate JOB48 result/data artifacts.
-- Do not auto-authorize a follow-up tuning job. Terminal result must return to a user decision gate.
+- 2026 remains completely sealed; reject any row dated 2026-01-01 or later.
+- No canonical RED/TW-G engine promotion or `CODE/tw_g/engine.py` behavior change.
+- No Yellow/Orange/Recovery tuning, no new sensors, no source recovery, no amber/proxy expansion.
+- No Monster50/Rapid20 outcomes, PnL, allocation, sizing, NAV, Job2, release or downstream portfolio work.
+- No automatic follow-up after JOB51 even if a credible hypothesis is found.
+- Governance and research changes must remain separable in evidence and tests; do not mix unrelated cleanup.
 
 acceptance:
-- Frozen JOB48 input paths/hashes are recorded before evaluation.
-- Deterministic pre-peak evaluator has focused tests proving strict pre-peak and episode-classification semantics.
-- OOS primary event set is clearly separated from 2018 warm-up and 2021 correction diagnostic.
-- Champion/A/B event-level matrix and summary are published with the required timing and false-warning metrics.
-- Outputs are deterministic on replay and contain no 2026 rows.
-- Terminal human result explains whether existing evidence supports retaining Champion, testing a B-derived next hypothesis, or remaining inconclusive; it does not promote any model.
-- Relevant tests, rule audit, and workspace hygiene pass or blockers are reported precisely.
-- CURRENT_STATUS is updated only at terminal with the evidence conclusion and next user gate.
-- Push terminal checkpoint to main and publish matching terminal dispatch ACK.
+- Scoped backup exists before governance/workflow mutation.
+- Preflight/activity tests prove ACTIVE/INTERRUPTED/PENDING semantics and second-preflight rejection remains intact.
+- Terminal current-status validator has focused tests for matching token, stale Next Gate failure, missing token failure, and explicit governance sync token behavior.
+- `finalize_dispatch.ps1` refuses terminal ACK when status sync fails.
+- `CENTRAL/CURRENT_STATUS.md` no longer carries stale JOB50 Next Gate at terminal and its current truth/Next Gate match JOB51.
+- H1/H2/H3 have deterministic, leakage-safe event-chronological OOS outputs and replay hashes; no 2026 rows.
+- Champion vs H1/H2/H3 event matrix reports primary/extended recall, lead time, calm false-warning episodes/days, 2021 correction escalation, persistence/whipsaw, and leave-one-event sensitivity.
+- Exactly one research recommendation is published and no model is promoted.
+- `CODE/tw_g/engine.py` hash is unchanged from the JOB50 base.
+- Relevant tests, rule audit, workspace hygiene and required Temporary Sweep pass or precise blockers are reported.
+- Push terminal checkpoint to main, pass terminal status-sync gate with token JOB51, and publish matching gpt-dispatch ACK.
 
-completion: JOB50_TWG_RED_PREPEAK_REEVALUATION_COMPLETE | JOB50_TWG_RED_PREPEAK_REEVALUATION_BLOCKED | JOB50_TWG_RED_PREPEAK_REEVALUATION_FAILED
+completion: JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_COMPLETE | JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_BLOCKED | JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_FAILED
