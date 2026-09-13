@@ -12,7 +12,7 @@ required_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize
 
 authority:
 - RESULTS/JOB47_TWG_RED_LINE_PREDICTIVE_TUNING_20260913.md
-- DATA/Download/JOB48_TAIIEX_CLOSE_RECOVERY_AND_JOB47_RESUME_CONTRACT_20260913.md on gpt-dispatch
+- DATA/Download/JOB48_TAIEX_CLOSE_RECOVERY_AND_JOB47_RESUME_CONTRACT_20260913.md on gpt-dispatch
 - DATA/Download/JOB47_TWG_PREDICTIVE_EARLY_RISK_DESIGN_20260913.md on gpt-dispatch
 - DATA/Download/JOB47_TWG_RED_LINE_IMPLEMENTATION_PLAN_20260913.md on gpt-dispatch
 - MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md
@@ -26,7 +26,7 @@ target:
 Clear JOB47's explicit blockers, recover/certify a canonical free 2017-2025 TAIEX close panel, then immediately resume and complete the approved RED-first predictive study. Challenger A and B are formal winner-eligible; Challenger C is sensitivity-only and must not block A/B or canonical recommendation.
 
 delta:
-- Ingest `DATA/Download/JOB48_TAIIEX_CLOSE_RECOVERY_AND_JOB47_RESUME_CONTRACT_20260913.md` as the task-specific user-approved delta.
+- Ingest `DATA/Download/JOB48_TAIEX_CLOSE_RECOVERY_AND_JOB47_RESUME_CONTRACT_20260913.md` as the task-specific user-approved delta.
 - Recover a canonical TAIEX daily close panel for 2017-2025 with observation_date, positive close, available_at, provider/source identity, reference/path/URL, source tier, acquisition/as-of time, schema/units, revision/vintage treatment, and raw/extract hashes.
 - Follow `OFFICIAL_PREFERRED + VERIFIED_NON_OFFICIAL_FALLBACK`. Attempt free public/authorized Tier A routes first; if unavailable/incomplete, exhaust targeted Tier B/C routes allowed by policy. Tier C requires two independent evidence chains. Tier D remains diagnostic only.
 - Target only the TAIEX close/label dependency; do not restart broad 69-sensor discovery.

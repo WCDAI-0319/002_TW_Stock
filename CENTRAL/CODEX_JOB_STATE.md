@@ -1,7 +1,7 @@
 status: READY
 task_id: JOB48-TWG-TAIEX-CLOSE-RECOVERY-AND-RED-RESUME-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7a43d415c042909f63a5d734296d2223e3384a80
+input_hash_or_blob: 8d76e4a5871323a645abd3c6d82789845d3e07d2
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 4c5d901e420c15119cd2de988acf030b938cb9bb
