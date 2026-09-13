@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB56D-G5-CLOSURE-AND-FALLBACK-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: eb27374ad3dc747af1732388626bc184bd7b6710
@@ -8,6 +8,3 @@ dispatch_base_commit: d6e86ecd422f4b3c1e2a413228df015046f7fc8d
 dispatch_parent_commit: a8528974d7609f34431230566dbb28d1eacd8dda
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: d6e86ecd422f4b3c1e2a413228df015046f7fc8d
-running_input_blob: eb27374ad3dc747af1732388626bc184bd7b6710
