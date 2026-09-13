@@ -1,0 +1,85 @@
+{
+  "task_id": "JOB58R-G-CRASH-REGIME-CANDIDATE-TOURNAMENT-20260913",
+  "stage": "FROZEN_BEFORE_SCORING",
+  "period": "2017-01-01..2025-12-31",
+  "uses_2026": false,
+  "engine_sha256": "b3e1bb07f88dee4481bb1cd05c44e7ad7f3d72f78db38d2948f60eeac41b16a4",
+  "source_hashes": {
+    "DATA\\derived\\tw_g_job1\\historical_daily_foundation_twg3_20260913\\daily_g_ledger_2017_2025.csv": "674c408e5f89dcfb2e2ba8eda9ab909e4336418035cbf5ab60206454a177614b",
+    "DATA\\derived\\tw_g_job48\\taiex_close_2017_2025.csv": "7be4c22b3d1608a689a44f37c26652777fd7ab7e4f31fde4eed4d8749dab278f",
+    "DATA\\derived\\tw_g_job48\\red_event_registry_2017_2025.csv": "ef93efda1e973848b816366e8bcf638a86b2bcd367a5586114461ce75457b866",
+    "CODE\\tw_g\\engine.py": "b3e1bb07f88dee4481bb1cd05c44e7ad7f3d72f78db38d2948f60eeac41b16a4",
+    "CODE\\tw_g\\g4_research.py": "4c59cb1a81260f353979c120bbc41e41931757098c033ecc055820bd4d61487d",
+    "CODE\\tw_g\\g4_safety.py": "abf0f14ca7355313434a74f2e8e7b67debc203a6b4cd20b3e4a8cd173c321554"
+  },
+  "policy": {
+    "candidate_roster": [
+      {
+        "candidate_id": "C1_FAST_DAMAGE",
+        "price_weight": 0.78,
+        "structural_weight": 0.22,
+        "yellow_threshold": 0.13,
+        "orange_threshold": 0.25,
+        "red_threshold": 0.4,
+        "escalation_days": 1,
+        "recovery_days": 3,
+        "shock_filter": false
+      },
+      {
+        "candidate_id": "C2_BALANCED_CONFIRMATION",
+        "price_weight": 0.56,
+        "structural_weight": 0.44,
+        "yellow_threshold": 0.16,
+        "orange_threshold": 0.31,
+        "red_threshold": 0.53,
+        "escalation_days": 2,
+        "recovery_days": 5,
+        "shock_filter": false
+      },
+      {
+        "candidate_id": "C3_STRUCTURAL_CONFIRMATION",
+        "price_weight": 0.36,
+        "structural_weight": 0.64,
+        "yellow_threshold": 0.19,
+        "orange_threshold": 0.36,
+        "red_threshold": 0.64,
+        "escalation_days": 4,
+        "recovery_days": 6,
+        "shock_filter": false
+      },
+      {
+        "candidate_id": "C4_SHOCK_FILTER",
+        "price_weight": 0.55,
+        "structural_weight": 0.45,
+        "yellow_threshold": 0.16,
+        "orange_threshold": 0.31,
+        "red_threshold": 0.53,
+        "escalation_days": 3,
+        "recovery_days": 5,
+        "shock_filter": true
+      },
+      {
+        "candidate_id": "C5_RECOVERY_AWARE",
+        "price_weight": 0.56,
+        "structural_weight": 0.44,
+        "yellow_threshold": 0.16,
+        "orange_threshold": 0.31,
+        "red_threshold": 0.53,
+        "escalation_days": 2,
+        "recovery_days": 2,
+        "shock_filter": false
+      }
+    ],
+    "input_columns": [
+      "price_damage",
+      "price_velocity",
+      "trend_damage",
+      "structural_stress"
+    ],
+    "candidate_input_rule": "contemporaneous or trailing-only; no event/forward/peak/trough field",
+    "parameter_selection": "none; all thresholds, confirmation, and hysteresis are preregistered constants",
+    "macro_fundamental_context": "not available in frozen JOB52/JOB57R interface; missing is not imputed healthy"
+  },
+  "benchmark": "TWG3 immutable state output used only as benchmark",
+  "contract_sha256": "a60b90d6d93af1dce97f100d69872032c2d16a0bd5e40335d52e23c911e4fabe"
+}
