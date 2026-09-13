@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB51-GOV-EXECUTOR-PREPEAK-RESEARCH-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: a381936923db8ef8d3f09e7053f9d09310f09543
@@ -8,6 +8,3 @@ dispatch_base_commit: f701bd9cee581d75a4e302ef833e2dabe04a4a7a
 dispatch_parent_commit: 9a502692c708d1a183f42a982d546e57e464d091
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: RUNNING
-running_main_base: f701bd9cee581d75a4e302ef833e2dabe04a4a7a
-running_input_blob: a381936923db8ef8d3f09e7053f9d09310f09543
