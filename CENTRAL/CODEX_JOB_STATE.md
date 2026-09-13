@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB48-TWG-TAIEX-CLOSE-RECOVERY-AND-RED-RESUME-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 8d76e4a5871323a645abd3c6d82789845d3e07d2
@@ -8,3 +8,6 @@ dispatch_base_commit: 4c5d901e420c15119cd2de988acf030b938cb9bb
 dispatch_parent_commit: 81e4245d381bcae572613b30b4afe0897093e3d3
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: RUNNING
+running_main_base: 4c5d901e420c15119cd2de988acf030b938cb9bb
+running_input_blob: 8d76e4a5871323a645abd3c6d82789845d3e07d2
