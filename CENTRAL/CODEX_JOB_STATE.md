@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB48-TWG-TAIEX-CLOSE-RECOVERY-AND-RED-RESUME-20260913
+status: READY
+task_id: JOB49-GOV-JOB48-NEXT-GATE-SYNC-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 8d76e4a5871323a645abd3c6d82789845d3e07d2
+input_hash_or_blob: aff6d768912d25df029f26d24fd1efc1b98380fa
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 4c5d901e420c15119cd2de988acf030b938cb9bb
-dispatch_parent_commit: 81e4245d381bcae572613b30b4afe0897093e3d3
+dispatch_base_commit: 8d4353db5fcf076d6258df2832024c744b6c681e
+dispatch_parent_commit: 79dfe3a558d478af201c12fb6740a9fca3ab32d7
 mainline_job: JOB1
 uses_2026_outcomes: false
