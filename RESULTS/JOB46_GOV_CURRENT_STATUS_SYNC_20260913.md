@@ -2,6 +2,7 @@
 
 Task: `JOB46-GOV-CURRENT-STATUS-SYNC-20260913`
 Input: `4a3e42afb2dc6ffc371cd0cc64ebe297787ecc97`
+Completion: `JOB46_GOV_CURRENT_STATUS_SYNC_COMPLETE`
 
 ## Corrected current truth
 
