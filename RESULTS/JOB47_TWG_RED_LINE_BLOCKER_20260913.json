@@ -1,0 +1,31 @@
+{
+  "task_id": "JOB47-TWG-RED-LINE-PREDICTIVE-TUNING-20260913",
+  "terminal_status": "JOB47_TWG_RED_LINE_PREDICTIVE_TUNING_BLOCKED",
+  "period": "2017-01-01..2025-12-31",
+  "seal_2026": true,
+  "candidate_execution": {
+    "champion_engine_changed": false,
+    "challenger_a": "BLOCKED_NO_CANONICAL_LABELS",
+    "challenger_b": "BLOCKED_NO_CANONICAL_LABELS",
+    "challenger_c": "BLOCKED_NO_CANONICAL_LABELS_AND_FEATURE_CERTIFICATION"
+  },
+  "benchmark_gate": {
+    "ledger_path": "DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv",
+    "decision_rows": 2194,
+    "close_column_present": false,
+    "p1_4_is_transformed_drawdown": true,
+    "source_hash": "c2786b043bf43c65ae175c377439564321984686754059132b1ef3828381698e",
+    "required_reopen": "authority-point a local canonical PIT-timed TAIEX close panel with schema and hash"
+  },
+  "feature_gate": {
+    "observed_slots": 34,
+    "strict_pit_certified_slots": 5,
+    "amber_observed_slots": 29,
+    "required_reopen": "user selects strict-five Challenger C or explicitly provisional 34-slot sensitivity policy"
+  },
+  "audit": {
+    "ownership_audit": "PASS",
+    "tracked_data_download_paths": 0,
+    "workspace_hygiene": "OK"
+  }
+}
