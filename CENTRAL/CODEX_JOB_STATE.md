@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB47-TWG-RED-LINE-PREDICTIVE-TUNING-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 2e572496935a3234dc843a13a887f3f5d21f9cb8
@@ -8,3 +8,6 @@ dispatch_base_commit: 4cd3ed7c13b9c59fb507c2141dba35b45ab25186
 dispatch_parent_commit: e3664a651f71f00157a21cb7e11860df9bb903a5
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: RUNNING
+running_main_base: 4cd3ed7c13b9c59fb507c2141dba35b45ab25186
+running_input_blob: 2e572496935a3234dc843a13a887f3f5d21f9cb8
