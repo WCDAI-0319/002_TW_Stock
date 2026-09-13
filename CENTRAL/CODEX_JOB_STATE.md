@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB46-GOV-CURRENT-STATUS-SYNC-20260913
+status: READY
+task_id: JOB47-TWG-RED-LINE-PREDICTIVE-TUNING-20260913
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 4a3e42afb2dc6ffc371cd0cc64ebe297787ecc97
+input_hash_or_blob: 2e572496935a3234dc843a13a887f3f5d21f9cb8
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f954301cec8d46bdc65034b78e41d66fb5336b14
-dispatch_parent_commit: ba254b0bae0ce89016d1529b07fdd47eaf7901c9
+dispatch_base_commit: 4cd3ed7c13b9c59fb507c2141dba35b45ab25186
+dispatch_parent_commit: e3664a651f71f00157a21cb7e11860df9bb903a5
 mainline_job: JOB1
 uses_2026_outcomes: false
