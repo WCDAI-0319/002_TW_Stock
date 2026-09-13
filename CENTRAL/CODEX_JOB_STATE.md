@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB53-GOV-AGENT-REUSE-FIRST-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: afffaededb658283af4f7625edd47de5b31a10ba
@@ -8,6 +8,3 @@ dispatch_base_commit: 02e5c7f71441c52de79fd9873e2f969844caccb5
 dispatch_parent_commit: 9cce339d33c09706e0527c7aa4acee0da39d768d
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 02e5c7f71441c52de79fd9873e2f969844caccb5
-running_input_blob: afffaededb658283af4f7625edd47de5b31a10ba
