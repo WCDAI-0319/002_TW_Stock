@@ -1,4 +1,4 @@
-# JOB47 — TW-G Predictive Early-Risk Tuning Design
+# JOB47 — TW-G Red-Line Predictive Tuning Design
 
 Status: DESIGN_FOR_USER_REVIEW
 Date: 2026-09-13
@@ -7,91 +7,144 @@ Design owner lane: `gpt-dispatch/DATA/Download/`
 
 ## 1. Purpose
 
-Tune TW-G so its primary operational purpose is early detection of material Taiwan-market downside risk while the market is still close enough to the preceding local high to reduce exposure before the main drawdown.
+JOB47 first solves one narrower problem: make the TW-G `RED` boundary a reliable, PIT-safe, predictive full-exit line for major Taiwan-market downside risk.
 
-The four-state output remains:
+The original four-state architecture is preserved:
 
 `GREEN -> YELLOW -> ORANGE -> RED`
 
-The objective is not generic next-day direction prediction and not alpha ranking. G remains a market-safety / outer-permission state. The user-approved change is that historical Taiwan-market future outcomes may now be used as supervised labels to tune and validate G itself. Strategy alpha outcomes, Monster50/Rapid20 trade results, PnL, allocation results, and 2026 outcomes remain prohibited inputs for G tuning.
+The original operational meanings remain authoritative:
 
-## 2. Operational Meaning of the Four States
+- `GREEN`: normal market-risk state; G cap `1.00`.
+- `YELLOW`: early warning / accumulating risk; G cap `0.80`.
+- `ORANGE`: material defensive state / meaningful de-risking; G cap `0.50`.
+- `RED`: severe / systemic risk state; G cap `0.00`, meaning major market exposure should be exited or not initiated.
 
-- `GREEN`: normal risk; no material evidence requiring defensive action.
-- `YELLOW`: accumulating risk / early warning; risk is elevated enough to tighten behavior but not yet demand full defensive exit.
-- `ORANGE`: actionable exit/de-risk state. This is the primary early-warning target and the main timing gate.
-- `RED`: severe / confirmed market-risk state; major exposure should already have been reduced by Orange rather than waiting for Red.
+JOB47 does **not** redefine RED as “the market has already fallen X%.” Historical future drawdowns are supervised labels used to tune and validate whether the RED boundary fires early enough and accurately enough to serve its original full-exit purpose.
 
-State progression should be stable and economically ordered. Jitter such as repeated `GREEN <-> RED` flips is explicitly penalized. Hysteresis or persistence rules are allowed if they are fit and validated without future leakage.
+Yellow, Orange, and Recovery remain part of the state engine and are reported, but JOB47 does not separately optimize their final meanings or recovery re-entry rules. Those can be tuned later around a validated RED anchor.
 
-## 3. Core Early-Exit Success Gate
+## 2. Canonical Starting Point
 
-For each objectively detected historical market-drawdown episode, define the episode's local pre-drawdown peak and the first date on which drawdown from that peak reaches `-10%`.
+The current TW-G3 remains the frozen champion baseline.
 
-The core Orange timing target is:
+The existing RED routes remain the semantic starting point:
 
-> Orange should be reached by the earlier of:
-> 1. the fifth Taiwan trading day after the local pre-drawdown peak; or
-> 2. the first date the market reaches `-10%` drawdown from that peak.
+### Pressure Red
+Require all:
+- Orange active;
+- `Pressure >= 20`;
+- at least 2 non-P7 active Weak/NG pools;
+- P1/P2/P3 participation.
 
-This is the hard early-risk gate. Earlier Yellow is desirable and rewarded, but Orange is the actionable withdrawal signal.
+### Cross-Pool Fast Red
+Route A:
+- >=3 independent pools velocity >=95th percentile;
+- >=2 pools Acceleration ON;
+- P1/P2/P3 participation.
 
-A model that identifies a crash only after the market is already materially beyond the `-10%` threshold fails the primary purpose even if later classification accuracy is high.
+Route B:
+- >=2 independent pools velocity >=99th percentile;
+- P1/P2/P3 participation.
 
-## 4. Objective Historical Event Set
+### Single-Pool Collapse Red
+Eligible pools: P1/P2/P3/P4.
 
-Do not hard-code or hand-pick specific years as optimization targets. Build the 2017-2025 event set mechanically from the market benchmark so that known and unknown episodes are treated by the same rule.
+Normal path:
+- >=3 independent internal sensors >=95th deterioration percentile;
+- pool aggregate velocity >=99th percentile;
+- >=1 internal sensor Acceleration ON;
+- next effective observation does not materially mean-revert.
 
-Primary benchmark: Taiwan broad-market index used by the existing TW-G market-safety contract, with source/PIT lineage documented before tuning. `0050` may be used only as a secondary robustness cross-check, not as the label owner unless the canonical broad-market series is unavailable and the substitution is explicitly approved.
+Catastrophic exception:
+- >=3 independent same-pool sensors approximately >=99.5th deterioration percentile;
+- clear market-function/liquidity/execution dysfunction;
+- persistence may be skipped.
 
-Event segmentation must be deterministic and non-overlapping. The implementation must define and freeze, before tuning, all of:
+These routes define what RED means structurally. JOB47 may tune their thresholds, persistence, weighting, aggregation, or interaction logic only if the same economic meaning is preserved and the change wins under walk-forward validation.
 
-- local peak identification rule;
+## 3. What RED Must Accomplish
+
+RED is the final withdrawal line. It should be:
+
+- early enough to avoid a meaningful portion of a subsequent major drawdown;
+- rare enough that normal corrections do not cause constant full exits;
+- persistent enough to avoid one-day noise;
+- sensitive to genuinely fast systemic deterioration;
+- monotonic with market danger;
+- reproducible from only information available at the decision time.
+
+There is deliberately **no fixed `-10%` or “within 5 trading days” hard success rule in JOB47**. Those are useful diagnostics but are too restrictive to define RED correctly before the evidence is seen.
+
+Instead, the evaluation must report how early RED occurred relative to each historical peak and how much drawdown had already occurred when RED first fired. The user will use that evidence to decide the eventual operational timing standard.
+
+## 4. Objective Historical Event Registry
+
+Build a deterministic, non-overlapping 2017-2025 Taiwan-market drawdown registry from the canonical broad-market benchmark before tuning.
+
+The registry must freeze:
+
+- local peak identification;
 - peak-to-trough episode boundaries;
-- correction / major-drawdown / crash severity bands;
-- minimum separation or reset rule between episodes;
-- the date the event becomes knowable ex post for scoring purposes.
+- reset / minimum-separation rule;
+- trough identification;
+- event severity;
+- the ex-post event label date used only for scoring.
 
-At minimum, every episode reaching `-10%` peak-to-trough drawdown is included in evaluation. More severe bands such as `-15%` and `-20%` are reported separately. The thresholding logic must not be adjusted to include or exclude a particular named year.
+Report severity buckets at minimum:
 
-## 5. Prediction Targets
+- `10% <= drawdown < 15%`: correction / near-miss diagnostic;
+- `15% <= drawdown < 20%`: major drawdown;
+- `drawdown >= 20%`: severe crash.
 
-G is tuned to future market risk, not just future sign. For every decision date, construct PIT-safe labels from future benchmark outcomes at multiple horizons:
+These percentages define **historical outcome severity**, not the RED trigger itself.
 
-- 5 trading days: near-term deterioration / shock risk;
-- 20 trading days: primary horizon for actionable market-safety risk;
+The 15%+ and 20%+ groups are the primary positive-event challenge set for RED. The 10-15% group is important for false-positive discrimination: a good RED should not automatically fire on every ordinary correction.
+
+Do not hard-code named years as optimization targets. Any event meeting the frozen objective rule is included. Known historical episodes may be shown in the final report for interpretability, but no year-specific rule or threshold is allowed.
+
+## 5. Supervised Labels
+
+Historical future market outcomes may now be used as labels for G tuning.
+
+For each decision date, construct PIT-safe future-risk labels over multiple horizons:
+
+- 5 trading days: immediate deterioration / shock risk;
+- 20 trading days: primary near-term crash-risk horizon;
 - 60 trading days: medium-term regime risk.
 
-Required outcome labels/metrics include:
+Required labels/metrics include:
 
 - forward return;
 - forward maximum drawdown;
-- probability of crossing material drawdown thresholds;
-- time-to-threshold / event imminence;
-- recovery / de-escalation outcome for post-event state evaluation.
+- probability of entering the 15%+ and 20%+ event classes;
+- time-to-material-drawdown threshold;
+- event imminence.
 
-Future outcomes are labels only. They are never permitted as model inputs or feature-engineering information available at decision time.
+Future outcomes are labels only. They may never become model inputs or feature-engineering information available at decision time.
+
+Strategy alpha outcomes, Monster50/Rapid20 PnL, allocation, sizing, NAV, and 2026 outcomes remain prohibited from G tuning.
 
 ## 6. Candidate Architecture
 
-The current TW-G3 remains the frozen champion baseline. JOB47 builds challengers without deleting the champion.
+TW-G3 is the champion. JOB47 builds three RED-line challengers.
 
-### Challenger A — Tuned Rule G
+### Challenger A — Tuned Rule RED
 
-Preserve the interpretable P1-P7 structure but allow evidence-driven tuning of:
+Preserve the existing P1-P7 and explicit RED-route architecture. Allow evidence-driven tuning of:
 
 - sensor/pool weights;
 - PoolRisk aggregation parameters;
-- StressBreadth / Pressure / velocity-acceleration combination;
-- Green/Yellow/Orange/Red thresholds;
-- persistence / hysteresis rules;
-- missingness / coverage handling where the change is explicitly modeled and PIT-safe.
+- StressBreadth / Pressure / velocity-acceleration interaction;
+- RED route thresholds;
+- persistence / hysteresis;
+- coverage/missingness handling when PIT-safe.
 
-This candidate is closest to the incumbent and provides the cleanest economic interpretability.
+Yellow and Orange definitions remain supporting state context unless a change is mathematically required to evaluate a RED route; any such dependency change must be isolated and reported.
 
-### Challenger B — Meta-G
+### Challenger B — Meta-G RED
 
-Use PIT-safe pool-level outputs as model features, including where available:
+Use PIT-safe pool-level state as features:
 
 - P1-P7 risk/state/coverage;
 - StressBreadth;
@@ -100,23 +153,29 @@ Use PIT-safe pool-level outputs as model features, including where available:
 - route flags;
 - explicit missingness / confidence indicators.
 
-Fit a supervised market-risk model that outputs a continuous risk score and calibrated probabilities, then map that output to the four-state G taxonomy.
+Fit a supervised severe-risk model that outputs a continuous RED risk probability. Map the final RED boundary to the existing `G=0` meaning. Green/Yellow/Orange remain the incumbent state engine around that boundary during JOB47.
 
-This is the recommended primary challenger because it can learn interactions while retaining pool-level interpretability and reducing sensor-level overfit risk.
+This is the recommended primary challenger because it can learn cross-pool interactions while retaining interpretability and reducing sensor-level overfit risk.
 
-### Challenger C — Sensor-Level G
+### Challenger C — Sensor-Level RED
 
-Use the certified/materialized PIT-safe sensor set directly, together with explicit availability/coverage features. No future-filled values and no silent imputation of unavailable sensors.
+Use the certified/materialized PIT-safe sensor set directly, with explicit availability/coverage features.
 
-This candidate tests the attainable predictive ceiling but carries the highest overfit and instability risk. It cannot win merely because of in-sample fit.
+This tests the predictive ceiling but carries the highest overfit risk. It cannot win merely through better in-sample fit.
 
-## 7. Missing Data and the 34/69 Reality
+## 7. Missing Data Reality
 
-JOB47 begins from the JOB45/JOB46 truth: 34 PIT-certified materialized slots, 10 semantic-fail-closed slots, and 25 acquisition/materialization gaps.
+JOB47 starts from the JOB45/JOB46 truth:
 
-The 35 unavailable/fail-closed slots remain unavailable unless a separate evidence-backed recovery occurs. Predictive tuning may not fabricate them, backfill them with future-revised information, or silently replace them with near proxies.
+- 34 PIT-certified materialized slots;
+- 10 semantic-fail-closed slots;
+- 25 acquisition/materialization gaps.
 
-Candidate models may use explicit missingness and coverage as decision-time information. Coverage itself may be predictive, but only if its construction is PIT-safe and no later data availability leaks backward.
+Unavailable/fail-closed slots stay unavailable unless separately recovered through the existing semantic/source/PIT gate.
+
+No future-filled values, silent proxies, current-data historical backfill, or favorable missing-value imputation are permitted.
+
+Coverage and missingness may be used as decision-time features only when their construction is PIT-safe.
 
 ## 8. Validation Architecture
 
@@ -125,145 +184,169 @@ No candidate may be selected from one full-sample 2017-2025 fit.
 Required validation:
 
 1. expanding or rolling walk-forward evaluation;
-2. blocked out-of-sample folds that preserve chronology;
-3. event-level robustness so a single crash does not dominate model selection;
-4. leave-one-event-out or equivalent event-exclusion challenge for major episodes where sample size permits;
-5. sensitivity analysis around thresholds / weights / model complexity;
-6. stability across calendar periods and risk regimes;
-7. full 2017-2025 replay only after candidate definitions are frozen for that comparison stage.
+2. blocked chronological out-of-sample folds;
+3. event-level robustness so one crash cannot dominate selection;
+4. leave-one-event-out or equivalent event-exclusion challenge where sample size permits;
+5. threshold / weight / model-complexity sensitivity analysis;
+6. stability across calendar periods and regimes;
+7. final full 2017-2025 replay only after the candidate definition is frozen for that comparison stage.
 
-`2026-01-01+` remains sealed throughout JOB47 and is not used for feature selection, hyperparameter choice, threshold choice, model selection, or diagnostics that feed back into the model.
+`2026-01-01+` remains sealed throughout JOB47.
 
-## 9. Primary Evaluation Metrics
+## 9. RED Evaluation Metrics
 
-### Event timing
+### Timing and protection
 
-For every qualifying drawdown episode report:
+For every qualifying event report:
 
-- `Peak_to_Yellow_days`;
-- `Peak_to_Orange_days`;
-- `Peak_to_Red_days`;
-- drawdown at first Yellow / Orange / Red;
-- whether Orange satisfied the core early-exit gate;
-- warning persistence before the main drawdown;
-- state at the eventual trough;
-- time to safe de-escalation after recovery.
+- first RED date;
+- trading days from local peak to RED;
+- drawdown from peak at first RED;
+- percentage of eventual peak-to-trough drawdown already suffered when RED fired;
+- remaining drawdown after RED;
+- whether RED occurred before the main acceleration leg;
+- persistence of RED through the dangerous interval.
+
+The earlier `5 trading days` and `-10% from peak` concepts remain reported as reference diagnostics only, not pass/fail rules.
 
 ### Event detection
 
-Report:
+Report separately for 15%+ and 20%+ events:
 
-- event capture rate;
-- severe-event recall;
+- recall / capture rate;
 - missed events;
-- false Orange events;
-- false Red events;
-- warning lead-time distribution.
+- lead-time distribution;
+- false RED count;
+- false RED duration;
+- precision / positive predictive value where statistically meaningful.
 
 ### Opportunity-cost control
 
 Report:
 
-- days spent Orange/Red outside true material-risk windows;
-- market upside missed during false defensive periods;
-- premature-warning duration;
-- whipsaw count and state-transition frequency.
+- days spent RED outside true major-risk windows;
+- market upside missed during false RED periods;
+- premature-exit duration;
+- whipsaw count;
+- number of 10-15% corrections incorrectly escalated to RED.
 
-### Predictive separation / calibration
+### Risk separation
 
-Report by Green/Yellow/Orange/Red:
+Report subsequent 5/20/60-day outcomes conditioned on RED versus non-RED:
 
-- subsequent 5/20/60-day return distributions;
-- subsequent 5/20/60-day maximum-drawdown distributions;
-- monotonic deterioration across states;
-- calibration / Brier score for risk probabilities where applicable;
-- AUROC / PR-AUC as secondary diagnostics, not the primary winner criterion.
+- return distributions;
+- maximum-drawdown distributions;
+- 15%+/20%+ event incidence;
+- calibration / Brier score where applicable;
+- AUROC / PR-AUC as secondary diagnostics.
 
 ## 10. Winner Logic
 
-Do not optimize to one opaque scalar score. Use a gated / Pareto-style selection.
+Use gated / Pareto-style selection, not one opaque scalar score.
 
-A challenger is eligible to replace TW-G3 only if it first passes all hard gates:
+A challenger may replace TW-G3's RED boundary only if it passes all hard gates:
 
 1. PIT/source integrity and deterministic replay;
 2. no 2026 or strategy-PnL leakage;
-3. meaningful capture of multiple objectively defined historical drawdown episodes;
-4. acceptable Orange timing relative to the core early-exit gate;
-5. no catastrophic false-alarm / whipsaw burden;
-6. stable risk ordering from Green through Red;
-7. robustness across walk-forward folds and event exclusions.
+3. meaningful capture of multiple objectively defined 15%+ / 20%+ historical events;
+4. materially useful RED timing and remaining-drawdown protection;
+5. no catastrophic false-RED / opportunity-cost burden;
+6. robustness across walk-forward folds and event exclusions;
+7. stable behavior under nearby thresholds / hyperparameters;
+8. same economic meaning: RED remains severe/systemic market-risk full-exit state.
 
-Among passing models, prefer the candidate with the best combination of earlier Orange timing, higher crash recall, lower false Orange/Red burden, lower missed-upside cost, and simpler/more stable structure.
+Among passing candidates, prefer earlier and more stable RED protection, lower false-RED burden, stronger severe-event recall, and simpler/more interpretable structure.
 
-A more complex model must show a clear robust gain over a simpler challenger to win.
+A more complex model must show a clear robust gain over a simpler challenger.
 
 ## 11. Anti-Overfit Rules
 
 - No year-specific exception rules.
 - No named-event-specific threshold tuning.
-- No choosing formulas because they fit a particular crash chart.
-- No use of future benchmark data in features.
+- No formulas chosen because they visually fit a particular crash.
+- No future benchmark data in features.
 - No 2026 inspection.
-- No Monster50/Rapid20 PnL, hit rate, alpha, allocation, or NAV as G labels.
-- Hyperparameter search space and event definition must be frozen before reading the candidate's final holdout/event-challenge results.
-- Feature ablation must identify whether performance depends on one fragile source or one historical event.
+- No Monster50/Rapid20 PnL, alpha, allocation, sizing, or NAV as G labels.
+- Freeze the hyperparameter search space and event definition before reading final holdout/event-challenge results.
+- Require ablation showing whether performance depends on one fragile feature family or one historical event.
 
-## 12. Source / Model Separation
+## 12. Yellow / Orange / Recovery Boundary
 
-JOB47 may tune only from data that is certified for its valid PIT interval. If a feature has partial valid history, it participates only on dates where it was legitimately available, with explicit coverage accounting.
+JOB47 does not discard the other states. It deliberately postpones separate optimization of them until RED is validated.
 
-New free source recovery is not the main purpose of JOB47. If a missing feature has no currently actionable recovery path, continue model work without it. A new source may enter only through the existing semantic/source/PIT certification gate.
+During JOB47:
 
-## 13. Deliverables
+- Green/Yellow/Orange retain their original operational meanings and current champion logic unless a candidate requires a narrowly documented dependency change;
+- their trajectories into RED are reported for every event;
+- Recovery Wave 2 remains the existing frozen contract and `0.65` cap;
+- no new recovery-entry light or recovery-speed optimizer is introduced.
 
-JOB47 should produce, at minimum:
+After a RED winner is selected and user-approved, a later design may tune:
 
-- a frozen objective historical drawdown-event registry for 2017-2025;
-- a market-label / target-generation contract;
+- Yellow as the earliest warning layer;
+- Orange as the practical de-risk layer before full exit;
+- recovery re-entry timing after the crash.
+
+This sequencing prevents JOB47 from simultaneously changing entry, exit, warning, and recovery semantics.
+
+## 13. Source / Model Separation
+
+JOB47 may tune only from data certified for its valid PIT interval.
+
+New free source recovery is not the main purpose of JOB47. If a missing feature has no actionable recovery path, continue without it. Any newly recovered source must first pass the existing semantic/source/PIT certification gate.
+
+## 14. Deliverables
+
+JOB47 must produce:
+
+- frozen 2017-2025 drawdown-event registry with 10-15%, 15-20%, and 20%+ bands;
+- market-label / target-generation contract;
 - reproducible walk-forward splits;
-- TW-G3 champion replay under the new evaluation suite;
-- Challenger A/B/C definitions and frozen candidate configurations;
-- per-event warning-timing table;
-- false-alarm / missed-upside analysis;
-- 5/20/60-day state-separation analysis;
-- calibration / discrimination diagnostics where applicable;
+- TW-G3 RED champion replay under the new evaluation suite;
+- Challenger A/B/C RED definitions and frozen configurations;
+- per-event RED timing/protection table;
+- false-RED / missed-upside analysis;
+- 5/20/60-day RED-vs-non-RED risk-separation analysis;
+- calibration/discrimination diagnostics where applicable;
 - ablation and event-exclusion robustness results;
 - deterministic replay evidence;
 - final champion-vs-challenger comparison;
 - Recommended Final or `NO_CLEAR_WINNER`;
-- exact contract delta if a new G is recommended;
+- exact old-vs-new RED contract delta if a new RED boundary is recommended;
 - no 2026 result.
 
-## 14. Parallel Work Structure
+## 15. Parallel Work Structure
 
 When executor support permits, use three independent domains plus coordinator:
 
 - Domain A: benchmark/event registry, target definitions, walk-forward and leakage audit.
 - Domain B: Challenger A and Challenger B implementation/tuning.
-- Domain C: Challenger C, ablation, robustness, false-alarm and opportunity-cost analysis.
+- Domain C: Challenger C, ablation, robustness, false-RED and opportunity-cost analysis.
 - Coordinator: owns frozen definitions, prevents leakage, compares candidates, enforces hard gates, and is the only role allowed to recommend canonical promotion.
 
-## 15. Contract Delta
+## 16. Contract Delta
 
-This design explicitly supersedes only the parts of the current G fingerprint that freeze weights/aggregation/threshold behavior against market-outcome tuning.
+This design supersedes only the prior prohibition on using future Taiwan-market outcomes to tune G itself and permits evidence-driven tuning of the RED boundary.
 
 The following remain invariant unless separately approved:
 
-- G is market safety / outer permission, not stock ranking;
-- output taxonomy is `GREEN/YELLOW/ORANGE/RED`;
+- G remains market safety / outer permission, not stock ranking;
+- state taxonomy remains `GREEN/YELLOW/ORANGE/RED`;
+- Green/Yellow/Orange retain their original meanings during this RED-focused job;
+- RED remains the severe/systemic full-exit state with `G cap = 0`;
 - 2026 remains sealed;
-- market future outcomes may be used only as G supervised labels;
+- market future outcomes may be used only as supervised labels;
 - alpha/trade/PnL/portfolio outcomes remain prohibited from G tuning;
 - Job2 still owns allocation, sizing, NAV and compounding.
 
-If JOB47 recommends a new G, the repository must record an explicit old-vs-new contract mapping, preserve TW-G3 as the prior champion, and require user approval before canonical replacement.
+If JOB47 recommends a new RED boundary, preserve TW-G3 as prior champion and require explicit user approval before canonical replacement.
 
-## 16. Terminal Decision Gate
+## 17. Terminal Decision Gate
 
-JOB47 ends at a user decision. It must not automatically replace G or start downstream Job1/Job2 work.
+JOB47 ends at a user decision. It must not automatically replace G, tune Yellow/Orange/Recovery, or start downstream Job1/Job2 work.
 
 Terminal recommendation must be one of:
 
-- `CLEAR_ROBUST_WIN`: recommend a specific challenger and show why it passes every hard gate;
-- `TRADEOFF_NOT_CLEAR_WINNER`: show the trade-offs and keep TW-G3 champion pending user choice;
+- `CLEAR_ROBUST_WIN`: recommend a specific RED challenger and show why it passes every hard gate;
+- `TRADEOFF_NOT_CLEAR_WINNER`: show trade-offs and retain TW-G3 pending user choice;
 - `NO_CLEAR_WINNER`: retain TW-G3 and document the most informative next hypothesis.
