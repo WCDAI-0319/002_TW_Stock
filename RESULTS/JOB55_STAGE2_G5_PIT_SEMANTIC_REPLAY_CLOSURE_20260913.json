@@ -1,0 +1,25 @@
+{
+  "task_id": "JOB55-G5-SOURCE-PIT-CLOSURE-20260913",
+  "ledger": {"path": "RESULTS/JOB55_G5_SOURCE_PIT_CLOSURE_LEDGER_20260913.json", "sha256": "a825d00b7de48b416727abd02fd0a2d2bbf169885086ab27a57042eb17bec2e2"},
+  "stage_inputs": [
+    {"path": "RESULTS/JOB55_STAGE0_G5_SOURCE_PIT_ROUTE_FREEZE_20260913.json", "sha256": "670293de7937df77780288b0975ca1307536587c30aee42a052190a1465c59b5"},
+    {"path": "RESULTS/JOB55_STAGE1_G5_SOURCE_ARCHIVE_CLOSURE_20260913.json", "sha256": "73f497fde577e13ede28649c13b771d4b211d2e9f1d917179b17667534957abe"}
+  ],
+  "closure": {
+    "candidate_count": 16,
+    "terminal_status_counts": {"CERTIFIED": 0, "HARD_BLOCKED": 12, "NEED_USER": 4},
+    "nonredundancy_closed": 0,
+    "dated_release_vintage_closed": 0,
+    "causal_available_at_closed": 0,
+    "deterministic_2017_2025_replays": [],
+    "materialized_rows": 0,
+    "uses_2026_observations": 0
+  },
+  "focused_checks": {
+    "exact_frozen_ids": "PASS",
+    "one_terminal_status_per_row": "PASS",
+    "certified_requires_replay": "PASS_VACUOUS_ZERO_CERTIFIED",
+    "no_candidate_replacement": "PASS",
+    "no_g5_fitting": "PASS"
+  }
+}

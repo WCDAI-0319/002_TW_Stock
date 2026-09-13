@@ -1,10 +1,13 @@
+import json
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
 from CODE.tw_g.g_information import (
     assert_same_probe_hash,
     assert_candidate_freeze,
+    assert_source_closure_ledger,
     available_on_next_decision,
     fit_train_standardizer,
     reject_2026,
@@ -33,6 +36,33 @@ class GInformationContractTest(unittest.TestCase):
     def test_same_protocol_gate_rejects_mixed_hashes(self):
         with self.assertRaises(ValueError):
             assert_same_probe_hash(["frozen", "different"])
+
+    def test_closure_ledger_requires_exact_frozen_ids_and_terminal_states(self):
+        rows = [
+            {"candidate_id": "C1", "terminal_status": "HARD_BLOCKED"},
+            {"candidate_id": "C2", "terminal_status": "CERTIFIED"},
+        ]
+        assert_source_closure_ledger(rows, {"C1", "C2"})
+        with self.assertRaises(ValueError):
+            assert_source_closure_ledger(rows, {"C1", "C3"})
+
+    def test_closure_ledger_rejects_nonterminal_status(self):
+        with self.assertRaises(ValueError):
+            assert_source_closure_ledger(
+                [{"candidate_id": "C1", "terminal_status": "PIT_UNVERIFIED"}],
+                {"C1"},
+            )
+
+    def test_job55_closure_ledger_is_exact_and_replay_safe(self):
+        root = Path(__file__).resolve().parents[3]
+        ledger = json.loads(
+            (root / "RESULTS" / "JOB55_G5_SOURCE_PIT_CLOSURE_LEDGER_20260913.json").read_text(encoding="utf-8")
+        )
+        rows = ledger["rows"]
+        assert_source_closure_ledger(rows, {"C1", "C2", "C3", "C4", "P1", "P2", "P3", "P4", "G1", "G2", "G3", "G4", "M1", "M2", "M3", "M4"})
+        self.assertEqual(sum(row["terminal_status"] == "CERTIFIED" for row in rows), 0)
+        self.assertTrue(all(not row["uses_2026"] for row in rows))
+        self.assertTrue(all(row["replay"]["status"] == "NOT_MATERIALIZED" for row in rows))
 
 
 if __name__ == "__main__":

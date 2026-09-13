@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB54_G_INFORMATION_EXPANSION_COMPLETE`
+mainline_status: `JOB55_G5_SOURCE_PIT_CLOSURE_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,11 +36,12 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB54 is terminal: information expansion returned `G5_INFORMATION_EXPANSION_NEEDS_SOURCE_CLOSURE`. The frozen 16-row four-family inventory yielded zero PIT-certified 2017--2025 series, so no lawful incremental probe or G5 tournament ran. Terminal status sync requires token `JOB54`. The next user gate is whether to authorize source/PIT closure for one or more frozen concepts; the 2026 holdout remains sealed, and no automatic G5, Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
+JOB55 is terminal: `G5_SOURCE_CLOSURE_NEEDS_USER_DECISION`. The exact 16-row frozen inventory has zero certified 2017--2025 deterministic replays; P1, P2, P3, and G2 retain only authorization-dependent routes, while the other 12 are hard-blocked. Terminal status sync requires token `JOB55`. The next user gate is whether to authorize a compliant source-rights/access route for one or more of P1, P2, P3, or G2; any G5 tournament remains separately gated even if a later series is certified. The 2026 holdout remains sealed, and no automatic G5, Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
 
 ## Governance checkpoint
 
 - JOB54 ran the information-first G expansion funnel without changing TW-G3/RED/G4: source/PIT closure failed closed for all nonredundant candidates, no failed candidate was replaced, and no 2026 outcome or G5 model work occurred. See `RESULTS/JOB54_G_INFORMATION_EXPANSION_20260913.md`.
+- JOB55 closed the same frozen 16 concepts at source/PIT level without replacement, fitting, or promotion. Zero rows are certified; P1/P2/P3/G2 require user authorization for their remaining compliant access/rights routes and the other 12 are hard-blocked. See `RESULTS/JOB55_G5_SOURCE_PIT_CLOSURE_20260913.md` and its compact closure ledger.
 - JOB53 added the authoritative Reuse-First Agent Policy: useful same-domain agents are resumed with delta-only context, replacements use compact task-local batons when needed, and genuinely independent new agents are dispatched in one parallel wave. It creates no global registry, watcher, or daemon and does not weaken safety or verification requirements.
 - The executor token-efficiency maintenance task is complete: executor activity is observable through transient `RUNNING`/`PENDING`, managed superseded temporary state is non-blocking, remote dispatch metadata is observed before a hygiene STOP, and verbatim authority duplication has a focused compliance gate. It does not authorize research work.
 - The completed architecture refactor result and final audit are `RESULTS/GOV_ARCHITECTURE_REFACTOR_20260912.md` and `RESULTS/GOV_ARCHITECTURE_REFACTOR_RULE_AUDIT_20260912.md`.

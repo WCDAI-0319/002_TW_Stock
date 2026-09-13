@@ -32,6 +32,16 @@ def assert_same_probe_hash(config_hashes: list[str]) -> None:
         raise ValueError("all comparisons must use one frozen probe")
 
 
+def assert_source_closure_ledger(rows: list[dict], frozen_ids: set[str]) -> None:
+    """Require one terminal source/PIT classification for every frozen concept."""
+    ids = [row.get("candidate_id") for row in rows]
+    if len(ids) != len(set(ids)) or set(ids) != frozen_ids:
+        raise ValueError("closure ledger must preserve the exact frozen candidate IDs")
+    allowed = {"CERTIFIED", "HARD_BLOCKED", "NEED_USER"}
+    if any(row.get("terminal_status") not in allowed for row in rows):
+        raise ValueError("closure ledger contains a nonterminal classification")
+
+
 def fit_train_standardizer(training: pd.Series) -> dict[str, float]:
     values = pd.to_numeric(training, errors="coerce").dropna()
     if values.empty:

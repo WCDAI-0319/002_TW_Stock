@@ -1,0 +1,24 @@
+{
+  "task_id": "JOB55-G5-SOURCE-PIT-CLOSURE-20260913",
+  "input_blob": "4e53f4748f4baf84d35a7f4b7effd7b65dff0c15",
+  "frozen_inventory": {
+    "path": "RESULTS/JOB54_STAGE1_G_INFORMATION_INVENTORY_20260913.csv",
+    "sha256": "44fe841acd11dd83c695766196c5ea3bcbf3dfc255e37c1860dde92c2fff5272",
+    "candidate_ids": ["C1", "C2", "C3", "C4", "P1", "P2", "P3", "P4", "G1", "G2", "G3", "G4", "M1", "M2", "M3", "M4"],
+    "families": {"Credit_Liquidity": 4, "Positioning_Internals": 4, "Global_Transmission": 4, "Macro_Leading": 4},
+    "replacement_after_failure": false
+  },
+  "source_family_routes": [
+    {"route_id": "E01_CBC", "tier": "A", "consumers": ["C1", "C2", "C4", "G3"]},
+    {"route_id": "E02_FRED_ALFRED", "tier": "B", "consumers": ["C3"]},
+    {"route_id": "E03_TWSE", "tier": "A", "consumers": ["P1", "P2", "P4"]},
+    {"route_id": "E04_TAIFEX", "tier": "A", "consumers": ["P3"]},
+    {"route_id": "E05_CBOE", "tier": "A", "consumers": ["G1", "G2"]},
+    {"route_id": "E06_NASDAQ", "tier": "A", "consumers": ["G4"]},
+    {"route_id": "E07_DGBAS", "tier": "A", "consumers": ["M1"]},
+    {"route_id": "E08_CIER", "tier": "B", "consumers": ["M2"]},
+    {"route_id": "E09_MOF_CUSTOMS", "tier": "A", "consumers": ["M3"]},
+    {"route_id": "E10_NDC", "tier": "A", "consumers": ["M4"]}
+  ],
+  "guard": {"uses_2026_outcomes": false, "candidate_count": 16, "stable_ids_verified": true}
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "JOB55-G5-SOURCE-PIT-CLOSURE-20260913",
+  "stage0_path": "RESULTS/JOB55_STAGE0_G5_SOURCE_PIT_ROUTE_FREEZE_20260913.json",
+  "evidence": [
+    {"evidence_id": "E01_CBC", "tier": "A", "source_identity": "Central Bank of the Republic of China (Taiwan) official routes", "document_hash": "08cccecf94789fc17be4b49872f10c0214e0f9d92f689639eb7413f311963776", "consumers": ["C1", "C2", "C4", "G3"], "archive_2017_2025": "UNPROVEN_EXCEPT_G3_RAW_YEARS", "closure": "FAIL_CLOSED"},
+    {"evidence_id": "E02_FRED_ALFRED", "tier": "B", "source_identity": "FRED/ALFRED route for ICE BofA US High Yield OAS", "document_hash": null, "consumers": ["C3"], "archive_2017_2025": "UNPROVEN_VINTAGE_CHAIN", "closure": "FAIL_CLOSED"},
+    {"evidence_id": "E03_TWSE", "tier": "A", "source_identity": "Taiwan Stock Exchange official historical service", "document_hash": null, "consumers": ["P1", "P2", "P4"], "archive_2017_2025": "UNPROVEN_OR_COMMERCIAL", "closure": "P1_P2_NEED_USER;P4_REDUNDANT"},
+    {"evidence_id": "E04_TAIFEX", "tier": "A", "source_identity": "Taiwan Futures Exchange institutional OI official route", "document_hash": "d950ddb8a4105b75a4e13fd70961f13c6f525f03a7fa3a9d4d499d80e5e3c844", "consumers": ["P3"], "archive_2017_2025": "PARTIAL_PUBLIC_THREE_YEAR_WINDOW", "closure": "NEED_USER_FOR_HISTORICAL_APPLICATION"},
+    {"evidence_id": "E05_CBOE", "tier": "A", "source_identity": "Cboe public historical/advanced-chart routes", "document_hash": "94a7ebff487a41b1f94ad4556b84a523f7f8bf392c921bbc77b9eed68022ec46", "consumers": ["G1", "G2"], "archive_2017_2025": "UNPROVEN_HISTORICAL_VINTAGE", "closure": "G1_FAIL_CLOSED;G2_NEED_USER_FOR_RIGHTS"},
+    {"evidence_id": "E06_NASDAQ", "tier": "A", "source_identity": "Nasdaq input named by historical foundation", "document_hash": null, "consumers": ["G4"], "archive_2017_2025": "NOT_REQUIRED_REDUNDANT", "closure": "HARD_BLOCKED_SEMANTIC_REDUNDANCY"},
+    {"evidence_id": "E07_DGBAS", "tier": "A", "source_identity": "DGBAS input named by historical foundation", "document_hash": null, "consumers": ["M1"], "archive_2017_2025": "NOT_REQUIRED_REDUNDANT", "closure": "HARD_BLOCKED_SEMANTIC_REDUNDANCY"},
+    {"evidence_id": "E08_CIER", "tier": "B", "source_identity": "CIER dated PDF archive route", "document_hash": null, "consumers": ["M2"], "archive_2017_2025": "UNPROVEN", "closure": "FAIL_CLOSED"},
+    {"evidence_id": "E09_MOF_CUSTOMS", "tier": "A", "source_identity": "Ministry of Finance Customs official trade route", "document_hash": null, "consumers": ["M3"], "archive_2017_2025": "UNPROVEN_RELEASE_VINTAGE", "closure": "FAIL_CLOSED"},
+    {"evidence_id": "E10_NDC", "tier": "A", "source_identity": "National Development Council official route", "document_hash": null, "consumers": ["M4"], "archive_2017_2025": "UNPROVEN", "closure": "FAIL_CLOSED"}
+  ],
+  "focused_checks": {"all_16_consumed_once": true, "source_family_batched": true, "new_sources_added": false, "uses_2026_outcomes": false}
+}
