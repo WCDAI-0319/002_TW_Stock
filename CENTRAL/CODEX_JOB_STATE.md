@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB56-G5-INFORMATION-FOUNDATION-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 595c86f255b86356bd83ded28b25d02faf7dd2e3
@@ -8,6 +8,3 @@ dispatch_base_commit: fe07d41a61247bce17134278a2d87ed0ca72637e
 dispatch_parent_commit: b005334c4eb8201678dc5dbc948d515bc0c75b1d
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: fe07d41a61247bce17134278a2d87ed0ca72637e
-running_input_blob: 595c86f255b86356bd83ded28b25d02faf7dd2e3
