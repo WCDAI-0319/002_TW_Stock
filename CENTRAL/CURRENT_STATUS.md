@@ -33,7 +33,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB47 is blocked pending (1) a canonical, hash-recorded, PIT-timed 2017-2025 TAIEX close panel sufficient to freeze objective events and labels, and (2) an explicit user decision whether Challenger C may use only the five fully `PIT_CERTIFIED` sensors or whether the 29 `PIT_AMBER_EXPLICIT_GAP` observations remain sensitivity-only. `gpt-dispatch` is the sole dispatch authority. The 2026 holdout remains sealed; no canonical RED promotion, automatic follow-up, Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
+JOB48 resolved the JOB47 close-panel and Challenger-C-policy blockers, but returned `NO_CLEAR_WINNER`; TW-G3 RED remains the immutable champion and C remains sensitivity-only unless explicitly re-authorized. The next user decision is to review JOB48 A/B per-event and chronological-fold evidence and decide whether to authorize another RED-tuning hypothesis. `gpt-dispatch` is the sole dispatch authority. The 2026 holdout remains sealed; no canonical RED promotion, automatic follow-up, Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
 
 ## Governance checkpoint
 
