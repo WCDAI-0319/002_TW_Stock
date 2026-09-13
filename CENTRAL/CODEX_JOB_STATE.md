@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB57R-G-EXISTING-FOUNDATION-VALIDATION-TUNING-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 65459813de11c72dc43140d343305ceefb8d0ebd
@@ -8,6 +8,3 @@ dispatch_base_commit: d9ebcd968791ac80ff8304b908e6b6114416e8f2
 dispatch_parent_commit: 0cbbe41c2201ed72082015cf6bc0209317e83ebe
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: d9ebcd968791ac80ff8304b908e6b6114416e8f2
-running_input_blob: 65459813de11c72dc43140d343305ceefb8d0ebd
