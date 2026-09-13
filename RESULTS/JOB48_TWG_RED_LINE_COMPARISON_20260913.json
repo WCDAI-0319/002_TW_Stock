@@ -1,0 +1,61 @@
+{
+  "task_id": "JOB48-TWG-TAIEX-CLOSE-RECOVERY-AND-RED-RESUME-20260913",
+  "period": "2017-2025",
+  "panel_hash": "7be4c22b3d1608a689a44f37c26652777fd7ab7e4f31fde4eed4d8749dab278f",
+  "folds": [
+    {
+      "test_year": 2020,
+      "train_rows": 735,
+      "test_rows": 245,
+      "threshold": 0.500000000000003
+    },
+    {
+      "test_year": 2021,
+      "train_rows": 980,
+      "test_rows": 244,
+      "threshold": 0.5826050600465813
+    },
+    {
+      "test_year": 2022,
+      "train_rows": 1224,
+      "test_rows": 246,
+      "threshold": 0.5521762840656894
+    },
+    {
+      "test_year": 2023,
+      "train_rows": 1470,
+      "test_rows": 239,
+      "threshold": 0.5364684482506513
+    },
+    {
+      "test_year": 2024,
+      "train_rows": 1709,
+      "test_rows": 242,
+      "threshold": 0.5317368150687231
+    },
+    {
+      "test_year": 2025,
+      "train_rows": 1951,
+      "test_rows": 223,
+      "threshold": 0.5270557288921278
+    }
+  ],
+  "champion": {
+    "red_days": 59,
+    "recall_major20": 0.0,
+    "false_red_days": 59
+  },
+  "challenger_a": {
+    "red_days": 115,
+    "recall_major20": 0.0,
+    "false_red_days": 115
+  },
+  "challenger_b": {
+    "red_days": 191,
+    "recall_major20": 0.20754716981132076,
+    "false_red_days": 180
+  },
+  "challenger_c": "SENSITIVITY_ONLY_NOT_WINNER_ELIGIBLE",
+  "recommendation": "NO_CLEAR_WINNER",
+  "reason": "A/B do not demonstrate a clear robust win under sparse major20 labels and chronological folds."
+}
