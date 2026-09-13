@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB50-TWG-RED-PREPEAK-REEVALUATION-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 51e5eae09d77029442202dcddc7bdb1cab683043
@@ -8,6 +8,3 @@ dispatch_base_commit: c06d30ea67ed133f8c29a26e5c6341c9c457538c
 dispatch_parent_commit: 39e4f79d1e08a29f414bc89aba558a5ac48a1944
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: RUNNING
-running_main_base: c06d30ea67ed133f8c29a26e5c6341c9c457538c
-running_input_blob: 51e5eae09d77029442202dcddc7bdb1cab683043
