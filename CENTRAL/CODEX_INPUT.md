@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB48-TWG-TAIEX-CLOSE-RECOVERY-AND-RED-RESUME-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
