@@ -1,0 +1,13 @@
+{
+  "task_id": "JOB57R-G-EXISTING-FOUNDATION-VALIDATION-TUNING-20260913",
+  "completion": "JOB57R_G_EXISTING_FOUNDATION_VALIDATION_TUNING_COMPLETE",
+  "recommendation": "TWG3_REMAINS_BEST_AVAILABLE",
+  "challenger": {"id":"B1R_RIDGE_LAMBDA","architecture":"B1_multitask_hazard","single_tuned_axis":"ridge_lambda_only","frozen_grid":[1.0,5.0,20.0],"selected_by_outer_fold":{"2020":1.0,"2022":1.0,"2024":1.0,"2021_control":1.0}},
+  "primary_comparison": {"job52_b1":{"primary_hits":2,"primary_events":3,"calm_warning_rate":0.13949631263363976,"dd20_spearman":0.009366642942996222,"dd60_spearman":-0.008694581637946583,"dd120_spearman":0.018382374062618903},"challenger":{"primary_hits":2,"primary_events":3,"calm_warning_rate":0.15350560519626136,"dd20_spearman":0.02166737231506181,"dd60_spearman":0.008287235494628306,"dd120_spearman":0.030062170054546977}},
+  "loeo_primary_recall":{"omit_E002":0.5,"omit_E004":1.0,"omit_E005":0.5},
+  "twg3_common_continuous_metric_status":"NOT_COMPARABLE_DATE_LEVEL_G_STATE_UNAVAILABLE; canonical baseline remains immutable",
+  "research_only":true,
+  "engine_changed":false,
+  "uses_2026":false,
+  "evidence_references":["RESULTS/JOB57R_G_FOLD_COMPARISON_20260913.csv","RESULTS/JOB57R_G_EVENT_COMPARISON_20260913.csv","RESULTS/JOB57R_G_REENTRY_COMPARISON_20260913.csv","RESULTS/JOB57R_G_EXISTING_FOUNDATION_SUMMARY_20260913.json"]
+}

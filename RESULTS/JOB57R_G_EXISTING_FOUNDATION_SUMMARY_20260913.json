@@ -1,0 +1,73 @@
+{
+  "task_id": "JOB57R-G-EXISTING-FOUNDATION-VALIDATION-TUNING-20260913",
+  "challenger": {
+    "id": "B1R_RIDGE_LAMBDA",
+    "frozen_axis": "ridge_lambda_only",
+    "ridge_lambda_grid": [
+      1.0,
+      5.0,
+      20.0
+    ],
+    "warning_quantile": 0.1
+  },
+  "input_hashes": {
+    "DATA\\derived\\tw_g_job1\\historical_daily_foundation_twg3_20260913\\daily_g_ledger_2017_2025.csv": "674c408e5f89dcfb2e2ba8eda9ab909e4336418035cbf5ab60206454a177614b",
+    "DATA\\derived\\tw_g_job48\\taiex_close_2017_2025.csv": "7be4c22b3d1608a689a44f37c26652777fd7ab7e4f31fde4eed4d8749dab278f",
+    "DATA\\derived\\tw_g_job48\\red_event_registry_2017_2025.csv": "ef93efda1e973848b816366e8bcf638a86b2bcd367a5586114461ce75457b866",
+    "CODE\\tw_g\\g4_research.py": "4c59cb1a81260f353979c120bbc41e41931757098c033ecc055820bd4d61487d",
+    "CODE\\tw_g\\g4_safety.py": "abf0f14ca7355313434a74f2e8e7b67debc203a6b4cd20b3e4a8cd173c321554",
+    "CODE\\tw_g\\run_job52_g4_research.py": "40cd77e1ae63a47b1430aa4b53a3e29acc848aa999c20bfd2b4c77d8c08196e7",
+    "CODE\\tw_g\\engine.py": "b3e1bb07f88dee4481bb1cd05c44e7ad7f3d72f78db38d2948f60eeac41b16a4"
+  },
+  "folds": {
+    "primary": [
+      2020,
+      2022,
+      2024
+    ],
+    "control": 2021
+  },
+  "comparison": [
+    {
+      "candidate": "TWG3",
+      "primary_hits": 0,
+      "primary_events": 3,
+      "primary_recall": 0.0,
+      "calm_warning_rate": 0.0,
+      "dd20_spearman": null,
+      "dd60_spearman": null,
+      "dd120_spearman": null,
+      "max_event_hit_share": 0.0,
+      "year_hit_count": 0
+    },
+    {
+      "candidate": "JOB52_B1",
+      "primary_hits": 2,
+      "primary_events": 3,
+      "primary_recall": 0.6666666666666666,
+      "calm_warning_rate": 0.13949631263363976,
+      "dd20_spearman": 0.009366642942996222,
+      "dd60_spearman": -0.008694581637946583,
+      "dd120_spearman": 0.018382374062618903,
+      "max_event_hit_share": 1.0,
+      "year_hit_count": 2
+    },
+    {
+      "candidate": "B1R_RIDGE_LAMBDA",
+      "primary_hits": 2,
+      "primary_events": 3,
+      "primary_recall": 0.6666666666666666,
+      "calm_warning_rate": 0.15350560519626136,
+      "dd20_spearman": 0.02166737231506181,
+      "dd60_spearman": 0.008287235494628306,
+      "dd120_spearman": 0.030062170054546977,
+      "max_event_hit_share": 1.0,
+      "year_hit_count": 2
+    }
+  ],
+  "reentry_rows": 9,
+  "recommendation": "TWG3_REMAINS_BEST_AVAILABLE",
+  "research_only": true,
+  "uses_2026": false,
+  "engine_changed": false
+}

@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB56D_G5_CLOSURE_AND_FALLBACK_COMPLETE`
+mainline_status: `JOB57R_G_EXISTING_FOUNDATION_VALIDATION_TUNING_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-G5 is closed for this run as `G5_FOUNDATION_NOT_FEASIBLE_UNDER_IMMEDIATE_FREE_ONLY`. This is an information-foundation conclusion, not a G5 model failure: no admissible G5 tournament ever began because the fixed 8-feature / 4-family gate was not met. TW-G3 remains the canonical G engine/state baseline. JOB57 and JOB58 are `CLOSED_NOT_STARTED_FOR_THIS_RUN`, not automatic next steps. The first remaining gate is a Job1 coordinator/mainline review of the existing `BLOCKED_EXTERNAL_UNRESOLVED` TWSE/TPEx MI_INDEX/T86 source condition; it does not declare Job1 complete or authorize Job2. The 2026 holdout remains sealed.
+JOB57R completed the separately authorized existing-foundation study and returns `TWG3_REMAINS_BEST_AVAILABLE`. The sole B1-derived ridge-λ challenger retained B1's 2/3 primary-event coverage but raised calm warning burden from 13.95% to 15.35%; its small DD rank gains were insufficient and remained event-concentrated. It is research-only and not promoted. No further automatic G tuning is authorized. G5 remains closed under its independent immediate-free-only foundation boundary; JOB57/JOB58 stay `CLOSED_NOT_STARTED_FOR_THIS_RUN`. The first remaining gate is a Job1 coordinator/mainline review of the existing `BLOCKED_EXTERNAL_UNRESOLVED` TWSE/TPEx MI_INDEX/T86 source condition; it does not declare Job1 complete or authorize Job2. The 2026 holdout remains sealed.
 
 ## Governance checkpoint
 
@@ -44,6 +44,7 @@ G5 is closed for this run as `G5_FOUNDATION_NOT_FEASIBLE_UNDER_IMMEDIATE_FREE_ON
 - JOB55 closed the same frozen 16 concepts at source/PIT level without replacement, fitting, or promotion. Zero rows are certified; P1/P2/P3/G2 require user authorization for their remaining compliant access/rights routes and the other 12 are hard-blocked. See `RESULTS/JOB55_G5_SOURCE_PIT_CLOSURE_20260913.md` and its compact closure ledger.
 - JOB56C retried the frozen 24-slot JOB56B roster using only immediately accessible free routes, with no candidate replacement. Three current Cboe objects were retained and hashed, but no candidate closed source/PIT/replay; the terminal result is `G5_INFORMATION_FOUNDATION_INSUFFICIENT`. See `RESULTS/JOB56C_G5_IMMEDIATE_FREE_SOURCE_CLOSURE_20260913.md` and Stage 1--5 evidence.
 - JOB56D formally closed the G5 clean-rebuild branch under the immediate-free-only boundary. The closure is information-foundation infeasibility, not a rejected model architecture: JOB57/JOB58 are `CLOSED_NOT_STARTED_FOR_THIS_RUN`, and TW-G3 remains canonical. See `RESULTS/JOB56D_G5_CLOSURE_AND_FALLBACK_20260913.md` and its compact summary.
+- JOB57R evaluated one B1-derived ridge-λ challenger on the frozen 2017-2025 foundation. It did not achieve balanced improvement, so `TWG3_REMAINS_BEST_AVAILABLE`; no canonical mutation or further automatic G tuning is authorized. See `RESULTS/JOB57R_G_EXISTING_FOUNDATION_VALIDATION_TUNING_20260913.md` and its comparison evidence.
 - JOB53 added the authoritative Reuse-First Agent Policy: useful same-domain agents are resumed with delta-only context, replacements use compact task-local batons when needed, and genuinely independent new agents are dispatched in one parallel wave. It creates no global registry, watcher, or daemon and does not weaken safety or verification requirements.
 - The executor token-efficiency maintenance task is complete: executor activity is observable through transient `RUNNING`/`PENDING`, managed superseded temporary state is non-blocking, remote dispatch metadata is observed before a hygiene STOP, and verbatim authority duplication has a focused compliance gate. It does not authorize research work.
 - The completed architecture refactor result and final audit are `RESULTS/GOV_ARCHITECTURE_REFACTOR_20260912.md` and `RESULTS/GOV_ARCHITECTURE_REFACTOR_RULE_AUDIT_20260912.md`.
