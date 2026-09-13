@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB46-GOV-CURRENT-STATUS-SYNC-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 4a3e42afb2dc6ffc371cd0cc64ebe297787ecc97
@@ -8,6 +8,3 @@ dispatch_base_commit: f954301cec8d46bdc65034b78e41d66fb5336b14
 dispatch_parent_commit: ba254b0bae0ce89016d1529b07fdd47eaf7901c9
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: RUNNING
-running_main_base: f954301cec8d46bdc65034b78e41d66fb5336b14
-running_input_blob: 4a3e42afb2dc6ffc371cd0cc64ebe297787ecc97
