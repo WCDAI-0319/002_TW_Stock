@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB54-G-INFORMATION-EXPANSION-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 95516d93a88da6fbf79606278dc842cf5b89819b
@@ -8,6 +8,3 @@ dispatch_base_commit: 233727657f82b81ac352c19722c54d6391f8b37b
 dispatch_parent_commit: 6b73f688476259357a06618acf866c622d3305f1
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 233727657f82b81ac352c19722c54d6391f8b37b
-running_input_blob: 95516d93a88da6fbf79606278dc842cf5b89819b
