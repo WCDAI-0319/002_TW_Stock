@@ -1,0 +1,115 @@
+{
+  "task_id": "JOB52-G4-CONTINUOUS-SAFETY-RESEARCH-20260913",
+  "primary_summary": [
+    {
+      "candidate": "A1",
+      "primary_hits": 0,
+      "primary_events": 3,
+      "calm_warning_rate": 0.07518336983348976,
+      "dd20_spearman": -0.055399599606305305,
+      "dd60_spearman": -0.11913273324527818,
+      "dd120_spearman": -0.28297671955256487,
+      "primary_recall": 0.0
+    },
+    {
+      "candidate": "A2",
+      "primary_hits": 0,
+      "primary_events": 3,
+      "calm_warning_rate": 0.08586922515382207,
+      "dd20_spearman": -0.020973323784209453,
+      "dd60_spearman": -0.11169871816349419,
+      "dd120_spearman": -0.24958739531104404,
+      "primary_recall": 0.0
+    },
+    {
+      "candidate": "A3",
+      "primary_hits": 0,
+      "primary_events": 3,
+      "calm_warning_rate": 0.08465255327284736,
+      "dd20_spearman": 0.06195303997406917,
+      "dd60_spearman": -0.06041321713861946,
+      "dd120_spearman": -0.14140315409358117,
+      "primary_recall": 0.0
+    },
+    {
+      "candidate": "B1",
+      "primary_hits": 2,
+      "primary_events": 3,
+      "calm_warning_rate": 0.13949631263363976,
+      "dd20_spearman": 0.009366642942996222,
+      "dd60_spearman": -0.008694581637946583,
+      "dd120_spearman": 0.018382374062618903,
+      "primary_recall": 0.6666666666666666
+    },
+    {
+      "candidate": "B2",
+      "primary_hits": 2,
+      "primary_events": 3,
+      "calm_warning_rate": 0.13949631263363976,
+      "dd20_spearman": 0.009366642942996222,
+      "dd60_spearman": -0.008694581637946583,
+      "dd120_spearman": 0.018382374062618903,
+      "primary_recall": 0.6666666666666666
+    },
+    {
+      "candidate": "B3",
+      "primary_hits": 2,
+      "primary_events": 3,
+      "calm_warning_rate": 0.13949631263363976,
+      "dd20_spearman": 0.009366642942996222,
+      "dd60_spearman": -0.008694581637946583,
+      "dd120_spearman": 0.018382374062618903,
+      "primary_recall": 0.6666666666666666
+    },
+    {
+      "candidate": "C1",
+      "primary_hits": 0,
+      "primary_events": 3,
+      "calm_warning_rate": 0.07379984009455279,
+      "dd20_spearman": -0.1864385921333975,
+      "dd60_spearman": -0.24151263504386714,
+      "dd120_spearman": -0.435677966719735,
+      "primary_recall": 0.0
+    },
+    {
+      "candidate": "C2",
+      "primary_hits": 1,
+      "primary_events": 3,
+      "calm_warning_rate": 0.1422150750453571,
+      "dd20_spearman": 0.056145315884285174,
+      "dd60_spearman": 0.0008974956985553321,
+      "dd120_spearman": -0.05596655254690166,
+      "primary_recall": 0.3333333333333333
+    },
+    {
+      "candidate": "C3",
+      "primary_hits": 1,
+      "primary_events": 3,
+      "calm_warning_rate": 0.14637354119562238,
+      "dd20_spearman": 0.061639921667112664,
+      "dd60_spearman": 0.005621527493211764,
+      "dd120_spearman": -0.04392956211914584,
+      "primary_recall": 0.3333333333333333
+    }
+  ],
+  "job50_reference": {
+    "A": {
+      "oos_primary_recall": 0.0,
+      "extended_recall": 0.0,
+      "postpeak_only": 3
+    },
+    "B": {
+      "oos_primary_recall": 0.0,
+      "extended_recall": 0.3333333333333333,
+      "postpeak_only": 4
+    },
+    "Champion": {
+      "oos_primary_recall": 0.0,
+      "extended_recall": 0.0,
+      "postpeak_only": 4
+    },
+    "recommendation": "PREPEAK_EVIDENCE_INCONCLUSIVE",
+    "inputs_hash": "b1e5206064db52cf605800c16150d2e278e5b39f2ba44d2c3ffcf83ee0eaa457"
+  },
+  "decision": "no candidate is automatically promoted; robust-win review required"
+}

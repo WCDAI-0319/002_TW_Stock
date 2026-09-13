@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_COMPLETE`
+mainline_status: `JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -17,6 +17,7 @@ governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 - JOB48 recovered a Tier-A official TWSE 2017-2025 TAIEX close panel (2,194 rows) and resumed the isolated RED study. Chronological A/B comparison returned `NO_CLEAR_WINNER`; TW-G3 RED remains immutable. C5/C34 remain sensitivity-only. See `RESULTS/JOB48_TWG_RED_LINE_RECOVERY_AND_RESUME_20260913.md`.
 - JOB50 re-scored frozen Champion/A/B RED episodes against ex-post major/severe peaks. Primary pre-peak recall was zero; B alone had limited extended warning. The evidence is `PREPEAK_EVIDENCE_INCONCLUSIVE`; no RED promotion or tuning is authorized. See `RESULTS/JOB50_TWG_RED_PREPEAK_REEVALUATION_20260913.md`.
 - JOB51 added explicit executor activity state and terminal current-status sync gating, then evaluated frozen-feature pre-peak hypotheses. No candidate met the credible 2/3 primary-event gate; no RED promotion is authorized. See `RESULTS/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_20260913.md`.
+- JOB52 evaluated a research-only continuous 0--100 G4 Safety Score across additive, multi-task hazard, and dynamic latent-state families. B1 reached two of three primary-event warnings but was rejected: its calm-warning burden was 13.95% and its DD20/DD60/DD120 rank association was near zero. Feature-family ablation and leave-one-event-out checks did not establish a robust improvement. The terminal outcome is `G4_RESEARCH_NO_ROBUST_IMPROVEMENT`; no engine/model promotion, Job2 work, or 2026 use occurred. See `RESULTS/JOB52_STAGE6_G4_TERMINAL_20260913.md` and the Stage 0--5 artifacts.
 - The current TW-G3 deterministic 2017-2025 replay is at `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/`: 34 PIT-certified materialized slots, 10 semantic-fail-closed slots, and 25 original-contract acquisition/materialization gaps. P1.6 is the newly materialized `SEMANTIC_EQUIVALENT` slot; P6.2 remains `EXACT_ORIGINAL` and extends from 22 to 71 as-released MOF observations. All 35 non-materialized/fail-closed slots remain `NA` and are explicitly classified `ACQUISITION_OR_MATERIALIZATION_GAP`; none was converted to structural ineligibility.
 - Monster50's dated-industry hard gap remains closed; its current audit has zero missing historical tradable-security-date industry rows, unmapped codes, unresolved market rows, lifecycle conflicts, event-chain conflicts, and failure rows.
 - Rapid20 source certification remains `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED` and `PIT_PROXY_RESEARCH_ONLY`; it is independent of this checkpoint.
@@ -35,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB51 is terminal: executor activity is explicitly recorded as ACTIVE/INTERRUPTED/PENDING and terminal status sync requires token `JOB51`. Its frozen pre-peak hypothesis tournament returned `PREPEAK_NO_CREDIBLE_HYPOTHESIS`; TW-G3 RED remains immutable. The next user gate is whether to authorize a distinct RED research hypothesis. The 2026 holdout remains sealed; no automatic Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
+JOB52 is terminal: G4 research returned `G4_RESEARCH_NO_ROBUST_IMPROVEMENT`; its continuous 0--100 candidate score is not promoted and TW-G3 RED remains immutable. Terminal status sync requires token `JOB52`. The next user gate is whether to authorize a distinct research direction with independent source/PIT closure; the 2026 holdout remains sealed, and no automatic Job2, allocation, sizing, NAV, optimization, release, or performance work is authorized.
 
 ## Governance checkpoint
 

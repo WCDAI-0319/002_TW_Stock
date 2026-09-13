@@ -1,0 +1,118 @@
+{
+  "task_id": "JOB52-G4-CONTINUOUS-SAFETY-RESEARCH-20260913",
+  "distribution_stability": [
+    {
+      "candidate": "A1",
+      "safety_mean_range": 52.139074097807416,
+      "r_share_range": 0.7639277622284419,
+      "g_share_range": 0.5084299613487938
+    },
+    {
+      "candidate": "A2",
+      "safety_mean_range": 50.64127192482573,
+      "r_share_range": 0.7312741570038651,
+      "g_share_range": 0.487904838064774
+    },
+    {
+      "candidate": "A3",
+      "safety_mean_range": 40.11622688526296,
+      "r_share_range": 0.5925629748100759,
+      "g_share_range": 0.3526589364254298
+    },
+    {
+      "candidate": "B1",
+      "safety_mean_range": 41.46845516828616,
+      "r_share_range": 0.6991536718645875,
+      "g_share_range": 0.044715447154471545
+    },
+    {
+      "candidate": "B2",
+      "safety_mean_range": 41.46845516828616,
+      "r_share_range": 0.6991536718645875,
+      "g_share_range": 0.044715447154471545
+    },
+    {
+      "candidate": "B3",
+      "safety_mean_range": 41.46845516828616,
+      "r_share_range": 0.6991536718645875,
+      "g_share_range": 0.044715447154471545
+    },
+    {
+      "candidate": "C1",
+      "safety_mean_range": 57.515247802439625,
+      "r_share_range": 0.8252032520325203,
+      "g_share_range": 0.5947954151672664
+    },
+    {
+      "candidate": "C2",
+      "safety_mean_range": 46.55679947131014,
+      "r_share_range": 0.7764227642276422,
+      "g_share_range": 0.0
+    },
+    {
+      "candidate": "C3",
+      "safety_mean_range": 46.460422767000985,
+      "r_share_range": 0.7560975609756098,
+      "g_share_range": 0.0
+    }
+  ],
+  "frozen_best_observed_but_rejected": {
+    "primary_hits": 2,
+    "primary_events": 3,
+    "primary_recall": 0.6666666666666666,
+    "calm_warning_rate": 0.13949631263363976,
+    "dd20_spearman": 0.009366642942996222,
+    "dd60_spearman": -0.008694581637946583,
+    "dd120_spearman": 0.018382374062618903
+  },
+  "economic_family_ablation": [
+    {
+      "omitted_family": "risk_level",
+      "primary_recall": 0.6666666666666666,
+      "delta_recall": 0.0,
+      "calm_warning_rate": 0.3563069459760704,
+      "delta_calm_warning_rate": 0.21681063334243061,
+      "dd20_spearman": -0.023025368385354808,
+      "delta_dd20_spearman": -0.03239201132835103
+    },
+    {
+      "omitted_family": "coverage",
+      "primary_recall": 0.6666666666666666,
+      "delta_recall": 0.0,
+      "calm_warning_rate": 0.04657623355366558,
+      "delta_calm_warning_rate": -0.09292007907997418,
+      "dd20_spearman": -0.017409988738409737,
+      "delta_dd20_spearman": -0.02677663168140596
+    },
+    {
+      "omitted_family": "dynamics",
+      "primary_recall": 0.6666666666666666,
+      "delta_recall": 0.0,
+      "calm_warning_rate": 0.12747430011782118,
+      "delta_calm_warning_rate": -0.012022012515818581,
+      "dd20_spearman": -0.06255021105068712,
+      "delta_dd20_spearman": -0.07191685399368333
+    }
+  ],
+  "leave_one_primary_event_out": [
+    {
+      "omitted_event": "E002",
+      "primary_hits": 1,
+      "primary_events": 2,
+      "primary_recall": 0.5
+    },
+    {
+      "omitted_event": "E004",
+      "primary_hits": 2,
+      "primary_events": 2,
+      "primary_recall": 1.0
+    },
+    {
+      "omitted_event": "E005",
+      "primary_hits": 1,
+      "primary_events": 2,
+      "primary_recall": 0.5
+    }
+  ],
+  "limit": "B1 is rejected despite two event hits: burden is elevated and downside correlations are near zero; ablations are robustness evidence, not a post-hoc rescue."
+}
