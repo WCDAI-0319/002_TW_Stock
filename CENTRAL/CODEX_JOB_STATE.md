@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB55-G5-SOURCE-PIT-CLOSURE-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 4e53f4748f4baf84d35a7f4b7effd7b65dff0c15
@@ -8,6 +8,3 @@ dispatch_base_commit: efcd7bef6a391971d361f807ed2df371b178820a
 dispatch_parent_commit: 57d7a04630e0af298ce0199581003b9a84fb94af
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: efcd7bef6a391971d361f807ed2df371b178820a
-running_input_blob: 4e53f4748f4baf84d35a7f4b7effd7b65dff0c15
