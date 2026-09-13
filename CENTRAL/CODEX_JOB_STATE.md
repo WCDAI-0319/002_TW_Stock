@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB56R-G5-INFORMATION-DISCOVERY-REPAIR-20260913
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 171a9dbb76e5f22b763f82355ed3f71afccbd359
@@ -8,3 +8,6 @@ dispatch_base_commit: 39e68791a0f8b5d10cadb8204f2afd9f5d01c39b
 dispatch_parent_commit: 6e291dfbccfb9fc4c56a91ac55fe9e1b577f43da
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: 39e68791a0f8b5d10cadb8204f2afd9f5d01c39b
+running_input_blob: 171a9dbb76e5f22b763f82355ed3f71afccbd359
