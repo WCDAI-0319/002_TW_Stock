@@ -1,69 +1,69 @@
-status: COMPLETE
-task_id: JOB51-GOV-EXECUTOR-PREPEAK-RESEARCH-20260913
+status: READY
+task_id: JOB52-G4-CONTINUOUS-SAFETY-RESEARCH-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f701bd9cee581d75a4e302ef833e2dabe04a4a7a
-dispatch_parent_commit: 9a502692c708d1a183f42a982d546e57e464d091
+dispatch_base_commit: 8dc8f70614b3da0f50ca674f6556cd1349cd91c7
+dispatch_parent_commit: 58b8923fbc83a69919758c7e64a15fd519b11a01
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB51
+terminal_status_sync_token: JOB52
 
 use_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/backup/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
-- DATA/Download/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_DESIGN_20260913.md on gpt-dispatch
-- DATA/Download/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_PLAN_20260913.md on gpt-dispatch
-- RESULTS/JOB50_TWG_RED_PREPEAK_REEVALUATION_20260913.md
+- DATA/Download/JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_DESIGN_20260913.md on gpt-dispatch
+- DATA/Download/JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_PLAN_20260913.md on gpt-dispatch
+- RESULTS/JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_20260913.md
 - RESULTS/JOB50_TWG_RED_PREPEAK_SUMMARY_20260913.json
 - RESULTS/JOB50_TWG_RED_PREPEAK_EVENT_MATRIX_20260913.csv
 - RESULTS/JOB48_TWG_RED_TIMING_20260913.csv
 - DATA/derived/tw_g_job48/red_event_registry_2017_2025.csv
 - CENTRAL/CURRENT_STATUS.md
 - CENTRAL/WORKSPACE_POLICY.md
-- tools/do_job_preflight.ps1
-- tools/set_executor_status.ps1
-- tools/finalize_dispatch.ps1
+- MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md
 
 target:
-In one bounded job, close the known terminal-governance and executor-activity defects, then continue TW-G RED research with a pre-peak hypothesis tournament. Preserve TW-G3 as immutable champion and return only a recommendation for a later user decision.
+Research G4 as a continuous 0-100 market-safety / crash-risk engine. Preserve the G mission but allow parameters, formulas, variables, pool structure, transforms, lookbacks, weights, interactions, architecture and decision thresholds to change. G4 must estimate macro/market safety from PIT information, warn before major drawdowns, and produce an upstream safety signal suitable for later pool-cap and strategy-aggressiveness control. This job researches and validates candidates only; it does not canonically promote G4 or enter Job2.
 
 delta:
-- Execute the approved JOB51 design and implementation plan exactly.
-- Before governance/workflow mutation, create the scoped backup required by Backup Skill.
-- Governance lane: eliminate the stale-Next-Gate class of bug by adding a reusable terminal current-status consistency validator and wiring it into finalize before terminal ACK. Use dispatch metadata `terminal_status_sync_token`; for this job it is JOB51.
-- Executor lane: separate lifecycle from activity. Lifecycle remains READY/RUNNING/COMPLETE|BLOCKED|FAILED. Activity becomes ACTIVE/INTERRUPTED/PENDING. Preflight writes ACTIVE. Nonterminal executor stop must publish INTERRUPTED unless genuinely awaiting user input, which uses PENDING. Continue resumes either state to ACTIVE without a new preflight.
-- Explicitly document the host-boundary limitation: repo tooling can record/validate activity transitions but cannot autonomously detect an out-of-band model-turn end without the executor invoking the helper. Do not imply background execution or a watcher exists.
-- Repair `CENTRAL/CURRENT_STATUS.md` so JOB50 stale Next Gate is removed; at JOB51 terminal, current truth and first Next Gate paragraph must both synchronize to JOB51 before ACK.
-- Research lane: A stays closed. Run immutable Champion versus H1 Temporal Pool Synchronization, H2 State-Transition Hazard, and H3 Interpretable Precursor Rule.
-- Primary objective is RED in the strict 1-20 trading sessions before an ex-post >=15% / >=20% crash peak. Peak is evaluation-only and never a feature. Extended 21-40-day warning is secondary.
-- Primary event-chronological OOS challenge sequence is the 2020, 2022, and 2024 peaks; 2018 is prior warm-up/training history; 2021 correction is a negative/correction-discrimination challenge.
-- H1/H2 may use only existing PIT-safe pool/state/coverage/Pressure/route/missingness features and causal temporal transforms fit inside training folds. H3 must freeze a small bounded rule grid before OOS scoring. No sensor-level amber features or new source recovery.
-- A challenger is a `CREDIBLE_NEXT_HYPOTHESIS` only if it hits at least 2/3 primary OOS events inside 1-20 sessions, remains non-fragile under leave-one-event sensitivity, and calm false-warning burden is no more than 25% above Champion and no more than 5% of calm OOS days.
-- Emit exactly one research recommendation: PREPEAK_HYPOTHESIS_FOUND, PREPEAK_NO_CREDIBLE_HYPOTHESIS, or PREPEAK_EVIDENCE_MIXED.
-- Use independent lanes/agents where supported: governance+executor; H1+H2; H3+false-warning robustness; coordinator owns definitions, leakage control, final comparison, status synchronization and terminal recommendation.
-- Continue all currently executable work to terminal. A progress-only response is not terminal. If execution must stop nonterminal, publish executor_status INTERRUPTED before responding so Continue can resume the same lock.
+- Execute the approved JOB52 design and staged implementation plan exactly.
+- The central primitive is a continuous Safety Score 0-100, higher = safer. Green/Yellow/Orange/Red become a downstream decision-mapping layer rather than the primitive model target.
+- Research three linked targets: safety/downside level, pre-peak crash hazard, and deterioration dynamics (velocity/acceleration/persistence/regime transition).
+- Ex-post peaks/troughs are evaluation anchors only and must never enter decision-time features or fitting transforms.
+- Research freedom includes adding/dropping/recombining variables and economic pools, changing formulas, lookbacks, transforms, weights, nonlinearities, interactions and model family. Preserve interpretability/provenance at the economic-family level.
+- New variables may be acquired only from free/public auditable sources under OFFICIAL_PREFERRED + VERIFIED_NON_OFFICIAL_FALLBACK. No purchase, anti-bot bypass, or unverifiable narrative label is authorized. Source/PIT gaps fail closed.
+- At minimum compare: (A) interpretable additive/monotone safety model, (B) multi-task hazard/downside model, and (C) dynamic latent-state model with temporal and cross-family synchronization. A fourth structurally distinct family is allowed only if frozen before primary OOS scoring.
+- Use expanding chronological folds; all feature selection, transforms and calibration are fit inside each training window. 2018 is development/warm-up evidence; 2021 correction is a negative/control challenge; 2020/2022/2024 are primary major/severe crash challenges.
+- Freeze eligible feature universe and candidate search budget before primary OOS scoring. Post-freeze budget is <=12 materially distinct candidate specifications total.
+- Primary evaluation: 1-20 trading-session pre-peak event recall, first/closest lead, calm false-warning episodes/days, and remaining peak-to-trough downside after warning. Secondary: 21-40 extended warning, 20/60/120-session downside calibration/ranking, score monotonicity, persistence/whipsaw, correction discrimination, fold stability, leave-one-event sensitivity and economic-family ablation.
+- Only after a continuous score survivor is frozen may Stage 5 study monotone Green/Yellow/Orange/Red thresholds and abstract pool-cap multipliers / strategy-mode labels. Do not use portfolio outcomes to choose them.
+- Stage artifacts are mandatory and durable, but they are NOT approval gates. Produce Stage 0 through Stage 5 artifacts, then continue automatically to Stage 6 terminal synthesis without waiting for user input unless a genuine blocker exists.
+- Stages: 0 contract freeze; 1 feature/source + architecture freeze; 2 development screening; 3 chronological OOS tournament; 4 robustness/ablation/stability; 5 operational mapping study; 6 terminal synthesis.
+- Use independent lanes/agents where supported: feature/source eligibility; architecture/modeling; robustness/mapping; coordinator owns PIT/leakage contract, stage integration, candidate budget and terminal recommendation.
+- Do not stop on a progress-only response after any stage. Write the stage artifact and continue under the same RUNNING lock. If runtime interruption forces a nonterminal turn end, publish executor_status INTERRUPTED so Continue resumes the same JOB52 without new preflight.
+- Terminal recommendation must be exactly one: G4_RESEARCH_CANDIDATE_READY_FOR_USER_REVIEW, G4_RESEARCH_NEEDS_MORE_INFORMATION, or G4_RESEARCH_NO_ROBUST_IMPROVEMENT.
 
 boundaries:
 - 2026 remains completely sealed; reject any row dated 2026-01-01 or later.
-- No canonical RED/TW-G engine promotion or `CODE/tw_g/engine.py` behavior change.
-- No Yellow/Orange/Recovery tuning, no new sensors, no source recovery, no amber/proxy expansion.
-- No Monster50/Rapid20 outcomes, PnL, allocation, sizing, NAV, Job2, release or downstream portfolio work.
-- No automatic follow-up after JOB51 even if a credible hypothesis is found.
-- Governance and research changes must remain separable in evidence and tests; do not mix unrelated cleanup.
+- No canonical G/RED promotion and no change to current production TW-G3 engine behavior.
+- No Job2, allocation, sizing, NAV, PnL, Profit_Sum, release, or downstream portfolio optimization.
+- Do not use Monster50/Rapid20 outcomes or downstream strategy performance to select G4.
+- Do not mutate unrelated model research or perform unrelated cleanup.
+- Any pool-cap or strategy-mode mapping is research-only and explicitly requires later Job2 validation.
 
 acceptance:
-- Scoped backup exists before governance/workflow mutation.
-- Preflight/activity tests prove ACTIVE/INTERRUPTED/PENDING semantics and second-preflight rejection remains intact.
-- Terminal current-status validator has focused tests for matching token, stale Next Gate failure, missing token failure, and explicit governance sync token behavior.
-- `finalize_dispatch.ps1` refuses terminal ACK when status sync fails.
-- `CENTRAL/CURRENT_STATUS.md` no longer carries stale JOB50 Next Gate at terminal and its current truth/Next Gate match JOB51.
-- H1/H2/H3 have deterministic, leakage-safe event-chronological OOS outputs and replay hashes; no 2026 rows.
-- Champion vs H1/H2/H3 event matrix reports primary/extended recall, lead time, calm false-warning episodes/days, 2021 correction escalation, persistence/whipsaw, and leave-one-event sensitivity.
-- Exactly one research recommendation is published and no model is promoted.
-- `CODE/tw_g/engine.py` hash is unchanged from the JOB50 base.
+- Stage 0 through Stage 5 artifacts exist and each records deterministic inputs/config/hash sufficient to resume/review the stage.
+- Stage 1 provides an explicit RETAIN/ADD/DROP/RESEARCH_ONLY PIT/source matrix and freezes <=12 post-screen candidate specifications before primary OOS scoring.
+- Research code has focused tests for PIT availability, release lags, no peak/trough leakage, fold isolation, event scoring and false-warning accounting.
+- Stage 3 publishes comparable Champion/G4 event and fold matrices for the primary challenge sequence.
+- Stage 4 publishes leave-one-event sensitivity, family ablation, calibration/score stability and feature/parameter stability.
+- Stage 5 maps only a frozen score candidate to monotone states/cap/mode research controls and contains no portfolio optimization.
+- No artifact contains 2026 outcomes; current canonical `CODE/tw_g/engine.py` behavior/hash is unchanged.
+- Terminal result links all stage artifacts and emits exactly one allowed recommendation without promoting a model.
 - Relevant tests, rule audit, workspace hygiene and required Temporary Sweep pass or precise blockers are reported.
-- Push terminal checkpoint to main, pass terminal status-sync gate with token JOB51, and publish matching gpt-dispatch ACK.
+- `CENTRAL/CURRENT_STATUS.md` and Next Gate synchronize to JOB52 before terminal ACK.
+- Push only the terminal main checkpoint, then publish matching gpt-dispatch terminal ACK.
 
-completion: JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_COMPLETE | JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_BLOCKED | JOB51_GOV_EXECUTOR_PREPEAK_RESEARCH_FAILED
+completion: JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_COMPLETE | JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_BLOCKED | JOB52_G4_CONTINUOUS_SAFETY_RESEARCH_FAILED
