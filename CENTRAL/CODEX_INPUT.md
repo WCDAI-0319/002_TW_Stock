@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB47-TWG-RED-LINE-PREDICTIVE-TUNING-20260913
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
