@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB59R-G-C1-C5-FUSION-VALIDATION-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 03e26a91d7664b8dc00a00795fc014567bfc100c
@@ -8,3 +8,6 @@ dispatch_base_commit: 3146c583919e7206cf165e2bdcc886fda8f592a1
 dispatch_parent_commit: 71d531320cc9f20175e4eddd210503300d56d488
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: 3146c583919e7206cf165e2bdcc886fda8f592a1
+running_input_blob: 03e26a91d7664b8dc00a00795fc014567bfc100c
