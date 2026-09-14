@@ -1,5 +1,7 @@
 # JOB71R — Project-Wide Isolated First Capture
 
+Task ID: `JOB71R-PROJECT-WIDE-ISOLATED-FIRST-CAPTURE-20260914`
+
 Status: `PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_PARTIAL`
 
 Dispatch terminal state: `COMPLETE` — the bounded JOB71R work is finished, with retained source-level failures reported rather than silently retried.
