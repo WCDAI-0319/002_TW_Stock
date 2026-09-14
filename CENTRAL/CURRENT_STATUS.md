@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB59R_G_C1_C5_FUSION_VALIDATION_COMPLETE`
+mainline_status: `JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_COMPLETE`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB59R completed the bounded C1 x C5 fusion validation and returns `G_FUSION_READY_FOR_USER_SELECTION`. F1/F2/F3 retain C1's 3/3 primary-event, 7-session median RED timing while reducing calm RED from C1's 0.83% to 0.69%; their 8.7-day RED exit is between C1's 12.0 and C5's 4.3 days. No fusion triggered RED on a frozen temporary-shock control. F2 is empirically identical to F1 on this sample. All are research-only and no canonical G is selected or promoted. The first remaining gate is explicit user selection; absent it, the prior Job1 source-condition review remains next. 2026 remains sealed.
+JOB60R records the user's selected F1 as the frozen/provisional Job1 G-conditioning research champion; it is not a canonical engine mutation. F1's exact runtime inputs pass the targeted dependency review: it does not consume MI_INDEX/T86 or unmaterialized legacy TW-G sensors, whose gaps are not F1 blockers. Job1 is `JOB1_MAINLINE_BLOCKED_BY_EXACT_GATE`: Monster50 still lacks PIT-certified raw market/0050 provenance, PIT-certified CA price convention, and a resolved fresh outcome-independent D31/D36 generator. The sole next action is a bounded Monster50 source-and-generator gate; Rapid20 remains independent. 2026 stays sealed.
 
 ## Governance checkpoint
 
