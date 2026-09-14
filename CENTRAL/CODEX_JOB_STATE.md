@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB65R-MONSTER50-SOURCE-ROUTE-DECISION-GATE-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: a2e7ff6c96210e320261cd2b8c32bdff0a5fc34b
@@ -8,6 +8,3 @@ dispatch_base_commit: 1ae75286eda4571d4fbd34ea9d1b37938e586be5
 dispatch_parent_commit: da07ed725127023afbc3db3be7263a1e33f9345d
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 1ae75286eda4571d4fbd34ea9d1b37938e586be5
-running_input_blob: a2e7ff6c96210e320261cd2b8c32bdff0a5fc34b
