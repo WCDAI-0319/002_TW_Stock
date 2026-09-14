@@ -1,10 +1,10 @@
-status: BLOCKED
-task_id: JOB64R-MONSTER50-SOURCE-FOUNDATION-CLOSURE-20260914
+status: READY
+task_id: JOB65R-MONSTER50-SOURCE-ROUTE-DECISION-GATE-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: ae608a05e0358d6037fcf96547f2cf7191292fef
+input_hash_or_blob: a2e7ff6c96210e320261cd2b8c32bdff0a5fc34b
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 45bf1ae4fb8474975d585d9b852e75c2f0e0f2ed
-dispatch_parent_commit: a4a13888babb48b39f0678e18a9a768f8c42a583
+dispatch_base_commit: 1ae75286eda4571d4fbd34ea9d1b37938e586be5
+dispatch_parent_commit: da07ed725127023afbc3db3be7263a1e33f9345d
 mainline_job: JOB1
 uses_2026_outcomes: false
