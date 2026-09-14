@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB64R-MONSTER50-SOURCE-FOUNDATION-CLOSURE-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
