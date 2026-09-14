@@ -1,0 +1,119 @@
+{
+  "task_id": "JOB65R-MONSTER50-SOURCE-ROUTE-DECISION-GATE-20260914",
+  "terminal_status": "COMPLETE",
+  "recommendation": "PAID_OR_USER_AUTH_REQUIRED",
+  "decision_date": "2026-09-14",
+  "period": "2017-01-01..2025-12-31",
+  "route_matrix": [
+    {
+      "unit": "market_0050",
+      "route_class": "official_free_historical",
+      "provider": "TWSE public historical endpoints / OpenAPI",
+      "classification": "NO_CREDIBLE_ROUTE",
+      "fields": "Partial current/historical query results only; no retained complete versioned listed OHLCV plus 0050 archive.",
+      "coverage": "Retained evidence is one listed-market day and one 0050 month.",
+      "pit_status_if_used": "PIT_AMBER",
+      "rejection": "Historical retrieval does not establish original decision-time availability, archive vintage, full coverage, or accepted CA reconciliation.",
+      "smallest_proof": "Not applicable under the frozen full-contract gate."
+    },
+    {
+      "unit": "market_0050",
+      "route_class": "official_paid_historical",
+      "provider": "TWSE Data E-Shop A05E Daily Quotes",
+      "product_identity": "A05E / TWT62U, BFIGUU, TWT69U, BFIGVU, TWTA5U, BFIGWU",
+      "classification": "PAID_OR_USER_AUTH_REQUIRED",
+      "fields": "Security code, OHLC, volume, transactions, trading value, issued securities, and index summary; 0050 is addressable by security code in the daily quote family.",
+      "coverage": "Daily; starts 1992-01-04; historical orders are offered in up to five-year ranges per order.",
+      "available_at": "Official product documents same-day production at approximately 14:00, 15:30, and 17:30 GMT+8. Historical delivered-file vintage/version proof remains required.",
+      "pit_status_if_acquired": "PIT_UNVERIFIED",
+      "price_reference_ntd": "1000 per month internal use; 108 calendar months is a current list-price arithmetic reference of 108000, not a confirmed historical-order total.",
+      "license": "Internal use is subscriber-restricted; account, terms acceptance, and purchase are user actions.",
+      "smallest_proof": "A user-authorized historical sample month with original file, file-format/version documentation, delivery metadata, hashes, and a 0050 row before any full-period order or PIT promotion."
+    },
+    {
+      "unit": "market_0050",
+      "route_class": "verified_non_official_fallback",
+      "provider": "TEJ / FinMind-class vendor or aggregator routes",
+      "classification": "NO_CREDIBLE_ROUTE",
+      "fields": "Potential price/corporate-action coverage is advertised, but no current Monster50 authority permits substitution of vendor-normalized history for the required source/vintage chain.",
+      "pit_status_if_used": "PIT_UNVERIFIED",
+      "rejection": "No retained proof of original publication snapshots, decision-time availability, current-universe coverage, and accepted CA treatment; an account/API key or license would also require user action.",
+      "smallest_proof": "A separately approved Monster50 source-acceptance policy plus vendor field/vintage/license evidence."
+    },
+    {
+      "unit": "market_0050",
+      "route_class": "user_supplied_licensed_export",
+      "classification": "PAID_OR_USER_AUTH_REQUIRED",
+      "required_delivery": "2017-2025 raw daily listed OHLCV and 0050 close; provider/product identity; original file dates or availability evidence; version/vintage/revision metadata; hashes; license allowing internal repository use; and CA treatment documentation.",
+      "pit_status_if_received": "PIT_UNVERIFIED",
+      "smallest_proof": "One delivered historic sample date/month with matching provenance before accepting a complete export."
+    },
+    {
+      "unit": "ca_entitlement",
+      "route_class": "official_free_mops_or_public_query",
+      "provider": "MOPS/TWSE public dividend and ex-right query surfaces",
+      "classification": "NO_CREDIBLE_ROUTE",
+      "fields": "Public navigation exposes dividend-distribution and ex-right announcement categories, but no verified standardized 2017-2025 bulk archive with every required entitlement field, source snapshot, and decision-time evidence was established in this bounded check.",
+      "coverage": "Cannot presently prove all 111 enumerated TWSE event rows.",
+      "pit_status_if_used": "PIT_AMBER",
+      "rejection": "A public page/category is not proof of complete event-level entitlement terms, original publication timing, or durable bulk provenance.",
+      "smallest_proof": "A documented official event-level route returning all four required terms for a representative historic event with publication/availability metadata, followed by an approved full-coverage proof."
+    },
+    {
+      "unit": "ca_entitlement",
+      "route_class": "official_paid_historical",
+      "provider": "TWSE Data E-Shop Common Stock EX-Right",
+      "product_identity": "A24E / IB0E, BFIB0U",
+      "classification": "PAID_OR_USER_AUTH_REQUIRED",
+      "fields": "Security code, ex-right date, cash dividends, stock dividends, cash-capital-increase subscription per 1,000 shares, and subscription price; the product also documents related share fields needed to identify complex paths.",
+      "coverage": "Daily; starts 2005-03-01; yearly subscription with historical order range up to five years per order.",
+      "available_at": "Official product documents production at approximately 08:10 GMT+8 on each trading day. Historical delivered-file vintage/version proof remains required.",
+      "pit_status_if_acquired": "PIT_UNVERIFIED",
+      "price_reference_ntd": "5000 per year internal use; nine calendar years is a current list-price arithmetic reference of 45000, not a confirmed historical-order total.",
+      "license": "Internal use is subscriber-restricted; account, terms acceptance, and purchase are user actions.",
+      "smallest_proof": "A user-authorized historic-year sample covering a known residual event, with raw file/hash, format/version metadata, source timing, and reference-price reconciliation before a full 2017-2025 order."
+    },
+    {
+      "unit": "ca_entitlement",
+      "route_class": "official_paid_archive",
+      "provider": "TPEx E-Data Shop stock-statistics STKRGHTS.TXT",
+      "classification": "NO_CREDIBLE_ROUTE",
+      "fields": "Published product description identifies TPEx ex-right/ex-dividend calculation results, but JOB64R's 111 residual events are all TWSE-listed.",
+      "coverage": "Not relevant to the exact remaining event market.",
+      "pit_status_if_used": "PIT_UNVERIFIED",
+      "rejection": "Cannot close any of the 111 all-TWSE residual events."
+    },
+    {
+      "unit": "ca_entitlement",
+      "route_class": "verified_non_official_fallback",
+      "provider": "TEJ / FinMind-class vendor or aggregator routes",
+      "classification": "NO_CREDIBLE_ROUTE",
+      "fields": "Potential dividend/corporate-action data is advertised, but no verified source snapshot, exact full entitlement schema, or decision-time chain satisfies the frozen Monster50 contract.",
+      "pit_status_if_used": "PIT_UNVERIFIED",
+      "rejection": "No Monster50 policy authorizes replacement of authoritative event terms with a vendor-normalized series; account/license/user action would also be required.",
+      "smallest_proof": "Separate source-acceptance authorization and a complete field/vintage/reconciliation proof."
+    },
+    {
+      "unit": "ca_entitlement",
+      "route_class": "user_supplied_licensed_export",
+      "classification": "PAID_OR_USER_AUTH_REQUIRED",
+      "required_delivery": "All 111 enumerated event rows with code/date/market, all four required entitlement terms, source route, raw-payload hash or provider provenance, retrieved_at, normalization version, licensing, and evidence for event-date availability.",
+      "pit_status_if_received": "PIT_UNVERIFIED",
+      "smallest_proof": "One known residual event delivered in its native record plus provenance, then a coverage/hash inventory for all 111 rows."
+    }
+  ],
+  "recommended_user_gate": {
+    "classification": "PAID_OR_USER_AUTH_REQUIRED",
+    "route": "TWSE internal-use historical samples: one A05E historic month and one A24E historic year containing a known residual event.",
+    "current_list_price_reference_ntd": 6000,
+    "decision": "Authorize or decline account/terms acceptance and this bounded sample order. Receipt does not promote data; it only permits source/PIT/format/reconciliation verification before any full 2017-2025 order.",
+    "if_sample_passes": "Return with a separately authorized full-order decision; current list-price arithmetic reference is 153000 NTD for 108 A05E months plus nine A24E years, subject to historical ordering/cart confirmation and license review."
+  },
+  "unchanged": {
+    "ca_affected_events": 111,
+    "strict_trade_paths_fail_closed": 70,
+    "strict_label_paths_fail_closed": 250,
+    "d31_d36_formula_gate": "deferred",
+    "uses_2026_outcomes": false
+  }
+}
