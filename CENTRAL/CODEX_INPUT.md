@@ -1,13 +1,13 @@
-status: COMPLETE
-task_id: JOB71R-PROJECT-WIDE-ISOLATED-FIRST-CAPTURE-20260914
+status: READY
+task_id: JOB72R-PROJECT-WIDE-PROSPECTIVE-EVIDENCE-ACCUMULATION-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: a066a1fbb91866a1e02c2fd89761f99bd359fb21
-dispatch_parent_commit: f32fb3a020d69ef4f4e7e16373d2ca39f76bc4de
+dispatch_base_commit: 46cede08ca437e64834c69b83df2a421391e1d43
+dispatch_parent_commit: 0cc26e6722f92b4dd02b35d4a5477bddffe84e10
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB71R
+terminal_status_sync_token: JOB72R
 
 use_skills: SKILLS/data/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 required_skills: SKILLS/data/SKILL.md
@@ -18,87 +18,86 @@ authority:
 - CENTRAL/WORKSPACE_POLICY.md
 - DATA/PROJECT_DATA_TRUST_POLICY.md
 - DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv
-- DATA/derived/project_data_audit/exact_route_resolution_20260914.csv
+- DATA/derived/project_data_audit/isolated_first_capture_20260914.csv
 - DATA/derived/project_data_audit/prospective_capture_schedule.csv
+- RESULTS/JOB71R_PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_20260914.md
 - RESULTS/JOB70R_PROJECT_WIDE_EXACT_FREE_ROUTE_RESOLUTION_20260914.md
-- RESULTS/JOB69R_PROJECT_WIDE_PROSPECTIVE_PIT_CAPTURE_BOOTSTRAP_20260914.md
 - CODE/research/forward_pit_capture.py
 - CODE/research/pit_evidence.py
 - CODE/research/project_data_audit.py
 
 target:
-Execute isolated, crash-resilient first prospective captures for exactly the 23 JOB70R source records whose exact free route is resolved and whose first capture is still pending. Eliminate the JOB70R batch-failure mode by making each source attempt an independent durable transaction: persist immutable source evidence first, then immediately persist that source's result before moving to the next source. Do not touch the 43 JOB70R exact blockers except to preserve them unchanged.
+Advance project-wide prospective PIT evidence without fabricating repeated observations. First retry exactly the 10 JOB71R transient FRED capture failures while preserving their exact JOB70R route contracts. Separately evaluate the 13 JOB71R successful first-capture routes against their cadence/publication identity and capture a second observation only when a genuinely distinct source-native publication/session is already available. If a distinct cycle is not yet available, persist NOT_DUE with the exact next eligibility condition instead of re-fetching or counting same-session data.
 
 delta:
-- Reuse JOB70R route contracts and JOB69R/JOB70R capture infrastructure incrementally. Do not re-research route identity, rebuild dependency inventories, or reopen the 43 blocked source records.
-- Freeze the JOB71R baseline from DATA/derived/project_data_audit/exact_route_resolution_20260914.csv: exactly the 23 records reported by JOB70R as exact free route resolved / first capture pending. If the live count differs, reconcile the exact delta against JOB70R terminal evidence before capture; do not silently change scope.
-- Execute one source_id at a time. A network timeout, disconnect, schema failure, HTTP/source error, or publication-metadata ambiguity for one source must not abort or erase already completed source results and must not prevent attempts on later source_ids.
-- For a successful source transaction, write immutable raw payload/metadata under DATA/raw/forward_pit/<source_id>/<retrieval_timestamp>/ first; verify the artifact exists and hash/metadata are available; only then persist that source's success result and update registry/schedule evidence as applicable.
-- For a failed source transaction, immediately persist a per-source failure result with the exact attempted route, retrieved/attempt timestamp, failure class, concrete error/evidence, whether any partial local artifact exists, and the next safe retry requirement. Then continue to the next source.
-- The compact JOB71R result matrix must be written incrementally/atomically per source rather than only once after the entire batch. The task must be resumable after interruption without losing prior source outcomes.
-- Resume behavior must be idempotent and append-only: never overwrite immutable raw observations; completed source_ids with verified result + retained artifact/hash are skipped on restart unless a narrowly justified diagnostic re-fetch is explicitly needed. A same-publication-session retry never counts as a second publication cycle.
-- Use bounded per-source network attempts. A transient failure may receive at most one same-session diagnostic retry when useful; after that, record the exact result and continue rather than looping or globally aborting.
-- Preserve each JOB70R exact route contract and dependent lineage. Do not substitute alternative providers during capture. If the exact route itself is proven wrong or unavailable by direct evidence, record that evidence as a JOB71R capture blocker/result; do not silently rewrite source semantics.
-- Keep SRC_TWSE_LIVE_MARKET and SRC_TWSE_CA_TERMS outside the 23-source baseline because their JOB69R first observations already exist. Do not recapture them except for a narrowly justified revision/overwrite diagnostic, which does not advance certification.
-- Update DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv only with truthful new capture evidence/result state. Route identity remains separate from capture outcome; a transient capture failure must not erase a valid JOB70R exact-route contract.
-- Update DATA/derived/project_data_audit/prospective_capture_schedule.csv only for successfully captured sources where the next repeated-evidence requirement can now advance from first-capture-pending to its frequency-appropriate repeat requirement.
-- Add the smallest focused code/test changes necessary to guarantee per-source durability, resumability, append-only behavior, and failure isolation. Do not refactor unrelated data/research infrastructure.
+- Reuse JOB71R terminal evidence and registry/schedule state incrementally. Do not re-research exact route identity, reopen the 43 JOB70R blockers, or rebuild dependency inventories.
+- Baseline A is exactly the 10 JOB71R source_ids recorded as CAPTURE_FAILED_TRANSIENT_NETWORK: SRC_TWG_BAA10Y, SRC_TWG_BAMLH0A0HYM2, SRC_TWG_COMP, SRC_TWG_DEXJPUS, SRC_TWG_DFEDTARU, SRC_TWG_DFII10, SRC_TWG_DGS2, SRC_TWG_MEAN_DRTSCILM_DRTSCIS, SRC_TWG_SOX, SRC_TWG_T10Y2Y.
+- Retry each Baseline A source independently with bounded network attempts. A same-session retry is allowed because no prior successful observation exists for these source_ids. On success, persist immutable raw/metadata first, then atomically record the source result. On failure, persist the exact failure and continue.
+- Baseline B is exactly the 13 JOB71R source_ids with CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT.
+- Before any Baseline B re-fetch, determine whether a source-native observation/publication cycle distinct from the retained JOB71R first observation is available now, using the source cadence and publication identity/timestamp/version evidence already frozen in the registry/schedule contract.
+- If no distinct cycle is defensibly available, do not fetch merely to create another timestamp. Persist NOT_DUE_FOR_DISTINCT_REPEAT with the exact next eligibility rule or publication/session condition.
+- If a distinct cycle is defensibly available, capture it append-only under DATA/raw/forward_pit/<source_id>/<retrieval_timestamp>/, retain publication/version identity, verify it is not the same source-native observation as JOB71R, then advance that source's repeated-evidence state truthfully.
+- DAILY sources require a distinct trading/publication session, not merely a later wall-clock retrieval. WEEKLY/MONTHLY/EVENT sources require a distinct actual publication/event/version cycle unless the source-native immutable version contract proves a new observation.
+- Never count a same-publication-session diagnostic re-fetch as repeated evidence. Duplicate payload/hash or unchanged source-native observation identity remains diagnostic only and must not advance certification evidence.
+- Preserve one-source-at-a-time durable transactions. A failure or NOT_DUE outcome for one source must not abort later source processing.
+- Update DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv only with truthful capture evidence while preserving route identity and canonical forward_status vocabulary.
+- Update DATA/derived/project_data_audit/prospective_capture_schedule.csv with the next exact remaining evidence requirement for every source touched.
+- Produce one compact JOB72R machine-readable matrix covering all 23 source_ids: 10 transient-retry sources plus 13 repeat-due-gated sources, each represented exactly once.
+- Add only the smallest focused code/test changes needed for due-gating, source-native observation identity comparison, and isolated retry durability. Do not refactor unrelated capture/data infrastructure.
 
 execution_model:
-- Single executor, sequential source transactions. Do not parallelize the 23 captures because registry/result-matrix writes are shared state and JOB71R exists specifically to remove partial-batch/shared-write failure risk.
-- Deterministic order is preferred, e.g. stable source_id order or the order frozen in the JOB70R resolution matrix. Record the chosen order in the terminal result.
-- Each source transaction reaches one durable terminal capture outcome before the executor proceeds to the next source.
-- A process/network interruption must leave all earlier source transactions recoverable from their immutable raw/metadata artifacts plus the incrementally persisted result matrix.
+- Single executor, deterministic sequential source transactions. Do not parallelize because registry, schedule, and result-matrix writes are shared state.
+- Process Baseline A retries first, then Baseline B due-gated repeat evaluation.
+- Every source reaches a durable JOB72R terminal row before proceeding to the next.
+- Do not wait for future publication cycles, sleep until a later date, create a daemon, or create a scheduled workflow. NOT_DUE is a valid terminal outcome for this bounded job.
 
-per_source_terminal_outcomes:
-Each of the 23 baseline source_ids must end with exactly one JOB71R capture outcome, using a compact derived vocabulary owned by the JOB71R result matrix, such as:
-- CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT
-- CAPTURE_FAILED_TRANSIENT_NETWORK
-- CAPTURE_FAILED_ROUTE_RESPONSE
-- CAPTURE_FAILED_SCHEMA_OR_FIELDS
-- CAPTURE_FAILED_PUBLICATION_OR_TIMING_EVIDENCE
-- CAPTURE_FAILED_OTHER_EXACT
-The project-wide canonical forward_status vocabulary remains owned solely by DATA/PROJECT_DATA_TRUST_POLICY.md; do not replace it with these derived capture-result labels.
+job72_result_vocabulary:
+Use a JOB72R-derived result label without replacing project-wide forward_status vocabulary:
+- RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT
+- RETRY_FAILED_TRANSIENT_NETWORK
+- RETRY_FAILED_ROUTE_RESPONSE
+- RETRY_FAILED_SCHEMA_OR_FIELDS
+- REPEAT_CAPTURED_DISTINCT_OBSERVATION_PENDING_MORE_EVIDENCE
+- NOT_DUE_FOR_DISTINCT_REPEAT
+- REPEAT_DIAGNOSTIC_SAME_OBSERVATION_NOT_COUNTED
+- REPEAT_FAILED_EXACT
 
 boundaries:
-- Scope is only the 23 JOB70R exact-free-route-resolved / first-capture-pending source records.
-- Do not research, repair, substitute, or materialize the 43 JOB70R blocked sources in this task.
+- Scope is only the 10 JOB71R transient capture failures and 13 JOB71R successful first-capture routes.
+- Do not research, repair, substitute, or materialize the 43 JOB70R blocked sources.
 - No historical reconstruction, historical panel materialization, historical-relaxation promotion, or 2017-2025 coverage repair.
 - No Monster50, Rapid20, TW-G, Crash, Recovery, Profit, Exit, allocation, sizing, execution, NAV, ranking, threshold, formula, weight, engine, or alpha research/tuning.
-- No downstream performance, accepted trades, returns, hit labels, MFE/MAE, PnL/NAV, or calendar-year outcome evidence may be inspected or used.
-- Do not inspect or use 2026 strategy outcomes. Source values, raw payloads, schema, timestamps, publication metadata, route behavior, and provenance are allowed.
-- Free-only policy remains binding. No paid acquisition, account/subscription creation, quote request, terms acceptance, or paid/unapproved source substitution.
-- JOB71R is first-capture durability work, not certification. Do not promote any of these 23 sources to FORWARD_PIT_CERTIFIABLE in this task. Successful sources remain pending frequency-appropriate repeated evidence.
-- No same-session retry counts as a distinct publication cycle.
-- Do not mutate completed JOB69R/JOB70R terminal results to rewrite history. Create JOB71R-specific evidence/result artifacts.
-- No daemon, watcher, scheduled workflow, broad ingestion subsystem, cleanup, archive move, or unrelated governance change.
+- No downstream performance, accepted trades, returns, hit labels, MFE/MAE, PnL/NAV, calendar-year identity, or 2026 strategy outcomes may be inspected or used.
+- Free-only remains binding. No paid acquisition, account/subscription creation, quote request, terms acceptance, or provider substitution.
+- Do not promote any source to FORWARD_PIT_CERTIFIABLE solely from one retry or one additional observation. Certification requires DATA/PROJECT_DATA_TRUST_POLICY.md frequency-appropriate evidence and validator proof; module-specific policies may remain stricter.
+- Do not mutate JOB69R/JOB70R/JOB71R terminal results to rewrite history.
+- The previously removed untracked route_resolution_capture_20260914.csv is not canonical evidence and must not be reconstructed or relied upon.
+- No cleanup, archive move, unrelated governance change, daemon, watcher, or scheduled workflow.
 
 outputs:
-- DATA/derived/project_data_audit/isolated_first_capture_20260914.csv as the compact incrementally durable machine-readable JOB71R matrix containing all 23 baseline source_ids and their per-source terminal capture outcomes.
-- Immutable raw/metadata evidence under DATA/raw/forward_pit/ for every successful first capture, according to repository tracking policy.
-- DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv updated with truthful first-capture evidence/results while preserving JOB70R exact route identity and all 43 blocker rows.
-- DATA/derived/project_data_audit/prospective_capture_schedule.csv updated only where a successful first capture changes the next repeat-evidence requirement.
-- CODE/research/forward_pit_capture.py and focused tests only as needed for per-source atomic persistence, idempotent resume, append-only observation handling, and failure isolation.
-- RESULTS/JOB71R_PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_20260914.md as the single primary human-readable terminal result.
+- DATA/derived/project_data_audit/prospective_evidence_accumulation_20260914.csv as the compact 23-row JOB72R matrix.
+- Immutable raw/metadata evidence under DATA/raw/forward_pit/ only for newly successful captures.
+- DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv updated with truthful new capture evidence while preserving exact route identity and all 43 blocker rows.
+- DATA/derived/project_data_audit/prospective_capture_schedule.csv updated with each touched source's next exact evidence requirement / next eligibility condition.
+- CODE/research/forward_pit_capture.py and focused tests only if minimal due-gating or observation-identity support is required.
+- RESULTS/JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_20260914.md as the single primary human-readable terminal result.
 - CENTRAL/CURRENT_STATUS.md concise replace-not-append terminal sync.
 
 acceptance:
-- The baseline is exactly the 23 JOB70R exact-free-route-resolved / first-capture-pending source records; every baseline source_id is represented exactly once in isolated_first_capture_20260914.csv.
-- All 23 source_ids are attempted unless an earlier durable local artifact proves that exact source transaction already completed under JOB71R; restart/resume never duplicates or overwrites an existing observation.
-- Each source reaches a durable per-source terminal outcome before the next source begins.
-- A failure on one source never erases prior outcomes and does not stop attempts on later source_ids unless the executor itself becomes impossible to continue; any such task-level stop must preserve the already written per-source matrix and exact resumable position.
-- Every successful result has an immutable retained payload/metadata artifact, SHA256, offset-aware retrieved_at, exact source identity/route, and exposed publication/available_at evidence before success is recorded.
-- Every failed result records the exact attempted route, failure class/error evidence, timestamp, partial-artifact state, and next safe retry requirement.
-- The result matrix is incrementally persisted and can reconstruct progress after an involuntary interruption; no all-or-nothing end-of-batch write remains.
-- The 43 JOB70R exact blockers remain unchanged in scope and semantics.
-- Existing JOB69R first captures remain intact and are not double-counted.
-- No source is promoted to FORWARD_PIT_CERTIFIABLE; successful first captures only advance their prospective evidence state toward future repeated-observation work.
+- The matrix contains exactly 23 unique source_ids: the 10 JOB71R transient failures and 13 JOB71R successful first-capture routes.
+- All 10 transient-failure routes are independently retried or have an exact task-level impossibility recorded; no single failure stops later retries.
+- Every successful retry has immutable retained payload/metadata, SHA256, offset-aware retrieved_at, exact route identity, and exposed publication/available_at evidence before success is recorded.
+- Every one of the 13 repeat candidates is due-gated before re-fetch. A source with no new defensible publication/session ends NOT_DUE_FOR_DISTINCT_REPEAT and is not fetched just to manufacture a second timestamp.
+- Any repeated observation counted as distinct must prove a different source-native publication/session/event/version identity from the retained JOB71R observation. Same-session or duplicate-observation retrievals never advance evidence.
+- Registry and schedule updates preserve project forward-state vocabulary and exact route contracts. Transient failure does not erase route identity.
+- The 43 JOB70R blockers remain unchanged.
+- No source is historically relaxed or certified by assertion. Any certification consideration remains a later gate unless the project validator independently proves the complete policy requirement, in which case report the evidence but do not silently promote beyond this dispatch scope.
 - 2026 strategy-outcome seal remains intact.
-- Focused tests covering incremental persistence, failure isolation, idempotent resume, append-only paths, and no-overwrite behavior pass when code is touched; project data/registry validation and repository ownership/hygiene checks pass or exact blockers are reported.
-- Terminal result reports: 23 baseline count, attempted count, successful first captures, failures by exact category, skipped-as-already-complete count if any, and exact next repeated-evidence requirement for each success.
+- Focused relevant tests, project data/registry validation, and repository ownership/hygiene checks pass or exact pre-existing/out-of-scope blockers are reported without disguising them.
+- Terminal result reports counts for: 10 retry attempts and outcomes; 13 due-gate outcomes; distinct repeat captures; NOT_DUE; diagnostics not counted; remaining evidence requirements.
 - Terminal recommendation is exactly one of:
-  PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_READY
-  PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_PARTIAL
-  PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_BLOCKED
+  PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_READY
+  PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_PARTIAL
+  PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_BLOCKED
 
-completion: JOB71R_PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_COMPLETE | JOB71R_PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_BLOCKED | JOB71R_PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_FAILED
+completion: JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_COMPLETE | JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_BLOCKED | JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_FAILED
