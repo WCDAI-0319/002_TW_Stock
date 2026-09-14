@@ -2,6 +2,8 @@
 
 Status: `PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_PARTIAL`
 
+Dispatch terminal state: `COMPLETE` — the bounded JOB71R work is finished, with retained source-level failures reported rather than silently retried.
+
 The frozen JOB70R baseline contained exactly 23 resolved free-route records. Each was attempted in deterministic `source_id` order by an independent transaction: retained raw payload and metadata first, then an atomically replaced per-source matrix row. The completed matrix is `DATA/derived/project_data_audit/isolated_first_capture_20260914.csv`.
 
 | Measure | Count |
