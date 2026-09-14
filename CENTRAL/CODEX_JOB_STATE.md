@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB61R-MONSTER50-SOURCE-GENERATOR-GATE-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: c2fe7dc6e4a3a9bf4e6672bf9dec183f2f78dbf5
@@ -8,3 +8,6 @@ dispatch_base_commit: f1890942341db74b8c9a22683b6282fa56b7aa1c
 dispatch_parent_commit: bd6b32fd58c3c4591dac5b82f9e3988d648ab67b
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: f1890942341db74b8c9a22683b6282fa56b7aa1c
+running_input_blob: c2fe7dc6e4a3a9bf4e6672bf9dec183f2f78dbf5
