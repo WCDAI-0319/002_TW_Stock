@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB69R-PROJECT-WIDE-PROSPECTIVE-PIT-CAPTURE-BOOTSTRAP-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7f96f73284d3de63cdcf5745843ada42ca50d1b7
@@ -8,3 +8,6 @@ dispatch_base_commit: ad32a2d8dbfef4e705ef97bc2971ec174eca697d
 dispatch_parent_commit: 74700844da37326ac76c4e120e419c03415d43d0
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: ad32a2d8dbfef4e705ef97bc2971ec174eca697d
+running_input_blob: 7f96f73284d3de63cdcf5745843ada42ca50d1b7
