@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Establish one project-wide data trust policy, inventory every currently effective canonical data dependency (including all 69 G sensors), prove which free sources are prospectively PIT-certifiable from 2026 onward, and only then classify which 2017–2025 histories may be accepted as verified reconstruction.
+**Goal:** Establish one project-wide data-trust policy, inventory every currently effective canonical data dependency including all 69 G sensors, prove which free sources are prospectively PIT-certifiable from 2026 onward, and only then classify which 2017–2025 histories may be accepted as verified reconstruction.
 
-**Architecture:** Keep source truth centralized under `DATA/` and validation logic under `CODE/research/`. A curated canonical dependency manifest records model/data semantics; a validator enforces status transitions and anti-leakage invariants; prospective source evidence is retained as immutable raw snapshots plus metadata/hashes; historical relaxation is a second-stage decision that cannot run until forward certification passes. Model-specific files consume the project-wide verdict rather than inventing local source standards.
+**Architecture:** Keep project-wide data truth under `DATA/` and reusable validation logic under `CODE/research/`. A curated dependency manifest records model/data semantics; a source registry records prospective evidence and blockers; validators enforce status transitions and anti-leakage invariants; model-specific contracts consume the project-wide verdict rather than inventing separate standards. Historical relaxation is a second-stage decision and cannot run until forward certification passes.
 
 **Tech Stack:** Python 3, `pytest`, CSV/JSON/Markdown manifests, existing repository governance scripts/skills, official/free source endpoints or downloadable artifacts only.
 
@@ -28,7 +28,7 @@
 
 ---
 
-### Task 1: Snapshot the affected authority and install the project-wide data trust contract
+### Task 1: Snapshot affected authority and install the project-wide data-trust contract
 
 **Files:**
 - Create: `DATA/PROJECT_DATA_TRUST_POLICY.md`
@@ -36,20 +36,20 @@
 - Modify: `DATA/SOURCE_MANIFEST.md`
 - Modify: `CENTRAL/SPEC.md`
 - Modify: `MODEL/MODULE_CONTRACTS.md`
-- Create through backup workflow: `HISTORY/backup/<timestamp>-project-wide-forward-pit-audit/BACKUP_MANIFEST.md`
+- Create through backup workflow: `HISTORY/backup/<execution-timestamp>-project-wide-forward-pit-audit/BACKUP_MANIFEST.md`
 - Test: `tests/test_project_data_trust_policy.py`
 
 **Interfaces:**
-- Consumes: approved design spec and current `DATA/DATA_CATALOG.md` timing/PIT rules.
-- Produces: one canonical policy with exact enums and transition rules used by every later task.
+- Consumes: approved design spec and current timing/PIT authority in `DATA/DATA_CATALOG.md`.
+- Produces: one canonical project-wide source-tier policy used by all later tasks.
 
-- [ ] **Step 1: Run the repository backup skill before editing canonical authority**
+- [ ] **Step 1: Run backup before authority edits**
 
-Back up every file listed above that already exists, preserving relative paths. Record purpose, change scope, mapping table, and original hashes in the timestamped backup manifest and backup history.
+Use the repository backup skill to copy every existing file listed above into one timestamped backup directory while preserving relative paths. Record purpose, change scope, path mapping, original hashes, and the entry in `HISTORY/backup/backup_history.md`.
 
 - [ ] **Step 2: Write the failing policy-contract test**
 
-Create `tests/test_project_data_trust_policy.py` with checks equivalent to:
+Create `tests/test_project_data_trust_policy.py`:
 
 ```python
 from pathlib import Path
@@ -59,64 +59,58 @@ POLICY = Path("DATA/PROJECT_DATA_TRUST_POLICY.md")
 
 def test_policy_defines_required_forward_states():
     text = POLICY.read_text(encoding="utf-8")
-    for state in (
+    required = {
         "FORWARD_PIT_CERTIFIABLE",
         "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE",
         "FORWARD_PIT_NOT_CAPABLE",
         "PAID_ONLY_OR_EXTERNAL_DEPENDENCY",
         "NOT_REQUIRED",
-    ):
-        assert state in text
+    }
+    assert required <= set(text.replace("`", "").split())
 
 
-def test_policy_requires_forward_certification_before_historical_relaxation():
+def test_policy_requires_certification_before_historical_relaxation():
     text = POLICY.read_text(encoding="utf-8")
     assert "HISTORICAL_VERIFIED_RECONSTRUCTION" in text
     assert "FORWARD_ONLY_SHADOW" in text
-    assert "FORWARD_PIT_CERTIFIABLE" in text
-    assert "historical relaxation" in text.lower()
+    assert "Only FORWARD_PIT_CERTIFIABLE" in text
 
 
-def test_policy_preserves_2026_holdout_and_free_only_boundary():
-    text = POLICY.read_text(encoding="utf-8")
-    assert "free-only" in text.lower()
-    assert "2026" in text
-    assert "strategy outcomes" in text.lower()
+def test_policy_preserves_free_only_and_2026_outcome_seal():
+    text = POLICY.read_text(encoding="utf-8").lower()
+    assert "free-only" in text
+    assert "2026 strategy outcomes" in text
+    assert "must not" in text
 ```
 
-- [ ] **Step 3: Run the test and confirm it fails before policy creation**
-
-Run:
+- [ ] **Step 3: Run the test and verify red state**
 
 ```bash
 pytest tests/test_project_data_trust_policy.py -q
 ```
 
-Expected: FAIL because `DATA/PROJECT_DATA_TRUST_POLICY.md` does not yet exist.
+Expected: FAIL because `DATA/PROJECT_DATA_TRUST_POLICY.md` does not exist.
 
-- [ ] **Step 4: Write the canonical policy**
+- [ ] **Step 4: Write `DATA/PROJECT_DATA_TRUST_POLICY.md`**
 
-`DATA/PROJECT_DATA_TRUST_POLICY.md` must define:
+The file must define:
 
-- dependency roles: `DECISION_TIME`, `EXECUTION_ACCOUNTING`, `EVALUATION_ONLY`;
-- forward statuses exactly as listed in Global Constraints;
-- historical statuses at minimum `HISTORICAL_VERIFIED`, `HISTORICAL_VERIFIED_RECONSTRUCTION`, `HISTORICAL_FAIL`, `NOT_APPLICABLE`;
-- operational result mapping, including `FORWARD_ONLY_SHADOW`;
-- rule that only `FORWARD_PIT_CERTIFIABLE` may unlock historical relaxation;
-- evidence requirements for immutable raw snapshot, source identity, acquisition time, publication/available-at semantics, schema/version/hash, revision behavior, outage/missing behavior;
-- role-aware timing semantics;
+- roles `DECISION_TIME`, `EXECUTION_ACCOUNTING`, `EVALUATION_ONLY`;
+- forward states exactly from the Global Constraints;
+- historical states `HISTORICAL_VERIFIED`, `HISTORICAL_VERIFIED_RECONSTRUCTION`, `HISTORICAL_FAIL`, `NOT_APPLICABLE`;
+- operational state `FORWARD_ONLY_SHADOW`;
+- the exact sentence `Only FORWARD_PIT_CERTIFIABLE may unlock historical relaxation.`;
+- prospective evidence requirements: source identity, immutable retained raw artifact, retrieval timestamp, publication/available-at semantics, schema/version, hash, revision/overwrite behavior, missing/outage behavior;
+- role-aware timing rules;
 - conservative historical timing exception for low-revision-risk daily market data;
-- anti-leakage rules and 2026 outcome seal;
-- free-only policy and paid-only terminal classification;
-- project-wide scope plus the G69 exception.
+- free-only rule, anti-leakage rules, and 2026 outcome seal;
+- all-current-dependency scope plus mandatory G69 audit.
 
-- [ ] **Step 5: Synchronize existing authority without duplicating rules**
+- [ ] **Step 5: Synchronize existing authority by reference**
 
-Update `DATA/DATA_CATALOG.md`, `DATA/SOURCE_MANIFEST.md`, `CENTRAL/SPEC.md`, and `MODEL/MODULE_CONTRACTS.md` to point to `DATA/PROJECT_DATA_TRUST_POLICY.md` as the project-wide source-tier authority. Preserve existing specialized contracts unless they directly contradict the new policy; where they conflict, explicitly mark the project-wide policy as higher-level authority and retain specialized path-level stricter rules such as corporate-action fail-closed behavior.
+Update `DATA/DATA_CATALOG.md`, `DATA/SOURCE_MANIFEST.md`, `CENTRAL/SPEC.md`, and `MODEL/MODULE_CONTRACTS.md` to name `DATA/PROJECT_DATA_TRUST_POLICY.md` as project-wide source-tier authority. Preserve stricter model/path-specific rules, especially corporate-action fail-closed behavior. Do not duplicate the full policy into each file.
 
-- [ ] **Step 6: Run the policy tests**
-
-Run:
+- [ ] **Step 6: Run policy tests**
 
 ```bash
 pytest tests/test_project_data_trust_policy.py -q
@@ -133,7 +127,7 @@ git commit -m "gov: add project-wide forward PIT data trust policy"
 
 ---
 
-### Task 2: Add the canonical dependency-manifest schema and validator
+### Task 2: Add canonical dependency/source schemas and validation logic
 
 **Files:**
 - Create: `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`
@@ -142,27 +136,74 @@ git commit -m "gov: add project-wide forward PIT data trust policy"
 - Test: `tests/test_project_data_audit.py`
 
 **Interfaces:**
-- Consumes: `DATA/PROJECT_DATA_TRUST_POLICY.md` enums and current model authority files.
-- Produces: validated dependency rows and source rows that later tasks can classify.
+- Consumes: enums/rules from `DATA/PROJECT_DATA_TRUST_POLICY.md`.
+- Produces: validated dependency/source rows and derived operational-state logic.
 
-- [ ] **Step 1: Write failing schema/transition tests**
+- [ ] **Step 1: Write failing validator tests**
 
-Create tests using temporary CSVs and public functions that will exist in `CODE/research/project_data_audit.py`:
+Create `tests/test_project_data_audit.py` with concrete rows:
 
 ```python
+import csv
+from pathlib import Path
+import pytest
+
 from CODE.research.project_data_audit import (
+    classify_operational_state,
     load_dependency_manifest,
     load_source_registry,
     validate_dependency_manifest,
-    classify_operational_state,
+    validate_g69,
 )
 
+DEPENDENCY_FIELDS = [
+    "dependency_id", "module", "component", "name", "role", "is_derived",
+    "upstream_dependency_ids", "current_authority_path", "current_use_state",
+    "forward_source_ids", "forward_status", "historical_status",
+    "semantic_continuity_status", "operational_state", "notes",
+]
+SOURCE_FIELDS = [
+    "source_id", "provider", "product_or_endpoint", "access_class", "frequency",
+    "required_fields", "units", "coverage", "publication_semantics", "revision_risk",
+    "raw_snapshot_capable", "acquisition_timestamp_capable",
+    "published_timestamp_capable", "available_at_rule", "schema_version_evidence",
+    "missing_outage_rule", "automation_feasibility", "evidence_path",
+    "forward_status", "exact_blocker",
+]
 
-def test_pending_forward_cannot_unlock_historical_reconstruction(tmp_path):
-    # construct one valid dependency row whose forward status is pending
-    # and historical status is HISTORICAL_VERIFIED_RECONSTRUCTION
-    # validator must reject the illegal transition
-    ...
+
+def write_csv(path: Path, fields, rows):
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def source_row():
+    return {
+        "source_id": "SRC1", "provider": "TWSE", "product_or_endpoint": "free_endpoint",
+        "access_class": "FREE_PUBLIC", "frequency": "DAILY", "required_fields": "close",
+        "units": "TWD", "coverage": "TW", "publication_semantics": "after_close",
+        "revision_risk": "LOW", "raw_snapshot_capable": "YES",
+        "acquisition_timestamp_capable": "YES", "published_timestamp_capable": "NO",
+        "available_at_rule": "t_close_then_t_plus_1", "schema_version_evidence": "documented",
+        "missing_outage_rule": "FAIL_CLOSED", "automation_feasibility": "YES",
+        "evidence_path": "DATA/raw/forward_pit/SRC1/sample/source_manifest.json",
+        "forward_status": "FORWARD_PIT_CERTIFIABLE", "exact_blocker": "",
+    }
+
+
+def dependency_row():
+    return {
+        "dependency_id": "DEP1", "module": "Monster50", "component": "Entry",
+        "name": "close", "role": "DECISION_TIME", "is_derived": "NO",
+        "upstream_dependency_ids": "", "current_authority_path": "MODEL/MODULE_CONTRACTS.md",
+        "current_use_state": "CURRENT", "forward_source_ids": "SRC1",
+        "forward_status": "FORWARD_PIT_CERTIFIABLE",
+        "historical_status": "HISTORICAL_VERIFIED_RECONSTRUCTION",
+        "semantic_continuity_status": "CONSERVATIVE_EQUIVALENT",
+        "operational_state": "CURRENT_RESEARCH_ELIGIBLE", "notes": "",
+    }
 
 
 def test_forward_certified_historical_fail_maps_to_shadow():
@@ -171,24 +212,69 @@ def test_forward_certified_historical_fail_maps_to_shadow():
     ) == "FORWARD_ONLY_SHADOW"
 
 
-def test_g_manifest_requires_exactly_69_unique_sensor_ids(tmp_path):
-    # feed 68 G sensor rows and assert validation error
-    ...
+def test_pending_forward_cannot_unlock_historical_reconstruction(tmp_path):
+    dep = dependency_row()
+    dep["forward_status"] = "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE"
+    source = source_row()
+    source["forward_status"] = "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE"
+    dep_path = tmp_path / "deps.csv"
+    src_path = tmp_path / "sources.csv"
+    write_csv(dep_path, DEPENDENCY_FIELDS, [dep])
+    write_csv(src_path, SOURCE_FIELDS, [source])
+    with pytest.raises(ValueError, match="historical relaxation requires FORWARD_PIT_CERTIFIABLE"):
+        validate_dependency_manifest(load_dependency_manifest(dep_path), load_source_registry(src_path))
+
+
+def test_g_manifest_requires_exactly_69_unique_sensor_ids():
+    rows = []
+    for index in range(68):
+        row = dependency_row()
+        row["dependency_id"] = f"G_SENSOR_{index + 1:02d}"
+        row["module"] = "TW_G"
+        row["component"] = "G_SENSOR"
+        rows.append(row)
+    with pytest.raises(ValueError, match="expected 69 unique G sensors"):
+        validate_g69(rows)
 ```
 
-Use concrete fixture row dictionaries in the test; do not use placeholder fields.
-
-- [ ] **Step 2: Run targeted tests and confirm failure**
+- [ ] **Step 2: Run targeted tests and verify red state**
 
 ```bash
 pytest tests/test_project_data_audit.py -q
 ```
 
-Expected: FAIL because module/functions do not exist.
+Expected: FAIL because `CODE.research.project_data_audit` does not exist.
 
-- [ ] **Step 3: Implement the manifest validator**
+- [ ] **Step 3: Implement `CODE/research/project_data_audit.py`**
 
-`CODE/research/project_data_audit.py` must define exact enums/constants and functions:
+Implement these public functions:
+
+```python
+def load_dependency_manifest(path):
+    """Return list[dict[str, str]] from canonical dependency CSV."""
+
+
+def load_source_registry(path):
+    """Return dict[str, dict[str, str]] keyed by source_id."""
+
+
+def validate_dependency_manifest(rows, sources):
+    """Raise ValueError on invalid enums, refs, transitions, or authority paths."""
+
+
+def classify_operational_state(forward_status, historical_status):
+    """Return CURRENT_RESEARCH_ELIGIBLE, FORWARD_ONLY_SHADOW, BLOCKED, or NOT_REQUIRED."""
+
+
+def validate_g69(rows):
+    """Require exactly 69 unique TW_G/G_SENSOR rows."""
+
+
+def write_derived_matrices(rows, sources, output_dir):
+    """Write canonical audit matrices deterministically."""
+```
+
+Use exact forward statuses:
 
 ```python
 FORWARD_STATUSES = {
@@ -198,36 +284,13 @@ FORWARD_STATUSES = {
     "PAID_ONLY_OR_EXTERNAL_DEPENDENCY",
     "NOT_REQUIRED",
 }
-
-HISTORICAL_STATUSES = {
-    "HISTORICAL_VERIFIED",
-    "HISTORICAL_VERIFIED_RECONSTRUCTION",
-    "HISTORICAL_FAIL",
-    "NOT_APPLICABLE",
-}
-
-
-def load_dependency_manifest(path): ...
-def load_source_registry(path): ...
-def validate_dependency_manifest(rows, sources): ...
-def classify_operational_state(forward_status, historical_status): ...
-def validate_g69(rows): ...
-def write_derived_matrices(rows, sources, output_dir): ...
 ```
 
-Dependency manifest columns must include at least:
+Reject duplicate IDs, missing authority paths, unknown dependency/source IDs, illegal historical relaxation, and inconsistent operational-state fields.
 
-`dependency_id,module,component,name,role,is_derived,upstream_dependency_ids,current_authority_path,current_use_state,forward_source_ids,forward_status,historical_status,semantic_continuity_status,operational_state,notes`
+- [ ] **Step 4: Create header-only canonical CSVs**
 
-Source registry columns must include at least:
-
-`source_id,provider,product_or_endpoint,access_class,frequency,required_fields,units,coverage,publication_semantics,revision_risk,raw_snapshot_capable,acquisition_timestamp_capable,published_timestamp_capable,available_at_rule,schema_version_evidence,missing_outage_rule,automation_feasibility,evidence_path,forward_status,exact_blocker`
-
-Reject duplicate IDs, unknown enums, missing authority paths, illegal dependency references, historical relaxation before forward certification, and inconsistent operational states.
-
-- [ ] **Step 4: Seed empty-header canonical CSVs with no false classifications**
-
-Create both canonical CSVs with exact headers. At this task stage, rows may be absent; do not pre-classify sources before the inventory/evidence work.
+Create `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` with the `DEPENDENCY_FIELDS` order above and `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` with the `SOURCE_FIELDS` order above. Do not invent classifications before the inventory/evidence tasks.
 
 - [ ] **Step 5: Run tests**
 
@@ -256,66 +319,94 @@ git commit -m "data: add project-wide dependency audit schema"
 - Test: `tests/test_project_data_inventory.py`
 
 **Interfaces:**
-- Consumes authority from `CENTRAL/SPEC.md`, `CENTRAL/ROADMAP.md` only for current-state interpretation, `MODEL/MODULE_CONTRACTS.md`, `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`, `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`, `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`, `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`, `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`, and current Crash/Recovery authority references found from those canonical files.
-- Produces a complete current dependency graph with authority citations; future-only ROADMAP ideas are excluded.
+- Consumes canonical authority from `CENTRAL/SPEC.md`, `MODEL/MODULE_CONTRACTS.md`, `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`, `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`, `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`, `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`, `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`, and `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`.
+- Produces a complete current dependency graph. Crash/Recovery ownership is taken from `MODEL/MODULE_CONTRACTS.md` and `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`; do not invent a separate authority file.
 
-- [ ] **Step 1: Write failing completeness tests**
+- [ ] **Step 1: Write completeness tests**
 
-Tests must assert:
+Create `tests/test_project_data_inventory.py`:
 
 ```python
-def test_g69_inventory_has_69_unique_sensor_rows(): ...
-def test_every_dependency_has_existing_authority_path(): ...
-def test_every_derived_dependency_has_resolved_upstream_ids(): ...
-def test_no_hypothetical_roadmap_only_dependency_is_marked_current(): ...
-def test_required_current_modules_are_present():
-    # assert at least Monster50, Rapid20, TW_G, Crash, Recovery,
-    # execution/accounting, and evaluation/benchmark ownership groups
-    ...
+from pathlib import Path
+from CODE.research.project_data_audit import load_dependency_manifest, validate_g69
+
+MANIFEST = Path("DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv")
+
+
+def rows():
+    return load_dependency_manifest(MANIFEST)
+
+
+def test_g69_inventory_has_69_unique_sensor_rows():
+    validate_g69(rows())
+
+
+def test_every_current_dependency_has_existing_authority_path():
+    for row in rows():
+        if row["current_use_state"] == "CURRENT":
+            assert Path(row["current_authority_path"]).exists(), row["dependency_id"]
+
+
+def test_every_derived_dependency_has_upstream_ids():
+    for row in rows():
+        if row["is_derived"] == "YES":
+            assert row["upstream_dependency_ids"].strip(), row["dependency_id"]
+
+
+def test_required_current_module_groups_are_present():
+    modules = {row["module"] for row in rows() if row["current_use_state"] == "CURRENT"}
+    required = {"Monster50", "Rapid20", "TW_G", "Crash", "Recovery", "Execution", "Evaluation"}
+    assert required <= modules
 ```
 
-- [ ] **Step 2: Build the inventory manually from canonical authority, not repository-wide keyword heuristics**
-
-For each current dependency, record the exact authority file and whether it is a decision-time, execution/accounting, or evaluation-only dependency. Every derived indicator must list upstream dependency IDs until the chain reaches raw source families.
-
-For G, use `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` as the enumeration anchor and require exactly 69 unique sensor IDs. Do not omit sensors merely because F1 currently ignores them.
-
-For Monster50, include Universe, Select, Entry, Profit, Exit, corporate-action/accounting, industry/lifecycle/trading-calendar dependencies, and benchmark/evaluation dependencies that are actually current.
-
-For Rapid20, include the full current challenger dependency chain while its current definition remains active.
-
-For Crash/Recovery and any other currently frozen/effective indicators, include only dependencies supported by current canonical authority; do not activate later Job2 concepts merely because the roadmap mentions them.
-
-- [ ] **Step 3: Record inventory evidence**
-
-`inventory_evidence.md` must list every authority file read, its commit/blob/hash where available, which dependency IDs it justified, and any ambiguity. An ambiguity must become an exact blocker rather than an inferred dependency.
-
-- [ ] **Step 4: Generate graph and G69 matrix through the validator**
-
-Run:
+- [ ] **Step 2: Run tests and verify they fail against the empty manifest**
 
 ```bash
-python -m CODE.research.project_data_audit \
-  --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv \
-  --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv \
-  --output-dir DATA/derived/project_data_audit \
-  --inventory-only
+pytest tests/test_project_data_inventory.py -q
 ```
 
-Expected: exit 0 and generated `active_dependency_graph.csv` and `g69_dependency_matrix.csv`.
+Expected: FAIL because no dependency rows exist.
 
-- [ ] **Step 5: Run completeness tests**
+- [ ] **Step 3: Build the inventory from canonical authority only**
+
+Populate `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` manually from the files listed in Interfaces. Every row must identify its exact authority path and role.
+
+Rules:
+
+- G: enumerate exactly all 69 rows anchored to `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`; F1 usage does not exempt any sensor.
+- Monster50: include current Universe, Select, Entry, Profit, Exit, corporate-action/accounting, industry/lifecycle/trading-calendar, and actually-used benchmark/evaluation dependencies.
+- Rapid20: include the full current challenger chain while `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md` remains active.
+- Crash/Recovery: include only currently frozen/effective inputs justified by `MODEL/MODULE_CONTRACTS.md` and the TW-G historical foundation contract.
+- Execution and Evaluation: include the data that changes executable paths/accounting or official comparison.
+- Future ROADMAP-only ideas remain out of scope.
+- Derived indicators must trace through `upstream_dependency_ids` until reaching raw inputs.
+
+- [ ] **Step 4: Record inventory provenance**
+
+Create `inventory_evidence.md` with a table containing `authority_path`, `blob_or_sha`, `dependency_ids_justified`, and `notes`. If an authority conflict exists, record the conflict and mark the affected dependency blocked; do not choose silently.
+
+- [ ] **Step 5: Generate deterministic inventory outputs**
+
+Add a CLI to `project_data_audit.py` and run:
+
+```bash
+python -m CODE.research.project_data_audit --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv --output-dir DATA/derived/project_data_audit --inventory-only
+```
+
+Expected: exit 0; `active_dependency_graph.csv` and `g69_dependency_matrix.csv` are generated.
+
+- [ ] **Step 6: Run completeness tests**
 
 ```bash
 pytest tests/test_project_data_inventory.py tests/test_project_data_audit.py -q
 ```
 
-Expected: PASS, including exact G sensor count 69.
+Expected: PASS with exactly 69 unique G sensor rows.
 
-- [ ] **Step 6: Commit Task 3**
+- [ ] **Step 7: Commit Task 3**
 
 ```bash
-git add DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv DATA/derived/project_data_audit tests/test_project_data_inventory.py
+git add DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv DATA/derived/project_data_audit tests/test_project_data_inventory.py CODE/research/project_data_audit.py
 git commit -m "data: inventory active dependencies and all G69 sensors"
 ```
 
@@ -326,92 +417,147 @@ git commit -m "data: inventory active dependencies and all G69 sensors"
 **Files:**
 - Create: `CODE/research/pit_evidence.py`
 - Create: `tests/test_pit_evidence.py`
-- Create/Populate as evidence exists: `DATA/raw/forward_pit/<source_id>/<capture_id>/raw.*`
-- Create/Populate: `DATA/raw/forward_pit/<source_id>/<capture_id>/source_manifest.json`
+- Create/populate: `DATA/raw/forward_pit/<source_id>/<capture_id>/raw.*`
+- Create/populate: `DATA/raw/forward_pit/<source_id>/<capture_id>/source_manifest.json`
 - Modify: `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv`
 
 **Interfaces:**
-- Consumes source families referenced by current dependency rows.
+- Consumes distinct raw source families referenced by the current dependency manifest.
 - Produces immutable evidence bundles and source-level forward status candidates.
 
-- [ ] **Step 1: Write failing evidence-bundle tests**
+- [ ] **Step 1: Write failing evidence tests**
 
-Create tests for a helper API:
+Create `tests/test_pit_evidence.py`:
 
 ```python
-from CODE.research.pit_evidence import (
-    sha256_file,
-    validate_source_manifest,
-    assess_forward_evidence,
-)
+import json
+from pathlib import Path
+import pytest
+
+from CODE.research.pit_evidence import assess_forward_evidence, sha256_file, validate_source_manifest
 
 
-def test_manifest_requires_capture_time_and_hash(tmp_path): ...
-def test_single_successful_capture_is_not_automatically_certifiable(tmp_path): ...
-def test_paid_source_is_rejected_under_free_only_policy(tmp_path): ...
-def test_hash_mismatch_fails_closed(tmp_path): ...
+def write_raw_and_manifest(tmp_path: Path, captures: int = 1):
+    manifests = []
+    for index in range(captures):
+        capture = tmp_path / f"capture-{index + 1}"
+        capture.mkdir()
+        raw = capture / "raw.json"
+        raw.write_text('{"value": 1}', encoding="utf-8")
+        manifest = {
+            "source_id": "SRC1",
+            "provider": "TWSE",
+            "product_or_endpoint": "free_endpoint",
+            "retrieved_at": f"2026-09-{14 + index:02d}T18:00:00+08:00",
+            "source_time": f"2026-09-{14 + index:02d}",
+            "publication_time": None,
+            "available_at_rule": "after_close_then_next_open",
+            "schema_version": "v1",
+            "raw_file": "raw.json",
+            "sha256": sha256_file(raw),
+            "revision_observation": "no overwrite observed",
+            "license_or_access_class": "FREE_PUBLIC",
+            "notes": "test fixture",
+        }
+        path = capture / "source_manifest.json"
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        manifests.append(path)
+    return manifests
+
+
+def test_manifest_requires_retrieved_at_and_hash(tmp_path):
+    paths = write_raw_and_manifest(tmp_path)
+    data = json.loads(paths[0].read_text(encoding="utf-8"))
+    del data["retrieved_at"]
+    paths[0].write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="retrieved_at"):
+        validate_source_manifest(paths[0])
+
+
+def test_single_capture_is_not_automatically_certifiable(tmp_path):
+    paths = write_raw_and_manifest(tmp_path, captures=1)
+    assert assess_forward_evidence(paths, frequency="DAILY") != "FORWARD_PIT_CERTIFIABLE"
+
+
+def test_paid_access_fails_free_only_policy(tmp_path):
+    paths = write_raw_and_manifest(tmp_path)
+    data = json.loads(paths[0].read_text(encoding="utf-8"))
+    data["license_or_access_class"] = "PAID"
+    paths[0].write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="free-only"):
+        validate_source_manifest(paths[0])
+
+
+def test_hash_mismatch_fails_closed(tmp_path):
+    paths = write_raw_and_manifest(tmp_path)
+    data = json.loads(paths[0].read_text(encoding="utf-8"))
+    data["sha256"] = "0" * 64
+    paths[0].write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        validate_source_manifest(paths[0])
 ```
 
-- [ ] **Step 2: Run tests and confirm failure**
+- [ ] **Step 2: Run tests and verify red state**
 
 ```bash
 pytest tests/test_pit_evidence.py -q
 ```
 
-Expected: FAIL because helper module does not exist.
+Expected: FAIL because the helper module does not exist.
 
 - [ ] **Step 3: Implement evidence helpers**
 
-`source_manifest.json` must carry at least:
+Create `CODE/research/pit_evidence.py` with:
 
-```json
-{
-  "source_id": "...",
-  "provider": "...",
-  "product_or_endpoint": "...",
-  "retrieved_at": "ISO-8601 with offset",
-  "source_time": null,
-  "publication_time": null,
-  "available_at_rule": "...",
-  "schema_version": "...",
-  "raw_file": "raw.json",
-  "sha256": "...",
-  "revision_observation": "...",
-  "license_or_access_class": "FREE_PUBLIC",
-  "notes": "..."
-}
+```python
+def sha256_file(path):
+    """Return lowercase SHA-256 hex digest."""
+
+
+def validate_source_manifest(path):
+    """Validate required metadata, free-only access, raw file existence, and hash."""
+
+
+def assess_forward_evidence(manifest_paths, frequency):
+    """Return a forward status using repeated evidence/source-contract rules."""
 ```
 
-`assess_forward_evidence()` must never return `FORWARD_PIT_CERTIFIABLE` merely because one capture exists. It must evaluate frequency-appropriate repeated evidence or a source contract that proves immutable/versioned publication behavior, plus raw retention, timing semantics, schema, revision/overwrite handling, and outage/missing behavior.
+Required `source_manifest.json` fields are exactly those used by the test fixture. A single successful fetch must not by itself yield `FORWARD_PIT_CERTIFIABLE`.
 
-- [ ] **Step 4: Probe every distinct free source family required by the active dependency manifest**
+Certification may rely on either:
 
-Use official/free routes first. Reuse an already-retained source bundle only if it demonstrates the same prospective source semantics; do not mistake historical endpoint access for prospective PIT proof.
+1. frequency-appropriate repeated retained captures that demonstrate timing/schema/revision behavior; or
+2. a documented official source contract proving immutable/versioned publication semantics plus retained live capture confirming the route and schema.
 
-For each source family, capture raw bytes/data plus `source_manifest.json`. If login, payment, inaccessible anti-bot route, unstable overwrite-only behavior, or missing required fields prevents proof, record the exact blocker and classify appropriately rather than substituting an unapproved vendor.
+Otherwise return `FORWARD_PIT_CAPABLE_PENDING_EVIDENCE`, `FORWARD_PIT_NOT_CAPABLE`, or `PAID_ONLY_OR_EXTERNAL_DEPENDENCY` as warranted.
 
-Do not inspect 2026 strategy outcomes while doing source probes.
+- [ ] **Step 4: Probe each distinct source family under free-only policy**
 
-- [ ] **Step 5: Re-observe revision/overwrite behavior where frequency permits**
+For each source referenced by the dependency inventory:
 
-For daily sources, compare multiple trading-session captures and at least one re-fetch of an earlier observation where feasible. For monthly/quarterly/event sources, use already-available publication/version documentation plus bounded repeated observations; if insufficient evidence exists today, keep `FORWARD_PIT_CAPABLE_PENDING_EVIDENCE` rather than prematurely certifying.
+- prefer official/free provider routes;
+- preserve raw response/file bytes in `DATA/raw/forward_pit/<source_id>/<capture_id>/`;
+- write `source_manifest.json` with offset-aware retrieval time;
+- record publication/available-at semantics and revision/overwrite evidence;
+- inspect 2026 source/provenance evidence only, never 2026 strategy outcomes;
+- if payment/login/inaccessible anti-bot/missing required fields blocks proof, record the exact blocker instead of substituting an unapproved vendor.
 
-- [ ] **Step 6: Update source registry with evidence paths and exact status**
+- [ ] **Step 5: Re-observe sources according to frequency**
 
-Every source row must cite its retained evidence path or exact blocker. `PAID_ONLY_OR_EXTERNAL_DEPENDENCY` is terminal under free-only policy unless a separate free route exists.
+For daily sources, use multiple trading-session captures and at least one re-fetch of an earlier observation when possible. For monthly/quarterly/event sources, use official version/publication documentation plus available retained live observations. If evidence is not yet sufficient, retain `FORWARD_PIT_CAPABLE_PENDING_EVIDENCE`; do not promote optimistically.
 
-- [ ] **Step 7: Run evidence tests and registry validation**
+- [ ] **Step 6: Populate the source registry**
+
+Every registry row must contain an evidence path or exact blocker. A paid-only route is not formal under free-only policy unless a separate free route exists and passes independently.
+
+- [ ] **Step 7: Run tests and forward-only validation**
 
 ```bash
 pytest tests/test_pit_evidence.py tests/test_project_data_audit.py -q
-python -m CODE.research.project_data_audit \
-  --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv \
-  --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv \
-  --output-dir DATA/derived/project_data_audit \
-  --forward-only
+python -m CODE.research.project_data_audit --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv --output-dir DATA/derived/project_data_audit --forward-only
 ```
 
-Expected: PASS/exit 0; no historical relaxation yet.
+Expected: tests PASS and CLI exits 0 without performing historical relaxation.
 
 - [ ] **Step 8: Commit Task 4**
 
@@ -422,7 +568,7 @@ git commit -m "data: capture prospective PIT source evidence"
 
 ---
 
-### Task 5: Assign forward status to every dependency and produce the G69 forward audit
+### Task 5: Assign forward status to every dependency and all 69 G sensors
 
 **Files:**
 - Modify: `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`
@@ -434,45 +580,75 @@ git commit -m "data: capture prospective PIT source evidence"
 
 **Interfaces:**
 - Consumes validated source registry/evidence.
-- Produces one forward verdict for every dependency, including every G sensor.
+- Produces one forward verdict for every current dependency and every G sensor.
 
-- [ ] **Step 1: Write failing classification tests**
+- [ ] **Step 1: Write forward-classification tests**
 
-Tests must prove:
+Create `tests/test_forward_pit_classification.py`:
 
 ```python
-def test_every_current_dependency_has_nonblank_forward_status(): ...
-def test_every_g69_sensor_has_forward_status(): ...
-def test_paid_only_dependency_cannot_be_marked_certifiable(): ...
-def test_dependency_inherits_blocker_when_required_raw_source_is_blocked(): ...
-def test_pending_evidence_remains_pending_not_certified(): ...
+from pathlib import Path
+from CODE.research.project_data_audit import load_dependency_manifest, validate_g69
+
+MANIFEST = Path("DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv")
+
+
+def current_rows():
+    return [row for row in load_dependency_manifest(MANIFEST) if row["current_use_state"] == "CURRENT"]
+
+
+def test_every_current_dependency_has_forward_status():
+    allowed = {
+        "FORWARD_PIT_CERTIFIABLE",
+        "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE",
+        "FORWARD_PIT_NOT_CAPABLE",
+        "PAID_ONLY_OR_EXTERNAL_DEPENDENCY",
+        "NOT_REQUIRED",
+    }
+    for row in current_rows():
+        assert row["forward_status"] in allowed, row["dependency_id"]
+
+
+def test_every_g69_sensor_has_forward_status():
+    validate_g69(current_rows())
+    for row in current_rows():
+        if row["module"] == "TW_G" and row["component"] == "G_SENSOR":
+            assert row["forward_status"].strip(), row["dependency_id"]
+
+
+def test_paid_only_dependency_is_not_current_research_eligible():
+    for row in current_rows():
+        if row["forward_status"] == "PAID_ONLY_OR_EXTERNAL_DEPENDENCY":
+            assert row["operational_state"] == "BLOCKED"
+
+
+def test_pending_dependency_is_not_current_research_eligible():
+    for row in current_rows():
+        if row["forward_status"] == "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE":
+            assert row["operational_state"] == "BLOCKED"
 ```
 
 - [ ] **Step 2: Propagate source status through derived lineage**
 
-A derived indicator is forward-certifiable only when all required raw inputs and timing semantics needed for that indicator are certifiable and its transformation does not introduce future information. Optional/evaluation-only dependencies must be role-classified rather than mechanically blocking a decision-time model.
+A derived decision-time indicator is forward-certifiable only when all required upstream raw inputs are certifiable and the transformation obeys timing rules. Evaluation-only rows are role-classified and must not mechanically block decision-time use unless they are actually required upstream.
 
-- [ ] **Step 3: Generate the forward matrices**
+- [ ] **Step 3: Generate forward matrices**
 
 ```bash
-python -m CODE.research.project_data_audit \
-  --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv \
-  --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv \
-  --output-dir DATA/derived/project_data_audit \
-  --forward-only
+python -m CODE.research.project_data_audit --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv --output-dir DATA/derived/project_data_audit --forward-only
 ```
 
-Require:
+The command must produce:
 
-- one row per active dependency in `forward_pit_eligibility.csv`;
-- exactly 69 unique G sensor rows in `g69_forward_pit_eligibility.csv`;
-- every blocked/free-only failure in `free_only_blockers.csv` with exact reason;
-- every certifiable/pending source in `prospective_capture_plan.csv` with cadence and evidence requirements.
+- `forward_pit_eligibility.csv`: one row per current dependency;
+- `g69_forward_pit_eligibility.csv`: exactly 69 unique G sensor rows;
+- `free_only_blockers.csv`: every blocked/paid-only route with exact reason;
+- `prospective_capture_plan.csv`: every certifiable or pending source with capture cadence and remaining evidence requirement.
 
 - [ ] **Step 4: Run classification tests**
 
 ```bash
-pytest tests/test_forward_pit_classification.py tests/test_project_data_audit.py -q
+pytest tests/test_forward_pit_classification.py tests/test_project_data_audit.py tests/test_project_data_inventory.py -q
 ```
 
 Expected: PASS.
@@ -486,7 +662,7 @@ git commit -m "data: classify project-wide forward PIT capability"
 
 ---
 
-### Task 6: Evaluate historical reconstruction only for forward-certifiable dependencies
+### Task 6: Evaluate historical reconstruction only after forward certification
 
 **Files:**
 - Modify: `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`
@@ -496,55 +672,81 @@ git commit -m "data: classify project-wide forward PIT capability"
 - Test: `tests/test_historical_reconstruction_gate.py`
 
 **Interfaces:**
-- Consumes Task 5 forward classifications plus existing historical data/catalog/manifests.
-- Produces historical status and operational state without relabeling reconstruction as PIT-certified.
+- Consumes Task 5 forward verdicts plus historical catalog/manifests already retained by the repo.
+- Produces historical status and final operational state without relabeling reconstruction as PIT-certified.
 
-- [ ] **Step 1: Write failing historical-gate tests**
+- [ ] **Step 1: Write historical-gate tests**
+
+Create `tests/test_historical_reconstruction_gate.py`:
 
 ```python
-def test_historical_relaxation_requires_forward_certifiable(): ...
-def test_low_revision_daily_close_can_use_next_day_conservative_rule(): ...
-def test_missing_ca_terms_cannot_be_reconstructed_or_inferred(): ...
-def test_forward_certified_historical_fail_is_shadow_only(): ...
-def test_historical_reconstruction_never_equals_pit_certified(): ...
+from pathlib import Path
+from CODE.research.project_data_audit import load_dependency_manifest
+
+MANIFEST = Path("DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv")
+
+
+def rows():
+    return load_dependency_manifest(MANIFEST)
+
+
+def test_reconstructed_history_only_exists_after_forward_certification():
+    for row in rows():
+        if row["historical_status"] == "HISTORICAL_VERIFIED_RECONSTRUCTION":
+            assert row["forward_status"] == "FORWARD_PIT_CERTIFIABLE", row["dependency_id"]
+
+
+def test_forward_certified_historical_fail_is_shadow_only():
+    for row in rows():
+        if row["forward_status"] == "FORWARD_PIT_CERTIFIABLE" and row["historical_status"] == "HISTORICAL_FAIL":
+            assert row["operational_state"] == "FORWARD_ONLY_SHADOW", row["dependency_id"]
+
+
+def test_reconstruction_is_never_labeled_pit_certified():
+    for row in rows():
+        if row["historical_status"] == "HISTORICAL_VERIFIED_RECONSTRUCTION":
+            assert "PIT_CERTIFIED" not in row["historical_status"]
+
+
+def test_semantic_continuity_is_explicit_for_reconstructed_history():
+    allowed = {"EXACT", "CONSERVATIVE_EQUIVALENT"}
+    for row in rows():
+        if row["historical_status"] == "HISTORICAL_VERIFIED_RECONSTRUCTION":
+            assert row["semantic_continuity_status"] in allowed, row["dependency_id"]
 ```
 
-- [ ] **Step 2: Audit historical evidence dependency-by-dependency**
+- [ ] **Step 2: Audit historical evidence only for `FORWARD_PIT_CERTIFIABLE` dependencies**
 
-For each dependency already `FORWARD_PIT_CERTIFIABLE`, evaluate:
+Check independently verifiable source family, period/universe coverage, schema/units, deterministic replay, retained hash, future-field isolation, timing assumption, semantic mapping, revision risk, and known missing/censored rows.
 
-- independently verifiable source/source family;
-- claimed period/universe coverage;
-- schema/units;
-- deterministic replay and retained hash;
-- no future-derived fields;
-- conservative timing rule if exact historical publication timestamps are unavailable;
-- semantic equivalence or explicit transform to the prospective source;
-- revision risk;
-- known missing/censored rows.
+Stop historical archaeology for forward-failed or paid-only dependencies unless required to explain a result already present in canonical evidence.
 
-Do not spend historical archaeology on forward-failed or paid-only dependencies unless needed to explain an already-used historical result.
+- [ ] **Step 3: Apply role/risk-specific historical rules**
 
-- [ ] **Step 3: Apply stricter path-level rules where semantics require it**
+- Low-revision daily close-derived data may use `t close -> t+1 earliest usable` when exact historical publication time is unavailable and semantics match.
+- Corporate-action terms, historical listing/industry membership, and other high-semantic-risk fields remain fail-closed where missing.
+- Missing entitlement terms must not be inferred.
+- Record censor counts and concentration explicitly.
 
-Corporate-action terms, historical listing/industry membership, and similar high-semantic-risk inputs remain fail-closed where missing. Do not infer entitlement terms. Record censored path counts and concentration explicitly.
+- [ ] **Step 4: Generate historical matrices**
 
-- [ ] **Step 4: Produce semantic-continuity and historical matrices**
+Use semantic statuses `EXACT`, `CONSERVATIVE_EQUIVALENT`, or `FAIL`. Every `CONSERVATIVE_EQUIVALENT` row must record the exact conservative rule in notes/evidence.
 
-Every historically accepted row must state whether mapping is `EXACT`, `CONSERVATIVE_EQUIVALENT`, or `FAIL`. `CONSERVATIVE_EQUIVALENT` must include the rule used, such as `t close -> t+1 earliest use`.
+Run:
 
-- [ ] **Step 5: Run historical tests and full manifest validation**
+```bash
+python -m CODE.research.project_data_audit --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv --output-dir DATA/derived/project_data_audit --full
+```
+
+Expected: exit 0 and generation of all three historical matrices.
+
+- [ ] **Step 5: Run historical tests**
 
 ```bash
 pytest tests/test_historical_reconstruction_gate.py tests/test_project_data_audit.py -q
-python -m CODE.research.project_data_audit \
-  --dependencies DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv \
-  --sources DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv \
-  --output-dir DATA/derived/project_data_audit \
-  --full
 ```
 
-Expected: exit 0; no illegal historical relaxation.
+Expected: PASS.
 
 - [ ] **Step 6: Commit Task 6**
 
@@ -555,52 +757,69 @@ git commit -m "data: classify historical verified reconstruction eligibility"
 
 ---
 
-### Task 7: Synchronize model-specific source gates to the project-wide verdict
+### Task 7: Align model-specific source gates with the project-wide verdict
 
 **Files:**
-- Modify as required by actual audit verdicts: `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`
-- Modify as required: `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`
-- Modify as required: `MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md`
-- Modify as required: `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`
-- Modify as required: `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md`
-- Modify as required: `MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md`
-- Modify as required: `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`
-- Modify as required: current Crash/Recovery authority files identified in Task 3
+- Modify: `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`
+- Modify: `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`
+- Modify: `MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md`
+- Modify: `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`
+- Modify: `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md`
+- Modify: `MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md`
+- Modify: `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`
+- Modify: `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`
+- Modify: `MODEL/MODULE_CONTRACTS.md`
 - Test: `tests/test_model_data_gate_alignment.py`
 
 **Interfaces:**
 - Consumes final project-wide dependency verdicts.
-- Produces model-specific authority that references, rather than contradicts, project-wide policy.
+- Produces model-specific contracts that reference and obey the project-wide source standard.
 
-- [ ] **Step 1: Write failing alignment tests**
+- [ ] **Step 1: Write alignment tests**
 
-Tests must assert that any model-specific dependency marked formal/current has a corresponding project-wide row whose operational state permits that use, and that G69 model rows match the project-wide G69 audit.
+Create `tests/test_model_data_gate_alignment.py` with machine-readable checks against `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` and exact text checks that each model authority references `DATA/PROJECT_DATA_TRUST_POLICY.md`.
 
-- [ ] **Step 2: Replace obsolete binary `PIT_CERTIFIED or blocked` assumptions only where the new policy authorizes it**
+Use this concrete reference test:
 
-Do not mechanically promote historical data. Model-specific status must distinguish:
+```python
+from pathlib import Path
 
-- true forward certification;
-- `HISTORICAL_VERIFIED_RECONSTRUCTION`;
-- `FORWARD_ONLY_SHADOW`;
-- pending/blocked/free-only failure.
+AUTHORITY_FILES = [
+    Path("MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md"),
+    Path("MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md"),
+    Path("MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md"),
+    Path("MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md"),
+    Path("MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md"),
+    Path("MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md"),
+    Path("MODEL/MODULE_CONTRACTS.md"),
+]
 
-Preserve stricter model-specific rules where needed, especially corporate-action path censoring and anti-leakage rules.
 
-- [ ] **Step 3: Keep existing research evidence but correct authority wording**
-
-JOB67R and prior research evidence remain evidence for what they actually did. They do not become formal merely because historical standards changed. Do not delete prior results.
-
-- [ ] **Step 4: Run model alignment tests plus existing relevant suites**
-
-```bash
-pytest tests/test_model_data_gate_alignment.py \
-       tests/test_monster50_corporate_action_source.py \
-       tests/test_monster50_ca_accounting.py \
-       tests/test_monster50_d31_d36_research_protocol.py -q
+def test_model_authorities_reference_project_data_policy():
+    for path in AUTHORITY_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert "DATA/PROJECT_DATA_TRUST_POLICY.md" in text, str(path)
 ```
 
-Also run existing TW-G/Rapid20 tests discovered for the modified authority/code paths.
+Also parse the Monster50 JSON and TW-G CSV to assert no row claims formal historical PIT solely because it is reconstructed.
+
+- [ ] **Step 2: Update model-specific authority from actual audit verdicts**
+
+Replace obsolete binary assumptions only where the new project-wide policy allows it. Distinguish true forward certification, reconstructed historical acceptance, forward-only shadow, pending evidence, and blocked/free-only failure.
+
+Do not automatically promote JOB67R or any older research result. Preserve existing stricter corporate-action censoring and anti-leakage rules.
+
+- [ ] **Step 3: Keep Crash/Recovery authority centralized**
+
+Update `MODEL/MODULE_CONTRACTS.md` and `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` only. Do not create a new Crash/Recovery authority file in this task.
+
+- [ ] **Step 4: Run alignment and regression tests**
+
+```bash
+pytest tests/test_model_data_gate_alignment.py tests/test_monster50_corporate_action_source.py tests/test_monster50_ca_accounting.py tests/test_monster50_d31_d36_research_protocol.py -q
+```
+
+Then list existing tests under `tests/` whose filenames contain `tw_g`, `rapid20`, `crash`, or `recovery` and run every such existing test. Record the exact test command/output in terminal evidence.
 
 Expected: PASS.
 
@@ -613,83 +832,81 @@ git commit -m "model: align source gates with project-wide PIT policy"
 
 ---
 
-### Task 8: Produce terminal audit report, sync CURRENT_STATUS, and verify governance
+### Task 8: Produce terminal audit evidence, sync current status, and verify governance
 
 **Files:**
 - Create: `RESULTS/PROJECT_WIDE_FORWARD_PIT_HISTORICAL_RECONSTRUCTION_AUDIT_20260914.md`
 - Create: `RESULTS/PROJECT_WIDE_FORWARD_PIT_HISTORICAL_RECONSTRUCTION_AUDIT_20260914.json`
 - Modify: `CENTRAL/CURRENT_STATUS.md`
-- Modify if exact blockers changed: `CENTRAL/KNOWN_BLOCKERS.json`
-- Modify if authority navigation needs it: `README.md`
+- Modify: `CENTRAL/KNOWN_BLOCKERS.json`
+- Modify only if recovery navigation changes: `README.md`
 
 **Interfaces:**
-- Consumes all audit matrices and model-specific alignment.
-- Produces terminal evidence and the exact next gate for model research.
+- Consumes all audit matrices and aligned model contracts.
+- Produces terminal evidence and the exact next gate for resumed model work.
 
-- [ ] **Step 1: Generate a concise audit summary with counts**
+- [ ] **Step 1: Generate terminal audit report with exact counts**
 
-The result must report at minimum:
+The Markdown and JSON reports must include:
 
 - total current dependencies audited;
-- exactly 69 G sensor verdicts, with counts by forward status and historical status;
-- counts for Monster50, Rapid20, Crash/Recovery, execution/accounting, and evaluation dependencies;
-- all `FORWARD_PIT_CERTIFIABLE` dependencies;
-- all pending-evidence dependencies and the exact prospective evidence still required;
-- all free-only blockers/paid-only dependencies;
-- all `HISTORICAL_VERIFIED_RECONSTRUCTION` dependencies;
-- all `FORWARD_ONLY_SHADOW` dependencies;
-- any current model research lane that may now resume;
-- any lane that remains blocked;
+- exactly 69 G sensor verdicts and counts by forward/historical state;
+- Monster50, Rapid20, Crash, Recovery, Execution, and Evaluation counts;
+- every `FORWARD_PIT_CERTIFIABLE` dependency;
+- every pending-evidence dependency and the exact proof still required;
+- every free-only blocker/paid-only dependency;
+- every `HISTORICAL_VERIFIED_RECONSTRUCTION` dependency;
+- every `FORWARD_ONLY_SHADOW` dependency;
+- which current research lanes may resume;
+- which remain blocked;
 - explicit statement that no 2026 strategy outcomes were inspected or used.
 
-- [ ] **Step 2: Update CURRENT_STATUS using replace-not-append discipline**
+- [ ] **Step 2: Sync `CENTRAL/CURRENT_STATUS.md` using replace-not-append discipline**
 
-Keep it concise. State the new project-wide data-trust authority, headline counts, the exact canonical artifact paths, and the next research gate. Do not turn CURRENT_STATUS into a copy of the full audit report.
+Keep only current truth: new project-wide policy path, headline audit counts, exact canonical artifact paths, and next gate. Do not duplicate the full report.
 
-- [ ] **Step 3: Run complete focused test suite**
+- [ ] **Step 3: Sync `CENTRAL/KNOWN_BLOCKERS.json`**
 
-Run:
+Replace stale source blockers with exact current blocker IDs/statuses from `free_only_blockers.csv`; retain unrelated blockers unchanged.
+
+- [ ] **Step 4: Run focused project-wide tests**
 
 ```bash
-pytest tests/test_project_data_trust_policy.py \
-       tests/test_project_data_audit.py \
-       tests/test_project_data_inventory.py \
-       tests/test_pit_evidence.py \
-       tests/test_forward_pit_classification.py \
-       tests/test_historical_reconstruction_gate.py \
-       tests/test_model_data_gate_alignment.py -q
+pytest tests/test_project_data_trust_policy.py tests/test_project_data_audit.py tests/test_project_data_inventory.py tests/test_pit_evidence.py tests/test_forward_pit_classification.py tests/test_historical_reconstruction_gate.py tests/test_model_data_gate_alignment.py -q
 ```
 
-Then run all existing tests touching files changed in Task 7.
+Run every existing TW-G/Rapid20/Crash/Recovery regression test identified in Task 7 and all existing Monster50 source/accounting/protocol tests touched by authority changes.
 
-Expected: PASS.
+Expected: PASS with fresh output.
 
-- [ ] **Step 4: Run repository rule audit and workspace hygiene**
+- [ ] **Step 5: Run rule audit and workspace hygiene**
 
-Use the existing `rule_audit` and `workspace-hygiene` skills. Confirm no unresolved governance violations, no temporary research debris in canonical locations, and no gpt-dispatch ownership violation.
+Use repository `rule_audit` and `workspace-hygiene` skills. Require zero unresolved governance violations attributable to this change, no temporary research debris in canonical paths, and no ownership violation.
 
-- [ ] **Step 5: Verify no 2026 strategy outcome contamination**
+- [ ] **Step 6: Verify the 2026 outcome seal**
 
-Search changed/generated files and execution logs for any use of 2026 outcome/performance fields. Source timestamps, source schemas, and provenance evidence are allowed; strategy results/returns used for model selection are not.
+Inspect changed/generated files and execution logs. Source timestamps, schemas, raw source values, and provenance evidence are allowed. No 2026 strategy return, trade outcome, MFE/MAE, hit label, or model-performance value may have influenced selection/tuning/classification.
 
-- [ ] **Step 6: Commit terminal evidence and status sync**
+- [ ] **Step 7: Commit terminal evidence and status sync**
 
 ```bash
 git add RESULTS CENTRAL/CURRENT_STATUS.md CENTRAL/KNOWN_BLOCKERS.json README.md
 git commit -m "audit: complete project-wide forward PIT feasibility review"
 ```
 
-- [ ] **Step 7: Final verification before terminal claim**
+If `README.md` did not need a navigation change, omit it from `git add`.
 
-Confirm:
+- [ ] **Step 8: Final verification before COMPLETE**
 
-- all focused tests pass with fresh output;
-- project-wide manifest validates;
-- G count is exactly 69;
+Verify with fresh evidence:
+
+- focused tests and affected regressions pass;
+- project-wide manifest validator exits 0;
+- G sensor count is exactly 69;
 - every current dependency has a forward verdict;
 - no historical relaxation exists without `FORWARD_PIT_CERTIFIABLE`;
 - all forward-certified/historical-fail rows are `FORWARD_ONLY_SHADOW`;
-- free-only policy is intact;
-- 2026 outcome seal is intact;
-- `CENTRAL/CURRENT_STATUS.md` names the exact next gate;
-- main checkpoint is committed and pushed before COMPLETE is reported.
+- free-only policy remains intact;
+- 2026 strategy outcome seal remains intact;
+- `CENTRAL/CURRENT_STATUS.md` states an exact next gate;
+- main checkpoint is committed and pushed before terminal COMPLETE is reported.
