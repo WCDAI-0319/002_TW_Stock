@@ -2,6 +2,7 @@
 
 mainline_status: `PROJECT_WIDE_DATA_TRUST_GATE_PENDING_EVIDENCE`
 governance_status: `GOV63R_GOVERNANCE_DRIFT_YIELD_GUARDS_COMPLETE`
+job_status: `JOB68R_PROJECT_WIDE_FORWARD_PIT_HISTORICAL_RECONSTRUCTION_AUDIT_COMPLETE`
 
 ## Operative truth
 
@@ -17,4 +18,4 @@ governance_status: `GOV63R_GOVERNANCE_DRIFT_YIELD_GUARDS_COMPLETE`
 
 ## Next Gate
 
-Capture, hash, and retain repeated frequency-appropriate free-source observations with publication and available-at semantics. Re-audit each affected dependency before any historical relaxation or formal-source promotion.
+`JOB68R`: capture, hash, and retain repeated frequency-appropriate free-source observations with publication and available-at semantics. Re-audit each affected dependency before any historical relaxation or formal-source promotion.
