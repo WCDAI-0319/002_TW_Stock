@@ -1,0 +1,19 @@
+{
+  "protocol_id": "M50-C-LOW-VOL-TREND-JOB73R-V1",
+  "challenger": "M50-C",
+  "status": "FROZEN_BEFORE_OUTCOME_OR_CA_DIAGNOSTIC",
+  "research_output_label": "RESEARCH_ONLY — PIT_PROXY_RESEARCH_ONLY — CA_CENSORED — OUTCOME_INDEPENDENT_CANDIDATE_STREAM",
+  "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "period": "2017-01-01..2025-12-31",
+  "canonical_configuration_json": "{\"candidate_cap_per_date\":5,\"eligibility\":{\"industry_rs20\":\"prior_p75_or_higher\",\"ret60\":\"prior_median_or_higher\",\"ret20\":\"prior_median_or_higher\",\"stock_vs_ind20\":\"prior_p75_or_higher\",\"vol20\":\"prior_p25_or_lower\"},\"history_reference\":\"strictly_prior_expanding\",\"min_history_rows\":252,\"min_history_sessions\":252,\"ranking\":[\"composite_score_desc\",\"code_asc\"],\"required_decision_time_fields\":[\"date\",\"code\",\"industry_rs20\",\"stock_vs_ind20\",\"vol20\",\"ret60\",\"vol5_20\",\"ret20\",\"decision_time_only\"],\"score\":\"p_industry_rs20+p_stock_vs_ind20+p_ret60+p_ret20-p_vol20\"}",
+  "configuration_sha256": "fc408ac11c5167fe130839593cc704fef8aaaf0ccbb876778f2670ab03cde1b5",
+  "admitted_decision_time_fields": ["date", "code", "industry_rs20", "stock_vs_ind20", "vol20", "ret60", "vol5_20", "ret20", "decision_time_only"],
+  "formula": {
+    "history_reference": "All percentile and median statistics use rows strictly before the signal date; every row on a signal date uses the same prior-only reference distribution.",
+    "eligibility": "industry_rs20 >= prior 75th percentile AND stock_vs_ind20 >= prior 75th percentile AND ret60 >= prior median AND ret20 >= prior median AND vol20 <= prior 25th percentile.",
+    "ranking": "p_industry_rs20 + p_stock_vs_ind20 + p_ret60 + p_ret20 - p_vol20 descending, then code ascending; retain at most five per date.",
+    "warmup": "At least 252 prior rows and 252 prior sessions with complete finite admitted inputs and decision_time_only=true.",
+    "unused_admitted_field": "vol5_20 is admitted by the shared contract but is not used by M50-C."
+  },
+  "diagnostic_barrier": "No outcome label or CA-censor diagnostic may be read or joined until this manifest and the M50-C candidate stream are durably written."
+}

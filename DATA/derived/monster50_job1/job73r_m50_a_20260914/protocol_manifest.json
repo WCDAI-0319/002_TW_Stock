@@ -1,0 +1,51 @@
+{
+  "artifact_type": "FROZEN_OUTCOME_INDEPENDENT_PROTOCOL_MANIFEST",
+  "protocol_id": "M50-A-COMPOSITE-RANK-V1",
+  "challenger": "M50-A",
+  "freeze_status": "FROZEN_BEFORE_ANY_LABEL_OR_CA_DIAGNOSTIC",
+  "canonical_configuration_json": "{\"admitted_decision_time_fields\":[\"date\",\"code\",\"industry_rs20\",\"stock_vs_ind20\",\"vol20\",\"ret60\",\"vol5_20\",\"ret20\",\"decision_time_only\"],\"candidate_cap_per_date\":5,\"eligible_condition\":\"complete_finite_admitted_inputs_and_warmup_only\",\"formula\":\"p_industry_rs20+p_stock_vs_ind20+p_ret60+p_ret20-p_vol20\",\"percentile_features\":[\"industry_rs20\",\"stock_vs_ind20\",\"ret60\",\"ret20\",\"vol20\"],\"percentile_reference\":\"expanding_strictly_prior_rows_and_dates_on_[0,1]\",\"protocol_id\":\"M50-A-COMPOSITE-RANK-V1\",\"rank_order\":[\"score_desc\",\"p_stock_vs_ind20_desc\",\"code_asc\"],\"research_output_label\":\"RESEARCH_ONLY \\u2014 PIT_PROXY_RESEARCH_ONLY \\u2014 CA_CENSORED \\u2014 OUTCOME_INDEPENDENT_CANDIDATE_STREAM\",\"source_pit_status\":\"PIT_PROXY_RESEARCH_ONLY\",\"unused_admitted_features\":[\"vol5_20\"],\"warmup\":{\"min_history_rows\":252,\"min_history_sessions\":252}}",
+  "canonical_configuration_sha256": "1c58851aad7cc1596e02e1b7e0390dde294cbf22eca2ab925fb9c91e4cc7959c",
+  "sha256_byte_contract": "UTF-8 encoding of canonical_configuration_json exactly, with no trailing newline; ASCII-sorted compact JSON keys and separators.",
+  "formula_text": "For each warm-up-eligible row: score = p_industry_rs20 + p_stock_vs_ind20 + p_ret60 + p_ret20 - p_vol20. Each p_* is the [0,1] expanding percentile rank against rows strictly before the signal date; all same-date rows use the identical pre-date reference distribution.",
+  "admitted_decision_time_fields": [
+    "date",
+    "code",
+    "industry_rs20",
+    "stock_vs_ind20",
+    "vol20",
+    "ret60",
+    "vol5_20",
+    "ret20",
+    "decision_time_only"
+  ],
+  "unused_admitted_feature": "vol5_20",
+  "rejected_input_classes": [
+    "future-return",
+    "future-high",
+    "hit-label",
+    "MFE",
+    "MAE",
+    "PnL",
+    "NAV",
+    "accepted-legacy-trade",
+    "D20-outcome-selected-evidence",
+    "CA-censor-field",
+    "2026-outcome",
+    "any-unlisted-column"
+  ],
+  "warmup": {
+    "min_prior_rows": 252,
+    "min_prior_sessions": 252,
+    "eligibility": "complete finite admitted inputs and both warm-up requirements only"
+  },
+  "candidate_cap_per_date": 5,
+  "rank_and_tie_break": [
+    "exact score descending",
+    "p_stock_vs_ind20 descending",
+    "code ascending"
+  ],
+  "period": "2017-01-01..2025-12-31 inclusive; reject 2026 and all out-of-range rows before generation",
+  "research_output_label": "RESEARCH_ONLY — PIT_PROXY_RESEARCH_ONLY — CA_CENSORED — OUTCOME_INDEPENDENT_CANDIDATE_STREAM",
+  "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "formal_boundary": "Research evidence only. This artifact does not resolve fresh_select_entry_generator or any formal PIT/source/release gate."
+}

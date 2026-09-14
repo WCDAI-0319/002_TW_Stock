@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_BY_EXISTING_GENERATOR_CAPABILITY",
+  "scope": "M50-A candidate materialization only; no label or corporate-action diagnostic was read or run by this worker.",
+  "checked_generator": "CODE/monster50/d31_d36_research_protocol.py",
+  "checked_runner": "CODE/monster50/run_d31_d36_research_protocol.py",
+  "evidence": [
+    "generate_research_candidates(snapshot, protocol) implements the incumbent STRONG_RESEARCH/WEAK_RESEARCH threshold conjunction only.",
+    "_validate_protocol rejects every key outside the incumbent DEFAULT_PROTOCOL, so the M50-A rank formula, percentile feature set, and exact tie-break cannot be expressed through its public protocol argument.",
+    "The candidate output schema provides entry_tier but no score or M50-A rank identity.",
+    "The existing runner proceeds from incumbent candidate materialization into label construction and CA censoring; it cannot materialize an isolated challenger stream behind the JOB73R freeze barrier."
+  ],
+  "direct_decision_time_input_pathway": [
+    "CODE/monster50/run_d31_d36_research_protocol.py:_load_market()",
+    "CODE/monster50/run_d31_d36_research_protocol.py:_load_events()",
+    "CODE/monster50/corporate_action_source.py:apply_post_event_quarantine(market, all_events, sessions=60)",
+    "DATA/derived/monster50_job1/industry_intervals_2017_2025.csv",
+    "CODE/monster50/research_proxy_replay.py:build_research_proxy_snapshot(quarantined_market, intervals)"
+  ],
+  "required_coordinator_action": "Implement or authorize a shared generic candidate materializer that accepts only the frozen admitted decision-time snapshot, rejects unlisted/downstream/CA columns and 2026, computes strictly-prior same-date-frozen percentile ranks, emits a M50-A candidate stream under this manifest SHA, and writes it before any label or CA join. Reuse the listed snapshot pathway only; do not invoke the incumbent runner's label/CA section during materialization.",
+  "non_authorization": "This blocker neither changes the M50 baseline nor authorizes formula modification, source acquisition, formal gate relaxation, outcome inspection, or CA evaluation."
+}

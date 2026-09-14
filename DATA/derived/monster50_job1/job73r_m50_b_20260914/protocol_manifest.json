@@ -1,0 +1,60 @@
+{
+  "protocol_id": "M50-B-CONFIRMATION-JOB73R-V1",
+  "challenger": "M50-B",
+  "status": "FROZEN_BEFORE_OUTCOME_OR_CA_DIAGNOSTIC",
+  "research_output_label": "RESEARCH_ONLY — PIT_PROXY_RESEARCH_ONLY — CA_CENSORED — OUTCOME_INDEPENDENT_CANDIDATE_STREAM",
+  "source_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "period": "2017-01-01..2025-12-31",
+  "problem_brief": {
+    "problem": "Materialize one bounded, outcome-independent confirmation-based Select/Entry research candidate stream for the M50 challenger comparison.",
+    "primary_attribution": "M50-B uses only the dispatch-frozen admitted decision-time technical fields and no outcome, downstream, or CA-censor information.",
+    "frozen_modules": ["M50 baseline", "formal PIT/source gate", "corporate-action economics", "all Job2+ modules"],
+    "pit_limit": "PIT_PROXY_RESEARCH_ONLY; this is not formal validation, production, freeze, or release evidence.",
+    "deliverable": "A deterministic M50-B candidate stream, to be materialized before any outcome or CA diagnostic join.",
+    "user_decision": "A future separately authorized research round may consider the coordinator's single descriptive comparison; this protocol cannot be retuned in JOB73R."
+  },
+  "canonical_configuration_json": "{\"base_strength_median_features\":[\"industry_rs20\",\"stock_vs_ind20\"],\"candidate_cap_per_date\":5,\"confirmation_features\":[\"ret60\",\"ret20\",\"vol5_20\"],\"confirmation_min_count\":2,\"history_reference\":\"strictly_prior_expanding\",\"min_history_rows\":252,\"min_history_sessions\":252,\"ranking\":[\"confirmation_count_desc\",\"p_stock_vs_ind20_desc\",\"p_industry_rs20_desc\",\"code_asc\"],\"required_decision_time_fields\":[\"date\",\"code\",\"industry_rs20\",\"stock_vs_ind20\",\"vol20\",\"ret60\",\"vol5_20\",\"ret20\",\"decision_time_only\"]}",
+  "configuration_sha256": "56bad2aec2b24146f32f26941e602f6710b6f4f264baac9045ef954fd957df69",
+  "admitted_decision_time_fields": [
+    "date",
+    "code",
+    "industry_rs20",
+    "stock_vs_ind20",
+    "vol20",
+    "ret60",
+    "vol5_20",
+    "ret20",
+    "decision_time_only"
+  ],
+  "rejected_input_classes": [
+    "future-return",
+    "future-high",
+    "research-label",
+    "MFE",
+    "MAE",
+    "PnL",
+    "NAV",
+    "accepted-legacy-trade",
+    "D20-outcome-selected-evidence",
+    "corporate-action-censor",
+    "2026-outcome",
+    "any-unlisted-column"
+  ],
+  "formula": {
+    "history_reference": "For each signal date, all median and percentile statistics are computed from rows strictly before that date; first rows on the same date carry the same prior-only statistics, and same-date values never enter their own reference distribution.",
+    "warmup": "A row is eligible only after at least 252 prior rows and 252 prior sessions, with complete finite admitted inputs and decision_time_only=true.",
+    "base_strength_gate": "industry_rs20 >= prior median AND stock_vs_ind20 >= prior median",
+    "confirmation_count": "count_true(ret60 >= prior median, ret20 >= prior median, vol5_20 >= prior median)",
+    "eligibility": "base_strength_gate is true AND confirmation_count >= 2",
+    "ranking": "confirmation_count descending, then prior-only percentile(stock_vs_ind20) descending, then prior-only percentile(industry_rs20) descending, then code ascending",
+    "cap": "retain at most five candidates per signal date",
+    "unused_admitted_field": "vol20 is admitted by the shared contract but is not used by M50-B."
+  },
+  "materialization_inputs": {
+    "market_loader": "CODE/monster50/run_research_proxy.py::_load_market",
+    "dated_industry_intervals": "DATA/derived/monster50_job1/industry_intervals_2017_2025.csv",
+    "snapshot_builder": "CODE/monster50/research_proxy_replay.py::build_research_proxy_snapshot",
+    "candidate_generator_needed": "A generic challenger generator that accepts only the admitted snapshot schema and this frozen manifest; no current shared generator exposes M50-B semantics."
+  },
+  "diagnostic_barrier": "No outcome label or CA-censor diagnostic may be read or joined for M50-B until this manifest and its candidate_stream artifact are durably written."
+}

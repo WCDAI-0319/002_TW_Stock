@@ -1,0 +1,16 @@
+{
+  "challenger": "M50-B",
+  "status": "BLOCKED_PENDING_SHARED_OUTCOME_INDEPENDENT_GENERATOR",
+  "reason": "The existing d31_d36_research_protocol generator implements only the frozen M50 STRONG_RESEARCH/WEAK_RESEARCH conjunctions. The existing runner invokes that baseline generator and then performs label and corporate-action diagnostic joins in the same entrypoint. It cannot express the dispatch-frozen M50-B confirmation formula while preserving the required freeze-before-label barrier.",
+  "required_api_shape": {
+    "input": "A DataFrame containing exactly date, code, industry_rs20, stock_vs_ind20, vol20, ret60, vol5_20, ret20, decision_time_only, and the frozen M50-B manifest/configuration.",
+    "output": "A deterministic candidate DataFrame with M50-B protocol identity/label columns, generated using strictly-prior statistics, 252 prior-row/session warmup, M50-B eligibility, exact ranking, and cap five.",
+    "barrier": "The materializing wrapper must persist the protocol manifest and candidate CSV before it makes label or corporate-action evaluation inputs available."
+  },
+  "direct_input_paths": [
+    "CODE/monster50/run_research_proxy.py::_load_market",
+    "DATA/derived/monster50_job1/industry_intervals_2017_2025.csv",
+    "CODE/monster50/research_proxy_replay.py::build_research_proxy_snapshot"
+  ],
+  "boundary": "RESEARCH_ONLY — PIT_PROXY_RESEARCH_ONLY — CA_CENSORED — OUTCOME_INDEPENDENT_CANDIDATE_STREAM; no formal PIT/source gate is changed."
+}
