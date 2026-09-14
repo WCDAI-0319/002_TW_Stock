@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB66R-MONSTER50-FREE-ONLY-RESEARCH-BOUNDARY-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 853ca7a14825d6cfd8e611f02622e4f7aa12b83e
@@ -8,6 +8,3 @@ dispatch_base_commit: 6cf5200e8dfdc8e2b3ecc3b1ebdd9e868fe8bb2d
 dispatch_parent_commit: 8ad3f1c324ed90bbad10f00b048690ebeac75698
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 6cf5200e8dfdc8e2b3ecc3b1ebdd9e868fe8bb2d
-running_input_blob: 853ca7a14825d6cfd8e611f02622e4f7aa12b83e
