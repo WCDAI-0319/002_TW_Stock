@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB73R-MONSTER50-OUTCOME-INDEPENDENT-CHALLENGER-ROUND-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: fd7a18469c03ca3ed5d88a1766105c783eebd5f4
@@ -8,4 +8,6 @@ dispatch_base_commit: 16e203f7e60e96c91e8efeac2cc5f66cfcf5c525
 dispatch_parent_commit: 5e7d15138593570786d4df286e30b15e1b14c0dd
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: NOT_STARTED
+executor_status: ACTIVE
+running_main_base: 16e203f7e60e96c91e8efeac2cc5f66cfcf5c525
+running_input_blob: fd7a18469c03ca3ed5d88a1766105c783eebd5f4
