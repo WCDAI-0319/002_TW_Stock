@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: `JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_COMPLETE`
+mainline_status: `JOB61R_MONSTER50_SOURCE_GENERATOR_GATE_BLOCKED`
 governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
 
 ## Job 1 current truth
@@ -36,7 +36,7 @@ The precise pending-sensor dependency propagation, frozen source evidence, valid
 
 ## Next Gate
 
-JOB60R records the user's selected F1 as the frozen/provisional Job1 G-conditioning research champion; it is not a canonical engine mutation. F1's exact runtime inputs pass the targeted dependency review: it does not consume MI_INDEX/T86 or unmaterialized legacy TW-G sensors, whose gaps are not F1 blockers. Job1 is `JOB1_MAINLINE_BLOCKED_BY_EXACT_GATE`: Monster50 still lacks PIT-certified raw market/0050 provenance, PIT-certified CA price convention, and a resolved fresh outcome-independent D31/D36 generator. The sole next action is a bounded Monster50 source-and-generator gate; Rapid20 remains independent. 2026 stays sealed.
+JOB61R returns `MONSTER50_SOURCE_GENERATOR_GATE_BLOCKED`. The exact residuals are: full-period decision-time raw market/0050 provenance is not retained; 111 CA events lack entitlement terms under the approved CA convention; and no lawful non-outcome-selected D31/D36 deployed formula authority is retained. Dated industry remains preserved, monthly revenue remains optional, F1 remains frozen, and Rapid20 remains independent. The next action requires the bounded exact source foundations plus a separately authorized transparent formula protocol; no Job2 or 2026 work is authorized.
 
 ## Governance checkpoint
 
