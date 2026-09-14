@@ -5,7 +5,8 @@ This folder contains repository/local operational tooling only. Model and resear
 ## Operations
 
 - `do_job_preflight.ps1` validates a READY `gpt-dispatch` transaction at its exact starting main base, checks declared safety requirements and write scope, then publishes its durable `RUNNING` lock. It does not revalidate a task against its own legal later commits.
-- `set_executor_status.ps1` performs the zero-side-effect `RUNNING ↔ PENDING` activity transition for the already locked task; it never changes task lifecycle state or acquires a new lock.
+- `set_executor_status.ps1` performs the zero-side-effect activity transition for an already locked task: use `PENDING -Reason` before yielding for an exact user decision/input, `INTERRUPT -Reason` before a voluntary recoverable time/session boundary, and `CONTINUE` to restore ACTIVE on the same lock. It never changes task lifecycle state or acquires a new lock; never intentionally yield while ACTIVE.
+- Dispatch authors run `validate_dispatch_content.ps1 -ValidateRequiredSkills` against the dispatch base before publishing READY. Preflight repeats required-skill existence validation as the second line of defense.
 - `validate_dispatch_content.ps1` checks a proposed dispatch against its named canonical owner for verbatim authority duplication without using arbitrary payload-size limits.
 - `repository_ownership_audit.py` inventories governed folders and fails on wrong-location artifacts or non-empty Download ingress.
 

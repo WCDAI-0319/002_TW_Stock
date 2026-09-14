@@ -64,7 +64,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
     git worktree add --detach $work "origin/$DispatchBranch" | Out-Null
     try {
         $statePath = Join-Path $work $StatePath
-        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' })
+        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' })
         $updated = @("status: RUNNING") + $lines + @("executor_status: ACTIVE", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
         [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
         git -C $work add $StatePath
@@ -134,7 +134,7 @@ foreach ($skillPath in @($inbox.required_skills -split ',' | ForEach-Object { $_
 $dispatchCompliance = Join-Path $PSScriptRoot "validate_dispatch_content.ps1"
 $workspacePolicy = Join-Path $RepoPath "CENTRAL/WORKSPACE_POLICY.md"
 if ((Test-Path -LiteralPath $dispatchCompliance -PathType Leaf) -and (Test-Path -LiteralPath $workspacePolicy -PathType Leaf)) {
-    & $dispatchCompliance -InputPath $runtimeInbox -AuthorityPath $workspacePolicy | Out-Null
+    & $dispatchCompliance -InputPath $runtimeInbox -AuthorityPath $workspacePolicy -ValidateRequiredSkills | Out-Null
     if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch repeats canonical authority content; use an exact authority pointer instead" $ChangedPaths }
 }
 

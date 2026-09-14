@@ -14,8 +14,8 @@ follow its evidence pointers only when the active gate requires underlying
 proof. `RESULTS/` is cold completed evidence/history, not a normal recovery
 read: do not open result files by default.
 
-Do not read bootstrap archives, raw initial packages, or `HANDOFF.md` during
-normal recovery unless a task explicitly requires a cited legacy artifact.
+Do not read bootstrap archives or raw initial packages during normal recovery
+unless a task explicitly requires a cited legacy artifact.
 
 ## Authority Map
 
@@ -25,9 +25,6 @@ normal recovery unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
-- `HANDOFF.md` is `DEPRECATED_RECOVERY_AID`, retained temporarily for legacy
-  compatibility and pending an audited removal task. It is not a required or
-  normal recovery read, and it is not a second current-state registry.
 
 ## Folder Map
 
@@ -44,7 +41,9 @@ normal recovery unless a task explicitly requires a cited legacy artifact.
 ## Local Tooling
 
 - `do job` is the sole manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it.
-- A RUNNING task may expose transient `executor_status: PENDING` while awaiting user input; `Continue` resumes that same lock without a second preflight.
+- A RUNNING task is `ACTIVE` only while the executor is continuing in the current control flow. It must not intentionally return a progress-only response while ACTIVE.
+- Awaiting a user decision/input requires `executor_status: PENDING` with the exact request recorded first. A recoverable voluntary time/session boundary requires `INTERRUPTED` with a resumable note recorded first. `Continue` resumes either state to ACTIVE on the same lock without a second preflight.
+- An involuntary hard termination cannot always publish an activity transition; the normal intentional path must therefore transition before yielding.
 - Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
 - `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
 

@@ -22,13 +22,11 @@ Run One TW-G v0.2 is the formal strong-prior direction for Market Safety: P1-P7 
 
 Do not redesign G from zero merely because source certification is incomplete.
 
-### Job 1 Exogenous G Conditioning
+### Job ownership for G interaction
 
-Job 1 may consume the frozen daily TW-G output as an exogenous branch condition after its historical ledger passes source, coverage, PIT, and GPT review. Calendar years remain post-hoc robustness and attribution dimensions only; they may not select live parameters. Monster50, Rapid20, and future alpha branches remain independent and may respond differently to the same G state, but none may redefine or tune G from alpha outcomes.
+Job 1 is a pure core alpha baseline and may not consume G as an active Select/Entry/Profit/Exit input or tune alpha rules by G state. Calendar years remain post-hoc robustness and attribution dimensions only; they may not select live parameters. F1 remains frozen/provisional only as a compatibility interface for future work and may not be retuned in Job 1.
 
-Allowed read-only signal-date inputs are G state/value or exposure-cap label, P1-P7 risk/state/coverage, StressBreadth, Pressure, velocity/acceleration state, Orange/Red route flags, Recovery state, and PIT/coverage confidence. Branch-local Select/Entry/Profit/Exit parameters may be conditioned on those frozen outputs. Risk posture should tighten monotonically `GREEN -> YELLOW -> ORANGE -> RED` unless an explicit reviewed exception exists. RED may remain a shadow-signal cohort but may not be optimized into an aggressive live-entry state; `RECOVERY_WAVE_2` remains distinct from ordinary Green/Yellow conditioning.
-
-Job 2 retains exclusive ownership of capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding.
+Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Job 4 exclusively owns approved G-conditioned cross-module interaction optimization, including any Select/Entry/Profit/Exit sensitivity to frozen G outputs. No alpha branch may redefine or tune G from alpha outcomes.
 
 #### Latest Approved TW-G Fingerprint
 
@@ -48,7 +46,7 @@ If recovered latest-generation authority conflicts with this fingerprint, preser
 
 #### Historical Daily Ledger Gate
 
-Before Job 1 conditioning, materialize a PIT-safe 2017-2025 daily ledger with date, G state/value, P1-P7 risk/state/coverage, StressBreadth, Pressure, pool velocity/acceleration summaries, Orange/Red route flags, Recovery Wave 2, global coverage/confidence, and PIT/source status. Alpha outcomes, trade PnL, MFE/MAE, future labels, branch results, and calendar-year identity are prohibited inputs. Missing source coverage must remain an explicit gap, never a favorable state or zero.
+Before formal Job 2 Market Safety/G use or Job 4 G-conditioned interaction work, materialize a PIT-safe 2017-2025 daily ledger with date, G state/value, P1-P7 risk/state/coverage, StressBreadth, Pressure, pool velocity/acceleration summaries, Orange/Red route flags, Recovery Wave 2, global coverage/confidence, and PIT/source status. Alpha outcomes, trade PnL, MFE/MAE, future labels, branch results, and calendar-year identity are prohibited inputs. Missing source coverage must remain an explicit gap, never a favorable state or zero.
 
 `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` owns the exact approved state-transition, source, PIT, coverage, and replay contract for this gate. It preserves the current `0.70/0.30` PoolRisk aggregation and exact `0.65` Recovery Wave 2 cap; superseded median/max aggregation and variable Recovery Wave 2 ranges remain prohibited.
 

@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory = $true)][ValidateSet("INTERRUPT", "PENDING", "CONTINUE")][string]$Action,
     [Parameter(Mandatory = $true)][string]$TaskId,
     [Parameter(Mandatory = $true)][string]$InputBlob,
+    [string]$Reason,
     [string]$RepoPath
 )
 
@@ -19,16 +20,21 @@ $current = @($state | Select-String '^executor_status:\s*(ACTIVE|INTERRUPTED|PEN
 $currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Value } else { "ACTIVE" }
 if ($Action -in @("PENDING","INTERRUPT") -and $currentValue -ne "ACTIVE") { throw "executor is not ACTIVE" }
 if ($Action -eq "CONTINUE" -and $currentValue -notin @("PENDING","INTERRUPTED")) { throw "executor is not resumable" }
+if ($Action -in @("PENDING", "INTERRUPT") -and [string]::IsNullOrWhiteSpace($Reason)) { throw "$Action requires an exact yield reason" }
 $next = if ($Action -eq "PENDING") { "PENDING" } elseif ($Action -eq "INTERRUPT") { "INTERRUPTED" } else { "ACTIVE" }
+$note = if ($Action -eq "CONTINUE") { "" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
-    $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' })
+    $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' })
     $updated = @()
     foreach ($line in $lines) {
         $updated += $line
-        if ($line -match '^status:\s*RUNNING$') { $updated += "executor_status: $next" }
+        if ($line -match '^status:\s*RUNNING$') {
+            $updated += "executor_status: $next"
+            if ($note) { $updated += "executor_note: $note" }
+        }
     }
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
     git -C $work add CENTRAL/CODEX_JOB_STATE.md

@@ -50,16 +50,11 @@ Use Job 0 inheritance:
 - `CHALLENGEABLE_INCUMBENT` mandatory champion
 - genuinely unresolved areas open to new research
 
-### User-approved Job 1 G-conditioning delta
+### Job 1 core baseline and later G interface
 
-The durable `Job 1 Exogenous G Conditioning` section in `MODEL/MODULE_CONTRACTS.md` owns the user-approved research mechanism. Its dated decision record is archived at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md`:
+Job 1 owns only the pure core baseline: `Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`. It must not optimize, select, or tune alpha rules as a function of G. Calendar-year partitions are robustness/attribution only and may not select live parameters.
 
-- calendar-year partitions are robustness/attribution only and may not select live parameters;
-- after the historical G ledger/source/coverage gate passes, Job 1 may consume frozen decision-time TW-G outputs as exogenous branch conditions;
-- Monster50, Rapid20, and later alpha branches remain independent and may respond differently to the same G state;
-- Job 1 may condition branch-local Select/Entry/Profit/Exit behavior on frozen G;
-- G itself may not be redefined or tuned from alpha outcomes;
-- Job 1 still does not own allocation, sizing, add/reduce, portfolio exposure, or NAV.
+F1 remains frozen and provisional solely as a future Job 2/Job 4 compatibility interface. It is not an active Job 1 alpha input and may not be retuned here. Monster50, Rapid20, and future alpha branches remain independently governed. Formal G/Market Safety, Crash, Recovery, allocation, sizing, exposure, and NAV begin in Job 2; G-conditioned alpha-rule interaction and Green/Yellow/Orange/Red sensitivity belong exclusively to Job 4.
 
 No portfolio compounding, allocation, GIM optimization, or NAV optimization in Job 1.
 
@@ -81,7 +76,7 @@ Add:
 
 `Market Safety / G -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
 
-Job 2 owns portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Job 1's use of frozen G as an exogenous alpha-conditioning input does not transfer those responsibilities into Job 1.
+Job 2 owns portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Job 1 has no G-conditioned alpha-rule permission; its frozen F1 compatibility interface does not transfer these responsibilities into Job 1.
 
 Each calendar year independently starts January 1 with NT$1,000,000 and ends at year-end mark-to-market for 2017-2025.
 
@@ -105,7 +100,7 @@ Start from selected `INTEGRATED_BASELINE_V1`.
 
 Global G definition is frozen as `GREEN`, `YELLOW`, `ORANGE`, `RED`.
 
-Job 4 is the later integrated recursive optimization stage across the frozen full stack. It does not supersede the narrower Job 1 permission to use frozen G as an exogenous branch-conditioning state.
+Job 4 is the later integrated recursive optimization stage across the frozen full stack. It exclusively owns approved G-conditioned cross-module interactions, including Green/Yellow/Orange/Red sensitivity for Select, Entry, Profit, Exit, Crash, Recovery, Allocation, Sizing, and Execution.
 
 G is conditioning state, not optimization target. Downstream parameters may depend on G for Select, Entry, Profit, Exit, Crash behavior, Recovery, Allocation, Sizing, and Execution.
 
