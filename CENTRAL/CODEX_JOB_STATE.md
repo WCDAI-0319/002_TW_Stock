@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV62R-README-RECOVERY-CONSOLIDATION-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: b7301b59c98d9a70d4ee56cf2bc7986a87e2a948
@@ -8,3 +8,6 @@ dispatch_base_commit: fc3e6e04e0c938e4f8fe611626cbf2dfa1e8595e
 dispatch_parent_commit: a82d0447f2cf50fe46ead2d2c09af590ae9c775c
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: fc3e6e04e0c938e4f8fe611626cbf2dfa1e8595e
+running_input_blob: b7301b59c98d9a70d4ee56cf2bc7986a87e2a948
