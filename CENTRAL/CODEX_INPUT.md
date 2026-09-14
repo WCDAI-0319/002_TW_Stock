@@ -1,103 +1,139 @@
-status: COMPLETE
-task_id: JOB72R-PROJECT-WIDE-PROSPECTIVE-EVIDENCE-ACCUMULATION-20260914
+status: READY
+task_id: JOB73R-MONSTER50-OUTCOME-INDEPENDENT-CHALLENGER-ROUND-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 46cede08ca437e64834c69b83df2a421391e1d43
-dispatch_parent_commit: 0cc26e6722f92b4dd02b35d4a5477bddffe84e10
+dispatch_base_commit: 16e203f7e60e96c91e8efeac2cc5f66cfcf5c525
+dispatch_parent_commit: 5e7d15138593570786d4df286e30b15e1b14c0dd
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB72R
+terminal_status_sync_token: JOB73R
 
-use_skills: SKILLS/data/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/data/SKILL.md
+use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md
 
 authority:
 - README.md
 - CENTRAL/CURRENT_STATUS.md
 - CENTRAL/WORKSPACE_POLICY.md
-- DATA/PROJECT_DATA_TRUST_POLICY.md
-- DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv
-- DATA/derived/project_data_audit/isolated_first_capture_20260914.csv
-- DATA/derived/project_data_audit/prospective_capture_schedule.csv
-- RESULTS/JOB71R_PROJECT_WIDE_ISOLATED_FIRST_CAPTURE_20260914.md
-- RESULTS/JOB70R_PROJECT_WIDE_EXACT_FREE_ROUTE_RESOLUTION_20260914.md
-- CODE/research/forward_pit_capture.py
-- CODE/research/pit_evidence.py
-- CODE/research/project_data_audit.py
+- DATA/DATA_CATALOG.md
+- MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json
+- MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md
+- MODEL/Monster50/MONSTER50_D31_D36_RESEARCH_PROTOCOL.md
+- DATA/derived/monster50_job1/d31_d36_research_protocol_20260914/protocol_manifest.json
+- DATA/derived/monster50_job1/d31_d36_research_protocol_20260914/diagnostics.json
 
 target:
-Advance project-wide prospective PIT evidence without fabricating repeated observations. First retry exactly the 10 JOB71R transient FRED capture failures while preserving their exact JOB70R route contracts. Separately evaluate the 13 JOB71R successful first-capture routes against their cadence/publication identity and capture a second observation only when a genuinely distinct source-native publication/session is already available. If a distinct cycle is not yet available, persist NOT_DUE with the exact next eligibility condition instead of re-fetching or counting same-session data.
+Run one bounded Monster50 Job1 research-only challenger round against the existing M50 research baseline. Freeze three distinct outcome-independent Select/Entry hypothesis families (M50-A, M50-B, M50-C) before any future-label join, materialize each candidate stream independently under the existing free-only / PIT-proxy / CA-censored boundary, then perform exactly one post-freeze descriptive comparison of M50 vs M50-A/B/C. This task must not resolve or modify the formal Monster50 PIT/source gate and must not retune any challenger after outcomes are observed.
 
-delta:
-- Reuse JOB71R terminal evidence and registry/schedule state incrementally. Do not re-research exact route identity, reopen the 43 JOB70R blockers, or rebuild dependency inventories.
-- Baseline A is exactly the 10 JOB71R source_ids recorded as CAPTURE_FAILED_TRANSIENT_NETWORK: SRC_TWG_BAA10Y, SRC_TWG_BAMLH0A0HYM2, SRC_TWG_COMP, SRC_TWG_DEXJPUS, SRC_TWG_DFEDTARU, SRC_TWG_DFII10, SRC_TWG_DGS2, SRC_TWG_MEAN_DRTSCILM_DRTSCIS, SRC_TWG_SOX, SRC_TWG_T10Y2Y.
-- Retry each Baseline A source independently with bounded network attempts. A same-session retry is allowed because no prior successful observation exists for these source_ids. On success, persist immutable raw/metadata first, then atomically record the source result. On failure, persist the exact failure and continue.
-- Baseline B is exactly the 13 JOB71R source_ids with CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT.
-- Before any Baseline B re-fetch, determine whether a source-native observation/publication cycle distinct from the retained JOB71R first observation is available now, using the source cadence and publication identity/timestamp/version evidence already frozen in the registry/schedule contract.
-- If no distinct cycle is defensibly available, do not fetch merely to create another timestamp. Persist NOT_DUE_FOR_DISTINCT_REPEAT with the exact next eligibility rule or publication/session condition.
-- If a distinct cycle is defensibly available, capture it append-only under DATA/raw/forward_pit/<source_id>/<retrieval_timestamp>/, retain publication/version identity, verify it is not the same source-native observation as JOB71R, then advance that source's repeated-evidence state truthfully.
-- DAILY sources require a distinct trading/publication session, not merely a later wall-clock retrieval. WEEKLY/MONTHLY/EVENT sources require a distinct actual publication/event/version cycle unless the source-native immutable version contract proves a new observation.
-- Never count a same-publication-session diagnostic re-fetch as repeated evidence. Duplicate payload/hash or unchanged source-native observation identity remains diagnostic only and must not advance certification evidence.
-- Preserve one-source-at-a-time durable transactions. A failure or NOT_DUE outcome for one source must not abort later source processing.
-- Update DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv only with truthful capture evidence while preserving route identity and canonical forward_status vocabulary.
-- Update DATA/derived/project_data_audit/prospective_capture_schedule.csv with the next exact remaining evidence requirement for every source touched.
-- Produce one compact JOB72R machine-readable matrix covering all 23 source_ids: 10 transient-retry sources plus 13 repeat-due-gated sources, each represented exactly once.
-- Add only the smallest focused code/test changes needed for due-gating, source-native observation identity comparison, and isolated retry durability. Do not refactor unrelated capture/data infrastructure.
+naming:
+- Call the existing frozen research protocol simply `M50` in human-readable outputs. Do not rename it V1.
+- New challengers are `M50-A`, `M50-B`, and `M50-C` only.
+
+shared_input_contract:
+- Reuse exactly the decision-time feature set already admitted by MODEL/Monster50/MONSTER50_D31_D36_RESEARCH_PROTOCOL.md: date, code, industry_rs20, stock_vs_ind20, vol20, ret60, vol5_20, ret20, decision_time_only.
+- Reject any future-return, future-high, hit label, MFE, MAE, PnL, NAV, accepted legacy trade, D20 outcome-selected evidence, CA censor field, 2026 outcome, or any other unlisted input before candidate generation.
+- Use the preserved dated industry reconstruction; no static taxonomy backfill.
+- Underlying market source remains `PIT_PROXY_RESEARCH_ONLY`; every challenger result must visibly remain `RESEARCH_ONLY — PIT_PROXY_RESEARCH_ONLY — CA_CENSORED — OUTCOME_INDEPENDENT_CANDIDATE_STREAM`.
+- Apply the existing 252 prior-row / 252 prior-session warm-up before any expanding-history percentile or median is available.
+- All expanding-history percentile/median transforms for a signal date must use rows strictly before that date. Same-date values never enter their own historical reference distribution.
+- Candidate generation must be completed and protocol/configuration SHA durably written before any label or CA-censor diagnostic join.
+- Maximum retained candidates per date for every challenger: 5.
+
+frozen_challenger_contracts:
+
+M50-A_COMPOSITE_RANK:
+- Purpose: continuous multi-factor strength ranking rather than threshold conjunction.
+- For each eligible row compute expanding prior-only percentile ranks on [0,1]: p_industry_rs20, p_stock_vs_ind20, p_ret60, p_ret20, p_vol20.
+- Exact score = p_industry_rs20 + p_stock_vs_ind20 + p_ret60 + p_ret20 - p_vol20.
+- No eligibility threshold beyond complete finite admitted inputs and warm-up.
+- Per date sort descending by exact score, then descending p_stock_vs_ind20, then ascending code; retain top 5.
+- No vol5_20 input is used by M50-A.
+
+M50-B_CONFIRMATION:
+- Purpose: require broad agreement among independent decision-time confirmations without searched numeric cutoffs.
+- Compute prior-only medians for industry_rs20, stock_vs_ind20, ret60, ret20, vol5_20.
+- Base strength gate: industry_rs20 >= prior median AND stock_vs_ind20 >= prior median.
+- Confirmation count = number true among [ret60 >= prior median, ret20 >= prior median, vol5_20 >= prior median].
+- Eligible only when base strength gate is true AND confirmation_count >= 2.
+- Rank per date by confirmation_count descending, then stock_vs_ind20 prior-percentile descending, then industry_rs20 prior-percentile descending, then ascending code; retain top 5.
+- vol20 is not used by M50-B.
+
+M50-C_LOW_VOL_TREND:
+- Purpose: high relative strength and positive trend with explicit low-volatility preference.
+- Compute prior-only percentiles/medians for admitted fields.
+- Eligible only when: industry_rs20 >= prior 75th percentile AND stock_vs_ind20 >= prior 75th percentile AND ret60 >= prior median AND ret20 >= prior median AND vol20 <= prior 25th percentile.
+- Rank per date by (p_industry_rs20 + p_stock_vs_ind20 + p_ret60 + p_ret20 - p_vol20) descending, then ascending code; retain top 5.
+- vol5_20 is not used by M50-C.
+
+freeze_and_leakage_barrier:
+- Before inspecting any research label outcome for a challenger, persist that challenger's exact canonical configuration JSON, SHA256, formula text, admitted fields, sort/tie-break rules, warm-up, and candidate-cap contract.
+- All three challenger protocol SHAs must be frozen before the coordinator receives any challenger outcome diagnostic.
+- No formula, threshold, weight, feature direction, eligibility rule, rank rule, or candidate cap may change in JOB73R after any challenger label metric is observed.
+- M50 is a fixed baseline only; do not modify its existing protocol or regenerate it with altered semantics.
+- If implementation ambiguity exists, fail closed and report it; do not choose among variants by historical result.
 
 execution_model:
-- Single executor, deterministic sequential source transactions. Do not parallelize because registry, schedule, and result-matrix writes are shared state.
-- Process Baseline A retries first, then Baseline B due-gated repeat evaluation.
-- Every source reaches a durable JOB72R terminal row before proceeding to the next.
-- Do not wait for future publication cycles, sleep until a later date, create a daemon, or create a scheduled workflow. NOT_DUE is a valid terminal outcome for this bounded job.
+- Use up to 3 non-overlapping research workers plus 1 coordinator.
+- Worker A owns only M50-A protocol/materialization artifacts; Worker B only M50-B; Worker C only M50-C.
+- Workers must not write a shared comparison file, CURRENT_STATUS, or each other's directories.
+- Coordinator first verifies all three protocol SHAs/contracts are frozen and outcome-independent, then performs the single descriptive label/CA comparison and terminal integration.
+- If agent/subagent execution is unavailable, execute the same scopes sequentially without changing contracts.
 
-job72_result_vocabulary:
-Use a JOB72R-derived result label without replacing project-wide forward_status vocabulary:
-- RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT
-- RETRY_FAILED_TRANSIENT_NETWORK
-- RETRY_FAILED_ROUTE_RESPONSE
-- RETRY_FAILED_SCHEMA_OR_FIELDS
-- REPEAT_CAPTURED_DISTINCT_OBSERVATION_PENDING_MORE_EVIDENCE
-- NOT_DUE_FOR_DISTINCT_REPEAT
-- REPEAT_DIAGNOSTIC_SAME_OBSERVATION_NOT_COUNTED
-- REPEAT_FAILED_EXACT
+ca_and_label_diagnostic:
+- Candidate generation cannot receive CA censor state.
+- After each challenger candidate stream and protocol SHA are durably frozen, apply the existing evaluation-only CA entitlement window and existing research-label contract exactly as already owned by the M50 research boundary/protocol.
+- Exclude every path crossing existing `CA_SOURCE_MISSING_FAIL_CLOSED` events; do not infer entitlement terms or adjusted economic returns.
+- Perform exactly one post-freeze descriptive diagnostic per challenger. Do not run parameter sweeps or alternative formulas inside this task.
+
+comparison_matrix:
+Coordinator must compare M50, M50-A, M50-B, M50-C on the same research-only basis and report at minimum:
+- total candidate count and candidates/day distribution;
+- yearly candidate density for 2017-2025 where warm-up permits;
+- CA-censored count and rate;
+- admissible label-path count;
+- descriptive admissible label hit rate and recall under the existing research label contract;
+- stock/code concentration and top-concentration share;
+- pairwise candidate overlap rates;
+- each challenger's incremental candidates versus M50;
+- year-by-year stability / dispersion of the above where meaningful.
+The coordinator may state which challenger appears most promising for a future separately authorized research round, but may not promote it to formal M50, combine formulas, or alter any challenger based on these outcomes.
 
 boundaries:
-- Scope is only the 10 JOB71R transient capture failures and 13 JOB71R successful first-capture routes.
-- Do not research, repair, substitute, or materialize the 43 JOB70R blocked sources.
-- No historical reconstruction, historical panel materialization, historical-relaxation promotion, or 2017-2025 coverage repair.
-- No Monster50, Rapid20, TW-G, Crash, Recovery, Profit, Exit, allocation, sizing, execution, NAV, ranking, threshold, formula, weight, engine, or alpha research/tuning.
-- No downstream performance, accepted trades, returns, hit labels, MFE/MAE, PnL/NAV, calendar-year identity, or 2026 strategy outcomes may be inspected or used.
-- Free-only remains binding. No paid acquisition, account/subscription creation, quote request, terms acceptance, or provider substitution.
-- Do not promote any source to FORWARD_PIT_CERTIFIABLE solely from one retry or one additional observation. Certification requires DATA/PROJECT_DATA_TRUST_POLICY.md frequency-appropriate evidence and validator proof; module-specific policies may remain stricter.
-- Do not mutate JOB69R/JOB70R/JOB71R terminal results to rewrite history.
-- The previously removed untracked route_resolution_capture_20260914.csv is not canonical evidence and must not be reconstructed or relied upon.
-- No cleanup, archive move, unrelated governance change, daemon, watcher, or scheduled workflow.
+- Research-only Monster50 D31/D36 Select/Entry challenger work only.
+- Formal Monster50 source/release lane remains BLOCKED wherever CURRENT_REBUILT_DEPENDENCY_MANIFEST.json requires PIT_CERTIFIED data. Do not edit that manifest to relax gates.
+- Do not mark `fresh_select_entry_generator` RESOLVED.
+- No new data acquisition campaign, source substitution, paid data, account creation, quote request, or terms acceptance.
+- No Profit, Exit, Hold, D42/D43/D44, D69, D72, G/TW-G, F1, Rapid20, Crash, Recovery, allocation, sizing, execution, NAV, portfolio, or Job2+ work.
+- Do not inspect or use 2026 strategy outcomes.
+- Do not reuse D23 pools, D30 outcome-selected thresholds, D36 recovered exclusions, legacy accepted trades, or downstream performance to choose formulas.
+- No multi-round optimization, grid search, Bayesian search, threshold sweep, weight search, feature-selection-by-outcome, or same-task repair based on hit rate.
+- Attractive or poor diagnostic results remain research evidence only and cannot support production/freeze/release claims.
+- No cleanup/archive/governance refactor in this task.
 
 outputs:
-- DATA/derived/project_data_audit/prospective_evidence_accumulation_20260914.csv as the compact 23-row JOB72R matrix.
-- Immutable raw/metadata evidence under DATA/raw/forward_pit/ only for newly successful captures.
-- DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv updated with truthful new capture evidence while preserving exact route identity and all 43 blocker rows.
-- DATA/derived/project_data_audit/prospective_capture_schedule.csv updated with each touched source's next exact evidence requirement / next eligibility condition.
-- CODE/research/forward_pit_capture.py and focused tests only if minimal due-gating or observation-identity support is required.
-- RESULTS/JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_20260914.md as the single primary human-readable terminal result.
+- One canonical research protocol document or manifest set that records the exact frozen contracts and SHAs for M50-A/B/C without modifying M50 semantics.
+- Separate derived artifact directories under DATA/derived/monster50_job1/ for M50-A, M50-B, and M50-C candidate streams, protocol manifests, and CA-censored diagnostic artifacts.
+- One machine-readable M50_vs_A_B_C comparison matrix under DATA/derived/monster50_job1/.
+- RESULTS/JOB73R_MONSTER50_OUTCOME_INDEPENDENT_CHALLENGER_ROUND_20260914.md as the single primary human-readable terminal result.
 - CENTRAL/CURRENT_STATUS.md concise replace-not-append terminal sync.
+- Focused tests for admitted-field rejection, 2026 rejection, prior-only transforms, deterministic tie-breaks/top-5 cap, protocol freeze-before-label barrier, and no post-outcome mutation.
 
 acceptance:
-- The matrix contains exactly 23 unique source_ids: the 10 JOB71R transient failures and 13 JOB71R successful first-capture routes.
-- All 10 transient-failure routes are independently retried or have an exact task-level impossibility recorded; no single failure stops later retries.
-- Every successful retry has immutable retained payload/metadata, SHA256, offset-aware retrieved_at, exact route identity, and exposed publication/available_at evidence before success is recorded.
-- Every one of the 13 repeat candidates is due-gated before re-fetch. A source with no new defensible publication/session ends NOT_DUE_FOR_DISTINCT_REPEAT and is not fetched just to manufacture a second timestamp.
-- Any repeated observation counted as distinct must prove a different source-native publication/session/event/version identity from the retained JOB71R observation. Same-session or duplicate-observation retrievals never advance evidence.
-- Registry and schedule updates preserve project forward-state vocabulary and exact route contracts. Transient failure does not erase route identity.
-- The 43 JOB70R blockers remain unchanged.
-- No source is historically relaxed or certified by assertion. Any certification consideration remains a later gate unless the project validator independently proves the complete policy requirement, in which case report the evidence but do not silently promote beyond this dispatch scope.
-- 2026 strategy-outcome seal remains intact.
-- Focused relevant tests, project data/registry validation, and repository ownership/hygiene checks pass or exact pre-existing/out-of-scope blockers are reported without disguising them.
-- Terminal result reports counts for: 10 retry attempts and outcomes; 13 due-gate outcomes; distinct repeat captures; NOT_DUE; diagnostics not counted; remaining evidence requirements.
+- M50 baseline semantics and artifacts remain unchanged.
+- M50-A/B/C each have a durable exact protocol/configuration SHA created before any outcome diagnostic for that challenger.
+- The three challenger formulas exactly match this dispatch; no searched or outcome-selected parameter changes occur.
+- Candidate generation uses only admitted decision-time fields and rejects future/downstream/censor inputs.
+- Every historical reference statistic for a signal date uses strictly prior dates only.
+- Each challenger is deterministic and retains at most 5 candidates per date with the exact frozen tie-break rules.
+- CA censoring is evaluation-only and uses the existing fail-closed missing-entitlement rules.
+- The comparison includes M50 + all three challengers and reports candidate density, yearly stability, censoring, admissible label metrics, concentration, overlap, and incremental candidates.
+- No formal PIT/source gate is relaxed, no fresh_select_entry_generator resolution is claimed, and no 2026 outcome is used.
+- Focused tests and relevant repository/data/ownership checks pass, or exact pre-existing/out-of-scope failures are reported without disguising them.
+- Terminal result makes exactly one research recommendation: retain M50 as baseline, nominate at most one challenger for a future separately authorized round, or declare no challenger sufficiently promising. It must not deploy or merge that recommendation.
 - Terminal recommendation is exactly one of:
-  PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_READY
-  PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_PARTIAL
-  PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_BLOCKED
+  MONSTER50_CHALLENGER_ROUND_RESEARCH_COMPLETE
+  MONSTER50_CHALLENGER_ROUND_RESEARCH_INCONCLUSIVE
+  MONSTER50_CHALLENGER_ROUND_BLOCKED
 
-completion: JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_COMPLETE | JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_BLOCKED | JOB72R_PROJECT_WIDE_PROSPECTIVE_EVIDENCE_ACCUMULATION_FAILED
+completion: JOB73R_MONSTER50_OUTCOME_INDEPENDENT_CHALLENGER_ROUND_COMPLETE | JOB73R_MONSTER50_OUTCOME_INDEPENDENT_CHALLENGER_ROUND_BLOCKED | JOB73R_MONSTER50_OUTCOME_INDEPENDENT_CHALLENGER_ROUND_FAILED
