@@ -1,19 +1,19 @@
 # Current Status
 
-mainline_status: `PROJECT_WIDE_PIT_CAPTURE_BOOTSTRAP_PARTIAL`
+mainline_status: `PROJECT_WIDE_EXACT_ROUTE_RESOLUTION_PARTIAL`
 governance_status: `GOV63R_GOVERNANCE_DRIFT_YIELD_GUARDS_COMPLETE`
-job_status: `JOB69R_PROJECT_WIDE_PROSPECTIVE_PIT_CAPTURE_BOOTSTRAP_COMPLETE`
+job_status: `JOB70R_PROJECT_WIDE_EXACT_FREE_ROUTE_RESOLUTION_COMPLETE`
 
 ## Operative truth
 
-- The project-wide free-only forward-PIT gate covers 86 current dependencies, including exactly 69 TW-G sensors. Two official TWSE free routes now have one immutable prospective observation each; 66 source records remain exact-route unresolved because the current authority names only a source family or series, not a source-specific free endpoint.
-- Both first captures remain `FORWARD_PIT_CAPABLE_PENDING_EVIDENCE`. No source is `FORWARD_PIT_CERTIFIABLE`; no historical relaxation, formal-source promotion, or 2026 strategy-outcome use occurred.
-- Existing stricter Monster50, Rapid20, and TW-G formal-source contracts remain unchanged and blocked where previously blocked.
+- JOB70R reconciled all 66 JOB69R exact-route-unresolved source records: 23 now have exact free route contracts; 43 have specific source/semantic blockers. No source is certified or historically relaxed.
+- The resolved routes require isolated append-only first captures. A batch capture attempt ended in a remote disconnect before an atomic per-source result matrix could be written; no capture success is inferred.
+- Existing Monster50, Rapid20, and TW-G formal gates remain unchanged. No 2026 strategy outcomes were used.
 
 ## Current evidence
 
-`DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` records per-source route/evidence blockers. `DATA/derived/project_data_audit/forward_capture_bootstrap_20260914.csv` records all 68 bootstrap outcomes, and `prospective_capture_schedule.csv` owns the frequency-specific next evidence requirement. Terminal evidence is `RESULTS/JOB69R_PROJECT_WIDE_PROSPECTIVE_PIT_CAPTURE_BOOTSTRAP_20260914.md`.
+`DATA/derived/project_data_audit/exact_route_resolution_20260914.csv` owns the complete source-to-route/blocker and dependency-lineage matrix. `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` is the current route/evidence registry. Terminal result: `RESULTS/JOB70R_PROJECT_WIDE_EXACT_FREE_ROUTE_RESOLUTION_20260914.md`.
 
 ## Next Gate
 
-`JOB69R`: on distinct future publication/trading sessions, run the repeatable forward-capture command and retain new immutable observations. Before attempting any unresolved route, establish its exact free provider/product/endpoint and publication/available-at contract; then re-audit without inferring missing source identity.
+`JOB70R`: capture each resolved free route independently with append-only persistence and an immediate per-source result record; retain exact blocking contracts until a future task supplies the missing formula, universe, timing, or stable primary route.

@@ -31,6 +31,15 @@ ROUTES = {
 
 def resolve_route(source_id: str) -> dict[str, str]:
     route = ROUTES.get(source_id)
+    if route is None:
+        from CODE.research.exact_route_resolution import EXACT
+        if source_id in EXACT:
+            provider, identity, url, _fields, _frequency = EXACT[source_id]
+            route = {
+                "url": url,
+                "identity": identity,
+                "available_at_rule": "Conservative next Taiwan tradable session after prospective first-seen capture; source release time remains pending evidence.",
+            }
     if route:
         return {"source_id": source_id, "capture_result": "ATTEMPTABLE", "exact_blocker": "", **route}
     return {
@@ -108,7 +117,7 @@ def capture_source(source_id: str, capture_root: Path, timeout_seconds: int = 20
                 http_status=response.status, content_type=response.headers.get_content_type(),
             )
             return {**route, **observation}
-    except (HTTPError, URLError, TimeoutError) as error:
+    except (HTTPError, URLError, TimeoutError, OSError) as error:
         return {
             **route,
             "capture_result": "ATTEMPT_FAILED_NETWORK_OR_HTTP",
@@ -119,7 +128,7 @@ def capture_source(source_id: str, capture_root: Path, timeout_seconds: int = 20
 
 def run_registry(registry_path: Path, capture_root: Path, output_path: Path) -> list[dict[str, str]]:
     with registry_path.open(encoding="utf-8", newline="") as handle:
-        source_ids = [row["source_id"] for row in csv.DictReader(handle)]
+        source_ids = [row["source_id"] for row in csv.DictReader(handle) if row["automation_feasibility"] == "ROUTE_RESOLVED_CAPTURE_PENDING"]
     results = [capture_source(source_id, capture_root) for source_id in source_ids]
     fields = sorted({key for result in results for key in result})
     output_path.parent.mkdir(parents=True, exist_ok=True)
