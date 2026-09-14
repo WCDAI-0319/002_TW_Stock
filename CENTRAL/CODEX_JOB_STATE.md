@@ -1,7 +1,7 @@
 status: READY
 task_id: GOV63R-GOVERNANCE-DRIFT-YIELD-GUARDS-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b0234c046cd6c2e81bc28a22cbae4f095ab6de5b
+input_hash_or_blob: 1bc9e58de630e964cd2a34d81ba4950f28205956
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: d03267009b450591218c4656ddc2b219c7a82ca1
