@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV62R-README-RECOVERY-CONSOLIDATION-20260914
+status: READY
+task_id: GOV63R-GOVERNANCE-DRIFT-YIELD-GUARDS-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b7301b59c98d9a70d4ee56cf2bc7986a87e2a948
+input_hash_or_blob: b0234c046cd6c2e81bc28a22cbae4f095ab6de5b
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: fc3e6e04e0c938e4f8fe611626cbf2dfa1e8595e
-dispatch_parent_commit: a82d0447f2cf50fe46ead2d2c09af590ae9c775c
+dispatch_base_commit: d03267009b450591218c4656ddc2b219c7a82ca1
+dispatch_parent_commit: 46aa319792f01359844aa20f48980125d4a37fd7
 mainline_job: JOB1
 uses_2026_outcomes: false
