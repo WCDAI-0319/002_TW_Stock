@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB60R-F1-FREEZE-JOB1-MAINLINE-READINESS-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 97d9b9c389a0390bca67ce531c75248f008e7ca1
@@ -8,3 +8,6 @@ dispatch_base_commit: cb9eeb6333ca09441b7fb494adc6263b623e526d
 dispatch_parent_commit: 9b3fd15c90c81d008e0c67b4619da96e09c05e5e
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: cb9eeb6333ca09441b7fb494adc6263b623e526d
+running_input_blob: 97d9b9c389a0390bca67ce531c75248f008e7ca1
