@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB68R-PROJECT-WIDE-FORWARD-PIT-HISTORICAL-RECONSTRUCTION-AUDIT-20260914
+status: READY
+task_id: JOB69R-PROJECT-WIDE-PROSPECTIVE-PIT-CAPTURE-BOOTSTRAP-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 18e808bc72b3bb4ca204d43778095f75d0871dab
+input_hash_or_blob: 7f96f73284d3de63cdcf5745843ada42ca50d1b7
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 977a19827d9be90757063f0c6eb6869c90da7986
-dispatch_parent_commit: 329e745517c7f952f438e332d8e211d61b276f52
+dispatch_base_commit: ad32a2d8dbfef4e705ef97bc2971ec174eca697d
+dispatch_parent_commit: 74700844da37326ac76c4e120e419c03415d43d0
 mainline_job: JOB1
 uses_2026_outcomes: false
