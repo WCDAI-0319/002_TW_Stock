@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB64R-MONSTER50-SOURCE-FOUNDATION-CLOSURE-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: ae608a05e0358d6037fcf96547f2cf7191292fef
@@ -8,3 +8,6 @@ dispatch_base_commit: 45bf1ae4fb8474975d585d9b852e75c2f0e0f2ed
 dispatch_parent_commit: a4a13888babb48b39f0678e18a9a768f8c42a583
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: 45bf1ae4fb8474975d585d9b852e75c2f0e0f2ed
+running_input_blob: ae608a05e0358d6037fcf96547f2cf7191292fef
