@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB65R-MONSTER50-SOURCE-ROUTE-DECISION-GATE-20260914
+status: READY
+task_id: JOB66R-MONSTER50-FREE-ONLY-RESEARCH-BOUNDARY-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: a2e7ff6c96210e320261cd2b8c32bdff0a5fc34b
+input_hash_or_blob: 853ca7a14825d6cfd8e611f02622e4f7aa12b83e
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 1ae75286eda4571d4fbd34ea9d1b37938e586be5
-dispatch_parent_commit: da07ed725127023afbc3db3be7263a1e33f9345d
+dispatch_base_commit: 6cf5200e8dfdc8e2b3ecc3b1ebdd9e868fe8bb2d
+dispatch_parent_commit: 8ad3f1c324ed90bbad10f00b048690ebeac75698
 mainline_job: JOB1
 uses_2026_outcomes: false
