@@ -1,10 +1,10 @@
-status: BLOCKED
-task_id: JOB61R-MONSTER50-SOURCE-GENERATOR-GATE-20260914
+status: READY
+task_id: GOV62R-README-RECOVERY-CONSOLIDATION-20260914
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: c2fe7dc6e4a3a9bf4e6672bf9dec183f2f78dbf5
+input_hash_or_blob: b7301b59c98d9a70d4ee56cf2bc7986a87e2a948
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f1890942341db74b8c9a22683b6282fa56b7aa1c
-dispatch_parent_commit: bd6b32fd58c3c4591dac5b82f9e3988d648ab67b
+dispatch_base_commit: fc3e6e04e0c938e4f8fe611626cbf2dfa1e8595e
+dispatch_parent_commit: a82d0447f2cf50fe46ead2d2c09af590ae9c775c
 mainline_job: JOB1
 uses_2026_outcomes: false
