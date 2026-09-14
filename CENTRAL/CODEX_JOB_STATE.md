@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV63R-GOVERNANCE-DRIFT-YIELD-GUARDS-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1bc9e58de630e964cd2a34d81ba4950f28205956
@@ -8,6 +8,3 @@ dispatch_base_commit: d03267009b450591218c4656ddc2b219c7a82ca1
 dispatch_parent_commit: 46aa319792f01359844aa20f48980125d4a37fd7
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: d03267009b450591218c4656ddc2b219c7a82ca1
-running_input_blob: 1bc9e58de630e964cd2a34d81ba4950f28205956
