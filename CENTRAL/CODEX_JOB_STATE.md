@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB68R-PROJECT-WIDE-FORWARD-PIT-HISTORICAL-RECONSTRUCTION-AUDIT-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 18e808bc72b3bb4ca204d43778095f75d0871dab
@@ -8,6 +8,3 @@ dispatch_base_commit: 977a19827d9be90757063f0c6eb6869c90da7986
 dispatch_parent_commit: 329e745517c7f952f438e332d8e211d61b276f52
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 977a19827d9be90757063f0c6eb6869c90da7986
-running_input_blob: 18e808bc72b3bb4ca204d43778095f75d0871dab
