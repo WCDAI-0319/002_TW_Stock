@@ -1,7 +1,7 @@
 # Current Status
 
 mainline_status: `JOB61R_MONSTER50_SOURCE_GENERATOR_GATE_BLOCKED`
-governance_status: `GOV_EXECUTOR_TOKEN_EFFICIENCY_COMPLETE`
+governance_status: `GOV_README_RECOVERY_CONSOLIDATION_COMPLETE`
 
 ## Job 1 current truth
 
@@ -40,6 +40,7 @@ JOB61R returns `MONSTER50_SOURCE_GENERATOR_GATE_BLOCKED`. The exact residuals ar
 
 ## Governance checkpoint
 
+- GOV62R completed README recovery consolidation: README is the sole stable recovery entry, RESULTS is cold/on-demand evidence, and HANDOFF is `DEPRECATED_RECOVERY_AID` pending a later audited removal. Job1 state is unchanged.
 - JOB54 ran the information-first G expansion funnel without changing TW-G3/RED/G4: source/PIT closure failed closed for all nonredundant candidates, no failed candidate was replaced, and no 2026 outcome or G5 model work occurred. See `RESULTS/JOB54_G_INFORMATION_EXPANSION_20260913.md`.
 - JOB55 closed the same frozen 16 concepts at source/PIT level without replacement, fitting, or promotion. Zero rows are certified; P1/P2/P3/G2 require user authorization for their remaining compliant access/rights routes and the other 12 are hard-blocked. See `RESULTS/JOB55_G5_SOURCE_PIT_CLOSURE_20260913.md` and its compact closure ledger.
 - JOB56C retried the frozen 24-slot JOB56B roster using only immediately accessible free routes, with no candidate replacement. Three current Cboe objects were retained and hashed, but no candidate closed source/PIT/replay; the terminal result is `G5_INFORMATION_FOUNDATION_INSUFFICIENT`. See `RESULTS/JOB56C_G5_IMMEDIATE_FREE_SOURCE_CLOSURE_20260913.md` and Stage 1--5 evidence.

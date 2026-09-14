@@ -9,7 +9,13 @@ Read order for normal recovery:
 3. the active `origin/gpt-dispatch` control pair, when a task is active
 4. only the exact authority or evidence pointers needed for that task
 
-Do not read bootstrap archives or raw initial packages during normal work unless a task explicitly requires provenance recovery.
+`CENTRAL/CURRENT_STATUS.md` provides concise current conclusions and blockers;
+follow its evidence pointers only when the active gate requires underlying
+proof. `RESULTS/` is cold completed evidence/history, not a normal recovery
+read: do not open result files by default.
+
+Do not read bootstrap archives, raw initial packages, or `HANDOFF.md` during
+normal recovery unless a task explicitly requires a cited legacy artifact.
 
 ## Authority Map
 
@@ -19,7 +25,9 @@ Do not read bootstrap archives or raw initial packages during normal work unless
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
-- `HANDOFF.md` is a recovery aid containing stable pointers; it is not a second current-state registry.
+- `HANDOFF.md` is `DEPRECATED_RECOVERY_AID`, retained temporarily for legacy
+  compatibility and pending an audited removal task. It is not a required or
+  normal recovery read, and it is not a second current-state registry.
 
 ## Folder Map
 
