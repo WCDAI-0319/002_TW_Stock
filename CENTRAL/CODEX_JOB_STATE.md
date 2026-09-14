@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB72R-PROJECT-WIDE-PROSPECTIVE-EVIDENCE-ACCUMULATION-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 0d03ccd8b988a2059af1a315cf082e1b43f5f194
@@ -8,4 +8,6 @@ dispatch_base_commit: 46cede08ca437e64834c69b83df2a421391e1d43
 dispatch_parent_commit: 0cc26e6722f92b4dd02b35d4a5477bddffe84e10
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: NOT_STARTED
+executor_status: ACTIVE
+running_main_base: 46cede08ca437e64834c69b83df2a421391e1d43
+running_input_blob: 0d03ccd8b988a2059af1a315cf082e1b43f5f194
