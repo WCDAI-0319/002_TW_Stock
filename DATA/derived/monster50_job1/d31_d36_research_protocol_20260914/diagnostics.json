@@ -1,0 +1,69 @@
+{
+  "task_id": "JOB67R-MONSTER50-D31-D36-OUTCOME-INDEPENDENT-PROTOCOL-20260914",
+  "status": "RESEARCH_ONLY_DIAGNOSTIC",
+  "research_output_label": "RESEARCH_ONLY \u2014 PIT_PROXY_RESEARCH_ONLY \u2014 CA_CENSORED \u2014 OUTCOME_INDEPENDENT_CANDIDATE_STREAM",
+  "protocol": {
+    "protocol_id": "M50-R2-D31D36-RESEARCH-PROTOCOL-V1",
+    "protocol_sha256": "a1558bc14d73587958093d8c8e3c14e677b155c16867cd8f6e94ad1f35163b54",
+    "protocol": {
+      "min_history_rows": 252,
+      "min_history_sessions": 252,
+      "max_candidates_per_day": 5,
+      "strong_industry_rs20_quantile": 0.75,
+      "strong_stock_vs_ind20_quantile": 0.75,
+      "strong_vol20_quantile": 0.5,
+      "weak_ret60_quantile": 0.5,
+      "weak_ret20_quantile": 0.5,
+      "weak_vol5_20_quantile": 0.5
+    },
+    "research_output_label": "RESEARCH_ONLY \u2014 PIT_PROXY_RESEARCH_ONLY \u2014 CA_CENSORED \u2014 OUTCOME_INDEPENDENT_CANDIDATE_STREAM",
+    "source_pit_status": "PIT_PROXY_RESEARCH_ONLY"
+  },
+  "period": "2017-01-01..2025-12-31",
+  "candidate_count": 9410,
+  "label_window_eligible_candidate_count": 9299,
+  "incomplete_label_window_candidate_count": 111,
+  "ca_source_missing_event_count": 111,
+  "source_provenance": {
+    "market_proxy_id": "M50-LEGACY-OHLCV-2017-2025",
+    "market_proxy_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "ca_source_missing_event_path": "DATA/derived/monster50_job1/ca_accounting_closure_20260910/event_terms_affected_paths_2017_2025.csv",
+    "ca_source_missing_event_sha256": "39f022bd800f79f7bac49d8854f82f7e3f9b1695094321520429d663dcddfecf"
+  },
+  "artifacts": {
+    "candidate_stream": {
+      "path": "DATA/derived/monster50_job1/d31_d36_research_protocol_20260914/candidates_2017_2025.csv",
+      "sha256": "409e202e6b0221ccda6e0c099d4c8f1fabb3e1adbdb1abdccb0405087aaed610",
+      "row_count": 9410
+    },
+    "censored_candidate_label_paths": {
+      "path": "DATA/derived/monster50_job1/d31_d36_research_protocol_20260914/censored_candidate_label_paths_2017_2025.csv",
+      "sha256": "77de1c3182d420a4afc5fcf1f9a154320a9788aacf1276b9430e20d320e63e8d",
+      "row_count": 4
+    }
+  },
+  "ca_censored_candidate_label_path_count": 4,
+  "ca_admissible_candidate_label_path_count": 9295,
+  "admissible_label_hit_rate": 0.009467455621301775,
+  "yearly_candidate_density": {
+    "2018": 905,
+    "2019": 1210,
+    "2020": 1225,
+    "2021": 1220,
+    "2022": 1230,
+    "2023": 1195,
+    "2024": 1210,
+    "2025": 1215
+  },
+  "yearly_admissible_label_density": {
+    "2018": 904,
+    "2019": 1204,
+    "2020": 1223,
+    "2021": 1217,
+    "2022": 1230,
+    "2023": 1192,
+    "2024": 1210,
+    "2025": 1115
+  },
+  "caveat": "One-shot descriptive post-freeze diagnostic only; it cannot alter this protocol or make a formal source/PIT, full-universe, unbiased, CA-safe, production, freeze, or release claim."
+}
