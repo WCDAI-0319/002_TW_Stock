@@ -1,111 +1,85 @@
-status: COMPLETE
-task_id: JOB60R-F1-FREEZE-JOB1-MAINLINE-READINESS-20260914
+status: READY
+task_id: JOB61R-MONSTER50-SOURCE-GENERATOR-GATE-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: cb9eeb6333ca09441b7fb494adc6263b623e526d
-dispatch_parent_commit: 9b3fd15c90c81d008e0c67b4619da96e09c05e5e
+dispatch_base_commit: f1890942341db74b8c9a22683b6282fa56b7aa1c
+dispatch_parent_commit: bd6b32fd58c3c4591dac5b82f9e3988d648ab67b
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB60R
+terminal_status_sync_token: JOB61R
 
-use_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 authority:
 - CENTRAL/CURRENT_STATUS.md
 - CENTRAL/ROADMAP.md
 - MODEL/MODULE_CONTRACTS.md
-- RESULTS/JOB59R_G_C1_C5_FUSION_VALIDATION_20260914.md
-- RESULTS/JOB59R_G_FUSION_CONTRACT_20260914.json
-- RESULTS/JOB59R_G_FUSION_COMPARISON_20260914.csv
-- RESULTS/JOB59R_G_FUSION_EVENT_TIMING_20260914.csv
-- RESULTS/JOB59R_G_FUSION_SHOCK_CONTROL_20260914.csv
-- RESULTS/JOB59R_G_FUSION_LOEO_20260914.csv
+- RESULTS/JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_20260914.md
 - MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json
-- RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md
-- RESULTS/JOB45_TWG3_FREE_ONLY_SEMANTIC_EQUIVALENT_RECOVERY_20260913.md
-- RESULTS/JOB45_TWG3_69_SLOT_INTERVAL_MATRIX_20260913.json
-- DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/
-- CODE/tw_g/g4_job58r.py and JOB59R fusion implementation/evidence
+- MODEL/Monster50/MONSTER50_CA_PATH_CONVENTION.md
+- MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md if present
+- retained Run One / Run Two D31/D36 source-ownership and formula-provenance evidence referenced by the current manifest
+- DATA/DATA_CATALOG.md
 - CENTRAL/WORKSPACE_POLICY.md
 
 target:
-Close the G research detour and return to Run Two Job1 mainline. Record the explicit user selection of F1_C1_ENTRY_C5_EXIT as the current frozen/provisional G research champion for Job1 conditioning, without reopening G tuning. Then perform a bounded coordinator readiness review that distinguishes full TW-G longitudinal completeness from the exact data/runtime sufficiency actually required by F1 and by the Monster50 Job1 pipeline.
+Close the three exact Monster50 Job1 blockers identified by JOB60R, with no broad re-research: (1) PIT-certified raw market/0050 provenance, (2) PIT-certified corporate-action price/holding-path evidence sufficient for the current Monster50 convention, and (3) a fresh outcome-independent D31/D36 Select/Entry generator. If any blocker cannot be closed from lawful retained evidence plus bounded exact source retrieval, fail closed on that exact dependency rather than inventing a substitute.
 
-f1_freeze_decision:
-- User selected F1_C1_ENTRY_C5_EXIT from JOB59R.
-- Freeze F1's validated behavior exactly as tested in JOB59R: C1 causal escalation/RED-entry behavior through first RED, then C5 recovery/de-escalation/RED-exit behavior.
-- Do not retune F1, do not alter Yellow/Orange transition asymmetry in this job, and do not introduce new signals/features/sources.
-- Yellow/Orange transition asymmetry and portfolio-facing transition behavior are explicitly DEFERRED to Job2/Job3 unless a later user-approved gate reopens them.
-- F1 is a provisional/frozen research champion for Run Two continuation, not a claim that 20-year longitudinal PIT completeness has been achieved.
-- 2026 remains sealed.
+scope_sequence:
+1. Raw market / 0050 gate
+- Identify the exact retained 2017-2025 raw stock OHLCV and 0050 source(s) actually intended by CURRENT_REBUILT_DEPENDENCY_MANIFEST.json.
+- Verify provenance, date coverage, code/universe semantics, decision-time availability, adjustment/raw-price convention, hashes or reproducible source route, and any known gaps.
+- Do not promote accepted-trade ledgers, downstream replay tables, or derived outcomes as upstream source truth.
+- Classify exactly PIT_CERTIFIED or BLOCKED_EXACT_SOURCE_GAP.
 
-validation_debt:
-Register as NON_BLOCKING_DEFERRED_VALIDATION the user's approved later plan to supplement longitudinal coverage with targeted event-regime/fail-mode packs rather than reconstructing an entire longer daily timeline first.
-- Later event packs may include major crashes, funding/carry-trade/rates stress, false alarms, temporary shocks, and V-shaped recoveries.
-- Events are for failure discovery and stress validation only; never create event-specific rules or look-up exceptions.
-- Any later repair must generalize to a causal feature/state hypothesis and be handled under the proper later Job2/Job3/Run3 gate.
-- Do not perform that event-pack research in JOB60R.
+2. Corporate-action gate
+- Use MONSTER50_CA_PATH_CONVENTION.md as the accounting authority; do not redesign the convention.
+- Materialize/reconcile official or otherwise already-authorized authoritative event terms only as needed for 2017-2025 Monster50 paths, preserving listed/OTC provenance separately.
+- Supported simple events use the existing explicit shares+cash economic path. Complex/missing/conflicting events remain fail-closed exactly as the convention requires.
+- Historical official terms may be used ex-post for path accounting only from the event date onward; never feed future corporate-action terms into pre-event Select/Entry.
+- Report CA_NO_EVENT_PATH, CA_ECONOMIC_PATH_VALID, CA_COMPLEX_EVENT_FAIL_CLOSED, CA_SOURCE_MISSING_FAIL_CLOSED, CA_SOURCE_CONFLICT_FAIL_CLOSED counts and concentration.
+- The gate passes only if the manifest's required CA price convention can be called PIT_CERTIFIED for the fresh Select/Entry/holding-path foundation under the existing contract. If full sample cannot be certified, state the exact residual and whether censored research remains lawful, but do not call full-sample PnL CA-safe.
 
-f1_dependency_review:
-Trace F1's actual causal runtime dependency chain from code/evidence to source/materialized fields. Determine whether incomplete legacy TW-G/TW-G3 sensor coverage (including historical MI_INDEX/T86 gaps) is truly required for F1's tested computation or only part of broader TW-G longitudinal completeness.
-For every dependency actually consumed by F1, report:
-1. exact input field and producing transform/module;
-2. upstream sensor/pool/source dependencies;
-3. 2017-2025 materialized coverage / NA behavior / PIT status available in current authority;
-4. whether missingness can lawfully remain fail-closed under the existing contract without changing the tested F1 computation;
-5. classification: PASS, BLOCKED_EXACT_DEPENDENCY, or NOT_REQUIRED_FOR_F1.
-Do not use the blanket statement 'TW-G is incomplete' as a blocker. A blocker must identify an exact field/dependency whose absence materially prevents deterministic F1 Job1 conditioning under the frozen contract.
-Do not relax PIT rules, impute missing as healthy/zero, or silently substitute a proxy.
+3. Fresh D31/D36 generator
+- Recover only the current transparent formula/source ownership needed to recreate D31/D36 from upstream decision-time inputs.
+- Do not use D23/D30 outcome-selected pools, accepted trades, future winner/failure labels, realized PnL, MFE/MAE, calendar-year identity, or 2026 outcomes to choose formulas or thresholds.
+- Implement a fresh source-generated candidate/entry stream from the certified upstream inputs and the current non-outcome-selected formula authority.
+- If current formula ownership is genuinely unresolved, stop with a precise blocker; do not silently choose from legacy alternatives.
+- The generator must expose transparent intermediate fields sufficient to audit Universe -> Select -> Entry and must be deterministic from the same inputs.
 
-job1_readiness_review:
-Build one authoritative readiness matrix for the Job1 mainline:
-Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger
-Keep Monster50 and Rapid20 separate.
-For each relevant gate classify exactly PASS, BLOCKED, DEFERRED, or NOT_REQUIRED, with evidence and next action if blocked.
-At minimum reconcile:
-- Monster50 raw market/0050 provenance and PIT availability;
-- dated industry membership (known hard gap closed; verify current authority only);
-- monthly revenue as-of dependency and whether it is required vs optional under current manifest;
-- corporate-action price/holding-path convention and whether materialization/replay is sufficient for CA-safe trade PnL;
-- fresh source-generated D31/D36 Select/Entry implementation status;
-- Profit/Exit incumbents and unresolved D69/D72 decision-time memory overlays;
-- ability to produce an Independent Trade Ledger without portfolio allocation/sizing/NAV;
-- F1 exogenous G-conditioning readiness under the exact dependency review above;
-- Rapid20 official PIT/source blocker as challenger-only unless evidence shows it blocks Monster50.
+4. Integration check
+- Re-run only the minimum foundation checks needed to prove Universe -> Select -> Entry is fresh-source generated and outcome-independent.
+- Keep F1 frozen exactly as selected in JOB60R; do not retune or reinterpret G.
+- Do not enter Profit/Exit optimization in this job. At most identify the exact next Profit/Exit task once the upstream gate passes.
 
-scope_rules:
-- This is a coordinator/readiness/freeze job, not a new model-research job.
-- No new G tuning, no new G candidate, no new feature family, no G5 reopening.
-- No new broad source search/acquisition campaign. Use retained authority and exact targeted reads only. If an exact required dependency cannot be established from retained evidence, classify it as a precise blocker rather than launching open-ended research.
-- No Job2 allocation, sizing, add/reduce, portfolio exposure, NAV, compounding, GIM, Profit_Sum, or portfolio-return optimization.
-- No 2026 outcome access.
-- Do not optimize Monster50 or Rapid20 in this job; only determine exact readiness and next executable mainline task.
-- Do not let Rapid20's challenger-only source blocker automatically block Monster50.
-- Do not require all 69 TW-G sensors merely by inheritance if F1's actual tested computation does not consume them; conversely, do not waive an exact consumed dependency because F1 performed well historically.
+reuse_first:
+- Reuse retained certified raw/source artifacts, code, tests, and completed dated-industry reconstruction before retrieving anything new.
+- New retrieval is allowed only when it is the smallest exact source action needed to close one of the three named blockers; no broad source campaign.
+- Resume useful same-domain agents with delta-only context where the local workflow supports it; do not create overlapping duplicate research.
 
-outputs:
-- RESULTS/JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_20260914.md
-- A compact machine-readable readiness/dependency matrix if useful.
-- Update CENTRAL/CURRENT_STATUS.md so the first Next Gate is the exact Job1 mainline action supported by this review.
-- Record F1 selection/freeze in the appropriate durable decision/status location without mutating unrelated canonical engine behavior.
+boundaries:
+- 2026 remains sealed and must not be read for outcomes, tuning, ranking, or validation.
+- No Rapid20 work; it remains challenger-only and independent.
+- No G/TW-G research, no F1 tuning, no Yellow/Orange transition tuning.
+- No Profit/Exit optimization, D69/D72 repair, Job2 allocation/sizing/add-reduce/NAV/compounding, Profit_Sum, or portfolio-return optimization.
+- Do not change Monster50 formulas because source certification is inconvenient.
+- Do not convert missing data to healthy/zero, and do not substitute a proxy without an existing explicit authority permitting it.
+- Do not mutate Run One artifacts.
 
 acceptance:
-- F1 selection is explicitly recorded as frozen/provisional research champion and its exact JOB59R contract/evidence is referenced.
-- Yellow/Orange transition asymmetry is explicitly deferred; no tuning occurs.
-- Targeted event-regime/fail-mode validation debt is recorded as non-blocking and 2026 remains sealed.
-- F1 dependency chain is traced to exact consumed fields and each relevant historical source/materialization gap is classified PASS/BLOCKED_EXACT_DEPENDENCY/NOT_REQUIRED_FOR_F1.
-- MI_INDEX/T86 and other legacy TW-G gaps are not treated as blockers unless an exact causal dependency is demonstrated.
-- Monster50 readiness matrix covers Universe/Select/Entry/Profit/Exit/Independent Trade Ledger and identifies the exact next executable task.
-- Rapid20 remains independently classified and does not block Monster50 absent explicit dependency evidence.
-- No allocation/sizing/NAV/Job2/2026 work occurs.
-- Relevant rule audit, workspace hygiene, and Temporary Sweep pass or exact blockers are recorded.
+- raw_market_and_benchmark receives explicit PASS=PIT_CERTIFIED or an exact blocker with evidence.
+- corporate_action_price_convention receives explicit PASS=PIT_CERTIFIED or an exact residual blocker; all crossing paths are accounted under the existing CA state taxonomy and no unsupported path enters formal outputs.
+- fresh_select_entry_generator receives explicit RESOLVED only if a deterministic, transparent, outcome-independent D31/D36 generator is produced and verified from lawful inputs.
+- dated-industry PASS from JOB60R remains preserved; monthly revenue remains optional unless exact current formula authority proves otherwise.
+- Fresh output is generated from sources, not accepted trades or outcome-selected diagnostic artifacts.
+- Relevant tests/checks, deterministic replay, rule audit, workspace hygiene, backup discipline, and Temporary Sweep pass or exact blockers are recorded.
+- CURRENT_STATUS is updated with the exact resulting Job1 gate and one next action.
 - Terminal recommendation is exactly one of:
-  JOB1_MAINLINE_READY_TO_RESUME_MONSTER50
-  JOB1_MAINLINE_BLOCKED_BY_EXACT_GATE
-- If READY, CURRENT_STATUS must name the single exact Monster50 next task, not a broad research program.
-- If BLOCKED, result must name the smallest exact blocker and the bounded action required to close it.
+  MONSTER50_SOURCE_GENERATOR_GATE_READY_FOR_PROFIT_EXIT
+  MONSTER50_SOURCE_GENERATOR_GATE_BLOCKED
+- READY requires all three named blockers to be closed; otherwise BLOCKED and identify the smallest remaining exact blocker.
 - Push only the terminal main checkpoint, then publish matching gpt-dispatch terminal ACK.
 
-completion: JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_COMPLETE | JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_BLOCKED | JOB60R_F1_FREEZE_JOB1_MAINLINE_READINESS_FAILED
+completion: JOB61R_MONSTER50_SOURCE_GENERATOR_GATE_COMPLETE | JOB61R_MONSTER50_SOURCE_GENERATOR_GATE_BLOCKED | JOB61R_MONSTER50_SOURCE_GENERATOR_GATE_FAILED
