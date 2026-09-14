@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB71R-PROJECT-WIDE-ISOLATED-FIRST-CAPTURE-20260914
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f8d4a359a4fbf03047fc62e388894098aa9b8a3a
@@ -8,6 +8,3 @@ dispatch_base_commit: a066a1fbb91866a1e02c2fd89761f99bd359fb21
 dispatch_parent_commit: f32fb3a020d69ef4f4e7e16373d2ca39f76bc4de
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: a066a1fbb91866a1e02c2fd89761f99bd359fb21
-running_input_blob: f8d4a359a4fbf03047fc62e388894098aa9b8a3a
