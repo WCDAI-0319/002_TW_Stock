@@ -25,6 +25,14 @@ ISOLATED_FIELDS = [
     "published_at", "available_at_rule", "http_status", "next_safe_retry_requirement",
 ]
 
+PROSPECTIVE_FIELDS = [
+    "source_id", "baseline", "provider", "route", "frequency", "job72_outcome",
+    "attempted_at", "prior_observation_identity", "current_observation_identity",
+    "error_evidence", "partial_artifact", "raw_path", "metadata_path", "raw_sha256",
+    "retrieved_at", "published_at", "available_at_rule", "http_status",
+    "next_evidence_requirement",
+]
+
 ROUTES = {
     "SRC_TWSE_LIVE_MARKET": {
         "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
@@ -329,6 +337,193 @@ def update_isolated_capture_schedule(
     _atomic_write_rows(schedule_path, fields, rows)
 
 
+def _job71_baselines(
+    initial_matrix_path: Path, expected_retry_count: int, expected_repeat_count: int,
+) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    with initial_matrix_path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    retries = sorted(
+        [row for row in rows if row["capture_outcome"] == "CAPTURE_FAILED_TRANSIENT_NETWORK"],
+        key=lambda row: row["source_id"],
+    )
+    repeats = sorted(
+        [row for row in rows if row["capture_outcome"] == SUCCESS],
+        key=lambda row: row["source_id"],
+    )
+    source_ids = [row["source_id"] for row in retries + repeats]
+    if (
+        len(retries) != expected_retry_count
+        or len(repeats) != expected_repeat_count
+        or len(source_ids) != expected_retry_count + expected_repeat_count
+        or len(set(source_ids)) != len(source_ids)
+    ):
+        raise ValueError(
+            "JOB72R baseline must be exactly the expected unique JOB71R transient failures and successful first captures"
+        )
+    return retries, repeats
+
+
+def _verify_retained_observation(source_id: str, row: dict[str, str]) -> bool:
+    return _verified_success({"source_id": source_id, "capture_outcome": SUCCESS, **row})
+
+
+def _observation_identity(row: dict[str, str]) -> str:
+    published_at = row.get("published_at", "")
+    digest = row.get("raw_sha256", "")
+    if published_at:
+        return f"published_at={published_at}; sha256={digest}"
+    return f"published_at=NOT_EXPOSED; sha256={digest}"
+
+
+def _not_due_row(row: dict[str, str]) -> dict[str, str]:
+    identity = _observation_identity(row)
+    requirement = (
+        f"Eligibility only after a source-native {row['frequency']} publication/session/event/version "
+        f"identity different from the retained JOB71R observation ({identity}); {schedule_requirement(row['frequency'])}"
+    )
+    return {
+        "source_id": row["source_id"],
+        "baseline": "B_REPEAT_DUE_GATE",
+        "provider": row["provider"],
+        "route": row["route"],
+        "frequency": row["frequency"],
+        "job72_outcome": "NOT_DUE_FOR_DISTINCT_REPEAT",
+        "attempted_at": _utc_now(),
+        "prior_observation_identity": identity,
+        "current_observation_identity": "",
+        "error_evidence": "No second source-native publication/session/event/version identity is available in the frozen JOB71R evidence; no re-fetch was performed.",
+        "partial_artifact": "RETAINED_PRIOR_ONLY",
+        "raw_path": "",
+        "metadata_path": "",
+        "raw_sha256": "",
+        "retrieved_at": "",
+        "published_at": "",
+        "available_at_rule": row.get("available_at_rule", ""),
+        "http_status": "",
+        "next_evidence_requirement": requirement,
+    }
+
+
+def _retry_result_row(
+    prior: dict[str, str], result: dict[str, str], capture_root: Path, error: Exception | None = None,
+) -> dict[str, str]:
+    source_id = prior["source_id"]
+    success = result.get("capture_result") == SUCCESS and _verify_retained_observation(source_id, result)
+    failure = _failure_outcome(result, error)
+    outcome_map = {
+        "CAPTURE_FAILED_TRANSIENT_NETWORK": "RETRY_FAILED_TRANSIENT_NETWORK",
+        "CAPTURE_FAILED_ROUTE_RESPONSE": "RETRY_FAILED_ROUTE_RESPONSE",
+        "CAPTURE_FAILED_SCHEMA_OR_FIELDS": "RETRY_FAILED_SCHEMA_OR_FIELDS",
+    }
+    outcome = "RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT" if success else outcome_map.get(failure, "RETRY_FAILED_ROUTE_RESPONSE")
+    evidence = "" if success else (str(error) if error is not None else result.get("exact_blocker", "Retry did not retain a verifiable first observation."))
+    return {
+        "source_id": source_id,
+        "baseline": "A_TRANSIENT_RETRY",
+        "provider": prior["provider"],
+        "route": prior["route"],
+        "frequency": prior["frequency"],
+        "job72_outcome": outcome,
+        "attempted_at": result.get("retrieved_at") or _utc_now(),
+        "prior_observation_identity": "NONE_RETRY_ALLOWED_AFTER_JOB71R_TRANSIENT_FAILURE",
+        "current_observation_identity": _observation_identity(result) if success else "",
+        "error_evidence": evidence,
+        "partial_artifact": "RETAINED_VERIFIED" if success else _partial_artifact_state(capture_root, source_id),
+        "raw_path": result.get("raw_path", "") if success else "",
+        "metadata_path": result.get("metadata_path", "") if success else "",
+        "raw_sha256": result.get("raw_sha256", "") if success else "",
+        "retrieved_at": result.get("retrieved_at", ""),
+        "published_at": result.get("published_at", ""),
+        "available_at_rule": result.get("available_at_rule", prior.get("available_at_rule", "")),
+        "http_status": result.get("http_status", ""),
+        "next_evidence_requirement": schedule_requirement(prior["frequency"]) if success else "Retry only in a later source publication/session after this bounded retry; a same-session retry is not a distinct observation.",
+    }
+
+
+def _verified_job72_success(row: dict[str, str]) -> bool:
+    return row.get("job72_outcome") == "RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT" and _verify_retained_observation(row["source_id"], row)
+
+
+def run_prospective_evidence_accumulation(
+    initial_matrix_path: Path,
+    capture_root: Path,
+    output_path: Path,
+    *,
+    expected_retry_count: int = 10,
+    expected_repeat_count: int = 13,
+    timeout_seconds: int = 5,
+    capture_fn: Callable[[str, Path, int], dict[str, str]] | None = None,
+) -> list[dict[str, str]]:
+    """Retry prior transient failures, then durably record conservative no-refetch repeat gates."""
+    retries, repeats = _job71_baselines(initial_matrix_path, expected_retry_count, expected_repeat_count)
+    order = retries + repeats
+    existing = _read_isolated_results(output_path)
+    expected_ids = {row["source_id"] for row in order}
+    if not set(existing).issubset(expected_ids):
+        raise ValueError("JOB72R result matrix contains a source outside its frozen baseline")
+    capture = capture_fn or capture_source
+    for prior in retries:
+        source_id = prior["source_id"]
+        existing_row = existing.get(source_id)
+        if existing_row is not None and (existing_row.get("job72_outcome") != "RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT" or _verified_job72_success(existing_row)):
+            continue
+        try:
+            result = capture(source_id, capture_root, timeout_seconds)
+            row = _retry_result_row(prior, result, capture_root)
+        except Exception as error:  # Retain one terminal retry result and continue to the next route.
+            row = _retry_result_row(prior, {}, capture_root, error)
+        existing[source_id] = row
+        _atomic_write_rows(output_path, PROSPECTIVE_FIELDS, [existing[item["source_id"]] for item in order if item["source_id"] in existing])
+        print(f"{source_id}: {row['job72_outcome']}", flush=True)
+    for prior in repeats:
+        source_id = prior["source_id"]
+        if source_id in existing:
+            continue
+        row = _not_due_row(prior)
+        existing[source_id] = row
+        _atomic_write_rows(output_path, PROSPECTIVE_FIELDS, [existing[item["source_id"]] for item in order if item["source_id"] in existing])
+        print(f"{source_id}: {row['job72_outcome']}", flush=True)
+    return [existing[row["source_id"]] for row in order]
+
+
+def apply_prospective_evidence_results(
+    registry_path: Path, schedule_path: Path, results: list[dict[str, str]],
+) -> None:
+    """Synchronize only captured retry evidence; record every touched source's next gate."""
+    with registry_path.open(encoding="utf-8", newline="") as handle:
+        registry_reader = csv.DictReader(handle)
+        registry_fields = registry_reader.fieldnames or []
+        registry_rows = list(registry_reader)
+    by_source = {result["source_id"]: result for result in results}
+    for row in registry_rows:
+        result = by_source.get(row["source_id"])
+        if result is None:
+            continue
+        if result["job72_outcome"] == "RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT":
+            row["evidence_path"] = result["metadata_path"]
+            row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
+            row["forward_status"] = PENDING
+            row["exact_blocker"] = "First immutable observation retained after JOB72R retry; additional distinct publication/session observations and revision checks remain required before certification."
+        elif result["baseline"] == "A_TRANSIENT_RETRY":
+            row["automation_feasibility"] = "ROUTE_RESOLVED_CAPTURE_PENDING"
+            row["forward_status"] = PENDING
+            row["exact_blocker"] = f"Exact free route retained; JOB72R {result['job72_outcome']}: {result['error_evidence']}"
+    _atomic_write_rows(registry_path, registry_fields, registry_rows)
+    with schedule_path.open(encoding="utf-8", newline="") as handle:
+        schedule_reader = csv.DictReader(handle)
+        schedule_fields = schedule_reader.fieldnames or []
+        schedule_rows = list(schedule_reader)
+    updated_registry = {row["source_id"]: row for row in registry_rows}
+    for row in schedule_rows:
+        result = by_source.get(row["source_id"])
+        if result is None:
+            continue
+        row["first_capture_status"] = result["job72_outcome"]
+        row["evidence_required"] = result["next_evidence_requirement"]
+        row["exact_blocker"] = updated_registry[row["source_id"]]["exact_blocker"]
+    _atomic_write_rows(schedule_path, schedule_fields, schedule_rows)
+
+
 def run_registry(registry_path: Path, capture_root: Path, output_path: Path) -> list[dict[str, str]]:
     with registry_path.open(encoding="utf-8", newline="") as handle:
         source_ids = [row["source_id"] for row in csv.DictReader(handle) if row["automation_feasibility"] == "ROUTE_RESOLVED_CAPTURE_PENDING"]
@@ -405,11 +600,26 @@ def main() -> None:
     parser.add_argument("--capture-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--isolated-baseline", type=Path)
+    parser.add_argument("--prospective-initial-matrix", type=Path)
+    parser.add_argument("--expected-retry-count", type=int, default=10)
+    parser.add_argument("--expected-repeat-count", type=int, default=13)
     parser.add_argument("--expected-count", type=int, default=23)
     parser.add_argument("--timeout-seconds", type=int, default=5)
     parser.add_argument("--update-registry", action="store_true")
     parser.add_argument("--schedule-output", type=Path)
     args = parser.parse_args()
+    if args.prospective_initial_matrix:
+        results = run_prospective_evidence_accumulation(
+            args.prospective_initial_matrix, args.capture_root, args.output,
+            expected_retry_count=args.expected_retry_count,
+            expected_repeat_count=args.expected_repeat_count,
+            timeout_seconds=args.timeout_seconds,
+        )
+        if args.update_registry:
+            if not args.schedule_output:
+                parser.error("--schedule-output is required with --update-registry for prospective accumulation")
+            apply_prospective_evidence_results(args.registry, args.schedule_output, results)
+        return
     if args.isolated_baseline:
         results = run_isolated_first_capture(
             args.isolated_baseline, args.capture_root, args.output,

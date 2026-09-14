@@ -6,6 +6,67 @@ from pathlib import Path
 
 
 class ForwardPitCaptureTests(unittest.TestCase):
+    def test_prospective_accumulation_retries_failures_and_does_not_refetch_same_cycle(self) -> None:
+        """A retry gets a durable row, while a retained same-session observation is due-gated."""
+        from CODE.research.forward_pit_capture import run_prospective_evidence_accumulation, persist_observation
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            initial = root / "job71.csv"
+            output = root / "job72.csv"
+            prior = persist_observation(root / "raw", "SRC_REPEAT", b"prior", "2026-09-14T08:00:00+00:00", "https://official.example/repeat", published_at="Sun, 13 Sep 2026 01:50:55 GMT", available_at_rule="next session", http_status=200)
+            fields = ["source_id", "provider", "route", "frequency", "capture_outcome", "error_evidence", "partial_artifact", "raw_path", "metadata_path", "raw_sha256", "retrieved_at", "published_at", "available_at_rule", "http_status", "next_safe_retry_requirement"]
+            with initial.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields); writer.writeheader()
+                writer.writerow({"source_id": "SRC_RETRY", "provider": "Official retry", "route": "https://official.example/retry", "frequency": "DAILY", "capture_outcome": "CAPTURE_FAILED_TRANSIENT_NETWORK", "error_evidence": "timeout", "partial_artifact": "NONE", "raw_path": "", "metadata_path": "", "raw_sha256": "", "retrieved_at": "2026-09-14T08:00:00+00:00", "published_at": "", "available_at_rule": "next session", "http_status": "", "next_safe_retry_requirement": "later session"})
+                writer.writerow({"source_id": "SRC_REPEAT", "provider": "Official repeat", "route": "https://official.example/repeat", "frequency": "DAILY", "capture_outcome": "CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT", "error_evidence": "", "partial_artifact": "RETAINED_VERIFIED", **{key: prior[key] for key in ("raw_path", "metadata_path", "raw_sha256", "retrieved_at", "published_at", "http_status")}, "available_at_rule": "next session", "next_safe_retry_requirement": "later session"})
+
+            calls = []
+            def capture(source_id: str, capture_root: Path, timeout_seconds: int) -> dict[str, str]:
+                calls.append(source_id)
+                return {"identity": "Official retry", "url": "https://official.example/retry", "available_at_rule": "next session", **persist_observation(capture_root, source_id, b"retry", "2026-09-14T08:10:00+00:00", "https://official.example/retry", published_at=None, available_at_rule="next session", http_status=200)}
+
+            rows = run_prospective_evidence_accumulation(initial, root / "raw", output, expected_retry_count=1, expected_repeat_count=1, capture_fn=capture)
+            self.assertEqual(calls, ["SRC_RETRY"])
+            self.assertEqual([row["job72_outcome"] for row in rows], ["RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT", "NOT_DUE_FOR_DISTINCT_REPEAT"])
+            with output.open(encoding="utf-8", newline="") as handle:
+                self.assertEqual(len(list(csv.DictReader(handle))), 2)
+
+            rerun = run_prospective_evidence_accumulation(initial, root / "raw", output, expected_retry_count=1, expected_repeat_count=1, capture_fn=lambda *_: (_ for _ in ()).throw(AssertionError("completed source re-fetched")))
+            self.assertEqual([row["job72_outcome"] for row in rerun], ["RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT", "NOT_DUE_FOR_DISTINCT_REPEAT"])
+
+    def test_prospective_result_sync_preserves_not_due_route_and_updates_schedule(self) -> None:
+        """A due gate changes only repeat eligibility, while a retry success retains its evidence path."""
+        from CODE.research.forward_pit_capture import apply_prospective_evidence_results
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            registry = root / "registry.csv"
+            schedule = root / "schedule.csv"
+            registry_fields = ["source_id", "evidence_path", "forward_status", "automation_feasibility", "exact_blocker"]
+            with registry.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=registry_fields); writer.writeheader()
+                writer.writerow({"source_id": "SRC_RETRY", "evidence_path": "old", "forward_status": "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE", "automation_feasibility": "ROUTE_RESOLVED_CAPTURE_PENDING", "exact_blocker": "exact route"})
+                writer.writerow({"source_id": "SRC_REPEAT", "evidence_path": "first-meta", "forward_status": "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE", "automation_feasibility": "CAPTURED_PENDING_REPEAT", "exact_blocker": "first capture pending"})
+            schedule_fields = ["source_id", "frequency", "first_capture_status", "evidence_required", "next_command", "exact_blocker"]
+            with schedule.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=schedule_fields); writer.writeheader()
+                writer.writerow({"source_id": "SRC_RETRY", "frequency": "DAILY", "first_capture_status": "old", "evidence_required": "old", "next_command": "capture", "exact_blocker": "exact route"})
+                writer.writerow({"source_id": "SRC_REPEAT", "frequency": "MONTHLY", "first_capture_status": "old", "evidence_required": "old", "next_command": "capture", "exact_blocker": "first capture pending"})
+            apply_prospective_evidence_results(registry, schedule, [
+                {"source_id": "SRC_RETRY", "baseline": "A_TRANSIENT_RETRY", "job72_outcome": "RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT", "metadata_path": "new-meta", "next_evidence_requirement": "daily repeat"},
+                {"source_id": "SRC_REPEAT", "baseline": "B_REPEAT_DUE_GATE", "job72_outcome": "NOT_DUE_FOR_DISTINCT_REPEAT", "metadata_path": "", "next_evidence_requirement": "next monthly cycle"},
+            ])
+            with registry.open(encoding="utf-8", newline="") as handle:
+                rows = {row["source_id"]: row for row in csv.DictReader(handle)}
+            with schedule.open(encoding="utf-8", newline="") as handle:
+                schedule_rows = {row["source_id"]: row for row in csv.DictReader(handle)}
+            self.assertEqual(rows["SRC_RETRY"]["evidence_path"], "new-meta")
+            self.assertEqual(rows["SRC_REPEAT"]["evidence_path"], "first-meta")
+            self.assertEqual(rows["SRC_REPEAT"]["exact_blocker"], "first capture pending")
+            self.assertEqual(schedule_rows["SRC_REPEAT"]["first_capture_status"], "NOT_DUE_FOR_DISTINCT_REPEAT")
+            self.assertEqual(schedule_rows["SRC_REPEAT"]["evidence_required"], "next monthly cycle")
+
     def test_isolated_capture_persists_each_result_before_later_failure_and_resumes(self) -> None:
         """A crash after one source cannot erase it or cause a duplicate re-fetch."""
         from CODE.research.forward_pit_capture import run_isolated_first_capture, persist_observation
