@@ -1,16 +1,16 @@
-status: COMPLETE
-task_id: JOB65R-MONSTER50-SOURCE-ROUTE-DECISION-GATE-20260914
+status: READY
+task_id: JOB66R-MONSTER50-FREE-ONLY-RESEARCH-BOUNDARY-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 1ae75286eda4571d4fbd34ea9d1b37938e586be5
-dispatch_parent_commit: da07ed725127023afbc3db3be7263a1e33f9345d
+dispatch_base_commit: 6cf5200e8dfdc8e2b3ecc3b1ebdd9e868fe8bb2d
+dispatch_parent_commit: 8ad3f1c324ed90bbad10f00b048690ebeac75698
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB65R
+terminal_status_sync_token: JOB66R
 
-use_skills: SKILLS/data/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/data/SKILL.md
+use_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/data/SKILL.md, SKILLS/research/SKILL.md
 
 authority:
 - CENTRAL/CURRENT_STATUS.md
@@ -22,80 +22,67 @@ authority:
 - DATA/DATA_CATALOG.md
 - DATA/SOURCE_MANIFEST.md
 - RESULTS/JOB64R_MONSTER50_SOURCE_FOUNDATION_CLOSURE_20260914.md
-- RESULTS/JOB64R_MONSTER50_SOURCE_FOUNDATION_CLOSURE_20260914.json
+- RESULTS/JOB65R_MONSTER50_SOURCE_ROUTE_DECISION_GATE_20260914.md
 
-purpose:
-Decide the smallest lawful acquisition route for the two exact Monster50 external source gaps left by JOB64R. This is a feasibility/route-decision gate only. Do not purchase, subscribe, contact providers, submit inquiries, bypass access controls, or ingest a large new dataset in this task.
+target:
+Implement the user-approved free-only Option A boundary for Monster50: continue Job1 research without weakening the formal source/PIT contract. Paid routes are closed by user policy. The source foundations remain formally blocked, but they must no longer prevent clearly labeled research-only D31/D36 work that respects explicit proxy/censoring restrictions.
 
-starting_truth:
-- Market/0050 source foundation is blocked because retained evidence does not provide complete 2017-2025 versioned listed-market OHLCV plus 0050 benchmark coverage with decision-time availability/vintage controls and accepted CA reconciliation.
-- Corporate-action source foundation is blocked because all 111 enumerated strict affected TWT49U events lack one or more entitlement terms needed by the approved CA convention; 70 strict trade-crossing and 250 strict label-crossing paths remain fail-closed.
-- D31/D36 formula authority is a separate later gate. Do not design or select formulas here.
-- 2026 is sealed.
+core_decision:
+- User policy: FREE_ONLY. Do not purchase, quote, inquire, create paid accounts, accept paid-product terms, or request paid delivery.
+- Preserve the existing formal Monster50 dependency manifest requirements unchanged for formal freeze/release: raw_market_and_benchmark and corporate_action_price_convention remain CURRENT_REQUIRED, gate_required=true, PIT_CERTIFIED requirements remain intact.
+- Do not relabel any PIT_PROXY_RESEARCH_ONLY/PIT_AMBER/PIT_UNVERIFIED data as PIT_CERTIFIED.
+- Create one explicit canonical Monster50 research-boundary authority (prefer a focused MODEL/Monster50 file rather than weakening the formal dependency manifest) stating what research may proceed and what conclusions remain forbidden.
 
-route_classes_to_evaluate:
-A_market_0050:
-1. Official free historical route.
-2. Official paid historical product/service.
-3. Verified non-official fallback consistent with existing source-acceptance policy, if applicable to Monster50.
-4. User-supplied licensed/exported data route.
+research_lane_allowed:
+- Retained market/0050 proxy data may be used only for RESEARCH_ONLY / PIT_PROXY_RESEARCH_ONLY D31/D36 protocol development and deterministic candidate-stream experiments.
+- Corporate-action handling must remain censored/fail-closed under the existing convention. Every strict entitlement-crossing path lacking source-complete terms remains excluded/fail-closed; current known residuals include 111 source-missing events, 70 strict trade-crossing paths, and 250 strict label-crossing paths.
+- Use only CA-safe/non-crossing paths already allowed by the existing CA convention. Do not infer missing cash dividend, free-share, paid-rights ratio, subscription price, or any other entitlement term.
+- Dated-industry PASS remains usable. Monthly revenue remains optional. Rapid20 remains independent.
+- 2017-2025 only. 2026 remains sealed.
 
-B_CA_entitlement:
-1. TWSE / MOPS / TPEx official historical entitlement sources or companion tables.
-2. Official paid/archive product where relevant.
-3. Verified non-official or vendor fallback only if it can preserve authoritative event terms, provenance, and decision-time semantics under current policy.
-4. User-supplied licensed/exported data route.
+research_lane_forbidden_claims:
+- No formal PIT certification.
+- No canonical production/freeze/release promotion.
+- No claim that the full historical universe/performance is unbiased or fully CA-safe.
+- No Job2 portfolio/allocation/NAV authorization.
+- No source-gap closure claim.
+- No use of censored/excluded paths as negative/positive evidence for formula selection.
+- No downstream performance/labels to infer missing source truth.
 
-for_each_route_record:
-- exact provider/source/product/endpoint/table identity;
-- required fields actually available vs missing;
-- period coverage and universe/market coverage;
-- historical snapshot/vintage/available_at evidence and revision risk;
-- expected PIT status if acquired;
-- access method and automation feasibility;
-- cost or quote-required status, where publicly identifiable;
-- license/internal-use/redistribution constraints relevant to this repo;
-- whether access requires user action, credentials, purchase, contract, or manual export;
-- smallest proof needed before promotion;
-- explicit reason for rejection if route cannot satisfy the frozen contract.
+D31_D36_handoff:
+- This job does NOT design/select/optimize a D31/D36 formula.
+- It must define the exact admissible research input boundary and output labeling so a later separately authorized D31/D36 transparent, outcome-independent formula protocol can proceed lawfully in RESEARCH_ONLY mode.
+- The later D31/D36 protocol must remain independent of future labels/outcomes and must surface all proxy/censoring caveats in every research result.
 
-method:
-- Reuse existing repo evidence first, including prior official-product feasibility work when directly relevant; RESULTS remains cold/on-demand, so follow only exact pointers needed for these two source gaps.
-- Perform bounded current-source/provider verification only where necessary to establish route viability. Do not reopen a broad source-family campaign.
-- Do not treat current availability as proof of 2017-2025 PIT history.
-- Do not infer missing fields, entitlement terms, or vintage semantics from prices, returns, downstream labels, or later snapshots.
-- Distinguish "available today" from "historically replayable with decision-time provenance".
+formal_vs_research_status:
+- Keep one clear dual-status model: FORMAL source gate remains BLOCKED; RESEARCH lane is AUTHORIZED_FREE_ONLY_WITH_CENSORING if and only if the boundary can be expressed without contradicting current authority.
+- Do not create a second competing dependency manifest. If a sidecar research-boundary file is created, it must explicitly defer formal gate ownership to CURRENT_REBUILT_DEPENDENCY_MANIFEST.json and CA accounting semantics to MONSTER50_CA_PATH_CONVENTION.md.
+- CURRENT_STATUS should state concise operative truth: paid routes closed by user policy; formal source foundations blocked; research-only lane authorized under explicit proxy/censoring limits; next gate is a separately authorized transparent D31/D36 research protocol.
 
-user_authorization_boundary:
-- No money may be spent.
-- No provider may be contacted and no quote/inquiry submitted.
-- No account/login/credential setup may be performed.
-- No anti-DDoS/WAF bypass.
-- No large/bulk acquisition or canonical promotion.
-- If a viable route needs any of those actions, classify it as PAID_OR_USER_AUTH_REQUIRED and state the exact smallest user action/cost/decision needed.
-
-terminal_decision:
-Return one overall recommendation and per-source-unit classification using only:
-- FREE_ROUTE_AVAILABLE
-- PAID_OR_USER_AUTH_REQUIRED
-- NO_CREDIBLE_ROUTE
-
-A mixed overall result is allowed in the narrative, but the terminal recommendation must identify the actionable next path without hiding unit-level differences.
+boundaries:
+- No new source acquisition campaign.
+- No paid source action of any kind.
+- No D31/D36 formula selection or parameter tuning in this task.
+- No Profit/Exit optimization, G/F1 tuning, Rapid20 research, allocation/NAV/PnL, Job2+, or 2026 access.
+- No weakening of PIT/source/CA formal requirements.
+- No broad repo rescan or unrelated cleanup.
 
 acceptance:
-- Every credible route for both source units is decision-ready rather than merely named.
-- Free routes are called FREE_ROUTE_AVAILABLE only when there is concrete evidence they can satisfy the full frozen contract or a bounded proof path exists without user authorization.
-- Paid/user routes state the exact authorization, cost/quote requirement, provider/product, and expected missing proof before purchase.
-- NO_CREDIBLE_ROUTE is used only after bounded evidence shows no route meeting the frozen contract under current policy.
-- No dataset/model/formula/source is canonically promoted in this feasibility task.
-- JOB64R exact blocker counts and CA fail-closed behavior remain unchanged.
-- D31/D36 remains deferred until source foundations are actually closed.
-- CURRENT_STATUS is updated concisely with the route decision and exact next user/action gate.
-- Relevant data checks and workspace hygiene pass or exact blockers are recorded.
+- Formal Monster50 dependency gates remain unchanged and still block formal freeze/release.
+- A single explicit canonical research-boundary authority defines the free-only proxy/censored lane and its forbidden claims.
+- The 111 CA source-missing events, 70 strict trade paths, and 250 strict label paths remain fail-closed/excluded; no entitlement is inferred.
+- Research-only market/0050 proxy use is explicitly labeled and cannot be mistaken for PIT_CERTIFIED evidence.
+- Paid routes are recorded as closed by user policy without deleting their historical evidence.
+- CURRENT_STATUS is concise/replace-not-append and identifies the next gate as transparent, outcome-independent D31/D36 research protocol under the new boundary.
+- Relevant focused checks/workspace hygiene pass or exact blockers are recorded.
+- Terminal recommendation is exactly one of:
+  MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY_READY
+  MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY_BLOCKED
 
 outputs:
-- RESULTS/JOB65R_MONSTER50_SOURCE_ROUTE_DECISION_GATE_20260914.md
-- Optional compact route matrix JSON/CSV if it improves decision clarity.
-- CENTRAL/CURRENT_STATUS.md concise terminal sync only.
+- MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md (preferred unless an existing exact owner is better)
+- RESULTS/JOB66R_MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY_20260914.md
+- CENTRAL/CURRENT_STATUS.md concise terminal sync
+- Update other canonical files only if strictly required to prevent authority conflict; do not weaken formal dependency gates.
 
-completion: JOB65R_MONSTER50_SOURCE_ROUTE_DECISION_GATE_COMPLETE | JOB65R_MONSTER50_SOURCE_ROUTE_DECISION_GATE_BLOCKED | JOB65R_MONSTER50_SOURCE_ROUTE_DECISION_GATE_FAILED
+completion: JOB66R_MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY_COMPLETE | JOB66R_MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY_BLOCKED | JOB66R_MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY_FAILED
