@@ -133,3 +133,7 @@ Preserve current Run One behaviors as incumbents/evidence: Monster50 D42/D43, Mo
 Profit research may compare fast-turnover/compound, max-profit, and balanced styles where useful. Do not require exactly three candidates when fewer genuine alternatives exist.
 
 Exit research should distinguish bad-stock early failure, main-move end, post-profit continuation/hold, capital release, overlay exit, and market-driven risk exit.
+
+## Project-wide Data Trust Gate
+
+All current model modules defer their shared forward-PIT and historical-reconstruction vocabulary to `DATA/PROJECT_DATA_TRUST_POLICY.md`. A module's existing formal-source requirement is never weakened by this shared gate.

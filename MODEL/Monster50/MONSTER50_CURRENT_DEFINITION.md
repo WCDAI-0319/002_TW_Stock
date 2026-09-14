@@ -21,3 +21,5 @@ D21b provides next-open future-high research labels. D23 selects pools with futu
 ## Source/PIT State
 
 Read-only 2017-2025 OHLCV, official corporate-action events, and the user-approved dated-industry reconstruction now support a quarantined research proxy replay. The reconstruction covers the protected ordinary-equity presence universe without static backfill. It remains a versioned reconstruction input rather than `PIT_CERTIFIED`; raw market/0050 provenance and adjusted-price convention are also not certified. `CODE/monster50/run_research_proxy.py` therefore produces research evidence only, never a formal Monster50 validation or freeze.
+
+Project-wide forward-PIT status is governed by `DATA/PROJECT_DATA_TRUST_POLICY.md`; the existing Monster50 `PIT_CERTIFIED` formal-source gate remains controlling where stricter.

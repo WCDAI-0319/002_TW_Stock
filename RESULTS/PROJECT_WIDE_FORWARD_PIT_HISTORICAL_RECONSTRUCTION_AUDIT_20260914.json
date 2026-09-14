@@ -1,0 +1,50 @@
+{
+  "audit_checks": {
+    "agent_or_workspace_policy_violations": 0,
+    "duplication_or_overlap": 0,
+    "legacy_or_stale_artifacts": 0,
+    "logic_violations": 0,
+    "readme_violations": 0,
+    "repository_ownership": "PASS",
+    "semantic_conflicts": 0,
+    "unresolved_audit_issues": 0,
+    "wrong_location_or_missing_registration": 0
+  },
+  "audit_id": "JOB68R-PROJECT-WIDE-FORWARD-PIT-HISTORICAL-RECONSTRUCTION-AUDIT-20260914",
+  "blocker": "No frequency-appropriate repeated immutable prospective capture evidence is retained for any current free source.",
+  "counts": {
+    "blocked": 86,
+    "forward_only_shadow": 0,
+    "forward_pit_certifiable": 0,
+    "forward_pit_pending_evidence": 86,
+    "g69_dependencies": 69,
+    "historical_reconstruction_eligible": 0,
+    "total_dependencies": 86
+  },
+  "forward_status_counts": {
+    "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE": 86
+  },
+  "historical_status_counts": {
+    "HISTORICAL_FAIL": 86
+  },
+  "module_counts": {
+    "Crash": 2,
+    "Evaluation": 1,
+    "Execution": 2,
+    "Monster50": 5,
+    "Rapid20": 5,
+    "Recovery": 1,
+    "TW_G": 70
+  },
+  "next_gate": "Capture, hash, and retain repeated free-source observations with source publication/available-at semantics; re-audit each dependency before any historical relaxation.",
+  "operational_state_counts": {
+    "BLOCKED": 86
+  },
+  "policy_invariants": {
+    "2026_strategy_outcomes_used": false,
+    "free_only": true,
+    "historical_reconstruction_is_never_pit_certified": true,
+    "historical_relaxation_requires_forward_certification": true
+  },
+  "recommendation": "PROJECT_WIDE_DATA_TRUST_GATE_PENDING_EVIDENCE"
+}

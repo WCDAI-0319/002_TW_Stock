@@ -23,3 +23,5 @@ The provisional research Profit/Exit candidate is D46 Max `D46-MAX-T40-20BD`: it
 Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prior-year thresholds. Run Two has a read-only OHLCV research proxy plus 2017-2025 official TWSE corporate-action events, quarantined for 60 trading sessions. The capacity-constrained prior-year proxy materially favors D46 Max over Fast and Balanced, but remains `PIT_PROXY_RESEARCH_ONLY`; formal PIT certification remains unavailable.
 
 `JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25` added tested fail-closed official-source primitives, but ended `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`: complete 2017-2025 official TWSE/TPEx raw caches, independent lifecycle/transfer evidence, full discontinuity-event ledgers, and a materialized official 0050 continuity history were not present. The source status must not be promoted until the blocker package is closed.
+
+`DATA/PROJECT_DATA_TRUST_POLICY.md` supplies the shared forward-PIT classification; it does not relax Rapid20's separately blocked formal source certification.

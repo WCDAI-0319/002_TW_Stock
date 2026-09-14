@@ -314,3 +314,5 @@ Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`.
 The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Twenty-nine sensors are PIT-certified materialized; 28 further concepts retain pending ORIGINAL contracts and 12 retain explicitly named pending `REPLACEMENT_V1` contracts. The checkpoint is non-canonical while those 40 exact-source panels remain unavailable; the certification matrix has 69 concepts and zero permanent conceptual blanks.
 
 The rebuilt ledger is deterministic: Green 683, Yellow 850, Orange 408, Red 1, and 252 warm-up/date-level `NA`. The Red date is `2024-07-19`, with P1xP3 coupling true; it is a mechanical route inspection result, not a tuning target. Unmaterialized contracts remain date-level `NA` and contribute no coverage until their exact PIT panels are independently certified.
+
+`DATA/PROJECT_DATA_TRUST_POLICY.md` governs shared forward-PIT classification. This foundation remains non-canonical until its own exact-source and semantic requirements are closed.

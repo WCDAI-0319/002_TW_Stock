@@ -68,3 +68,5 @@ The result must carry the proxy and censor caveats on every summary and must not
 ## Next Gate
 
 The next research step is a separately authorized transparent, outcome-independent D31/D36 protocol-research task operating within this boundary. It does not replace the independently blocked formal source foundations. Those foundations reopen only through the dependency manifest's existing PIT-certified source requirements and the existing corporate-action convention.
+
+The shared project-wide evidence vocabulary and prospective-capture requirement are defined in `DATA/PROJECT_DATA_TRUST_POLICY.md`; this free-only boundary and every stricter Monster50 requirement remain in force.

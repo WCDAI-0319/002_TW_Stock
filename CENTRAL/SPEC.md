@@ -100,3 +100,7 @@ Use a progressive validation funnel:
 - Stage C: walk-forward, leave-one-out, rolling train/validation, neighboring-parameter robustness, regime robustness, broader interaction robustness where relevant
 
 Do not optimize one year in isolation, add year-specific exceptions, use narrow exact-point optima without stability, force one year to beat `0050` through post-hoc tuning, continue unlimited fitting after repeatedly inspecting the same full period, or let tiny trade count masquerade as quality.
+
+## Project-wide Data Trust Gate
+
+`DATA/PROJECT_DATA_TRUST_POLICY.md` owns project-wide forward-PIT and historical-reconstruction classification. Module contracts retain their stricter formal gates.

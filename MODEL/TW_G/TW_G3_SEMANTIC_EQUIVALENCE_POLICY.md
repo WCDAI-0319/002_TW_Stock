@@ -40,3 +40,5 @@ No substitute may alter the underlying construct, risk direction, slot identity,
 `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md` remains controlling for Tier A/B/C/D source quality, upstream independence, provenance, historical availability, versioning, revisions, and canonical promotion. This policy adds the semantic gate; it does not relax any source/PIT requirement.
 
 Every promotion must record its classification, semantic mapping, source tier, URLs/references, acquisition time, raw hash, valid interval, available-at/vintage rule, revision treatment, source/universe mapping, deterministic normalization result, and replay evidence. Near proxies remain sidecars and must not change canonical coverage.
+
+`DATA/PROJECT_DATA_TRUST_POLICY.md` adds a project-wide forward-PIT classification only; this semantic continuity policy remains an independent, non-relaxed promotion gate.

@@ -26,3 +26,5 @@ Every candidate is exactly one of `CERTIFIED`, `PROVISIONAL_RESEARCH_ONLY`, or `
 5. No source, formula, or transform may be selected with 2026 outcomes, PnL, or downstream performance evidence.
 
 The frozen detailed PIT requirements remain in `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`.
+
+`DATA/PROJECT_DATA_TRUST_POLICY.md` supplies the project-wide forward-PIT vocabulary and capture evidence gate. This acceptance policy remains controlling for TW-G source promotion when it is stricter.

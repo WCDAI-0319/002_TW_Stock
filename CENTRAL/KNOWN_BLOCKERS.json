@@ -1,1 +1,18 @@
-{"blockers":[{"task_id":"JOB1-TWG-40-SENSOR-RECOVERY-CLOSURE-20260911-37","status":"HOLD","policy":"FREE_ONLY","reason":"Commercial/structured replacement contracts require free-source reachability review before re-arm.","resume_requirement":"Resolve this row after documented FREE_ONLY source review."}]}
+{
+  "blockers": [
+    {
+      "task_id": "JOB68R-PROJECT-WIDE-FORWARD-PIT-HISTORICAL-RECONSTRUCTION-AUDIT-20260914",
+      "status": "PENDING_EVIDENCE",
+      "policy": "FREE_ONLY",
+      "reason": "No frequency-appropriate repeated immutable prospective capture evidence is retained for any current free source.",
+      "resume_requirement": "Capture, hash, and retain repeated free-source observations with source publication and available-at semantics; then re-audit each dependency."
+    },
+    {
+      "task_id": "JOB1-TWG-40-SENSOR-RECOVERY-CLOSURE-20260911-37",
+      "status": "HOLD_SUPERSEDED_BY_PROJECT_GATE",
+      "policy": "FREE_ONLY",
+      "reason": "The prior TW-G free-source reachability hold is now governed by the project-wide prospective-evidence gate.",
+      "resume_requirement": "Meet the JOB68R prospective capture gate while satisfying TW-G exact-source and semantic acceptance requirements."
+    }
+  ]
+}
