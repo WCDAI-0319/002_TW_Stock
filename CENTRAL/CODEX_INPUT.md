@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB73R-MONSTER50-OUTCOME-INDEPENDENT-CHALLENGER-ROUND-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
@@ -34,7 +34,7 @@ shared_input_contract:
 - Reuse exactly the decision-time feature set already admitted by MODEL/Monster50/MONSTER50_D31_D36_RESEARCH_PROTOCOL.md: date, code, industry_rs20, stock_vs_ind20, vol20, ret60, vol5_20, ret20, decision_time_only.
 - Reject any future-return, future-high, hit label, MFE, MAE, PnL, NAV, accepted legacy trade, D20 outcome-selected evidence, CA censor field, 2026 outcome, or any other unlisted input before candidate generation.
 - Use the preserved dated industry reconstruction; no static taxonomy backfill.
-- Underlying market source remains `PIT_PROXY_RESEARCH_ONLY`; every challenger result must visibly remain `RESEARCH_ONLY — PIT_PROXY_RESEARCH_ONLY — CA_CENSORED — OUTCOME_INDEPENDENT_CANDIDATE_STREAM`.
+- Underlying market source remains `PIT_PROXY_RESEARCH_ONLY`; every challenger result must visibly remain `RESEARCH_ONLY ??PIT_PROXY_RESEARCH_ONLY ??CA_CENSORED ??OUTCOME_INDEPENDENT_CANDIDATE_STREAM`.
 - Apply the existing 252 prior-row / 252 prior-session warm-up before any expanding-history percentile or median is available.
 - All expanding-history percentile/median transforms for a signal date must use rows strictly before that date. Same-date values never enter their own historical reference distribution.
 - Candidate generation must be completed and protocol/configuration SHA durably written before any label or CA-censor diagnostic join.
