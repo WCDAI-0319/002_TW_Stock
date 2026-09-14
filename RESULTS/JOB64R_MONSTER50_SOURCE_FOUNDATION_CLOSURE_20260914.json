@@ -1,0 +1,72 @@
+{
+  "task_id": "JOB64R-MONSTER50-SOURCE-FOUNDATION-CLOSURE-20260914",
+  "terminal_status": "BLOCKED",
+  "recommendation": "MONSTER50_SOURCE_FOUNDATIONS_BLOCKED_BY_EXACT_EXTERNAL_GAP",
+  "period": "2017-01-01..2025-12-31",
+  "market_0050": {
+    "status": "BLOCKED_EXTERNAL_SOURCE_GAP",
+    "required": "versioned listed OHLCV plus 0050 close with decision-time availability, revision/vintage controls, provenance, deterministic normalization, and corporate-action reconciliation",
+    "retained_official_evidence": [
+      {
+        "id": "M50-MARKET-TWSE-20170103",
+        "period": "2017-01-03",
+        "pit_status": "PIT_AMBER",
+        "blocker": "single listed-market day; historical retrieval does not prove original availability or reconciled price convention"
+      },
+      {
+        "id": "M50-0050-TWSE-202501",
+        "period": "2025-01-01..2025-01-31",
+        "pit_status": "PIT_AMBER",
+        "source_sha256": "f1ab65d11e093f4c51fad8fdadfdf702f1dd9a4f9654d2a4602b72aa99f735fc",
+        "available_at_rule": "unverified_historical_endpoint_retrieval",
+        "blocker": "15 trading rows only; no full-period decision-time/vintage certification"
+      }
+    ],
+    "exact_reopen_condition": "A lawful accessible source package covering every required 2017-2025 decision date and current Monster50 market universe, with source/version hashes, available_at/vintage evidence, 0050 coverage, and an accepted corporate-action treatment."
+  },
+  "corporate_action": {
+    "status": "BLOCKED_EXTERNAL_SOURCE_GAP",
+    "source_route": "TWSE TWT49U ex-right/ex-dividend calculation result table",
+    "affected_events": 111,
+    "classification": "CA_SOURCE_MISSING_FAIL_CLOSED",
+    "required_missing_fields": [
+      "cash_dividend_per_share",
+      "free_share_ratio",
+      "cash_subscription_ratio",
+      "subscription_price"
+    ],
+    "events_by_year": {
+      "2018": 13,
+      "2019": 13,
+      "2020": 12,
+      "2021": 15,
+      "2022": 10,
+      "2023": 14,
+      "2024": 17,
+      "2025": 17
+    },
+    "exact_event_authority": {
+      "path": "DATA/derived/monster50_job1/ca_accounting_closure_20260910/event_terms_affected_paths_2017_2025.csv",
+      "sha256": "39f022bd800f79f7bac49d8854f82f7e3f9b1695094321520429d663dcddfecf",
+      "row_count": 111,
+      "meaning": "One code/date/market/source record per residual event; every record has explicit source-missing classification and no inferred term."
+    },
+    "replay": {
+      "strict_entitlement_rule": "entry_date < event_date <= exit_date",
+      "strict_trade_crossing_paths_fail_closed": 70,
+      "strict_label_crossing_paths_fail_closed": 250,
+      "formal_ca_safe_coverage": "not achieved"
+    },
+    "exact_reopen_condition": "Authoritative historical event records containing all required entitlement terms for each enumerated event, with route, raw-payload hash, retrieved_at, normalization version, formula reconciliation, and fail-closed treatment of complex or conflicting events."
+  },
+  "unchanged_formula_gate": {
+    "status": "BLOCKED_EXACT_FORMULA_OWNERSHIP",
+    "meaning": "D31/D36 formula selection was not designed, chosen, optimized, or implemented by JOB64R."
+  },
+  "boundaries_verified": {
+    "no_2026_access": true,
+    "no_alpha_or_g_tuning": true,
+    "no_job2_or_portfolio_work": true,
+    "no_paid_purchase_or_user_outreach": true
+  }
+}
