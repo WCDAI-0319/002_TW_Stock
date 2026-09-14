@@ -74,6 +74,8 @@ def render_markdown(report: dict[str, object]) -> str:
     return "\n".join([
         "# Project-wide Forward PIT & Historical Reconstruction Audit",
         "",
+        f"Audit ID: `{report['audit_id']}`",
+        "",
         "Status: COMPLETE",
         "",
         f"Recommendation: `{report['recommendation']}`",
