@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB61R-MONSTER50-SOURCE-GENERATOR-GATE-20260914
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
