@@ -1,5 +1,9 @@
 # JOB79R — Job1 Two-Lane Profit/Hold/Exit and Independent Trade Ledger
 
+dispatch_task_id: `JOB79R-JOB1-TWO-LANE-PROFIT-HOLD-EXIT-AND-INDEPENDENT-TRADE-LEDGER-20260915`
+input_blob: `c12ba647d18614d2812b897914cad569b10fe2eb`
+terminal_status: `COMPLETE`
+
 ## Scope and guardrails
 
 - Frozen Select/Entry inputs only: M50 `B_PARENT_REFERENCE` Radar and `B_SOFT_W0.5_S3.50` Core; Rapid `D93_8_PARENT_UNCAPPED` Radar, `REFINE_S_R0.450_V2.500_D36_ON` Core, and `REFINE_W_V2.100_R0.750_D36_ON` High-Precision.
