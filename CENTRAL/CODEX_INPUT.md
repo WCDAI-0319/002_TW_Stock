@@ -1,113 +1,159 @@
-status: COMPLETE
-task_id: JOB73R-R1-MONSTER50-CHALLENGER-RUNTIME-RECOVERY-20260915
+status: READY
+task_id: JOB74R-M50-SAME-LINEAGE-SYNTHESIS-AND-SELECTOR-BENCHMARK-20260915
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c35d5eb3b4951eec86f10c7385f8b5e2d5216ca9
-dispatch_parent_commit: 3122ab101bac47dd1aad6fecb9a155c10494c8b8
+dispatch_base_commit: 006fe0d533f1b51fc397da3b6a6beb867a631f53
+dispatch_parent_commit: 59bd6ca7836ed2e148c76b5b32798a649c6611c9
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB73R-R1
+terminal_status_sync_token: JOB74R
 
-use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md
+use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md
 
 authority:
 - README.md
 - AGENTS.md
 - CENTRAL/CURRENT_STATUS.md
 - CENTRAL/WORKSPACE_POLICY.md
-- DATA/DATA_CATALOG.md
-- MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json
-- MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md
+- MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml
+- MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md
+- MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md
 - MODEL/Monster50/MONSTER50_D31_D36_RESEARCH_PROTOCOL.md
-- RESULTS/JOB73R_MONSTER50_OUTCOME_INDEPENDENT_CHALLENGER_ROUND_20260914.md
-- DATA/derived/monster50_job1/job73r_m50_a_20260914/protocol_manifest.json
+- MODEL/Monster50/MONSTER50_RESEARCH_LABEL_CONTRACT.md
+- MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md
+- DATA/derived/monster50_job1/m50_vs_a_b_c_comparison_20260915.csv
 - DATA/derived/monster50_job1/job73r_m50_b_20260914/protocol_manifest.json
-- DATA/derived/monster50_job1/job73r_m50_c_20260914/protocol_manifest.json
+- DATA/derived/monster50_job1/job73r_m50_b_20260914/diagnostics.json
+- RESULTS/JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_AND_RESUME_20260915.md
 
-target:
-Recover the local Python execution environment that blocked JOB73R, then resume the same frozen Monster50 challenger round from the three already-frozen M50-A/B/C protocol manifests. Runtime recovery is a prerequisite only; it must not change any frozen formula, threshold, feature direction, warm-up, ranking, tie-break, candidate cap, PIT/source boundary, or research semantics. After runtime verification, materialize all three challenger candidate streams before opening any CA-censor or label diagnostic, then perform exactly one descriptive post-freeze comparison against M50 under the existing research-only boundary.
+research_intent:
+Use the full 2017-2025 development period to discover, fit, compare, and refine stock-selection rules. Historical outcome labels MAY be used for research, feature/rule discovery, pool selection, threshold tuning, multiplier design, and fine-tuning inside 2017-2025. Do not impose a new internal walk-forward/OOS requirement as a gate. The project's single sealed forward validation remains 2026, and no 2026 strategy outcome may be read in this job.
 
-lineage_and_freeze:
-- This is a re-arm of the blocked JOB73R lineage, not a new research hypothesis round.
-- Preserve the prior BLOCKED result unchanged as historical evidence; do not rewrite RESULTS/JOB73R_MONSTER50_OUTCOME_INDEPENDENT_CHALLENGER_ROUND_20260914.md.
-- Before any candidate materialization, verify the three frozen configuration SHA-256 values exactly:
-  - M50-A: 1c58851aad7cc1596e02e1b7e0390dde294cbf22eca2ab925fb9c91e4cc7959c
-  - M50-B: 56bad2aec2b24146f32f26941e602f6710b6f4f264baac9045ef954fd957df69
-  - M50-C: fc408ac11c5167fe130839593cc704fef8aaaf0ccbb876778f2670ab03cde1b5
-- Any SHA mismatch, manifest mutation, or ambiguity is fail-closed BLOCKED. Do not regenerate or alter a protocol to make it executable.
+The central question is NOT to force every selector into one model. Only same-logic lineages may be synthesized. Specifically:
+1. Research whether the original/legacy Monster50 industry-multiplier idea and M50-B confirmation logic are expressions of the same underlying industry x stock-strength concept, and whether a bounded synthesis can improve both precision and Monster-event coverage.
+2. Keep the archived/fine-tuned Monster50 D23/D30/D31/D36 lineage independent. Reproduce/benchmark it as its own selector where exact evidence permits. Outcome-based tuning in 2017-2025 is allowed; do not disqualify it merely because D23/D30/D36 used future research labels during development.
+3. Keep Rapid20 independent. Benchmark its stock-selection behavior and cross-label overlap only; do not merge Rapid20 into Monster50 unless a future separately authorized decision says so.
+4. Do not assume or require any daily Top-K candidate cap. Primary research must first measure the uncapped eligible candidate pool. Capacity/ranking/Top-K views may be reported only as optional diagnostics, not as the model definition or a required optimization target.
 
-runtime_root_cause_and_recovery:
-- Treat the JOB73R terminal evidence as the initial root-cause hypothesis: the configured Python installation lacks a complete standard library (`Lib/__future__.py` missing; `encodings` cannot initialize without PYTHONHOME; with PYTHONHOME, pandas is reachable but `__future__` import fails).
-- First reproduce and inventory read-only using PowerShell: resolve all Python candidates via `Get-Command python* -All`, `where.exe python`, `where.exe python3`, `where.exe py`, and common user-local Python install roots. Record executable paths and versions without changing PATH.
-- For each candidate interpreter, run a minimal smoke test that imports `encodings`, `__future__`, `sys`, then separately `numpy`, `pandas`, and `pytest`. A working interpreter must have a complete stdlib; missing third-party packages alone do not make the interpreter invalid.
-- If an already-installed complete interpreter exists, prefer it and do not install another Python.
-- If no complete interpreter exists, check for official Windows Package Manager (`winget`). If available, install official `Python.Python.3.12` side-by-side in user scope only. Do not uninstall, repair in place, overwrite, or mutate the broken interpreter. Do not require admin elevation. Do not use Microsoft Store aliases as the selected runtime.
-- If winget is unavailable or official user-scope installation fails, stop BLOCKED with the exact command/output and required user action. Do not download arbitrary executables, use unofficial mirrors, alter execution policy, or weaken machine security settings.
-- After obtaining a complete base interpreter, create an isolated virtual environment only under ignored runtime space: `tools/.runtime/python312/job73r-r1-venv` (or a semantically equivalent ignored path under `tools/.runtime/`). Do not create `.venv` at repo root and do not modify `.gitignore`.
-- Determine prior pandas/numpy/pytest versions from surviving package metadata on disk when available. If exact versions are recoverable and compatible with the complete base interpreter, install those exact versions in the runtime venv. If they are not recoverable/compatible, install the minimal required packages `numpy`, `pandas`, and `pytest` into the isolated venv and record the resolved exact versions in the terminal result. Do not add or modify canonical dependency files solely for this recovery.
-- Do not modify system-wide PATH. All subsequent JOB73R commands must invoke the selected venv interpreter by exact path or task-local environment activation.
+phase_0_targeted_lineage_recovery:
+- Incremental/targeted read only; no broad Run One rescan.
+- Recover the exact or best-supported structural meaning of the original Monster50 D20/legacy industry-multiplier lineage from canonical handoff plus narrowly targeted historical evidence for identifiers such as D20, Type1, industry multiplier, candidate_fundamental_raw_score, and legacy_fundamental_signal.
+- Distinguish exact recovered parameters from conceptual lineage. If exact legacy multiplier values or fundamental inputs are incomplete, do not invent them and do not block the whole job; preserve the missing pieces explicitly and continue with same-concept research using only supported 2017-2025 fields.
+- Recover/confirm the archived fine-tuned M50 selector evidence only from exact D23/D30/D31/D36 pointers or preserved artifacts. Do not infer missing pool membership or thresholds from downstream performance.
+- Confirm canonical Rapid20 identity. If no distinct canonical `Rapid24` model exists, treat the user's reference as Rapid20 and do not manufacture a Rapid24 lineage.
 
-runtime_acceptance_gate:
-Before any challenger candidate materialization or outcome/CA access, all of the following must pass with the selected venv interpreter:
-- `import encodings, __future__, sys`
-- `import numpy, pandas`
-- `import pytest`
-- report exact `sys.executable`, Python version, numpy version, pandas version, pytest version
-- run the smallest relevant existing Monster50 protocol tests that do not inspect future labels/outcomes
-- `git status --short` remains free of unintended tracked/untracked runtime artifacts; ignored `tools/.runtime/` content is allowed
-If this gate fails, terminal BLOCKED. Do not proceed to research execution.
+phase_1_measurement_contract:
+Use Monster50's existing research label semantics unchanged for Monster50-family evaluation:
+- signal date d
+- entry = next tradable open
+- positive = future high within the next 20 trading sessions reaches at least +50% from entry
+- CA handling remains the existing research-only fail-closed censor convention
 
-research_resume:
-- Reuse the exact existing M50 baseline and exact frozen M50-A/B/C manifests. Do not rename M50 to V1.
-- Materialize M50-A, M50-B, and M50-C candidate streams using only admitted decision-time fields and strictly-prior transforms as frozen.
-- All three candidate streams and their manifest/hash evidence must be durably materialized before any worker/coordinator reads or joins CA-censor state or research labels.
-- Candidate generation must reject 2026, future-return, future-high, hit label, MFE, MAE, PnL, NAV, accepted legacy trade, D20 outcome-selected evidence, CA-censor input, or any other unlisted field.
-- Preserve 252 prior-row/session warm-up, deterministic tie-breaks, and maximum 5 candidates/day exactly as frozen.
-- After all three streams are frozen/materialized, apply the existing evaluation-only CA fail-closed censor contract and exactly one descriptive label diagnostic per challenger.
-- Coordinator compares M50, M50-A, M50-B, M50-C on candidate density, yearly density/stability, CA censor count/rate, admissible label-path count, descriptive label hit rate and recall, concentration, pairwise overlap, and incremental candidates versus M50.
-- No post-outcome mutation, tuning, threshold sweep, weight search, formula combination, or repair based on observed hit rate is allowed.
+Report at minimum, for every Monster50-family selector/variant:
+- uncapped eligible candidate count and candidate-day distribution
+- CA-admissible candidate count
+- positive candidate count
+- candidate precision / hit rate = positive admissible candidates / admissible candidates
+- existing date-code recall = positive candidates / all positive date-code labels
+- unique positive codes covered
+- candidate concentration by code/year/industry
+- lead-time distribution to first +50% hit when hit occurs
+- overlap and incremental positives versus M50-B and versus archived fine-tuned M50 when replayable
 
-execution_model:
-- Runtime recovery is single-owner/sequential. Do not launch challenger workers before the runtime acceptance gate passes.
-- After runtime acceptance, reuse prior JOB73R worker/agent handles when the runtime supports resumption and their scopes remain trustworthy; otherwise use up to 3 non-overlapping workers, one each for M50-A/B/C, plus one coordinator.
-- Workers write only their own challenger directories. Coordinator owns cross-comparison and terminal integration.
-- If subagents are unavailable, execute the exact same scopes sequentially without changing contracts.
+Because raw positive date-code labels massively duplicate the same rally, add non-canonical event/episode diagnostics to avoid misleading recall:
+- preserve the existing date-code label metric unchanged
+- additionally cluster same-code positive label runs into deterministic Monster episodes using at least one clearly documented contiguous-run rule, plus a reasonable merge-gap sensitivity view
+- report episode count, episodes hit, episode recall, and median/quantile lead time
+- label these episode metrics as diagnostics, not as a new canonical Monster50 definition
+
+phase_2_same_lineage_synthesis:
+- M50-B is the current strongest same-lineage research signal from JOB73R-R1 and must remain an explicit benchmark.
+- The synthesis scope is limited to the original/legacy Monster50 industry-multiplier concept plus M50-B's industry/stock-strength and momentum/volume confirmation concept.
+- Do NOT force archived fine-tuned M50 or Rapid20 into the synthesized formula.
+- Start from the uncapped M50-B eligibility logic before any optional rank/cap layer. Do not preserve the prior <=5/day cap as a primary research constraint; that cap was a JOB73R frozen experiment, not a user requirement for this round.
+- Explore a bounded, interpretable family rather than an unbounded brute-force search. Permitted structural families include:
+  a) industry-strength multiplier applied to a stock/confirmation score;
+  b) multiplier used as a soft rank/weight rather than a hard gate;
+  c) B-style confirmation used to modulate an original-multiplier-style candidate score;
+  d) if supported legacy fundamental signal is actually available at decision time in the preserved 2017-2025 research data, a clearly separated fundamental-score x industry-multiplier x confirmation family.
+- The research may use 2017-2025 outcomes to tune thresholds/weights and identify promising regions. Preserve every tested family/configuration and do not report only the best winner.
+- Avoid fake precision from tiny samples: every reported high-hit variant must include sample size, year distribution, distinct codes, distinct Monster episodes, and concentration diagnostics.
+- Optimize on a transparent multi-objective frontier: precision/hit-rate, episode recall/coverage, candidate volume, and concentration. Do not collapse the research to one scalar objective unless the formula is explicitly shown as a diagnostic only.
+- Prefer interpretable plateau regions over a single brittle numeric optimum; report sensitivity around any recommended configuration.
+
+phase_3_independent_selector_benchmarks:
+A. Archived/fine-tuned Monster50:
+- Treat D23/D30/D31/D36 as a legitimate 2017-2025 development/fine-tuned selector, not as invalid merely because outcomes were used in research.
+- Replay exact archived selector behavior if preserved inputs/pools/thresholds are sufficient; otherwise provide the best exact stored performance evidence and the precise unrecoverable gap.
+- Do not silently substitute the outcome-safe Run Two quantile rebuild for the archived fine-tuned selector when discussing its historical hit rate.
+- Report its 2017-2025 research precision, coverage/episode recall where reproducible, candidate density, and concentration under the same Monster50 label contract.
+
+B. Rapid20:
+- Keep native Rapid20 logic and objective independent.
+- Report its native 10-trading-session +30% research metrics from the current/preserved selector evidence where reproducible.
+- Additionally, as cross-diagnostic only, score the Rapid20 candidate stream against the Monster50 +50%/20-session research label and report date-code/episode overlap with the Monster50-family selectors.
+- Do not combine formulas, thresholds, Profit/Exit logic, or model identities with Monster50 in this job.
+
+comparison_and_decision_output:
+Produce one concise comparison that answers:
+1. How much of M50-B's 10.857% hit rate survives when the prior 5/day cap is removed and all eligible B candidates are evaluated?
+2. Can a same-lineage multiplier x B synthesis improve precision without collapsing Monster-episode coverage, or improve episode coverage without destroying precision?
+3. Does the archived/fine-tuned M50 still show meaningful 2017-2025 Alpha when measured under the exact same +50%/20-session label semantics, and how much of that result can be exactly reproduced?
+4. Are M50-B/hybrid and fine-tuned M50 capturing the same Monster episodes or materially different ones?
+5. Does Rapid20 select meaningfully overlapping stocks/events, or is it a genuinely distinct short-horizon Alpha source?
+6. Which selector(s) should remain alive as separate candidates for the next research stage? Do not merge unlike lineages merely to reduce model count.
+
+agent_and_execution_policy:
+- SINGLE existing/reused executor only for this whole job because the scopes share the same labels, candidate universe, and comparison state.
+- Do not create, spawn, or dispatch any new agent/subagent/worker.
+- Do not split original multiplier, M50-B, fine-tuned M50, or Rapid20 into separate agents.
+- Execute the phases sequentially in the same reused lineage/context. If context transfer is unavoidable, use compact baton/state handoff into an already-existing executor context; no new-agent creation is authorized.
 
 boundaries:
-- Research-only Monster50 D31/D36 Select/Entry work. Formal Monster50 source/release lane remains BLOCKED wherever PIT_CERTIFIED is required.
-- Do not mark `fresh_select_entry_generator` RESOLVED.
-- No source acquisition campaign, source substitution, paid data, account creation, quote request, or terms acceptance.
-- No Profit, Exit, Hold, D42/D43/D44, D69, D72, G/TW-G, F1, Rapid20, Crash, Recovery, allocation, sizing, execution, NAV, portfolio, or Job2+ work.
-- No 2026 strategy outcomes.
-- No D23 pool reuse, D30 outcome-selected threshold reuse, D36 recovered exclusion reuse, legacy accepted-trade selection, or downstream-performance-driven formula choice.
-- Runtime recovery must not modify governance, repository architecture, frozen protocol authority, or global machine security settings.
-- Do not uninstall or mutate the broken Python installation. Side-by-side user-scope install and ignored task-local runtime are the only authorized environment changes.
-- No cleanup/archive/governance refactor.
+- 2017-2025 outcomes are allowed for development research and fine-tuning in this job.
+- 2026 remains sealed. No 2026 prices/outcomes/strategy results may be used for model selection, tuning, comparison, or validation.
+- Do not promote any result to production or formal PIT-certified status.
+- Formal Monster50 and Rapid20 source/PIT blockers remain separate and unchanged.
+- No Job2 portfolio allocation/sizing, G/TW-G, Crash, Recovery, execution, NAV, or portfolio optimization.
+- No Profit/Exit/Hold optimization except reading existing Rapid20 native outcome evidence needed to identify selector lineage; this job is Select/Entry research.
+- No assumption that all selectors must be combined.
+- No mandatory Top-K/day cap.
+- Do not rename M50 baseline to V1 in user-facing outputs.
+- Do not reopen 2026.
+
+implementation_and_artifact_rules:
+- Reuse the recovered JOB73R-R1 Python runtime if intact; do not create another Python installation when the existing ignored runtime works.
+- Research-only code may be added under the existing Monster50/Rapid20 research modules where needed; avoid unrelated refactors.
+- Important intermediate research tables/configuration grids/frontiers must be persisted under DATA/derived/monster50_job1/job74r_* or an equivalently clear scoped directory, not left only in terminal/chat.
+- Every tuned configuration row must record enough fields to reproduce it.
+- Preserve CA-censored/fail-closed semantics and identify any unavailable labels as NA/excluded, never zero.
+- Run focused tests for label semantics, uncapped candidate generation, no-2026 barrier, deterministic episode construction, and comparison math.
+- Temporary Sweep before terminal completion; no uncontrolled scratch residue.
 
 outputs:
-- Existing frozen protocol manifests remain byte-for-byte unchanged.
-- Candidate/diagnostic artifacts completed inside the existing JOB73R M50-A/B/C derived directories or clearly linked continuation directories without rewriting frozen manifests.
-- One machine-readable M50_vs_A_B_C comparison matrix under DATA/derived/monster50_job1/.
-- RESULTS/JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_AND_RESUME_20260915.md as the single new primary terminal result for this re-arm; include runtime root-cause evidence, selected interpreter path/version, exact dependency versions, runtime smoke-test evidence, research results or exact blocker, and frozen-SHA verification.
+- One machine-readable same-lineage configuration/frontier table including M50-B uncapped and all bounded hybrid variants.
+- One machine-readable selector comparison table covering at least M50-B capped reference, M50-B uncapped, recommended same-lineage hybrid candidate(s), archived/fine-tuned M50 where reproducible, and Rapid20 as independent reference/cross-diagnostic.
+- One episode-level diagnostic table with explicit clustering rule/sensitivity metadata.
+- Targeted lineage-recovery note identifying what exact original multiplier/fine-tuned evidence was recovered versus unavailable.
+- RESULTS/JOB74R_M50_SAME_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_20260915.md as the primary terminal result.
 - CENTRAL/CURRENT_STATUS.md concise replace-not-append terminal sync.
-- Focused tests for challenger generation/freeze barriers using the recovered runtime, plus relevant ownership/workspace checks.
 
 acceptance:
-- The broken interpreter is not modified or uninstalled; no system-wide PATH/security changes are made.
-- A complete Python runtime is proven by fresh stdlib/import smoke tests before any research continuation.
-- Runtime artifacts are confined to ignored `tools/.runtime/` space and do not dirty tracked workspace state.
-- All three frozen protocol SHAs exactly match the pre-blocked values before execution and remain unchanged afterward.
-- M50 baseline semantics remain unchanged.
-- All three challenger candidate streams are materialized before any CA/label join.
-- All candidate generation remains outcome-independent, strictly-prior, deterministic, <=5/day, 2017-2025 only, and research-only/PIT-proxy/CA-censored.
-- Exactly one post-freeze descriptive comparison is produced; no same-task retuning occurs.
-- No formal PIT/source gate is relaxed, no fresh_select_entry_generator resolution is claimed, and no 2026 outcome is used.
-- Relevant focused tests and repository/data/ownership checks pass, or exact pre-existing/out-of-scope failures are reported without disguising them.
+- 2017-2025 is treated as the allowed development/fine-tuning set; no invented internal OOS gate blocks research.
+- 2026 remains untouched.
+- No new agents are created.
+- M50-B uncapped is evaluated before imposing any optional capacity view.
+- Same-lineage hybrid research is limited to original multiplier concept x M50-B; unlike lineages are not forcibly merged.
+- Archived/fine-tuned M50 is evaluated as an independent legitimate research selector, with exact reproducibility limits disclosed.
+- Rapid20 remains independent and is only cross-diagnosed against Monster50 labels/episodes.
+- Results distinguish candidate precision from date-code recall and episode recall.
+- High hit rate claims include sample size/concentration/episode coverage and are not allowed to hide trivial tiny-sample solutions.
+- All artifacts are reproducible and research-only; formal PIT/source status is unchanged.
 - Terminal recommendation is exactly one of:
-  MONSTER50_CHALLENGER_ROUND_RESEARCH_COMPLETE
-  MONSTER50_CHALLENGER_ROUND_RESEARCH_INCONCLUSIVE
-  MONSTER50_CHALLENGER_ROUND_BLOCKED
+  JOB74R_M50_LINEAGE_RESEARCH_COMPLETE
+  JOB74R_M50_LINEAGE_RESEARCH_INCONCLUSIVE
+  JOB74R_M50_LINEAGE_RESEARCH_BLOCKED
 
-completion: JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_COMPLETE | JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_BLOCKED | JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_FAILED
+completion: JOB74R_M50_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_COMPLETE | JOB74R_M50_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_BLOCKED | JOB74R_M50_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_FAILED
