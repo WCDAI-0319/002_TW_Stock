@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: JOB75R-M50-LEGACY-LEDGER-RECOVERY-AND-ARCHIVED-REPLAY-20260915
+status: READY
+task_id: JOB76R-M50-B-D20-INSPIRED-SAME-LINEAGE-REFINEMENT-20260915
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: d05750a3283d116c9028abbff813eee3f68dc6e8
+input_hash_or_blob: 542e560557dabb99f503319f3a819e1ce5d26bb4
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 03bf535569de6d3175efa4b28ce9be643644959f
-dispatch_parent_commit: ccb01e2d37783da0b2dc8579c18e8e33df4bc30b
+dispatch_base_commit: 79d21869cede557f22b95da355b515d62f197173
+dispatch_parent_commit: 4449cab1f0892a7ae5243caf794cc61ad3950ded
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
