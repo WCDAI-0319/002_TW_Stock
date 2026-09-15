@@ -1,19 +1,19 @@
 # Current Status
 
-mainline_status: `MONSTER50_CHALLENGER_ROUND_RESEARCH_INCONCLUSIVE`
+mainline_status: `JOB1_TWO_LANE_SELECT_ENTRY_RESEARCH_ACTIVE`
 governance_status: `GOV63R_GOVERNANCE_DRIFT_YIELD_GUARDS_COMPLETE`
-job_status: `JOB76R_M50_B_D20_INSPIRED_SAME_LINEAGE_REFINEMENT_COMPLETE`
+job_status: `JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_COMPLETE`
 
 ## Operative truth
 
-- JOB73R-R1 recovered a complete side-by-side Python runtime and materialized the three frozen outcome-independent challenger streams before one CA-censored descriptive diagnostic. M50-B is descriptive research evidence only; no formal PIT/source/release gate moved.
-- JOB76R evaluated a bounded D20-inspired rank multiplier as a reference-only prior under the frozen 2017-2025 M50 label. `B_SOFT_W0.5_S3.50` is the leading research candidate (4.4616% precision; 20.8700% gap-1 episode recall), exceeding the JOB74 P80 hybrid on both metrics without a daily cap. It is not a promoted model or recovered D20 rule.
-- Monster50's formal source/release lane remains blocked, and `fresh_select_entry_generator` remains unresolved. The 43 JOB70R source/semantic blockers remain unchanged; no source is certified or historically relaxed.
+- Monster50 lane: JOB76R keeps `B_SOFT_W0.5_S3.50` as its leading research candidate (4.4616% precision; 20.8700% gap-1 episode recall). It remains research-only; formal source/release is blocked and its 43 JOB70R source/semantic blockers remain unchanged.
+- Rapid20 lane: JOB77R preserves the uncapped D93-8 parent as coverage reference and retains `REFINE_S_R0.450_V2.500_D36_ON` as the selective-entry research candidate. Under the native next-open/+30% within 10-session label it has 20.1733% precision and 0.6616% gap-0 Rapid-episode recall, versus the archived D32/D36 clause replay's 19.7895% and 0.4433%.
+- The archived D32/D36 clause values are reproducible, but its original candidate stream/provenance is unavailable. Rapid20 remains `PIT_PROXY_RESEARCH_ONLY`; no 2026 outcome, production promotion, or formal source certification changed.
 
 ## Current evidence
 
-`DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/configuration_metrics.csv`, `multiobjective_frontier.csv`, and `RESULTS/JOB76R_M50_B_D20_INSPIRED_SAME_LINEAGE_REFINEMENT_20260915.md` own the JOB76R research evidence. The prior formal source/release blocker remains unchanged.
+`RESULTS/JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_20260915.md` and `DATA/derived/rapid20_job1/job77r_select_entry_20260915/selector_comparison.csv` own current Rapid20 Select/Entry research evidence.  JOB76R evidence remains at `DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/`.
 
 ## Next Gate
 
-`JOB76R` is terminally complete: `JOB76R_M50_B_D20_INSPIRED_SAME_LINEAGE_REFINEMENT_COMPLETE`. Any future Monster50 action requires a separately authorized research decision; the formal Monster50 source/release lane remains BLOCKED.
+`JOB77R` is terminally complete: `JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_COMPLETE`.  The Job1 lanes remain separate: any future Monster50 or Rapid20 action requires its own authorized research decision; both formal source/release lanes remain blocked.
