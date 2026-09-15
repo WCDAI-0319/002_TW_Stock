@@ -1,172 +1,132 @@
-status: COMPLETE
-task_id: JOB77R-RAPID20-INDEPENDENT-SELECT-ENTRY-RESEARCH-20260915
+status: READY
+task_id: JOB78R-JOB1-TIERED-SELECT-ENTRY-CONTRACT-AND-CROSS-LANE-DIAGNOSTIC-20260915
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 5d957d9e0115365344149dc5931d7867f08d164d
-dispatch_parent_commit: 148e9581405947af547d8b1c60ce43db78ea2fdc
+dispatch_base_commit: a2553a244d219428afaa8b31a2f13a6c1d9ae770
+dispatch_parent_commit: e20b1b8f70bf5d2cdc656bda4b2d60d44a83288e
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB77R
+terminal_status_sync_token: JOB78R
 
-use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md
+use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/performance/SKILL.md
 
 authority:
 - README.md
 - AGENTS.md
 - CENTRAL/CURRENT_STATUS.md
 - CENTRAL/WORKSPACE_POLICY.md
-- MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml
-- MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md
 - MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml
+- MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md
+- MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md
 - RESULTS/JOB76R_M50_B_D20_INSPIRED_SAME_LINEAGE_REFINEMENT_20260915.md
+- RESULTS/JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_20260915.md
 
-research_intent:
-Rapid20 remains an independent Job1 Select/Entry lineage. Do not merge it with Monster50. Monster50's current leading research candidate `B_SOFT_W0.5_S3.50` is frozen out of scope for this job and must not be modified.
+objective:
+Formalize and measure the Job1 Select/Entry architecture implied by current evidence: early validity filters remain hard, alpha discovery remains broad, each independent selector lineage retains explicit signal tiers, and any true narrowing is deferred until later pool/portfolio stages. Do not merge Monster50 and Rapid20 formulas and do not perform allocation/sizing.
 
-Use the full 2017-2025 development period to discover, fit, compare, and refine Rapid20 Select/Entry rules. Historical outcome labels MAY be used for research, clause discovery, threshold tuning, pool selection, and fine-tuning within 2017-2025. Do not impose an internal walk-forward/OOS gate. The project's single sealed forward validation remains 2026; no 2026 strategy outcome or price may be read.
+research_principle:
+Use the architecture `broad radar -> core/selective tier -> high-precision tier where evidence exists -> later stacking/narrowing`.
+- Missing an alpha candidate early is irreversible, so do not over-tighten upstream discovery merely to maximize precision.
+- Invalid/untradable/CA-broken/data-broken rows remain hard-filtered early.
+- Alpha tiers are preserved as separate semantic outputs, not forced into one winner.
+- Cross-lane resonance is diagnostic only in Job1; it must not become an implicit combined selector or capital-allocation rule.
+- 2017-2025 outcomes may be used for research diagnostics. 2026 remains sealed.
 
-native_objective:
-Rapid20's native evaluation label is the historical short-horizon event:
-- signal date d
-- hypothetical entry = next tradable open
-- positive = future high within the next 10 trading sessions reaches at least +30% from entry
-- this +30%/10-session outcome is research/evaluation only, not a live forced exit or Profit rule
-- preserve existing CA quarantine/fail-closed semantics
-- 2017-2025 only
+frozen_two_lane_state:
+MONSTER50:
+- Radar/Coverage reference: uncapped M50-B parent from JOB74R.
+- Core research candidate: `B_SOFT_W0.5_S3.50` from JOB76R.
+- High-Precision tier: DO NOT invent one. The old capped M50-B ~10.857% result is capacity/ranking diagnostic only and cannot become a semantic High-Precision tier merely because it has high precision. If no uncapped reproducible high-precision M50 rule already exists in JOB74/JOB76 evidence, record `NOT_ASSIGNED`.
 
-fixed_upstream_boundary:
-- Preserve the existing D93-8 scanner / prior-year-threshold lineage as the upstream Rapid20 candidate generator reference.
-- Do not reopen generator-family selection unless an exact execution blocker prevents evaluation.
-- D93-8 feature family remains: `ret60`, `ret10`, `vol20`, `vol5_20`, `rs20` with prior-year threshold semantics and training_end < signal_date.
-- Do not add Monster50 industry features, M50-B fields, G/TW-G, Profit/Exit, portfolio, NAV, or downstream performance fields to Rapid20 Select/Entry.
+RAPID20:
+- Radar/Coverage reference: `D93_8_PARENT_UNCAPPED`.
+- Core/selective research candidate: `REFINE_S_R0.450_V2.500_D36_ON`.
+- High-Precision research tier: explicitly retain `W_V2.100_R0.750_D36_ON` from JOB77R (29.3233% precision; 133 CA-admissible rows; lower episode coverage). Do not discard it because of lower coverage; its role is high conviction, not core replacement.
 
-phase_1_exact_reference_benchmarks:
-Benchmark Rapid20 Select/Entry as its own lineage under the native +30%/10-session label.
+phase_1_tier_contract:
+Create a machine-readable tier contract with, for every lane/tier:
+- exact selector id
+- lineage
+- role: RADAR | CORE | HIGH_PRECISION | DIAGNOSTIC_ONLY | NOT_ASSIGNED
+- native objective/label
+- allowed fields / upstream owner
+- candidate count and CA-admissible count
+- positive count / precision
+- date-code recall
+- episode recall with the lane's existing diagnostic definition
+- distinct positive codes / year support
+- known concentration caveats
+- whether tier is nested inside its parent reference
+- promotion status = RESEARCH_ONLY
+Do not retune formulas in this phase.
 
-A. ARCHIVED_D32_D36_FINE_TUNED_REFERENCE
-- Treat archived D32/D36 as a legitimate 2017-2025 development/fine-tuned research selector. Do not reject it merely because D32/D36 used future outcome labels during discovery.
-- Known archived D32 clauses from current authority include:
-  - `ret60 >= 0.542767555 AND vol5_20 >= 3.03436986`
-  - `vol5_20 <= 2.42846134 AND rs20 >= 0.59395282`
-- Recover/use only exact preserved D32/D36 evidence already reachable from the current authority or narrowly targeted exact pointers. Do not broad-rescan Run One.
-- If exact archived candidate stream or D36 exclusions are not fully reproducible, report the strongest exact stored performance evidence and the precise missing artifact. Do not reverse-engineer missing rules from outcomes.
+phase_2_incremental_value_within_lane:
+Measure, without changing any rules:
+- Radar -> Core retained candidates, discarded candidates, retained positives, discarded positives, precision gain, episode-recall loss/gain.
+- Rapid20 Core -> High-Precision: overlap, incremental positives unique to High-Precision, positives unique to Core, precision difference, episode-coverage difference, code/year concentration.
+- Monster50: if no valid High-Precision semantic tier exists, do not manufacture one; report only Radar -> Core and leave the high-precision slot open.
+Purpose: make clear what information each tier preserves for later stacking.
 
-B. CURRENT_OUTCOME_SAFE_REBUILD_REFERENCE
-- Evaluate the existing `R20-R2-D32STYLE-V1` / current prior-only reconstruction exactly as implemented.
-- Do not silently substitute it for archived D32/D36 when discussing historical fine-tuned performance.
+phase_3_cross_lane_resonance_diagnostic:
+Keep M50 and Rapid20 model identities separate. Using their already-materialized candidate streams only, measure descriptive co-signal structure for 2017-2025:
+- same date + same code overlap
+- same code within +/-1 market session
+- same code within +/-3 market sessions
+- pairings at minimum:
+  M50 Core x Rapid20 Radar
+  M50 Core x Rapid20 Core
+  M50 Core x Rapid20 High-Precision
+  M50 Radar x Rapid20 High-Precision
+- candidate counts, distinct codes, year distribution, concentration
+- descriptive native-outcome precision for co-signals under BOTH native labels separately: M50 +50%/20-session and Rapid20 +30%/10-session
+- compare co-signal native outcome rates to each contributing tier's standalone rate
+These are diagnostics of potential future stacking value only. Do not use them to create or tune a combined rule in JOB78R.
 
-C. D93_8_PARENT_REFERENCE
-- Where reproducible, measure the uncapped upstream D93-8 candidate stream before Select/Entry filtering, so Select/Entry precision-versus-coverage effects are visible.
-- No mandatory daily Top-K cap may define the model.
-
-measurement_contract:
-For every reproducible Rapid20 selector/reference report at minimum:
-- eligible candidate count and candidate-day distribution
-- CA-admissible candidate count
-- positive count
-- hit rate / precision = positives / CA-admissible candidates
-- date-code recall = selected positive date-code labels / all CA-admissible +30%/10-session positive labels
-- unique positive codes
-- yearly density/stability
-- candidate and positive concentration by code/year where useful
-- lead-time distribution to first +30% hit
-- overlap and incremental positives among D93-8 parent, archived D32/D36 where reproducible, and outcome-safe rebuild
-
-rapid_episode_diagnostic:
-Raw positive date-code labels may duplicate the same short rally. Add a deterministic Rapid episode diagnostic without changing the canonical +30%/10-session label:
-- cluster same-code positive signal dates into contiguous positive runs on the market-session calendar
-- report merge-gap sensitivity for at least 0 / 1 / 3 sessions
-- report global Rapid episode count, episodes hit, episode recall, duplicate-hit multiplier, and lead time
-- clearly label episode metrics as diagnostics, not as a new Rapid20 definition
-
-phase_2_bounded_internal_refinement:
-Only if Phase 1 shows a material precision/coverage gap worth improving, run one bounded Rapid20-only refinement round.
-
-Allowed feature set only:
-- ret60
-- ret10
-- ret20 if already present in the canonical Rapid20 implementation path
-- vol20
-- vol5_20
-- rs20
-- existing prior-year threshold/reference transforms derived from these fields
-
-Allowed research structures:
-- Strong/Weak technical clauses in the existing D32-style family
-- soft score/rank combinations using the same Rapid20 technical fields
-- bounded threshold/weight grids around interpretable regions
-- optional removal/relaxation of an existing hard clause only as an explicit named Rapid20 variant
-
-Forbidden:
-- Monster50 industry_rs20 / stock_vs_ind20 / D20 multiplier
-- fundamental or revenue fields not already owned by Rapid20 Select/Entry
-- Profit/Exit/Hold signals
-- D46 outcome as an Entry feature
-- G/TW-G, Crash, Recovery, allocation, sizing, execution, NAV
-- 2026 data
-- unbounded brute-force feature mining
-
-optimization_rules:
-- 2017-2025 native outcomes may be used to tune bounded Rapid20 Select/Entry configurations.
-- Preserve the full tested grid/configuration table; do not report only the winner.
-- Maintain a multi-objective frontier over at least precision, Rapid-episode recall, candidate volume, and concentration.
-- Avoid tiny-sample winners: any leading research candidate must show non-trivial sample size, multi-year support, distinct codes, and episode coverage.
-- Prefer stable plateau regions over isolated optima; include local sensitivity around a recommended configuration.
-- No mandatory Top-K/day cap. Optional capacity views are diagnostics only after uncapped evaluation.
-
-phase_3_independent_lineage_decision:
+phase_4_job1_select_entry_contract_decision:
 Answer directly:
-1. What is the best reproducible evidence for archived fine-tuned D32/D36 under the native +30%/10-session label?
-2. How does the current outcome-safe rebuild compare on precision, date-code recall, and Rapid-episode recall?
-3. Does a bounded Rapid20-only refinement materially improve the precision-versus-episode-coverage frontier?
-4. Which Rapid20 Select/Entry candidate(s) should remain alive for Job1?
-5. Is Rapid20 still meaningfully distinct from Monster50? Use only existing JOB74/JOB76 cross-label context descriptively; do not merge formulas or rerun M50 optimization.
+1. Does current evidence support `broad-first, tiered-select, later-tighten` as the Job1 Select/Entry architecture?
+2. Which tiers are formally retained in each lane?
+3. Does Rapid20 High-Precision add a distinct useful signal role despite low coverage?
+4. Is any Monster50 High-Precision semantic tier currently justified without relying on a Top-K cap?
+5. Do M50/Rapid20 co-signals show enough descriptive lift to preserve a future stacking hook, without merging models now?
+6. Is Select/Entry research sufficiently organized to proceed to the next Job1 component (Profit/Hold/Exit research) while preserving all current tiers?
 
-important_two_lane_state:
-At terminal completion, preserve both independent Job1 selection lanes explicitly:
-- Monster50 lane: current leading research candidate remains `B_SOFT_W0.5_S3.50` from JOB76R unless a future Monster50-specific job changes it.
-- Rapid20 lane: select/retain the best Rapid20 research candidate(s) from this job.
-Do not collapse these into one selector and do not declare one lane obsolete merely because the other has a higher metric under a different native objective.
+important_boundaries:
+- No new Select/Entry formula tuning in this job.
+- No mandatory Top-K/day cap.
+- No allocation, sizing, execution, portfolio, NAV, G/TW-G, Crash, Recovery, Job2+ work.
+- No Profit/Hold/Exit optimization yet; this job only prepares the Select/Entry contract and diagnostics.
+- No source/PIT certification relaxation.
+- No 2026 prices/outcomes.
+- No broad Run One rescan.
+- No merging M50 and Rapid20 into one formula/model identity.
 
 agent_policy:
-- Reuse/resume ONE existing Rapid20 research executor/context only.
+- Reuse/resume ONE existing suitable research/coordinator executor only.
 - Do not create, spawn, or dispatch any new agent/subagent/worker.
-- Do not reuse the Monster50 research executor as justification to merge lineages; executor reuse is operational only, model semantics remain separate.
-- If direct Rapid20 resume is unavailable, use compact baton/state handoff into an already-existing suitable executor context. New-agent creation is not authorized.
-
-boundaries:
-- 2017-2025 research/fine-tuning allowed.
-- 2026 remains sealed.
-- No Monster50 formula change or M50 refinement.
-- No Rapid20 Profit/Exit/Hold optimization; D46 may be read only as existing contextual evidence, never tuned here.
-- No formal PIT/source certification campaign or blocker relaxation.
-- No Job2+, G/TW-G, Crash, Recovery, portfolio/allocation/sizing/NAV work.
-- No broad Run One rescan.
-- Research-only; no production promotion.
+- Executor unification is operational only; Monster50 and Rapid20 semantic lineages remain separate.
+- If resume is unavailable, use compact baton/state handoff into an already-existing suitable executor context only.
 
 implementation_and_artifacts:
-- Reuse existing Rapid20 code/runtime and recovered JOB73R Python runtime where compatible; do not create another runtime if the existing one works.
-- Persist all important intermediate configuration grids, candidate streams, selector metrics, overlap tables, episode diagnostics, and sensitivity tables under `DATA/derived/rapid20_job1/job77r_select_entry_20260915/` or an equivalently clear scoped directory.
-- Every tuned configuration must be reproducible from saved parameters.
-- Preserve unavailable/unverified values as NA, never zero.
-- Focused tests for native +30%/10-session label semantics, no-2026 barrier, deterministic episode construction, uncapped evaluation, and comparison math.
+- Reuse JOB76R and JOB77R materialized candidate/evaluation artifacts; do not recompute upstream models unless needed for deterministic join keys.
+- Persist tier contract, within-lane incremental tables, cross-lane resonance tables, and concise decision evidence under `DATA/derived/job1_select_entry/job78r_tier_contract_20260915/` or equivalent clear scoped path.
+- Preserve exact selector ids and native label definitions.
 - Temporary Sweep before terminal completion.
+- Focused tests for tier-role assignment, no accidental Top-K promotion, exact join/window semantics, no-2026 barrier, and comparison math.
 
 outputs:
-- machine-readable Rapid20 selector comparison table
-- full bounded refinement configuration/results grid if Phase 2 runs
-- Rapid episode diagnostic/sensitivity table
-- overlap/incremental-positive table for reproducible Rapid20 references
-- concise two-lane Job1 status preserving M50 and Rapid20 separately
-- `RESULTS/JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_20260915.md`
+- machine-readable two-lane tier contract
+- within-lane incremental-value table
+- cross-lane resonance table for exact/+1/+3 session windows
+- concise Job1 Select/Entry architecture decision
+- `RESULTS/JOB78R_JOB1_TIERED_SELECT_ENTRY_CONTRACT_AND_CROSS_LANE_DIAGNOSTIC_20260915.md`
 - `CENTRAL/CURRENT_STATUS.md` concise replace-not-append terminal sync
 
 terminal_recommendation_exactly_one_of:
-- JOB77R_RAPID20_SELECT_ENTRY_RECOMMENDED
-- JOB77R_KEEP_RAPID20_REFERENCE
-- JOB77R_RAPID20_SELECT_ENTRY_INCONCLUSIVE
-- JOB77R_RAPID20_SELECT_ENTRY_BLOCKED
+- JOB78R_TIERED_SELECT_ENTRY_CONTRACT_RECOMMENDED
+- JOB78R_TIERED_SELECT_ENTRY_CONTRACT_INCONCLUSIVE
+- JOB78R_TIERED_SELECT_ENTRY_CONTRACT_BLOCKED
 
-completion: JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_COMPLETE | JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_BLOCKED | JOB77R_RAPID20_INDEPENDENT_SELECT_ENTRY_RESEARCH_FAILED
+completion: JOB78R_JOB1_TIERED_SELECT_ENTRY_CONTRACT_AND_CROSS_LANE_DIAGNOSTIC_COMPLETE | JOB78R_JOB1_TIERED_SELECT_ENTRY_CONTRACT_AND_CROSS_LANE_DIAGNOSTIC_BLOCKED | JOB78R_JOB1_TIERED_SELECT_ENTRY_CONTRACT_AND_CROSS_LANE_DIAGNOSTIC_FAILED
