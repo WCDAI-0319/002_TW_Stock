@@ -1,10 +1,11 @@
-status: BLOCKED
-task_id: JOB73R-MONSTER50-OUTCOME-INDEPENDENT-CHALLENGER-ROUND-20260914
+status: READY
+task_id: JOB73R-R1-MONSTER50-CHALLENGER-RUNTIME-RECOVERY-20260915
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: fd7a18469c03ca3ed5d88a1766105c783eebd5f4
+input_hash_or_blob: 0241d975dc6f433c39a7e1333f3ad4e76a62865b
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 16e203f7e60e96c91e8efeac2cc5f66cfcf5c525
-dispatch_parent_commit: 5e7d15138593570786d4df286e30b15e1b14c0dd
+dispatch_base_commit: c35d5eb3b4951eec86f10c7385f8b5e2d5216ca9
+dispatch_parent_commit: 3122ab101bac47dd1aad6fecb9a155c10494c8b8
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
