@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: JOB73R-R1-MONSTER50-CHALLENGER-RUNTIME-RECOVERY-20260915
+status: READY
+task_id: JOB74R-M50-SAME-LINEAGE-SYNTHESIS-AND-SELECTOR-BENCHMARK-20260915
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 0241d975dc6f433c39a7e1333f3ad4e76a62865b
+input_hash_or_blob: a6f53bc8fd49417d3133c01605296d089ec8629c
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c35d5eb3b4951eec86f10c7385f8b5e2d5216ca9
-dispatch_parent_commit: 3122ab101bac47dd1aad6fecb9a155c10494c8b8
+dispatch_base_commit: 006fe0d533f1b51fc397da3b6a6beb867a631f53
+dispatch_parent_commit: 59bd6ca7836ed2e148c76b5b32798a649c6611c9
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
