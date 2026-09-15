@@ -1,16 +1,16 @@
-status: COMPLETE
-task_id: JOB74R-M50-SAME-LINEAGE-SYNTHESIS-AND-SELECTOR-BENCHMARK-20260915
+status: READY
+task_id: JOB75R-M50-LEGACY-LEDGER-RECOVERY-AND-ARCHIVED-REPLAY-20260915
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 006fe0d533f1b51fc397da3b6a6beb867a631f53
-dispatch_parent_commit: 59bd6ca7836ed2e148c76b5b32798a649c6611c9
+dispatch_base_commit: 03bf535569de6d3175efa4b28ce9be643644959f
+dispatch_parent_commit: ccb01e2d37783da0b2dc8579c18e8e33df4bc30b
 mainline_job: JOB1
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB74R
+terminal_status_sync_token: JOB75R
 
-use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md
+use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/performance/SKILL.md
 
 authority:
 - README.md
@@ -20,140 +20,87 @@ authority:
 - MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml
 - MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md
 - MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md
-- MODEL/Monster50/MONSTER50_D31_D36_RESEARCH_PROTOCOL.md
 - MODEL/Monster50/MONSTER50_RESEARCH_LABEL_CONTRACT.md
-- MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md
-- DATA/derived/monster50_job1/m50_vs_a_b_c_comparison_20260915.csv
-- DATA/derived/monster50_job1/job73r_m50_b_20260914/protocol_manifest.json
-- DATA/derived/monster50_job1/job73r_m50_b_20260914/diagnostics.json
-- RESULTS/JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_AND_RESUME_20260915.md
+- RESULTS/JOB_1_MONSTER50_INCUMBENT_RECOVERY.md
+- RESULTS/JOB74R_M50_SAME_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_20260915.md
 
-research_intent:
-Use the full 2017-2025 development period to discover, fit, compare, and refine stock-selection rules. Historical outcome labels MAY be used for research, feature/rule discovery, pool selection, threshold tuning, multiplier design, and fine-tuning inside 2017-2025. Do not impose a new internal walk-forward/OOS requirement as a gate. The project's single sealed forward validation remains 2026, and no 2026 strategy outcome may be read in this job.
+objective:
+Recover, with exact provenance, the two historical artifacts now blocking interpretation of Monster50 lineage:
+1. the archived D24 candidate ledger (or byte/semantic-equivalent artifact actually used by the 2026-09-09 incumbent recovery), and
+2. the original D20/Type1 industry-multiplier ledger / exact numerical mapping and associated candidate score inputs.
+Then replay only what is exactly recoverable. Do not invent missing values or create a new model.
 
-The central question is NOT to force every selector into one model. Only same-logic lineages may be synthesized. Specifically:
-1. Research whether the original/legacy Monster50 industry-multiplier idea and M50-B confirmation logic are expressions of the same underlying industry x stock-strength concept, and whether a bounded synthesis can improve both precision and Monster-event coverage.
-2. Keep the archived/fine-tuned Monster50 D23/D30/D31/D36 lineage independent. Reproduce/benchmark it as its own selector where exact evidence permits. Outcome-based tuning in 2017-2025 is allowed; do not disqualify it merely because D23/D30/D36 used future research labels during development.
-3. Keep Rapid20 independent. Benchmark its stock-selection behavior and cross-label overlap only; do not merge Rapid20 into Monster50 unless a future separately authorized decision says so.
-4. Do not assume or require any daily Top-K candidate cap. Primary research must first measure the uncapped eligible candidate pool. Capacity/ranking/Top-K views may be reported only as optional diagnostics, not as the model definition or a required optimization target.
+known_anchor:
+- Commit `36ee324f3b6a3090a32760ceff4b0f7e7e2bee32` (`Recover Monster50 incumbent and record blocker`) explicitly states that the Run Two reconstruction was executed against an archived D24 candidate table and reproduced 59 post-D36 entries across 26 active months.
+- Its parent is `7c91a44beec0b980ef31e1891137a92799b40672`.
+- Exact recovered D31/D36 clauses already live in `MODEL/Monster50/MONSTER50_CURRENT_INCUMBENT_SPEC.md`; do not rediscover them.
+- JOB74R established that neither the D24 ledger nor the numerical D20 multiplier ledger is present in current active authority paths.
 
-phase_0_targeted_lineage_recovery:
-- Incremental/targeted read only; no broad Run One rescan.
-- Recover the exact or best-supported structural meaning of the original Monster50 D20/legacy industry-multiplier lineage from canonical handoff plus narrowly targeted historical evidence for identifiers such as D20, Type1, industry multiplier, candidate_fundamental_raw_score, and legacy_fundamental_signal.
-- Distinguish exact recovered parameters from conceptual lineage. If exact legacy multiplier values or fundamental inputs are incomplete, do not invent them and do not block the whole job; preserve the missing pieces explicitly and continue with same-concept research using only supported 2017-2025 fields.
-- Recover/confirm the archived fine-tuned M50 selector evidence only from exact D23/D30/D31/D36 pointers or preserved artifacts. Do not infer missing pool membership or thresholds from downstream performance.
-- Confirm canonical Rapid20 identity. If no distinct canonical `Rapid24` model exists, treat the user's reference as Rapid20 and do not manufacture a Rapid24 lineage.
+search_scope_and_order:
+Use incremental targeted recovery only. Do NOT broad-rescan Run One.
+1. Inspect the exact recovery commit `36ee324...`, its parent, changed scripts/tests, command references, paths, package names, and any path strings identifying the D24 input used at that time.
+2. Follow only exact pointers from that evidence into Git history (`git show`, `git log --all -- <exact path>`, exact-tree/blob inspection) and scoped `HISTORY/Backup` locations.
+3. Search exact historical identifiers only: `D24`, `M50D23-0001`, `M50D23-0006`, `D20`, `Type1`, `industry_multiplier`, `multiplier`, `candidate_fundamental_raw_score`, `legacy_fundamental_signal`.
+4. If a referenced artifact existed outside tracked Git but is still locally present in an immutable Run One package/backup, identify its exact path/package, compute hash, record provenance, and copy only into the JOB75R derived evidence area. Never mutate the source.
+5. Stop expanding search scope when these exact evidence chains are exhausted. No generic whole-repo or whole-history content scan.
 
-phase_1_measurement_contract:
-Use Monster50's existing research label semantics unchanged for Monster50-family evaluation:
-- signal date d
-- entry = next tradable open
-- positive = future high within the next 20 trading sessions reaches at least +50% from entry
-- CA handling remains the existing research-only fail-closed censor convention
+recovery_rules:
+For every recovered artifact, record: original commit/package/path, current recovery path, byte SHA-256, row count/schema where applicable, and whether status is EXACT_BYTES, EXACT_SEMANTIC_EQUIVALENT, REFERENCE_ONLY, or NOT_RECOVERED.
+- Never infer missing D20 multiplier numbers from downstream performance.
+- Never infer D24 pool membership from the final 59 entries.
+- Do not treat conceptual descriptions as an exact ledger.
+- Preserve recovered artifacts under `DATA/derived/monster50_job1/job75r_legacy_recovery_20260915/` with a machine-readable provenance manifest.
 
-Report at minimum, for every Monster50-family selector/variant:
-- uncapped eligible candidate count and candidate-day distribution
-- CA-admissible candidate count
-- positive candidate count
-- candidate precision / hit rate = positive admissible candidates / admissible candidates
-- existing date-code recall = positive candidates / all positive date-code labels
-- unique positive codes covered
-- candidate concentration by code/year/industry
-- lead-time distribution to first +50% hit when hit occurs
-- overlap and incremental positives versus M50-B and versus archived fine-tuned M50 when replayable
+archived_finetuned_replay:
+If the D24 candidate ledger (or proven semantic-equivalent source) is recovered sufficiently to reproduce the archived D23/D30/D31/D36 selector:
+- Apply the already-recovered exact D31/D36 logic without retuning it.
+- Use the existing Monster50 label contract: signal date d, next tradable open entry, +50% future high within next 20 code sessions.
+- Preserve existing CA fail-closed censor semantics.
+- 2017-2025 outcomes are allowed for this historical research replay.
+- Report exact candidate count, CA-admissible count, positives, hit rate/precision, date-code recall, episode recall sensitivity, distinct codes, year distribution, industry concentration, and lead time.
+- Verify whether the archived replay again reproduces the historical 59 post-exclusion entries; any mismatch must be explained, not patched by tuning.
+- Compare descriptively against JOB74R M50-B capped/uncapped and Rapid20 cross-label rows. Do not merge formulas.
+If exact replay cannot be completed, preserve the strongest exact evidence and state the precise missing artifact/field.
 
-Because raw positive date-code labels massively duplicate the same rally, add non-canonical event/episode diagnostics to avoid misleading recall:
-- preserve the existing date-code label metric unchanged
-- additionally cluster same-code positive label runs into deterministic Monster episodes using at least one clearly documented contiguous-run rule, plus a reasonable merge-gap sensitivity view
-- report episode count, episodes hit, episode recall, and median/quantile lead time
-- label these episode metrics as diagnostics, not as a new canonical Monster50 definition
+legacy_multiplier_replay:
+If exact D20/Type1 multiplier mapping and required decision-time inputs are recovered:
+- Reconstruct the original multiplier calculation exactly as evidenced; no reinterpretation.
+- Benchmark its historical candidate/score behavior under the same 2017-2025 Monster50 research label only where the recovered artifact supports a deterministic replay.
+- Report the numerical mapping, formula, candidate density, hit rate, date-code/episode recall, and overlap with M50-B.
+- Do NOT combine it with M50-B in JOB75R; this job is recovery + replay only. Combination is a later decision after exact recovery.
+If only conceptual lineage is found, report it as REFERENCE_ONLY and do not fabricate a numerical replay.
 
-phase_2_same_lineage_synthesis:
-- M50-B is the current strongest same-lineage research signal from JOB73R-R1 and must remain an explicit benchmark.
-- The synthesis scope is limited to the original/legacy Monster50 industry-multiplier concept plus M50-B's industry/stock-strength and momentum/volume confirmation concept.
-- Do NOT force archived fine-tuned M50 or Rapid20 into the synthesized formula.
-- Start from the uncapped M50-B eligibility logic before any optional rank/cap layer. Do not preserve the prior <=5/day cap as a primary research constraint; that cap was a JOB73R frozen experiment, not a user requirement for this round.
-- Explore a bounded, interpretable family rather than an unbounded brute-force search. Permitted structural families include:
-  a) industry-strength multiplier applied to a stock/confirmation score;
-  b) multiplier used as a soft rank/weight rather than a hard gate;
-  c) B-style confirmation used to modulate an original-multiplier-style candidate score;
-  d) if supported legacy fundamental signal is actually available at decision time in the preserved 2017-2025 research data, a clearly separated fundamental-score x industry-multiplier x confirmation family.
-- The research may use 2017-2025 outcomes to tune thresholds/weights and identify promising regions. Preserve every tested family/configuration and do not report only the best winner.
-- Avoid fake precision from tiny samples: every reported high-hit variant must include sample size, year distribution, distinct codes, distinct Monster episodes, and concentration diagnostics.
-- Optimize on a transparent multi-objective frontier: precision/hit-rate, episode recall/coverage, candidate volume, and concentration. Do not collapse the research to one scalar objective unless the formula is explicitly shown as a diagnostic only.
-- Prefer interpretable plateau regions over a single brittle numeric optimum; report sensitivity around any recommended configuration.
-
-phase_3_independent_selector_benchmarks:
-A. Archived/fine-tuned Monster50:
-- Treat D23/D30/D31/D36 as a legitimate 2017-2025 development/fine-tuned selector, not as invalid merely because outcomes were used in research.
-- Replay exact archived selector behavior if preserved inputs/pools/thresholds are sufficient; otherwise provide the best exact stored performance evidence and the precise unrecoverable gap.
-- Do not silently substitute the outcome-safe Run Two quantile rebuild for the archived fine-tuned selector when discussing its historical hit rate.
-- Report its 2017-2025 research precision, coverage/episode recall where reproducible, candidate density, and concentration under the same Monster50 label contract.
-
-B. Rapid20:
-- Keep native Rapid20 logic and objective independent.
-- Report its native 10-trading-session +30% research metrics from the current/preserved selector evidence where reproducible.
-- Additionally, as cross-diagnostic only, score the Rapid20 candidate stream against the Monster50 +50%/20-session research label and report date-code/episode overlap with the Monster50-family selectors.
-- Do not combine formulas, thresholds, Profit/Exit logic, or model identities with Monster50 in this job.
-
-comparison_and_decision_output:
-Produce one concise comparison that answers:
-1. How much of M50-B's 10.857% hit rate survives when the prior 5/day cap is removed and all eligible B candidates are evaluated?
-2. Can a same-lineage multiplier x B synthesis improve precision without collapsing Monster-episode coverage, or improve episode coverage without destroying precision?
-3. Does the archived/fine-tuned M50 still show meaningful 2017-2025 Alpha when measured under the exact same +50%/20-session label semantics, and how much of that result can be exactly reproduced?
-4. Are M50-B/hybrid and fine-tuned M50 capturing the same Monster episodes or materially different ones?
-5. Does Rapid20 select meaningfully overlapping stocks/events, or is it a genuinely distinct short-horizon Alpha source?
-6. Which selector(s) should remain alive as separate candidates for the next research stage? Do not merge unlike lineages merely to reduce model count.
-
-agent_and_execution_policy:
-- SINGLE existing/reused executor only for this whole job because the scopes share the same labels, candidate universe, and comparison state.
+agent_policy:
+- SINGLE existing/reused executor only.
 - Do not create, spawn, or dispatch any new agent/subagent/worker.
-- Do not split original multiplier, M50-B, fine-tuned M50, or Rapid20 into separate agents.
-- Execute the phases sequentially in the same reused lineage/context. If context transfer is unavoidable, use compact baton/state handoff into an already-existing executor context; no new-agent creation is authorized.
+- Same Monster50 lineage must reuse/resume the existing research executor/context. If direct resume is unavailable, use compact baton/state handoff to an already-existing executor context; new-agent creation is not authorized.
 
 boundaries:
-- 2017-2025 outcomes are allowed for development research and fine-tuning in this job.
-- 2026 remains sealed. No 2026 prices/outcomes/strategy results may be used for model selection, tuning, comparison, or validation.
-- Do not promote any result to production or formal PIT-certified status.
-- Formal Monster50 and Rapid20 source/PIT blockers remain separate and unchanged.
-- No Job2 portfolio allocation/sizing, G/TW-G, Crash, Recovery, execution, NAV, or portfolio optimization.
-- No Profit/Exit/Hold optimization except reading existing Rapid20 native outcome evidence needed to identify selector lineage; this job is Select/Entry research.
-- No assumption that all selectors must be combined.
-- No mandatory Top-K/day cap.
-- Do not rename M50 baseline to V1 in user-facing outputs.
-- Do not reopen 2026.
-
-implementation_and_artifact_rules:
-- Reuse the recovered JOB73R-R1 Python runtime if intact; do not create another Python installation when the existing ignored runtime works.
-- Research-only code may be added under the existing Monster50/Rapid20 research modules where needed; avoid unrelated refactors.
-- Important intermediate research tables/configuration grids/frontiers must be persisted under DATA/derived/monster50_job1/job74r_* or an equivalently clear scoped directory, not left only in terminal/chat.
-- Every tuned configuration row must record enough fields to reproduce it.
-- Preserve CA-censored/fail-closed semantics and identify any unavailable labels as NA/excluded, never zero.
-- Run focused tests for label semantics, uncapped candidate generation, no-2026 barrier, deterministic episode construction, and comparison math.
-- Temporary Sweep before terminal completion; no uncontrolled scratch residue.
+- 2017-2025 research outcomes are allowed.
+- 2026 remains sealed; no 2026 strategy outcome, price-based validation, tuning, or comparison.
+- No new M50-B tuning, no new hybrid design, no Rapid20 modification.
+- No Profit/Exit/Hold/G/TW-G/Crash/Recovery/portfolio/Job2 work.
+- No formal PIT/source certification changes.
+- No broad Run One rescan.
+- No cleanup/archive/governance refactor beyond normal Temporary Sweep.
 
 outputs:
-- One machine-readable same-lineage configuration/frontier table including M50-B uncapped and all bounded hybrid variants.
-- One machine-readable selector comparison table covering at least M50-B capped reference, M50-B uncapped, recommended same-lineage hybrid candidate(s), archived/fine-tuned M50 where reproducible, and Rapid20 as independent reference/cross-diagnostic.
-- One episode-level diagnostic table with explicit clustering rule/sensitivity metadata.
-- Targeted lineage-recovery note identifying what exact original multiplier/fine-tuned evidence was recovered versus unavailable.
-- RESULTS/JOB74R_M50_SAME_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_20260915.md as the primary terminal result.
-- CENTRAL/CURRENT_STATUS.md concise replace-not-append terminal sync.
+- `DATA/derived/monster50_job1/job75r_legacy_recovery_20260915/recovery_manifest.csv` (or equivalent machine-readable manifest).
+- Recovered raw/equivalent evidence only if actually found, stored under the same scoped directory.
+- Archived fine-tuned replay metrics/table if reproducible.
+- D20 multiplier replay metrics/table if reproducible.
+- `RESULTS/JOB75R_M50_LEGACY_LEDGER_RECOVERY_AND_ARCHIVED_REPLAY_20260915.md` as primary terminal result.
+- `CENTRAL/CURRENT_STATUS.md` concise replace-not-append terminal sync.
 
-acceptance:
-- 2017-2025 is treated as the allowed development/fine-tuning set; no invented internal OOS gate blocks research.
-- 2026 remains untouched.
-- No new agents are created.
-- M50-B uncapped is evaluated before imposing any optional capacity view.
-- Same-lineage hybrid research is limited to original multiplier concept x M50-B; unlike lineages are not forcibly merged.
-- Archived/fine-tuned M50 is evaluated as an independent legitimate research selector, with exact reproducibility limits disclosed.
-- Rapid20 remains independent and is only cross-diagnosed against Monster50 labels/episodes.
-- Results distinguish candidate precision from date-code recall and episode recall.
-- High hit rate claims include sample size/concentration/episode coverage and are not allowed to hide trivial tiny-sample solutions.
-- All artifacts are reproducible and research-only; formal PIT/source status is unchanged.
-- Terminal recommendation is exactly one of:
-  JOB74R_M50_LINEAGE_RESEARCH_COMPLETE
-  JOB74R_M50_LINEAGE_RESEARCH_INCONCLUSIVE
-  JOB74R_M50_LINEAGE_RESEARCH_BLOCKED
+verification:
+- Reuse the existing recovered Python runtime if needed; do not install another runtime unless the existing one is unusable and the task cannot proceed without it.
+- Focused tests only for recovered-artifact parsing/replay semantics and no-2026 barrier.
+- Verify hashes/provenance before any performance claim.
+- Temporary Sweep before terminal completion.
 
-completion: JOB74R_M50_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_COMPLETE | JOB74R_M50_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_BLOCKED | JOB74R_M50_LINEAGE_SYNTHESIS_AND_SELECTOR_BENCHMARK_FAILED
+terminal_recommendation_exactly_one_of:
+- JOB75R_LEGACY_RECOVERY_COMPLETE
+- JOB75R_LEGACY_RECOVERY_PARTIAL
+- JOB75R_LEGACY_RECOVERY_BLOCKED
+
+completion: JOB75R_M50_LEGACY_LEDGER_RECOVERY_AND_ARCHIVED_REPLAY_COMPLETE | JOB75R_M50_LEGACY_LEDGER_RECOVERY_AND_ARCHIVED_REPLAY_BLOCKED | JOB75R_M50_LEGACY_LEDGER_RECOVERY_AND_ARCHIVED_REPLAY_FAILED
