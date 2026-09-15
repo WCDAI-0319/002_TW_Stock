@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB76R-M50-B-D20-INSPIRED-SAME-LINEAGE-REFINEMENT-20260915
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 542e560557dabb99f503319f3a819e1ce5d26bb4
@@ -8,4 +8,6 @@ dispatch_base_commit: 79d21869cede557f22b95da355b515d62f197173
 dispatch_parent_commit: 4449cab1f0892a7ae5243caf794cc61ad3950ded
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: NOT_STARTED
+executor_status: ACTIVE
+running_main_base: 79d21869cede557f22b95da355b515d62f197173
+running_input_blob: 542e560557dabb99f503319f3a819e1ce5d26bb4
