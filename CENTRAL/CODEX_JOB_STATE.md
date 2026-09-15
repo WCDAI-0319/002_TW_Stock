@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB79R-JOB1-TWO-LANE-PROFIT-HOLD-EXIT-AND-INDEPENDENT-TRADE-LEDGER-20260915
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: c12ba647d18614d2812b897914cad569b10fe2eb
@@ -8,6 +8,3 @@ dispatch_base_commit: 0c05dce41106fff497222e2db7d9e87d453e8b43
 dispatch_parent_commit: db20649c40fc9d97f0f3f61b6c03b6998d16179c
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 0c05dce41106fff497222e2db7d9e87d453e8b43
-running_input_blob: c12ba647d18614d2812b897914cad569b10fe2eb
