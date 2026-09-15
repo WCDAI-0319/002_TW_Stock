@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: JOB77R-RAPID20-INDEPENDENT-SELECT-ENTRY-RESEARCH-20260915
+status: READY
+task_id: JOB78R-JOB1-TIERED-SELECT-ENTRY-CONTRACT-AND-CROSS-LANE-DIAGNOSTIC-20260915
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 2ee787ec5ca936ebea078f02e1e5d284f1173aa8
+input_hash_or_blob: 943738a4e5e6ccd9e7c65752467c64556b639e48
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 5d957d9e0115365344149dc5931d7867f08d164d
-dispatch_parent_commit: 148e9581405947af547d8b1c60ce43db78ea2fdc
+dispatch_base_commit: a2553a244d219428afaa8b31a2f13a6c1d9ae770
+dispatch_parent_commit: e20b1b8f70bf5d2cdc656bda4b2d60d44a83288e
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
