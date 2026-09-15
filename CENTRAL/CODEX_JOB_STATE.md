@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: JOB74R-M50-SAME-LINEAGE-SYNTHESIS-AND-SELECTOR-BENCHMARK-20260915
+status: READY
+task_id: JOB75R-M50-LEGACY-LEDGER-RECOVERY-AND-ARCHIVED-REPLAY-20260915
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: a6f53bc8fd49417d3133c01605296d089ec8629c
+input_hash_or_blob: d05750a3283d116c9028abbff813eee3f68dc6e8
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 006fe0d533f1b51fc397da3b6a6beb867a631f53
-dispatch_parent_commit: 59bd6ca7836ed2e148c76b5b32798a649c6611c9
+dispatch_base_commit: 03bf535569de6d3175efa4b28ce9be643644959f
+dispatch_parent_commit: ccb01e2d37783da0b2dc8579c18e8e33df4bc30b
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
