@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: JOB81R-JOB1-ALPHA-STRENGTH-AUDIT-AND-FREEZE-DECISION-20260916
+status: READY
+task_id: JOB82R-RAPID20-GLOBAL-DENOMINATOR-AND-CAUSAL-STACKING-ALPHA-RESEARCH-20260916
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 760daedf9962d536a98d22350b0f133be0229ba0
+input_hash_or_blob: 2ce218731cff03a17f6c889d469415b712ddb5a7
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: d559bb4662eeecae0d18d497cca3b5882eaea183
-dispatch_parent_commit: 7b34acde67e34aa2a92537deade5a613df24e494
+dispatch_base_commit: 3ab52a2edd4e506d5530a8b0866b64d5930967f1
+dispatch_parent_commit: c6029c55cf3ad8f5053c5a0196cb642bb267f903
 mainline_job: JOB1
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
