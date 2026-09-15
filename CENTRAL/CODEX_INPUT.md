@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB82R-RAPID20-GLOBAL-DENOMINATOR-AND-CAUSAL-STACKING-ALPHA-RESEARCH-20260916
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
@@ -70,7 +70,7 @@ Do not retune these base selectors or policies.
 critical_comparability_rule:
 Every prevalence/lift comparison must use the same native label, date support, CA/admissibility semantics, evaluability horizon, and security universe. Different denominators may not be substituted. If an exact denominator cannot be materialized, report NA and the precise blocker.
 
-PHASE 1 — RAPID20 GLOBAL DENOMINATOR MATERIALIZATION
+PHASE 1 ??RAPID20 GLOBAL DENOMINATOR MATERIALIZATION
 
 rapid_global_denominator_goal:
 Materialize a full positive-and-negative native Rapid20 evaluable universe suitable for measuring the D93-8 Radar selector against a genuine global baseline.
@@ -116,7 +116,7 @@ Required Rapid alpha metrics after denominator closure:
 
 This phase is denominator/data materialization + audit only. Do not change Rapid selector rules.
 
-PHASE 2 — CAUSAL STACKING RESEARCH CONTRACT
+PHASE 2 ??CAUSAL STACKING RESEARCH CONTRACT
 
 research_question:
 Does a simple, causal conjunction/confirmation layer over the already-frozen M50 and Rapid20 tier memberships produce a materially stronger and reasonably stable alpha pocket than either lane alone, while preserving the two base lineages unchanged?
@@ -217,7 +217,7 @@ bounded_selection_rules:
 - Avoid tiny-sample fake winners: any recommended stack candidate must disclose sample size, years, codes, and concentration.
 - Prefer a stable family/plateau (e.g. same tier pair across exact/1/3 or causal orientations) over one isolated tiny cell.
 
-PHASE 3 — STACKING ECONOMIC CONTEXT
+PHASE 3 ??STACKING ECONOMIC CONTEXT
 
 Without retuning exits, provide descriptive independent-trade context from stack entry dates:
 - For M50-oriented stack candidates, apply the frozen `M50_TERMINAL_40BD` research comparator from stack entry where enough <=2025 observations exist.
@@ -238,7 +238,7 @@ Metrics:
 
 Do not call this portfolio performance and do not change exit parameters.
 
-PHASE 4 — DECISION OUTPUT
+PHASE 4 ??DECISION OUTPUT
 
 Answer directly:
 1. After full denominator materialization, how strong is Rapid Radar globally versus the matched native evaluable universe?
