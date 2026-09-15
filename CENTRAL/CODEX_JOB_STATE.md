@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB75R-M50-LEGACY-LEDGER-RECOVERY-AND-ARCHIVED-REPLAY-20260915
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d05750a3283d116c9028abbff813eee3f68dc6e8
@@ -8,6 +8,3 @@ dispatch_base_commit: 03bf535569de6d3175efa4b28ce9be643644959f
 dispatch_parent_commit: ccb01e2d37783da0b2dc8579c18e8e33df4bc30b
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 03bf535569de6d3175efa4b28ce9be643644959f
-running_input_blob: d05750a3283d116c9028abbff813eee3f68dc6e8

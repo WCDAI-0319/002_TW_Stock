@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB75R-M50-LEGACY-LEDGER-RECOVERY-AND-ARCHIVED-REPLAY-20260915
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
