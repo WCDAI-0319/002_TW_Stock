@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB76R-M50-B-D20-INSPIRED-SAME-LINEAGE-REFINEMENT-20260915
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
@@ -76,26 +76,26 @@ Persist the exact rank/multiplier calculation and tie-break semantics before out
 bounded_family_scope:
 Evaluate a small, interpretable family only. Do not launch open-ended feature mining or brute-force combinatorics.
 
-Family A — B_PARENT_REFERENCE:
+Family A ??B_PARENT_REFERENCE:
 - exact uncapped M50-B eligibility from JOB74R
 - no new rank cap
 - acts as parent benchmark
 
-Family B — B_PLUS_D20_SOFT_MULTIPLIER:
+Family B ??B_PLUS_D20_SOFT_MULTIPLIER:
 - start from B_PARENT_REFERENCE eligible rows
 - construct a transparent B strength score only from B's own confirmation/stock-strength ingredients already available in JOB74R
 - multiply that score by the D20-inspired industry multiplier
 - tune only a bounded set of score thresholds / component weight choices
 - preserve every tested configuration
 
-Family C — B_RELAXED_INDUSTRY_GATE_WITH_D20_MULTIPLIER:
+Family C ??B_RELAXED_INDUSTRY_GATE_WITH_D20_MULTIPLIER:
 - preserve stock_vs_ind and B confirmation semantics
 - relax/remove the existing industry>=median hard gate as a candidate hypothesis
 - industry contribution is instead represented by the D20-inspired multiplier/score
 - this family exists specifically to test whether soft industry weighting can recover episode coverage without collapsing precision
 - do not add unrelated features
 
-Family D — D20_TOP_INDUSTRY_CONFIRMATION_REFERENCE:
+Family D ??D20_TOP_INDUSTRY_CONFIRMATION_REFERENCE:
 - diagnostic reference only: top-ranked industries under the D20-inspired rank map plus B confirmation/stock-strength evidence
 - no claim that this is historical D20
 - keep bounded and interpretable
