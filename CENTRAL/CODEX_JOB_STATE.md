@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB78R-JOB1-TIERED-SELECT-ENTRY-CONTRACT-AND-CROSS-LANE-DIAGNOSTIC-20260915
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 943738a4e5e6ccd9e7c65752467c64556b639e48
@@ -8,6 +8,3 @@ dispatch_base_commit: a2553a244d219428afaa8b31a2f13a6c1d9ae770
 dispatch_parent_commit: e20b1b8f70bf5d2cdc656bda4b2d60d44a83288e
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: a2553a244d219428afaa8b31a2f13a6c1d9ae770
-running_input_blob: 943738a4e5e6ccd9e7c65752467c64556b639e48
