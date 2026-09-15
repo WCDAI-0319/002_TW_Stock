@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB80R-JOB1-FINAL-RESEARCH-CONTRACT-AND-RETAINED-TRADE-LEDGER-20260915
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: b338af87065d8de5f37e0ef77fae08ede0d2c378
@@ -8,4 +8,6 @@ dispatch_base_commit: 1ae561dff41821b8ac79b0025e3a728f89105f6f
 dispatch_parent_commit: 33cbc03c5cf7a5f5336d63c89b5958e4c4fc2b63
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: NOT_STARTED
+executor_status: ACTIVE
+running_main_base: 1ae561dff41821b8ac79b0025e3a728f89105f6f
+running_input_blob: b338af87065d8de5f37e0ef77fae08ede0d2c378
