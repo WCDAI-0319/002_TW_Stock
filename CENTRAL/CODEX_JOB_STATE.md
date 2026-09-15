@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB77R-RAPID20-INDEPENDENT-SELECT-ENTRY-RESEARCH-20260915
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 2ee787ec5ca936ebea078f02e1e5d284f1173aa8
@@ -8,6 +8,3 @@ dispatch_base_commit: 5d957d9e0115365344149dc5931d7867f08d164d
 dispatch_parent_commit: 148e9581405947af547d8b1c60ce43db78ea2fdc
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 5d957d9e0115365344149dc5931d7867f08d164d
-running_input_blob: 2ee787ec5ca936ebea078f02e1e5d284f1173aa8
