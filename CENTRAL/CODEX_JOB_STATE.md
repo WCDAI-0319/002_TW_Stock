@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB81R-JOB1-ALPHA-STRENGTH-AUDIT-AND-FREEZE-DECISION-20260916
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 760daedf9962d536a98d22350b0f133be0229ba0
@@ -8,6 +8,3 @@ dispatch_base_commit: d559bb4662eeecae0d18d497cca3b5882eaea183
 dispatch_parent_commit: 7b34acde67e34aa2a92537deade5a613df24e494
 mainline_job: JOB1
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: d559bb4662eeecae0d18d497cca3b5882eaea183
-running_input_blob: 760daedf9962d536a98d22350b0f133be0229ba0
