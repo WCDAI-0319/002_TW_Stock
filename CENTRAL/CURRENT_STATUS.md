@@ -15,4 +15,4 @@ job_status: `JOB73R_R1_MONSTER50_CHALLENGER_RUNTIME_RECOVERY_COMPLETE`
 
 ## Next Gate
 
-Any future Monster50 action requires a separately authorized research decision; the formal Monster50 source/release lane remains BLOCKED.
+`JOB73R-R1` is terminally complete. Any future Monster50 action requires a separately authorized research decision; the formal Monster50 source/release lane remains BLOCKED.
