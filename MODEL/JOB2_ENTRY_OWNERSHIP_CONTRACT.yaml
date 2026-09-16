@@ -1,0 +1,54 @@
+status: ACTIVE__JOB2_G_GATE_BLOCKED
+task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
+mainline_job: JOB2
+uses_2026_outcomes: false
+
+relationship_to_existing_authority:
+  module_contracts: MODEL/MODULE_CONTRACTS.md
+  roadmap: CENTRAL/ROADMAP.md
+  job1_freeze: MODEL/JOB1_RESEARCH_FREEZE.yaml
+  rule: >-
+    This file owns the Job2 entry/stacking ownership delta. It supplements the existing
+    MODULE_CONTRACTS Job2 ownership without changing G, Crash, Recovery, Allocation/M,
+    Sizing, Execution, or Job4 G-conditioned-alpha boundaries.
+
+job2_order:
+  - A_MARKET_SAFETY_G
+  - B_CAUSAL_STACKING_CROSS_LANE_CONFIRMATION
+  - C_CRASH_STATE_AND_PERMISSION
+  - D_RECOVERY
+  - E_ALLOCATION_M_AND_BRANCH_PRIORITY
+  - F_SIZING_ADD_REDUCE
+  - G_PORTFOLIO_EXECUTION_AND_DAILY_NAV
+
+stacking_ownership:
+  owner: JOB2
+  upstream: FROZEN_JOB1_TIER_AND_EVENT_IDENTITY_ONLY
+  evidence_source: RESULTS/JOB82R_RAPID20_GLOBAL_DENOMINATOR_AND_CAUSAL_STACKING_ALPHA_RESEARCH_20260916.md
+  retained_candidate_family: M50_ANCHORED_RAPID_HIGH_PRECISION_RECENT_CONFIRMATION
+  strongest_job82_cell: M50_RADAR_X_RAPID_HIGH_PRECISION__M50_ANCHORED_RAPID_RECENT__W3
+  candidate_status: RESEARCH_EVIDENCE_ONLY__NOT_YET_FORMALIZED_AS_LIVE_RULE
+  causality: REQUIRED
+  symmetric_future_window: FORBIDDEN
+  may_retune_monster50_or_rapid20_base: false
+  may_change_job1_exit_policy: false
+  g_conditioned_alpha_interaction: JOB4_ONLY
+  g_independent_at_job2_entry: true
+  capital_weight_selected_in_job83r: false
+
+entry_gate:
+  market_safety_g: JOB2_G_GATE_BLOCKED
+  evidence: RESULTS/JOB83R_JOB1_FREEZE_AND_JOB2_ENTRY_GATE_20260916.md
+  portfolio_allocation_nav_authorized_now: false
+  reason: >-
+    Current TW-G has a deterministic research ledger but not a complete defensible 2017-2025
+    Job2 conditioning ledger under current data-trust authority: 0/69 sensors are formally
+    historical-verified, 2017 has no usable G state, P5 and P7 have zero operational panel
+    coverage across 2017-2025, and no frozen missing-G portfolio fallback exists.
+
+boundaries:
+  job1_base: FROZEN
+  job3_job4_job5: NOT_AUTHORIZED_HERE
+  release_promotion: NOT_AUTHORIZED
+  allocation_sizing_nav_optimization_in_job83r: FORBIDDEN
+  strategy_outcomes_2026: SEALED

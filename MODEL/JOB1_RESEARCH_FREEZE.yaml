@@ -1,0 +1,65 @@
+status: JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED
+task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
+frozen_from:
+  primary: RESULTS/JOB80R_JOB1_FINAL_RESEARCH_CONTRACT_AND_RETAINED_TRADE_LEDGER_20260915.md
+  diagnostics:
+    - RESULTS/JOB81R_JOB1_ALPHA_STRENGTH_AUDIT_20260916.md
+    - RESULTS/JOB82R_RAPID20_GLOBAL_DENOMINATOR_AND_CAUSAL_STACKING_ALPHA_RESEARCH_20260916.md
+  machine_contract: DATA/derived/job1_final/job80r_final_research_contract_20260915/job1_research_contract.csv
+  unique_signal_registry: DATA/derived/job1_final/job80r_final_research_contract_20260915/unique_signal_registry.csv.gz
+  retained_trade_ledger: DATA/derived/job1_final/job80r_final_research_contract_20260915/retained_policy_trade_ledger.csv.gz
+
+monster50:
+  radar:
+    selector: B_PARENT_REFERENCE
+    retained_policy: M50_TERMINAL_40BD
+  core:
+    selector: B_SOFT_W0.5_S3.50
+    retained_policy: M50_TERMINAL_40BD
+  high_precision:
+    selector: NOT_ASSIGNED
+    retained_policy: NA
+
+rapid20:
+  radar:
+    selector: D93_8_PARENT_UNCAPPED
+    retained_policy: D46-MAX-T40-20BD
+  core:
+    selector: REFINE_S_R0.450_V2.500_D36_ON
+    retained_policy: D46-MAX-T40-20BD
+  high_precision:
+    selector: W_V2.100_R0.750_D36_ON
+    retained_policy: D46-MAX-T40-20BD
+
+frozen_semantics:
+  pipeline: Universe -> Select -> Entry -> Profit/Hold/Exit -> Independent Trade Ledger
+  nested_tier_memberships: EXACTLY_AS_JOB80
+  unique_signal_semantics: EXACTLY_AS_JOB80
+  profit_sum: NON_PORTFOLIO_INDEPENDENT_TRADE_SUM
+  capital_competition: NOT_JOB1
+  allocation: NOT_JOB1
+  sizing: NOT_JOB1
+  nav: NOT_JOB1
+  compounding: NOT_JOB1
+  g_conditioned_alpha: NOT_JOB1
+  cross_lane_stacking: NOT_IN_JOB1_BASE
+
+source_pit_release_status:
+  research_reproducible: true
+  pit_certified: false
+  released: false
+  monster50_blockers: PRESERVED_FROM_JOB80_AND_PROJECT_DATA_TRUST_POLICY
+  rapid20_blockers: PRESERVED_FROM_JOB80_AND_PROJECT_DATA_TRUST_POLICY
+  blocker_semantics: DO_NOT_REOPEN_ALPHA_RESEARCH
+
+closed_research_scope:
+  selectors: FROZEN
+  thresholds: FROZEN
+  exits: FROZEN
+  labels: FROZEN
+  accounting_semantics: FROZEN
+  job1_high_precision_monster50: NOT_ASSIGNED_AND_NOT_REOPENED
+  job82_stacking_evidence: RETAINED_AS_JOB2_RESEARCH_EVIDENCE_ONLY
+
+holdout:
+  strategy_outcomes_2026: SEALED
