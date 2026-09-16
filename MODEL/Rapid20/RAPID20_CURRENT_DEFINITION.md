@@ -1,27 +1,32 @@
 # Rapid20 Current Definition
 
-Status: `CURRENT_DEFINITION_RECOVERED__RESEARCH_PROXY_CANDIDATE_ONLY`
+Status: `JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED`
+
+## Canonical Authority
+
+The current Job1 research authority is `MODEL/JOB1_RESEARCH_FREEZE.yaml`. This file is the lane-level explanatory definition only. If older recovered/candidate wording conflicts with the freeze, the freeze wins.
+
+Frozen Job1 tiers:
+
+- Radar: `D93_8_PARENT_UNCAPPED`
+- Core: `REFINE_S_R0.450_V2.500_D36_ON`
+- High-Precision: `W_V2.100_R0.750_D36_ON`
+- Retained policy: `D46-MAX-T40-20BD`
+
+No Rapid20 selector, threshold, tier, exit, label, or accounting semantics may be reopened by reading older D32/D36/D46 research artifacts. Causal cross-lane confirmation is not part of the Job1 base and belongs to Job2.
 
 ## Core Objective
 
-Generate short-horizon, raw-OHLCV based momentum events and manage them with a rapid profit/failure policy. The historical 30% within 10-trading-session outcome is evaluation-only; it is not a live signal or forced exit.
+Generate short-horizon, raw-OHLCV based momentum events and manage them with the frozen retained policy. The historical 30% within 10-trading-session outcome is evaluation-only; it is not a live signal or forced exit.
 
-## Current Definition and Implementation
+## Recovered Lineage Detail
 
-The current module is layered: D93-8 generated scanner from raw OHLCV plus prior-year thresholds; D32/D36 Strong/Weak Select/Entry; D46 Fast, Max, and Balanced downstream Profit/Exit candidates. D93-8 requires `ret60`, `ret10`, `vol20`, `vol5_20`, and `rs20`, verifies prior threshold training end precedes each signal, excludes recovered event tables, and quarantines corporate-action-affected inputs.
+The recovered lineage remains the D93-8 generated scanner from raw OHLCV plus prior-year thresholds, D32/D36 Select/Entry research lineage, and the D46 Profit/Exit family. Archived D32/D36 outcome-selected clauses remain diagnostic history; the frozen Job1 tier identities above are later authority.
 
-## Diagnostic-Only Boundary
+JOB82 confirms that the frozen Rapid tiers have meaningful global alpha and that Rapid High-Precision can provide asymmetric causal confirmation to Monster50. JOB82 evidence remains research-only and may be formalized only under Job2 without retuning this base.
 
-D32 computes future 10-day labels, searches technical clauses, and chooses Strong/Weak criteria using hit rates and future returns. Its archived clauses (`ret60 >= 0.542767555 AND vol5_20 >= 3.03436986`; `vol5_20 <= 2.42846134 AND rs20 >= 0.59395282`) are diagnostic only. D36 exclusions are likewise outcome-derived. `CODE/rapid20/outcome_safe_entry.py` now provides the unvalidated `R20-R2-D32STYLE-V1` prior-only reconstruction.
+## Source / PIT State
 
-## Exit Ownership
+Rapid20 remains research-only rather than formally PIT-certified or released. Formal blockers include complete official 2017-2025 TWSE/TPEx raw caches, lifecycle/transfer evidence, discontinuity-event coverage, and official 0050 continuity. These blockers remain explicit data/release blockers and do not reopen Job1 alpha research.
 
-The provisional research Profit/Exit candidate is D46 Max `D46-MAX-T40-20BD`: it is strongest in the 2018-2025 quarantined proxy but has deeper loss tails. D62 was rebuilt with next-open execution and failed its incremental test. D56 exclusions and D58/D63/Filler20 paths remain historical-only because they are outcome-selected or result-derived composites.
-
-## Source/PIT State
-
-Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prior-year thresholds. Run Two has a read-only OHLCV research proxy plus 2017-2025 official TWSE corporate-action events, quarantined for 60 trading sessions. The capacity-constrained prior-year proxy materially favors D46 Max over Fast and Balanced, but remains `PIT_PROXY_RESEARCH_ONLY`; formal PIT certification remains unavailable.
-
-`JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25` added tested fail-closed official-source primitives, but ended `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`: complete 2017-2025 official TWSE/TPEx raw caches, independent lifecycle/transfer evidence, full discontinuity-event ledgers, and a materialized official 0050 continuity history were not present. The source status must not be promoted until the blocker package is closed.
-
-`DATA/PROJECT_DATA_TRUST_POLICY.md` supplies the shared forward-PIT classification; it does not relax Rapid20's separately blocked formal source certification.
+Current model/reference-data closure is indexed by `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`; project-wide trust vocabulary remains owned by `DATA/PROJECT_DATA_TRUST_POLICY.md`.
