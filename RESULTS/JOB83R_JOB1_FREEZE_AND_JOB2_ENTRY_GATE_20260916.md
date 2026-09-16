@@ -22,6 +22,8 @@ Freeze label: `JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__
 
 The JOB80 Universe -> Select -> Entry -> Profit/Hold/Exit -> Independent Trade Ledger semantics, nested memberships, unique-signal registry, and `NON_PORTFOLIO_INDEPENDENT_TRADE_SUM` accounting are unchanged. Formal M50/Rapid20 source/PIT blockers remain explicit but no longer mean alpha research is open. No Job1 selector, threshold, tier, exit, label, or accounting parameter was retuned in JOB83R.
 
+`MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` remains the detailed recovered component/formula reference; its older candidate/maturity/status wording is explicitly subordinate to the later JOB83R freeze and does not reopen the frozen contract.
+
 ## 2. Job2 ownership is established
 
 Canonical entry/ownership contract: `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml`.
@@ -54,7 +56,7 @@ Current evidence was reconciled from the existing TW-G foundation only; no Run O
 
 The distinction is intentional: `TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` records 34 currently materialized research-integrity-complete sensor slots plus one partial slot, while the newer project-wide `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` classifies all 69 G dependencies as `HISTORICAL_FAIL`. Contract completeness and deterministic replay therefore do not equal formal historical PIT/data completeness.
 
-The existing `daily_g_ledger_2017_2025.csv` is deterministic and contains all 2,194 calendar decision rows, but the first 2017 rows carry `g_state=NA`; P5 and P7 have no operational historical panel coverage throughout 2017-2025. The foundation-local `global_pit_source_ready` flag is not promoted to project-wide historical certification after `DATA/PROJECT_DATA_TRUST_POLICY.md` tightened the formal trust gate.
+The existing `daily_g_ledger_2017_2025.csv` is deterministic and contains all 2,194 calendar decision rows, but the 2017 ledger has no usable G state; P5 and P7 have no operational historical panel coverage throughout 2017-2025. The foundation-local `global_pit_source_ready` flag is not promoted to project-wide historical certification after `DATA/PROJECT_DATA_TRUST_POLICY.md` tightened the formal trust gate.
 
 Exact current sensor-family/source/PIT reconciliation is in `DATA/derived/job2_entry/job83r_twg_gate_20260916/twg_sensor_source_readiness_matrix.csv`; machine counts/gate are in `twg_gate_reconciliation.json`. Existing exact per-year coverage remains in `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/coverage_summary_by_pool_year.csv`; unresolved original slots remain fail-closed in `failure_na_ledger.csv`.
 
@@ -82,7 +84,36 @@ No allocation, sizing, capital competition, compounding, or portfolio/NAV run is
 
 Only Block A is eligible as the next execution block from this checkpoint.
 
-## 5. Evidence and boundaries
+## 5. Scoped rule audit and workspace hygiene
+
+The audit was incremental and limited to JOB83R-changed authority/evidence surfaces plus exact upstream pointers; unchanged repo areas were not rescanned. The commit delta contains only the expected `CENTRAL`, `MODEL`, `DATA/derived/job2_entry`, `RESULTS`, and scoped `HISTORY/backup` paths. Main has no `DATA/Download/` path, the active gpt-dispatch temporary manifest had no unresolved task-owned entries at preflight, and no CODE/tools/runtime or 2026 outcome surface was changed.
+
+| Audit category | Count |
+| --- | ---: |
+| Semantic Conflicts | 0 |
+| Logic Conflicts | 0 |
+| AGENTS Conflicts | 0 |
+| WORKSPACE_POLICY Conflicts | 0 |
+| README Responsibility Violations | 0 |
+| Rule/Authority Duplications | 0 |
+| Responsibility Overlaps | 0 |
+| Legacy Residues | 0 |
+| Wrong-location Artifacts | 0 |
+| Version/Generation Conflicts | 0 |
+| Dead/Stale References | 0 |
+| Missing Registrations/Documentation | 0 |
+| Orphan/Redundant Artifacts | 0 |
+| Unexpected Conflicts | 0 |
+| Repairs Applied | 1 |
+| User Decisions Required | 0 |
+| Total Unresolved | 0 |
+| Status | PASS |
+
+The single audit repair was the explicit precedence clause in `MODEL/JOB1_RESEARCH_FREEZE.yaml`, preventing older candidate/maturity wording in `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` from competing with the formal Job1 freeze.
+
+Workspace hygiene: `OK`.
+
+## 6. Evidence and boundaries
 
 Primary evidence:
 - `RESULTS/JOB80R_JOB1_FINAL_RESEARCH_CONTRACT_AND_RETAINED_TRADE_LEDGER_20260915.md`
