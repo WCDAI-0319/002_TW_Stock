@@ -71,7 +71,7 @@ The legacy OHLCV source used in the research-proxy reconstruction is not repo-co
 - outer package SHA256 values `1711DFF8EED15FCC9493343D7CD0792AC856A3065D235746943BB57F020079CA` and `B4AAA9258BC351569C023F6EE896802C6000718CEC7B79EF618116474F58277A`
 - status `EXTERNAL_HASHED_NOT_REPO_CONTAINED / PIT_PROXY_RESEARCH_ONLY`
 
-No active manifest may substitute a machine-local `C:\...` path for this identity.
+No active manifest may substitute a machine-local drive-qualified absolute path for this identity.
 
 ## Selected Official / Historical Source Evidence
 
