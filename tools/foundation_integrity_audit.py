@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -37,6 +38,20 @@ def _bool(value: str) -> bool:
 def _git_blob_sha(data: bytes) -> str:
     header = f"blob {len(data)}\0".encode("utf-8")
     return hashlib.sha1(header + data).hexdigest()
+
+
+def _tracked_git_blob_sha(repo: Path, raw_path: str) -> str | None:
+    if not (repo / ".git").exists():
+        return None
+    result = subprocess.run(
+        ["git", "rev-parse", f"HEAD:{raw_path}"],
+        cwd=repo,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    candidate = result.stdout.strip()
+    return candidate.lower() if result.returncode == 0 and SHA1_RE.fullmatch(candidate) else None
 
 
 def _split_markers(value: str) -> list[str]:
@@ -150,7 +165,7 @@ def audit_repository(repo: Path) -> dict:
             if not SHA1_RE.fullmatch(expected):
                 issues.append(_issue("EXPECTED_HASH_INVALID", row_id, raw_path, expected))
             else:
-                actual_hash = _git_blob_sha(data)
+                actual_hash = _tracked_git_blob_sha(repo, raw_path) or _git_blob_sha(data)
                 if actual_hash.lower() != expected:
                     issues.append(_issue("HASH_MISMATCH", row_id, raw_path, f"expected={expected} actual={actual_hash}"))
         elif hash_policy != "EXISTS":
