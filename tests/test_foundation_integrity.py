@@ -159,7 +159,7 @@ class FoundationIntegrityAuditTests(unittest.TestCase):
                         required_marker="",
                         forbidden_marker="",
                         hash_policy="GIT_BLOB_SHA",
-                        expected_git_blob_sha=git_blob_sha(content.encode("utf-8")),
+                        expected_git_blob_sha=git_blob_sha(target.read_bytes()),
                     )
                 ],
             )
