@@ -7,7 +7,8 @@ Read order for normal recovery:
 1. `README.md`
 2. `CENTRAL/CURRENT_STATUS.md`
 3. the active `origin/gpt-dispatch` control pair, when a task is active
-4. only the exact authority or evidence pointers needed for that task
+4. `DATA/FOUNDATION_REFERENCE_MANIFEST.csv` when the task consumes or changes current model/reference-data foundations
+5. only the exact authority or evidence pointers needed for that task
 
 `CENTRAL/CURRENT_STATUS.md` provides concise current conclusions and blockers;
 follow its evidence pointers only when the active gate requires underlying
@@ -24,18 +25,23 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/CURRENT_STATUS.md` owns current mainline state and blockers.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
+- `MODEL/JOB1_RESEARCH_FREEZE.yaml` owns the frozen Job1 research contract.
+- `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml` owns the current Job2 entry/stacking ownership delta.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
+- `DATA/FOUNDATION_REFERENCE_MANIFEST.csv` is the active integrity index joining current model authority to tracked reference artifacts or explicit external hashed dependencies. It does not replace semantic authority in MODEL/DATA files.
+
+Before a normal task starts and before terminal `COMPLETE`, the foundation index must pass `tools/foundation_integrity_audit.py`. A missing current artifact, frozen hash drift, mixed current generation, active machine-local path, or un-hashed external dependency fails closed.
 
 ## Folder Map
 
 - `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
-- `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
+- `DATA/` contains data catalogs, source manifests, working data areas, and local-only/bootstrap provenance references.
 - `MODEL/` contains current model/module contracts and future model version files.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
 - `CODE/` contains implementation.
 - `tests/` contains verification.
 - `SKILLS/` contains repo-local skills after explicit inheritance audit.
-- `tools/` contains repository-operational tooling only, including PGT/Codex communication and ownership-audit helpers. Model/research runners live with their modules under `CODE/`.
+- `tools/` contains repository-operational tooling only, including PGT/Codex communication, ownership-audit helpers, and foundation-integrity validation. Model/research runners live with their modules under `CODE/`.
 - `HISTORY/` contains archived decisions, execution streams, legacy ingress records, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
 
 ## Local Tooling
@@ -49,4 +55,4 @@ unless a task explicitly requires a cited legacy artifact.
 
 ## Bootstrap State
 
-Bootstrap is complete. Active project truth lives in the formal authority files above; archived bootstrap inputs are provenance only.
+Bootstrap is complete. Active project truth lives in the formal authority files above; archived bootstrap inputs are provenance only. Historical local paths inside cold evidence may be preserved for provenance, but they must never be presented as current repo-contained dependencies; the foundation manifest must classify current external dependencies explicitly by retained hash.
