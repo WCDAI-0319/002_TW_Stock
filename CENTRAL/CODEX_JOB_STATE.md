@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f69087bf8973d530cc140f1e07f3f76567f49960
@@ -8,6 +8,3 @@ dispatch_base_commit: d7d093614c457f027020489a9115b8cb4a011197
 dispatch_parent_commit: 3f854a81e6a7e1d0e421f47b2e1634e88b2a584f
 mainline_job: JOB2
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: d7d093614c457f027020489a9115b8cb4a011197
-running_input_blob: f69087bf8973d530cc140f1e07f3f76567f49960
