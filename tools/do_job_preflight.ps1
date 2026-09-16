@@ -37,28 +37,27 @@ function Copy-RemoteText([string]$ObjectPath, [string]$Destination) {
     return $LASTEXITCODE
 }
 
-function Test-ManagedTemporaryRoot {
-    $temporaryRoot = Join-Path $RepoPath "TEMPORARY"
-    $manifestPath = Join-Path $temporaryRoot "MANIFEST.csv"
-    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return $false }
-    try { $entries = @(Import-Csv -LiteralPath $manifestPath) } catch { return $false }
+function Get-ManagedTemporaryDirtyPaths {
+    $manifestPath = Join-Path $RepoPath "TEMPORARY/MANIFEST.csv"
+    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return @() }
+    try { $entries = @(Import-Csv -LiteralPath $manifestPath) } catch { return @() }
+    if ($entries.Count -eq 0) { return @() }
     $requiredColumns = @("task_id", "main_base_commit", "path", "created_at", "topic", "artifact_type", "purpose", "source_or_basis", "status")
-    if ($null -eq $entries) { return $false }
     foreach ($entry in $entries) {
-        foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
-        if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
+        foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return @() } }
+        if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return @() }
         $normalized = ($entry.path -replace '\\','/').Trim()
-        if ([string]::IsNullOrWhiteSpace($normalized) -or -not $normalized.StartsWith("TEMPORARY/")) { return $false }
+        if ([string]::IsNullOrWhiteSpace($normalized) -or -not $normalized.StartsWith("TEMPORARY/")) { return @() }
     }
     $expected = @($entries | ForEach-Object { ($_.path -replace '\\','/').Trim() })
-    if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return $false }
-    $manifestFull = [System.IO.Path]::GetFullPath($manifestPath)
-    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object {
-        [System.IO.Path]::GetFullPath($_.FullName) -ne $manifestFull
-    } | ForEach-Object {
-        ([System.IO.Path]::GetRelativePath($RepoPath, $_.FullName) -replace '\\','/').Trim()
+    if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return @() }
+    $temporaryDirty = @(git status --porcelain --untracked-files=all -- TEMPORARY | Where-Object { $_ } | ForEach-Object {
+        ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
     })
-    return (@($actual | Where-Object { $_ -notin $expected }).Count -eq 0 -and @($expected | Where-Object { $_ -notin $actual }).Count -eq 0)
+    $actualPayload = @($temporaryDirty | Where-Object { $_ -ne "TEMPORARY/MANIFEST.csv" })
+    if (@($actualPayload | Where-Object { $_ -notin $expected }).Count -ne 0) { return @() }
+    if (@($expected | Where-Object { $_ -notin $actualPayload }).Count -ne 0) { return @() }
+    return @("TEMPORARY/MANIFEST.csv") + $expected
 }
 
 function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob) {
@@ -103,6 +102,7 @@ $script:remoteDispatchStatus = $state.status
 $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 $script:dispatchBase = $state.dispatch_base_commit
 
+$managedTemporaryDirtyPaths = @(Get-ManagedTemporaryDirtyPaths)
 $dirty = @(git status --porcelain --untracked-files=all | Where-Object {
     if (-not $_) { return $false }
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
@@ -110,7 +110,7 @@ $dirty = @(git status --porcelain --untracked-files=all | Where-Object {
 })
 $blockingDirty = @($dirty | Where-Object {
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    -not ($path.StartsWith('TEMPORARY/') -and (Test-ManagedTemporaryRoot))
+    $path -notin $managedTemporaryDirtyPaths
 })
 if ($blockingDirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $blockingDirty }
 if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
