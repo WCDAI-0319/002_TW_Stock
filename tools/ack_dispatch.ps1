@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED", "FAILED")][string]$Status,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$BlockerEvidence,
-    [string]$RepoPath
+    [string]$RepoPath,
+    [switch]$TestMode
 )
 
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
@@ -16,6 +17,7 @@ if ($Status -ne "COMPLETE") {
     $evidence = Get-Content -LiteralPath (Join-Path $RepoPath $BlockerEvidence) -Raw
     if ($evidence -notmatch [regex]::Escape($TaskId) -or $evidence -notmatch $Status) { throw "$Status ACK evidence must name task and terminal status" }
 }
+
 git fetch origin $branch
 $remoteBlob = (git rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
 if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
@@ -25,6 +27,14 @@ if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch 
 $remoteState = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
 if (($remoteState | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
 if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }
+
+if ($Status -eq "COMPLETE" -and -not $TestMode) {
+    $foundationAudit = Join-Path $PSScriptRoot "foundation_integrity_audit.py"
+    if (-not (Test-Path -LiteralPath $foundationAudit -PathType Leaf)) { throw "foundation integrity validator missing" }
+    $foundationOutput = (& python $foundationAudit --repo $RepoPath --mode terminal --json 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "foundation integrity terminal gate failed: $foundationOutput" }
+}
+
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
