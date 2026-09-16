@@ -1,5 +1,14 @@
 status: JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED
 task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
+
+authority_precedence:
+  current_job1_research_freeze: THIS_FILE
+  recovered_operational_detail: MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml
+  rule: >-
+    MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml remains the detailed recovered component/formula
+    reference. Any older candidate, maturity, or freeze-status wording in that file is
+    superseded by this later user-approved JOB83R research freeze; formulas are not changed.
+
 frozen_from:
   primary: RESULTS/JOB80R_JOB1_FINAL_RESEARCH_CONTRACT_AND_RETAINED_TRADE_LEDGER_20260915.md
   diagnostics:
