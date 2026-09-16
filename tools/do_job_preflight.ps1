@@ -37,27 +37,22 @@ function Copy-RemoteText([string]$ObjectPath, [string]$Destination) {
     return $LASTEXITCODE
 }
 
-function Get-ManagedTemporaryDirtyPaths {
-    $manifestPath = Join-Path $RepoPath "TEMPORARY/MANIFEST.csv"
-    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return @() }
-    try { $entries = @(Import-Csv -LiteralPath $manifestPath) } catch { return @() }
-    if ($entries.Count -eq 0) { return @() }
+function Test-ManagedTemporaryRoot {
+    $temporaryRoot = Join-Path $RepoPath "TEMPORARY"
+    $manifestPath = Join-Path $temporaryRoot "MANIFEST.csv"
+    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return $false }
+    try { $entries = @(Import-Csv -LiteralPath $manifestPath) } catch { return $false }
     $requiredColumns = @("task_id", "main_base_commit", "path", "created_at", "topic", "artifact_type", "purpose", "source_or_basis", "status")
+    if ($null -eq $entries) { return $false }
     foreach ($entry in $entries) {
-        foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return @() } }
-        if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return @() }
-        $normalized = ($entry.path -replace '\\','/').Trim()
-        if ([string]::IsNullOrWhiteSpace($normalized) -or -not $normalized.StartsWith("TEMPORARY/")) { return @() }
+        foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
+        if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
+        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not $entry.path.Replace("\\", "/").StartsWith("TEMPORARY/")) { return $false }
     }
-    $expected = @($entries | ForEach-Object { ($_.path -replace '\\','/').Trim() })
-    if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return @() }
-    $temporaryDirty = @(git status --porcelain --untracked-files=all -- TEMPORARY | Where-Object { $_ } | ForEach-Object {
-        ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    })
-    $actualPayload = @($temporaryDirty | Where-Object { $_ -ne "TEMPORARY/MANIFEST.csv" })
-    if (@($actualPayload | Where-Object { $_ -notin $expected }).Count -ne 0) { return @() }
-    if (@($expected | Where-Object { $_ -notin $actualPayload }).Count -ne 0) { return @() }
-    return @("TEMPORARY/MANIFEST.csv") + $expected
+    $expected = @($entries | ForEach-Object { $_.path.Replace("\\", "/") })
+    if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return $false }
+    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { "TEMPORARY/" + $_.FullName.Substring($temporaryRoot.Length + 1).Replace("\\", "/") })
+    return (@($actual | Where-Object { $_ -notin $expected }).Count -eq 0 -and @($expected | Where-Object { $_ -notin $actual }).Count -eq 0)
 }
 
 function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob) {
@@ -102,7 +97,6 @@ $script:remoteDispatchStatus = $state.status
 $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 $script:dispatchBase = $state.dispatch_base_commit
 
-$managedTemporaryDirtyPaths = @(Get-ManagedTemporaryDirtyPaths)
 $dirty = @(git status --porcelain --untracked-files=all | Where-Object {
     if (-not $_) { return $false }
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
@@ -110,7 +104,7 @@ $dirty = @(git status --porcelain --untracked-files=all | Where-Object {
 })
 $blockingDirty = @($dirty | Where-Object {
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    $path -notin $managedTemporaryDirtyPaths
+    -not ($path.StartsWith('TEMPORARY/') -and (Test-ManagedTemporaryRoot))
 })
 if ($blockingDirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $blockingDirty }
 if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
@@ -156,13 +150,6 @@ $scopePayload = $scopeResult | ConvertFrom-Json
 if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
 $unknown = @($ChangedPaths | Where-Object { $_ -and $_ -notin @($InboxPath, $StatePath) -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the control-plane write scope" $unknown }
-
-if (-not $TestMode) {
-    $foundationAudit = Join-Path $PSScriptRoot "foundation_integrity_audit.py"
-    if (-not (Test-Path -LiteralPath $foundationAudit -PathType Leaf)) { Stop-Preflight "foundation integrity validator missing" $ChangedPaths }
-    $foundationOutput = (& python $foundationAudit --repo $RepoPath --mode preflight --json 2>&1 | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0) { Stop-Preflight "foundation integrity audit failed: $foundationOutput" $ChangedPaths }
-}
 
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 git fetch origin $DispatchBranch

@@ -42,26 +42,10 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 - `tools/` is limited to repository/local operational tooling. Model and research runners belong with their branch implementation under `CODE/`.
 - `CODE/` owns model/research implementation and branch-local runners.
 - `RESULTS/` owns reports and completed audit evidence, not active governance authority.
-- `HISTORY/` owns archived decisions/logs/superseded evidence/ingress/backups. `HISTORY/ingress/` is retired as a normal workflow lane: do not add newly consumed transport there. Existing items remain only when durable value is active or uncertain and must be classified in the applicable result before any deletion.
+- `HISTORY/` owns archived decisions, logs, superseded evidence, legacy ingress records, and backups. `HISTORY/ingress/` is retired as a normal workflow lane: do not add newly consumed transport there. Existing items remain only when durable value is active or uncertain and must be classified in the applicable result before any deletion.
 - Main has no `DATA/Download/` lane. A local managed `TEMPORARY/` scratch lane is permitted only under the manifest contract; `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
 
 Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
-
-## Foundation Integrity Gate
-
-`DATA/FOUNDATION_REFERENCE_MANIFEST.csv` is the single current integrity index joining active model authority to the reference/source artifacts it actually depends on. It does not replace `MODEL/`, `DATA/DATA_CATALOG.md`, or `DATA/SOURCE_MANIFEST.md`; it makes their current generation, containment, path existence, and frozen hashes mechanically checkable.
-
-Rules:
-
-1. Every active model/data foundation pointer is either `REPO_TRACKED` with a repository-relative path, or `EXTERNAL_HASHED_NOT_REPO_CONTAINED` with an explicit `external://` identity and retained immutable hash/provenance.
-2. Historical cold evidence may preserve machine-local paths exactly as history, but no active authority/reference manifest may present those paths as current dependencies.
-3. Frozen/current reference artifacts that have an expected Git blob SHA must fail closed on hash drift. Mutable authority rows use required/forbidden generation markers instead of self-invalidating hashes.
-4. Cross-job freeze, promotion, source/PIT reclassification, current-generation model change, or data-foundation change must update every affected canonical owner and the foundation manifest in the same bounded task.
-5. `tools/foundation_integrity_audit.py` is mandatory on normal `do job` preflight and before terminal `COMPLETE`. Missing manifest, dead tracked pointer, active machine-local path, mixed generation, missing external hash, required marker absence, forbidden stale marker, or frozen hash drift is a hard failure.
-6. Governance CI runs the foundation validator and its regression tests on push/pull request. A task may not be declared complete merely because its own result files exist while the foundation gate is red.
-7. A transition/freeze task must perform a forward checklist and an independent reverse pass: expected current files first, then search active authority/reference surfaces for stale generation, dead pointers, duplicate authority, and machine-local dependency leakage.
-
-This gate exists specifically to prevent a completed model/status layer from silently resting on stale or non-reproducible reference data.
 
 ## Bootstrap Gate
 

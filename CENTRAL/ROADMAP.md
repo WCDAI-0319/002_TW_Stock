@@ -58,29 +58,27 @@ F1 remains frozen and provisional solely as a future Job 2/Job 4 compatibility i
 
 No portfolio compounding, allocation, GIM optimization, or NAV optimization in Job 1.
 
-### Current Job 1 closure and data gates
+### Current Job 1 data gates
 
-Job1 research is `JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED` and is canonically owned by `MODEL/JOB1_RESEARCH_FREEZE.yaml`. Job1 selector, threshold, tier, retained-exit, label, and independent-trade accounting research is closed.
+Monster50's dated-industry reconstruction hard gap is closed. Rapid20 official PIT source certification remains blocked pending complete official OHLCV, independent lifecycle/transfer, discontinuity-event, and 0050 continuity inventories. TW-G's engine and source contracts are frozen, but the remaining 40 sensors require materially populated historical PIT panels before G can be treated as a data-complete historical conditioning ledger. Formal Monster50/Rapid20 rebuild follows its required source/data gates; Job 2 remains subject to explicit user approval.
 
-Monster50 and Rapid20 formal source/PIT/release blockers remain explicit data-certification blockers; they do not reopen Job1 alpha research. Monster50 dated-industry reconstruction is retained as versioned research input rather than formal PIT certification. Rapid20 formal certification remains blocked pending complete official OHLCV, independent lifecycle/transfer, discontinuity-event, and 0050 continuity inventories.
+Primary objective: maximize net expectancy/trade subject to sufficient density, stability, downside control, concentration sanity, execution feasibility, and PIT/source integrity.
 
-TW-G's engine and sensor semantics remain frozen, but JOB83R reconciled the current historical foundation to 69 conceptual sensors: 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, with 0/69 formally historical-verified under the project-wide trust policy. The current Job2 Market Safety entry classification is `JOB2_G_GATE_BLOCKED`.
-
-Primary Job1 objective is closed at the frozen research contract. No further Job1 alpha/exit tuning is authorized absent a new explicit user reopening decision.
+End with user gate.
 
 ## Job 2 - Portfolio / Market Safety / Allocation / Sizing
 
-Start from the frozen Job1 research contract in `MODEL/JOB1_RESEARCH_FREEZE.yaml` and the ownership delta in `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml`.
+Start from selected Job 1 core freeze.
 
-Job2 sequence is:
+Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for certified Market Safety / G use.
 
-`Market Safety / G -> causal stacking / cross-lane confirmation -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
+Add:
 
-Job 2 owns portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Causal stacking/confirmation belongs to Job2 and may consume frozen Job1 identities without retuning the Job1 base. Job 1 has no G-conditioned alpha-rule permission; G-conditioned alpha interaction remains Job4 ownership.
+`Market Safety / G -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
 
-Current entry state: `JOB2_G_GATE_BLOCKED`. Only Job2 Block A — Market Safety / TW-G source and historical-ledger closure — is eligible until the gate is explicitly reclassified to a permitted state. Blocks B-G do not start merely because a deterministic research ledger exists.
+Job 2 owns portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Job 1 has no G-conditioned alpha-rule permission; its frozen F1 compatibility interface does not transfer these responsibilities into Job 1.
 
-Each calendar year independently starts January 1 with NT$1,000,000 and ends at year-end mark-to-market for 2017-2025 only after upstream Job2 blocks are frozen and the portfolio/NAV block is authorized.
+Each calendar year independently starts January 1 with NT$1,000,000 and ends at year-end mark-to-market for 2017-2025.
 
 Measure yearly return, CAGR reference, MDD, capital utilization, idle cash, opportunity loss, turnover, exposure, crash behavior, losing-year behavior, G regime exposure, crash false positives, recovery delay, and missed upside.
 
@@ -146,5 +144,3 @@ Do not refit Jobs 1-4 after seeing Job 5 result. If poor, analyze, document, and
 Each job should end with Recommended Final, up to 3 meaningful candidates only when real alternatives exist, KPI comparison, robustness, PIT/source status, risk, and next-step implication.
 
 The user explicitly chooses final, candidate, revision, stop, or additional evidence.
-
-Every cross-job or foundation-changing terminal checkpoint must also pass the current foundation integrity gate in `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`; terminal completion may not leave active model/data authority on mixed generations.

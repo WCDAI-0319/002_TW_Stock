@@ -33,13 +33,6 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "config", "user.name", "Payload Test")
         (repo / "CENTRAL").mkdir()
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text('{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8")
-        data_root = repo / "DATA"
-        data_root.mkdir(parents=True, exist_ok=True)
-        (data_root / "FOUNDATION_REFERENCE_MANIFEST.csv").write_text(
-            "generation,id,role,path,containment,required,hash_policy,expected_git_blob_sha,required_marker,forbidden_marker,reference_hash,status\n"
-            "TEST_V1,AUTH,ACTIVE_AUTHORITY,CENTRAL/MAINLINE_AUTHORIZATION.json,REPO_TRACKED,true,EXISTS,,,,,CURRENT\n",
-            encoding="utf-8",
-        )
         if with_ingress:
             (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
         if known_skill:
@@ -187,14 +180,14 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code, payload)
             input_blob = self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
-            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "ACTIVE")):
-                command = [
-                    "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
-                    "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
-                ]
-                if action == "PENDING":
-                    command += ["-Reason", "fixture pending decision"]
-                result = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "RUNNING")):
+                result = subprocess.run(
+                    [
+                        "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
+                        "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
+                    ],
+                    cwd=repo, capture_output=True, text=True,
+                )
                 self.assertEqual(0, result.returncode, result.stderr)
                 self._git(repo, "fetch", "origin", "gpt-dispatch")
                 state = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")

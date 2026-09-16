@@ -4,23 +4,7 @@ Status: ACTIVE
 
 ## Data Authority
 
-This file owns data role, provenance class, timing discipline, and formal input status. `DATA/SOURCE_MANIFEST.md` owns concrete source inventory and hashes. `DATA/FOUNDATION_REFERENCE_MANIFEST.csv` is the current integrity index that proves which model/reference artifacts are repo-tracked versus explicitly external hashed dependencies.
-
-## Current Canonical Foundation
-
-Generation: `GOV64R_FOUNDATION_V1`.
-
-The current Job1/Job2 foundation is not the older Job37 checkpoint. Current pointers are:
-
-- frozen Job1 research package: `DATA/derived/job1_final/job80r_final_research_contract_20260915/`;
-- causal stacking research evidence: `DATA/derived/job1_alpha_research/job82r_rapid_denominator_stacking_20260916/`;
-- current TW-G3 deterministic research foundation: `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/`;
-- Job2 entry-gate reconciliation: `DATA/derived/job2_entry/job83r_twg_gate_20260916/`;
-- current TW-G sensor integrity semantics: `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`.
-
-Current TW-G3 state is 69 conceptual sensors, 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`; project-wide formal historical status remains 0/69 verified and the Job2 gate remains `JOB2_G_GATE_BLOCKED`. Contract/replay existence must not be described as historical PIT completeness.
-
-The bootstrap `DATA/Initials/...` names and older Job37/Job34 entries below are historical provenance labels only. Their presence in this catalog is not a claim that those paths are present in a clean current clone. Current containment/existence truth is exclusively reconciled in `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`; non-repo dependencies are classified there as `EXTERNAL_HASHED_NOT_REPO_CONTAINED` with retained hash/provenance.
+This file owns data role, provenance class, timing discipline, and formal input status. `DATA/SOURCE_MANIFEST.md` owns concrete source inventory and hashes.
 
 ## Development Boundary
 
@@ -81,52 +65,41 @@ Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ON
 
 `COPY_AS_SOURCE` means approved for formal source use and does not require physical duplication. Prefer path reference, hash, and manifest. Physical copy only when isolation, portability, or immutability requires it.
 
-## Initial File Classification — Historical Bootstrap Provenance
-
-The paths in this table are bootstrap-era names, not current clone existence guarantees; current external containment/hashes are in `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`.
+## Initial File Classification
 
 | File | Role | Provenance | Authority status | Destination | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `DATA/Initials/Initial_Files/yearly_2017.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2018.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2019.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2020.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2021.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2022.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2023.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2024.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/yearly_2025.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
-| `DATA/Initials/Initial_Files/飆股.zip` | Run One evidence/workspace pack | user-supplied bootstrap input | evidence only, not authority | historical bootstrap archive label | `REFERENCE_ONLY` | current containment is external hashed provenance |
+| `DATA/Initials/Initial_Files/yearly_2017.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2017.csv` |
+| `DATA/Initials/Initial_Files/yearly_2018.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2018.csv` |
+| `DATA/Initials/Initial_Files/yearly_2019.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2019.csv` |
+| `DATA/Initials/Initial_Files/yearly_2020.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2020.csv` |
+| `DATA/Initials/Initial_Files/yearly_2021.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2021.csv` |
+| `DATA/Initials/Initial_Files/yearly_2022.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2022.csv` |
+| `DATA/Initials/Initial_Files/yearly_2023.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2023.csv` |
+| `DATA/Initials/Initial_Files/yearly_2024.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2024.csv` |
+| `DATA/Initials/Initial_Files/yearly_2025.zip` | annual source data package | user-supplied bootstrap input | pending PIT/source certification | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` until Job 0/source audit | contains `yearly_2025.csv` |
+| `DATA/Initials/Initial_Files/飆股.zip` | Run One evidence/workspace pack | user-supplied bootstrap input | evidence only, not authority | `DATA/Initials/` archive, manifest reference | `REFERENCE_ONLY` for targeted Job 0 recovery | large pack, 6560 zip entries, includes prior workspace/log structure |
 
-## Job 1 / Job2 Current Materialized Evidence
+## Job 1 Materialized Source Evidence
 
-| ID | Role | Current path | Period | PIT / trust status | Known limitations |
+The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOUNDATION.md` is planning metadata, not materialized evidence. It cannot change a PIT status or satisfy a current Monster50 prerequisite.
+
+| ID | Role | Local path | Period | PIT status | Known limitations |
 | --- | --- | --- | --- | --- | --- |
-| `JOB80-FINAL-RESEARCH-CONTRACT-20260915` | frozen Job1 research contract, signal registry, retained trade ledger | `DATA/derived/job1_final/job80r_final_research_contract_20260915/` | 2017-2025 | `RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED` | research freeze is reproducible; no portfolio/NAV semantics |
-| `JOB82-RAPID-DENOMINATOR-STACKING-20260916` | Rapid global denominator and causal stacking evidence | `DATA/derived/job1_alpha_research/job82r_rapid_denominator_stacking_20260916/` | 2018-2025 evaluable Rapid denominator plus frozen event stacks | `RESEARCH_ONLY` | stacking is Job2 evidence, not yet a live rule |
-| `TW-G3-HISTORICAL-FOUNDATION-20260913` | current deterministic TW-G3 research source/coverage/state foundation | `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/` | 2,194 Taiwan decision dates, 2017-2025 | `RESEARCH_ONLY_NOT_FORMAL_HISTORICAL_VERIFIED` | 2017 has no usable G state; P5/P7 operational coverage remains zero; formal historical verified 0/69 |
-| `JOB83-JOB2-GATE-20260916` | current Job2 TW-G entry-gate reconciliation | `DATA/derived/job2_entry/job83r_twg_gate_20260916/` | 2017-2025 | `JOB2_G_GATE_BLOCKED` | exact sensor-family blockers retained; no fabricated fills |
-| `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | not formal PIT certification; no static backfill permitted |
-| `M50-CA-ACCOUNTING-CLOSURE-20260910` | targeted corporate-action accounting research closure | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` | 2017-2025 affected paths | `PIT_PROXY_RESEARCH_ONLY` | entitlement terms remain source-missing for affected events |
+| `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | Coverage audit retains a fail-closed residual; no static backfill permitted. |
+| `M50-D35-CONTROLLED-COPY` | controlled historical exclusion-rule evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | historical | `DIAGNOSTIC_ONLY` | Outcome-tainted discovery; not a live inference input. |
+| `TW-G-GPT-HANDOFF-20260910` | consumed GPT handoff Run One reference/evidence package | `HISTORY/ingress/tw_g_gpt_handoff_20260910/` | historical contracts and PIT input panels | `REFERENCE_ONLY` | Preserves Run One source path, SHA256, authority label, and PIT note in `EVIDENCE_MANIFEST.md`; it is not new Run Two canonical model truth or a materialized daily TW-G state ledger. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | deterministic Job 1 TW-G source/coverage/state foundation | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Superseded as the current recovery artifact by Job37's 30-materialized / 39-pending replay. Job37 rejected reuse of the raw `MI_MARGN` cache because replay hash diverged from Job34; see the Job37 recovery manifest. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-JOB37-20260912` | deterministic P2.4-recovered TW-G checkpoint | `DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Thirty sensors are PIT-certified materialized, including P2.4 from ALFRED first-release SLOOS exports. Twenty-seven ORIGINAL and twelve `REPLACEMENT_V1` contracts remain date-level NA; no canonical promotion is allowed. |
+| `M50-CA-ACCOUNTING-CLOSURE-20260910` | targeted Monster50 corporate-action economic-accounting closure | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` | 2017-2025 affected paths | `PIT_PROXY_RESEARCH_ONLY` | Official TWT49U snapshots preserve event date/pre-close/reference-price, but all 111 affected events lack required entitlement terms and are fail-closed; no event is a formal adjusted-price certification. |
 
-## Historical / Superseded Checkpoints
-
-The following remain provenance only and are not current foundation pointers:
-
-- `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`
-- `DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912/`
-- consumed Run One handoff under `HISTORY/ingress/tw_g_gpt_handoff_20260910/`
-- outcome-tainted D35 exclusion diagnostic evidence.
-
-## Selected Source-Specific Historical Evidence
-
-| ID | Role | Historical path / identity | Period | Frequency | PIT status | Known limitations |
-| --- | --- | --- | --- | --- | --- | --- |
-| `M50-INDUSTRY-SEED-TWSE-20170103` | official historical broad-industry seed | historical `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | as-of `2017-01-03` | dated seed snapshot | `PIT_AMBER` | one date only; not a certified interval chain |
-| `M50-0050-TWSE-202501` | official 0050 monthly OHLCV route probe | historical `DATA/raw/monster50_pit/TWSE/0050/2025-01/` | `2025-01` only | monthly historical response | `PIT_AMBER` | route probe only; no full 2017-2025 continuity |
-| `M50-LEGACY-OHLCV-2017-2025` | recovered Run One annual OHLCV packages | `external://run-one/HISTORY/legacy_sources` | 2017-2025 | daily | `PIT_PROXY_RESEARCH_ONLY` | external hashed dependency; vendor/revision/CA treatment not formally certified |
-| `M50-MARKET-TWSE-20170103` | official listed-market day response | historical `DATA/raw/monster50_pit/TWSE/market/2017-01-03/` | `2017-01-03` | daily | `PIT_AMBER` | one-day anchor only |
-| `TWSE-TWT49U-EXRIGHT-2017-2025` | official ex-right/ex-dividend reference-price events | historical ignored/local raw route; retained derived evidence only | 2017-2025 | event | `PIT_PROXY_RESEARCH_ONLY` | quarantine support only; not a price-adjustment ledger |
+| ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `M50-INDUSTRY-SEED-TWSE-20170103` | official historical broad-industry seed | `DATA/raw/monster50_pit/TWSE/2017-01-03-expanded-categories/` | as-of `2017-01-03` | dated seed snapshot | raw JSON payloads, normalized membership CSV, reconciliation JSON, source manifest JSON | not certified for historical decision-time use; do not feed formal scanner | historical endpoint may be revised and has no complete event/listing/delisting chain | `PIT_AMBER` | one date only; current rebuilt D31/D36 requires a certified interval chain. D20 Type1/multiplier lineage is legacy-only. |
+| `M50-0050-TWSE-202501` | official 0050 monthly OHLCV route probe | `DATA/raw/monster50_pit/TWSE/0050/2025-01/` | `2025-01` only | monthly historical response | raw JSON and local source manifest | retrieval from a historical endpoint is not original decision-time availability | full history, raw/adjusted price reconciliation, and corporate-action event ledger are absent | `PIT_AMBER` | 15 rows only; do not feed a formal scanner, benchmark result, or price-derived feature pipeline. |
+| `M50-LEGACY-OHLCV-2017-2025` | recovered nested Run One annual OHLCV packages | read-only `飆股/HISTORY/legacy_sources/` | 2017-2025 | daily | `date,code,name,volume,open,high,low,close` | research proxy only; original availability unknown | vendor, revisions, and corporate-action treatment are absent | `PIT_PROXY_RESEARCH_ONLY` | official 2017-01-03 anchor has 951 exact common rows; usable only with corporate-action quarantine for research validation, never formal certification. |
+| `M50-MARKET-TWSE-20170103` | official listed-market day response | `DATA/raw/monster50_pit/TWSE/market/2017-01-03/` | `2017-01-03` | daily | raw response plus normalized OHLCV | historical endpoint retrieval does not prove original availability | raw/adjusted reconciliation absent | `PIT_AMBER` | 982 rows; source bytes/hash are recorded. Do not use for formal scanner or full-period validation. |
+| `TWSE-TWT49U-EXRIGHT-2017-2025` | official ex-right/ex-dividend reference-price events | ignored `DATA/raw/monster50_pit/TWSE/ex_right/<year>/` | 2017-2025 | event | raw response plus normalized event rows | event-date close then next session; historical retrieval does not prove original availability | source revision/vintage risk remains | `PIT_PROXY_RESEARCH_ONLY` | 9,002 events; only use to quarantine the event date and next 60 trading sessions in raw-price research replay, never as formal adjusted-price certification. |
 
 ## Project-wide Forward PIT Gate
 

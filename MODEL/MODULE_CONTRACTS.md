@@ -2,10 +2,6 @@
 
 Status: ACTIVE
 
-## Current Job1 Freeze Authority
-
-Job1 research is frozen by `MODEL/JOB1_RESEARCH_FREEZE.yaml` with status `JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED`. Older Run One recovery, incumbent, candidate, or challengeable-research wording below is historical design context only where it conflicts with that freeze. Job2 may consume frozen Job1 event/tier identity but may not retune the Job1 base.
-
 ## Inheritance Classes
 
 Every material Run One rule, module, or data artifact should be classified as `MUST_PRESERVE_CONTRACT`, `STRONG_PRIOR_REBUILD`, `CHALLENGEABLE_INCUMBENT`, `DIAGNOSTIC_ONLY`, or `SUPERSEDED_BY_USER`.
@@ -30,7 +26,7 @@ Do not redesign G from zero merely because source certification is incomplete.
 
 Job 1 is a pure core alpha baseline and may not consume G as an active Select/Entry/Profit/Exit input or tune alpha rules by G state. Calendar years remain post-hoc robustness and attribution dimensions only; they may not select live parameters. F1 remains frozen/provisional only as a compatibility interface for future work and may not be retuned in Job 1.
 
-Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Job2 also owns causal cross-lane stacking/confirmation using frozen Job1 identities. Job 4 exclusively owns approved G-conditioned cross-module interaction optimization, including any Select/Entry/Profit/Exit sensitivity to frozen G outputs. No alpha branch may redefine or tune G from alpha outcomes.
+Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Job 4 exclusively owns approved G-conditioned cross-module interaction optimization, including any Select/Entry/Profit/Exit sensitivity to frozen G outputs. No alpha branch may redefine or tune G from alpha outcomes.
 
 #### Latest Approved TW-G Fingerprint
 
@@ -54,7 +50,7 @@ Before formal Job 2 Market Safety/G use or Job 4 G-conditioned interaction work,
 
 `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` owns the exact approved state-transition, source, PIT, coverage, and replay contract for this gate. It preserves the current `0.70/0.30` PoolRisk aggregation and exact `0.65` Recovery Wave 2 cap; superseded median/max aggregation and variable Recovery Wave 2 ranges remain prohibited.
 
-The current Job2 entry classification is `JOB2_G_GATE_BLOCKED`; `RESULTS/JOB83R_JOB1_FREEZE_AND_JOB2_ENTRY_GATE_20260916.md` and `DATA/derived/job2_entry/job83r_twg_gate_20260916/` own the evidence. The dated approval record at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md` remains provenance, not parallel authority.
+The dated approval record is preserved at `HISTORY/decisions/JOB1_G_CONDITIONING_DELTA_20260910.md` for provenance, not parallel authority.
 
 ## M / Allocation
 
@@ -104,31 +100,40 @@ Historical Run One Crash Permission behavior is evidence/strong prior where comp
 
 Recovery is distinct and must measure first meaningful recovery wave participation, second-wave participation, delay, missed upside, and false recovery cost.
 
-## Job1 Frozen Select / Entry
+## Select / Entry Strong Priors
 
-Job1 no longer treats Select/Entry as an open research area. The frozen tier identities and retained policies are owned by `MODEL/JOB1_RESEARCH_FREEZE.yaml`; `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` and lane-local recovery files remain detailed recovered/formula references only.
+Run Two must not treat Select/Entry as blank slate. Run One contains Monster50 formulas/generation logic, Rapid20 formulas/generator lineage, lane-specific Entry policies, timing contracts, strong/weak tier concepts, and source/PIT blockers.
 
-Frozen tiers:
+Required behavior:
 
-- Monster50 Radar `B_PARENT_REFERENCE`; Core `B_SOFT_W0.5_S3.50`; High-Precision `NOT_ASSIGNED`; retained policy `M50_TERMINAL_40BD`.
-- Rapid20 Radar `D93_8_PARENT_UNCAPPED`; Core `REFINE_S_R0.450_V2.500_D36_ON`; High-Precision `W_V2.100_R0.750_D36_ON`; retained policy `D46-MAX-T40-20BD`.
+1. preserve defined formula/hypothesis as strong prior where verified
+2. rebuild trusted source/PIT chain
+3. fresh-regenerate
+4. reproduce/compare
+5. challenge only when justified
 
-The frozen research package remains `RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED`. Source/PIT/release blockers remain explicit data gates; they do not reopen alpha selection or exit research.
+Accepted D65/D73-style ledgers are regression/history, not the fresh generation starting point.
 
-## Monster50 Recovered Dependency Detail
+## Monster50 Strong Prior
 
-`MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` remains the detailed recovered source/dependency map for D31/D36 plus D42/D43, D44, D69, and D72. Its source requirements remain relevant to formal certification, but it does not supersede the later frozen tier identities in `MODEL/JOB1_RESEARCH_FREEZE.yaml`. D20 Type1/taxonomy/semiconductor split/multiplier lineage remains `LEGACY_ONLY`.
+The current Monster50 contract is `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`: D31/D36 Select/Entry plus D42/D43, D44, D69, and D72. Its direct current source requirements are raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and a fresh source-generated D31/D36 attachment. D20 Type1/taxonomy/semiconductor split/multiplier lineage is `LEGACY_ONLY`; it cannot become a current blocker without direct latest-generation evidence.
 
-## Rapid20 Recovered Dependency Detail
+## Rapid20 Strong Prior
 
-`MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md` records the recovered D93-8/D32/D36/D46 lineage and formal source blockers. The current frozen Rapid20 tier identities are fixed by `MODEL/JOB1_RESEARCH_FREEZE.yaml`; D56/D58/D63/Filler20 historical paths do not reopen Job1.
+Job 0 must recover and verify current Rapid20 lineage, including where supported: raw-OHLCV generated scanner lineage; D32/D36 Select/Entry lineage; D46 Fast profit/exit candidate; unresolved D56/D58 quick-exit ownership; prior-year threshold discipline; decision-time-only inputs.
 
-## Job1 Frozen Profit / Exit
+Treat unresolved ownership as unresolved, not as permission to silently choose.
 
-Job1 Profit/Hold/Exit is frozen at the retained policies above. Historical D42/D43, D44, D69, D72, D46 and related alternatives remain evidence/provenance. Job2 may apply downstream market-safety, crash, recovery, allocation, and sizing constraints without rewriting those frozen base exit identities; G-conditioned alpha/exit interaction remains Job4 ownership.
+## Profit / Exit Research
+
+Profit and Exit remain challengeable research areas.
+
+Preserve current Run One behaviors as incumbents/evidence: Monster50 D42/D43, Monster50 D44, D69, D72, Rapid20 D46 Fast, and D56/D58 unresolved semantics.
+
+Profit research may compare fast-turnover/compound, max-profit, and balanced styles where useful. Do not require exactly three candidates when fewer genuine alternatives exist.
+
+Exit research should distinguish bad-stock early failure, main-move end, post-profit continuation/hold, capital release, overlay exit, and market-driven risk exit.
 
 ## Project-wide Data Trust Gate
 
 All current model modules defer their shared forward-PIT and historical-reconstruction vocabulary to `DATA/PROJECT_DATA_TRUST_POLICY.md`. A module's existing formal-source requirement is never weakened by this shared gate.
-
-The current model/reference-data closure map is `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`; it is an integrity index, not a competing semantic authority.

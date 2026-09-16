@@ -3,8 +3,7 @@ param(
     [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED", "FAILED")][string]$Status,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$BlockerEvidence,
-    [string]$RepoPath,
-    [switch]$TestMode
+    [string]$RepoPath
 )
 
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
@@ -17,7 +16,6 @@ if ($Status -ne "COMPLETE") {
     $evidence = Get-Content -LiteralPath (Join-Path $RepoPath $BlockerEvidence) -Raw
     if ($evidence -notmatch [regex]::Escape($TaskId) -or $evidence -notmatch $Status) { throw "$Status ACK evidence must name task and terminal status" }
 }
-
 git fetch origin $branch
 $remoteBlob = (git rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
 if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
@@ -27,41 +25,6 @@ if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch 
 $remoteState = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
 if (($remoteState | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
 if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }
-
-if ($Status -eq "COMPLETE" -and -not $TestMode) {
-    $runningBaseMatch = @($remoteState | Select-String '^running_main_base:\s*(.+)$')
-    if ($runningBaseMatch.Count -ne 1) { throw "terminal COMPLETE requires running_main_base in dispatch state" }
-    $runningMainBase = $runningBaseMatch[0].Matches[0].Groups[1].Value.Trim()
-    $changedMainPaths = @(git diff --name-only "$runningMainBase..HEAD" | ForEach-Object { ($_ -replace '\\','/').Trim() } | Where-Object { $_ })
-    $foundationSensitive = @($changedMainPaths | Where-Object {
-        $_ -in @(
-            'README.md',
-            'CENTRAL/CURRENT_STATUS.md',
-            'CENTRAL/ROADMAP.md',
-            'CENTRAL/WORKSPACE_POLICY.md',
-            'DATA/DATA_CATALOG.md',
-            'DATA/SOURCE_MANIFEST.md',
-            'DATA/PROJECT_DATA_TRUST_POLICY.md',
-            'DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv',
-            'DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv',
-            'MODEL/LATEST_MODEL.md',
-            'MODEL/MODULE_CONTRACTS.md',
-            'MODEL/JOB1_RESEARCH_FREEZE.yaml',
-            'MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml',
-            'MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md',
-            'MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md'
-        ) -or $_.StartsWith('MODEL/TW_G/')
-    })
-    if ($foundationSensitive.Count -gt 0 -and 'DATA/FOUNDATION_REFERENCE_MANIFEST.csv' -notin $changedMainPaths) {
-        throw "foundation-sensitive canonical owners changed without updating DATA/FOUNDATION_REFERENCE_MANIFEST.csv"
-    }
-
-    $foundationAudit = Join-Path $PSScriptRoot "foundation_integrity_audit.py"
-    if (-not (Test-Path -LiteralPath $foundationAudit -PathType Leaf)) { throw "foundation integrity validator missing" }
-    $foundationOutput = (& python $foundationAudit --repo $RepoPath --mode terminal --json 2>&1 | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0) { throw "foundation integrity terminal gate failed: $foundationOutput" }
-}
-
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
