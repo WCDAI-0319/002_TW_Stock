@@ -1,5 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
+status: COMPLETE
 task_id: GOV64R-FOUNDATION-CANONICALIZATION-AND-GUARDS-20260916
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: afc35ac8fcad842293fcfd0a4f6d5a6d51c434c8
@@ -9,5 +8,3 @@ dispatch_base_commit: f7a863bcfc54763f63d0765acae1803a5d8c7cbc
 dispatch_parent_commit: 4853944522e602ffa7b1f50c9e59c99536df20ca
 mainline_job: JOB2
 uses_2026_outcomes: false
-running_main_base: f7a863bcfc54763f63d0765acae1803a5d8c7cbc
-running_input_blob: afc35ac8fcad842293fcfd0a4f6d5a6d51c434c8
