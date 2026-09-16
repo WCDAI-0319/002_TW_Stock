@@ -1,11 +1,11 @@
 status: READY
-task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
+task_id: GOV-JOB2-MAINLINE-AUTHORIZATION-SYNC-20260916
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 656013941981de4db6b3b32e1ea54d2e4e5a9731
+input_hash_or_blob: 1bc70dd22f5f8c4003811d4aa39083d740c50549
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: f758e5a9d7c2f118cb10f471f0afeda0e62028d0
-dispatch_parent_commit: 2000379305659c7cb25bbbbb8fdf0cd48f0f5699
-mainline_job: JOB2
+dispatch_parent_commit: 9e6769b7916c1cc64b8653e10e4e3eb3dfdd9ac7
+mainline_job: JOB1
 uses_2026_outcomes: false
 executor_status: NOT_STARTED
