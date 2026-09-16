@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
+status: READY
+task_id: GOV64R-FOUNDATION-CANONICALIZATION-AND-GUARDS-20260916
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: f69087bf8973d530cc140f1e07f3f76567f49960
+input_hash_or_blob: afc35ac8fcad842293fcfd0a4f6d5a6d51c434c8
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: d7d093614c457f027020489a9115b8cb4a011197
-dispatch_parent_commit: 3f854a81e6a7e1d0e421f47b2e1634e88b2a584f
+dispatch_base_commit: f7a863bcfc54763f63d0765acae1803a5d8c7cbc
+dispatch_parent_commit: 4853944522e602ffa7b1f50c9e59c99536df20ca
 mainline_job: JOB2
 uses_2026_outcomes: false
+executor_status: NOT_STARTED
