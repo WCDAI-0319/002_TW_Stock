@@ -24,6 +24,7 @@ REQUIRED_COLUMNS = {
     "status",
 }
 ACTIVE_TEXT_ROLES = {"ACTIVE_AUTHORITY", "ACTIVE_REFERENCE"}
+MARKER_TEXT_ROLES = ACTIVE_TEXT_ROLES | {"ACTIVE_TOOL"}
 WINDOWS_ABS = re.compile(r"(?i)(?:^|[\s=:(\[\"'])?[A-Z]:\\")
 POSIX_USER_ABS = re.compile(r"(?:^|[\s=:(\[\"'])(?:/Users/|/home/[^/]+/)")
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$", re.I)
@@ -155,13 +156,13 @@ def audit_repository(repo: Path) -> dict:
         elif hash_policy != "EXISTS":
             issues.append(_issue("HASH_POLICY_INVALID", row_id, raw_path, hash_policy))
 
-        if role in ACTIVE_TEXT_ROLES:
+        if role in MARKER_TEXT_ROLES:
             try:
                 text = data.decode("utf-8-sig")
             except UnicodeDecodeError:
-                issues.append(_issue("ACTIVE_TEXT_NOT_UTF8", row_id, raw_path, "active authority/reference must be UTF-8 text"))
+                issues.append(_issue("ACTIVE_TEXT_NOT_UTF8", row_id, raw_path, "active authority/reference/tool must be UTF-8 text"))
                 continue
-            if WINDOWS_ABS.search(text) or POSIX_USER_ABS.search(text):
+            if role in ACTIVE_TEXT_ROLES and (WINDOWS_ABS.search(text) or POSIX_USER_ABS.search(text)):
                 issues.append(_issue("ABSOLUTE_LOCAL_PATH", row_id, raw_path, "active authority/reference contains a machine-local absolute path"))
             for marker in _split_markers(row.get("required_marker", "")):
                 if marker not in text:
