@@ -47,11 +47,17 @@ function Test-ManagedTemporaryRoot {
     foreach ($entry in $entries) {
         foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
         if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
-        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not $entry.path.Replace("\\", "/").StartsWith("TEMPORARY/")) { return $false }
+        $normalized = ($entry.path -replace '\\','/').Trim()
+        if ([string]::IsNullOrWhiteSpace($normalized) -or -not $normalized.StartsWith("TEMPORARY/")) { return $false }
     }
-    $expected = @($entries | ForEach-Object { $_.path.Replace("\\", "/") })
+    $expected = @($entries | ForEach-Object { ($_.path -replace '\\','/').Trim() })
     if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return $false }
-    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { "TEMPORARY/" + $_.FullName.Substring($temporaryRoot.Length + 1).Replace("\\", "/") })
+    $manifestFull = [System.IO.Path]::GetFullPath($manifestPath)
+    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object {
+        [System.IO.Path]::GetFullPath($_.FullName) -ne $manifestFull
+    } | ForEach-Object {
+        ([System.IO.Path]::GetRelativePath($RepoPath, $_.FullName) -replace '\\','/').Trim()
+    })
     return (@($actual | Where-Object { $_ -notin $expected }).Count -eq 0 -and @($expected | Where-Object { $_ -notin $actual }).Count -eq 0)
 }
 
@@ -150,6 +156,13 @@ $scopePayload = $scopeResult | ConvertFrom-Json
 if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
 $unknown = @($ChangedPaths | Where-Object { $_ -and $_ -notin @($InboxPath, $StatePath) -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the control-plane write scope" $unknown }
+
+if (-not $TestMode) {
+    $foundationAudit = Join-Path $PSScriptRoot "foundation_integrity_audit.py"
+    if (-not (Test-Path -LiteralPath $foundationAudit -PathType Leaf)) { Stop-Preflight "foundation integrity validator missing" $ChangedPaths }
+    $foundationOutput = (& python $foundationAudit --repo $RepoPath --mode preflight --json 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { Stop-Preflight "foundation integrity audit failed: $foundationOutput" $ChangedPaths }
+}
 
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 git fetch origin $DispatchBranch
