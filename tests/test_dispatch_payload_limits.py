@@ -187,7 +187,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code, payload)
             input_blob = self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
-            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "RUNNING")):
+            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "ACTIVE")):
                 command = [
                     "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
                     "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
