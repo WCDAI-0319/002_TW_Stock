@@ -17,4 +17,4 @@ job_status: `JOB83R_JOB1_FREEZE_AND_JOB2_ENTRY_GATE_COMPLETE`
 
 ## Next Gate
 
-Only Job2 Block A — Market Safety / TW-G source and historical-ledger closure — is eligible next. It must close enough original historical panels and formal trust state to reclassify the G gate without fabricated fills. Blocks B-G remain stopped until the G gate is explicitly reclassified and reviewed.
+After terminal `JOB83R`, only Job2 Block A — Market Safety / TW-G source and historical-ledger closure — is eligible next. It must close enough original historical panels and formal trust state to reclassify the G gate without fabricated fills. Blocks B-G remain stopped until the G gate is explicitly reclassified and reviewed.
