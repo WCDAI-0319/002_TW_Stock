@@ -2,6 +2,8 @@
 
 Status: `CURRENT_DEFINITION_RECOVERED__FINAL_SOURCE_TRADEOFF`
 
+The formal current Job1 research freeze is `MODEL/JOB1_RESEARCH_FREEZE.yaml`. This recovered definition remains explanatory/source-contract detail and may not reopen frozen Job1 selectors, tiers, exits, labels, or accounting semantics.
+
 ## Core Objective
 
 Identify decision-time conditions associated with the historical mother population that subsequently achieved more than 50% from next tradable open within 20 trading sessions. The 20-session condition is an ex-post research label only. It is never a live entry signal, rank input, profit target, holding cap, or forced exit.

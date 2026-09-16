@@ -2,6 +2,8 @@
 
 Status: `CURRENT_DEFINITION_RECOVERED__RESEARCH_PROXY_CANDIDATE_ONLY`
 
+The formal current Job1 research freeze is `MODEL/JOB1_RESEARCH_FREEZE.yaml`. This recovered definition remains explanatory/source-contract detail and may not reopen frozen Job1 selectors, tiers, exits, labels, or accounting semantics.
+
 ## Core Objective
 
 Generate short-horizon, raw-OHLCV based momentum events and manage them with a rapid profit/failure policy. The historical 30% within 10-trading-session outcome is evaluation-only; it is not a live signal or forced exit.

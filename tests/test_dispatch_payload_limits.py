@@ -33,6 +33,12 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "config", "user.name", "Payload Test")
         (repo / "CENTRAL").mkdir()
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text('{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8")
+        (repo / "DATA").mkdir(exist_ok=True)
+        (repo / "DATA" / "FOUNDATION_REFERENCE_MANIFEST.csv").write_text(
+            "generation,id,role,path,containment,required,hash_policy,expected_git_blob_sha,required_marker,forbidden_marker,reference_hash,status\n"
+            "FIXTURE,AUTH,OTHER,CENTRAL/MAINLINE_AUTHORIZATION.json,REPO_TRACKED,true,EXISTS,,,,,CURRENT\n",
+            encoding="utf-8",
+        )
         if with_ingress:
             (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
         if known_skill:
@@ -180,12 +186,15 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code, payload)
             input_blob = self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
-            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "RUNNING")):
+            for action, expected in (("PENDING", "PENDING"), ("CONTINUE", "ACTIVE")):
+                command = [
+                    "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
+                    "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
+                ]
+                if action == "PENDING":
+                    command += ["-Reason", "fixture pause"]
                 result = subprocess.run(
-                    [
-                        "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
-                        "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
-                    ],
+                    command,
                     cwd=repo, capture_output=True, text=True,
                 )
                 self.assertEqual(0, result.returncode, result.stderr)

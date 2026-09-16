@@ -6,6 +6,14 @@ Status: ACTIVE
 
 This file owns data role, provenance class, timing discipline, and formal input status. `DATA/SOURCE_MANIFEST.md` owns concrete source inventory and hashes.
 
+## Current Canonical Foundation
+
+Generation: `GOV64R_FOUNDATION_V1`.
+
+Current Job1/Job2 source and reference closure is indexed in `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`. It distinguishes tracked frozen/research artifacts from explicitly external-hashed source dependencies; it does not promote research replay into PIT certification.
+
+Current TW-G truth is the JOB83R reconciliation: 69 conceptual sensors, 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, and 0/69 project-wide formal historical verification. The deterministic TW-G3 ledger is evidence only; `JOB2_G_GATE_BLOCKED` remains controlling.
+
 ## Development Boundary
 
 Development and evaluation before forward check:
@@ -65,7 +73,9 @@ Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ON
 
 `COPY_AS_SOURCE` means approved for formal source use and does not require physical duplication. Prefer path reference, hash, and manifest. Physical copy only when isolation, portability, or immutability requires it.
 
-## Initial File Classification
+## Initial File Classification — Historical Bootstrap Provenance
+
+These bootstrap-era paths are provenance labels, not current clone-existence guarantees. Current containment is owned by `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`.
 
 | File | Role | Provenance | Authority status | Destination | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -89,8 +99,9 @@ The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOU
 | `M50-INDUSTRY-RECONSTRUCTION-20260909` | user-approved dated-industry reconstruction inputs | `DATA/derived/monster50_job1/industry_reconstruction_20260909/` | 2017-2025 reconstruction | `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` | Coverage audit retains a fail-closed residual; no static backfill permitted. |
 | `M50-D35-CONTROLLED-COPY` | controlled historical exclusion-rule evidence | `DATA/derived/D35_LOW_GROWTH_EXCLUSION_MINIMIZATION/low_growth_exclusion_minimized_rules_D35.csv` | historical | `DIAGNOSTIC_ONLY` | Outcome-tainted discovery; not a live inference input. |
 | `TW-G-GPT-HANDOFF-20260910` | consumed GPT handoff Run One reference/evidence package | `HISTORY/ingress/tw_g_gpt_handoff_20260910/` | historical contracts and PIT input panels | `REFERENCE_ONLY` | Preserves Run One source path, SHA256, authority label, and PIT note in `EVIDENCE_MANIFEST.md`; it is not new Run Two canonical model truth or a materialized daily TW-G state ledger. |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | deterministic Job 1 TW-G source/coverage/state foundation | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Superseded as the current recovery artifact by Job37's 30-materialized / 39-pending replay. Job37 rejected reuse of the raw `MI_MARGN` cache because replay hash diverged from Job34; see the Job37 recovery manifest. |
-| `TW-G-HISTORICAL-DAILY-FOUNDATION-JOB37-20260912` | deterministic P2.4-recovered TW-G checkpoint | `DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Thirty sensors are PIT-certified materialized, including P2.4 from ALFRED first-release SLOOS exports. Twenty-seven ORIGINAL and twelve `REPLACEMENT_V1` contracts remain date-level NA; no canonical promotion is allowed. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | historical deterministic Job 1 TW-G checkpoint | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Historical evidence only; it is not the current foundation and does not establish current source/PIT completeness. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-JOB37-20260912` | historical P2.4-recovery checkpoint | `DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Historical evidence only. The current reconciliation is JOB83R/TW-G3; no single historical sensor recovery promotes the Job2 gate. |
+| `TW-G-HISTORICAL-DAILY-FOUNDATION-TWG3-20260913` | current deterministic research foundation and fail-closed coverage evidence | `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/` | 2,194 Taiwan decision dates, 2017-01-03 through 2025-12-31 | `RESEARCH_INTEGRITY_ONLY__JOB2_G_GATE_BLOCKED` | 34 `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`; 0/69 project-wide formal historical verification. |
 | `M50-CA-ACCOUNTING-CLOSURE-20260910` | targeted Monster50 corporate-action economic-accounting closure | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` | 2017-2025 affected paths | `PIT_PROXY_RESEARCH_ONLY` | Official TWT49U snapshots preserve event date/pre-close/reference-price, but all 111 affected events lack required entitlement terms and are fail-closed; no event is a formal adjusted-price certification. |
 
 | ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |

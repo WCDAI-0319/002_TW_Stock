@@ -3,12 +3,27 @@ param(
     [Parameter(Mandatory = $true)][ValidateSet("COMPLETE", "BLOCKED", "FAILED")][string]$Status,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$BlockerEvidence,
-    [string]$RepoPath
+    [string]$RepoPath,
+    [switch]$TestMode
 )
 
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 Set-Location $RepoPath
 $branch = "gpt-dispatch"
+function Resolve-PythonExecutable {
+    $candidates = @()
+    $command = Get-Command python -ErrorAction SilentlyContinue
+    if ($command) { $candidates += $command.Source }
+    $localPython = Join-Path $env:LOCALAPPDATA "Programs\Python"
+    if (Test-Path -LiteralPath $localPython) {
+        $candidates += @(Get-ChildItem -LiteralPath $localPython -Recurse -Filter python.exe -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    }
+    foreach ($candidate in @($candidates | Select-Object -Unique)) {
+        & $candidate --version *> $null
+        if ($LASTEXITCODE -eq 0) { return $candidate }
+    }
+    throw "foundation integrity requires a working Python executable"
+}
 if ($Status -ne "COMPLETE") {
     if ([string]::IsNullOrWhiteSpace($BlockerEvidence) -or -not (Test-Path -LiteralPath (Join-Path $RepoPath $BlockerEvidence))) { throw "BLOCKED ACK requires an existing blocker evidence package on main" }
     $tracked = (git ls-tree -r --name-only HEAD -- $BlockerEvidence)
@@ -25,6 +40,22 @@ if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch 
 $remoteState = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
 if (($remoteState | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
 if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }
+if ($Status -eq "COMPLETE" -and -not $TestMode) {
+    $baseMatch = @($remoteState | Select-String '^running_main_base:\s*(.+)$')
+    if ($baseMatch.Count -ne 1) { throw "terminal COMPLETE requires running_main_base" }
+    $changed = @(git diff --name-only "$($baseMatch[0].Matches[0].Groups[1].Value.Trim())..HEAD")
+    $sensitive = @($changed | Where-Object {
+        $_ -in @('README.md','CENTRAL/CURRENT_STATUS.md','CENTRAL/ROADMAP.md','CENTRAL/WORKSPACE_POLICY.md','DATA/DATA_CATALOG.md','DATA/SOURCE_MANIFEST.md','DATA/PROJECT_DATA_TRUST_POLICY.md','DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv','MODEL/LATEST_MODEL.md','MODEL/MODULE_CONTRACTS.md','MODEL/JOB1_RESEARCH_FREEZE.yaml','MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml') -or $_.StartsWith('MODEL/TW_G/')
+    })
+    if ($sensitive.Count -gt 0) {
+        if ('DATA/FOUNDATION_REFERENCE_MANIFEST.csv' -notin $changed) { throw "foundation-sensitive owners changed without foundation manifest sync" }
+        $audit = Join-Path $PSScriptRoot 'foundation_integrity_audit.py'
+        if (-not (Test-Path -LiteralPath $audit -PathType Leaf)) { throw "foundation integrity validator missing" }
+        $python = Resolve-PythonExecutable
+        $output = (& $python $audit --repo $RepoPath --mode terminal --json 2>&1 | Out-String).Trim()
+        if ($LASTEXITCODE -ne 0) { throw "foundation integrity terminal gate failed: $output" }
+    }
+}
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {

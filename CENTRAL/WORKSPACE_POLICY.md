@@ -47,6 +47,15 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 
 Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
 
+## Foundation Integrity Gate
+
+`DATA/FOUNDATION_REFERENCE_MANIFEST.csv` is the single machine-checkable index joining active model/data authority to the references it actually consumes. It does not replace `MODEL/`, `DATA/DATA_CATALOG.md`, or `DATA/SOURCE_MANIFEST.md` as semantic owners.
+
+- Each row is either `REPO_TRACKED` with a repository-relative existing file and, for frozen artifacts, a Git blob pin; or `EXTERNAL_HASHED_NOT_REPO_CONTAINED` with an `external://` identity and immutable provenance hash.
+- Active authority/reference rows may not contain machine-local paths. Historical/cold evidence may preserve historical paths as provenance but is not an active dependency.
+- `tools/foundation_integrity_audit.py` is mandatory before a normal preflight lock, before terminal `COMPLETE`, and in governance CI. Missing paths, generation splits, stale markers, invalid external provenance, or frozen-hash drift fail closed.
+- A bounded change to active model/data foundation owners must synchronize the affected canonical owners and this manifest in the same task. The terminal gate rejects a foundation-sensitive owner change without the manifest delta.
+
 ## Bootstrap Gate
 
 Normal mainline work may begin only after bootstrap reaches the user approval gate.

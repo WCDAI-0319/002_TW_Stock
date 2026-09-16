@@ -37,13 +37,28 @@ function Copy-RemoteText([string]$ObjectPath, [string]$Destination) {
     return $LASTEXITCODE
 }
 
+function Resolve-PythonExecutable {
+    $candidates = @()
+    $command = Get-Command python -ErrorAction SilentlyContinue
+    if ($command) { $candidates += $command.Source }
+    $localPython = Join-Path $env:LOCALAPPDATA "Programs\Python"
+    if (Test-Path -LiteralPath $localPython) {
+        $candidates += @(Get-ChildItem -LiteralPath $localPython -Recurse -Filter python.exe -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    }
+    foreach ($candidate in @($candidates | Select-Object -Unique)) {
+        & $candidate --version *> $null
+        if ($LASTEXITCODE -eq 0) { return $candidate }
+    }
+    throw "foundation integrity requires a working Python executable"
+}
+
 function Test-ManagedTemporaryRoot {
     $temporaryRoot = Join-Path $RepoPath "TEMPORARY"
     $manifestPath = Join-Path $temporaryRoot "MANIFEST.csv"
     if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return $false }
     try { $entries = @(Import-Csv -LiteralPath $manifestPath) } catch { return $false }
+    if ($entries.Count -eq 0) { return $false }
     $requiredColumns = @("task_id", "main_base_commit", "path", "created_at", "topic", "artifact_type", "purpose", "source_or_basis", "status")
-    if ($null -eq $entries) { return $false }
     foreach ($entry in $entries) {
         foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
         if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
@@ -150,6 +165,18 @@ $scopePayload = $scopeResult | ConvertFrom-Json
 if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
 $unknown = @($ChangedPaths | Where-Object { $_ -and $_ -notin @($InboxPath, $StatePath) -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the control-plane write scope" $unknown }
+
+if (-not $TestMode) {
+    $foundationAudit = Join-Path $PSScriptRoot "foundation_integrity_audit.py"
+    if (-not (Test-Path -LiteralPath $foundationAudit -PathType Leaf)) { Stop-Preflight "foundation integrity validator missing" $ChangedPaths }
+    try {
+        $python = Resolve-PythonExecutable
+        $foundationOutput = (& $python $foundationAudit --repo $RepoPath --mode preflight --json 2>&1 | Out-String).Trim()
+        if ($LASTEXITCODE -ne 0) { Stop-Preflight "foundation integrity audit failed: $foundationOutput" $ChangedPaths }
+    } catch {
+        Stop-Preflight "foundation integrity audit unavailable: $($_.Exception.Message)" $ChangedPaths
+    }
+}
 
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 git fetch origin $DispatchBranch

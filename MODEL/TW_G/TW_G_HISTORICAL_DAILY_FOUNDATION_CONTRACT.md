@@ -309,10 +309,10 @@ No Monster50 D23, G-conditioned tuning, Rapid20 work, Job 2, or 2026 outcome use
 
 ## 9. Current Materialization Result
 
-Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`.
+Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH__JOB2_G_GATE_BLOCKED`.
 
-The deterministic implementation and 2,194-row 2017-2025 replay are materialized at `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/`. Twenty-nine sensors are PIT-certified materialized; 28 further concepts retain pending ORIGINAL contracts and 12 retain explicitly named pending `REPLACEMENT_V1` contracts. The checkpoint is non-canonical while those 40 exact-source panels remain unavailable; the certification matrix has 69 concepts and zero permanent conceptual blanks.
+This contract owns frozen state-engine semantics, not the current source/PIT count. Current materialized-evidence authority is `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` plus the JOB83R reconciliation at `DATA/derived/job2_entry/job83r_twg_gate_20260916/`.
 
-The rebuilt ledger is deterministic: Green 683, Yellow 850, Orange 408, Red 1, and 252 warm-up/date-level `NA`. The Red date is `2024-07-19`, with P1xP3 coupling true; it is a mechanical route inspection result, not a tuning target. Unmaterialized contracts remain date-level `NA` and contribute no coverage until their exact PIT panels are independently certified.
+The current deterministic 2,194-row research ledger is `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv`. It has 69 conceptual sensors: 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, zero permanent conceptual blanks, and 0/69 formally historical-verified under `DATA/PROJECT_DATA_TRUST_POLICY.md`. The 2017 ledger has no usable G state and P5/P7 have no operational historical coverage; missing values remain `NA`, never favourable fills or zeroes.
 
-`DATA/PROJECT_DATA_TRUST_POLICY.md` governs shared forward-PIT classification. This foundation remains non-canonical until its own exact-source and semantic requirements are closed.
+Therefore the present Job2 entry gate is `JOB2_G_GATE_BLOCKED`. Historical Job37/Job34 checkpoints remain provenance only and cannot supersede this reconciliation. No allocation, sizing, portfolio/NAV, or G-conditioned alpha work is authorized by this contract.

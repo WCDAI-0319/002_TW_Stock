@@ -42,6 +42,7 @@ Inspect the repo as a system, not as a keyword checklist. Classify at least:
 - `RESULTS/`: reports/completed audit evidence, never active governance authority;
 - `HISTORY/`: archived decisions/logs/superseded evidence/ingress/backups;
 - `DATA/Download/`: temporary ingress only, never canonical truth, and empty before substantive work and final checkpoint;
+- `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`: every active model/data foundation pointer is either tracked and valid or explicitly external-hashed; frozen pins, current-generation markers, and active-path portability must pass `tools/foundation_integrity_audit.py` when present;
 - deterministic ownership-audit output when the repository provides a helper for it;
 
 - semantic/logical conflicts
