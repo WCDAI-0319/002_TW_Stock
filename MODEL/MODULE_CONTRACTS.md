@@ -8,6 +8,26 @@ Every material Run One rule, module, or data artifact should be classified as `M
 
 Run One artifacts are evidence, not authority. Explicit validated contracts, user-approved invariants, and proven data-sanity rules are inherited by default unless superseded by later user decision, invalidated by source/PIT audit, or explicitly reopened.
 
+## Model Version Lifecycle And Canonical Owners
+
+This section makes the existing representation explicit; it does not create a registry or a third promotion tier. `CANDIDATE` and `FROZEN/current` are the only lifecycle levels. `RETAINED`, `REJECTED`, `SUPERSEDED`, `DIAGNOSTIC_ONLY`, and `HISTORICAL_ONLY` are disposition/history labels, never promotion levels.
+
+| Managed scope | Canonical Version owner | Current/frozen truth | Candidate truth and disposition |
+| --- | --- | --- | --- |
+| Job1 Monster50 + Rapid20 package | `MODEL/JOB1_RESEARCH_FREEZE.yaml` | The exact JOB80-derived selectors, exits, labels, and independent-trade semantics are the one frozen research package. | No active managed candidate survives. `M50-R2-D31STYLE-V1`, `M50-R2-D31D36-RESEARCH-PROTOCOL-V1`, and pre-freeze Rapid20 alternatives are retained research/diagnostic artifacts, not parallel selectable versions. |
+| Monster50 recovered detail | `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md` for explanatory/source detail; it cannot override the Job1 freeze | Its D31/D36 archived implementation is diagnostic-only; the outcome-safe rebuild is not promoted. | The local Lifecycle Record names every retained/rejected research artifact and points to its exact protocol/evidence when one exists. |
+| Rapid20 recovered detail | `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md` for explanatory/source detail; it cannot override the Job1 freeze | `D46-MAX-T40-20BD` is already the frozen Job1 research exit component. | The previous D46 candidate wording is superseded by the freeze; D62 is rejected and D56/D58/D63/Filler20 remain historical-only. |
+| TW-G state engine | `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` | Frozen Job1 research state-engine semantics; Job2 G gate remains blocked. | Sensor-source candidates are governed by `TW_G3_SOURCE_ACCEPTANCE_POLICY.md` and the integrity manifest, not a competing model-version candidate. |
+| Job2 cross-lane stacking | `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml` | No formal Job2 model version is current while the G gate is blocked. | The retained M50/Rapid family is research evidence only, lacks a formal deterministic rule, and is not a managed model candidate. |
+
+`MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` and `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml` are recovered operational detail/history. Their pre-freeze maturity or candidate wording is superseded wherever `JOB1_RESEARCH_FREEZE.yaml` says so and must not be read as active lifecycle truth.
+
+### Candidate, disposition, and freeze rules
+
+A research output is a managed candidate only when its canonical owner records exactly one candidate identity with reproducible contract/parameters, evidence identity, Reference Data Index, source/PIT state, blockers, and an explicit disposition. A bounded protocol, source probe, diagnostic rebuild, legacy clause, or evidence family without that complete owner record is retained/rejected/historical evidence, not an implicit candidate.
+
+A candidate becomes frozen/current only through an explicit canonical-owner freeze record that identifies the final contract and validation/reconciliation evidence, preserves its data-reference requirements, and synchronizes `MODEL/LATEST_MODEL.md` and `CENTRAL/CURRENT_STATUS.md`. A pointer summarizes truth; it never creates, promotes, or overrides a Version owner. Any conflict between a pointer and an owner fails closed to the owner and requires reconciliation before use.
+
 ## G / Market Safety
 
 Run Two G taxonomy is exactly:

@@ -9,3 +9,5 @@ Job2 is the active mainline. Its entry/ownership contract is `MODEL/JOB2_ENTRY_O
 Current cross-module contracts remain owned by `MODEL/MODULE_CONTRACTS.md`; mutable gate/status truth remains owned by `CENTRAL/CURRENT_STATUS.md`.
 
 Each managed model owner carries its own Reference Data Index. DATA catalog, source manifest, and project trust policy remain the sole owners of data status, provenance, and PIT taxonomy; the indexes do not promote this research package to release.
+
+This is a pointer only. `MODEL/MODULE_CONTRACTS.md` defines the lifecycle/owner map; on any disagreement, the named canonical Version owner wins and the pointer must be reconciled before use.

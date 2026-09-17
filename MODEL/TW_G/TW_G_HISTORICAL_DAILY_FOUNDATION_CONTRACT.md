@@ -317,6 +317,12 @@ The current deterministic 2,194-row research ledger is `DATA/derived/tw_g_job1/h
 
 Therefore the present Job2 entry gate is `JOB2_G_GATE_BLOCKED`. Historical Job37/Job34 checkpoints remain provenance only and cannot supersede this reconciliation. No allocation, sizing, portfolio/NAV, or G-conditioned alpha work is authorized by this contract.
 
+## Lifecycle Record
+
+This file is the canonical frozen/current Version owner for the TW-G state engine. The current state is `TW_G_FROZEN_FOR_JOB1_RESEARCH__JOB2_G_GATE_BLOCKED`; it does not establish a formal Job2 model version.
+
+Individual sensor-source proposals are not competing TW-G model versions. They are exactly `CERTIFIED`, `PROVISIONAL_RESEARCH_ONLY`, or `REJECTED` under `TW_G3_SOURCE_ACCEPTANCE_POLICY.md`, with integrity/disposition evidence in `TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`. A source proposal becomes usable only through that policy's source/PIT gates and deterministic replay; it cannot become an implicit model candidate or change this frozen engine. Therefore TW-G has no active managed model candidate.
+
 ## Reference Data Index
 
 - id: `TW-G-HISTORICAL-DAILY-FOUNDATION-TWG3-20260913` path: `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv` role: deterministic research ledger minimum_trust: `RESEARCH_INTEGRITY_ONLY__JOB2_G_GATE_BLOCKED` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.

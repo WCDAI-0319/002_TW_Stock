@@ -28,6 +28,16 @@ Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prio
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md` supplies the shared forward-PIT classification; it does not relax Rapid20's separately blocked formal source certification.
 
+## Lifecycle Record
+
+Canonical frozen/current Version ownership is `MODEL/JOB1_RESEARCH_FREEZE.yaml`; this document owns only recovered detail and disposition.
+
+- `D46-MAX-T40-20BD` is `SUPERSEDED_BY_THIS_FREEZE_AS_A_CANDIDATE` and `FROZEN_JOB1_RESEARCH_COMPONENT`; it is not an active challenger.
+- `R20-R2-D32STYLE-V1` is `RETAINED_RESEARCH_ARTIFACT__NOT_MANAGED_CANDIDATE` because its formal source/PIT certification remains blocked.
+- D62 is `REJECTED_INCREMENTAL_TEST`; D56, D58, D63, and Filler20 are `HISTORICAL_ONLY` or diagnostic. None is an active managed candidate.
+
+Accordingly, Rapid20 has no active managed candidate. A later authorized candidate must be recorded here exactly once with its contract/parameters, evidence, indexed data references, source/PIT state, blockers, and disposition before it can be validated as a candidate.
+
 ## Reference Data Index
 
 - id: `JOB80-RESEARCH-CONTRACT` path: `DATA/derived/job1_final/job80r_final_research_contract_20260915/job1_research_contract.csv` role: frozen research comparison contract minimum_trust: `PIT_PROXY_RESEARCH_ONLY` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.

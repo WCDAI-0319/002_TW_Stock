@@ -26,6 +26,16 @@ Read-only 2017-2025 OHLCV, official corporate-action events, and the user-approv
 
 Project-wide forward-PIT status is governed by `DATA/PROJECT_DATA_TRUST_POLICY.md`; the existing Monster50 `PIT_CERTIFIED` formal-source gate remains controlling where stricter.
 
+## Lifecycle Record
+
+Canonical frozen/current Version ownership is `MODEL/JOB1_RESEARCH_FREEZE.yaml`; this document owns only recovered detail and the following dispositions.
+
+- `M50-R2-D31STYLE-V1` is `RETAINED_RESEARCH_ARTIFACT__NOT_MANAGED_CANDIDATE`: it is an outcome-safe incumbent-style rebuild, not a complete promoted/frozen version.
+- `M50-R2-D31D36-RESEARCH-PROTOCOL-V1` is `RETAINED_RESEARCH_ARTIFACT__NOT_MANAGED_CANDIDATE`: its exact configuration, SHA-256, decision-time inputs, and evidence boundary are in `MONSTER50_D31_D36_RESEARCH_PROTOCOL.md`; it does not change the frozen Job1 selector.
+- Recovered D31/D36 D23/D30/D36 clauses are `DIAGNOSTIC_ONLY`; they are not candidates because they are outcome-selected.
+
+Accordingly, Monster50 has no active managed candidate. A later authorized candidate must be recorded here exactly once with its contract/parameters, evidence, indexed data references, source/PIT state, blockers, and disposition before it can be validated as a candidate.
+
 ## Reference Data Index
 
 - id: `M50-INDUSTRY-RECONSTRUCTION-20260909` path: `DATA/derived/monster50_job1/industry_reconstruction_20260909/` role: dated-industry research input minimum_trust: `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
