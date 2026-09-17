@@ -1,17 +1,10 @@
-status: COMPLETE
-task_id: GOV66R-MODEL-VERSION-GOVERNANCE-CLOSURE-20260917
+status: READY
+task_id: GOV67R-DATA-PROMOTION-AND-CANDIDATE-LIFECYCLE-GOVERNANCE-20260917
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: ed31b26a39433d26a6f37e511010024e1cfdafac
+input_hash_or_blob: d95889e088a90ad3b0da4a3b2a6a67c86beca205
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 977b70048c4ac02d4c9433345da45570ad869fd0
-dispatch_parent_commit: f7db61853e4cfc146917e6478907cad0efff0977
+dispatch_base_commit: a6ee5a91c13919ec2c3d05d8644e80d6bbadc76c
+dispatch_parent_commit: e9bdb61151e1c415edd047d3e2e059c97eec6d8c
 mainline_job: JOB2
 uses_2026_outcomes: false
-control_plane_remote_verification:
-  exact_main_sha: a6ee5a91c13919ec2c3d05d8644e80d6bbadc76c
-  workflow: .github/workflows/governance.yml
-  run_id: 35211268371
-  status: completed
-  conclusion: success
-  verified_by: GPT_CONTROL_PLANE
