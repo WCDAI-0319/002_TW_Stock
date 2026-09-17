@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV64R-FOUNDATION-CANONICALIZATION-AND-GUARDS-20260916
+status: READY
+task_id: GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: afc35ac8fcad842293fcfd0a4f6d5a6d51c434c8
+input_hash_or_blob: 93d93f69fc1b3fb77e7eab0148afe0da436ea5bf
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f7a863bcfc54763f63d0765acae1803a5d8c7cbc
-dispatch_parent_commit: 4853944522e602ffa7b1f50c9e59c99536df20ca
+dispatch_base_commit: f23e85ee811ab1b69550e1ed2024d20294304fd3
+dispatch_parent_commit: 8b8ccefa974515c8a47742d4080db1cb78e152de
 mainline_job: JOB2
 uses_2026_outcomes: false
