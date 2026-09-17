@@ -14,89 +14,111 @@ required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/rule_audit
 authority:
 - CENTRAL/WORKSPACE_POLICY.md
 - CENTRAL/CURRENT_STATUS.md
-- DATA/FOUNDATION_REFERENCE_MANIFEST.csv
 - DATA/DATA_CATALOG.md
 - DATA/SOURCE_MANIFEST.md
 - DATA/PROJECT_DATA_TRUST_POLICY.md
-- MODEL/JOB1_RESEARCH_FREEZE.yaml
-- MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml
 - MODEL/LATEST_MODEL.md
 - MODEL/MODULE_CONTRACTS.md
+- MODEL/JOB1_RESEARCH_FREEZE.yaml
+- MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml
 - MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md
 - MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md
 - MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md
 - .github/workflows/governance.yml
 - tools/do_job_preflight.ps1
 - tools/ack_dispatch.ps1
-- tools/foundation_integrity_audit.py
-- tests/test_dispatch_payload_limits.py
-- tests/test_foundation_integrity.py
 
 fresh_remote_evidence:
-- Exact main c1adc8ec63479748d8aea1988fb0ea2d4d7b0f3f GitHub governance run 35176473484 is FAILURE.
-- Both tests fail remotely: test_managed_superseded_temporary_artifacts_do_not_block_preflight and test_managed_superseded_nested_temporary_artifacts_do_not_block_preflight_on_windows.
-- Remote changed_paths are already normalized as TEMPORARY/replay.csv and TEMPORARY/nested/replay.csv. Therefore the prior single-backslash-normalization hypothesis is incomplete. Re-open root-cause investigation; do not patch by guess.
+- Exact main c1adc8ec63479748d8aea1988fb0ea2d4d7b0f3f governance run 35176473484 is FAILURE.
+- Both managed TEMPORARY tests fail remotely, flat and nested. Remote changed_paths are already slash-normalized, so the prior path-normalization-only hypothesis is incomplete. Re-open root-cause investigation and instrument the exact failing predicate before repair.
 
-architecture_correction:
-- Do NOT create another governance manifest, compatibility registry, promotion registry, authority document, or parallel truth layer.
-- DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv is a GOV65R over-design. Absorb any necessary information back into existing canonical owners, remove it from active authority/validation/Workspace Policy/foundation registration, and retire/delete the active file if no unique canonical fact remains. Preserve incident/history evidence only through existing result/backup mechanisms; do not create a replacement compatibility file.
-- DATA/FOUNDATION_REFERENCE_MANIFEST.csv remains only the machine-readable artifact/reference existence + path/hash/containment index. It is not a second owner of model/data compatibility semantics.
-- DATA/DATA_CATALOG.md remains owner of data semantics, location/classification, and PIT/trust state. DATA/SOURCE_MANIFEST.md remains owner of source/provenance/hash facts. DATA/PROJECT_DATA_TRUST_POLICY.md remains owner of the trust/PIT taxonomy and minimum-grade meaning. Do not duplicate observed trust/source facts into model files.
+architecture_first_audit:
+- Before changing model/version structure, incrementally audit the existing canonical MODEL rules and recent model-management usage to determine exactly how versions, frozen/incumbent state, candidates/challengers, CURRENT/LATEST pointers, and candidate disposition are currently represented.
+- Do not assume a new Version/Candidate schema and do not create a candidate registry or one-file-per-candidate scheme unless existing authority explicitly requires it.
+- Preserve the existing model/version representation wherever it already owns candidate/frozen semantics. The purpose is to close missing validation/reference gates, not redesign MODEL organization by preference.
+- Record the discovered existing model/version/candidate management rule and the minimum actual gap in the GOV65R result.
 
-model_reference_index_contract:
-- Every authoritative current/frozen model-version contract that directly consumes data must end with a small machine-parseable `Reference Data Index` (native `reference_data_index:` for YAML contracts; a fixed `## Reference Data Index` structured block/table for Markdown contracts is acceptable). Pointer-only files may explicitly inherit from the named authoritative model contract instead of copying rows.
-- Each direct reference entry must minimally declare: stable reference id, canonical repository-relative data path, dependency role (use existing project roles such as DECISION_TIME / EXECUTION_ACCOUNTING / EVALUATION_ONLY where applicable), required minimum trust/PIT class, and the canonical source/catalog reference needed to resolve provenance. Include a pinned hash/reference identity when the model contract requires immutable reproduction.
-- The model file declares requirements and pointers only. Actual observed trust/PIT classification comes from DATA_CATALOG / project trust policy; actual source/provenance comes from SOURCE_MANIFEST. No duplicated observed-state truth.
-- A newer model may intentionally reuse an older data artifact without changing the data generation. That is legal when the model's own Reference Data Index explicitly points to it and the validator proves the path/hash/source/trust requirement remains satisfied. No separate compatibility declaration file is needed.
+validation_skill_required:
+- Create one repository skill named `SKILLS/validation/SKILL.md` (exact path may follow an already-established repository skill naming convention discovered during audit; do not create a second equivalent skill).
+- Skill owns HOW only; MODEL files own model/version/candidate/frozen truth.
+- Keep only two model lifecycle validation profiles: `candidate` and `freeze`.
+- `candidate`: when a research alternative becomes a managed candidate under the existing Version representation, require enough exact contract/parameters, evidence, reference identity, source/PIT status, and known blockers to make it reproducible and comparable. Candidate may remain research-only or below formal PIT threshold, but this must be explicit.
+- `freeze`: before a candidate/incumbent may become the frozen/formal version, require the exact final contract, required validation/reconciliation, complete Reference Data Index, canonical DATA placement, provenance/hash, minimum trust/PIT, pointer/current synchronization, and reverse checks.
+- Validation must follow the existing Version/Candidate storage convention discovered by the audit; it must not invent another registry or parallel model authority.
 
-formal_version_preconditions:
-- Before a model/module may be promoted/frozen as a formal downstream-consumable version, every consumed reference must already be materialized at its correct canonical DATA location accepted by DATA_CATALOG/project policy. DATA/Download, TEMPORARY, machine-local absolute paths, conversation-only data, or external-only source identities are not substitutes for a consumed canonical data artifact.
-- External source identities may remain provenance in SOURCE_MANIFEST, but any data artifact actually consumed by a formal model version must be materialized/registered in canonical DATA with reproducible provenance/hash as required by existing policy.
-- The validator must resolve each model Reference Data Index row against DATA_CATALOG, SOURCE_MANIFEST, FOUNDATION_REFERENCE_MANIFEST where applicable, and PROJECT_DATA_TRUST_POLICY. Missing path, wrong canonical location, unregistered source, hash/provenance mismatch, unknown trust class, or actual trust below the model-declared minimum fails closed.
-- Reuse the existing trust/PIT taxonomy and ordering; do not invent another classification system. For formal decision-time use, enforce the formal minimum defined by PROJECT_DATA_TRUST_POLICY (including PIT_CERTIFIED where that policy requires it). Research-only/frozen evidence below that threshold may remain explicitly research-only/blocked but must not be relabeled formal/released/deployable.
-- Preserve current truth: Job1 remains RESEARCH_ONLY__NOT_PIT_CERTIFIED; TW-G remains JOB2_G_GATE_BLOCKED until its real source/PIT requirements are met. This task must not fabricate an upgrade.
+model_reference_contract:
+- Every managed model Version representation that consumes data must contain or directly own a small `Reference Data Index` for its frozen/incumbent and managed candidates according to the existing model/version structure. Do not split candidates into new standalone files merely to satisfy this task if the current Version owner keeps them together.
+- Each direct reference minimally declares stable reference id, canonical repository-relative DATA path, dependency role, required minimum existing trust/PIT class, and source/catalog pointer; include pinned hash/reference identity when immutable reproduction requires it.
+- Model declares requirements/pointers only. DATA_CATALOG owns actual data semantics/location/trust state; SOURCE_MANIFEST owns provenance/source/hash; PROJECT_DATA_TRUST_POLICY owns trust/PIT taxonomy and ordering.
+- A candidate can use research-only/non-PIT data if clearly declared and allowed for candidate research. Freeze/formal promotion is stricter.
 
-required_work:
-1. Backup before any new main mutation.
-2. Instrument/reproduce Test-ManagedTemporaryRoot enough to identify which exact predicate/set comparison returns false on Windows CI. Use the exact remote evidence above; prove RED, implement the smallest root-cause repair, then prove both flat and nested fixtures GREEN without weakening unmanaged-dirty-tree blocking.
-3. Remove the unnecessary compatibility-promotion layer and all active references to it. Do not leave dead validator branches, stale Workspace Policy wording, stale foundation rows, orphan tests, or duplicate authority.
-4. Add the minimal Reference Data Index to the authoritative model/version contracts that directly consume data; avoid duplicating the same full index into pointer-only documents.
-5. Extend foundation validation to cross-check those model indexes directly against existing DATA/SOURCE/TRUST owners and canonical DATA placement. Do not create a new machine-readable governance owner to do this.
-6. Make formal model promotion/freeze fail closed when required reference data is not yet in the correct canonical DATA location or does not meet the model-declared minimum existing trust/PIT grade.
-7. Keep the exact-final-main remote-CI rule. Local PASS alone never means COMPLETE.
-8. Remote-auth handling must not create another governance artifact. If the local executor has read auth, verify exact final main SHA and ACK normally. If local read auth is unavailable after all main work is pushed, retain the same RUNNING lock and INTERRUPT with the exact candidate main SHA awaiting control-plane remote verification; ChatGPT/PGT may verify the exact GitHub Actions run and terminalize only if it is SUCCESS and main has not moved. Do not mark BLOCKED solely because a local GitHub token is absent.
-9. No Job2 Block A acquisition, no model retuning, no allocation/sizing/NAV/release, no 2026 outcomes, no new agent/subagent/worker.
+formal_freeze_preconditions:
+- Before freeze/formal promotion, every consumed reference must already be materialized in its correct canonical DATA location and registered through existing DATA/source/trust owners.
+- DATA/Download, TEMPORARY, machine-local paths, conversation-only artifacts, or external-only identities cannot substitute for consumed canonical data.
+- Resolve every reference against DATA_CATALOG, SOURCE_MANIFEST and PROJECT_DATA_TRUST_POLICY. Missing/wrong path, absent provenance, hash mismatch, unknown trust class, or actual trust below the model-declared minimum fails closed.
+- Reuse the existing trust/PIT taxonomy. Do not invent a new grade system.
+- Preserve current truth: Job1 remains RESEARCH_ONLY__NOT_PIT_CERTIFIED and TW-G remains JOB2_G_GATE_BLOCKED unless real evidence independently satisfies their existing gates.
 
-double_check_pass_A:
-- Relevant full unit/regression suite GREEN, including both managed TEMPORARY Windows cases and unmanaged dirty-tree rejection.
-- foundation_integrity_audit PASS.
-- repository_ownership_audit PASS.
-- git diff --check PASS.
-- Every authoritative model/version data consumer has a valid Reference Data Index or an explicit non-consuming/pointer-only classification.
-- Every indexed consumed artifact resolves to the correct canonical DATA location, catalog/source provenance, hash identity where required, and actual trust/PIT >= declared minimum for its allowed status.
+foundation_overdesign_cleanup:
+- GOV64R/GOV65R introduced two active Foundation manifests: `DATA/FOUNDATION_REFERENCE_MANIFEST.csv` and `DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv`.
+- Audit unique information in both. Under the approved simplified architecture, model-reference requirements belong in the existing model Version owner, data truth in DATA_CATALOG, provenance/hash in SOURCE_MANIFEST, trust taxonomy in PROJECT_DATA_TRUST_POLICY, and validation HOW in Validation skill.
+- If no unique canonical fact remains after migration, retire/delete BOTH active Foundation manifests and remove all active pointers, validator branches, tests, Workspace Policy text, CURRENT/LATEST references, and CI assumptions that exist only for them.
+- Do not create replacement foundation/compatibility/promotion registries. Preserve historical incident evidence only in existing RESULTS/HISTORY/backup mechanisms.
 
-double_check_pass_B_reverse:
-- Search for any active reference to FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST or equivalent replacement layer; there must be no parallel compatibility authority.
-- Search for model/version contracts consuming DATA without a Reference Data Index.
-- Search indexes for DATA/Download, TEMPORARY, machine-local absolute paths, dead paths, unregistered data, missing source provenance, unknown/insufficient PIT/trust, and hash mismatch.
-- Search DATA_CATALOG / SOURCE_MANIFEST / model current pointers for stale generations or contradictory currentness.
-- Search for newer/promoted/current model artifacts whose required reference files were not materialized into canonical DATA before promotion.
-- Verify research-only/non-PIT models were not accidentally promoted by this migration.
-- Verify exact final main SHA GitHub governance workflow SUCCESS; an earlier green SHA does not count.
-- Verify no main mutation after remote green before terminal ACK.
-- Rule Audit: Total Unresolved = 0 for COMPLETE.
+remote_ci_and_temporary_repair:
+- Backup before main mutation.
+- Instrument/reproduce Test-ManagedTemporaryRoot to identify the exact predicate/set mismatch on Windows CI; prove RED, minimal root-cause fix, then GREEN for flat+nested managed artifacts while unmanaged dirty tree still fails closed.
+- Keep terminal remote-CI semantics: all task main changes including final result/status must be pushed first; exact final main SHA `.github/workflows/governance.yml` must conclude SUCCESS before COMPLETE. Earlier green, pending, missing, cancelled or failed does not count.
+- No main mutation after exact remote green before control-plane ACK.
+- If local executor lacks Actions-read auth after final push, retain the same RUNNING lock and INTERRUPT with exact candidate SHA. Do not mark BLOCKED solely for missing local token; control plane may independently verify exact SHA and terminalize only if green and main unchanged.
+
+required_sequence:
+1. Incremental audit existing model/version/candidate/freeze management. No full-repo rescan.
+2. State the existing representation and minimum gaps in result/work notes before redesigning anything.
+3. Backup affected files.
+4. Build Validation skill using existing model representation: candidate + freeze only.
+5. Add/repair model-local Reference Data Index within that existing representation.
+6. Remove both redundant Foundation manifests and all active dependent governance if their facts have been fully absorbed by canonical owners.
+7. Repair Windows TEMPORARY root cause test-first.
+8. Ensure exact-final-head remote CI terminal guard is correct.
+9. Run two independent verification passes.
+
+verification_pass_A:
+- Relevant full tests GREEN including flat+nested managed TEMPORARY and unmanaged dirty rejection.
+- Validation candidate/freeze behavior tested against existing model representation.
+- Every managed model data consumer/candidate/frozen entry required by existing Version rules has valid Reference Data Index coverage.
+- Indexed canonical paths exist in correct DATA location; catalog/source/provenance/hash/trust checks resolve; freeze threshold enforced.
+- repository ownership audit and git diff --check PASS.
+
+verification_pass_B_reverse:
+- Search for any active references to either Foundation manifest or equivalent replacement layer; no parallel authority may remain if retired.
+- Search for model Versions/candidates/frozen entries consuming data without required Reference Data Index coverage.
+- Search indexes for Download/TEMPORARY/local absolute/dead/wrong DATA paths, missing catalog/source/provenance, insufficient/unknown PIT/trust, hash mismatch.
+- Search stale CURRENT/LATEST pointers, duplicate current authority, contradictory candidate/frozen disposition, older generation presented as current, and candidate/freeze records outside the discovered canonical Version representation.
+- Verify research-only/non-PIT state was not accidentally promoted.
+- Exact final main SHA governance workflow SUCCESS and no later main mutation before ACK.
+- Rule Audit Total Unresolved = 0 for COMPLETE.
 
 root_cause_output_required:
-- Explain the exact Windows TEMPORARY predicate failure, not just path normalization.
-- Explain the former data/version desynchronization edge in simple ownership terms: model promotion lacked a mandatory model-local reference index + pre-promotion canonical-data/trust gate.
-- Explain why the removed compatibility manifest was redundant and how the simplified flow prevents a second synchronization problem.
+- Exact Windows TEMPORARY predicate failure.
+- Existing model/version/candidate management representation and why prior discussion risked inventing a parallel structure.
+- Data/version desynchronization cause: model candidate/freeze transition lacked a mandatory model-local Reference Data Index plus canonical-data/source/PIT validation gate.
+- Why both Foundation manifests became redundant synchronization surfaces and how their removal/absorption reduces recurrence risk.
+
+boundaries:
+- Do not reopen Job1 selector/threshold/exit research.
+- No Job2 Block A acquisition.
+- No allocation/sizing/NAV/release work.
+- No 2026 outcomes.
+- No new agent/subagent/worker.
 
 success:
-- Windows managed TEMPORARY behavior is correct on actual GitHub Windows CI.
-- No parallel compatibility/promotion governance authority remains active.
-- A model/version contract itself tells the reader exactly which canonical data it requires; validator proves location/provenance/trust/PIT from existing DATA owners.
-- Formal promotion cannot occur before referenced data is materialized in correct canonical DATA and meets the declared existing trust/PIT threshold.
-- Exact final main SHA is remotely green before COMPLETE, using executor verification or control-plane verification without inventing another governance document.
-- Both double-check passes find no unhandled active drift.
+- Existing model Version/Candidate architecture is preserved and made explicit rather than replaced without evidence.
+- Validation skill provides only candidate and freeze gates.
+- Model-local Reference Data Index plus existing DATA/SOURCE/TRUST owners make reference location/provenance/PIT requirements directly verifiable.
+- Both redundant Foundation manifests and dependent duplicate governance are removed if no unique truth remains.
+- Windows managed TEMPORARY behavior passes actual remote Windows CI.
+- Exact final main SHA remotely green before COMPLETE.
+- Double-check finds no unhandled active drift.
 
 completion: GOV65R_REMOTE_CI_AND_FOUNDATION_SYNC_GUARDS_COMPLETE | GOV65R_REMOTE_CI_AND_FOUNDATION_SYNC_GUARDS_BLOCKED | GOV65R_REMOTE_CI_AND_FOUNDATION_SYNC_GUARDS_FAILED
