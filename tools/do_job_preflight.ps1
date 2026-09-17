@@ -62,11 +62,11 @@ function Test-ManagedTemporaryRoot {
     foreach ($entry in $entries) {
         foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
         if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
-        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not $entry.path.Replace("\\", "/").StartsWith("TEMPORARY/")) { return $false }
+        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not (($entry.path -replace '\\', '/').StartsWith("TEMPORARY/"))) { return $false }
     }
-    $expected = @($entries | ForEach-Object { $_.path.Replace("\\", "/") })
+    $expected = @($entries | ForEach-Object { $_.path -replace '\\', '/' })
     if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return $false }
-    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { "TEMPORARY/" + $_.FullName.Substring($temporaryRoot.Length + 1).Replace("\\", "/") })
+    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { "TEMPORARY/" + ($_.FullName.Substring($temporaryRoot.Length + 1) -replace '\\', '/') })
     return (@($actual | Where-Object { $_ -notin $expected }).Count -eq 0 -and @($expected | Where-Object { $_ -notin $actual }).Count -eq 0)
 }
 

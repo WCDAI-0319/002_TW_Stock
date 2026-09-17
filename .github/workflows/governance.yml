@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: python -m unittest tests.test_gpt_dispatch_write_scope tests.test_dispatch_payload_limits tests.test_foundation_integrity
+      - run: python -m unittest tests.test_gpt_dispatch_write_scope tests.test_dispatch_payload_limits tests.test_foundation_integrity tests.test_remote_governance_verification
       - run: python tools/foundation_integrity_audit.py --repo . --mode ci --json
       - run: python tools/repository_ownership_audit.py
       - run: git diff --check

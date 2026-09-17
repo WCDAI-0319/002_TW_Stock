@@ -2,6 +2,7 @@ import csv
 import hashlib
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,9 +60,17 @@ class FoundationIntegrityAuditTests(unittest.TestCase):
 
     def run_audit(self, repo: Path):
         return subprocess.run(
-            ["python", str(AUDIT), "--repo", str(repo), "--json"],
+            [sys.executable, str(AUDIT), "--repo", str(repo), "--json"],
             capture_output=True,
             text=True,
+        )
+
+    def write_compatibility_manifest(self, repo: Path, *, owner_path: str, bound_ids: str = "ACTIVE_STATUS"):
+        target = repo / "DATA" / "FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv"
+        target.write_text(
+            "generation,current_owner_id,current_owner_path,owner_generation,data_generation,source_generation,pit_status,bound_reference_ids,compatibility_mode,promotion_status,compatibility_declaration\n"
+            f"TEST,ACTIVE_STATUS,{owner_path},OWNER,DATA,SOURCE,PIT,{bound_ids},EXPLICIT_CURRENT_GENERATION,CURRENT,fixture declaration\n",
+            encoding="utf-8",
         )
 
     def test_accepts_a_pinned_repo_tracked_current_authority(self):
@@ -144,6 +153,33 @@ class FoundationIntegrityAuditTests(unittest.TestCase):
 
             self.assertNotEqual(0, result.returncode)
             self.assertIn("HASH_MISMATCH", result.stdout)
+
+    def test_rejects_stale_compatibility_owner_path(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            authority = repo / "CENTRAL" / "CURRENT_STATUS.md"
+            authority.parent.mkdir(parents=True)
+            content = b"mainline_status: JOB2_ACTIVE__G_GATE_BLOCKED\n"
+            authority.write_bytes(content)
+            compatibility = repo / "DATA" / "FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv"
+            rows = [
+                self.base_row(expected_git_blob_sha=git_blob_sha(content)),
+                self.base_row(
+                    id="FOUNDATION_COMPATIBILITY_PROMOTION",
+                    role="ACTIVE_REFERENCE",
+                    path="DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv",
+                    hash_policy="EXISTS",
+                    expected_git_blob_sha="",
+                    required_marker="TEST",
+                ),
+            ]
+            self.write_manifest(repo, rows)
+            self.write_compatibility_manifest(repo, owner_path="CENTRAL/STALE.md")
+
+            result = self.run_audit(repo)
+
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("COMPATIBILITY_OWNER_PATH_STALE", result.stdout)
 
 
 if __name__ == "__main__":

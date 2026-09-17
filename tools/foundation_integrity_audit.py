@@ -11,6 +11,7 @@ from pathlib import Path
 
 
 MANIFEST_PATH = Path("DATA/FOUNDATION_REFERENCE_MANIFEST.csv")
+COMPATIBILITY_MANIFEST_PATH = Path("DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv")
 REQUIRED_COLUMNS = {
     "generation",
     "id",
@@ -28,6 +29,21 @@ REQUIRED_COLUMNS = {
 ACTIVE_TEXT_ROLES = {"ACTIVE_AUTHORITY", "ACTIVE_REFERENCE"}
 LOCAL_PATH = re.compile(r"(?i)(?:[A-Z]:\\|/(?:Users|home)/)")
 SHA1 = re.compile(r"^[0-9a-f]{40}$", re.IGNORECASE)
+COMPATIBILITY_REQUIRED_COLUMNS = {
+    "generation",
+    "current_owner_id",
+    "current_owner_path",
+    "owner_generation",
+    "data_generation",
+    "source_generation",
+    "pit_status",
+    "bound_reference_ids",
+    "compatibility_mode",
+    "promotion_status",
+    "compatibility_declaration",
+}
+COMPATIBILITY_MODES = {"EXPLICIT_RESEARCH_REUSE", "EXPLICIT_BLOCKED_REUSE", "EXPLICIT_CURRENT_GENERATION"}
+PROMOTION_STATUSES = {"CURRENT", "FROZEN"}
 
 
 def git_blob_sha(data: bytes) -> str:
@@ -58,6 +74,70 @@ def split_markers(value: str) -> list[str]:
 
 def is_true(value: str) -> bool:
     return (value or "").strip().lower() in {"1", "true", "yes"}
+
+
+def split_ids(value: str) -> list[str]:
+    return [item.strip() for item in (value or "").split("|") if item.strip()]
+
+
+def audit_compatibility(repo: Path, rows: list[dict[str, str]], problems: list[dict[str, str]]) -> None:
+    """Validate explicit current-owner/data/source/PIT compatibility bindings when registered."""
+    registered = any(row["id"].strip() == "FOUNDATION_COMPATIBILITY_PROMOTION" for row in rows)
+    manifest = repo / COMPATIBILITY_MANIFEST_PATH
+    if not registered and not manifest.exists():
+        return
+    if not registered:
+        problems.append(issue("COMPATIBILITY_MANIFEST_UNREGISTERED", "FOUNDATION", str(COMPATIBILITY_MANIFEST_PATH), "manifest must be registered in foundation index"))
+        return
+    if not manifest.is_file():
+        problems.append(issue("COMPATIBILITY_MANIFEST_MISSING", "FOUNDATION", str(COMPATIBILITY_MANIFEST_PATH), "registered compatibility manifest is absent"))
+        return
+    try:
+        with manifest.open("r", newline="", encoding="utf-8-sig") as handle:
+            reader = csv.DictReader(handle)
+            missing = sorted(COMPATIBILITY_REQUIRED_COLUMNS - set(reader.fieldnames or []))
+            if missing:
+                problems.append(issue("COMPATIBILITY_SCHEMA_MISSING", "FOUNDATION", str(COMPATIBILITY_MANIFEST_PATH), ",".join(missing)))
+                return
+            compatibility_rows = list(reader)
+    except OSError as error:
+        problems.append(issue("COMPATIBILITY_MANIFEST_READ_ERROR", "FOUNDATION", str(COMPATIBILITY_MANIFEST_PATH), str(error)))
+        return
+
+    foundation_by_id = {row["id"].strip(): row for row in rows if row["id"].strip()}
+    owner_ids = [row["current_owner_id"].strip() for row in compatibility_rows]
+    for duplicate in sorted({item for item in owner_ids if item and owner_ids.count(item) > 1}):
+        problems.append(issue("COMPATIBILITY_DUPLICATE_OWNER", duplicate, str(COMPATIBILITY_MANIFEST_PATH), "each current owner must have one binding"))
+    generations = {row["generation"].strip() for row in compatibility_rows if row["generation"].strip()}
+    if len(generations) != 1:
+        problems.append(issue("COMPATIBILITY_GENERATION_SPLIT", "FOUNDATION", str(COMPATIBILITY_MANIFEST_PATH), repr(sorted(generations))))
+
+    for row in compatibility_rows:
+        owner_id = row["current_owner_id"].strip() or "<blank>"
+        owner = foundation_by_id.get(owner_id)
+        if owner is None or owner["role"].strip() != "ACTIVE_AUTHORITY":
+            problems.append(issue("COMPATIBILITY_OWNER_INVALID", owner_id, row["current_owner_path"].strip(), "must name an ACTIVE_AUTHORITY foundation id"))
+            continue
+        if row["current_owner_path"].strip() != owner["path"].strip():
+            problems.append(issue("COMPATIBILITY_OWNER_PATH_STALE", owner_id, row["current_owner_path"].strip(), owner["path"].strip()))
+        for column in ("owner_generation", "data_generation", "source_generation", "pit_status", "compatibility_declaration"):
+            if not row[column].strip():
+                problems.append(issue("COMPATIBILITY_FIELD_MISSING", owner_id, str(COMPATIBILITY_MANIFEST_PATH), column))
+        if row["compatibility_mode"].strip() not in COMPATIBILITY_MODES:
+            problems.append(issue("COMPATIBILITY_MODE_INVALID", owner_id, str(COMPATIBILITY_MANIFEST_PATH), row["compatibility_mode"].strip()))
+        if row["promotion_status"].strip() not in PROMOTION_STATUSES:
+            problems.append(issue("COMPATIBILITY_PROMOTION_INVALID", owner_id, str(COMPATIBILITY_MANIFEST_PATH), row["promotion_status"].strip()))
+        bound_ids = split_ids(row["bound_reference_ids"])
+        if not bound_ids:
+            problems.append(issue("COMPATIBILITY_BINDINGS_MISSING", owner_id, str(COMPATIBILITY_MANIFEST_PATH), "at least one foundation reference is required"))
+        for bound_id in bound_ids:
+            if bound_id not in foundation_by_id:
+                problems.append(issue("COMPATIBILITY_REFERENCE_UNKNOWN", owner_id, str(COMPATIBILITY_MANIFEST_PATH), bound_id))
+
+    required_owners = {row["id"].strip() for row in rows if row["role"].strip() == "ACTIVE_AUTHORITY"}
+    missing_owners = sorted(required_owners - set(owner_ids))
+    for owner_id in missing_owners:
+        problems.append(issue("COMPATIBILITY_OWNER_UNBOUND", owner_id, foundation_by_id[owner_id]["path"].strip(), "current authority lacks data/source/PIT binding"))
 
 
 def audit(repo: Path) -> dict:
@@ -142,6 +222,8 @@ def audit(repo: Path) -> dict:
             for marker in split_markers(row["forbidden_marker"]):
                 if marker in text:
                     problems.append(issue("FORBIDDEN_MARKER", row_id, path, marker))
+
+    audit_compatibility(repo, rows, problems)
 
     generation = next(iter(generations)) if len(generations) == 1 else None
     return summary(generation, len(rows), checked_paths, external_count, problems)

@@ -170,6 +170,21 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual(0, code, payload)
             self.assertEqual("EXECUTE", payload["decision"])
 
+    def test_managed_superseded_nested_temporary_artifacts_do_not_block_preflight_on_windows(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            scratch = repo / "TEMPORARY" / "nested"
+            scratch.mkdir(parents=True)
+            (scratch / "replay.csv").write_text("derived replay\n", encoding="utf-8")
+            (repo / "TEMPORARY" / "MANIFEST.csv").write_text(
+                "task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status\n"
+                f"OLD,{base},TEMPORARY/nested/replay.csv,2026-09-12,test,replay,superseded fixture,fixture,SUPERSEDED\n",
+                encoding="utf-8",
+            )
+            code, payload = self._preflight(repo, base, test_mode=False)
+            self.assertEqual(0, code, payload)
+            self.assertEqual("EXECUTE", payload["decision"])
+
     def test_dirty_stop_reports_fresh_remote_dispatch_metadata(self):
         temporary, repo, base = self._dispatch_repo()
         with temporary:
@@ -210,7 +225,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual(0, code)
             self.assertEqual("main", self._git(repo, "branch", "--show-current"))
             result = subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", payload["dispatch_head"] and self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", payload["dispatch_head"] and self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"), "-TestMode"],
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertEqual(0, result.returncode, result.stderr)
@@ -224,7 +239,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual("SUPERSEDED", manifest_row["status"])
             self.assertEqual("main", self._git(repo, "branch", "--show-current"))
             replay = subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"), "-TestMode"],
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertNotEqual(0, replay.returncode)
@@ -235,7 +250,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code)
             result = subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "COMPLETE", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"), "-TestMode"],
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertEqual(0, result.returncode, result.stderr)
