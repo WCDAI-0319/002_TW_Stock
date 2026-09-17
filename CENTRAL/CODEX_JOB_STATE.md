@@ -1,10 +1,10 @@
-status: BLOCKED
+status: READY
 task_id: GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 93d93f69fc1b3fb77e7eab0148afe0da436ea5bf
+input_hash_or_blob: 8d6a13321199ac03b6d097f95440e38182e06339
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f23e85ee811ab1b69550e1ed2024d20294304fd3
-dispatch_parent_commit: 8b8ccefa974515c8a47742d4080db1cb78e152de
+dispatch_base_commit: c1adc8ec63479748d8aea1988fb0ea2d4d7b0f3f
+dispatch_parent_commit: fe557e7fffd0b716d453e7350d0cd74399a6ac05
 mainline_job: JOB2
 uses_2026_outcomes: false
