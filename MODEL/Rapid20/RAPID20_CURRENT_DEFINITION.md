@@ -27,3 +27,10 @@ Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prio
 `JOB1-RAPID20-PIT-SOURCE-CERTIFICATION-20260911-25` added tested fail-closed official-source primitives, but ended `RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED`: complete 2017-2025 official TWSE/TPEx raw caches, independent lifecycle/transfer evidence, full discontinuity-event ledgers, and a materialized official 0050 continuity history were not present. The source status must not be promoted until the blocker package is closed.
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md` supplies the shared forward-PIT classification; it does not relax Rapid20's separately blocked formal source certification.
+
+## Reference Data Index
+
+- id: `JOB80-RESEARCH-CONTRACT` path: `DATA/derived/job1_final/job80r_final_research_contract_20260915/job1_research_contract.csv` role: frozen research comparison contract minimum_trust: `PIT_PROXY_RESEARCH_ONLY` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
+- id: `M50-CA-ACCOUNTING-CLOSURE-20260910` path: `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` role: shared event-quarantine constraint minimum_trust: `PIT_PROXY_RESEARCH_ONLY` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
+
+This is a research-only current-definition index, not a formal-freeze declaration.

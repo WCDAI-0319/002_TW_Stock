@@ -25,3 +25,10 @@ D21b provides next-open future-high research labels. D23 selects pools with futu
 Read-only 2017-2025 OHLCV, official corporate-action events, and the user-approved dated-industry reconstruction now support a quarantined research proxy replay. The reconstruction covers the protected ordinary-equity presence universe without static backfill. It remains a versioned reconstruction input rather than `PIT_CERTIFIED`; raw market/0050 provenance and adjusted-price convention are also not certified. `CODE/monster50/run_research_proxy.py` therefore produces research evidence only, never a formal Monster50 validation or freeze.
 
 Project-wide forward-PIT status is governed by `DATA/PROJECT_DATA_TRUST_POLICY.md`; the existing Monster50 `PIT_CERTIFIED` formal-source gate remains controlling where stricter.
+
+## Reference Data Index
+
+- id: `M50-INDUSTRY-RECONSTRUCTION-20260909` path: `DATA/derived/monster50_job1/industry_reconstruction_20260909/` role: dated-industry research input minimum_trust: `USER_APPROVED_VERSIONED_PIT_RECONSTRUCTION_INPUT` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
+- id: `M50-CA-ACCOUNTING-CLOSURE-20260910` path: `DATA/derived/monster50_job1/ca_accounting_closure_20260910/` role: corporate-action quarantine evidence minimum_trust: `PIT_PROXY_RESEARCH_ONLY` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
+
+This is a research-only current-definition index, not a formal-freeze declaration.

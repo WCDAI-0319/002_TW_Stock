@@ -10,9 +10,11 @@ This file owns data role, provenance class, timing discipline, and formal input 
 
 Generation: `GOV64R_FOUNDATION_V1`.
 
-Current Job1/Job2 source and reference closure is indexed in `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`. It distinguishes tracked frozen/research artifacts from explicitly external-hashed source dependencies; it does not promote research replay into PIT certification.
+Current Job1/Job2 source and reference requirements are declared by each existing model owner's Reference Data Index and resolved here with source and trust authorities; this does not promote research replay into PIT certification.
 
 Current TW-G truth is the JOB83R reconciliation: 69 conceptual sensors, 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, and 0/69 project-wide formal historical verification. The deterministic TW-G3 ledger is evidence only; `JOB2_G_GATE_BLOCKED` remains controlling.
+
+Current Job1 frozen-reference identifiers: `JOB80-RESEARCH-CONTRACT` at `DATA/derived/job1_final/job80r_final_research_contract_20260915/job1_research_contract.csv` and `JOB80-RETAINED-LEDGER` at `DATA/derived/job1_final/job80r_final_research_contract_20260915/retained_policy_trade_ledger.csv.gz`; both are `PIT_PROXY_RESEARCH_ONLY` frozen research evidence, never formal promotion inputs.
 
 ## Development Boundary
 
@@ -75,7 +77,7 @@ Carry-forward action is `COPY_AS_SOURCE`, `REGENERATE_IN_RUN_TWO`, `REFERENCE_ON
 
 ## Initial File Classification — Historical Bootstrap Provenance
 
-These bootstrap-era paths are provenance labels, not current clone-existence guarantees. Current containment is owned by `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`.
+These bootstrap-era paths are provenance labels, not current clone-existence guarantees. Current model references are resolved by their model-local Reference Data Indexes.
 
 | File | Role | Provenance | Authority status | Destination | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- |

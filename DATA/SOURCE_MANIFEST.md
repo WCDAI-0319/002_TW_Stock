@@ -2,6 +2,8 @@
 
 Status: ACTIVE
 
+Current Job1 frozen-reference provenance: `JOB80-RESEARCH-CONTRACT` and `JOB80-RETAINED-LEDGER` are tracked JOB80R research outputs; their immutable Git identities remain in Job history and they retain `PIT_PROXY_RESEARCH_ONLY` status.
+
 ## Initial Sources
 
 | File | Size bytes | Zip entries | First observed member(s) | SHA256 |

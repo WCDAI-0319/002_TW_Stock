@@ -25,7 +25,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
-- `DATA/FOUNDATION_REFERENCE_MANIFEST.csv` is the current, machine-checked bridge from active model authority to its tracked or explicitly external-hashed references.
+- Model-local Reference Data Index sections own each managed version's data requirements; DATA catalog, source manifest, and trust policy own the underlying facts.
 
 ## Folder Map
 

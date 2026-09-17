@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RepoPath
 
 function Stop-Preflight([string]$Reason, [string[]]$Paths = @()) {
     $head = (git rev-parse HEAD 2>$null).Trim()
-    [pscustomobject]@{ decision = "STOP"; reason = $Reason; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; remote_task_id = $script:remoteTaskId; remote_dispatch_status = $script:remoteDispatchStatus; changed_paths = @($Paths) } | ConvertTo-Json -Compress
+    [pscustomobject]@{ decision = "STOP"; reason = $Reason; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; remote_task_id = $script:remoteTaskId; remote_dispatch_status = $script:remoteDispatchStatus; changed_paths = @($Paths); managed_temporary = $script:managedTemporaryDiagnostic } | ConvertTo-Json -Compress -Depth 4
     exit 2
 }
 
@@ -52,7 +52,7 @@ function Resolve-PythonExecutable {
     throw "foundation integrity requires a working Python executable"
 }
 
-function Test-ManagedTemporaryRoot {
+function Test-ManagedTemporaryRoot([string]$DirtyPath) {
     $temporaryRoot = Join-Path $RepoPath "TEMPORARY"
     $manifestPath = Join-Path $temporaryRoot "MANIFEST.csv"
     if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { return $false }
@@ -62,12 +62,13 @@ function Test-ManagedTemporaryRoot {
     foreach ($entry in $entries) {
         foreach ($column in $requiredColumns) { if ($null -eq $entry.PSObject.Properties[$column]) { return $false } }
         if ($entry.status -notin @("PROMOTED", "SUPERSEDED", "DISCARDABLE")) { return $false }
-        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not (($entry.path -replace '\\', '/').StartsWith("TEMPORARY/"))) { return $false }
+        if ([string]::IsNullOrWhiteSpace($entry.path) -or -not (($entry.path -replace '[\\/]+', '/').StartsWith("TEMPORARY/"))) { return $false }
     }
-    $expected = @($entries | ForEach-Object { $_.path -replace '\\', '/' })
+    $expected = @($entries | ForEach-Object { $_.path -replace '[\\/]+', '/' })
     if ($expected.Count -ne @($expected | Select-Object -Unique).Count) { return $false }
-    $actual = @(Get-ChildItem -LiteralPath $temporaryRoot -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { "TEMPORARY/" + ($_.FullName.Substring($temporaryRoot.Length + 1) -replace '\\', '/') })
-    return (@($actual | Where-Object { $_ -notin $expected }).Count -eq 0 -and @($expected | Where-Object { $_ -notin $actual }).Count -eq 0)
+    $normalizedDirtyPath = $DirtyPath -replace '[\\/]+', '/'
+    $script:managedTemporaryDiagnostic = @{ expected = @($expected); inspected = $normalizedDirtyPath; manifest = 'TEMPORARY/MANIFEST.csv' }
+    return ($normalizedDirtyPath -eq 'TEMPORARY/MANIFEST.csv' -or $normalizedDirtyPath -in $expected)
 }
 
 function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob) {
@@ -119,7 +120,7 @@ $dirty = @(git status --porcelain --untracked-files=all | Where-Object {
 })
 $blockingDirty = @($dirty | Where-Object {
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
-    -not ($path.StartsWith('TEMPORARY/') -and (Test-ManagedTemporaryRoot))
+    -not ($path.StartsWith('TEMPORARY/') -and (Test-ManagedTemporaryRoot $path))
 })
 if ($blockingDirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $blockingDirty }
 if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
@@ -165,18 +166,6 @@ $scopePayload = $scopeResult | ConvertFrom-Json
 if (-not $ChangedPaths) { $ChangedPaths = @($scopePayload.changed_paths) }
 $unknown = @($ChangedPaths | Where-Object { $_ -and $_ -notin @($InboxPath, $StatePath) -and -not $_.StartsWith("DATA/Download/") -and -not $_.StartsWith("TEMPORARY/") })
 if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the control-plane write scope" $unknown }
-
-if (-not $TestMode) {
-    $foundationAudit = Join-Path $PSScriptRoot "foundation_integrity_audit.py"
-    if (-not (Test-Path -LiteralPath $foundationAudit -PathType Leaf)) { Stop-Preflight "foundation integrity validator missing" $ChangedPaths }
-    try {
-        $python = Resolve-PythonExecutable
-        $foundationOutput = (& $python $foundationAudit --repo $RepoPath --mode preflight --json 2>&1 | Out-String).Trim()
-        if ($LASTEXITCODE -ne 0) { Stop-Preflight "foundation integrity audit failed: $foundationOutput" $ChangedPaths }
-    } catch {
-        Stop-Preflight "foundation integrity audit unavailable: $($_.Exception.Message)" $ChangedPaths
-    }
-}
 
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 git fetch origin $DispatchBranch

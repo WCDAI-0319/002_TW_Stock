@@ -47,16 +47,11 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 
 Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
 
-## Foundation Integrity Gate
+## Model Validation And Remote CI Gate
 
-`DATA/FOUNDATION_REFERENCE_MANIFEST.csv` is the single machine-checkable index joining active model/data authority to the references it actually consumes. It does not replace `MODEL/`, `DATA/DATA_CATALOG.md`, or `DATA/SOURCE_MANIFEST.md` as semantic owners.
+`SKILLS/validation/SKILL.md` owns candidate/freeze procedure. Existing MODEL version owners carry Reference Data Index sections; DATA catalog, source manifest, and trust policy remain the sole data/provenance/PIT authorities. `tools/model_reference_audit.py` is required in governance CI for candidate profile and before any future freeze profile; malformed paths, missing indexes, or unknown indexed references fail closed.
 
-- Each row is either `REPO_TRACKED` with a repository-relative existing file and, for frozen artifacts, a Git blob pin; or `EXTERNAL_HASHED_NOT_REPO_CONTAINED` with an `external://` identity and immutable provenance hash.
-- Active authority/reference rows may not contain machine-local paths. Historical/cold evidence may preserve historical paths as provenance but is not an active dependency.
-- `tools/foundation_integrity_audit.py` is mandatory before a normal preflight lock, before terminal `COMPLETE`, and in governance CI. Missing paths, generation splits, stale markers, invalid external provenance, or frozen-hash drift fail closed.
-- `DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv` is the sole machine-checkable current-owner compatibility/promotion binding. It names each current active authority, the intended data and source generations, PIT status, exact foundation references, and an explicit reuse/promotion declaration. The foundation audit rejects an unregistered manifest, stale owner path, unknown reference, split generation, missing binding, or a current authority without a binding; it records compatibility without asserting numerical equality.
 - Terminal `COMPLETE` requires the exact pushed `main` HEAD to have a completed successful GitHub Actions run for `.github/workflows/governance.yml`. Authentication, query, missing run, pending run, cancelled run, failed run, wrong branch, or wrong commit all fail closed. No main change is permitted between this remote-green check and the control-plane ACK.
-- A bounded change to active model/data foundation owners must synchronize the affected canonical owners and this manifest in the same task. The terminal gate rejects a foundation-sensitive owner change without the manifest delta.
 
 ## Bootstrap Gate
 

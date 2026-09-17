@@ -41,21 +41,6 @@ $remoteState = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
 if (($remoteState | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
 if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }
 if ($Status -eq "COMPLETE" -and -not $TestMode) {
-    $baseMatch = @($remoteState | Select-String '^running_main_base:\s*(.+)$')
-    if ($baseMatch.Count -ne 1) { throw "terminal COMPLETE requires running_main_base" }
-    $changed = @(git diff --name-only "$($baseMatch[0].Matches[0].Groups[1].Value.Trim())..HEAD")
-    $sensitive = @($changed | Where-Object {
-        $_ -in @('README.md','CENTRAL/CURRENT_STATUS.md','CENTRAL/ROADMAP.md','CENTRAL/WORKSPACE_POLICY.md','DATA/DATA_CATALOG.md','DATA/SOURCE_MANIFEST.md','DATA/PROJECT_DATA_TRUST_POLICY.md','DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv','MODEL/LATEST_MODEL.md','MODEL/MODULE_CONTRACTS.md','MODEL/JOB1_RESEARCH_FREEZE.yaml','MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml') -or $_.StartsWith('MODEL/TW_G/')
-    })
-    if ($sensitive.Count -gt 0) {
-        if ('DATA/FOUNDATION_REFERENCE_MANIFEST.csv' -notin $changed) { throw "foundation-sensitive owners changed without foundation manifest sync" }
-        if ('DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv' -notin $changed) { throw "foundation-sensitive owners changed without compatibility/promotion manifest sync" }
-        $audit = Join-Path $PSScriptRoot 'foundation_integrity_audit.py'
-        if (-not (Test-Path -LiteralPath $audit -PathType Leaf)) { throw "foundation integrity validator missing" }
-        $python = Resolve-PythonExecutable
-        $output = (& $python $audit --repo $RepoPath --mode terminal --json 2>&1 | Out-String).Trim()
-        if ($LASTEXITCODE -ne 0) { throw "foundation integrity terminal gate failed: $output" }
-    }
     git fetch origin main
     if ($LASTEXITCODE -ne 0) { throw "terminal COMPLETE requires fetching origin/main for remote CI verification" }
     $head = (git rev-parse HEAD).Trim()

@@ -316,3 +316,10 @@ This contract owns frozen state-engine semantics, not the current source/PIT cou
 The current deterministic 2,194-row research ledger is `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv`. It has 69 conceptual sensors: 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, zero permanent conceptual blanks, and 0/69 formally historical-verified under `DATA/PROJECT_DATA_TRUST_POLICY.md`. The 2017 ledger has no usable G state and P5/P7 have no operational historical coverage; missing values remain `NA`, never favourable fills or zeroes.
 
 Therefore the present Job2 entry gate is `JOB2_G_GATE_BLOCKED`. Historical Job37/Job34 checkpoints remain provenance only and cannot supersede this reconciliation. No allocation, sizing, portfolio/NAV, or G-conditioned alpha work is authorized by this contract.
+
+## Reference Data Index
+
+- id: `TW-G-HISTORICAL-DAILY-FOUNDATION-TWG3-20260913` path: `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv` role: deterministic research ledger minimum_trust: `RESEARCH_INTEGRITY_ONLY__JOB2_G_GATE_BLOCKED` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
+- id: `TW-G3-JOB83R-CURRENT-RECONCILIATION-20260916` path: `DATA/derived/job2_entry/job83r_twg_gate_20260916/twg_gate_reconciliation.json` role: current gate reconciliation minimum_trust: `RESEARCH_INTEGRITY_ONLY__JOB2_G_GATE_BLOCKED` catalog_source: `DATA/DATA_CATALOG.md` / `DATA/SOURCE_MANIFEST.md`.
+
+This index records current research inputs only; it does not lift `JOB2_G_GATE_BLOCKED`.

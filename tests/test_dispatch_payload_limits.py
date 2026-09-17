@@ -34,11 +34,6 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         (repo / "CENTRAL").mkdir()
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text('{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8")
         (repo / "DATA").mkdir(exist_ok=True)
-        (repo / "DATA" / "FOUNDATION_REFERENCE_MANIFEST.csv").write_text(
-            "generation,id,role,path,containment,required,hash_policy,expected_git_blob_sha,required_marker,forbidden_marker,reference_hash,status\n"
-            "FIXTURE,AUTH,OTHER,CENTRAL/MAINLINE_AUTHORIZATION.json,REPO_TRACKED,true,EXISTS,,,,,CURRENT\n",
-            encoding="utf-8",
-        )
         if with_ingress:
             (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
         if known_skill:

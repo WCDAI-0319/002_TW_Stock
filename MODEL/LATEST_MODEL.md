@@ -8,4 +8,4 @@ Job2 is the active mainline. Its entry/ownership contract is `MODEL/JOB2_ENTRY_O
 
 Current cross-module contracts remain owned by `MODEL/MODULE_CONTRACTS.md`; mutable gate/status truth remains owned by `CENTRAL/CURRENT_STATUS.md`.
 
-The tracked/external reference closure for these current contracts is `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`; it is an integrity index, not a competing model authority. `DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv` is the companion machine-checkable binding of each current owner to its intended data/source generation and PIT/reuse status; it does not promote this research package to release.
+Each managed model owner carries its own Reference Data Index. DATA catalog, source manifest, and project trust policy remain the sole owners of data status, provenance, and PIT taxonomy; the indexes do not promote this research package to release.
