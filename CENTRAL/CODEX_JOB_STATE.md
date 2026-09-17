@@ -1,7 +1,7 @@
 status: READY
 task_id: GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 8d6a13321199ac03b6d097f95440e38182e06339
+input_hash_or_blob: 7c46ed7491b6ce8b4cb9c7f11ff34273c3fb56de
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: c1adc8ec63479748d8aea1988fb0ea2d4d7b0f3f
