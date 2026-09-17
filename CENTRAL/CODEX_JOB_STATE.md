@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact final main candidate 5ac823ffc6475674d9d3d3617861169442529461 pushed; local Actions-read auth unavailable; await remote governance.yml SUCCESS then resume/terminalize without main mutation.
+executor_status: ACTIVE
 task_id: GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7c46ed7491b6ce8b4cb9c7f11ff34273c3fb56de
