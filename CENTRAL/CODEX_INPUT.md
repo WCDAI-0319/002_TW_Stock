@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
