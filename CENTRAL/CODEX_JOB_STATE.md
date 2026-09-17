@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Control plane verified exact candidate 977b70048c4ac02d4c9433345da45570ad869fd0 governance run 35185433259 SUCCESS; main must remain unchanged; resume only to validate this transaction evidence and ACK COMPLETE.
+executor_status: ACTIVE
 task_id: GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7c46ed7491b6ce8b4cb9c7f11ff34273c3fb56de
