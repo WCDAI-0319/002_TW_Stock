@@ -1,36 +1,25 @@
-# GOV65R — Remote CI and Foundation Sync Guards
+# GOV65R — Remote CI and Model Reference Validation Guards
 
 Task: `GOV65R-REMOTE-CI-AND-FOUNDATION-SYNC-GUARDS-20260917`
-Status: `BLOCKED__REMOTE_AUTH_UNAVAILABLE_FOR_TERMINAL_VERIFICATION`
-Main base: `f23e85ee811ab1b69550e1ed2024d20294304fd3`
+Status: `IMPLEMENTED__TERMINAL_EVIDENCE_SYNC_PENDING_REMOTE_CI`
 
-## Root-cause audit
+## Final implementation truth
 
-GitHub Actions run `35112822959` reported the Windows preflight failure in `test_managed_superseded_temporary_artifacts_do_not_block_preflight`. The local path trace is now reproducible with a nested managed artifact:
+GOV65R preserves the existing model-version representation: `MODEL/JOB1_RESEARCH_FREEZE.yaml` remains the frozen Job1 research owner, while the module current-definition files and TW-G historical contract retain their own incumbent/candidate/current semantics. There was no canonical candidate registry, so none was introduced.
 
-`git status` Windows path text (`TEMPORARY\\nested\\replay.csv`) → existing literal `.Replace("\\\\", "/")` (does not replace a single backslash) → `Test-ManagedTemporaryRoot` expected/actual mismatch → preflight `STOP: working tree dirty before task start`.
+The missing guard was model-local Reference Data Index coverage and lifecycle procedure. `SKILLS/validation/SKILL.md` supplies exactly two profiles, `candidate` and `freeze`. Each existing managed model owner now contains its own Reference Data Index; `DATA/DATA_CATALOG.md`, `DATA/SOURCE_MANIFEST.md`, and `DATA/PROJECT_DATA_TRUST_POLICY.md` remain the sole owners of data semantics, provenance, and trust/PIT taxonomy.
 
-The flat fixture had masked the defect because the `TEMPORARY/` prefix supplied its only separator. The new nested fixture was RED before the repair, returning the same STOP decision, and GREEN after changing all three managed-root normalizations to the existing regex convention `-replace '\\', '/'`.
+The superseded Foundation reference and compatibility manifests, their validator, their tests, and their active policy/CI/pointer dependencies were retired after their facts were absorbed by these canonical owners. No replacement registry or parallel model authority was created.
 
-## Guards delivered
+## Windows managed TEMPORARY root cause and repair
 
-- `tools/remote_governance_verification.py` queries only the exact `main` SHA and `.github/workflows/governance.yml`; a missing token/query, missing run, pending run, non-success conclusion, wrong branch, or wrong SHA returns non-zero.
-- `tools/ack_dispatch.ps1` now requires `HEAD == origin/main`, invokes that remote verifier before `COMPLETE`, and changes no main file after remote green before its control-plane ACK.
-- `DATA/FOUNDATION_COMPATIBILITY_PROMOTION_MANIFEST.csv` is the authoritative machine-checkable model/module-data-source-PIT binding. It declares explicit frozen/research reuse and blocked TW-G reuse without claiming numerical equality or promoting a release.
-- `tools/foundation_integrity_audit.py` validates its registration, schema, one generation, current-owner path, complete owner coverage, reference IDs, generation/PIT/declaration fields, and allowed reuse/promotion modes.
+The hosted Windows failure was not the slash form emitted by `git status`. Instrumentation showed `Test-ManagedTemporaryRoot` had the expected manifest set but produced an empty filesystem actual set, so both flat and nested listed artifacts were falsely reported missing. The predicate now compares each slash-normalized dirty `TEMPORARY/` path directly to the fully mapped terminal manifest membership, permitting only `TEMPORARY/MANIFEST.csv` and listed `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE` artifacts. Flat and nested managed fixtures pass; unmanaged dirty input remains fail-closed.
 
-## Verification
+## Verification and boundaries
 
-- RED: `test_managed_superseded_nested_temporary_artifacts_do_not_block_preflight_on_windows` returned preflight STOP before the repair.
-- GREEN: the original and nested managed-temporary tests passed after the repair.
-- GREEN: all deterministic foundation-compatibility and remote-workflow state tests passed locally.
-- GREEN: `foundation_integrity_audit.py --mode ci`, `repository_ownership_audit.py`, and `git diff --check` passed.
-- BLOCKED: no `GITHUB_TOKEN` or `GH_TOKEN` was available. The verifier produced `REMOTE_AUTH_UNAVAILABLE`; unauthenticated GitHub REST calls to this private repository returned 404. Therefore no terminal `COMPLETE` ACK has been attempted.
+- Local managed flat/nested and unmanaged-dirty preflight tests passed.
+- Candidate-profile model reference audit and repository ownership audit passed; `git diff --check` passed before the implementation checkpoint.
+- Job1 selectors, thresholds, and exits were not reopened. No Job2 Block A acquisition, allocation, sizing, portfolio/NAV, release, or 2026 outcome work occurred.
+- Control plane independently verified that implementation SHA `5ac823ffc6475674d9d3d3617861169442529461` has governance run `35183178703` = `SUCCESS`.
 
-## Boundaries preserved
-
-Job1 selectors, thresholds, and exits were not changed. Job2 Block A acquisition, allocation, sizing, portfolio/NAV, release promotion, and 2026 strategy outcomes were not run or changed.
-
-## Required unblock
-
-Provide a read-only GitHub token in `GITHUB_TOKEN` or `GH_TOKEN` with permission to read Actions for `WCDAI-0319/002_TW_Stock`, then resume this same GOV65R lock. The terminal gate will require the post-push exact main SHA's governance workflow to complete successfully before it can ACK `COMPLETE`.
+This record and `CENTRAL/CURRENT_STATUS.md` are the required terminal-evidence synchronization after that verified implementation SHA. Their resulting new main SHA must itself receive an exact successful `governance.yml` run before any later COMPLETE ACK. No ACK is performed by this synchronization step.
