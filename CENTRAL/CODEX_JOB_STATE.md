@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Awaiting external governance.yml result for exact pushed main SHA c7cb9cd3f04952e4c320cb2bf5525f7b1514f266; no further main mutation is permitted after remote green.
 task_id: GOV72R-FULL-MODULE-MIGRATION-TRANSACTION-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 0976236417c760af6a319a7b01e7efd1ad9d8537
