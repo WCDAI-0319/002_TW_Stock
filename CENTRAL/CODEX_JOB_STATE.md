@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB2A-TWG-FORMAL-PIT-G-GATE-CLOSURE-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1e43aaa60c808dee11dabebde02497cfd2ad6204
@@ -8,3 +8,6 @@ dispatch_base_commit: c7d12f2fc47f53396049568e2026b7ae974058a6
 dispatch_parent_commit: dff1b5723148a03ee09a50ff6f91f70301e08639
 mainline_job: JOB2
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: c7d12f2fc47f53396049568e2026b7ae974058a6
+running_input_blob: 1e43aaa60c808dee11dabebde02497cfd2ad6204
