@@ -1,221 +1,280 @@
-status: COMPLETE
-task_id: GOV71R-EXIT-V1-MIGRATION-PILOT-STAGED-CUTOVER-20260918
+status: READY
+task_id: GOV72R-FULL-MODULE-MIGRATION-TRANSACTION-20260918
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 3cc506fddfccf5af999cc9cedc4c831c6a829de9
-dispatch_parent_commit: a46fa3b6823cea2e6e2d0ac46c0509539c9d6ec4
+dispatch_base_commit: 7d13719a4118cbab1607a5cdbf5e4f9112cc7c6a
+dispatch_parent_commit: 2e8b60ca53409ef65c2b9eca26717855c45d68e3
 mainline_job: JOB2
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV71R
+terminal_status_sync_token: GOV72R
 
 required_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 use_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Execute the first functional Module Version migration pilot by creating Exit V1 as a complete two-lane snapshot under the existing Architecture, while adding staged migration support so modules can be migrated one at a time without falsely declaring global CUTOVER. This task validates the new Module Version architecture end-to-end. It must not change any model rule, selector, threshold, exit parameter, research result, source/PIT classification, or Job gate.
+Finish the current functional Module Version migration as one fail-closed, rollback-capable transaction. Pre-check every remaining functional Module, create a durable rollback checkpoint only after pre-check is acceptable, migrate every READY Module in one batch, run full post-check/post-audit, and accept only if all acceptance checks pass. Any post-migration NG must restore the repository to the backup checkpoint so no failed partial migration remains current truth.
 
-scope_summary:
-- Migrate only functional Module: Exit.
-- Required lanes: Monster50 + Rapid20.
-- Preserve Architecture Version: ARCH-V1-RECOVERED-20260918.
-- Preserve MIGRATION_GATE_ACTIVE globally after this pilot.
-- Allow validated migrated Module rows to exist under MIGRATION_GATE_ACTIVE.
-- Ordinary research/Candidate/Freeze promotion remains fail-closed while MIGRATION_GATE_ACTIVE.
-- Do not migrate Select, Entry, Profit, G / Market Safety, Crash, Recovery, Allocation / M, Sizing, or Portfolio / Execution in this task.
-- Do not create new agents/subagents/workers.
+transaction_name:
+MODULE_MIGRATION_TRANSACTION_V1
 
-canonical_exit_truth:
-- Primary frozen Job1 truth: MODEL/JOB1_RESEARCH_FREEZE.yaml.
-- Exact supporting legacy detail may be read incrementally from:
-  - MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md
-  - MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json
-  - MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md
-  - MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml only where needed to resolve exact deterministic semantics and only where not superseded by the later Job1 freeze.
-- Frozen Exit identities must remain semantically identical to Job1:
-  - Monster50 retained exit policy identity: M50_TERMINAL_40BD.
-  - Rapid20 retained exit policy identity: D46-MAX-T40-20BD.
-- Do not invent missing rule details. If exact deterministic Exit semantics cannot be represented without guessing, fail closed and report the exact unresolved source/contract gap instead of creating Exit V1.
+architecture:
+- MODEL/ARCHITECTURE.md remains the sole Model Architecture + Module Contracts authority.
+- Architecture Version must remain ARCH-V1-RECOVERED-20260918 unless pre-check finds an actual topology contradiction; such contradiction is BLOCKED, not permission to change Architecture in this task.
+- Functional Modules are derived only from ARCHITECTURE.md.
+- Exit V1 is already migrated and must be preserved exactly unless the transaction rolls back to its pre-task state.
+- Monster50 and Rapid20 remain lanes/submodels, never top-level Module Versions.
+- Do not create any new registry, migration-status file, owner registry, or parallel truth layer.
 
-target_snapshot:
+remaining_modules_to_precheck:
+- Select
+- Entry
+- Profit
+- G / Market Safety
+- Crash
+- Recovery
+- Allocation / M
+- Sizing
+- Portfolio / Execution
+
+precheck_phase:
+PRE-CHECK MUST BE READ-ONLY with respect to canonical main truth. Do not mutate MODEL/LATEST/governance/data/model files before pre-check concludes.
+
+For each remaining Module, produce a deterministic readiness record containing:
+- module name;
+- required lanes from MODEL/ARCHITECTURE.md;
+- exact current/frozen truth owner(s);
+- exact current/frozen identity;
+- exact deterministic rules/parameters required to reconstruct the current state;
+- managed Candidate inventory/disposition;
+- complete effective dependency identities derived from DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv;
+- source/PIT/release maturity;
+- 2026 holdout state;
+- legacy/current conflicts if any;
+- reverse-equivalence method;
+- readiness = READY | NOT_READY;
+- blocker(s), with exact path/evidence if NOT_READY.
+
+READY requires all of:
+1. one unambiguous current/frozen state can be identified without guessing;
+2. exact deterministic semantics/parameters required for the current state are available;
+3. Candidate/Freeze disposition is explicit;
+4. dependency set is derivable exactly from canonical manifest consumer scopes;
+5. old -> new equivalence can be checked deterministically;
+6. no trust/PIT/release upgrade is required to represent the existing state;
+7. no architecture/topology change is required;
+8. no 2026 outcome access is required.
+
+NOT_READY means no migration for that Module. Do not invent a V1.
+
+transaction_entry_gate:
+- If any remaining Module is NOT_READY because current truth is ambiguous or incomplete, do NOT start the migration batch.
+- Instead produce a PRECHECK_BLOCKED result with the exact blockers and leave current repository truth unchanged except the terminal audit/result/status evidence required to record the block.
+- The user's intent is to finish this migration now, so pre-check should exhaust existing canonical/recovered evidence incrementally before declaring NOT_READY; however no guessing is allowed.
+- Do not turn this into new research. Recover only existing current/frozen truth.
+
+precheck_expected_attention:
+Explicitly examine known likely ambiguity boundaries:
+- Select vs Entry ownership for Monster50/Rapid20;
+- Profit vs Exit ownership, especially Monster50 D42/D43/D44/D69/D72 and Rapid20 D46 family;
+- G / Market Safety frozen engine vs currently blocked historical/source coverage;
+- Crash and Recovery recovered strong-prior/current-state boundary;
+- Allocation / M, Sizing, and Portfolio / Execution where Job1 may explicitly say NOT_JOB1 or no current release state.
+A missing active strategy state may still be representable as an explicit canonical "not assigned/not active/not authorized" current state if and only if existing authority clearly says so and the target Module Version schema can represent it without inventing a rule.
+
+precheck_artifact:
+Create one machine-readable/readable precheck artifact only after the read-only analysis is complete:
+RESULTS/GOV72R_MODULE_MIGRATION_PRECHECK_20260918.md
+If writing this result would technically mutate main before the backup checkpoint, stage it locally but do not commit/push it until after the backup checkpoint is established. The logical PRE-CHECK must remain based on the exact dispatch_base_commit.
+
+backup_checkpoint_phase:
+Run only if pre-check permits the migration batch.
+
+Create a durable rollback node BEFORE any migration mutation:
+- exact pre-migration main SHA;
+- timestamped HISTORY/backup folder;
+- copy every file that may be modified by the migration transaction, preserving relative paths;
+- include MODEL/LATEST_MODEL.md, all active authority files to be synchronized, validators/tests/skills if modified, current status, README/AGENTS/WORKSPACE_POLICY if modified, and all pre-existing Module Version snapshots affected;
+- record SHA-256/pre-change hashes;
+- record Architecture Version and LATEST composition;
+- record exact rollback instructions;
+- update HISTORY/backup/BACKUP_HISTORY.md;
+- create a dedicated backup checkpoint commit whose message clearly identifies GOV72R PRE-MIGRATION BACKUP CHECKPOINT.
+- Push this backup checkpoint to main before migration mutation so the rollback node is durable and remotely recoverable.
+- Record its exact commit SHA as rollback_checkpoint_sha.
+
+The backup checkpoint may contain only backup/checkpoint evidence and the precheck result/status needed to establish the transaction gate. It must not contain migrated Module truth.
+
+migration_phase:
+After durable backup checkpoint exists, migrate ALL Modules marked READY by pre-check in one batch.
+
+For each migrated Module:
+- create MODEL/modules/<Module>/V1/MODULE_VERSION.json unless an existing validated V1 already exists (Exit);
+- complete snapshot with architecture_version, exact required lanes, current Freeze/current-state representation, managed Candidates, exact reference_dependencies, and migration reconciliation validation;
+- preserve research-only/non-PIT/release/blocked/not-authorized states exactly;
+- never promote Candidate, Freeze, release, or trust maturity;
+- never change formulas, parameters, selectors, thresholds, or current job ownership;
+- copy unchanged lane state into the complete snapshot where applicable;
+- migrated Module truth becomes authoritative through LATEST; legacy files remain evidence/history/pins and must not remain competing current owners.
+
+Exit:
+- preserve MODEL/modules/Exit/V1/MODULE_VERSION.json exactly unless a validation bug is discovered.
+- If Exit requires mutation to pass the transaction, treat that as a precheck conflict and BLOCK rather than silently revising its semantics.
+
+LATEST behavior:
+- During local migration/post-check, MIGRATION_GATE_ACTIVE may remain while validating the batch.
+- If and only if post-check proves every functional Module declared by ARCHITECTURE has one valid complete Version row, convert MODEL/LATEST_MODEL.md to global CUTOVER.
+- CUTOVER composition must contain exactly the full functional Module set from ARCHITECTURE, each exactly once.
+- No partial CUTOVER.
+- At accepted global CUTOVER, legacy reference-audit owner fallback must be retired from active discovery; legacy artifacts remain evidence/history only.
+
+special_current-state_representation:
+Do not fabricate "frozen models" where the current truth is explicitly no active Job1/Job2 model.
+Where authority clearly states states such as NOT_JOB1, NOT_ASSIGNED, NOT_AUTHORIZED, BLOCKED, or no released portfolio model, a V1 may represent that exact current state only if:
+- the state is explicit in existing authority;
+- its semantics are deterministic;
+- the snapshot does not imply a model rule exists when it does not;
+- dependency declarations reflect actual effective dependencies of that state;
+- reverse-equivalence proves no new strategy semantics were introduced.
+If this cannot be represented under the current Module Version schema without lying, mark that Module NOT_READY and BLOCK the batch.
+
+postcheck_phase:
+After all migration mutations are complete, run POST-CHECK before any migration commit is pushed.
+
+POST-CHECK must verify:
+1. full functional Module set in LATEST exactly equals ARCHITECTURE topology;
+2. every Module snapshot schema/Architecture Version/lanes is exact;
+3. all dependency sets equal canonical manifest-derived effective scopes;
+4. model_reference_audit resolves Module Version JSON owners without legacy fallback for migrated modules;
+5. Candidate inventory/dispositions are identical to pre-migration truth;
+6. Freeze/current-state identities and exact rules/params are semantically identical to pre-migration truth;
+7. source/PIT/release maturity is unchanged;
+8. 2026 remains sealed;
+9. Job1 frozen research truth is unchanged;
+10. Job2 G gate and ownership boundaries are unchanged except representation pointers;
+11. no duplicate authority/second truth remains active;
+12. no stale legacy owner still claims current Module authority after global CUTOVER;
+13. no retired MODULE_CONTRACTS references or legacy top-level Monster50/Rapid20 Version semantics remain active;
+14. no module is missing from CUTOVER;
+15. no extra module exists;
+16. README, AGENTS, WORKSPACE_POLICY, ARCHITECTURE, Validation Skill, LATEST, CURRENT_STATUS, tools, tests, CI wiring, and Rule Audit remain mutually consistent;
+17. repository ownership/folder placement remains valid;
+18. git diff --check passes.
+
+mandatory_postchecks:
+- tools/model_version_audit.py --repo . --mode governance
+- tools/model_version_audit.py --repo . --mode cutover
+- tools/model_reference_audit.py --repo . --profile candidate
+- tools/module_dependency_audit.py for every migrated Module/lanes
+- tools/repository_ownership_audit.py
+- tools/foundation_integrity_audit.py if present/applicable
+- full relevant governance test suite
+- all focused module migration/equivalence tests added by this transaction
+- Rule Audit using current SKILLS/rule_audit/SKILL.md
+- Workspace Hygiene audit
+- git diff --check
+
+postcheck_result:
 Create:
-MODEL/modules/Exit/V1/MODULE_VERSION.json
+RESULTS/GOV72R_FULL_MODULE_MIGRATION_POSTCHECK_20260918.md
+It must include a Module-by-Module equivalence matrix and all mandatory Rule Audit counts.
 
-It must be a complete Exit Module Version snapshot and contain at minimum the existing schema-required keys:
-- schema
-- module = Exit
-- version = V1
-- architecture_version = ARCH-V1-RECOVERED-20260918
-- lanes with exactly Monster50 and Rapid20
-- freeze
-- candidates
-- reference_dependencies
-- validation
+accept_or_rollback:
+IF POST-CHECK PASS:
+- commit migration as one accepted migration transaction (one or more local commits are okay, but final accepted main history must clearly retain the backup checkpoint ancestor);
+- push final migration result to main;
+- run exact-SHA governance CI;
+- only exact final main SHA SUCCESS permits terminal ACK.
 
-Snapshot semantics:
-- candidates must reflect current managed-candidate truth. Current Job1 freeze says no active managed candidates; do not convert retained/rejected/historical research evidence into Candidates.
-- freeze must preserve the current frozen research status and identities without upgrading trust or release maturity.
-- snapshot must explicitly preserve that Job1 is RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED where applicable.
-- include provenance/evidence pointers sufficient for reverse-check, but do not duplicate mutable DATA provenance/source facts into MODEL.
-- no second registry or sidecar Version authority.
+IF ANY POST-CHECK NG:
+- DO NOT push failed migration mutations.
+- restore the complete working tree/index to rollback_checkpoint_sha, preserving only separately authorized failure evidence in a way that does not reintroduce migration truth;
+- verify rollback equivalence:
+  - MODEL/LATEST_MODEL.md exactly matches checkpoint;
+  - all Module Version files and governance owners match checkpoint;
+  - Architecture Version matches;
+  - git diff against rollback_checkpoint_sha contains no migration mutations;
+- create a failure/blocker result that records the NG findings and rollback verification without making failed migration truth current;
+- push only the rollback-safe failure evidence/status if needed;
+- terminal status BLOCKED or FAILED, never COMPLETE.
 
-reference_dependencies:
-Derive exact declared dependencies from DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv consumer_scopes. For Exit the expected direct scoped dependency set currently includes:
-- Exit:Monster50 -> M50_HOLD_EXIT_STATE
-- Exit:Rapid20 -> R20_D46_EXIT
-Do not hard-code this merely because it is stated here: the executor must derive and verify from the manifest and fail closed if canonical manifest scope differs.
-No extra/unknown dependency is allowed.
+rollback_semantics:
+Rollback is a full transaction rollback, not selective patching of failing Modules after post-check. If the batch migration reaches POST-CHECK and any acceptance item fails, return to the backup checkpoint. A new authorized transaction would be required to try again.
+Pre-check NOT_READY stops before backup/migration and therefore needs no rollback.
 
-migration_validation_semantics:
-This task is a representation migration of an already user-approved frozen research state, NOT a new Candidate promotion and NOT a new Freeze promotion.
-- Do not weaken or reinterpret the existing Candidate or Freeze profiles.
-- Do not add a third Candidate/Freeze profile to SKILLS/validation/SKILL.md.
-- Do not apply freeze-profile PIT eligibility as if this task were promoting a new release-quality Freeze; that would incorrectly reject the already frozen research-only Job1 state.
-- The Exit V1 snapshot must nevertheless contain a completed migration/reconciliation validation record proving:
-  - structure complete;
-  - architecture/lane contract exact;
-  - dependency-set equality PASS;
-  - reference identity resolution PASS;
-  - legacy frozen Exit semantics == Exit V1 semantics;
-  - no Candidate creation;
-  - no trust/release promotion;
-  - no model parameter delta.
-- If a validation skill clarification is needed, keep exactly the two managed promotion profiles (candidate/freeze) and describe migration reconciliation separately as governance migration, not as a third promotion profile.
+interruption_rule_repair:
+Update CENTRAL/WORKSPACE_POLICY.md in this transaction so executor interruption semantics match the user's instruction:
+- PENDING only for genuine user decision/input.
+- INTERRUPTED only when:
+  1. an external verification/result is genuinely not yet available (for example exact-SHA remote CI),
+  2. an external dependency/input is genuinely unavailable,
+  3. the execution environment/session is involuntarily or unavoidably ending and cannot continue,
+  4. a recoverable blocker requires a future resume but no user decision is yet required.
+- Completing a phase, creating a backup, making a checkpoint, long task duration, token/context conservation, or simply preferring to stop are NOT valid reasons to voluntarily INTERRUPT.
+- Once ACTIVE, continue through PRE-CHECK, backup, migration, post-check, local tests, commit/push until a genuine external/user/blocker gate or terminal state.
+- Exact-SHA CI wait remains a valid intentional INTERRUPTED point because the remote result is external and not yet available.
+- Keep Continue semantics for genuine PENDING/INTERRUPTED states.
+Update README wording only if needed to remain consistent; do not duplicate the detailed rule there.
 
-staged_latest_model_contract:
-Keep:
-<!-- MODULE_VERSION_COMPOSITION: MIGRATION_GATE_ACTIVE -->
+validation_skill:
+Preserve exactly Candidate and Freeze promotion profiles.
+Keep migration reconciliation as a governance representation transaction, not a third promotion profile.
+Add only minimal procedure text if needed to reference the PRE-CHECK -> BACKUP -> MIGRATE -> POST-CHECK -> ACCEPT/ROLLBACK transaction; do not duplicate this dispatch's detailed checklist into the skill unless it is a durable reusable rule.
 
-Under MIGRATION_GATE_ACTIVE, MODEL/LATEST_MODEL.md may now contain zero or more validated migrated Module rows:
-| Module | Latest Version |
-| Exit | MODEL/modules/Exit/V1/MODULE_VERSION.json |
+rule_audit_durable_check:
+Ensure Rule Audit recognizes:
+- accepted Module migration requires precheck/readiness, rollback checkpoint, postcheck, and no unresolved authority conflict;
+- partial/failed migration truth after a rollback-required NG is a governance failure.
+Do not copy model semantics into Rule Audit.
 
-Required semantics:
-- rows under MIGRATION_GATE_ACTIVE are authoritative only for modules already migrated;
-- pending modules remain governed by the explicit legacy migration inputs/pins until migrated;
-- migrated rows never imply global CUTOVER;
-- ordinary model research, Candidate formation, and Freeze promotion remain blocked globally while MIGRATION_GATE_ACTIVE unless a later explicit governance decision changes that gate;
-- do not create a separate staged registry or migration-status file.
-
-model_version_audit_repair:
-Repair tools/model_version_audit.py so:
-1. governance mode under MIGRATION_GATE_ACTIVE validates every composition row that is present instead of returning before row validation.
-2. zero staged rows remains valid during the migration gate.
-3. every staged row must satisfy the same Module, Architecture Version, required-lane, snapshot structure, dependency-set, validation-transaction, uniqueness, and dangling-pointer checks used for cutover rows.
-4. --mode cutover must still fail whenever state is MIGRATION_GATE_ACTIVE.
-5. CUTOVER is legal only when the LATEST composition contains exactly the full functional Module set declared by MODEL/ARCHITECTURE.md, each exactly once. A partial composition must fail CUTOVER.
-6. module/lane topology continues to come only from MODEL/ARCHITECTURE.md; do not reintroduce hard-coded topology.
-7. staged rows must not permit Monster50/Rapid20 as top-level Module versions.
-
-model_reference_audit_repair:
-The current model_reference_audit legacy Markdown parser is not sufficient for Module Version JSON rows after migration.
-Repair it without creating duplicate authority:
-- During migration gate:
-  - validate migrated Module Version JSON rows directly from each snapshot's reference_dependencies;
-  - continue using the legacy audit-owner block only for still-unmigrated legacy coverage.
-- After final CUTOVER:
-  - discover active owners solely from LATEST Module Version rows;
-  - validate JSON snapshot dependency identities against canonical DATA dependency/catalog/source/trust authority;
-  - do not expect a Markdown "Reference Data Index" inside MODULE_VERSION.json.
-- Keep reference audit focused on identity/linkage/trust authority availability. Do not duplicate module_dependency_audit set-equality logic except by calling/reusing canonical helpers where appropriate.
-- Existing candidate/freeze profile semantics remain unchanged for managed promotions.
-
-legacy_reference_owner_handling:
-Because Monster50/Rapid20 legacy detail is still needed for pending Select/Entry/Profit modules, do not remove their legacy owner paths solely because Exit migrated. Reconcile the reference-audit discovery so a migrated Exit row is validated as JSON while pending modules can still rely on explicit legacy migration owners until their own migration.
-Do not allow migrated Exit truth to fall back silently to legacy files after Exit V1 exists.
-
-reverse_equivalence_gate:
-Produce an explicit semantic mapping table proving old Exit truth == new Exit V1 for:
-- Monster50 frozen exit identity and all exact deterministic clauses actually required by that identity;
-- Rapid20 frozen D46-MAX-T40-20BD identity and exact deterministic clauses actually required by that identity;
-- lane membership;
-- candidate inventory;
-- research-only/PIT/release status;
-- 2026 sealed boundary;
-- dependency identities.
-Any unresolved mismatch is BLOCKED, not "close enough."
-
-tests_required:
-Add focused tests covering at least:
-- MIGRATION_GATE_ACTIVE + zero rows -> governance PASS.
-- MIGRATION_GATE_ACTIVE + valid Exit V1 row -> governance PASS.
-- MIGRATION_GATE_ACTIVE + invalid/dangling/wrong-lane Exit row -> governance FAIL.
-- MIGRATION_GATE_ACTIVE + --mode cutover -> FAIL.
-- CUTOVER + partial module set -> FAIL.
-- CUTOVER + invalid top-level Monster50/Rapid20 -> FAIL.
-- Architecture topology is still parsed from ARCHITECTURE.md.
-- model_reference_audit can validate Module Version JSON rows.
-- migrated Exit references cannot silently use only legacy owner parsing.
-- exact Exit dependency set equality passes only for canonical Exit scopes.
-- no managed Candidate appears in Exit V1.
-- reverse-equivalence check for Exit frozen semantics.
-
-current_status_sync:
-CENTRAL/CURRENT_STATUS.md currently still says GOV70 exact-SHA CI pending even though control-plane ACK completed. Reconcile it in this task:
-- preserve GOV70 as completed prior governance;
-- record GOV71 pilot state/result;
-- keep JOB2_G_GATE_BLOCKED;
-- keep MIGRATION_GATE_ACTIVE after Exit V1;
-- make clear Exit is migrated, other functional Modules remain pending;
-- ordinary Job2 research remains blocked by migration gate plus existing G gate.
-
-rule_audit:
-Run Rule Audit after all changes. Explicitly check:
-- no second Version/migration registry;
-- no new architecture authority;
-- no stale claim that the first pilot globally replaces MIGRATION_GATE_ACTIVE;
-- no legacy file still claiming to be Exit authority after Exit V1;
-- no contradiction between README, WORKSPACE_POLICY, ARCHITECTURE, LATEST_MODEL, Validation Skill, model audits, and CURRENT_STATUS;
-- no stale retired MODULE_CONTRACTS references;
-- no module-version truth copied into job/phase status files.
-
-backup_and_hygiene:
-- Backup required before governance/authority/file-architecture mutations.
-- Workspace Hygiene is audit-only; do not perform unrelated cleanup.
-- Do not delete legacy evidence because Exit V1 supersedes it as target authority.
-- Preserve provenance and history.
+current_status:
+Current main status still says GOV71 exact remote CI pending although GOV71 terminal ACK is complete.
+Synchronize this during GOV72:
+- GOV71 completed;
+- GOV72 current transaction state/result;
+- preserve JOB2_G_GATE_BLOCKED and 2026 holdout;
+- if global CUTOVER succeeds, state it precisely;
+- if precheck BLOCKED or transaction rolls back, state existing staged Exit-only migration remains current truth.
 
 report:
-Create one canonical result:
-RESULTS/GOV71R_EXIT_V1_MIGRATION_PILOT_STAGED_CUTOVER_20260918.md
+Create one canonical terminal result:
+RESULTS/GOV72R_FULL_MODULE_MIGRATION_TRANSACTION_20260918.md
 
-It must include:
-- Exit V1 snapshot summary;
-- exact old->new semantic mapping;
-- dependency derivation;
-- staged migration behavior;
-- validator/reference-audit changes;
-- tests and Rule Audit results;
-- list of still-pending functional Modules;
-- confirmation Architecture Version unchanged;
-- confirmation no model/research/trust/2026 outcome change;
-- blockers if any.
+Include:
+- precheck outcome for every remaining Module;
+- rollback checkpoint SHA if migration started;
+- modules migrated;
+- old->new semantic equivalence;
+- final LATEST state;
+- whether global CUTOVER occurred;
+- postcheck results;
+- Rule Audit counts;
+- interruption-rule repair;
+- rollback evidence if NG;
+- confirmation no research/parameter/PIT/release/2026 outcome change.
 
 hard_boundaries:
-- No model research.
-- No parameter changes.
-- No Candidate creation.
-- No Freeze promotion beyond representation of the already-approved frozen Job1 research state.
+- No new strategy research.
+- No parameter tuning.
+- No new Candidate formation.
+- No Freeze promotion.
 - No source/PIT reclassification.
-- No Job2 G research.
 - No 2026 outcome access.
-- No bulk migration.
-- No cleanup/deletion.
+- No new Architecture Version unless task BLOCKS for contradiction; do not change topology here.
 - No new registry.
+- No cleanup/deletion of evidence.
 - No new agent/subagent/worker.
-- No direct mutation of gpt-dispatch except normal executor lifecycle controls.
+- Do not force-push or rewrite remote main history.
+- Failed migration mutations must never be pushed.
+- Backup checkpoint may be pushed because it is the durable rollback node.
 
-verification:
-- relevant focused tests;
-- tools/model_version_audit.py --repo . --mode governance;
-- tools/model_version_audit.py --repo . --mode cutover must remain blocked while MIGRATION_GATE_ACTIVE;
-- tools/module_dependency_audit.py for Exit V1 declarations;
-- tools/model_reference_audit.py candidate-profile linkage check as applicable without promoting candidate state;
-- repository ownership audit;
-- Rule Audit PASS only if Total Unresolved = 0;
-- git diff --check;
-- governance CI.
-- final pushed exact main SHA governance.yml must be SUCCESS before terminal ACK.
+terminal_gate:
+- exact final pushed main SHA governance.yml SUCCESS required for COMPLETE.
+- if waiting on exact-SHA CI, INTERRUPTED is allowed and should be the only planned voluntary interruption.
 - no main mutation after exact-SHA remote green before terminal ACK.
 
-completion: GOV71R_EXIT_V1_MIGRATION_PILOT_COMPLETE | GOV71R_EXIT_V1_MIGRATION_PILOT_BLOCKED | GOV71R_EXIT_V1_MIGRATION_PILOT_FAILED
+completion:
+GOV72R_FULL_MODULE_MIGRATION_COMPLETE
+GOV72R_FULL_MODULE_MIGRATION_PRECHECK_BLOCKED
+GOV72R_FULL_MODULE_MIGRATION_ROLLED_BACK_BLOCKED
+GOV72R_FULL_MODULE_MIGRATION_FAILED
