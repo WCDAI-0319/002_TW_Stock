@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: GOV69R progress preserved: ARCHITECTURE rename/topology/legacy demotion and WORKSPACE candidate workflow guard implemented; manifest consumer_scopes mechanically added; model-version audit now rejects Monster50/Rapid20 top-level modules. Resume with manifest-derived expected-vs-declared dependency set-equality audit and required synthetic omission/extra/shared tests, then active-reference cleanup/results/verification.
+executor_status: ACTIVE
 task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1a6512ece05df42f7403a2b7f2e537617b0a2751
