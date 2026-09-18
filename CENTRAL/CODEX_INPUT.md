@@ -13,11 +13,11 @@ required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation
 use_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Repair four concrete GOV68R acceptance gaps discovered by independent GPT review. Do not redo GOV68R, do not bulk-migrate MODEL, and do not change model semantics/research results.
+Repair five concrete GOV68R acceptance gaps discovered by independent GPT review. Do not redo GOV68R, do not bulk-migrate MODEL, and do not change model semantics/research results.
 
 review_basis:
 - GOV68R exact main SHA b9ad34141427820b17afd26fd715c2fca27794cb has successful governance CI, but implementation acceptance is incomplete.
-- The four defects below are authoritative repair targets for this task.
+- The five defects below are authoritative repair targets for this task.
 
 defect_1_module_boundary:
 The target model-management unit is functional Module, not lane/model family.
@@ -84,6 +84,19 @@ At minimum establish deterministic current mappings for:
 - Evaluation-only dependencies are not silently treated as model Candidate/Freeze dependencies.
 Mark any genuinely ambiguous scope explicitly and fail closed rather than guess.
 
+defect_5_architecture_contract_unification:
+Use MODEL/MODULE_CONTRACTS.md as the single authority for BOTH Model Architecture and Module Contracts. Do not create a parallel MODEL/Architecture/ authority.
+
+Required structure/semantics:
+- Add an explicit Architecture Version (start from the current recovered architecture as the first canonical version for this unified authority; choose a deterministic version label and document its basis).
+- The architecture section must define the full model topology and functional Module boundaries, including which lanes/submodels live inside each module (e.g. Monster50/Rapid20 inside Select/Entry/Profit/Exit where applicable).
+- Define the high-level data/control flow among Universe, Select, Entry, Profit/Exit, G/Market Safety, Crash, Recovery, Allocation/M, Sizing, Portfolio/Execution.
+- Define cross-module interaction boundaries and prohibited upstream/downstream feedback at architecture level; retain detailed module-specific contracts below in the same file.
+- Architecture Version increments only when architecture/topology/module-boundary/interaction structure changes. Ordinary Module Version changes, Candidate additions, Freeze changes, parameter changes, or research-state progress do NOT increment Architecture Version.
+- MODEL/LATEST_MODEL.md composes latest Module Versions under the current Architecture Version; it must not become a second architecture authority.
+- Validation/model-version audit must verify that Module Version/LATEST composition conforms to the current Architecture Version's declared functional modules and lane structure.
+- Avoid duplicated architecture truth elsewhere. Existing legacy architecture/owner wording should become compatibility/history or be reconciled into this unified authority.
+
 machine_tests_required:
 Add focused tests proving at least:
 1. a synthetic Select Version with Monster50 and Rapid20 lanes passes only when both lanes are represented as part of the same Select Version snapshot;
@@ -130,7 +143,7 @@ verification:
 - no main mutation after exact-SHA remote green before terminal ACK.
 
 result_required:
-- concise GOV69R result listing the four repaired defects and machine guards;
+- concise GOV69R result listing the five repaired defects and machine guards;
 - repaired current-to-target migration map;
 - explicit explanation of how EXPECTED dependency sets are derived from the existing dependency manifest;
 - explicit statement that no bulk migration/model research/data trust change occurred.
