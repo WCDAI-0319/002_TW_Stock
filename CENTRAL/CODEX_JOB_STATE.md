@@ -1,11 +1,10 @@
-status: COMPLETE
-task_id: GOV68R-MODULE-VERSION-VALIDATION-GOVERNANCE-20260918
+status: READY
+task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 83e2201e6fa328036ee58984a6b13b8cf8c0940b
+input_hash_or_blob: b680bf314abe1b7fb9721da5d9fcf64eb5af1967
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: a6ee5a91c13919ec2c3d05d8644e80d6bbadc76c
-dispatch_parent_commit: 0f5f35b4826418b70f76d5b059fc0039180f23c7
+dispatch_base_commit: b9ad34141427820b17afd26fd715c2fca27794cb
+dispatch_parent_commit: 300820b7b9cee24ad46ac4c79470e4cfb9d04f7b
 mainline_job: JOB2
 uses_2026_outcomes: false
-supersedes_unexecuted_dispatch: GOV67R-DATA-PROMOTION-AND-CANDIDATE-LIFECYCLE-GOVERNANCE-20260917
