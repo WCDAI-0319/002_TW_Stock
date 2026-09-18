@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV70R-PROJECT-WIDE-RULE-AUDIT-ARCHITECTURE-HYGIENE-20260918
+status: READY
+task_id: GOV71R-EXIT-V1-MIGRATION-PILOT-STAGED-CUTOVER-20260918
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 6a174991c5f7900fa8d60e93d1fc2f7f53431bd1
+input_hash_or_blob: bfe22086c9d97403cf266129e708c23d8dea3110
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c4c99ca7d62624878e9985b154e35a6c2bb5bf7b
-dispatch_parent_commit: ad805f576c450db4e9a898fb6e3f99e11646a459
+dispatch_base_commit: 3cc506fddfccf5af999cc9cedc4c831c6a829de9
+dispatch_parent_commit: a46fa3b6823cea2e6e2d0ac46c0509539c9d6ec4
 mainline_job: JOB2
 uses_2026_outcomes: false
