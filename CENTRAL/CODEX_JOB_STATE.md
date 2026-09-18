@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Terminal ACK cannot proceed: finalize_dispatch.ps1 rejected the committed evidence because RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md does not contain the exact full task id JOB2A2-TWG-FORMAL-G-RELEASE-GATE-DECISION-PACKAGE-20260919. The exact-SHA governance CI is green for c43fcb668af0d20d61defa21025b9b1ed0e7f45d; no main mutation was made after that check.
+executor_note: On Continue: do not rerun JOB2A2 analysis. Make only the terminal-evidence correction by adding exact Task ID JOB2A2-TWG-FORMAL-G-RELEASE-GATE-DECISION-PACKAGE-20260919 to RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md; commit/push that correction; treat prior c43fcb6 green as invalid for terminal ACK; require governance.yml SUCCESS on the new exact main SHA; then terminal ACK. No other model/data/research changes.
 task_id: JOB2A2-TWG-FORMAL-G-RELEASE-GATE-DECISION-PACKAGE-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 92851067b9ba40ff924bf7142b86d97e28e16908
