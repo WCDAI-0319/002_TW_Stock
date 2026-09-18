@@ -43,12 +43,22 @@ class ModelVersionAuditTests(unittest.TestCase):
             (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
                 '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n'
                 '| Module | Latest Version |\n| --- | --- |\n'
-                '| Monster50 | `MODEL/modules/Monster50/V1/MODULE_VERSION.json` |\n',
+                '| Select | `MODEL/modules/Select/V1/MODULE_VERSION.json` |\n',
                 encoding='utf-8',
             )
             result = self.run_audit(repo, 'cutover')
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertIn('DANGLING_VERSION', result.stdout)
+
+    def test_functional_module_rejects_monster50_top_level_row(self):
+        with tempfile.TemporaryDirectory() as root:
+            repo = Path(root); (repo / 'MODEL').mkdir()
+            (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
+                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n| Module | Latest Version |\n| --- | --- |\n'
+                '| Monster50 | `MODEL/modules/Monster50/V1/MODULE_VERSION.json` |\n', encoding='utf-8')
+            result = self.run_audit(repo, 'cutover')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('INVALID_FUNCTIONAL_MODULE:Monster50', result.stdout)
 
 
 if __name__ == '__main__':

@@ -27,7 +27,7 @@ class ProjectDataAuditTests(unittest.TestCase):
             dependency = {
                 "dependency_id": "DEP1", "module": "Monster50", "component": "Entry", "name": "close",
                 "role": "DECISION_TIME", "is_derived": "NO", "upstream_dependency_ids": "",
-                "current_authority_path": "MODEL/MODULE_CONTRACTS.md", "current_use_state": "CURRENT",
+                "current_authority_path": "MODEL/ARCHITECTURE.md", "current_use_state": "CURRENT",
                 "forward_source_ids": "SRC1", "forward_status": "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE",
                 "historical_status": "HISTORICAL_VERIFIED_RECONSTRUCTION",
                 "semantic_continuity_status": "CONSERVATIVE_EQUIVALENT", "operational_state": "BLOCKED", "notes": "",

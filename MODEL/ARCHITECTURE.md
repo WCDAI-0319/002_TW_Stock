@@ -1,6 +1,15 @@
-# Module Contracts
+# Model Architecture And Module Contracts
 
 Status: ACTIVE
+Architecture Version: `ARCH-V1-RECOVERED-20260918`
+
+This is the single active Model Architecture and Module Contracts authority. Architecture Version changes only for topology, functional-module boundary, or interaction changes—not Module Version, Candidate, Freeze, parameters, or research-state progress.
+
+## Functional Module Topology
+
+The functional version units are `Select`, `Entry`, `Profit`, `Exit`, `G / Market Safety`, `Crash`, `Recovery`, `Allocation / M`, `Sizing`, and `Portfolio / Execution`. Monster50 and Rapid20 are lanes/submodels inside Select, Entry, Profit, and Exit; they are never top-level version units.
+
+`Universe → Select → Entry → Profit/Exit → Portfolio/Execution` is the alpha/execution flow. `G / Market Safety → Crash → Recovery → Allocation / M → Sizing → Portfolio/Execution` is the safety/capital flow. Downstream outputs, future labels, realized PnL/NAV, allocation, and calendar identity may not feed upstream selection, entry, ranking, or parameter choice.
 
 ## Inheritance Classes
 
@@ -16,7 +25,11 @@ Module is the version-management unit. A Module Version is a complete canonical 
 
 `MODEL/LATEST_MODEL.md` is the composition pointer from Module to exact latest Version. Job/phase freeze records may pin Version identities but must not copy module parameters/rules or substitute for module Version truth. Current legacy files remain governed by the explicit migration gate in `LATEST_MODEL`; they are compatible history/pins, not compliant target Versions.
 
-| Managed scope | Canonical Version owner | Current/frozen truth | Candidate truth and disposition |
+### Legacy migration inputs (non-authoritative)
+
+The following table is only a migration/compatibility map. After cutover, a complete functional Module Version is the sole target authority; these files may be evidence/history or job/phase pins only.
+
+| Legacy input | Legacy role | Current/frozen truth | Candidate truth and disposition |
 | --- | --- | --- | --- |
 | Job1 Monster50 + Rapid20 package | `MODEL/JOB1_RESEARCH_FREEZE.yaml` | The exact JOB80-derived selectors, exits, labels, and independent-trade semantics are the one frozen research package. | No active managed candidate survives. `M50-R2-D31STYLE-V1`, `M50-R2-D31D36-RESEARCH-PROTOCOL-V1`, and pre-freeze Rapid20 alternatives are retained research/diagnostic artifacts, not parallel selectable versions. |
 | Monster50 recovered detail | `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md` for explanatory/source detail; it cannot override the Job1 freeze | Its D31/D36 archived implementation is diagnostic-only; the outcome-safe rebuild is not promoted. | The local Lifecycle Record names every retained/rejected research artifact and points to its exact protocol/evidence when one exists. |

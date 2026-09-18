@@ -12,7 +12,7 @@ class ProjectDataPolicyAlignmentTests(unittest.TestCase):
             "DATA/DATA_CATALOG.md",
             "DATA/SOURCE_MANIFEST.md",
             "CENTRAL/SPEC.md",
-            "MODEL/MODULE_CONTRACTS.md",
+            "MODEL/ARCHITECTURE.md",
             "MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md",
             "MODEL/Monster50/MONSTER50_FREE_ONLY_RESEARCH_BOUNDARY.md",
             "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md",

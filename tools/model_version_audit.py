@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from module_dependency_audit import audit_dependencies
 
 
 STATE = re.compile(r"<!--\s*MODULE_VERSION_COMPOSITION:\s*([A-Z_]+)\s*-->")
@@ -18,6 +19,10 @@ REQUIRED_VERSION_KEYS = {
     "reference_dependencies", "validation",
 }
 REQUIRED_VALIDATION_KEYS = {"transaction_id", "reference_completeness", "status"}
+FUNCTIONAL_MODULES = {
+    "Select", "Entry", "Profit", "Exit", "G / Market Safety", "Crash",
+    "Recovery", "Allocation / M", "Sizing", "Portfolio / Execution",
+}
 
 
 def audit(repo: Path, mode: str) -> list[str]:
@@ -42,6 +47,9 @@ def audit(repo: Path, mode: str) -> list[str]:
     seen: set[str] = set()
     for module, rel in rows:
         module = module.strip()
+        if module not in FUNCTIONAL_MODULES:
+            issues.append(f"INVALID_FUNCTIONAL_MODULE:{module}")
+            continue
         if module in seen:
             issues.append(f"DUPLICATE_LATEST_MODULE:{module}")
         seen.add(module)
@@ -64,8 +72,14 @@ def audit(repo: Path, mode: str) -> list[str]:
             issues.append(f"MISSING_COMPLETE_LANES:{module}")
         if not isinstance(snapshot["candidates"], list):
             issues.append(f"INVALID_CANDIDATES:{module}")
-        if not isinstance(snapshot["reference_dependencies"], list):
+        if not isinstance(snapshot["reference_dependencies"], dict):
             issues.append(f"INVALID_REFERENCE_DEPENDENCIES:{module}")
+        else:
+            issues.extend(audit_dependencies(
+                repo / 'DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv',
+                module,
+                snapshot['reference_dependencies'],
+            ))
         validation = snapshot["validation"]
         if not isinstance(validation, dict) or REQUIRED_VALIDATION_KEYS.difference(validation):
             issues.append(f"MISSING_VALIDATION_TRANSACTION:{module}")

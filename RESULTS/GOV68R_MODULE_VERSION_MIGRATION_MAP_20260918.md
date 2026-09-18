@@ -6,10 +6,10 @@ The target layout is module-local: `MODEL/modules/<Module>/<Version>/MODULE_VERS
 
 | Scope | Current truth artifact(s) | Target role after pilot | Mapping/blocker |
 | --- | --- | --- | --- |
-| Monster50 Select / Entry | `MODEL/JOB1_RESEARCH_FREEZE.yaml`; `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`; `CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` | Monster50 Version Freeze lanes | Preserve the frozen JOB80 selector identity and full dependency set; legacy D31/D36 rebuild/protocol remains evidence unless user approves Candidate formation. |
+| Select | Job1 freeze; Monster50/Rapid20 current detail | Functional Select Version with Monster50 + Rapid20 lanes | Preserve each lane as legacy migration input; a Select snapshot copies both lanes even when one changes. |
 | Monster50 Profit / Exit | Job1 freeze; `CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` D42/D43/D44/D69/D72 | Monster50 Version Freeze lanes | Existing current detail is incomplete as a target snapshot; pilot must copy all lanes, not create an exit-only version. |
-| Rapid20 Select / Entry | Job1 freeze; `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md` | Rapid20 Version Freeze lanes | Preserve D93-8/D32/D36 frozen research state and blocked source/PIT facts. |
-| Rapid20 Profit / Exit | Job1 freeze; Rapid20 current-definition D46/D56/D58/D62/D63 | Rapid20 Version Freeze lanes | D46 Max is Freeze component; D62 rejected and other variants evidence/history unless user approves a Candidate. |
+| Entry | Job1 freeze; Monster50/Rapid20 current detail | Functional Entry Version with Monster50 + Rapid20 lanes | Preserve D93-8/D32/D36 and M50 entry state; no lane is a top-level Version. |
+| Profit / Exit | Job1 freeze; Monster50/Rapid20 current detail | Functional Profit and Exit Versions with Monster50 + Rapid20 lanes | D46 Max remains legacy freeze component; D62 and historical variants remain evidence unless user approves a Candidate. |
 | G / Market Safety | `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`; sensor integrity manifest | TW-G Version Freeze lanes | Frozen state engine and source/PIT gate must be complete in snapshot; `JOB2_G_GATE_BLOCKED` remains an external job gate. |
 | Crash | `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`; `MODEL/MODULE_CONTRACTS.md` | Crash Version Freeze/Candidate after dedicated audit | Current detail is legacy/recovered; no target Version exists. Do not infer a Candidate from old D6/D7 wording. |
 | Recovery | `MODEL/MODULE_CONTRACTS.md`; operational spec | Recovery Version Freeze/Candidate after dedicated audit | Current contract is cross-module history; exact complete lane snapshot is absent. |

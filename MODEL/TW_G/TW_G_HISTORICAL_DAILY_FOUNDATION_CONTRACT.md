@@ -4,7 +4,7 @@ Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH`
 Task ID: `JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19`
 Recommended Codex model: `GPT-5.6 Sol / High`
 
-Authority: this file owns the exact Job 1 historical TW-G state-engine and source-materialization contract. `MODEL/MODULE_CONTRACTS.md` owns the cross-module role and use boundary. The consumed dispatch and acceptance evidence is archived under `HISTORY/ingress/JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19/`.
+Authority: this file owns the exact Job 1 historical TW-G state-engine and source-materialization contract. `MODEL/ARCHITECTURE.md` owns the cross-module role and use boundary. The consumed dispatch and acceptance evidence is archived under `HISTORY/ingress/JOB1-TWG-HISTORICAL-DAILY-FOUNDATION-20260910-19/`.
 
 ## 0. Objective
 
@@ -125,7 +125,7 @@ Persistence rule: rapid mean reversion blocks normal Red escalation unless the n
 Preserve current contract: P3 first enters Weak/NG and within 1-5 Taiwan trading days P1 risk rises >=20 points, or state deteriorates Healthy->Weak/NG or Weak->NG, or P1 velocity >=90th percentile. Strong coupling requires P3=NG, P1=NG, P1 velocity >=95th percentile. Coupling is confirmation/gating evidence, not an eighth additive score.
 
 ### Recovery Wave 2
-Use the existing current Run Two Recovery contract in `MODEL/MODULE_CONTRACTS.md` / inherited TW-G v0.1 rules. Do not invent or optimize new recovery thresholds in this task. Output cap remains exactly `0.65`.
+Use the existing current Run Two Recovery contract in `MODEL/ARCHITECTURE.md` / inherited TW-G v0.1 rules. Do not invent or optimize new recovery thresholds in this task. Output cap remains exactly `0.65`.
 
 ## 3. Source strategy: MVP first, 53/53 not required
 
