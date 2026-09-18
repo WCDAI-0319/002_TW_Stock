@@ -1,152 +1,158 @@
-status: COMPLETE
-task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
+status: READY
+task_id: GOV70R-PROJECT-WIDE-RULE-AUDIT-ARCHITECTURE-HYGIENE-20260918
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: b9ad34141427820b17afd26fd715c2fca27794cb
-dispatch_parent_commit: 300820b7b9cee24ad46ac4c79470e4cfb9d04f7b
+dispatch_base_commit: c4c99ca7d62624878e9985b154e35a6c2bb5bf7b
+dispatch_parent_commit: ad805f576c450db4e9a898fb6e3f99e11646a459
 mainline_job: JOB2
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV69R
+terminal_status_sync_token: GOV70R
 
-required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-use_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Repair five concrete GOV68R acceptance gaps discovered by independent GPT review. Do not redo GOV68R, do not bulk-migrate MODEL, and do not change model semantics/research results.
+Perform a project-wide Rule Audit and repository architecture/hygiene audit after GOV69R. Detect and reconcile stale settings, conflicting rules, wrong-location files, duplicate/overlapping authority, redundant layers, unclear responsibility, dead references, legacy residue presented as current, and structural drift. This is a governance/system audit, not model research.
 
-review_basis:
-- GOV68R exact main SHA b9ad34141427820b17afd26fd715c2fca27794cb has successful governance CI, but implementation acceptance is incomplete.
-- The five defects below are authoritative repair targets for this task.
+audit_mode:
+- This task explicitly authorizes a full repository architecture inventory because the objective is project-wide governance and file/responsibility integrity.
+- Inspect the repository as a system, not as keyword-only text search.
+- Start from top-level inventory and drill into each governed area only as needed to classify every unexpected or ambiguous item.
 
-defect_1_module_boundary:
-The target model-management unit is functional Module, not lane/model family.
-Required target modules include at least:
-- Select
-- Entry
-- Profit
-- Exit
-- G / Market Safety
-- Crash
-- Recovery
-- Allocation / M
-- Sizing
-- Portfolio / Execution
-Monster50 and Rapid20 are lanes/submodels inside applicable functional modules, not top-level Version units.
+rule_audit_skill_update:
+Before the project-wide scan, compare the current Rule Audit skill against this task. Preserve existing rules and add only missing durable checks so future Rule Audits also cover:
+- stale project settings/configuration and superseded active defaults;
+- active architecture authority consistency with MODEL/ARCHITECTURE.md and LATEST_MODEL;
+- duplicate/overlapping authority and second-source-of-truth risk;
+- unclear responsibility boundaries among CENTRAL, MODEL, DATA, CODE, tools, SKILLS, RESULTS, HISTORY, docs, tests, .github;
+- duplicated validators/checkers or overlapping tool/skill responsibilities;
+- obsolete skills, obsolete tool entrypoints, orphan tests, orphan docs, and stale CI wiring;
+- wrong-location files or truth artifacts;
+- unnecessary scaffolding/placeholder directories and redundant governance layers;
+- stale references to retired paths/names such as former MODEL/MODULE_CONTRACTS.md or other superseded authorities;
+- files whose current role cannot be explained by README/WORKSPACE_POLICY/ARCHITECTURE.
+Do not duplicate rules already owned elsewhere; Rule Audit should own the scan/check obligation, not copy detailed semantics from those authorities.
 
-Example required shape:
-Select Vn
-  Monster50: Freeze + Candidates + References
-  Rapid20: Freeze + Candidates + References
-Select Vn+1 copies both lanes as a complete snapshot even if only one lane changed.
+required_scan_surface:
+Inventory and classify at minimum:
+- root files and hidden/config files;
+- .github/**;
+- CENTRAL/**;
+- MODEL/**;
+- DATA/** at governance/catalog/manifest and top-level derived/raw structure level;
+- CODE/**;
+- tools/**;
+- SKILLS/**;
+- tests/**;
+- RESULTS/**;
+- HISTORY/**;
+- docs/**.
+For large data/evidence trees, inventory structure and ownership rather than semantically reading every large artifact unless a concrete conflict requires it.
 
-Repair the GOV68R migration map, architecture examples, tests/schema assumptions, and future LATEST composition semantics so they cannot drift toward Monster50-Version / Rapid20-Version as the top-level unit.
-No actual module snapshot migration in this task.
+specific_questions_to_answer:
+1. Are there any old settings, defaults, or instructions still presented as active after GOV69R?
+2. Are there any contradictory rules across README, AGENTS, WORKSPACE_POLICY, ARCHITECTURE, ROADMAP, CURRENT_STATUS, SKILLS, tools, CI, or tests?
+3. Are there any files/directories in the wrong location according to current folder responsibilities?
+4. Are there multiple files/tools/skills governing the same mutable fact or workflow step without a clear precedence?
+5. Are there unnecessary layers, duplicate manifests, duplicate registries, duplicate current-definition files, redundant status/pointer files, or compatibility shims that now create confusion?
+6. Are responsibility boundaries unclear between Rule Audit, Workspace Hygiene, Validation, Data, Backup, research code, operational tools, and CI?
+7. Are there stale/dead path references, especially to retired MODEL/MODULE_CONTRACTS.md, old owner terminology, old architecture names, obsolete GOV artifacts, retired ingress lanes, or legacy workflow commands?
+8. Are there active files that are actually history/evidence and should be classified as such?
+9. Are there history/result/docs artifacts acting as current authority by accident?
+10. Are there orphan tests/tools/docs/skills no longer connected to any active workflow?
+11. Are there settings or code paths that can bypass current Candidate reminder, Validation transaction, Architecture topology, Reference Data completeness, dispatch lock, remote CI, or 2026 holdout?
+12. Does README's authority/folder map accurately describe the real repository after GOV69R?
+13. Does CURRENT_STATUS describe current truth without stale GOV68/GOV69 pending wording?
+14. Does the repository still contain any active ambiguity about Monster50/Rapid20 lanes versus functional Module Versions?
 
-defect_2_legacy_owner_demotion:
-The target architecture must not use "canonical owner" as an independent model-management concept.
-A Module Version snapshot is the target authority for its module state.
-Current Job1 freeze/current-definition/TW-G files are legacy migration inputs, compatibility pins, evidence/history, or job/phase pins only.
-Move any legacy owner table/wording out of the target lifecycle section or label it unambiguously as LEGACY_MIGRATION_ONLY so it cannot be interpreted as a parallel target authority.
-Do not delete needed legacy evidence.
+repair_policy:
+- SCAN -> CLASSIFY -> BACKUP before governance/file-architecture repair -> REPAIR -> RE-SCAN.
+- Safe non-destructive governance/reference repairs are authorized where the canonical intended rule is already clear.
+- Do not change model formulas, thresholds, selectors, research conclusions, data trust/PIT classifications, or Job2 research state.
+- Do not reclassify historical research artifacts as Candidates or Freezes.
+- Do not perform broad cleanup, file deletion, evidence deletion, directory removal, or large file moves solely for neatness. Those require explicit cleanup approval; report them as User Decision Required / cleanup candidates with exact rationale and target location.
+- Small moves necessary to correct an unambiguous wrong-location governance artifact may be proposed, but if cleanup/move approval is required by current policy, do not execute it here.
+- Do not create new registries or new authority layers to solve duplication.
+- Prefer deleting duplicated rule text by pointer/authority reconciliation only when non-destructive and authorized; preserve history/provenance.
 
-defect_3_candidate_reminder_workflow:
-CENTRAL/WORKSPACE_POLICY.md must explicitly own the workflow trigger:
-- during any model research/optimization/comparison, if an alternative has a clear purpose OR a concrete benefit in any meaningful dimension, the executor must remind the user before that research state can be discarded or the phase can close;
-- user alone decides whether to promote it as a managed Candidate;
-- "not final", "not winner", or "research ongoing" cannot suppress the reminder;
-- approved Candidate must invoke Validation through the complete promotion transaction;
-- declined alternative remains Job/Result evidence.
-This rule must not exist only in MODEL/MODULE_CONTRACTS.md.
-Add focused machine/test coverage sufficient to detect accidental removal/bypass of the workflow rule where practical.
+architecture_and_model_checks:
+- MODEL/ARCHITECTURE.md remains the sole active Model Architecture + Module Contracts authority.
+- MODEL/LATEST_MODEL.md remains composition/pointer, not architecture authority.
+- MIGRATION_GATE_ACTIVE remains unless a separate authorized module-pilot task changes it.
+- Monster50/Rapid20 remain lanes under Select/Entry/Profit/Exit, never top-level Version units.
+- Check for legacy owner wording presented as current target architecture.
+- Check all active references for retired MODEL/MODULE_CONTRACTS.md.
+- Run model/version/reference/dependency audits as appropriate, but do not migrate model snapshots.
 
-defect_4_reference_completeness_machine_enforcement:
-Current model_reference_audit mainly validates declared references. That is insufficient.
-Implement a real set-equality/completeness guard:
-EXPECTED_EFFECTIVE_DEPENDENCIES == DECLARED_REFERENCE_DEPENDENCIES
-for each managed Candidate/Freeze scope after cutover.
-An omitted effective dependency must fail even when all declared references resolve.
+folder_and_responsibility_checks:
+- CENTRAL: active authority/current recovery only.
+- MODEL: architecture, migration inputs, and model/version truth only.
+- DATA: data identity/provenance/trust and canonical raw/derived data only.
+- CODE: model/research implementation and runners.
+- tools: repository/operational tooling only.
+- SKILLS: HOW/procedure only, not duplicated model/data truth.
+- RESULTS: completed reports/evidence only, never mutable authority.
+- HISTORY: archived/superseded/provenance/backup only.
+- docs: classify purpose explicitly; if current repo has no declared docs role, identify whether docs should remain, be referenced, or become cleanup candidate.
+- tests: active verification only; flag orphan tests of retired behavior.
+- .github: active CI/workflow only; flag stale jobs or duplicate enforcement.
 
-Use existing DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv as the canonical dependency inventory; do not create another dependency registry.
-If the current manifest lacks enough consumer-scope metadata for deterministic module/lane resolution, extend THIS EXISTING MANIFEST with the smallest explicit consumer-scope field(s) needed, e.g. functional Module + lane consumer scopes. Preserve existing dependency_id/module/component/source/trust semantics.
-Shared dependencies may map to multiple functional module/lane consumers.
-Do not infer completeness from performance or from model-declared references themselves.
+required_machine_checks:
+- tools/repository_ownership_audit.py
+- tools/model_version_audit.py --mode governance
+- tools/model_reference_audit.py --profile candidate
+- tools/foundation_integrity_audit.py if present/applicable
+- relevant focused tests for any repaired rule/tool
+- governance CI test suite
+- git diff --check
+- search for dead active references to retired authority paths/names
+- verify gpt-dispatch write-scope remains untouched except control plane outside executor work.
 
-At minimum establish deterministic current mappings for:
-- M50 Universe/Select/Entry dependencies -> Select:Monster50 and/or Entry:Monster50 as actually applicable.
-- M50 Profit/Exit dependency -> Profit:Monster50 and Exit:Monster50 as applicable.
-- Rapid20 generator/select/entry dependencies -> Select:Rapid20 and/or Entry:Rapid20 as applicable.
-- Rapid20 Profit/Exit dependency -> Profit:Rapid20 and Exit:Rapid20 as applicable.
-- TW_G sensor/state-engine dependencies -> G / Market Safety.
-- Crash dependencies -> Crash.
-- Recovery dependencies -> Recovery.
-- Execution dependencies -> Portfolio / Execution where applicable.
-- Evaluation-only dependencies are not silently treated as model Candidate/Freeze dependencies.
-Mark any genuinely ambiguous scope explicitly and fail closed rather than guess.
+report:
+Create one canonical project-wide Rule Audit result under RESULTS with:
+- executive summary: PASS/NG and the top issues;
+- actual top-level and governed-folder inventory summary;
+- every finding with category, path(s), current role, problem, canonical owner, severity, repair/disposition;
+- explicit "safe repairs applied" versus "cleanup/user decision required";
+- list of redundant layers/artifacts and whether they are active problem, harmless history, or cleanup candidate;
+- responsibility matrix for CENTRAL/MODEL/DATA/CODE/tools/SKILLS/RESULTS/HISTORY/docs/tests/.github;
+- explicit list of stale settings/commands/paths found;
+- explicit list of files/dirs whose placement is questionable;
+- explicit list of overlaps/duplications/ambiguous ownership found;
+- all Rule Audit mandatory counts:
+  Semantic Conflicts
+  Logic Conflicts
+  AGENTS Conflicts
+  WORKSPACE_POLICY Conflicts
+  README Responsibility Violations
+  Rule/Authority Duplications
+  Responsibility Overlaps
+  Legacy Residues
+  Wrong-location Artifacts
+  Version/Generation Conflicts
+  Dead/Stale References
+  Missing Registrations/Documentation
+  Orphan/Redundant Artifacts
+  Unexpected Conflicts
+  Repairs Applied
+  User Decisions Required
+  Total Unresolved
+  Status
+PASS only if Total Unresolved = 0. Items intentionally deferred solely because cleanup needs user approval count under User Decisions Required and therefore prevent PASS unless current Rule Audit semantics explicitly classify them as non-blocking WARN; do not hide them.
 
-defect_5_architecture_contract_unification:
-Rename the unified authority to MODEL/ARCHITECTURE.md. MODEL/ARCHITECTURE.md is the single authority for BOTH Model Architecture and Module Contracts. Do not create a parallel MODEL/Architecture/ directory or retain MODULE_CONTRACTS.md as a competing active authority.
-
-Required structure/semantics:
-- Rename/migrate the active contents of MODEL/MODULE_CONTRACTS.md into MODEL/ARCHITECTURE.md, then update every active canonical reference, validation rule, test, README/authority map, roadmap/status pointer, code/tool reference, and dependency-manifest authority path that still points to MODEL/MODULE_CONTRACTS.md. Preserve historical references only where they are explicitly historical/provenance. Do not leave two active truths.
-- Add an explicit Architecture Version (start from the current recovered architecture as the first canonical version for this unified authority; choose a deterministic version label and document its basis).
-- The architecture section must define the full model topology and functional Module boundaries, including which lanes/submodels live inside each module (e.g. Monster50/Rapid20 inside Select/Entry/Profit/Exit where applicable).
-- Define the high-level data/control flow among Universe, Select, Entry, Profit/Exit, G/Market Safety, Crash, Recovery, Allocation/M, Sizing, Portfolio/Execution.
-- Define cross-module interaction boundaries and prohibited upstream/downstream feedback at architecture level; retain detailed module-specific contracts below in the same file.
-- Architecture Version increments only when architecture/topology/module-boundary/interaction structure changes. Ordinary Module Version changes, Candidate additions, Freeze changes, parameter changes, or research-state progress do NOT increment Architecture Version.
-- MODEL/LATEST_MODEL.md composes latest Module Versions under the current Architecture Version declared by MODEL/ARCHITECTURE.md; it must not become a second architecture authority.
-- Validation/model-version audit must verify that Module Version/LATEST composition conforms to the current Architecture Version's declared functional modules and lane structure.
-- Avoid duplicated architecture truth elsewhere. Existing legacy architecture/owner wording should become compatibility/history or be reconciled into MODEL/ARCHITECTURE.md. MODEL/MODULE_CONTRACTS.md must be retired from active authority after all active references are migrated; if a compatibility stub is retained temporarily, it must be explicitly non-authoritative and fail to serve as model truth.
-
-machine_tests_required:
-Add focused tests proving at least:
-1. a synthetic Select Version with Monster50 and Rapid20 lanes passes only when both lanes are represented as part of the same Select Version snapshot;
-2. a missing required dependency from one Candidate/Freeze causes FAIL even though every declared reference resolves;
-3. an extra/unknown declared dependency causes FAIL or explicit reconciliation failure;
-4. a shared dependency can satisfy multiple declared consumer scopes without duplicate data authority;
-5. LATEST composition expects functional Modules, not Monster50/Rapid20 top-level Version rows;
-6. candidate reminder workflow guard is present/enforced;
-7. migration-gate mode remains fail-closed for ordinary research until a later authorized pilot.
-
-validation_skill_alignment:
-Keep exactly candidate and freeze profiles.
-Validation remains an end-to-end transaction through new Version creation + LATEST update + reverse check + required CI.
-Update Validation HOW to use the machine-derived expected dependency set from PROJECT_DATA_DEPENDENCY_MANIFEST rather than trusting the Version declaration as the source of completeness truth.
-
-migration_map_repair:
-Rewrite GOV68R migration map so current artifacts map into functional Modules with Monster50/Rapid20 lanes:
-- Select -> Monster50 + Rapid20
-- Entry -> Monster50 + Rapid20
-- Profit -> Monster50 + Rapid20
-- Exit -> Monster50 + Rapid20
-- G, Crash, Recovery, Allocation/M, Sizing, Portfolio/Execution as functional modules.
-Keep ambiguity explicit; do not invent unavailable current Freeze/Candidate truth.
-
-boundaries:
-- No bulk MODEL migration and no first pilot snapshot in this task.
-- No alpha/model formula/threshold/selector/exit changes.
-- No new Candidate formation or reclassification of historical artifacts.
-- No Job2 Block A data acquisition.
-- No data trust/PIT promotion.
-- No 2026 outcomes.
+current_truth_preservation:
+- Preserve GOV69R completed governance.
+- Preserve Job1 frozen research truth and Job2 G gate.
+- Preserve 2026 sealed boundary.
+- No new Candidate, Freeze, module snapshot, or model migration.
 - No new agent/subagent/worker.
-- Backup before governance/file-schema mutation per Backup skill.
-- Do not create Candidate Registry, Version Registry, Data Registry, or another dependency manifest.
 
-verification:
-- Incremental reads only.
-- Focused tests plus full relevant governance tests.
-- model_version_audit governance mode must remain valid and cutover mode must remain fail-closed under migration gate.
-- reference completeness tests must demonstrate omission detection from DATA authority, not merely malformed-declaration detection.
-- Rule Audit Total Unresolved = 0.
-- repository ownership/hygiene checks and git diff --check pass.
-- exact final pushed main SHA governance.yml SUCCESS before COMPLETE.
-- no main mutation after exact-SHA remote green before terminal ACK.
+terminal_gate:
+- Backup required before any governance/authority/file-architecture mutation.
+- Push final main evidence/status changes.
+- Exact final main SHA governance.yml must conclude SUCCESS before COMPLETE.
+- If remote CI verification requires GPT control-plane check, INTERRUPT with exact main SHA and do not mark COMPLETE until GPT verifies it.
+- No main mutation after exact-SHA remote green before terminal ACK.
 
-result_required:
-- concise GOV69R result listing the five repaired defects and machine guards;
-- repaired current-to-target migration map;
-- explicit explanation of how EXPECTED dependency sets are derived from the existing dependency manifest;
-- explicit statement that no bulk migration/model research/data trust change occurred.
-
-completion: GOV69R_MODULE_BOUNDARY_REFERENCE_COMPLETENESS_REPAIR_COMPLETE | GOV69R_MODULE_BOUNDARY_REFERENCE_COMPLETENESS_REPAIR_BLOCKED | GOV69R_MODULE_BOUNDARY_REFERENCE_COMPLETENESS_REPAIR_FAILED
+completion: GOV70R_PROJECT_WIDE_RULE_AUDIT_COMPLETE | GOV70R_PROJECT_WIDE_RULE_AUDIT_BLOCKED | GOV70R_PROJECT_WIDE_RULE_AUDIT_FAILED
