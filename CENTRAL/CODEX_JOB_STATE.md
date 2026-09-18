@@ -1,7 +1,7 @@
 status: READY
 task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b680bf314abe1b7fb9721da5d9fcf64eb5af1967
+input_hash_or_blob: 6f0e757a84ea3d6b427f6bda763815427c384837
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: b9ad34141427820b17afd26fd715c2fca27794cb
