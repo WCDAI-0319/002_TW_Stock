@@ -40,8 +40,10 @@ class ModelVersionAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             repo = Path(root)
             (repo / 'MODEL').mkdir()
+            (repo / 'MODEL' / 'ARCHITECTURE.md').write_text(
+                'Architecture Version: `TEST`\n<!-- FUNCTIONAL_MODULE_LANES: {"Select":["Monster50","Rapid20"]} -->\n', encoding='utf-8')
             (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
-                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n'
+                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n<!-- ARCHITECTURE_VERSION: TEST -->\n'
                 '| Module | Latest Version |\n| --- | --- |\n'
                 '| Select | `MODEL/modules/Select/V1/MODULE_VERSION.json` |\n',
                 encoding='utf-8',
@@ -53,8 +55,10 @@ class ModelVersionAuditTests(unittest.TestCase):
     def test_functional_module_rejects_monster50_top_level_row(self):
         with tempfile.TemporaryDirectory() as root:
             repo = Path(root); (repo / 'MODEL').mkdir()
+            (repo / 'MODEL' / 'ARCHITECTURE.md').write_text(
+                'Architecture Version: `TEST`\n<!-- FUNCTIONAL_MODULE_LANES: {"Select":["Monster50","Rapid20"]} -->\n', encoding='utf-8')
             (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
-                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n| Module | Latest Version |\n| --- | --- |\n'
+                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n<!-- ARCHITECTURE_VERSION: TEST -->\n| Module | Latest Version |\n| --- | --- |\n'
                 '| Monster50 | `MODEL/modules/Monster50/V1/MODULE_VERSION.json` |\n', encoding='utf-8')
             result = self.run_audit(repo, 'cutover')
         self.assertEqual(result.returncode, 2)

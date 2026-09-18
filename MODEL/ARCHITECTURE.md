@@ -11,6 +11,8 @@ The functional version units are `Select`, `Entry`, `Profit`, `Exit`, `G / Marke
 
 Required snapshot lanes are: `Select`, `Entry`, `Profit`, and `Exit` each require exactly `Monster50` and `Rapid20`; `G / Market Safety` requires `TW-G`; `Crash`, `Recovery`, `Allocation / M`, `Sizing`, and `Portfolio / Execution` each require `Core`. Missing a required lane fails validation even when all present lanes are otherwise valid.
 
+<!-- FUNCTIONAL_MODULE_LANES: {"Select":["Monster50","Rapid20"],"Entry":["Monster50","Rapid20"],"Profit":["Monster50","Rapid20"],"Exit":["Monster50","Rapid20"],"G / Market Safety":["TW-G"],"Crash":["Core"],"Recovery":["Core"],"Allocation / M":["Core"],"Sizing":["Core"],"Portfolio / Execution":["Core"]} -->
+
 `Universe → Select → Entry → Profit/Exit → Portfolio/Execution` is the alpha/execution flow. `G / Market Safety → Crash → Recovery → Allocation / M → Sizing → Portfolio/Execution` is the safety/capital flow. Downstream outputs, future labels, realized PnL/NAV, allocation, and calendar identity may not feed upstream selection, entry, ranking, or parameter choice.
 
 ## Inheritance Classes
