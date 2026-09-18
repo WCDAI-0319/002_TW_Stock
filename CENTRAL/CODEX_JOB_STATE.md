@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Awaiting external governance.yml result for exact pushed main SHA 374561a76fc9af169cd8ff1e92b65f2489818e88; no further main mutation is permitted after remote green.
 task_id: GOV73R-POST-CUTOVER-RULE-NAVIGATION-AUDIT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 68483aeb964d2dfcb196dc9c6d098740074c80d8
@@ -8,6 +10,5 @@ dispatch_base_commit: c7cb9cd3f04952e4c320cb2bf5525f7b1514f266
 dispatch_parent_commit: e9dd0acd4f19a664b63a7ee26077c2c98f74c673
 mainline_job: JOB2
 uses_2026_outcomes: false
-executor_status: ACTIVE
 running_main_base: c7cb9cd3f04952e4c320cb2bf5525f7b1514f266
 running_input_blob: 68483aeb964d2dfcb196dc9c6d098740074c80d8
