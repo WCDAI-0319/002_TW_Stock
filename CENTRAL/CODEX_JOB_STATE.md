@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Exact candidate main SHA c7d12f2fc47f53396049568e2026b7ae974058a6 is pushed; local governance/cutover/reference/ownership checks and 43 focused tests pass. Awaiting independent exact-SHA governance.yml verification.
 task_id: GOV73R-POST-CUTOVER-RULE-NAVIGATION-AUDIT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 68483aeb964d2dfcb196dc9c6d098740074c80d8
