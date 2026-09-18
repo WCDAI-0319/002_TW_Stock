@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: GOV71R staged Exit V1 implementation is in working tree: LATEST has Exit V1 row under global MIGRATION_GATE_ACTIVE; model version/reference audits support staged JSON rows; snapshot preserves M50_TERMINAL_40BD and D46-MAX-T40-20BD with exact canonical Exit dependencies; focused tests added. Resume with status/result, Rule Audit, full tests, commit/push, and exact-SHA CI interrupt.
+executor_status: ACTIVE
 task_id: GOV71R-EXIT-V1-MIGRATION-PILOT-STAGED-CUTOVER-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: bfe22086c9d97403cf266129e708c23d8dea3110
