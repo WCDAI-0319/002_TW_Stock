@@ -21,7 +21,7 @@ Every material Run One rule, module, or data artifact should be classified as `M
 
 Run One artifacts are evidence, not authority. Explicit validated contracts, user-approved invariants, and proven data-sanity rules are inherited by default unless superseded by later user decision, invalidated by source/PIT audit, or explicitly reopened.
 
-## Module Version Lifecycle And Migration Gate
+## Module Version Lifecycle And Current CUTOVER
 
 Module is the version-management unit. A Module Version is a complete canonical research-state snapshot for one module: it includes every applicable lane/submodel state, Freeze, still-valid managed Candidates, reference dependencies, and a completed Validation transaction. Unchanged lanes are copied forward into the next snapshot; a reader must never need a long inheritance chain to reconstruct current module truth.
 

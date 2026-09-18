@@ -34,7 +34,7 @@ Hashes for the 39-sensor checkpoint, including the ten canonical raw paths above
 - Next official alternate route investigated: P6.1 MOEA industrial-production history. The official monthly-report index is `https://www.moea.gov.tw/Mns/dos/content/SubMenu.aspx?menu_id=15702`; a dated 2017 December attachment was identified as `https://www.moea.gov.tw/MNS/DOS/content/wHandMenuFile.ashx?file_id=17399`, but no raw artifact was accepted. Resume by obtaining dated official report attachments through a lawful route and establishing release-time availability before parsing.
 - All other remaining contracts, their exact/replacement gates, shared-denominator constraints, and source-specific evidence are owned by `DATA/derived/tw_g_job1/historical_daily_foundation_job37b_20260912/sensor_source_certification_matrix.csv` and its adjacent `source_manifest.json`. Do not treat this brief as a replacement for those files.
 
-## Current Decision Surface
+## Historical Decision Surface (non-authoritative)
 
 TW-G final all-pools source closure meets its historical source/coverage acceptance: 12 sensors are materialized, all other sensors have final explicit NAs, P3 reaches 65% coverage over 1,942 operational dates, P2 is operational on 333 dates after CBC call-loan warm-up, and formal G is no longer universally NA.
 

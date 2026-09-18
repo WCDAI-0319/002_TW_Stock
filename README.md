@@ -32,7 +32,7 @@ unless a task explicitly requires a cited legacy artifact.
 
 - `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
 - `DATA/` contains data catalogs, source manifests, canonical raw/derived data, and local-only bootstrap archives; derived audit matrices are evidence, not parallel policy.
-- `MODEL/` contains `ARCHITECTURE.md`, legacy migration inputs, and future functional Module Version snapshots.
+- `MODEL/` contains `ARCHITECTURE.md`, the active `LATEST_MODEL.md` composition, complete functional Module Version snapshots under `modules/`, and legacy detail/pins that are non-authoritative for current Version selection.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
 - `CODE/` contains implementation.
 - `tests/` contains verification.
@@ -45,7 +45,7 @@ unless a task explicitly requires a cited legacy artifact.
 
 - `do job` is the sole manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it.
 - A RUNNING task is `ACTIVE` only while the executor is continuing in the current control flow. It must not intentionally return a progress-only response while ACTIVE.
-- Awaiting a user decision/input requires `executor_status: PENDING` with the exact request recorded first. A recoverable voluntary time/session boundary requires `INTERRUPTED` with a resumable note recorded first. `Continue` resumes either state to ACTIVE on the same lock without a second preflight.
+- `PENDING` is only for a genuine user decision/input. `INTERRUPTED` is only for an unavailable external result/dependency, an unavoidable session ending, or a recoverable blocker; phase completion, backup, checkpoint, duration, and preference to stop are not valid reasons. `Continue` resumes either genuine state to ACTIVE on the same lock without a second preflight. Detailed lifecycle semantics are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 - An involuntary hard termination cannot always publish an activity transition; the normal intentional path must therefore transition before yielding.
 - Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
 - `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.

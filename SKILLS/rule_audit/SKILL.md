@@ -23,6 +23,11 @@ durable rollback checkpoint, post-check evidence, and no unresolved authority
 conflict. A partial or failed migration left current after a rollback-required
 NG is a governance failure.
 
+For active authority/recovery signposts, verify that each destination exists,
+its label matches its actual role, routing is one-directional toward canonical
+owners, and no circular, bidirectional, stale, or duplicate navigation path
+creates competing truth. Report Navigation/Signpost Violations separately.
+
 ## Lifecycle
 
 For governance / management-rule / file-architecture changes:
