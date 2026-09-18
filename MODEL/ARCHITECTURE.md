@@ -161,11 +161,11 @@ Accepted D65/D73-style ledgers are regression/history, not the fresh generation 
 
 ## Monster50 Strong Prior
 
-The current Monster50 contract is `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json`: D31/D36 Select/Entry plus D42/D43, D44, D69, and D72. Its direct current source requirements are raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and a fresh source-generated D31/D36 attachment. D20 Type1/taxonomy/semiconductor split/multiplier lineage is `LEGACY_ONLY`; it cannot become a current blocker without direct latest-generation evidence.
+Current Monster50 Version selection is composed through the Module snapshots named by `MODEL/LATEST_MODEL.md`. `MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json` preserves explanatory dependency detail for D31/D36 Select/Entry plus D42/D43, D44, D69, and D72; it is not a current Version owner. The direct source requirements retained by that detail are raw market/0050 provenance, dated industry membership, monthly-revenue as-of availability, corporate-action price convention, and a fresh source-generated D31/D36 attachment. D20 Type1/taxonomy/semiconductor split/multiplier lineage is `LEGACY_ONLY`; it cannot become a current blocker without direct latest-generation evidence.
 
 ## Rapid20 Strong Prior
 
-Job 0 must recover and verify current Rapid20 lineage, including where supported: raw-OHLCV generated scanner lineage; D32/D36 Select/Entry lineage; D46 Fast profit/exit candidate; unresolved D56/D58 quick-exit ownership; prior-year threshold discipline; decision-time-only inputs.
+`MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md` preserves historical/recovered Rapid20 lineage as explanatory detail, including raw-OHLCV scanner, D32/D36 Select/Entry, D46 Fast profit/exit, unresolved D56/D58 quick-exit ownership, prior-year threshold discipline, and decision-time-only inputs. It does not direct current Version selection: that selection is composed through `MODEL/LATEST_MODEL.md`; source/PIT recovery may occur only under an explicitly authorized task.
 
 Treat unresolved ownership as unresolved, not as permission to silently choose.
 

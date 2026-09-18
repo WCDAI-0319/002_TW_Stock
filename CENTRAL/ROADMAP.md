@@ -66,7 +66,7 @@ Rapid20 formal source certification remains blocked pending complete official OH
 
 ## Job 2 - Portfolio / Market Safety / Allocation / Sizing
 
-Start from `MODEL/JOB1_RESEARCH_FREEZE.yaml` plus `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml`.
+Start from `MODEL/LATEST_MODEL.md` as the current Module Version composition. `MODEL/JOB1_RESEARCH_FREEZE.yaml` and `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml` remain frozen boundary/pin evidence; they do not substitute for current Version ownership.
 
 Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for certified Market Safety / G use.
 
