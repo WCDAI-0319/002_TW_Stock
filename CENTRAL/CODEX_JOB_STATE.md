@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: GOV71R local PASS; exact candidate main SHA 7d13719a4118cbab1607a5cdbf5e4f9112cc7c6a is pushed and awaits GPT control-plane exact-SHA governance CI verification before terminal ACK.
 task_id: GOV71R-EXIT-V1-MIGRATION-PILOT-STAGED-CUTOVER-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: bfe22086c9d97403cf266129e708c23d8dea3110
