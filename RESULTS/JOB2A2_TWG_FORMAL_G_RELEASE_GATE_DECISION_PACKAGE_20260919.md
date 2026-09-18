@@ -1,6 +1,7 @@
 # JOB2A2 TW-G Formal G Release Gate Decision Package
 
 Status: `JOB2A2_G_RELEASE_GATE_AWAITING_USER_DECISION`
+Task ID: `JOB2A2-TWG-FORMAL-G-RELEASE-GATE-DECISION-PACKAGE-20260919`
 
 ## Decision requested
 
