@@ -1,0 +1,13 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Sizing",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Core": {"current_state_identity": "NO_FORMAL_ACTIVE_SIZING_MODEL__JOB2_G_GATE_BLOCKED", "semantics": "The only current invariant is sized_exposure <= G / Market_Safety cap. M allocates within the G cap and Crash Permission can reduce, never expand, exposure. No deterministic sizing rule, optimization, add/reduce authority, or release model is fabricated.", "provenance": ["MODEL/ARCHITECTURE.md", "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml", "MODEL/JOB1_RESEARCH_FREEZE.yaml"]}
+  },
+  "freeze": {"owner": "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml", "identity": "NONE__G_GATE_BLOCKED", "status": "NOT_ASSIGNED__NOT_AUTHORIZED__2026_SEALED", "representation_migration_only": true},
+  "candidates": [],
+  "reference_dependencies": {"Core": []},
+  "validation": {"transaction_id": "GOV72R-FULL-MODULE-MIGRATION-20260918", "reference_completeness": "PASS", "status": "PASS", "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION", "reverse_equivalence": {"state": "no formal active sizing model before and after", "invariant": "sized_exposure cap unchanged", "authorization": "Job2 sizing remains forbidden", "dependencies": "empty Core manifest set"}}
+}

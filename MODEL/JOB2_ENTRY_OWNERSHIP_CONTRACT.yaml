@@ -9,7 +9,7 @@ relationship_to_existing_authority:
   job1_freeze: MODEL/JOB1_RESEARCH_FREEZE.yaml
   rule: >-
     This file owns the Job2 entry/stacking ownership delta. It supplements the existing
-    MODULE_CONTRACTS Job2 ownership without changing G, Crash, Recovery, Allocation/M,
+    functional Module Job2 ownership without changing G, Crash, Recovery, Allocation/M,
     Sizing, Execution, or Job4 G-conditioned-alpha boundaries.
 
 job2_order:
@@ -37,7 +37,7 @@ stacking_ownership:
   capital_weight_selected_in_job83r: false
 
 model_version_lifecycle:
-  canonical_owner: THIS_FILE
+  canonical_owner: MODEL/LATEST_MODEL.md functional Module Version composition
   current_formal_job2_model: NONE__G_GATE_BLOCKED
   retained_stacking_family:
     identity: M50_ANCHORED_RAPID_HIGH_PRECISION_RECENT_CONFIRMATION
@@ -46,8 +46,9 @@ model_version_lifecycle:
       The evidence is causal stacking research, not an exact deterministic live rule or a
       promoted Version; it cannot change the frozen Job1 base or authorize allocation.
   pointer_requirement: >-
-    MODEL/LATEST_MODEL.md and CENTRAL/CURRENT_STATUS.md may report this blocked state but
-    cannot formalize a Job2 model or alter this contract.
+    This file pins the Job2 entry/stacking boundary and blocked state; MODEL/LATEST_MODEL.md
+    composes the functional Module Version representation and cannot authorize a Job2 model
+    or alter this contract.
 
 entry_gate:
   market_safety_g: JOB2_G_GATE_BLOCKED

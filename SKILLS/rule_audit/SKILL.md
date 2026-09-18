@@ -18,6 +18,11 @@ Read the current task, then use:
 
 Anything that conflicts with `AGENTS.md`, conflicts with `CENTRAL/WORKSPACE_POLICY.md`, violates the README responsibility map, mutates Run One, or bypasses the 2026 holdout is NG.
 
+An accepted Module migration requires a recorded pre-check/readiness decision, a
+durable rollback checkpoint, post-check evidence, and no unresolved authority
+conflict. A partial or failed migration left current after a rollback-required
+NG is a governance failure.
+
 ## Lifecycle
 
 For governance / management-rule / file-architecture changes:

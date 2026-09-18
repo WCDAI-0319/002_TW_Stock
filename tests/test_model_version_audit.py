@@ -17,10 +17,10 @@ class ModelVersionAuditTests(unittest.TestCase):
             text=True, capture_output=True, check=False,
         )
 
-    def test_current_legacy_state_is_explicitly_guarded(self):
+    def test_current_cutover_state_is_explicitly_composed(self):
         result = self.run_audit(ROOT, 'governance')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn('MIGRATION_GATE_ACTIVE', result.stdout)
+        self.assertIn('CUTOVER', result.stdout)
 
     def test_staged_exit_snapshot_is_complete_and_not_a_candidate(self):
         snapshot = json.loads((ROOT / 'MODEL/modules/Exit/V1/MODULE_VERSION.json').read_text(encoding='utf-8'))
@@ -30,10 +30,10 @@ class ModelVersionAuditTests(unittest.TestCase):
         self.assertEqual({'M50_HOLD_EXIT_STATE'}, set(snapshot['reference_dependencies']['Monster50']))
         self.assertEqual({'R20_D46_EXIT'}, set(snapshot['reference_dependencies']['Rapid20']))
 
-    def test_cutover_mode_rejects_migration_gate(self):
+    def test_cutover_mode_accepts_complete_composition(self):
         result = self.run_audit(ROOT, 'cutover')
-        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
-        self.assertIn('MIGRATION_GATE_ACTIVE', result.stdout)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('CUTOVER', result.stdout)
 
     def test_missing_composition_is_not_treated_as_cutover(self):
         with tempfile.TemporaryDirectory() as root:
@@ -81,6 +81,39 @@ class ModelVersionAuditTests(unittest.TestCase):
             result = self.run_audit(repo, 'cutover')
         self.assertEqual(result.returncode, 2)
         self.assertIn('INVALID_FUNCTIONAL_MODULE:Monster50', result.stdout)
+
+    def test_snapshot_requires_dependency_declaration_for_every_required_lane(self):
+        with tempfile.TemporaryDirectory() as root:
+            repo = Path(root)
+            (repo / 'MODEL' / 'modules' / 'Select' / 'V1').mkdir(parents=True)
+            (repo / 'DATA').mkdir()
+            (repo / 'MODEL' / 'ARCHITECTURE.md').write_text(
+                'Architecture Version: `TEST`\n'
+                '<!-- FUNCTIONAL_MODULE_LANES: {"Select":["Monster50","Rapid20"]} -->\n',
+                encoding='utf-8',
+            )
+            (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
+                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n'
+                '<!-- ARCHITECTURE_VERSION: TEST -->\n'
+                '| Module | Latest Version |\n| --- | --- |\n'
+                '| Select | `MODEL/modules/Select/V1/MODULE_VERSION.json` |\n',
+                encoding='utf-8',
+            )
+            (repo / 'DATA' / 'PROJECT_DATA_DEPENDENCY_MANIFEST.csv').write_text(
+                'dependency_id,role,consumer_scopes\n', encoding='utf-8')
+            snapshot = {
+                'schema': 'MODULE_VERSION_V1', 'module': 'Select', 'version': 'V1',
+                'architecture_version': 'TEST',
+                'lanes': {'Monster50': {'state': 'x'}, 'Rapid20': {'state': 'x'}},
+                'freeze': {'status': 'x'}, 'candidates': [],
+                'reference_dependencies': {'Monster50': []},
+                'validation': {'transaction_id': 'T', 'reference_completeness': 'PASS', 'status': 'PASS'},
+            }
+            (repo / 'MODEL' / 'modules' / 'Select' / 'V1' / 'MODULE_VERSION.json').write_text(
+                json.dumps(snapshot), encoding='utf-8')
+            result = self.run_audit(repo, 'cutover')
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn('REFERENCE_DEPENDENCY_LANES_MISMATCH:Select', result.stdout)
 
 
 if __name__ == '__main__':

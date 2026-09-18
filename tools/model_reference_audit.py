@@ -57,6 +57,8 @@ def audit(repo: Path, profile: str) -> list[str]:
                 issues.append(f'INVALID_VERSION_REFERENCE_DECLARATION:{rel}'); continue
             if not isinstance(declared, dict):
                 issues.append(f'INVALID_VERSION_REFERENCE_DECLARATION:{rel}'); continue
+            if profile == 'freeze' and re.search(r'(RESEARCH|PROXY|AMBER|BLOCKED|NON_PIT)', str(snapshot.get('freeze', {}).get('status', ''))):
+                issues.append(f'FREEZE_INELIGIBLE_VERSION_STATE:{rel}')
             for lane, identifiers in declared.items():
                 if not isinstance(identifiers, list):
                     issues.append(f'INVALID_VERSION_REFERENCE_LANE:{rel}:{lane}'); continue

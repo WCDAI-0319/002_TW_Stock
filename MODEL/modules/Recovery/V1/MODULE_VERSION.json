@@ -1,0 +1,13 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Recovery",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Core": {"current_state_identity": "D7_RCR_RECOVERY_CONFIRMATION__NO_FORMAL_JOB2_MODEL", "semantics": "candidate_rcr = cumulative_recovery_credit / cumulative_crash_debt; debt begins at EARLY_SYSTEMIC+; recovery is confirmed when rcr>=1.0 and recovery_pressure>=0.50 on 2 of latest 3 observations. Recovery remains distinct from Crash and has no formal active Job2 model while the G gate is blocked.", "provenance": ["MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/ARCHITECTURE.md", "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml"]}
+  },
+  "freeze": {"owner": "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml", "identity": "NONE__G_GATE_BLOCKED", "status": "RECOVERED_STRONG_PRIOR__UPSTREAM_CRASH_PIT_AMBER__NOT_FORMAL_JOB2_MODEL__2026_SEALED", "representation_migration_only": true},
+  "candidates": [],
+  "reference_dependencies": {"Core": []},
+  "validation": {"transaction_id": "GOV72R-FULL-MODULE-MIGRATION-20260918", "reference_completeness": "PASS", "status": "PASS", "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION", "reverse_equivalence": {"identity": "D7 RCR confirmation and no-formal-model state unchanged", "formula": "rcr and 2-of-last-3 condition retained", "upstream": "Crash amber/spec-gap boundary unchanged", "dependencies": "empty Core manifest set"}}
+}

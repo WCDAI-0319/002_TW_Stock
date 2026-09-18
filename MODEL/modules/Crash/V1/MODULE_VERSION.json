@@ -1,0 +1,13 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Crash",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Core": {"current_state_identity": "M10_CANDIDATE_STAGE_D6_V0__NO_FORMAL_JOB2_MODEL", "semantics": "Raw market data -> D5 features -> D7 candidate stage/permission/regime. D68-C4 policy: RED BLOCK_ALL; BROAD_STRESS BLOCK_WEAK_OR_ADDON_ONLY; otherwise NO_BROAD_CRASH_BLOCK. Finite historical lookup schedules are diagnostic-only. D5 close-location high==low convention remains explicit SPEC_GAP and is not inferred.", "provenance": ["MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/ARCHITECTURE.md", "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml"]}
+  },
+  "freeze": {"owner": "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml", "identity": "NONE__G_GATE_BLOCKED", "status": "STRONG_PRIOR__PIT_AMBER__NOT_FORMAL_JOB2_MODEL__2026_SEALED", "representation_migration_only": true},
+  "candidates": [],
+  "reference_dependencies": {"Core": []},
+  "validation": {"transaction_id": "GOV72R-FULL-MODULE-MIGRATION-20260918", "reference_completeness": "PASS", "status": "PASS", "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION", "reverse_equivalence": {"identity": "M10 candidate and no-formal-model state unchanged", "policy": "D68 permission map unchanged", "gap": "D5 high==low SPEC_GAP retained", "dependencies": "empty Core manifest set"}}
+}

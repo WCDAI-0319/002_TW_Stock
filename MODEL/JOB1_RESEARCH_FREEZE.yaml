@@ -2,7 +2,7 @@ status: JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SE
 task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
 
 authority_precedence:
-  current_job1_research_freeze: THIS_FILE
+  current_job1_research_freeze: MODEL/LATEST_MODEL.md functional Module Version composition
   recovered_operational_detail: MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml
   rule: >-
     MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml remains the detailed recovered component/formula
@@ -71,7 +71,7 @@ closed_research_scope:
   job82_stacking_evidence: RETAINED_AS_JOB2_RESEARCH_EVIDENCE_ONLY
 
 model_version_lifecycle:
-  frozen_current_owner: THIS_FILE
+  frozen_current_owner: MODEL/LATEST_MODEL.md functional Module Version composition
   frozen_current_identity: JOB1_RESEARCH_FREEZE__JOB80_CONTRACT
   managed_candidate_inventory: NONE
   records:
@@ -89,8 +89,9 @@ model_version_lifecycle:
       disposition: RETAINED_JOB2_RESEARCH_EVIDENCE_ONLY__NOT_MANAGED_MODEL_CANDIDATE
       owner_detail: MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml
   pointer_requirement: >-
-    MODEL/LATEST_MODEL.md and CENTRAL/CURRENT_STATUS.md may summarize this state but cannot
-    override it; any contradiction is a fail-closed reconciliation issue.
+    This file pins frozen Job1 research identities and cannot override the functional Module
+    Version composition in MODEL/LATEST_MODEL.md; any contradiction is a fail-closed
+    reconciliation issue.
 
 holdout:
   strategy_outcomes_2026: SEALED

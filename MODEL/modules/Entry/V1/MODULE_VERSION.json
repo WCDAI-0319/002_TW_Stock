@@ -1,0 +1,14 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Entry",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {"frozen_entry_identities": ["B_PARENT_REFERENCE", "B_SOFT_W0.5_S3.50"], "semantics": "Entry shares the frozen M50 D31/D36 decision identities with Select; exact strong/weak clauses and D36 minimization remain in the recovered operational detail. No split, threshold change, or new entry rule is introduced.", "provenance": ["MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml"]},
+    "Rapid20": {"frozen_entry_identities": ["D93_8_PARENT_UNCAPPED", "REFINE_S_R0.450_V2.500_D36_ON", "W_V2.100_R0.750_D36_ON"], "semantics": "Entry shares the frozen R20 D93-8/D32/D36 decision identities with Select; strong-before-weak de-duplication and D36 exclusion are retained exactly. No split, threshold change, or new entry rule is introduced.", "provenance": ["MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml"]}
+  },
+  "freeze": {"owner": "MODEL/JOB1_RESEARCH_FREEZE.yaml", "identity": "JOB1_RESEARCH_FREEZE__JOB80_CONTRACT", "status": "RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED", "representation_migration_only": true},
+  "candidates": [],
+  "reference_dependencies": {"Monster50": ["M50_RAW_MARKET_BENCHMARK", "M50_DATED_INDUSTRY", "M50_CA_ACCOUNTING", "M50_D31_D36_GENERATOR"], "Rapid20": ["R20_RAW_MARKET_BENCHMARK", "R20_LIFECYCLE_CA", "R20_PRIOR_YEAR_THRESHOLDS", "R20_D32_D36_ENTRY"]},
+  "validation": {"transaction_id": "GOV72R-FULL-MODULE-MIGRATION-20260918", "reference_completeness": "PASS", "status": "PASS", "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION", "reverse_equivalence": {"identities": "exact JOB1 freeze selectors by lane", "shared_boundary": "Select/Entry shared D31/D36 and D32/D36 decision identity is preserved", "candidates": "none before and after", "holdout": "2026 strategy outcomes remain sealed"}}
+}

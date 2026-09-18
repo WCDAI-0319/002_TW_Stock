@@ -27,7 +27,7 @@ Module is the version-management unit. A Module Version is a complete canonical 
 
 `CANDIDATE` and `FROZEN/current` are the only lifecycle levels. `RETAINED`, `REJECTED`, `SUPERSEDED`, `DIAGNOSTIC_ONLY`, and `HISTORICAL_ONLY` are disposition/history labels, never promotion levels. Candidate formation may create a Module Version before it wins or freezes.
 
-`MODEL/LATEST_MODEL.md` is the composition pointer from Module to exact latest Version. Job/phase freeze records may pin Version identities but must not copy module parameters/rules or substitute for module Version truth. Current legacy files remain governed by the explicit migration gate in `LATEST_MODEL`; they are compatible history/pins, not compliant target Versions.
+`MODEL/LATEST_MODEL.md` is the composition pointer from Module to exact latest Version. Job/phase freeze records may pin Version identities but must not copy module parameters/rules or substitute for module Version truth. After CUTOVER, legacy files are compatible history/detail/pins, not competing current Version owners.
 
 ### Legacy migration inputs (non-authoritative)
 

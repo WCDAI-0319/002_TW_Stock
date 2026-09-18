@@ -97,6 +97,8 @@ def audit(repo: Path, mode: str) -> list[str]:
         if not isinstance(snapshot["reference_dependencies"], dict):
             issues.append(f"INVALID_REFERENCE_DEPENDENCIES:{module}")
         else:
+            if set(snapshot["reference_dependencies"]) != set(snapshot["lanes"]):
+                issues.append(f"REFERENCE_DEPENDENCY_LANES_MISMATCH:{module}")
             issues.extend(audit_dependencies(
                 repo / 'DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv',
                 module,

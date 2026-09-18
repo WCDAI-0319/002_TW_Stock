@@ -30,7 +30,7 @@ Run One demonstrates a D93-8 reconstruction from legacy raw OHLCV packs and prio
 
 ## Lifecycle Record
 
-Canonical frozen/current Version ownership is `MODEL/JOB1_RESEARCH_FREEZE.yaml`; this document owns only recovered detail and disposition.
+Canonical functional Version ownership is the `MODEL/LATEST_MODEL.md` composition; `MODEL/JOB1_RESEARCH_FREEZE.yaml` pins the frozen Job1 identities. This document owns only recovered detail and disposition.
 
 - `D46-MAX-T40-20BD` is `SUPERSEDED_BY_THIS_FREEZE_AS_A_CANDIDATE` and `FROZEN_JOB1_RESEARCH_COMPONENT`; it is not an active challenger.
 - `R20-R2-D32STYLE-V1` is `RETAINED_RESEARCH_ARTIFACT__NOT_MANAGED_CANDIDATE` because its formal source/PIT certification remains blocked.

@@ -29,4 +29,4 @@ class ModelReferenceAuditTests(unittest.TestCase):
     def test_freeze_profile_rejects_research_only_references(self):
         result = self.run_audit('freeze')
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
-        self.assertIn('FREEZE_INELIGIBLE_TRUST', result.stdout)
+        self.assertIn('FREEZE_INELIGIBLE_VERSION_STATE', result.stdout)

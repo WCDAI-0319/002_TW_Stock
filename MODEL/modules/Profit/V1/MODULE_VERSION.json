@@ -1,0 +1,14 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Profit",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {"frozen_profit_identity": "D42-HOLD30-EXITWARN", "semantics": "D42 has trigger +30%, continuation +50%, and the frozen D44 early-failure, D69 repeat-loss permission, and D72 company-memory overlays. Terminal Exit identity remains separately and unchanged in Exit/V1.", "provenance": ["MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/JOB1_RESEARCH_FREEZE.yaml"]},
+    "Rapid20": {"frozen_profit_identity": "D46-MAX-T40-20BD", "semantics": "The frozen D46 Max Profit identity has 40% target and 20-business-day cap. It is represented here as Profit without altering the byte-identical terminal Exit/V1 representation.", "provenance": ["MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md"]}
+  },
+  "freeze": {"owner": "MODEL/JOB1_RESEARCH_FREEZE.yaml", "identity": "JOB1_RESEARCH_FREEZE__JOB80_CONTRACT", "status": "RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED", "representation_migration_only": true},
+  "candidates": [],
+  "reference_dependencies": {"Monster50": ["M50_HOLD_EXIT_STATE"], "Rapid20": ["R20_D46_EXIT"]},
+  "validation": {"transaction_id": "GOV72R-FULL-MODULE-MIGRATION-20260918", "reference_completeness": "PASS", "status": "PASS", "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION", "reverse_equivalence": {"monster50": "D42/D44/D69/D72 identifiers and parameters unchanged", "rapid20": "D46 Max 40%/20bd unchanged", "exit": "Exit/V1 remains byte-identical", "candidates": "none before and after"}}
+}

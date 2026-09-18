@@ -26,3 +26,7 @@ is neither a Candidate nor a Freeze promotion. Preserve the two profiles above;
 record migration reconciliation separately with exact architecture/lanes,
 dependency-set equality, semantic reverse-equivalence, no-Candidate creation,
 and no trust/release/parameter delta.
+
+For a full functional representation migration, use the durable order
+PRE-CHECK -> rollback BACKUP checkpoint -> MIGRATE -> POST-CHECK -> ACCEPT or
+ROLLBACK. A failed post-check may not leave partial migration truth current.

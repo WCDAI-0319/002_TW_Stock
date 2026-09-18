@@ -28,7 +28,7 @@ Project-wide forward-PIT status is governed by `DATA/PROJECT_DATA_TRUST_POLICY.m
 
 ## Lifecycle Record
 
-Canonical frozen/current Version ownership is `MODEL/JOB1_RESEARCH_FREEZE.yaml`; this document owns only recovered detail and the following dispositions.
+Canonical functional Version ownership is the `MODEL/LATEST_MODEL.md` composition; `MODEL/JOB1_RESEARCH_FREEZE.yaml` pins the frozen Job1 identities. This document owns only recovered detail and the following dispositions.
 
 - `M50-R2-D31STYLE-V1` is `RETAINED_RESEARCH_ARTIFACT__NOT_MANAGED_CANDIDATE`: it is an outcome-safe incumbent-style rebuild, not a complete promoted/frozen version.
 - `M50-R2-D31D36-RESEARCH-PROTOCOL-V1` is `RETAINED_RESEARCH_ARTIFACT__NOT_MANAGED_CANDIDATE`: its exact configuration, SHA-256, decision-time inputs, and evidence boundary are in `MONSTER50_D31_D36_RESEARCH_PROTOCOL.md`; it does not change the frozen Job1 selector.

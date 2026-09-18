@@ -1,0 +1,13 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Allocation / M",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Core": {"current_state_identity": "D79-M-ALLOCATION-SCORING__IMPLEMENTED_NON_CANONICAL_DIAGNOSTIC", "semantics": "I=1.00 and candidate_score=M. D79 precedence buckets and target_i=(NAV*G_cap)*candidate_score_i/sum(candidate_score) are retained as formula-confirmed diagnostic evidence only; G is an outer exposure cap and never a ranking input. No allocation is authorized while Job2 G is blocked.", "provenance": ["MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/ARCHITECTURE.md", "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml"]}
+  },
+  "freeze": {"owner": "MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml", "identity": "NONE__G_GATE_BLOCKED", "status": "IMPLEMENTED_NON_CANONICAL_DIAGNOSTIC__NOT_AUTHORIZED__2026_SEALED", "representation_migration_only": true},
+  "candidates": [],
+  "reference_dependencies": {"Core": []},
+  "validation": {"transaction_id": "GOV72R-FULL-MODULE-MIGRATION-20260918", "reference_completeness": "PASS", "status": "PASS", "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION", "reverse_equivalence": {"formula": "D79/I/M/G-cap semantics unchanged", "authorization": "no allocation authorization introduced", "maturity": "non-PIT diagnostic inputs retained", "dependencies": "empty Core manifest set"}}
+}
