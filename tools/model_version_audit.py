@@ -35,14 +35,24 @@ def audit(repo: Path, mode: str) -> list[str]:
     state = match.group(1)
     latest_arch = LATEST_ARCH.search(text)
     architecture = repo / 'MODEL' / 'ARCHITECTURE.md'
-    architecture_match = ARCH_VERSION.search(architecture.read_text(encoding='utf-8')) if architecture.exists() else None
-    topology_match = TOPOLOGY.search(architecture.read_text(encoding='utf-8')) if architecture.exists() else None
+    if not architecture.exists():
+        return ['MISSING_ARCHITECTURE']
+    architecture_text = architecture.read_text(encoding='utf-8')
+    architecture_match = ARCH_VERSION.search(architecture_text)
+    if not architecture_match:
+        return ['MISSING_ARCHITECTURE_VERSION']
+    topology_match = TOPOLOGY.search(architecture_text)
+    if not topology_match:
+        return ['MISSING_ARCHITECTURE_TOPOLOGY']
     try:
-        required_lanes = {key: set(value) for key, value in json.loads(topology_match.group(1)).items()} if topology_match else {}
+        parsed_topology = json.loads(topology_match.group(1))
     except json.JSONDecodeError:
-        required_lanes = {}
+        return ['INVALID_ARCHITECTURE_TOPOLOGY_JSON']
+    if not isinstance(parsed_topology, dict) or not all(isinstance(v, list) for v in parsed_topology.values()):
+        return ['INVALID_ARCHITECTURE_TOPOLOGY_SHAPE']
+    required_lanes = {key: set(value) for key, value in parsed_topology.items()}
     if state == "MIGRATION_GATE_ACTIVE":
-        if not latest_arch or not architecture_match or latest_arch.group(1) != architecture_match.group(1):
+        if not latest_arch or latest_arch.group(1) != architecture_match.group(1):
             return ['ARCHITECTURE_VERSION_MISMATCH']
         if mode == "cutover":
             return ["MIGRATION_GATE_ACTIVE:MODULE_VERSION_CUTOVER_REQUIRED"]
@@ -98,7 +108,7 @@ def audit(repo: Path, mode: str) -> list[str]:
             issues.append(f"MISSING_VALIDATION_TRANSACTION:{module}")
         elif validation["reference_completeness"] != "PASS" or validation["status"] != "PASS":
             issues.append(f"FAILED_VALIDATION_TRANSACTION:{module}")
-    if not latest_arch or not architecture_match or not required_lanes or latest_arch.group(1) != architecture_match.group(1):
+    if not latest_arch or latest_arch.group(1) != architecture_match.group(1):
         issues.append('ARCHITECTURE_VERSION_MISMATCH')
     return issues
 

@@ -7,7 +7,6 @@ The target layout is module-local: `MODEL/modules/<Module>/<Version>/MODULE_VERS
 | Scope | Current truth artifact(s) | Target role after pilot | Mapping/blocker |
 | --- | --- | --- | --- |
 | Select | Job1 freeze; Monster50/Rapid20 current detail | Functional Select Version with Monster50 + Rapid20 lanes | Preserve each lane as legacy migration input; a Select snapshot copies both lanes even when one changes. |
-| Profit | Job1 freeze; Monster50/Rapid20 current detail | Functional Profit Version with Monster50 + Rapid20 lanes | A pilot copies both lanes; no lane is a top-level Version. |
 | Entry | Job1 freeze; Monster50/Rapid20 current detail | Functional Entry Version with Monster50 + Rapid20 lanes | Preserve D93-8/D32/D36 and M50 entry state; no lane is a top-level Version. |
 | Profit | Job1 freeze; Monster50/Rapid20 current detail | Functional Profit Version with Monster50 + Rapid20 lanes | D46 Max remains legacy freeze component; historical variants remain evidence unless user approves a Candidate. |
 | Exit | Job1 freeze; Monster50/Rapid20 current detail | Functional Exit Version with Monster50 + Rapid20 lanes | D62 and other historical exit variants remain evidence unless user approves a Candidate. |

@@ -36,6 +36,16 @@ class ModelVersionAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertIn('MISSING_COMPOSITION_STATE', result.stdout)
 
+    def test_missing_architecture_topology_fails_closed(self):
+        with tempfile.TemporaryDirectory() as root:
+            repo = Path(root); (repo / 'MODEL').mkdir()
+            (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
+                '<!-- MODULE_VERSION_COMPOSITION: MIGRATION_GATE_ACTIVE -->\n', encoding='utf-8')
+            (repo / 'MODEL' / 'ARCHITECTURE.md').write_text('Architecture Version: `TEST`\n', encoding='utf-8')
+            result = self.run_audit(repo, 'governance')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('MISSING_ARCHITECTURE_TOPOLOGY', result.stdout)
+
     def test_dangling_latest_version_fails_cutover(self):
         with tempfile.TemporaryDirectory() as root:
             repo = Path(root)
