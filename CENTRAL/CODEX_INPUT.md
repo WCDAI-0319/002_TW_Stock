@@ -85,17 +85,18 @@ At minimum establish deterministic current mappings for:
 Mark any genuinely ambiguous scope explicitly and fail closed rather than guess.
 
 defect_5_architecture_contract_unification:
-Use MODEL/MODULE_CONTRACTS.md as the single authority for BOTH Model Architecture and Module Contracts. Do not create a parallel MODEL/Architecture/ authority.
+Rename the unified authority to MODEL/ARCHITECTURE.md. MODEL/ARCHITECTURE.md is the single authority for BOTH Model Architecture and Module Contracts. Do not create a parallel MODEL/Architecture/ directory or retain MODULE_CONTRACTS.md as a competing active authority.
 
 Required structure/semantics:
+- Rename/migrate the active contents of MODEL/MODULE_CONTRACTS.md into MODEL/ARCHITECTURE.md, then update every active canonical reference, validation rule, test, README/authority map, roadmap/status pointer, code/tool reference, and dependency-manifest authority path that still points to MODEL/MODULE_CONTRACTS.md. Preserve historical references only where they are explicitly historical/provenance. Do not leave two active truths.
 - Add an explicit Architecture Version (start from the current recovered architecture as the first canonical version for this unified authority; choose a deterministic version label and document its basis).
 - The architecture section must define the full model topology and functional Module boundaries, including which lanes/submodels live inside each module (e.g. Monster50/Rapid20 inside Select/Entry/Profit/Exit where applicable).
 - Define the high-level data/control flow among Universe, Select, Entry, Profit/Exit, G/Market Safety, Crash, Recovery, Allocation/M, Sizing, Portfolio/Execution.
 - Define cross-module interaction boundaries and prohibited upstream/downstream feedback at architecture level; retain detailed module-specific contracts below in the same file.
 - Architecture Version increments only when architecture/topology/module-boundary/interaction structure changes. Ordinary Module Version changes, Candidate additions, Freeze changes, parameter changes, or research-state progress do NOT increment Architecture Version.
-- MODEL/LATEST_MODEL.md composes latest Module Versions under the current Architecture Version; it must not become a second architecture authority.
+- MODEL/LATEST_MODEL.md composes latest Module Versions under the current Architecture Version declared by MODEL/ARCHITECTURE.md; it must not become a second architecture authority.
 - Validation/model-version audit must verify that Module Version/LATEST composition conforms to the current Architecture Version's declared functional modules and lane structure.
-- Avoid duplicated architecture truth elsewhere. Existing legacy architecture/owner wording should become compatibility/history or be reconciled into this unified authority.
+- Avoid duplicated architecture truth elsewhere. Existing legacy architecture/owner wording should become compatibility/history or be reconciled into MODEL/ARCHITECTURE.md. MODEL/MODULE_CONTRACTS.md must be retired from active authority after all active references are migrated; if a compatibility stub is retained temporarily, it must be explicitly non-authoritative and fail to serve as model truth.
 
 machine_tests_required:
 Add focused tests proving at least:
