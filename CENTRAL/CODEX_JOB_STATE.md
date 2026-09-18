@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV71R-EXIT-V1-MIGRATION-PILOT-STAGED-CUTOVER-20260918
+status: READY
+task_id: GOV72R-FULL-MODULE-MIGRATION-TRANSACTION-20260918
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: bfe22086c9d97403cf266129e708c23d8dea3110
+input_hash_or_blob: 0976236417c760af6a319a7b01e7efd1ad9d8537
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 3cc506fddfccf5af999cc9cedc4c831c6a829de9
-dispatch_parent_commit: a46fa3b6823cea2e6e2d0ac46c0509539c9d6ec4
+dispatch_base_commit: 7d13719a4118cbab1607a5cdbf5e4f9112cc7c6a
+dispatch_parent_commit: 2e8b60ca53409ef65c2b9eca26717855c45d68e3
 mainline_job: JOB2
 uses_2026_outcomes: false
