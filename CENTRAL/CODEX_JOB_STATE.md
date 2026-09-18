@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV70R-PROJECT-WIDE-RULE-AUDIT-ARCHITECTURE-HYGIENE-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 6a174991c5f7900fa8d60e93d1fc2f7f53431bd1
@@ -8,3 +8,6 @@ dispatch_base_commit: c4c99ca7d62624878e9985b154e35a6c2bb5bf7b
 dispatch_parent_commit: ad805f576c450db4e9a898fb6e3f99e11646a459
 mainline_job: JOB2
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: c4c99ca7d62624878e9985b154e35a6c2bb5bf7b
+running_input_blob: 6a174991c5f7900fa8d60e93d1fc2f7f53431bd1
