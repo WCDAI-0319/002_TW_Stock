@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Exact main SHA governance.yml verification remains unavailable: remote_governance_verification.py again returned REMOTE_AUTH_UNAVAILABLE for c43fcb668af0d20d61defa21025b9b1ed0e7f45d.
 task_id: JOB2A2-TWG-FORMAL-G-RELEASE-GATE-DECISION-PACKAGE-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 92851067b9ba40ff924bf7142b86d97e28e16908
