@@ -1,153 +1,134 @@
 status: READY
-task_id: GOV67R-DATA-PROMOTION-AND-CANDIDATE-LIFECYCLE-GOVERNANCE-20260917
+task_id: GOV68R-MODULE-VERSION-VALIDATION-GOVERNANCE-20260918
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: a6ee5a91c13919ec2c3d05d8644e80d6bbadc76c
-dispatch_parent_commit: e9bdb61151e1c415edd047d3e2e059c97eec6d8c
+dispatch_parent_commit: 0f5f35b4826418b70f76d5b059fc0039180f23c7
 mainline_job: JOB2
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV67R
+terminal_status_sync_token: GOV68R
+supersedes_unexecuted_dispatch: GOV67R-DATA-PROMOTION-AND-CANDIDATE-LIFECYCLE-GOVERNANCE-20260917
 
-required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Close Model Governance layers 2 and 3 before Job2 research resumes:
-A. Data-to-model promotion governance.
-B. Candidate generation / comparison / disposition governance.
-This task operationalizes governance only. Do not create new model candidates, retune models, acquire Job2 Block A data, or use 2026 outcomes.
+Restore the intended model-management architecture before Job2 research resumes. This task is governance/validation repair plus a migration map only; do not migrate all model contents in this task.
 
-canonical_principles:
-- Reuse existing ownership from GOV65R/GOV66R. Do not create Data Promotion Registry, Candidate Registry, Version Registry, Foundation/compatibility/promotion manifest, or parallel authority.
-- DATA_CATALOG owns canonical data identity/location/actual trust state.
-- SOURCE_MANIFEST owns provenance/source/hash identity.
-- PROJECT_DATA_TRUST_POLICY owns trust/PIT taxonomy and ordering.
-- MODEL canonical owner owns model version/candidate/frozen truth and Reference Data Index requirements.
-- SKILLS/data owns HOW for data handling/promotion procedure; SKILLS/validation owns HOW for exactly two profiles: candidate and freeze.
-- Rejected/superseded/retained-for-history are dispositions, not lifecycle promotion tiers.
+authority:
+- CENTRAL/WORKSPACE_POLICY.md
+- MODEL/MODULE_CONTRACTS.md
+- SKILLS/validation/SKILL.md
+- MODEL/LATEST_MODEL.md
+- DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv
+- DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv
+- DATA/DATA_CATALOG.md
+- DATA/SOURCE_MANIFEST.md
+- DATA/PROJECT_DATA_TRUST_POLICY.md
+- existing current/frozen MODEL files needed for an incremental mapping audit
 
-incremental_audit_first:
-- Incrementally read current DATA_CATALOG, SOURCE_MANIFEST, PROJECT_DATA_TRUST_POLICY, SKILLS/data, SKILLS/validation, MODULE_CONTRACTS, JOB1_RESEARCH_FREEZE, JOB2_ENTRY_OWNERSHIP_CONTRACT, TW-G contract, current definitions, LATEST_MODEL, CURRENT_STATUS, and focused tests/tools that enforce these owners.
-- Determine existing real promotion semantics and candidate lifecycle mechanics before changing anything.
-- Record gaps first. Do not redesign by preference.
+canonical_architecture_to_establish:
+- Module is the version-management unit.
+- A Module Version is a complete canonical research-state snapshot for that module.
+- Each version contains every applicable lane/submodel state for that module, including Freeze state and managed Candidates.
+- Unchanged lanes are copied into the next version as a complete snapshot; do not require a long inheritance chain to reconstruct current truth.
+- Candidate formation itself may justify a new Module Version. A candidate does not need to win or become Freeze first.
+- LATEST_MODEL is the composition pointer: each module points to its exact latest Version. Job/phase status belongs elsewhere and must not replace this composition role.
+- Job/phase freeze records may pin exact Module Versions, but must not become a second copy of module rules/parameters.
+- Do not create a global Candidate Registry or a new parallel data registry.
 
-A_data_to_model_promotion_governance:
-Define and enforce one explicit promotion path using existing taxonomy and owners. At minimum distinguish:
-1. research ingress / temporary evidence: DATA/Download, TEMPORARY, external-only, conversation-only, machine-local => never canonical consumed data.
-2. canonical materialization in correct DATA location with stable identity.
-3. DATA_CATALOG registration with semantics/location/actual trust-PIT state.
-4. SOURCE_MANIFEST provenance/source/hash linkage.
-5. model Reference Data Index declaration of dependency role and minimum required trust/PIT.
-6. candidate eligibility: allowed only when Validation candidate permits actual trust/source state; research-only/non-PIT may be permitted if explicit and reproducible.
-7. freeze eligibility: actual canonical trust/PIT must meet or exceed model-declared minimum; wrong location, missing provenance, hash mismatch, unknown trust, external-only identity, or insufficient PIT fails closed.
+candidate_formation_trigger:
+- During any model research/optimization/comparison work, when an alternative has a clear purpose or a concrete benefit in any meaningful dimension, the executor must surface it to the user as a candidate-formation reminder before the research state is discarded or the phase is closed.
+- The reminder is mandatory; promotion is not automatic.
+- The user alone decides whether the alternative should become a managed Candidate.
+- If the user declines, it remains Job/Result evidence only.
+- If the user approves, invoke the Validation skill and carry the promotion through to completion.
+- "Not final", "not the winner", or "research still ongoing" are not valid reasons to suppress the reminder.
 
-promotion_rules:
-- Promotion must never be inferred from model performance, downstream PnL, source convenience, or presence in a model file.
-- Historical reconstruction cannot become PIT_CERTIFIED merely because it is complete/reproducible; use existing trust policy.
-- Copying a file into DATA is not sufficient. Canonical path + catalog + source/provenance/hash + trust/PIT state must reconcile.
-- Do not duplicate data truth into model files; MODEL stores requirements/pointers only.
-- Define exact mutation order and rollback/failure behavior so partial promotion cannot leave model/data state desynchronized.
-- Where an existing transition is already correct, preserve it and add only missing guards/tests.
+validation_transaction:
+Rewrite the Validation skill so candidate/freeze validation is an end-to-end promotion transaction, not only a checker.
+For a user-approved Candidate:
+1. identify the target Module and current latest Version;
+2. capture candidate identity, purpose/benefit, exact reproducible definition/parameters, evidence, blockers/limitations, and effective reference dependencies;
+3. validate structure, reproducibility, and reference completeness;
+4. create the next complete Module Version snapshot;
+5. preserve prior Freeze and still-valid Candidates plus unchanged lanes;
+6. add the approved Candidate;
+7. validate the completed new Version;
+8. update LATEST_MODEL to the new Version;
+9. reverse-check that only the intended research-state delta occurred;
+10. run required audit/CI gates;
+11. report COMPLETE only after Version and LATEST_MODEL are synchronized.
 
-B_candidate_generation_governance:
-Operationalize GOV66R's managed-candidate definition without adding a third Validation profile.
-A research alternative becomes a managed CANDIDATE only through an explicit canonical-owner formation event that records, according to the existing Version representation:
-- candidate identity within the owning version/module;
-- exact reproducible contract/parameters/semantics;
-- research/evidence references and comparison basis;
-- complete Reference Data Index for consumed data;
-- actual source/PIT state and declared minimum requirements;
-- known blockers/limitations;
-- disposition = ACTIVE_CANDIDATE (or equivalent existing wording consistent with canonical representation).
-Anything missing these requirements remains research artifact/history and must not be implicitly treated as a candidate.
+For a user-approved Freeze transition:
+- run freeze validation;
+- create the next complete Module Version snapshot;
+- promote the selected Candidate/definition into Freeze while preserving lineage/disposition;
+- copy unchanged lanes;
+- update LATEST_MODEL;
+- reverse-check and run required audit/CI gates;
+- do not report success while any part of the transaction is unsynchronized.
 
-candidate_comparison_governance:
-- Define how multiple managed candidates under the same existing Version representation are compared without inventing one-file-per-candidate storage.
-- Comparison dimensions must be explicit and reproducible; no 2026 outcomes, no downstream source cherry-picking, no hidden change to frozen thresholds/formulas.
-- Comparison evidence must identify dataset/reference identities and evaluation period.
-- A candidate cannot silently overwrite incumbent/frozen truth.
-- Candidate selection does not itself equal freeze. Freeze requires the existing Validation freeze gate and explicit canonical-owner transition.
+reference_data_contract:
+- MODEL/MODULE_CONTRACTS.md owns the semantic requirement: every managed Candidate and Freeze must declare its complete effective Reference Data dependency set using canonical dependency identities.
+- MODEL must not duplicate provider URLs, hashes, provenance facts, or mutable trust state as competing truth.
+- Existing DATA dependency/source/catalog/manifest/trust authorities remain authoritative for the underlying facts.
+- SKILLS/validation/SKILL.md owns the procedure for checking the declared dependency set against actual effective dependencies and DATA authority.
+- Validation must be bidirectional: declared references must resolve, and effective consumed dependencies must not be omitted from the Candidate/Freeze declaration.
+- WORKSPACE_POLICY should contain only the workflow guard: Candidate/Freeze promotion cannot bypass Validation and direct MODEL/LATEST writes that skip reference-completeness checks are prohibited.
 
-candidate_disposition_governance:
-- ACTIVE_CANDIDATE may become FROZEN/current only through explicit freeze validation and pointer synchronization.
-- Non-selected candidates must receive an explicit disposition such as REJECTED, SUPERSEDED, or RETAINED_RESEARCH_HISTORY using existing representation; they must no longer appear as active candidates.
-- Historical/diagnostic/proxy outputs must not be mistaken for active candidates.
-- Preserve evidence needed to explain why a candidate was rejected/superseded, without making historical artifacts active authority.
+governance_gap_audit:
+Incrementally inspect the current rules and implementation to classify:
+- original rule present and enforced;
+- original rule present but not machine-enforced;
+- rule missing;
+- later rule/representation that drifted from the intended Module -> Version -> Freeze/Candidates architecture.
+Specifically inspect the existing "canonical owner" representation, hard-coded model discovery in reference validation, LATEST_MODEL's current role, and any rule that permits Job/package files to substitute for module version truth.
 
-transactional_sync_requirement:
-Design/enforce fail-closed ordering for promotion and candidate lifecycle so a crash/interruption cannot leave split-brain truth. The workflow must specify/check:
-- pre-mutation validation and backup;
-- canonical DATA/source/trust updates before any freeze-eligible model declaration;
-- model candidate formation only after references resolve at candidate gate;
-- freeze transition only after freeze gate passes;
-- CURRENT/LATEST summary pointers updated after canonical owner truth, never before;
-- reverse validation after mutation;
-- on failure, no partial state may be presented as candidate/frozen/current.
+machine_enforcement_required:
+- Remove hard-coded discovery as the future architecture mechanism. Validation/audits must derive active module versions from the canonical module-version/LATEST representation after cutover.
+- Add checks that detect missing Version structure, dangling LATEST pointers, missing candidate/freeze reference dependencies, and bypass of the Validation promotion path.
+- Do not force a full big-bang model migration inside this task. If current legacy structure cannot satisfy the new checks before migration, implement an explicit fail-closed migration gate rather than silently treating legacy representation as compliant.
+- The repository must not resume ordinary model research under a state that allows newly approved Candidates to remain only in Job evidence without a reminder/promotion decision.
 
-required_tests_or_machine_checks:
-Implement focused tests/validators using existing tools where possible; do not create a new truth registry.
-Cover at least:
-- Download/TEMPORARY/local/external-only data cannot satisfy freeze.
-- canonical file without catalog/source/trust registration cannot satisfy candidate/freeze where required.
-- hash/provenance mismatch fails closed.
-- actual trust/PIT below model minimum fails freeze.
-- candidate research-only/non-PIT reference can pass candidate only when explicitly allowed and reproducible.
-- incomplete research artifact cannot become managed candidate.
-- two candidates can coexist inside the existing canonical Version representation without duplicate authority.
-- rejected/superseded candidate is not active.
-- active candidate cannot silently become current/frozen.
-- freeze requires explicit candidate/frozen record + Validation freeze + pointer sync.
-- CURRENT/LATEST disagreement fails closed to canonical owner and is detectable.
+migration_map_required:
+Produce a complete current-to-target mapping, without bulk migration, for at least:
+- Select
+- Entry
+- Profit
+- Exit
+- G / Market Safety
+- Crash
+- Recovery
+- Allocation / M
+- Sizing
+- Portfolio / Execution
+and the Monster50/Rapid20 lanes where applicable.
+For each current truth artifact classify its target role as Version Freeze, Candidate, evidence/history, compatibility pointer, or job/phase pin. Mark ambiguities/blockers rather than guessing.
 
-current_truth_preservation:
-- Do not change Job1 frozen selectors/thresholds/exits or research conclusions.
-- Job1 remains RESEARCH_ONLY__NOT_PIT_CERTIFIED unless existing evidence already says otherwise; governance must not promote it.
-- TW-G remains Job2 G gate blocked; do not acquire missing panels here.
-- GOV66R found zero active managed candidates. Preserve zero unless this task uncovers a pre-existing active candidate that GOV66R demonstrably misclassified; if so, STOP/BLOCK rather than silently reclassify research truth.
+safety_boundaries:
+- Governance and validation behavior only; no alpha retuning, threshold/formula changes, new research conclusions, or data acquisition.
+- Do not reclassify existing historical/research artifacts as managed Candidates without explicit user approval.
+- Preserve all existing model semantics and current research conclusions.
+- Preserve 2026 sealed outcomes.
+- No new agent/subagent/worker.
+- No bulk MODEL migration in this task.
+- Backup before governance/authority/file-architecture mutation as required by the existing Backup skill.
 
-verification_pass_A_forward:
-- Walk at least one representative existing research-only data consumer through the candidate gate without promoting it.
-- Walk at least one representative freeze attempt through fail-closed rejection for insufficient PIT/trust.
-- Validate canonical owner/reference/data/source/trust linkage.
-- Focused tests GREEN; repository ownership audit PASS; git diff --check PASS.
-
-verification_pass_B_reverse:
-- Search for canonical model consumers whose references bypass DATA_CATALOG/SOURCE_MANIFEST/TRUST policy.
-- Search canonical DATA records missing source/provenance/hash or trust classification.
-- Search model candidates/frozen records whose Reference Data Index minimum does not reconcile with actual trust/PIT.
-- Search research artifacts implicitly presented as active candidate.
-- Search active candidate without explicit canonical-owner record or reproducible parameters/evidence.
-- Search rejected/superseded candidates still treated as active.
-- Search candidate promoted to frozen/current without freeze validation/pointer sync.
-- Search CURRENT/LATEST pointer drift.
-- Search any newly introduced promotion/candidate/version registry or equivalent parallel authority.
-- Rule Audit Total Unresolved must be 0 for COMPLETE.
+verification:
+- Rule Audit must end with Total Unresolved = 0 for the governance changes completed in this task.
+- Verify the new candidate reminder rule is represented in workflow authority and cannot be silently skipped by normal research closure.
+- Verify Validation skill text and executable checks agree on candidate/freeze transaction boundaries.
+- Verify Reference Data responsibility is split correctly: semantic requirement in MODEL contract, procedure in Validation, underlying facts in DATA authority, bypass prevention in WORKSPACE_POLICY.
+- Verify no parallel Candidate/Data/Version registry was introduced.
+- Verify model semantics/parameters/results were not changed.
+- git diff --check and relevant focused/full governance tests must pass.
+- Exact final pushed main SHA must have successful governance CI before terminal COMPLETE.
 
 result_required:
-- Explicit lifecycle diagram/table in the GOV67R result showing Data ingress -> canonical materialization -> candidate eligibility -> managed candidate -> disposition/freeze, with owner for every transition.
-- Exact list of files/owners changed and why.
-- Exact machine-enforced invariants and tests.
-- Explicit statement that no new model candidate/research result was created and no 2026 outcome was used.
+- One concise governance result explaining the recovered intended architecture, why the prior rules allowed drift, exact files changed, machine guards added, and unresolved migration work.
+- One current-to-target migration map sufficient for a later one-module pilot.
+- Explicit statement that GOV67R was superseded before execution and that this task did not perform bulk model migration.
 
-remote_terminal_gate:
-- Push all final main evidence/status changes before final verification.
-- Exact final main SHA governance.yml must conclude SUCCESS before COMPLETE.
-- If local Actions-read auth unavailable, retain same RUNNING lock and INTERRUPT with exact candidate SHA for GPT control-plane verification; do not mark BLOCKED solely for missing token.
-- No main mutation after remote green before terminal ACK.
-
-boundaries:
-- No Job2 Block A data acquisition.
-- No model research/retuning/new candidate generation.
-- No allocation/sizing/NAV/release work.
-- No 2026 outcomes.
-- No new agent/subagent/worker.
-
-success:
-- Data promotion from research evidence to model-consumable canonical references is explicit, transactional, owner-correct and fail-closed.
-- Candidate formation/comparison/disposition is explicit, reproducible and cannot silently alter incumbent/frozen truth.
-- Existing two-profile Validation model remains intact.
-- No parallel registry/authority is created.
-- Forward and reverse checks find no unresolved active governance drift.
-- Exact final main SHA remotely green before COMPLETE.
-
-completion: GOV67R_DATA_PROMOTION_AND_CANDIDATE_LIFECYCLE_GOVERNANCE_COMPLETE | GOV67R_DATA_PROMOTION_AND_CANDIDATE_LIFECYCLE_GOVERNANCE_BLOCKED | GOV67R_DATA_PROMOTION_AND_CANDIDATE_LIFECYCLE_GOVERNANCE_FAILED
+completion: GOV68R_MODULE_VERSION_VALIDATION_GOVERNANCE_COMPLETE | GOV68R_MODULE_VERSION_VALIDATION_GOVERNANCE_BLOCKED | GOV68R_MODULE_VERSION_VALIDATION_GOVERNANCE_FAILED
