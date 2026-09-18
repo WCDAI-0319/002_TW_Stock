@@ -1,99 +1,27 @@
-status: COMPLETE
-task_id: GOV68R-MODULE-VERSION-VALIDATION-GOVERNANCE-20260918
+status: READY
+task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: a6ee5a91c13919ec2c3d05d8644e80d6bbadc76c
-dispatch_parent_commit: 0f5f35b4826418b70f76d5b059fc0039180f23c7
+dispatch_base_commit: b9ad34141427820b17afd26fd715c2fca27794cb
+dispatch_parent_commit: 300820b7b9cee24ad46ac4c79470e4cfb9d04f7b
 mainline_job: JOB2
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV68R
-supersedes_unexecuted_dispatch: GOV67R-DATA-PROMOTION-AND-CANDIDATE-LIFECYCLE-GOVERNANCE-20260917
+terminal_status_sync_token: GOV69R
 
-required_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-use_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Restore the intended model-management architecture before Job2 research resumes. This task is governance/validation repair plus a migration map only; do not migrate all model contents in this task.
+Repair four concrete GOV68R acceptance gaps discovered by independent GPT review. Do not redo GOV68R, do not bulk-migrate MODEL, and do not change model semantics/research results.
 
-authority:
-- CENTRAL/WORKSPACE_POLICY.md
-- MODEL/MODULE_CONTRACTS.md
-- SKILLS/validation/SKILL.md
-- MODEL/LATEST_MODEL.md
-- DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv
-- DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv
-- DATA/DATA_CATALOG.md
-- DATA/SOURCE_MANIFEST.md
-- DATA/PROJECT_DATA_TRUST_POLICY.md
-- existing current/frozen MODEL files needed for an incremental mapping audit
+review_basis:
+- GOV68R exact main SHA b9ad34141427820b17afd26fd715c2fca27794cb has successful governance CI, but implementation acceptance is incomplete.
+- The four defects below are authoritative repair targets for this task.
 
-canonical_architecture_to_establish:
-- Module is the version-management unit.
-- A Module Version is a complete canonical research-state snapshot for that module.
-- Each version contains every applicable lane/submodel state for that module, including Freeze state and managed Candidates.
-- Unchanged lanes are copied into the next version as a complete snapshot; do not require a long inheritance chain to reconstruct current truth.
-- Candidate formation itself may justify a new Module Version. A candidate does not need to win or become Freeze first.
-- LATEST_MODEL is the composition pointer: each module points to its exact latest Version. Job/phase status belongs elsewhere and must not replace this composition role.
-- Job/phase freeze records may pin exact Module Versions, but must not become a second copy of module rules/parameters.
-- Do not create a global Candidate Registry or a new parallel data registry.
-
-candidate_formation_trigger:
-- During any model research/optimization/comparison work, when an alternative has a clear purpose or a concrete benefit in any meaningful dimension, the executor must surface it to the user as a candidate-formation reminder before the research state is discarded or the phase is closed.
-- The reminder is mandatory; promotion is not automatic.
-- The user alone decides whether the alternative should become a managed Candidate.
-- If the user declines, it remains Job/Result evidence only.
-- If the user approves, invoke the Validation skill and carry the promotion through to completion.
-- "Not final", "not the winner", or "research still ongoing" are not valid reasons to suppress the reminder.
-
-validation_transaction:
-Rewrite the Validation skill so candidate/freeze validation is an end-to-end promotion transaction, not only a checker.
-For a user-approved Candidate:
-1. identify the target Module and current latest Version;
-2. capture candidate identity, purpose/benefit, exact reproducible definition/parameters, evidence, blockers/limitations, and effective reference dependencies;
-3. validate structure, reproducibility, and reference completeness;
-4. create the next complete Module Version snapshot;
-5. preserve prior Freeze and still-valid Candidates plus unchanged lanes;
-6. add the approved Candidate;
-7. validate the completed new Version;
-8. update LATEST_MODEL to the new Version;
-9. reverse-check that only the intended research-state delta occurred;
-10. run required audit/CI gates;
-11. report COMPLETE only after Version and LATEST_MODEL are synchronized.
-
-For a user-approved Freeze transition:
-- run freeze validation;
-- create the next complete Module Version snapshot;
-- promote the selected Candidate/definition into Freeze while preserving lineage/disposition;
-- copy unchanged lanes;
-- update LATEST_MODEL;
-- reverse-check and run required audit/CI gates;
-- do not report success while any part of the transaction is unsynchronized.
-
-reference_data_contract:
-- MODEL/MODULE_CONTRACTS.md owns the semantic requirement: every managed Candidate and Freeze must declare its complete effective Reference Data dependency set using canonical dependency identities.
-- MODEL must not duplicate provider URLs, hashes, provenance facts, or mutable trust state as competing truth.
-- Existing DATA dependency/source/catalog/manifest/trust authorities remain authoritative for the underlying facts.
-- SKILLS/validation/SKILL.md owns the procedure for checking the declared dependency set against actual effective dependencies and DATA authority.
-- Validation must be bidirectional: declared references must resolve, and effective consumed dependencies must not be omitted from the Candidate/Freeze declaration.
-- WORKSPACE_POLICY should contain only the workflow guard: Candidate/Freeze promotion cannot bypass Validation and direct MODEL/LATEST writes that skip reference-completeness checks are prohibited.
-
-governance_gap_audit:
-Incrementally inspect the current rules and implementation to classify:
-- original rule present and enforced;
-- original rule present but not machine-enforced;
-- rule missing;
-- later rule/representation that drifted from the intended Module -> Version -> Freeze/Candidates architecture.
-Specifically inspect the existing "canonical owner" representation, hard-coded model discovery in reference validation, LATEST_MODEL's current role, and any rule that permits Job/package files to substitute for module version truth.
-
-machine_enforcement_required:
-- Remove hard-coded discovery as the future architecture mechanism. Validation/audits must derive active module versions from the canonical module-version/LATEST representation after cutover.
-- Add checks that detect missing Version structure, dangling LATEST pointers, missing candidate/freeze reference dependencies, and bypass of the Validation promotion path.
-- Do not force a full big-bang model migration inside this task. If current legacy structure cannot satisfy the new checks before migration, implement an explicit fail-closed migration gate rather than silently treating legacy representation as compliant.
-- The repository must not resume ordinary model research under a state that allows newly approved Candidates to remain only in Job evidence without a reminder/promotion decision.
-
-migration_map_required:
-Produce a complete current-to-target mapping, without bulk migration, for at least:
+defect_1_module_boundary:
+The target model-management unit is functional Module, not lane/model family.
+Required target modules include at least:
 - Select
 - Entry
 - Profit
@@ -104,31 +32,107 @@ Produce a complete current-to-target mapping, without bulk migration, for at lea
 - Allocation / M
 - Sizing
 - Portfolio / Execution
-and the Monster50/Rapid20 lanes where applicable.
-For each current truth artifact classify its target role as Version Freeze, Candidate, evidence/history, compatibility pointer, or job/phase pin. Mark ambiguities/blockers rather than guessing.
+Monster50 and Rapid20 are lanes/submodels inside applicable functional modules, not top-level Version units.
 
-safety_boundaries:
-- Governance and validation behavior only; no alpha retuning, threshold/formula changes, new research conclusions, or data acquisition.
-- Do not reclassify existing historical/research artifacts as managed Candidates without explicit user approval.
-- Preserve all existing model semantics and current research conclusions.
-- Preserve 2026 sealed outcomes.
+Example required shape:
+Select Vn
+  Monster50: Freeze + Candidates + References
+  Rapid20: Freeze + Candidates + References
+Select Vn+1 copies both lanes as a complete snapshot even if only one lane changed.
+
+Repair the GOV68R migration map, architecture examples, tests/schema assumptions, and future LATEST composition semantics so they cannot drift toward Monster50-Version / Rapid20-Version as the top-level unit.
+No actual module snapshot migration in this task.
+
+defect_2_legacy_owner_demotion:
+The target architecture must not use "canonical owner" as an independent model-management concept.
+A Module Version snapshot is the target authority for its module state.
+Current Job1 freeze/current-definition/TW-G files are legacy migration inputs, compatibility pins, evidence/history, or job/phase pins only.
+Move any legacy owner table/wording out of the target lifecycle section or label it unambiguously as LEGACY_MIGRATION_ONLY so it cannot be interpreted as a parallel target authority.
+Do not delete needed legacy evidence.
+
+defect_3_candidate_reminder_workflow:
+CENTRAL/WORKSPACE_POLICY.md must explicitly own the workflow trigger:
+- during any model research/optimization/comparison, if an alternative has a clear purpose OR a concrete benefit in any meaningful dimension, the executor must remind the user before that research state can be discarded or the phase can close;
+- user alone decides whether to promote it as a managed Candidate;
+- "not final", "not winner", or "research ongoing" cannot suppress the reminder;
+- approved Candidate must invoke Validation through the complete promotion transaction;
+- declined alternative remains Job/Result evidence.
+This rule must not exist only in MODEL/MODULE_CONTRACTS.md.
+Add focused machine/test coverage sufficient to detect accidental removal/bypass of the workflow rule where practical.
+
+defect_4_reference_completeness_machine_enforcement:
+Current model_reference_audit mainly validates declared references. That is insufficient.
+Implement a real set-equality/completeness guard:
+EXPECTED_EFFECTIVE_DEPENDENCIES == DECLARED_REFERENCE_DEPENDENCIES
+for each managed Candidate/Freeze scope after cutover.
+An omitted effective dependency must fail even when all declared references resolve.
+
+Use existing DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv as the canonical dependency inventory; do not create another dependency registry.
+If the current manifest lacks enough consumer-scope metadata for deterministic module/lane resolution, extend THIS EXISTING MANIFEST with the smallest explicit consumer-scope field(s) needed, e.g. functional Module + lane consumer scopes. Preserve existing dependency_id/module/component/source/trust semantics.
+Shared dependencies may map to multiple functional module/lane consumers.
+Do not infer completeness from performance or from model-declared references themselves.
+
+At minimum establish deterministic current mappings for:
+- M50 Universe/Select/Entry dependencies -> Select:Monster50 and/or Entry:Monster50 as actually applicable.
+- M50 Profit/Exit dependency -> Profit:Monster50 and Exit:Monster50 as applicable.
+- Rapid20 generator/select/entry dependencies -> Select:Rapid20 and/or Entry:Rapid20 as applicable.
+- Rapid20 Profit/Exit dependency -> Profit:Rapid20 and Exit:Rapid20 as applicable.
+- TW_G sensor/state-engine dependencies -> G / Market Safety.
+- Crash dependencies -> Crash.
+- Recovery dependencies -> Recovery.
+- Execution dependencies -> Portfolio / Execution where applicable.
+- Evaluation-only dependencies are not silently treated as model Candidate/Freeze dependencies.
+Mark any genuinely ambiguous scope explicitly and fail closed rather than guess.
+
+machine_tests_required:
+Add focused tests proving at least:
+1. a synthetic Select Version with Monster50 and Rapid20 lanes passes only when both lanes are represented as part of the same Select Version snapshot;
+2. a missing required dependency from one Candidate/Freeze causes FAIL even though every declared reference resolves;
+3. an extra/unknown declared dependency causes FAIL or explicit reconciliation failure;
+4. a shared dependency can satisfy multiple declared consumer scopes without duplicate data authority;
+5. LATEST composition expects functional Modules, not Monster50/Rapid20 top-level Version rows;
+6. candidate reminder workflow guard is present/enforced;
+7. migration-gate mode remains fail-closed for ordinary research until a later authorized pilot.
+
+validation_skill_alignment:
+Keep exactly candidate and freeze profiles.
+Validation remains an end-to-end transaction through new Version creation + LATEST update + reverse check + required CI.
+Update Validation HOW to use the machine-derived expected dependency set from PROJECT_DATA_DEPENDENCY_MANIFEST rather than trusting the Version declaration as the source of completeness truth.
+
+migration_map_repair:
+Rewrite GOV68R migration map so current artifacts map into functional Modules with Monster50/Rapid20 lanes:
+- Select -> Monster50 + Rapid20
+- Entry -> Monster50 + Rapid20
+- Profit -> Monster50 + Rapid20
+- Exit -> Monster50 + Rapid20
+- G, Crash, Recovery, Allocation/M, Sizing, Portfolio/Execution as functional modules.
+Keep ambiguity explicit; do not invent unavailable current Freeze/Candidate truth.
+
+boundaries:
+- No bulk MODEL migration and no first pilot snapshot in this task.
+- No alpha/model formula/threshold/selector/exit changes.
+- No new Candidate formation or reclassification of historical artifacts.
+- No Job2 Block A data acquisition.
+- No data trust/PIT promotion.
+- No 2026 outcomes.
 - No new agent/subagent/worker.
-- No bulk MODEL migration in this task.
-- Backup before governance/authority/file-architecture mutation as required by the existing Backup skill.
+- Backup before governance/file-schema mutation per Backup skill.
+- Do not create Candidate Registry, Version Registry, Data Registry, or another dependency manifest.
 
 verification:
-- Rule Audit must end with Total Unresolved = 0 for the governance changes completed in this task.
-- Verify the new candidate reminder rule is represented in workflow authority and cannot be silently skipped by normal research closure.
-- Verify Validation skill text and executable checks agree on candidate/freeze transaction boundaries.
-- Verify Reference Data responsibility is split correctly: semantic requirement in MODEL contract, procedure in Validation, underlying facts in DATA authority, bypass prevention in WORKSPACE_POLICY.
-- Verify no parallel Candidate/Data/Version registry was introduced.
-- Verify model semantics/parameters/results were not changed.
-- git diff --check and relevant focused/full governance tests must pass.
-- Exact final pushed main SHA must have successful governance CI before terminal COMPLETE.
+- Incremental reads only.
+- Focused tests plus full relevant governance tests.
+- model_version_audit governance mode must remain valid and cutover mode must remain fail-closed under migration gate.
+- reference completeness tests must demonstrate omission detection from DATA authority, not merely malformed-declaration detection.
+- Rule Audit Total Unresolved = 0.
+- repository ownership/hygiene checks and git diff --check pass.
+- exact final pushed main SHA governance.yml SUCCESS before COMPLETE.
+- no main mutation after exact-SHA remote green before terminal ACK.
 
 result_required:
-- One concise governance result explaining the recovered intended architecture, why the prior rules allowed drift, exact files changed, machine guards added, and unresolved migration work.
-- One current-to-target migration map sufficient for a later one-module pilot.
-- Explicit statement that GOV67R was superseded before execution and that this task did not perform bulk model migration.
+- concise GOV69R result listing the four repaired defects and machine guards;
+- repaired current-to-target migration map;
+- explicit explanation of how EXPECTED dependency sets are derived from the existing dependency manifest;
+- explicit statement that no bulk migration/model research/data trust change occurred.
 
-completion: GOV68R_MODULE_VERSION_VALIDATION_GOVERNANCE_COMPLETE | GOV68R_MODULE_VERSION_VALIDATION_GOVERNANCE_BLOCKED | GOV68R_MODULE_VERSION_VALIDATION_GOVERNANCE_FAILED
+completion: GOV69R_MODULE_BOUNDARY_REFERENCE_COMPLETENESS_REPAIR_COMPLETE | GOV69R_MODULE_BOUNDARY_REFERENCE_COMPLETENESS_REPAIR_BLOCKED | GOV69R_MODULE_BOUNDARY_REFERENCE_COMPLETENESS_REPAIR_FAILED
