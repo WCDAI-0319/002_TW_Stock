@@ -21,6 +21,18 @@ class ProjectDataInventoryTests(unittest.TestCase):
             if row["is_derived"] == "YES":
                 self.assertTrue(row["upstream_dependency_ids"].strip(), row["dependency_id"])
 
+    def test_current_rows_have_functional_consumer_scopes_and_no_retired_architecture_owner(self):
+        for row in load_dependency_manifest(MANIFEST):
+            if row["current_use_state"] == "CURRENT":
+                self.assertTrue(row["consumer_scopes"].strip(), row["dependency_id"])
+                self.assertNotEqual("MODEL/MODULE_CONTRACTS.md", row["current_authority_path"])
+
+    def test_retired_seed_builder_fails_closed(self):
+        from CODE.research import build_project_data_inventory
+
+        with self.assertRaisesRegex(RuntimeError, "RETIRED_ENTRYPOINT"):
+            build_project_data_inventory.main()
+
 
 if __name__ == "__main__":
     unittest.main()

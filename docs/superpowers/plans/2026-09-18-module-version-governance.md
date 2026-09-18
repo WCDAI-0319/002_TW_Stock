@@ -1,10 +1,16 @@
 # Module Version Governance Implementation Plan
 
+Status: `SUPERSEDED_BY_GOV69R__HISTORICAL_PLANNING_CONTEXT_ONLY`
+
+This dated plan records the pre-GOV69R implementation intent. It is not an
+active instruction or authority; `MODEL/ARCHITECTURE.md`,
+`MODEL/LATEST_MODEL.md`, `CENTRAL/WORKSPACE_POLICY.md`, and the completed GOV68R/GOV69R results own current truth.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Establish the module-version architecture with a fail-closed legacy migration gate, without bulk model migration.
 
-**Architecture:** `MODEL/MODULE_CONTRACTS.md` defines the semantic architecture; `MODEL/LATEST_MODEL.md` is the future composition pointer. Until a module pilot creates complete snapshots, `LATEST_MODEL` deliberately declares a migration gate and a small audit tool rejects claims of cutover while allowing governance CI to confirm that the gate is present.
+**Architecture:** `MODEL/ARCHITECTURE.md` defines the semantic architecture; `MODEL/LATEST_MODEL.md` is the future composition pointer. Until a module pilot creates complete snapshots, `LATEST_MODEL` deliberately declares a migration gate and a small audit tool rejects claims of cutover while allowing governance CI to confirm that the gate is present.
 
 **Tech Stack:** Markdown/YAML authority, Python 3.12 standard library, unittest, GitHub Actions.
 
@@ -19,7 +25,7 @@
 
 ### Task 1: Define migration gate and promotion transaction
 
-**Files:** Modify `MODEL/MODULE_CONTRACTS.md`, `MODEL/LATEST_MODEL.md`, `SKILLS/validation/SKILL.md`, `CENTRAL/WORKSPACE_POLICY.md`.
+**Files:** Modify `MODEL/ARCHITECTURE.md`, `MODEL/LATEST_MODEL.md`, `SKILLS/validation/SKILL.md`, `CENTRAL/WORKSPACE_POLICY.md`.
 
 - [ ] State Module → complete Version snapshot → LATEST composition semantics, candidate reminder, user approval, and direct-write prohibition.
 - [ ] Declare the current legacy representation as `MIGRATION_GATE_ACTIVE`, not compliant cutover truth.

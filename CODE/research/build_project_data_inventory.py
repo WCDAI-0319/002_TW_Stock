@@ -1,4 +1,4 @@
-"""Build the bounded, authority-driven JOB68R dependency/source inventory."""
+"""Retired JOB68R seed builder retained only as historical implementation context."""
 
 from __future__ import annotations
 
@@ -40,7 +40,39 @@ def _dependency(identifier: str, module: str, component: str, name: str, role: s
     }
 
 
+def _consumer_scopes(row: dict[str, str]) -> str:
+    """Derive the GOV69 functional consumer scope from a fixed dependency role."""
+    identifier = row["dependency_id"]
+    module = row["module"]
+    if identifier == "M50_HOLD_EXIT_STATE":
+        return "Profit:Monster50;Exit:Monster50"
+    if module == "Monster50":
+        return "Select:Monster50;Entry:Monster50"
+    if identifier == "R20_D46_EXIT":
+        return "Profit:Rapid20;Exit:Rapid20"
+    if module == "Rapid20":
+        return "Select:Rapid20;Entry:Rapid20"
+    if module == "TW_G":
+        return "G / Market Safety:TW-G"
+    if module == "Crash":
+        return "Crash"
+    if module == "Recovery":
+        return "Recovery"
+    if module == "Execution":
+        return "Portfolio / Execution"
+    if module == "Evaluation":
+        return "EVALUATION_ONLY_EXCLUDED"
+    raise ValueError(f"no functional consumer scope for {identifier}")
+
+
 def main() -> None:
+    raise RuntimeError(
+        "RETIRED_ENTRYPOINT: this JOB68R seed builder can overwrite canonical "
+        "source/PIT facts. Audit the existing DATA manifests through "
+        "tools/run_project_data_audit.ps1; a separately authorized data "
+        "transaction is required to rebuild canonical inventory."
+    )
+
     sources: dict[str, dict[str, str]] = {}
     raw_sources = [
         ("SRC_TWSE_LIVE_MARKET", "TWSE", "live listed-market/0050 public route", "DAILY", "DATA/SOURCE_MANIFEST.md"),
@@ -65,9 +97,9 @@ def main() -> None:
         _dependency("R20_D46_EXIT", "Rapid20", "Profit_Exit", "observed exit path", "EXECUTION_ACCOUNTING", "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md", "SRC_TWSE_LIVE_MARKET", upstream="R20_D32_D36_ENTRY", derived=True),
         _dependency("CRASH_D5_RAW", "Crash", "D5_Features", "0050 and market breadth inputs", "DECISION_TIME", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "SRC_TWSE_LIVE_MARKET;SRC_TWSE_DATED_UNIVERSE"),
         _dependency("CRASH_D7_STAGE", "Crash", "D7_Permission", "generated crash/recovery stage", "DECISION_TIME", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "SRC_TWSE_LIVE_MARKET", upstream="CRASH_D5_RAW", derived=True),
-        _dependency("RECOVERY_D7_STATE", "Recovery", "Recovery_State", "D7 recovery confirmation", "DECISION_TIME", "MODEL/MODULE_CONTRACTS.md", "SRC_TWSE_LIVE_MARKET", upstream="CRASH_D7_STAGE", derived=True),
-        _dependency("EXECUTION_TRADING_CALENDAR", "Execution", "Execution", "tradable sessions and next-open execution", "EXECUTION_ACCOUNTING", "MODEL/MODULE_CONTRACTS.md", "SRC_TWSE_LIVE_MARKET"),
-        _dependency("EXECUTION_ACCOUNTING", "Execution", "Accounting", "fills and corporate-action accounting", "EXECUTION_ACCOUNTING", "MODEL/MODULE_CONTRACTS.md", "SRC_TWSE_LIVE_MARKET;SRC_TWSE_CA_TERMS", upstream="EXECUTION_TRADING_CALENDAR;M50_CA_ACCOUNTING", derived=True),
+        _dependency("RECOVERY_D7_STATE", "Recovery", "Recovery_State", "D7 recovery confirmation", "DECISION_TIME", "MODEL/ARCHITECTURE.md", "SRC_TWSE_LIVE_MARKET", upstream="CRASH_D7_STAGE", derived=True),
+        _dependency("EXECUTION_TRADING_CALENDAR", "Execution", "Execution", "tradable sessions and next-open execution", "EXECUTION_ACCOUNTING", "MODEL/ARCHITECTURE.md", "SRC_TWSE_LIVE_MARKET"),
+        _dependency("EXECUTION_ACCOUNTING", "Execution", "Accounting", "fills and corporate-action accounting", "EXECUTION_ACCOUNTING", "MODEL/ARCHITECTURE.md", "SRC_TWSE_LIVE_MARKET;SRC_TWSE_CA_TERMS", upstream="EXECUTION_TRADING_CALENDAR;M50_CA_ACCOUNTING", derived=True),
         _dependency("EVALUATION_0050", "Evaluation", "Benchmark", "official benchmark comparison", "EVALUATION_ONLY", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "SRC_TWSE_LIVE_MARKET"),
     ]
 
@@ -85,6 +117,8 @@ def main() -> None:
         ))
     g_ids = ";".join(row["dependency_id"] for row in rows if row["module"] == "TW_G")
     rows.append(_dependency("TWG_STATE_ENGINE", "TW_G", "State_Engine", "pool risk, breadth, and G state", "DECISION_TIME", "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md", "SRC_TWG_GLOBAL_MACRO", upstream=g_ids, derived=True))
+    for row in rows:
+        row["consumer_scopes"] = _consumer_scopes(row)
 
     _write(OUTPUT / "PROJECT_DATA_DEPENDENCY_MANIFEST.csv", DEPENDENCY_FIELDS, rows)
     _write(OUTPUT / "PROJECT_FORWARD_SOURCE_REGISTRY.csv", SOURCE_FIELDS, list(sources.values()))
@@ -92,7 +126,7 @@ def main() -> None:
     write_derived_matrices(rows, sources, derived)
     evidence = OUTPUT / "derived" / "project_data_audit" / "inventory_evidence.md"
     pointers = [
-        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/MODULE_CONTRACTS.md",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/ARCHITECTURE.md",
         "MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json", "MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md",
         "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md", "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv",
         "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",

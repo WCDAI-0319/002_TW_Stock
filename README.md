@@ -31,7 +31,7 @@ unless a task explicitly requires a cited legacy artifact.
 ## Folder Map
 
 - `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
-- `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
+- `DATA/` contains data catalogs, source manifests, canonical raw/derived data, and local-only bootstrap archives; derived audit matrices are evidence, not parallel policy.
 - `MODEL/` contains `ARCHITECTURE.md`, legacy migration inputs, and future functional Module Version snapshots.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
 - `CODE/` contains implementation.
@@ -39,6 +39,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `SKILLS/` contains repo-local skills after explicit inheritance audit.
 - `tools/` contains repository-operational tooling only, including PGT/Codex communication and ownership-audit helpers. Model/research runners live with their modules under `CODE/`.
 - `HISTORY/` contains archived decisions, execution streams, legacy ingress records, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
+- `docs/` contains non-authoritative implementation planning notes and project documentation; a dated plan may preserve superseded context but cannot direct current work.
 
 ## Local Tooling
 
