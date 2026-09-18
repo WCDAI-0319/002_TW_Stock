@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: GOV69R final review repairs pushed. Exact candidate main SHA c1fbd22432b1a60e39e8d31dbbbb4e3ff30b998a requires independent GPT control-plane governance.yml verification before terminal ACK.
 task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1a6512ece05df42f7403a2b7f2e537617b0a2751
