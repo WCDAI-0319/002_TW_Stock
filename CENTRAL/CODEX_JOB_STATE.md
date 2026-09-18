@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV74R-TERMINAL-WORKFLOW-RELIABILITY-FIX-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 717384885caf4ae2ff2816fbd3d4f4759d13a757
@@ -8,6 +8,3 @@ dispatch_base_commit: c59cea840e61275a9c3a3ed5d0b79c8882065491
 dispatch_parent_commit: 242d98bc2c7f48d89cd3a9c5d9e82b982d3d36f8
 mainline_job: JOB2
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: c59cea840e61275a9c3a3ed5d0b79c8882065491
-running_input_blob: 717384885caf4ae2ff2816fbd3d4f4759d13a757
