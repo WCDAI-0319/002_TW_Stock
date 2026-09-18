@@ -24,6 +24,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/CURRENT_STATUS.md` owns current mainline state and blockers.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
+- `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
 - Model-local Reference Data Index sections own each managed version's data requirements; DATA catalog, source manifest, and trust policy own the underlying facts.
 
@@ -31,7 +32,7 @@ unless a task explicitly requires a cited legacy artifact.
 
 - `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
 - `DATA/` contains data catalogs, source manifests, working data areas, and local-only bootstrap archives.
-- `MODEL/` contains current model/module contracts and future model version files.
+- `MODEL/` contains `ARCHITECTURE.md`, legacy migration inputs, and future functional Module Version snapshots.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
 - `CODE/` contains implementation.
 - `tests/` contains verification.

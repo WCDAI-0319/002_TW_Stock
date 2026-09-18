@@ -5,6 +5,7 @@ Status: `MODULE_VERSION_MIGRATION_GATE_ACTIVE__NO_RELEASED_RUN_TWO_PORTFOLIO_MOD
 ## Module Version Composition
 
 <!-- MODULE_VERSION_COMPOSITION: MIGRATION_GATE_ACTIVE -->
+<!-- ARCHITECTURE_VERSION: ARCH-V1-RECOVERED-20260918 -->
 
 `LATEST_MODEL` is the composition pointer for complete Module Version snapshots. A post-cutover row has exactly `Module | Latest Version`, where `Latest Version` is a module-local `MODEL/modules/<Module>/<Version>/MODULE_VERSION.json` snapshot. A snapshot contains complete lanes, Freeze, managed Candidates, canonical dependency identities, and the completed Validation transaction; it is the only future source of version truth.
 

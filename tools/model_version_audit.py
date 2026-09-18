@@ -10,18 +10,26 @@ from module_dependency_audit import audit_dependencies
 
 
 STATE = re.compile(r"<!--\s*MODULE_VERSION_COMPOSITION:\s*([A-Z_]+)\s*-->")
+LATEST_ARCH = re.compile(r"<!--\s*ARCHITECTURE_VERSION:\s*([^\s]+)\s*-->")
+ARCH_VERSION = re.compile(r"^Architecture Version:\s*`([^`]+)`", re.MULTILINE)
 VERSION_ROW = re.compile(
     r"^\|\s*([^|]+?)\s*\|\s*`(MODEL/modules/[^`]+/MODULE_VERSION\.json)`\s*\|",
     re.MULTILINE,
 )
 REQUIRED_VERSION_KEYS = {
     "schema", "module", "version", "lanes", "freeze", "candidates",
-    "reference_dependencies", "validation",
+    "reference_dependencies", "validation", "architecture_version",
 }
 REQUIRED_VALIDATION_KEYS = {"transaction_id", "reference_completeness", "status"}
 FUNCTIONAL_MODULES = {
     "Select", "Entry", "Profit", "Exit", "G / Market Safety", "Crash",
     "Recovery", "Allocation / M", "Sizing", "Portfolio / Execution",
+}
+REQUIRED_LANES = {
+    'Select': {'Monster50', 'Rapid20'}, 'Entry': {'Monster50', 'Rapid20'},
+    'Profit': {'Monster50', 'Rapid20'}, 'Exit': {'Monster50', 'Rapid20'},
+    'G / Market Safety': {'TW-G'}, 'Crash': {'Core'}, 'Recovery': {'Core'},
+    'Allocation / M': {'Core'}, 'Sizing': {'Core'}, 'Portfolio / Execution': {'Core'},
 }
 
 
@@ -34,7 +42,12 @@ def audit(repo: Path, mode: str) -> list[str]:
     if not match:
         return ["MISSING_COMPOSITION_STATE"]
     state = match.group(1)
+    latest_arch = LATEST_ARCH.search(text)
+    architecture = repo / 'MODEL' / 'ARCHITECTURE.md'
+    architecture_match = ARCH_VERSION.search(architecture.read_text(encoding='utf-8')) if architecture.exists() else None
     if state == "MIGRATION_GATE_ACTIVE":
+        if not latest_arch or not architecture_match or latest_arch.group(1) != architecture_match.group(1):
+            return ['ARCHITECTURE_VERSION_MISMATCH']
         if mode == "cutover":
             return ["MIGRATION_GATE_ACTIVE:MODULE_VERSION_CUTOVER_REQUIRED"]
         return []
@@ -68,8 +81,12 @@ def audit(repo: Path, mode: str) -> list[str]:
             continue
         if snapshot["module"] != module:
             issues.append(f"MODULE_POINTER_MISMATCH:{module}:{snapshot['module']}")
+        if architecture_match and snapshot.get('architecture_version') != architecture_match.group(1):
+            issues.append(f"SNAPSHOT_ARCHITECTURE_VERSION_MISMATCH:{module}")
         if not isinstance(snapshot["lanes"], dict) or not snapshot["lanes"]:
             issues.append(f"MISSING_COMPLETE_LANES:{module}")
+        elif set(snapshot['lanes']) != REQUIRED_LANES[module]:
+            issues.append(f"REQUIRED_LANES_MISMATCH:{module}")
         if not isinstance(snapshot["candidates"], list):
             issues.append(f"INVALID_CANDIDATES:{module}")
         if not isinstance(snapshot["reference_dependencies"], dict):
@@ -85,6 +102,8 @@ def audit(repo: Path, mode: str) -> list[str]:
             issues.append(f"MISSING_VALIDATION_TRANSACTION:{module}")
         elif validation["reference_completeness"] != "PASS" or validation["status"] != "PASS":
             issues.append(f"FAILED_VALIDATION_TRANSACTION:{module}")
+    if not latest_arch or not architecture_match or latest_arch.group(1) != architecture_match.group(1):
+        issues.append('ARCHITECTURE_VERSION_MISMATCH')
     return issues
 
 
