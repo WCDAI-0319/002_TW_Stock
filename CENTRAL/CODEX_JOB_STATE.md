@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV73R-POST-CUTOVER-RULE-NAVIGATION-AUDIT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 68483aeb964d2dfcb196dc9c6d098740074c80d8
@@ -8,3 +8,6 @@ dispatch_base_commit: c7cb9cd3f04952e4c320cb2bf5525f7b1514f266
 dispatch_parent_commit: e9dd0acd4f19a664b63a7ee26077c2c98f74c673
 mainline_job: JOB2
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: c7cb9cd3f04952e4c320cb2bf5525f7b1514f266
+running_input_blob: 68483aeb964d2dfcb196dc9c6d098740074c80d8
