@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: GOV69R lock acquired and scoped backup created. Resume at active-scope repair: rename MODULE_CONTRACTS to ARCHITECTURE, add functional module topology and candidate workflow guard, extend existing dependency manifest with consumer scopes, then implement/test manifest-derived completeness audit. No main commit or push yet.
+executor_status: ACTIVE
 task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1a6512ece05df42f7403a2b7f2e537617b0a2751
