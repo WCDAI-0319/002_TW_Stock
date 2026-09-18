@@ -1,0 +1,44 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Exit",
+  "version": "V1",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {
+      "frozen_exit_identity": "M50_TERMINAL_40BD",
+      "semantics": "Job1 retained policy is preserved exactly; the 40-business-day terminal is the frozen Exit identity and no selector, threshold, or exit clause is changed.",
+      "provenance": ["MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml"]
+    },
+    "Rapid20": {
+      "frozen_exit_identity": "D46-MAX-T40-20BD",
+      "semantics": "D46 Max preserves its 40% profit threshold and 20-business-day maximum hold exactly; no candidate is recreated or promoted.",
+      "provenance": ["MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md"]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+    "identity": "JOB1_RESEARCH_FREEZE__JOB80_CONTRACT",
+    "status": "RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED",
+    "representation_migration_only": true
+  },
+  "candidates": [],
+  "reference_dependencies": {
+    "Monster50": ["M50_HOLD_EXIT_STATE"],
+    "Rapid20": ["R20_D46_EXIT"]
+  },
+  "validation": {
+    "transaction_id": "GOV71R-EXIT-V1-MIGRATION-RECONCILIATION-20260918",
+    "reference_completeness": "PASS",
+    "status": "PASS",
+    "kind": "MIGRATION_RECONCILIATION_NOT_PROMOTION",
+    "reverse_equivalence": {
+      "monster50": "M50_TERMINAL_40BD == Exit/V1 Monster50 identity",
+      "rapid20": "D46-MAX-T40-20BD == threshold 40% plus max_hold_bd 20",
+      "lanes": "exactly Monster50 and Rapid20",
+      "candidates": "none before and after",
+      "trust_release": "RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED",
+      "holdout": "2026 strategy outcomes remain sealed",
+      "dependencies": "manifest-derived exact Exit lane sets"
+    }
+  }
+}

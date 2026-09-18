@@ -11,6 +11,14 @@ Status: `MODULE_VERSION_MIGRATION_GATE_ACTIVE__NO_RELEASED_RUN_TWO_PORTFOLIO_MOD
 
 The current repository has not been bulk-migrated. `MIGRATION_GATE_ACTIVE` is deliberate and fail-closed: ordinary model research, user-approved Candidate formation, and Freeze promotion cannot proceed until an authorized one-module pilot replaces this gate with a validated composition row. Governance-only mapping work is allowed.
 
+Validated migrated rows may coexist with this global gate. They are authoritative
+only for their named functional Module; every unlisted Module remains governed
+by its explicit legacy migration input/pin. A staged row never implies CUTOVER.
+
+| Module | Latest Version |
+| --- | --- |
+| Exit | `MODEL/modules/Exit/V1/MODULE_VERSION.json` |
+
 <!-- LEGACY_REFERENCE_AUDIT_OWNERS
 - `MODEL/JOB1_RESEARCH_FREEZE.yaml`
 - `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`

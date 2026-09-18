@@ -56,11 +56,10 @@ def audit(repo: Path, mode: str) -> list[str]:
             return ['ARCHITECTURE_VERSION_MISMATCH']
         if mode == "cutover":
             return ["MIGRATION_GATE_ACTIVE:MODULE_VERSION_CUTOVER_REQUIRED"]
-        return []
-    if state != "CUTOVER":
+    elif state != "CUTOVER":
         return [f"UNKNOWN_COMPOSITION_STATE:{state}"]
     rows = VERSION_ROW.findall(text)
-    if not rows:
+    if state == "CUTOVER" and not rows:
         return ["EMPTY_LATEST_COMPOSITION"]
     issues: list[str] = []
     seen: set[str] = set()
@@ -108,6 +107,9 @@ def audit(repo: Path, mode: str) -> list[str]:
             issues.append(f"MISSING_VALIDATION_TRANSACTION:{module}")
         elif validation["reference_completeness"] != "PASS" or validation["status"] != "PASS":
             issues.append(f"FAILED_VALIDATION_TRANSACTION:{module}")
+    if state == "CUTOVER" and seen != set(required_lanes):
+        for module in sorted(set(required_lanes) - seen):
+            issues.append(f"MISSING_CUTOVER_MODULE:{module}")
     if not latest_arch or latest_arch.group(1) != architecture_match.group(1):
         issues.append('ARCHITECTURE_VERSION_MISMATCH')
     return issues

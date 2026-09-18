@@ -22,6 +22,14 @@ class ModelVersionAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('MIGRATION_GATE_ACTIVE', result.stdout)
 
+    def test_staged_exit_snapshot_is_complete_and_not_a_candidate(self):
+        snapshot = json.loads((ROOT / 'MODEL/modules/Exit/V1/MODULE_VERSION.json').read_text(encoding='utf-8'))
+        self.assertEqual('Exit', snapshot['module'])
+        self.assertEqual({'Monster50', 'Rapid20'}, set(snapshot['lanes']))
+        self.assertEqual([], snapshot['candidates'])
+        self.assertEqual({'M50_HOLD_EXIT_STATE'}, set(snapshot['reference_dependencies']['Monster50']))
+        self.assertEqual({'R20_D46_EXIT'}, set(snapshot['reference_dependencies']['Rapid20']))
+
     def test_cutover_mode_rejects_migration_gate(self):
         result = self.run_audit(ROOT, 'cutover')
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
