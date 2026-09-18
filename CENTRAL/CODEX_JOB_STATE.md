@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: GOV69R in progress: backup complete; MODULE_CONTRACTS renamed to ARCHITECTURE with functional module topology/legacy demotion; active Job2/TW-G/dependency references begun. Resume by completing manifest consumer_scopes, manifest-derived set-equality audit/tests, active-reference sweep, maps/results, verification, commit/push.
+executor_status: ACTIVE
 task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1a6512ece05df42f7403a2b7f2e537617b0a2751
