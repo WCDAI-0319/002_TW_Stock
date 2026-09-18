@@ -1,0 +1,23 @@
+{
+  "task_id": "JOB2A-TWG-FORMAL-PIT-G-GATE-CLOSURE-20260919",
+  "base_main_sha": "c7d12f2fc47f53396049568e2026b7ae974058a6",
+  "gate_result": "JOB2_G_GATE_BLOCKED",
+  "reason": "CANONICAL_FORMAL_RELEASE_GATE_ABSENT",
+  "formal_sensor_count": 69,
+  "historical_status_counts": {"HISTORICAL_FAIL": 69},
+  "forward_status_counts": {"FORWARD_PIT_CAPABLE_PENDING_EVIDENCE": 69},
+  "integrity_status_counts": {"COMPLETE": 34, "PARTIAL": 1, "PENDING": 34},
+  "formal_contributing_sensor_count": 0,
+  "formal_ledger_built": false,
+  "2017_formally_usable": false,
+  "p5_formal_operational_coverage": 0.0,
+  "p7_formal_operational_coverage": 0.0,
+  "blocked_before_phase_2": true,
+  "prohibited_inputs": {"alpha_or_future_inputs": [], "uses_2026_strategy_outcomes": false},
+  "evidence": [
+    "DATA/JOB2A_TWG_FORMAL_G_GATE_CRITERIA_20260919.md",
+    "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+    "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv",
+    "DATA/derived/job2_entry/job83r_twg_gate_20260916/twg_gate_reconciliation.json"
+  ]
+}

@@ -319,7 +319,12 @@ Therefore the present Job2 entry gate is `JOB2_G_GATE_BLOCKED`. Historical Job37
 
 ## Lifecycle Record
 
-This file is the canonical frozen/current Version owner for the TW-G state engine. The current state is `TW_G_FROZEN_FOR_JOB1_RESEARCH__JOB2_G_GATE_BLOCKED`; it does not establish a formal Job2 model version.
+This file is the canonical frozen-engine and source-materialization detail
+authority for TW-G. `MODEL/LATEST_MODEL.md` composes the current G / Market
+Safety Module Version; this contract is a frozen-engine pin/detail source and
+does not own current Version selection or establish a formal Job2 model version.
+The current frozen-engine state remains
+`TW_G_FROZEN_FOR_JOB1_RESEARCH__JOB2_G_GATE_BLOCKED`.
 
 Individual sensor-source proposals are not competing TW-G model versions. They are exactly `CERTIFIED`, `PROVISIONAL_RESEARCH_ONLY`, or `REJECTED` under `TW_G3_SOURCE_ACCEPTANCE_POLICY.md`, with integrity/disposition evidence in `TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`. A source proposal becomes usable only through that policy's source/PIT gates and deterministic replay; it cannot become an implicit model candidate or change this frozen engine. Therefore TW-G has no active managed model candidate.
 
