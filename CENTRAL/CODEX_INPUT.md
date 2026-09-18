@@ -1,81 +1,64 @@
 status: READY
-task_id: JOB2A3-TWG-TRUST-POLICY-RELAXATION-RECONCILIATION-20260919
+task_id: GOV74R-TERMINAL-WORKFLOW-RELIABILITY-FIX-20260919
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: c59cea840e61275a9c3a3ed5d0b79c8882065491
-dispatch_parent_commit: 8e2437e8f60b6c8068911188adac3bec7b5d0567
+dispatch_parent_commit: 242d98bc2c7f48d89cd3a9c5d9e82b982d3d36f8
 mainline_job: JOB2
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB2A3
+terminal_status_sync_token: GOV74R
 
-required_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-use_skills: SKILLS/research/SKILL.md, SKILLS/data/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Reconcile the current project-wide forward-PIT/historical-reconstruction trust policy with the user's approved intent, then recompute TW-G formal historical usability. Do not start A/B/C gate freeze until this trust-layer reconciliation is complete.
+Fix the two terminal workflow defects exposed by JOB2A2 before JOB2A3 starts. Governance/tooling only; do not change model/data/research truth.
 
-current_user_authority:
-The user states the intended relaxation was: if a source chain can be shown capable of deterministic prospective daily reconstruction from 2026 onward with correct semantics and decision-time handling, 2017-2025 historical reconstruction does not need the same highest-grade prospective capture standard. The user also recalls this condition had already been substantially closed before JOB68R. Treat this current explicit instruction as authority to audit and repair any later governance/spec tightening that exceeded that intent.
+confirmed_defects:
+1. Terminal evidence can reach main/remote CI before the exact task-id/status evidence contract is validated, causing a green exact-SHA workflow to become unusable when terminal evidence validation later fails.
+2. tools/remote_governance_verification.py accepts only GITHUB_TOKEN/GH_TOKEN, causing REMOTE_AUTH_UNAVAILABLE even when Git can already authenticate to the private repository through the configured credential helper.
 
-key_question:
-Did JOB68R/JOB69R/JOB70R/JOB71R/JOB72R introduce an unauthorized stronger rule that requires repeated multi-cycle immutable prospective captures before ANY source can become forward-certifiable/historical-relaxation-eligible, thereby collapsing previously acceptable G evidence to 0/69?
-
-required_work:
-1. Incremental provenance trace only: inspect the exact pre-JOB68 G source/PIT closure, user-decision records, JOB68R-72R, current trust policy, source registry, dependency manifest, JOB83R/JOB2A/JOB2A2.
-2. Distinguish:
-   - proof that a free source route is semantically exact, automatable, reproducible, timestamp/available-at safe, and prospectively rebuildable;
-   - optional strengthening evidence from repeated future captures;
-   - source-specific cases where repeated captures are genuinely required because of revision/overwrite/high-semantic-risk behavior.
-3. Determine whether the blanket repeated-capture prerequisite is authorized or governance drift.
-4. If drift is confirmed, repair the canonical trust policy narrowly:
-   - forward certification may be established by sufficient evidence of deterministic prospective reconstruction capability;
-   - repeated multi-cycle capture is NOT a blanket prerequisite;
-   - retain fail-closed source-specific repeated-capture requirements only where technically necessary;
-   - historical reconstruction remains lower-grade than native prospective PIT and must preserve conservative available-at, provenance, semantic continuity, revision treatment, and explicit gaps.
-5. Re-evaluate all 69 TW-G sensors using existing evidence only. No new source acquisition.
-6. Produce corrected counts by:
-   - research integrity COMPLETE/PARTIAL/PENDING;
-   - forward certifiable / pending / blocked;
-   - historical verified reconstruction / historical fail;
-   - formal contributing eligibility by pool.
-7. Recompute 2017-2025 formal-eligible pool/year coverage under the corrected trust policy.
-8. Reassess JOB2A2 A/B/C implications using corrected trust truth. Do not select/canonize A/B/C.
-9. Update only current canonical policy/manifests/status needed to reflect the reconciled truth; preserve historical result files as provenance rather than rewriting them.
+required_changes:
+1. Establish one fail-closed pre-push terminal-evidence validation path. Before the final main push intended for terminal CI, validate that the selected committed/intended evidence contains the exact full task_id and required terminal status, and validate terminal CURRENT_STATUS token requirements where applicable.
+2. Make the terminal flow ordering explicit and enforced:
+   local terminal evidence/current-status validation -> final evidence commit/push -> exact-SHA governance.yml verification -> control-plane ACK.
+   Do not allow remote-green verification to be treated as terminal evidence if a later local evidence check can still fail.
+3. Update remote_governance_verification.py authentication discovery:
+   - prefer GITHUB_TOKEN/GH_TOKEN;
+   - otherwise use the configured Git credential helper for https://github.com when available;
+   - never print/store/commit credential material;
+   - fail closed if no credential can be resolved.
+4. Keep exact-SHA rule unchanged: no main mutation after the successful remote-green check used for ACK.
+5. Add/adjust focused tests reproducing both JOB2A2 failures and proving the corrected ordering/auth fallback.
+6. Update only the minimal workflow authority/tooling/docs needed so future executors follow the corrected path.
+7. Do not start or modify JOB2A3 trust reconciliation in this job.
 
 guardrails:
-- 2026 strategy outcomes remain sealed.
-- No alpha/PnL/future labels/performance-driven trust decisions.
-- No G formula/weights/thresholds/caps/state taxonomy changes.
-- No source acquisition.
-- No Job2 Blocks B-G.
-- Do not promote a sensor merely because a URL exists; semantic identity, automation/replay feasibility, timing, provenance, and revision handling still matter.
-- Do not require repeated prospective observations as a blanket rule unless exact authority or source-specific technical necessity supports it.
+- No model/data/trust/source/research changes.
+- No 2026 outcomes.
 - No agents/subagents/workers.
-- main remains canonical truth; gpt-dispatch remains control plane only.
-
-outputs:
-Create RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md
-Create DATA/derived/job2_g_gate/job2a3_trust_reconciliation_20260919/sensor_reconciled_status.csv
-Create DATA/derived/job2_g_gate/job2a3_trust_reconciliation_20260919/pool_year_formal_coverage.csv
-If JOB2A2 candidate implications materially change, create a concise superseding delta section/report; do not rewrite JOB2A2 historical evidence.
+- No weakening of exact-SHA governance SUCCESS requirement.
+- No credential values in logs, results, commits, tests, or terminal notes.
+- Preserve main = canonical truth and gpt-dispatch = control plane.
 
 verification:
-- exact provenance/authority trace for the relaxation rule;
-- deterministic 69-sensor reconciliation;
-- no 2026 outcomes;
-- no alpha/PnL/future-derived inputs;
+- focused terminal lifecycle tests;
+- credential-resolution tests with mocked helper output and no secret leakage;
+- existing executor lifecycle tests;
 - repository ownership audit;
 - rule audit;
-- model version/cutover audit proving no model version change;
 - git diff --check;
 - workspace hygiene;
 - exact final main SHA governance.yml SUCCESS before terminal ACK.
 
+output:
+RESULTS/GOV74R_TERMINAL_WORKFLOW_RELIABILITY_FIX_20260919.md
+
 completion:
-JOB2A3_TRUST_POLICY_RECONCILED_AWAITING_USER_G_GATE_DECISION
-JOB2A3_TRUST_POLICY_RECONCILIATION_BLOCKED
-JOB2A3_TRUST_POLICY_RECONCILIATION_FAILED
+GOV74R_TERMINAL_WORKFLOW_RELIABILITY_FIX_COMPLETE
+GOV74R_TERMINAL_WORKFLOW_RELIABILITY_FIX_BLOCKED
+GOV74R_TERMINAL_WORKFLOW_RELIABILITY_FIX_FAILED
 
 interruption_rule:
-Continue through provenance audit, policy reconciliation if warranted, recomputation, verification, commit/push, and terminal ACK. Do not stop for checkpoint/context conservation. Only genuine external dependency, unavoidable session ending, recoverable blocker, or final exact-SHA CI may interrupt.
+Continue through diagnosis, tests, fix, verification, commit/push, exact-SHA remote CI and terminal ACK. Do not stop for checkpoint/context conservation. Only genuine external dependency, unavoidable session ending, recoverable blocker, or final exact-SHA CI may interrupt.
