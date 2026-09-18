@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV68R-MODULE-VERSION-VALIDATION-GOVERNANCE-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 83e2201e6fa328036ee58984a6b13b8cf8c0940b
@@ -9,3 +9,6 @@ dispatch_parent_commit: 0f5f35b4826418b70f76d5b059fc0039180f23c7
 mainline_job: JOB2
 uses_2026_outcomes: false
 supersedes_unexecuted_dispatch: GOV67R-DATA-PROMOTION-AND-CANDIDATE-LIFECYCLE-GOVERNANCE-20260917
+executor_status: ACTIVE
+running_main_base: a6ee5a91c13919ec2c3d05d8644e80d6bbadc76c
+running_input_blob: 83e2201e6fa328036ee58984a6b13b8cf8c0940b
