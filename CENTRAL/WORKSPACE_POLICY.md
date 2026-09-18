@@ -49,7 +49,7 @@ Repository-architecture rule audits must inventory these folders and classify ev
 
 ## Model Validation And Remote CI Gate
 
-`SKILLS/validation/SKILL.md` owns candidate/freeze procedure. Existing MODEL version owners carry Reference Data Index sections; DATA catalog, source manifest, and trust policy remain the sole data/provenance/PIT authorities. `tools/model_reference_audit.py` is required in governance CI for candidate profile and before any future freeze profile; malformed paths, missing indexes, or unknown indexed references fail closed.
+`SKILLS/validation/SKILL.md` owns the Candidate/Freeze promotion transaction. Candidate/Freeze promotion cannot bypass Validation; direct MODEL/LATEST writes that skip declared/effective dependency completeness checks are prohibited. `tools/model_version_audit.py` and `tools/model_reference_audit.py` are required governance CI guards. During an explicit migration gate, CI verifies that the gate is present; ordinary model research/promotion remains fail-closed until a validated module Version cutover.
 
 - Terminal `COMPLETE` requires the exact pushed `main` HEAD to have a completed successful GitHub Actions run for `.github/workflows/governance.yml`. Authentication, query, missing run, pending run, cancelled run, failed run, wrong branch, or wrong commit all fail closed. No main change is permitted between this remote-green check and the control-plane ACK.
 

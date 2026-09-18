@@ -8,9 +8,13 @@ Every material Run One rule, module, or data artifact should be classified as `M
 
 Run One artifacts are evidence, not authority. Explicit validated contracts, user-approved invariants, and proven data-sanity rules are inherited by default unless superseded by later user decision, invalidated by source/PIT audit, or explicitly reopened.
 
-## Model Version Lifecycle And Canonical Owners
+## Module Version Lifecycle And Migration Gate
 
-This section makes the existing representation explicit; it does not create a registry or a third promotion tier. `CANDIDATE` and `FROZEN/current` are the only lifecycle levels. `RETAINED`, `REJECTED`, `SUPERSEDED`, `DIAGNOSTIC_ONLY`, and `HISTORICAL_ONLY` are disposition/history labels, never promotion levels.
+Module is the version-management unit. A Module Version is a complete canonical research-state snapshot for one module: it includes every applicable lane/submodel state, Freeze, still-valid managed Candidates, reference dependencies, and a completed Validation transaction. Unchanged lanes are copied forward into the next snapshot; a reader must never need a long inheritance chain to reconstruct current module truth.
+
+`CANDIDATE` and `FROZEN/current` are the only lifecycle levels. `RETAINED`, `REJECTED`, `SUPERSEDED`, `DIAGNOSTIC_ONLY`, and `HISTORICAL_ONLY` are disposition/history labels, never promotion levels. Candidate formation may create a Module Version before it wins or freezes.
+
+`MODEL/LATEST_MODEL.md` is the composition pointer from Module to exact latest Version. Job/phase freeze records may pin Version identities but must not copy module parameters/rules or substitute for module Version truth. Current legacy files remain governed by the explicit migration gate in `LATEST_MODEL`; they are compatible history/pins, not compliant target Versions.
 
 | Managed scope | Canonical Version owner | Current/frozen truth | Candidate truth and disposition |
 | --- | --- | --- | --- |
@@ -22,11 +26,15 @@ This section makes the existing representation explicit; it does not create a re
 
 `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` and `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml` are recovered operational detail/history. Their pre-freeze maturity or candidate wording is superseded wherever `JOB1_RESEARCH_FREEZE.yaml` says so and must not be read as active lifecycle truth.
 
-### Candidate, disposition, and freeze rules
+### Candidate reminder, disposition, and freeze rules
 
-A research output is a managed candidate only when its canonical owner records exactly one candidate identity with reproducible contract/parameters, evidence identity, Reference Data Index, source/PIT state, blockers, and an explicit disposition. A bounded protocol, source probe, diagnostic rebuild, legacy clause, or evidence family without that complete owner record is retained/rejected/historical evidence, not an implicit candidate.
+A research executor must surface a candidate-formation reminder to the user whenever an alternative has a clear purpose or concrete benefit in a meaningful dimension, before the research state is discarded or the phase closes. The user alone decides whether it becomes a managed Candidate. “Not final,” “not the winner,” or “research ongoing” never suppresses the reminder. A declined alternative remains job/result evidence only.
 
-A candidate becomes frozen/current only through an explicit canonical-owner freeze record that identifies the final contract and validation/reconciliation evidence, preserves its data-reference requirements, and synchronizes `MODEL/LATEST_MODEL.md` and `CENTRAL/CURRENT_STATUS.md`. A pointer summarizes truth; it never creates, promotes, or overrides a Version owner. Any conflict between a pointer and an owner fails closed to the owner and requires reconciliation before use.
+A user-approved Candidate is recorded only in the next complete Module Version snapshot, with one identity, purpose/benefit, reproducible definition/parameters, evidence, complete effective canonical dependency identities, source/PIT state, blockers, and disposition. A bounded protocol, source probe, diagnostic rebuild, legacy clause, or evidence family without that complete owner record is retained/rejected/historical evidence, not an implicit candidate.
+
+A Candidate becomes Freeze only through a new complete Module Version snapshot that identifies the final contract, validation/reconciliation evidence, complete effective dependency identities, and prior lineage/disposition. `LATEST_MODEL` is updated in the same transaction. A pointer summarizes truth; it never creates, promotes, or overrides a Version owner. Any conflict fails closed and requires reconciliation before use.
+
+Every managed Candidate and Freeze declares its complete effective Reference Data dependency set using identities from `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`. MODEL does not duplicate provider URLs, hashes, provenance, or mutable trust facts: DATA remains authoritative for those facts.
 
 ## G / Market Safety
 

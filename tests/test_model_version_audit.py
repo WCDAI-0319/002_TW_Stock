@@ -1,0 +1,55 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / 'tools' / 'model_version_audit.py'
+
+
+class ModelVersionAuditTests(unittest.TestCase):
+    def run_audit(self, repo, mode):
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), '--repo', str(repo), '--mode', mode],
+            text=True, capture_output=True, check=False,
+        )
+
+    def test_current_legacy_state_is_explicitly_guarded(self):
+        result = self.run_audit(ROOT, 'governance')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('MIGRATION_GATE_ACTIVE', result.stdout)
+
+    def test_cutover_mode_rejects_migration_gate(self):
+        result = self.run_audit(ROOT, 'cutover')
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn('MIGRATION_GATE_ACTIVE', result.stdout)
+
+    def test_missing_composition_is_not_treated_as_cutover(self):
+        with tempfile.TemporaryDirectory() as root:
+            repo = Path(root)
+            (repo / 'MODEL').mkdir()
+            (repo / 'MODEL' / 'LATEST_MODEL.md').write_text('# Latest Model\n', encoding='utf-8')
+            result = self.run_audit(repo, 'governance')
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn('MISSING_COMPOSITION_STATE', result.stdout)
+
+    def test_dangling_latest_version_fails_cutover(self):
+        with tempfile.TemporaryDirectory() as root:
+            repo = Path(root)
+            (repo / 'MODEL').mkdir()
+            (repo / 'MODEL' / 'LATEST_MODEL.md').write_text(
+                '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n'
+                '| Module | Latest Version |\n| --- | --- |\n'
+                '| Monster50 | `MODEL/modules/Monster50/V1/MODULE_VERSION.json` |\n',
+                encoding='utf-8',
+            )
+            result = self.run_audit(repo, 'cutover')
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn('DANGLING_VERSION', result.stdout)
+
+
+if __name__ == '__main__':
+    unittest.main()

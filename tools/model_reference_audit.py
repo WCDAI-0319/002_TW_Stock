@@ -6,12 +6,7 @@ from __future__ import annotations
 import argparse, re, sys
 from pathlib import Path
 
-OWNERS = [
-    "MODEL/JOB1_RESEARCH_FREEZE.yaml",
-    "MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md",
-    "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md",
-    "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",
-]
+LEGACY_OWNERS = re.compile(r"<!--\s*LEGACY_REFERENCE_AUDIT_OWNERS\s*(.*?)-->", re.DOTALL)
 
 ENTRY = re.compile(
     r"^\s*(?:#\s*)?-\s+id:\s*`([^`]+)`\s+path:\s*`(DATA/[^`]+)`"
@@ -30,14 +25,28 @@ def resolves(authority: str, identifier: str, path: str) -> bool:
         current = current.parent
     return False
 
+def owner_paths(repo: Path) -> tuple[list[str], list[str]]:
+    """Use LATEST composition input; never hard-code future module discovery."""
+    latest = (repo / 'MODEL/LATEST_MODEL.md').read_text(encoding='utf-8')
+    legacy = LEGACY_OWNERS.search(latest)
+    if legacy:
+        paths = re.findall(r'`(MODEL/[^`]+)`', legacy.group(1))
+        return paths, [] if paths else ['EMPTY_LEGACY_AUDIT_OWNERS']
+    rows = re.findall(r'^\|\s*[^|]+\s*\|\s*`(MODEL/modules/[^`]+/MODULE_VERSION\.json)`\s*\|', latest, re.MULTILINE)
+    if not rows:
+        return [], ['MISSING_LATEST_REFERENCE_COMPOSITION']
+    return rows, []
+
 def audit(repo: Path, profile: str) -> list[str]:
     issues=[]
     catalog=(repo/'DATA/DATA_CATALOG.md').read_text(encoding='utf-8')
     sources=(repo/'DATA/SOURCE_MANIFEST.md').read_text(encoding='utf-8')
     trust=(repo/'DATA/PROJECT_DATA_TRUST_POLICY.md').read_text(encoding='utf-8')
+    owners, discovery_issues = owner_paths(repo)
+    issues.extend(discovery_issues)
     if 'Status: `ACTIVE`' not in trust:
         issues.append('UNAVAILABLE_TRUST_AUTHORITY')
-    for rel in OWNERS:
+    for rel in owners:
         text=(repo/rel).read_text(encoding='utf-8')
         marker='Reference Data Index'
         if marker not in text:

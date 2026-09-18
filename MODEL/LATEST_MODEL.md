@@ -1,13 +1,28 @@
 # Latest Model
 
-Status: `JOB1_RESEARCH_COMPLETE_FROZEN__NO_RELEASED_RUN_TWO_PORTFOLIO_MODEL`
+Status: `MODULE_VERSION_MIGRATION_GATE_ACTIVE__NO_RELEASED_RUN_TWO_PORTFOLIO_MODEL`
 
-The canonical Job1 research freeze is `MODEL/JOB1_RESEARCH_FREEZE.yaml`. Monster50 and Rapid20 selectors, tiers, retained exits, labels, and independent-trade accounting are frozen for research exactly as JOB80; the package remains `RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED` and is not a production/release promotion.
+## Module Version Composition
 
-Job2 is the active mainline. Its entry/ownership contract is `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml`; causal cross-lane stacking belongs to Job2 and does not alter the frozen Job1 base. The current Market Safety/TW-G entry gate is `JOB2_G_GATE_BLOCKED`, so no Job2 allocation, sizing, portfolio/NAV, or compounded Run Two model is frozen yet.
+<!-- MODULE_VERSION_COMPOSITION: MIGRATION_GATE_ACTIVE -->
 
-Current cross-module contracts remain owned by `MODEL/MODULE_CONTRACTS.md`; mutable gate/status truth remains owned by `CENTRAL/CURRENT_STATUS.md`.
+`LATEST_MODEL` is the composition pointer for complete Module Version snapshots. A post-cutover row has exactly `Module | Latest Version`, where `Latest Version` is a module-local `MODEL/modules/<Module>/<Version>/MODULE_VERSION.json` snapshot. A snapshot contains complete lanes, Freeze, managed Candidates, canonical dependency identities, and the completed Validation transaction; it is the only future source of version truth.
 
-Each managed model owner carries its own Reference Data Index. DATA catalog, source manifest, and project trust policy remain the sole owners of data status, provenance, and PIT taxonomy; the indexes do not promote this research package to release.
+The current repository has not been bulk-migrated. `MIGRATION_GATE_ACTIVE` is deliberate and fail-closed: ordinary model research, user-approved Candidate formation, and Freeze promotion cannot proceed until an authorized one-module pilot replaces this gate with a validated composition row. Governance-only mapping work is allowed.
 
-This is a pointer only. `MODEL/MODULE_CONTRACTS.md` defines the lifecycle/owner map; on any disagreement, the named canonical Version owner wins and the pointer must be reconciled before use.
+<!-- LEGACY_REFERENCE_AUDIT_OWNERS
+- `MODEL/JOB1_RESEARCH_FREEZE.yaml`
+- `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md`
+- `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md`
+- `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md`
+-->
+
+The legacy list above is solely a temporary reference-audit input during the migration gate; it is not a Version registry or a claim that those paths satisfy the target architecture. After cutover, `tools/model_version_audit.py` derives active modules only from this composition.
+
+## Legacy Compatibility Summary
+
+The canonical Job1 research freeze remains `MODEL/JOB1_RESEARCH_FREEZE.yaml`. Monster50 and Rapid20 selectors, tiers, retained exits, labels, and independent-trade accounting remain frozen for research exactly as JOB80; the package remains `RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED` and is not a production/release promotion.
+
+Job2 remains the active mainline, but `JOB2_G_GATE_BLOCKED` still prohibits allocation, sizing, portfolio/NAV, and compounding. `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml` remains a job/phase pin and evidence boundary; it is not a Module Version.
+
+`CENTRAL/CURRENT_STATUS.md` owns mutable job/gate status. DATA catalog, source manifest, and trust policy own mutable data facts. Any legacy pointer conflict fails closed to the named legacy owner until that module is migrated; it never authorizes a promotion.
