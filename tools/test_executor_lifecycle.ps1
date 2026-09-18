@@ -56,7 +56,7 @@ try {
     git -C $work add evidence.md
     git -C $work commit -m 'fixture terminal evidence' | Out-Null
     git -C $work push origin main | Out-Null
-    & $ackTool -TaskId $taskId -Status COMPLETE -InputBlob $blob -RepoPath $work
+    & $ackTool -TaskId $taskId -Status COMPLETE -InputBlob $blob -RepoPath $work -TestMode
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
     Require ($state -match 'status: COMPLETE') 'Terminal ACK did not complete the dispatch state.'
     Require ($state -notmatch 'executor_note:') 'Terminal ACK did not clear the yield note.'

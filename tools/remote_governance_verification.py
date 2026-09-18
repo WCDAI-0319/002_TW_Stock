@@ -13,6 +13,34 @@ import urllib.request
 from typing import Any
 
 
+def resolve_auth_token(
+    environment: dict[str, str] | None = None,
+    credential_runner: Any | None = None,
+) -> str:
+    """Resolve GitHub API authentication without exposing credential material."""
+    source = os.environ if environment is None else environment
+    token = source.get("GITHUB_TOKEN") or source.get("GH_TOKEN")
+    if token:
+        return token
+
+    if credential_runner is None:
+        def credential_runner(request: str) -> str:
+            result = subprocess.run(
+                ["git", "credential", "fill"],
+                input=request,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            return result.stdout if result.returncode == 0 else ""
+
+    output = credential_runner("protocol=https\nhost=github.com\n\n")
+    for line in output.splitlines():
+        if line.startswith("password=") and line.removeprefix("password=").strip():
+            return line.removeprefix("password=").strip()
+    raise PermissionError("REMOTE_AUTH_UNAVAILABLE")
+
+
 def classify_runs(runs: list[dict[str, Any]], sha: str, branch: str) -> dict[str, Any]:
     """Return a deterministic terminal decision without contacting GitHub."""
     exact = [run for run in runs if run.get("head_sha") == sha and run.get("head_branch") == branch]
@@ -45,9 +73,7 @@ def remote_repo(repo: str) -> str:
 
 
 def fetch_runs(repository: str, workflow: str, sha: str) -> list[dict[str, Any]]:
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if not token:
-        raise PermissionError("REMOTE_AUTH_UNAVAILABLE")
+    token = resolve_auth_token()
     endpoint = "https://api.github.com/repos/{}/actions/workflows/{}/runs?head_sha={}&per_page=100".format(
         urllib.parse.quote(repository, safe="/"), urllib.parse.quote(workflow, safe=""), urllib.parse.quote(sha, safe="")
     )

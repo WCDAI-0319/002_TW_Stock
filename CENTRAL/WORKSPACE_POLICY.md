@@ -53,7 +53,7 @@ Repository-architecture rule audits must inventory these folders and classify ev
 
 During any model research, optimization, or comparison, if an alternative has a clear purpose **or** a concrete benefit in any meaningful dimension, the executor must remind the user before that state is discarded or the phase closes. The user alone decides Candidate promotion. “Not final,” “not winner,” and “research ongoing” never suppress this reminder. An approved Candidate invokes Validation; a declined alternative remains Job/Result evidence.
 
-- Terminal `COMPLETE` requires the exact pushed `main` HEAD to have a completed successful GitHub Actions run for `.github/workflows/governance.yml`. Authentication, query, missing run, pending run, cancelled run, failed run, wrong branch, or wrong commit all fail closed. No main change is permitted between this remote-green check and the control-plane ACK.
+- The sole terminal-main-push path is `tools/finalize_dispatch.ps1`: validate the selected evidence's exact full task id/status and any terminal `CURRENT_STATUS` token locally, commit/push that final evidence, verify the exact pushed `main` SHA has a completed successful `.github/workflows/governance.yml` run, then control-plane ACK. Authentication discovery for that verification prefers `GITHUB_TOKEN`/`GH_TOKEN`, then the configured Git credential helper for `https://github.com`; credential material is never logged, stored, or committed. Authentication, query, missing run, pending run, cancelled run, failed run, wrong branch, or wrong commit all fail closed. No main change is permitted between this remote-green check and the control-plane ACK.
 
 ## Bootstrap Gate
 
