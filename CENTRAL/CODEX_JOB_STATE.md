@@ -1,6 +1,4 @@
-status: RUNNING
-executor_status: INTERRUPTED
-executor_note: GOV69R final two control-plane acceptance repairs pushed. Exact candidate main SHA c4c99ca7d62624878e9985b154e35a6c2bb5bf7b requires independent GPT control-plane governance.yml verification before terminal ACK.
+status: COMPLETE
 task_id: GOV69R-MODULE-BOUNDARY-REFERENCE-COMPLETENESS-REPAIR-20260918
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1a6512ece05df42f7403a2b7f2e537617b0a2751
@@ -10,5 +8,3 @@ dispatch_base_commit: b9ad34141427820b17afd26fd715c2fca27794cb
 dispatch_parent_commit: 300820b7b9cee24ad46ac4c79470e4cfb9d04f7b
 mainline_job: JOB2
 uses_2026_outcomes: false
-running_main_base: b9ad34141427820b17afd26fd715c2fca27794cb
-running_input_blob: 1a6512ece05df42f7403a2b7f2e537617b0a2751
