@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: B1 stack-aware profit_sum completed and selected LIGHT_SWITCH_015 with COMPOSITION_027 unchanged. Block C Crash D5/D7 historical PIT evidence remains the only currently non-exhausted external dependency; durable blocker RESULTS/JOB2_BLOCK_C_CRASH_DEPENDENCY_GATE_20260919.md at main HEAD.
+executor_note: New actionable Block C route authorized. On Continue, read DATA/Download/JOB2_BLOCK_C_D5_D7_OFFICIAL_HISTORICAL_RECONSTRUCTION_PLAN_20260920.md on gpt-dispatch. TWSE MI_INDEX historical date reports are an official reconstruction candidate for 0050 OHLC + breadth; probe this route before treating Crash D5/D7 as externally exhausted. Preserve COMPOSITION_027 and LIGHT_SWITCH_015.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
