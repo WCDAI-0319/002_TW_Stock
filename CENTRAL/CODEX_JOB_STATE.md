@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: B1 Stage-2 candidate synchronization completed: LIGHT_SWITCH_015 is durable with COMPOSITION_027 unchanged. No other authorized in-envelope path bypasses Block C; Crash D5/D7 historical PIT evidence remains externally unavailable. Durable blocker RESULTS/JOB2_BLOCK_C_CRASH_DEPENDENCY_GATE_20260919.md at main HEAD.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
