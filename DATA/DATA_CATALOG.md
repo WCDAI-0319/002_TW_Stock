@@ -12,7 +12,7 @@ Generation: `GOV64R_FOUNDATION_V1`.
 
 Current Job1/Job2 source and reference requirements are declared by each existing model owner's Reference Data Index and resolved here with source and trust authorities; this does not promote research replay into PIT certification.
 
-Current TW-G truth is the JOB2A4 Block A reconciliation: 69 conceptual sensors, 34 `FORWARD_PIT_CERTIFIABLE` / `HISTORICAL_VERIFIED_RECONSTRUCTION`, 1 `PARTIAL`, and 34 `PENDING`. The user-selected Balanced Engine-Aligned predicate is now canonical, but its P5/P7 complete-year breadth condition fails on every 2017-2025 year; no formal ledger is released and `JOB2_G_GATE_BLOCKED` remains controlling.
+Current TW-G truth is the Job2 trust-doctrine reconciliation: 69 conceptual sensors, 36 `FORWARD_PIT_CERTIFIABLE` / `HISTORICAL_VERIFIED_RECONSTRUCTION`, 1 `PARTIAL`, and 32 `PENDING`. The authorized P5R.1/P7R.1 replacements have source/PIT eligibility only; their deterministic risk replay and the unchanged Candidate-B formal row/interval/year evaluation remain required before a formal G ledger or Block-B--G authorization.
 
 Current Job1 frozen-reference identifiers: `JOB80-RESEARCH-CONTRACT` at `DATA/derived/job1_final/job80r_final_research_contract_20260915/job1_research_contract.csv` and `JOB80-RETAINED-LEDGER` at `DATA/derived/job1_final/job80r_final_research_contract_20260915/retained_policy_trade_ledger.csv.gz`; both are `PIT_PROXY_RESEARCH_ONLY` frozen research evidence, never formal promotion inputs.
 

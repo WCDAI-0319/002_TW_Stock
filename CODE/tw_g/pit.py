@@ -64,6 +64,9 @@ def asof_decision_panel(
             direction="backward",
             allow_exact_matches=True,
         )
+        if "valid_to" in joined.columns:
+            valid_to = pd.to_datetime(joined["valid_to"], utc=True, errors="coerce")
+            joined.loc[valid_to.notna() & (joined["decision_at"] > valid_to), "value"] = pd.NA
         joined["sensor_id"] = sensor_id
         pieces.append(joined)
     if not pieces:
