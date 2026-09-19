@@ -11,6 +11,7 @@ import pandas as pd
 
 from CODE.tw_g.engine import (
     DailyStateInput,
+    GEngineControls,
     POOL_BUDGETS,
     SensorRisk,
     TWGStateEngine,
@@ -244,6 +245,7 @@ def materialize_foundation(
     source_hashes: Mapping[str, str],
     source_evidence_verified: bool,
     pool_budgets: Mapping[str, float] | None = None,
+    engine_controls: GEngineControls | None = None,
     write_artifacts: bool = True,
 ) -> dict[str, Path | pd.DataFrame]:
     reject_forbidden_input_columns(fred_l1.columns)
@@ -288,7 +290,8 @@ def materialize_foundation(
     }
 
     active_pool_budgets = validate_pool_budgets(pool_budgets or POOL_BUDGETS)
-    engine = TWGStateEngine(pool_budgets=active_pool_budgets)
+    active_engine_controls = engine_controls or GEngineControls()
+    engine = TWGStateEngine(pool_budgets=active_pool_budgets, controls=active_engine_controls)
     pool_risk_history: dict[str, list[float | None]] = {pool: [] for pool in active_pool_budgets}
     pool_delta5_history: dict[str, list[float | None]] = {pool: [] for pool in active_pool_budgets}
     pool_delta20_history: dict[str, list[float | None]] = {pool: [] for pool in active_pool_budgets}
@@ -347,7 +350,13 @@ def materialize_foundation(
                 delta5 is not None
                 and prior_equivalent is not None
                 and pool_v5_percentiles[pool_id] is not None
-                and p1_acceleration_on(delta5, prior_equivalent, float(pool_v5_percentiles[pool_id]))
+                and p1_acceleration_on(
+                    delta5,
+                    prior_equivalent,
+                    float(pool_v5_percentiles[pool_id]),
+                    velocity_threshold=active_engine_controls.p1_acceleration_velocity,
+                    deterioration_ratio=active_engine_controls.p1_acceleration_ratio,
+                )
             )
             history.append(current_risk)
 

@@ -28,6 +28,59 @@ def validate_pool_budgets(pool_budgets: Mapping[str, float]) -> dict[str, float]
 
 
 @dataclass(frozen=True)
+class GEngineControls:
+    """Existing G light-switch controls; defaults are the frozen engine values."""
+    yellow_stress_breadth: float = 0.5
+    yellow_velocity: float = 75.0
+    orange_stress_breadth: float = 1.5
+    orange_min_non_p7_pools: int = 2
+    orange_velocity: float = 90.0
+    orange_min_velocity_pools: int = 2
+    orange_extreme_percentile: float = 99.5
+    orange_secondary_percentile: float = 95.0
+    orange_secondary_count: int = 2
+    pressure_decay: float = 0.93
+    pressure_increment: float = 3.0
+    pressure_stress_floor: float = 1.0
+    pressure_red: float = 20.0
+    red_velocity: float = 95.0
+    fast_red_min_pools: int = 3
+    fast_red_min_accelerations: int = 2
+    extreme_red_velocity: float = 99.0
+    extreme_red_min_pools: int = 2
+    catastrophic_percentile: float = 99.5
+    catastrophic_sensor_count: int = 3
+    single_pool_percentile: float = 95.0
+    single_pool_sensor_count: int = 3
+    single_pool_velocity: float = 99.0
+    single_pool_confirmation_observations: int = 1
+    p1_acceleration_velocity: float = 90.0
+    p1_acceleration_ratio: float = 1.5
+    p1_p3_window_min: int = 1
+    p1_p3_window_max: int = 5
+    p1_p3_deterioration: float = 20.0
+    p1_p3_velocity: float = 90.0
+    p1_p3_strong_velocity: float = 95.0
+
+
+def validate_engine_controls(controls: GEngineControls) -> GEngineControls:
+    """Fail closed on impossible light-switch control configurations."""
+    if not 0.0 <= controls.pressure_decay <= 1.0:
+        raise ValueError("pressure decay must be within [0, 1]")
+    if controls.orange_min_non_p7_pools < 1 or controls.orange_min_velocity_pools < 1:
+        raise ValueError("orange pool counts must be positive")
+    if controls.fast_red_min_pools < 1 or controls.extreme_red_min_pools < 1:
+        raise ValueError("red pool counts must be positive")
+    if controls.fast_red_min_accelerations < 0 or controls.single_pool_confirmation_observations < 1:
+        raise ValueError("persistence and acceleration counts are invalid")
+    if controls.p1_p3_window_min < 1 or controls.p1_p3_window_max < controls.p1_p3_window_min:
+        raise ValueError("P1xP3 confirmation window is invalid")
+    if controls.p1_acceleration_ratio <= 0.0:
+        raise ValueError("P1 acceleration ratio must be positive")
+    return controls
+
+
+@dataclass(frozen=True)
 class SensorRisk:
     sensor_id: str
     risk: float | None
@@ -188,17 +241,28 @@ def stress_breadth(pools: Mapping[str, PoolSnapshot], pool_budgets: Mapping[str,
     return total
 
 
-def update_pressure(previous: float, *, stress_breadth: float, orange_active: bool) -> float:
-    increment = 3.0 * max(0.0, stress_breadth - 1.0) if orange_active else 0.0
-    return 0.93 * previous + increment
+def update_pressure(
+    previous: float,
+    *,
+    stress_breadth: float,
+    orange_active: bool,
+    decay: float = 0.93,
+    increment: float = 3.0,
+    stress_floor: float = 1.0,
+) -> float:
+    pressure_increment = increment * max(0.0, stress_breadth - stress_floor) if orange_active else 0.0
+    return decay * previous + pressure_increment
 
 
 def p1_acceleration_on(
     recent_5d_deterioration: float,
     preceding_20d_5d_equivalent: float,
     p1v5_percentile: float,
+    *,
+    velocity_threshold: float = 90.0,
+    deterioration_ratio: float = 1.5,
 ) -> bool:
-    return p1v5_percentile >= 90.0 and recent_5d_deterioration > 1.5 * preceding_20d_5d_equivalent
+    return p1v5_percentile >= velocity_threshold and recent_5d_deterioration > deterioration_ratio * preceding_20d_5d_equivalent
 
 
 def recovery_wave_2_on(recovery: RecoveryInput) -> bool:
@@ -265,11 +329,17 @@ def p1_recovery_confirmed(
 
 
 class TWGStateEngine:
-    def __init__(self, *, pool_budgets: Mapping[str, float] | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        pool_budgets: Mapping[str, float] | None = None,
+        controls: GEngineControls | None = None,
+    ) -> None:
         self.pool_budgets = validate_pool_budgets(pool_budgets or POOL_BUDGETS)
+        self.controls = validate_engine_controls(controls or GEngineControls())
         self.pressure = 0.0
         self._history: list[DailyStateInput] = []
-        self._pending_single_pool: set[str] = set()
+        self._pending_single_pool: dict[str, int] = {}
         self._active_single_pool: set[str] = set()
         self._step_index = 0
         self._p3_entry_events: list[tuple[int, float, str]] = []
@@ -278,42 +348,63 @@ class TWGStateEngine:
         breadth = stress_breadth(current.pools, self.pool_budgets)
         active_non_p7 = [pool_id for pool_id in self.pool_budgets if pool_id != "P7" and self._non_healthy(current, pool_id)]
         core_participates = any(pool_id in CORE_POOLS for pool_id in active_non_p7)
-        orange_a = breadth >= 1.5 and len(active_non_p7) >= 2 and core_participates
+        orange_a = (
+            breadth >= self.controls.orange_stress_breadth
+            and len(active_non_p7) >= self.controls.orange_min_non_p7_pools
+            and core_participates
+        )
 
-        velocities_90 = self._pools_at_velocity(current, 90.0)
-        orange_b = len(velocities_90) >= 2 and any(pool in CORE_POOLS for pool in velocities_90)
+        velocities_orange = self._pools_at_velocity(current, self.controls.orange_velocity)
+        orange_b = (
+            len(velocities_orange) >= self.controls.orange_min_velocity_pools
+            and any(pool in CORE_POOLS for pool in velocities_orange)
+        )
         orange_c = any(
-            any(value >= 99.5 for value in current.core_sensor_percentiles.get(pool, ()))
-            or sum(value >= 95.0 for value in current.core_sensor_percentiles.get(pool, ())) >= 2
+            any(value >= self.controls.orange_extreme_percentile for value in current.core_sensor_percentiles.get(pool, ()))
+            or sum(value >= self.controls.orange_secondary_percentile for value in current.core_sensor_percentiles.get(pool, ())) >= self.controls.orange_secondary_count
             for pool in CORE_POOLS
         )
         orange = orange_a or orange_b or orange_c
-        self.pressure = update_pressure(self.pressure, stress_breadth=breadth, orange_active=orange)
+        self.pressure = update_pressure(
+            self.pressure,
+            stress_breadth=breadth,
+            orange_active=orange,
+            decay=self.controls.pressure_decay,
+            increment=self.controls.pressure_increment,
+            stress_floor=self.controls.pressure_stress_floor,
+        )
 
         red_eligible_active = [pool for pool in active_non_p7 if self._coverage_red_eligible(current, pool)]
         pressure_red = (
             orange
-            and self.pressure >= 20.0
+            and self.pressure >= self.controls.pressure_red
             and len(red_eligible_active) >= 2
             and any(pool in CORE_POOLS for pool in red_eligible_active)
         )
-        velocities_95 = {
-            pool for pool in self._pools_at_velocity(current, 95.0) if self._coverage_red_eligible(current, pool)
+        velocities_red = {
+            pool for pool in self._pools_at_velocity(current, self.controls.red_velocity) if self._coverage_red_eligible(current, pool)
         }
-        velocities_99 = {
-            pool for pool in self._pools_at_velocity(current, 99.0) if self._coverage_red_eligible(current, pool)
+        velocities_extreme_red = {
+            pool for pool in self._pools_at_velocity(current, self.controls.extreme_red_velocity) if self._coverage_red_eligible(current, pool)
         }
-        acceleration_count = sum(bool(current.pool_acceleration_on.get(pool)) for pool in velocities_95)
-        fast_red_a = len(velocities_95) >= 3 and acceleration_count >= 2 and any(pool in CORE_POOLS for pool in velocities_95)
-        fast_red_b = len(velocities_99) >= 2 and any(pool in CORE_POOLS for pool in velocities_99)
+        acceleration_count = sum(bool(current.pool_acceleration_on.get(pool)) for pool in velocities_red)
+        fast_red_a = (
+            len(velocities_red) >= self.controls.fast_red_min_pools
+            and acceleration_count >= self.controls.fast_red_min_accelerations
+            and any(pool in CORE_POOLS for pool in velocities_red)
+        )
+        fast_red_b = (
+            len(velocities_extreme_red) >= self.controls.extreme_red_min_pools
+            and any(pool in CORE_POOLS for pool in velocities_extreme_red)
+        )
 
         catastrophic_red = any(
             self._coverage_red_eligible(current, pool)
-            and sum(value >= 99.5 for value in current.core_sensor_percentiles.get(pool, ())) >= 3
+            and sum(value >= self.controls.catastrophic_percentile for value in current.core_sensor_percentiles.get(pool, ())) >= self.controls.catastrophic_sensor_count
             and pool in current.market_dysfunction_pools
             for pool in SINGLE_POOL_COLLAPSE_POOLS
         )
-        raw_velocities_95 = self._pools_at_velocity(current, 95.0)
+        raw_velocities_red = self._pools_at_velocity(current, self.controls.red_velocity)
         effective_pools = current.effective_observation_pools
         if effective_pools is None:
             effective_pools = {
@@ -321,21 +412,24 @@ class TWGStateEngine:
             }
         persisted = set()
         carried_pending = set()
-        for pool in self._pending_single_pool:
-            still_extreme = sum(value >= 95.0 for value in current.core_sensor_percentiles.get(pool, ())) >= 3
-            cross_pool_transmission = any(other != pool for other in raw_velocities_95)
+        for pool, confirmations in self._pending_single_pool.items():
+            still_extreme = sum(value >= self.controls.single_pool_percentile for value in current.core_sensor_percentiles.get(pool, ())) >= self.controls.single_pool_sensor_count
+            cross_pool_transmission = any(other != pool for other in raw_velocities_red)
             if cross_pool_transmission or (
                 pool in effective_pools
                 and pool not in current.mean_reverted_pools
                 and still_extreme
             ):
-                persisted.add(pool)
+                if cross_pool_transmission or confirmations + 1 >= self.controls.single_pool_confirmation_observations:
+                    persisted.add(pool)
+                else:
+                    carried_pending.add(pool)
             elif pool not in effective_pools:
                 carried_pending.add(pool)
         active_single_pool = set(persisted)
         for pool in self._active_single_pool:
-            still_extreme = sum(value >= 95.0 for value in current.core_sensor_percentiles.get(pool, ())) >= 3
-            cross_pool_transmission = any(other != pool for other in raw_velocities_95)
+            still_extreme = sum(value >= self.controls.single_pool_percentile for value in current.core_sensor_percentiles.get(pool, ())) >= self.controls.single_pool_sensor_count
+            cross_pool_transmission = any(other != pool for other in raw_velocities_red)
             if cross_pool_transmission or pool not in effective_pools:
                 active_single_pool.add(pool)
             elif pool not in current.mean_reverted_pools and still_extreme:
@@ -346,11 +440,18 @@ class TWGStateEngine:
             for pool in SINGLE_POOL_COLLAPSE_POOLS
             if pool in effective_pools
             and self._coverage_red_eligible(current, pool)
-            and sum(value >= 95.0 for value in current.core_sensor_percentiles.get(pool, ())) >= 3
-            and (current.pool_velocity_percentiles.get(pool) or 0.0) >= 99.0
+            and sum(value >= self.controls.single_pool_percentile for value in current.core_sensor_percentiles.get(pool, ())) >= self.controls.single_pool_sensor_count
+            and (current.pool_velocity_percentiles.get(pool) or 0.0) >= self.controls.single_pool_velocity
             and bool(current.pool_acceleration_on.get(pool))
         }
-        next_pending = (carried_pending | new_pending) - active_single_pool
+        next_pending = {
+            pool: (
+                self._pending_single_pool[pool] + 1
+                if pool in carried_pending and pool in self._pending_single_pool and pool in effective_pools
+                else self._pending_single_pool.get(pool, 0)
+            )
+            for pool in (carried_pending | new_pending) - active_single_pool
+        }
         self._pending_single_pool = next_pending
         self._active_single_pool = active_single_pool
 
@@ -359,9 +460,9 @@ class TWGStateEngine:
         yellow = (
             not orange
             and (
-                breadth >= 0.5
+                breadth >= self.controls.yellow_stress_breadth
                 or any(current.pools.get(pool) and current.pools[pool].state == "Weak" for pool in CORE_POOLS)
-                or any((current.pool_velocity_percentiles.get(pool) or 0.0) >= 75.0 for pool in CORE_POOLS)
+                or any((current.pool_velocity_percentiles.get(pool) or 0.0) >= self.controls.yellow_velocity for pool in CORE_POOLS)
                 or (
                     current.pools.get("P7") is not None
                     and current.pools["P7"].state == "NG"
@@ -435,19 +536,27 @@ class TWGStateEngine:
         p1 = current.pools.get("P1")
         p3 = current.pools.get("P3")
         velocity = current.pool_velocity_percentiles.get("P1") or 0.0
-        strong = bool(p1 and p3 and p1.state == "NG" and p3.state == "NG" and velocity >= 95.0)
+        strong = bool(
+            p1 and p3 and p1.state == "NG" and p3.state == "NG"
+            and velocity >= self.controls.p1_p3_strong_velocity
+        )
         if p1 is None or p1.risk is None:
             return False, strong
         for event_index, event_p1_risk, event_p1_state in reversed(self._p3_entry_events):
             age = self._step_index - event_index
-            if not 1 <= age <= 5:
+            if not self.controls.p1_p3_window_min <= age <= self.controls.p1_p3_window_max:
                 continue
             downgraded = (event_p1_state, p1.state) in {
                 ("Healthy", "Weak"),
                 ("Healthy", "NG"),
                 ("Weak", "NG"),
             }
-            return p1.risk - event_p1_risk >= 20.0 or downgraded or velocity >= 90.0, strong
+            return (
+                p1.risk - event_p1_risk >= self.controls.p1_p3_deterioration
+                or downgraded
+                or velocity >= self.controls.p1_p3_velocity,
+                strong,
+            )
         return False, strong
 
     def _record_p3_entry(self, current: DailyStateInput) -> None:
@@ -462,5 +571,5 @@ class TWGStateEngine:
         if entered and current_p1 is not None and current_p1.risk is not None:
             self._p3_entry_events.append((self._step_index, current_p1.risk, current_p1.state))
         self._p3_entry_events = [
-            event for event in self._p3_entry_events if self._step_index - event[0] < 5
+            event for event in self._p3_entry_events if self._step_index - event[0] < self.controls.p1_p3_window_max
         ]

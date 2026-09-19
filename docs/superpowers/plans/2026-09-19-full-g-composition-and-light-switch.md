@@ -45,9 +45,9 @@
 - Create: `DATA/derived/job2_g_gate/job2_full_composition_20260919/`
 - Create: `RESULTS/JOB2_TWG_FULL_COMPOSITION_OPTIMIZATION_20260919.md`
 
-- [ ] Write failing tests for preserved unavailable-sensor coverage, nonzero pool weights, and deterministic candidate serialization.
-- [ ] Implement bounded candidate generation, full-period independent-trade evaluation, annual robustness checks, and the `G_COMPOSITION_STAGE_LOCK` artifact.
-- [ ] Run candidate replay, focused tests, source/PIT and module-reference checks.
+- [x] Write failing tests for preserved unavailable-sensor coverage, nonzero pool weights, and deterministic candidate serialization.
+- [x] Implement bounded candidate generation, full-period independent-trade evaluation, annual robustness checks, and the `G_COMPOSITION_STAGE_LOCK` artifact.
+- [x] Run 64-candidate replay and focused tests; selected-replay source/PIT and module-reference checks remain part of the subsequent formal validation.
 
 ### Task 3: Locked-composition light-switch sensitivity
 
