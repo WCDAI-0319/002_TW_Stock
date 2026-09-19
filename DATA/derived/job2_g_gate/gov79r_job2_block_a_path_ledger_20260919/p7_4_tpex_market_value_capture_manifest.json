@@ -1,0 +1,31 @@
+{
+  "task_id": "GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919",
+  "label": "SOURCE_PROVENANCE_ONLY_NON_FORMAL_NOT_PIT_CERTIFICATION_NOT_PERFORMANCE",
+  "source_id": "SRC_TWG_P7_4",
+  "route_scope": "TPEX_ALL_MARKET_VALUE_PANEL_ONLY",
+  "historical_route_probe": {
+    "raw_directory": "DATA/raw/forward_pit/SRC_TWG_P7_4_TPEX_MARKET_VALUE/20260919T090851_0000",
+    "trading_date": "2017-01-12",
+    "html_tr_count": 734,
+    "sha256": "227abf4044f10f03f0bbffc63bfadd5b9ca7f76196254713ddc50887fa3aa77b",
+    "decision_use": "NOT_PERMITTED_PENDING_SOURCE_CHAIN_CERTIFICATION",
+    "trust_state_changed": false,
+    "no_2026_strategy_outcomes_used": true
+  },
+  "current_route_probe": {
+    "raw_directory": "DATA/raw/forward_pit/SRC_TWG_P7_4_TPEX_MARKET_VALUE/20260919T090931394836_0000",
+    "trading_date": "2026-09-18",
+    "html_tr_count": 893,
+    "sha256": "87e2a80c6bc4de6aed322bc6e7275d6984afcb0ae7f401ea3df36a0a5d389fcc",
+    "decision_use": "NOT_PERMITTED_PENDING_SOURCE_CHAIN_CERTIFICATION",
+    "trust_state_changed": false,
+    "no_2026_strategy_outcomes_used": true
+  },
+  "remaining_requirements": [
+    "dated industry classification intervals and lifecycle contract",
+    "TWSE/TPEx eligible-universe and sector taxonomy reconciliation",
+    "missing and revision treatment",
+    "exchange-publication or decision-time availability evidence",
+    "2017-2025 deterministic replay"
+  ]
+}
