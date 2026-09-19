@@ -13,6 +13,7 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOC
 - The prior P5/P7-only Stage-1 comparison is superseded as a bounded sensitivity record. The authorized full Stage-1 redo has completed: 64 deterministic 2017-2025 full-composition replays selected `COMPOSITION_027` under the internal `G_COMPOSITION_STAGE_LOCK`. Every pool and every materialized sensor retains positive weight; no unavailable sensor is promoted. This is not a lifecycle Freeze or a formal release.
 - Stage 2 selected `LIGHT_SWITCH_041` from 48 locked-composition light-switch sensitivity candidates using the disclosed NT$1,000,000 yearly-reset equal-notional independent-trade proxy. The formal Candidate-B readiness replay is now `RELEASED`: 333 row-ready dates, a 333-date interval, and complete P5/P7 years in 2019-2023. This is formal G release only; it does not Freeze G. Block B is authorized and active.
 - Block B replayed the retained causal M50-Radar × Rapid-HP W3 confirmation using only its pre-outcome M50 anchor and unchanged frozen M50 trades: 253 matched trades over eight years, mean return 12.8913%, but material 2020 concentration and negative 2018/2019. It remains evidence-only, not a live-rule promotion. Block C is active.
+- B1 stack-aware profit_sum retained the same Block-B evidence-only boundary and reopened only Stage-2 light-switch sensitivity: `LIGHT_SWITCH_041` is materially dominated, so `LIGHT_SWITCH_015` is the current Stage-2 Candidate. `COMPOSITION_027` remains locked. Crash remains externally blocked.
 
 ## Current evidence
 
