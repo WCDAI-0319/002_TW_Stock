@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Block C requires unavailable external decision-time Crash D5/D7 source evidence; existing authorized alternatives are historical-fail diagnostics only. Durable blocker: RESULTS/JOB2_BLOCK_C_CRASH_DEPENDENCY_GATE_20260919.md at main 3050d3b.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
