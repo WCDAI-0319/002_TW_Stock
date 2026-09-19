@@ -1,0 +1,43 @@
+{
+  "evidence_class": "AVAILABILITY_ONLY / NON_FORMAL / NOT_PIT_CERTIFICATION / NOT_PERFORMANCE",
+  "trust_state_changed": false,
+  "decision_use": "NOT_PERMITTED_FOR_FORMAL_G_LEDGER",
+  "p5r1_mops_2026_08": {
+    "source_id": "SRC_TWG_P5_1",
+    "capture_directories": [
+      "DATA/raw/forward_pit/SRC_TWG_P5_1_MOPS_CROSS_MARKET/20260919T070747_0000",
+      "DATA/raw/forward_pit/SRC_TWG_P5_1_MOPS_CROSS_MARKET/20260919T120655_0000"
+    ],
+    "raw_payload_sha256_by_capture": [
+      [
+        "175579533eba5eb2ba450d7f8f25d8b6e4b69aed4a561cfb4bd796eec210c83b",
+        "68a3ee2f583e34d9fca8bddc3497910542d520f7007587fd54819b70fa0de4a5",
+        "33bb401b40f672cc4fee79039a9d59e0646bfc31aa893be7d7d98cc1f2e186b5",
+        "5f25e6107dc4ff08965e9ae6d9ed9148df1983990c1b1a07447fbfa5e141e2c0"
+      ],
+      [
+        "c4aa2e0b685dfc2a1b2d6af4e901d95a6db301bc50099e295fa64b7dd925d576",
+        "1c65abdac5dd1b3dc0e5d819e8daeaa47072093afd91d89d963b8bbaf484795f",
+        "44140df322594bb2ff18ffdf408d7aca8b30f9d239a3a4d4954f090de12fe740",
+        "7d4fdecb0716af21a1defd1427b3b142e168fe9409b9d6d45bd5f4c4fe3f8c5e"
+      ]
+    ],
+    "normalized_panel_sha256": [
+      "afa336039858425519eb6015ab6c157c0cec161a6262efb744c630cfd6420bf4",
+      "c6c38fb6da20da85fa3e259aeec52fce3e8242c6dcf93ca2c7183a1bd1482e47",
+      "c93cd9762757a0373df33434a5bde9866e4d1abe45e12c0cfc5bc85c96e9d025",
+      "934a3ed13411bfd8e89d1b4751486758560df65230f0d2a73460029cdaa90d43"
+    ],
+    "finding": "Raw HTML is mutable, but parser-normalized rows are identical across the two retained snapshots."
+  },
+  "p7r2_cross_market_valuation_2026_09_18": {
+    "source_id": "SRC_TWG_P7_1",
+    "capture_directories": [
+      "DATA/raw/forward_pit/SRC_TWG_P7_1_SAME_DATE_BUNDLE/20260919T090113_0000",
+      "DATA/raw/forward_pit/SRC_TWG_P7_1_SAME_DATE_BUNDLE/20260919T120657_0000"
+    ],
+    "twse_payload_sha256": "47f5b976b90b42fae2e170fb9f70b0478a85393ed07b5edab8035b846bfeacf7",
+    "tpex_payload_sha256": "b9089f997b808e907ee3f47fe5accc4340f71040dae1b3038dd33539b4f0f7fa",
+    "finding": "Both official payload hashes are identical across the repeated same-date source capture."
+  }
+}
