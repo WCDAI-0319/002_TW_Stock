@@ -1,5 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
+status: BLOCKED
 task_id: JOB2A4-TWG-DATA-TRUST-ALIGNMENT-AND-FORMAL-G-RELEASE-CLOSURE-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 6b48a491f27a8e5a61ec096ecfbe0c18973d67ed
@@ -13,5 +12,3 @@ uses_2026_outcomes: false
 task_class: research_data
 skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|global:implement|global:tdd|global:code-review
-running_main_base: 2268a008eaad0192cc081cc4ab1a2dd2172b793b
-running_input_blob: 6b48a491f27a8e5a61ec096ecfbe0c18973d67ed

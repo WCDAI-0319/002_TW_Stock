@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB2A4-TWG-DATA-TRUST-ALIGNMENT-AND-FORMAL-G-RELEASE-CLOSURE-20260919
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
