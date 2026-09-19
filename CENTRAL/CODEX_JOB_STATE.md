@@ -1,11 +1,12 @@
 status: READY
-task_id: GOV77R-WORKFLOW-JOB-CONTRACT-AND-DEFERRED-REVIEW-20260919
+task_id: GOV76B-ARCHITECTURE-REVIEW-STATE-RESET-FIX-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: a95728573222f0a0a9c1b80771c985acebd7631e
+input_hash_or_blob: 4fedad18c1b4026717a6bafd84735990c4fb7ffd
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: bcd6a6b6aaf033c4f832ceea254d57cb36c58432
-dispatch_parent_commit: 35c947a8983547599ccc58ed6fb7621a561e6d57
+dispatch_parent_commit: 1e0161ba4316aaf065c21609d47ea9a46597c56a
 mainline_job: JOB2
 uses_2026_outcomes: false
-task_class: code_workflow
+task_class: architecture_review
+skill_route_override: bug
