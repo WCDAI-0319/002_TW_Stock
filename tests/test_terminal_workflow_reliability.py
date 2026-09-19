@@ -69,11 +69,12 @@ class TerminalWorkflowReliabilityTests(unittest.TestCase):
             self.assertIn("PASS", result.stdout)
 
     def test_terminal_status_token_passes_when_status_validator_passes(self):
+        current_task_id = "JOB2A3-TWG-TRUST-POLICY-RELAXATION-RECONCILIATION-20260919"
         result = subprocess.run(
             [
                 "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(TERMINAL_EVIDENCE),
-                "-RepoPath", str(ROOT), "-Evidence", str(ROOT / "RESULTS" / "GOV74R_TERMINAL_WORKFLOW_RELIABILITY_FIX_20260919.md"),
-                "-TaskId", TASK_ID, "-Status", "COMPLETE", "-TerminalStatusSyncToken", "GOV74R",
+                "-RepoPath", str(ROOT), "-Evidence", str(ROOT / "RESULTS" / "JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"),
+                "-TaskId", current_task_id, "-Status", "COMPLETE", "-TerminalStatusSyncToken", "JOB2A3",
             ],
             capture_output=True,
             text=True,
