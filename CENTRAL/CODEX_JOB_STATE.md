@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Block C remains externally blocked after read-only audit of supplied legacy market/M10 evidence: the archive lacks a D5-to-D7 generator plus observation-level availability and revision metadata. One official forward capture does not satisfy the continuous forward-chain reconstruction condition. Updated durable blocker at main HEAD.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
