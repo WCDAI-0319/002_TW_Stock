@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB2_BLOCK_B_CAUSAL_STACKING_ACTIVE`
+mainline_status: `JOB2_BLOCK_C_CRASH_ACTIVE`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV74R_TERMINAL_WORKFLOW_RELIABILITY_COMPLETE__GOV75R_GLOBAL_SKILLS_INSTALL_COMPLETE__GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_COMPLETE__GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_COMPLETE__GOV76B_ARCHITECTURE_REVIEW_STATE_RESET_FIX_COMPLETE__GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_COMPLETE__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_ACTIVE`
+job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_ACTIVE`
 
 ## Operative truth
 
@@ -12,6 +12,7 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_ACTIVE`
 - The P5R.1/P7R.1 baseline was materialized and replayed through the unchanged G engine. Candidate B passes with 781 row-ready dates, a 781-date interval, and complete P5/P7 years in 2019-2023; P7 correctly expires after 2024-07-11. No G formula, threshold, cap, state taxonomy, model Version, Job1 alpha rule, DATA trust outside the two authorized replacements, or 2026 strategy outcome changed. Blocks B-G remain locked until both optimization stages and formal validation finish.
 - The prior P5/P7-only Stage-1 comparison is superseded as a bounded sensitivity record. The authorized full Stage-1 redo has completed: 64 deterministic 2017-2025 full-composition replays selected `COMPOSITION_027` under the internal `G_COMPOSITION_STAGE_LOCK`. Every pool and every materialized sensor retains positive weight; no unavailable sensor is promoted. This is not a lifecycle Freeze or a formal release.
 - Stage 2 selected `LIGHT_SWITCH_041` from 48 locked-composition light-switch sensitivity candidates using the disclosed NT$1,000,000 yearly-reset equal-notional independent-trade proxy. The formal Candidate-B readiness replay is now `RELEASED`: 333 row-ready dates, a 333-date interval, and complete P5/P7 years in 2019-2023. This is formal G release only; it does not Freeze G. Block B is authorized and active.
+- Block B replayed the retained causal M50-Radar × Rapid-HP W3 confirmation using only its pre-outcome M50 anchor and unchanged frozen M50 trades: 253 matched trades over eight years, mean return 12.8913%, but material 2020 concentration and negative 2018/2019. It remains evidence-only, not a live-rule promotion. Block C is active.
 
 ## Current evidence
 
