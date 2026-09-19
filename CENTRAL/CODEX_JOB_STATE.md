@@ -1,7 +1,7 @@
 status: READY
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 824b32fa34b06e88cb805da971ce3c335e119585
+input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 46494b0eb8ec77461684cc005d6f019ee4b5ed80
