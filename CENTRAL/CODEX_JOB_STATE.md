@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Resume acceptance gate updated. On Continue, MUST execute DATA/Download/JOB2_BLOCK_C_HISTORICAL_PROBE_ACCEPTANCE_GATE_20260920.md. No further Crash INTERRUPTED/BLOCKED is valid until the TWSE MI_INDEX historical-date probe is actually run across 2017-2025 and durable probe matrix/result memo are committed. Another forward capture is explicitly insufficient. Preserve COMPOSITION_027 and LIGHT_SWITCH_015.
+executor_note: ONE-SHOT JOB2 RESUME AUTHORIZED. On Continue, read DATA/Download/JOB2_ONE_SHOT_COMPLETION_CONTRACT_20260920.md on gpt-dispatch; it supersedes prior Job2 resume sidecars on conflict. First repair C1 by rerunning TWSE MI_INDEX historical probes with type=ALLBUT0999, then autonomously finish D5->D7->Crash->Recovery->Allocation->Sizing->Portfolio/NAV->true YEARLY_RESET AUM/NAV profit_sum. Internal checkpoints may not yield. Preserve COMPOSITION_027, current LIGHT_SWITCH_015 unless true full-stack profit_sum later materially dominates it, frozen Job1, and sealed 2026.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
