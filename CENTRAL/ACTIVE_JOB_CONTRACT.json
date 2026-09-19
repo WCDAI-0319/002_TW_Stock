@@ -5,7 +5,7 @@
   "status": "ACTIVE",
   "mainline_job": "JOB2",
   "approved_by_user_on": "2026-09-19",
-  "objective": "Execute the Roadmap-defined Job2 safety and capital chain autonomously, while preserving frozen boundaries and escalating only decisions that remain explicitly reserved.",
+  "objective": "Execute the Roadmap-defined Job2 safety and capital chain autonomously, including the explicitly authorized P5/P7 pool-composition redesign while preserving every other frozen boundary and escalating only decisions that remain explicitly reserved.",
   "success_criteria": [
     "Formal G release is evaluated against the selected Balanced Engine-Aligned predicate",
     "The ordered Job2 chain completes with evidence-backed block conclusions",
@@ -36,6 +36,11 @@
     "source_fallback": {
       "selection": "SEMANTIC_EQUIVALENT_PROXY_B",
       "rule": "An alternate source or proxy may enter autonomous validation only with an explicit mapping to the canonical sensor, timing alignment, unit/scale treatment, and continuity evidence. It may not silently change the G formula, sensor economic meaning, or fill NA favourably."
+    },
+    "p5_p7_pool_redesign": {
+      "selection": "POOL_OBJECTIVE_PRESERVING_RED_DESIGN_20260919",
+      "rule": "P5 and P7 retain their respective fixed economic objectives and budgets of 12 and 8. Their sensor composition, exact formulas, source implementation, and intra-pool weights may be redesigned autonomously only for economic coverage, source/PIT quality, non-redundancy, interpretability, and reproducibility. Each redesign must retain an explicit old/new semantic and timing map. P1-P4/P6, PoolRisk normalization, CoverageFactor, StressBreadth, G state taxonomy, thresholds, caps, and Recovery Wave 2 are unchanged.",
+      "provenance": "JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919 dispatch; user-authorized bounded exception."
     },
     "crash_recovery": {
       "selection": "EVIDENCE_BALANCED_NO_PRESET_PRIORITY_B",
@@ -73,7 +78,7 @@
       "G_PORTFOLIO_DAILY_NAV_AND_2017_2025_EVALUATION"
     ],
     "autonomy_rule": "Internal traceable tasks are not human gates. Block B-G work may begin after Block A has evidence-backed formal G release under the selected predicate; the chain remains sequential and subject to its declared prerequisites.",
-    "next_internal_execution_task": "JOB2-AUTONOMOUS-CONTINUATION-A5-THROUGH-G-20260919",
+    "next_internal_execution_task": "JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "outer_transaction": "ROADMAP_JOB dispatches retain one outer RUNNING lock across internal work units; internal checkpoint status never creates a gpt-dispatch terminal transaction.",
     "internal_path_rule": "A BLOCKED_PATH must enumerate remaining authorized alternatives and continue whenever one is actionable. Internal COMPLETE is a checkpoint, not a user-facing stop.",
@@ -88,7 +93,7 @@
   "frozen_boundaries": [
     "Job1 research freeze and functional Module Version cutover",
     "2026 strategy outcomes sealed",
-    "No G formula, threshold, weight, cap, state taxonomy, or sensor economic-meaning change through this Contract",
+    "No G formula, threshold, cap, state taxonomy, or sensor economic-meaning change outside the explicit P5/P7 pool-composition redesign. P5/P7 pool objectives and budgets remain frozen at 12/8; P1-P4/P6 and all global engine behavior remain unchanged.",
     "G remains outer exposure permission and never ranks alpha candidates",
     "Job4 exclusively owns G-conditioned alpha interaction optimization",
     "No leverage, short directional exposure, or derivatives directional exposure"
@@ -96,6 +101,7 @@
   "allowed_autonomous_decisions": [
     "In-envelope evidence validation, reconciliation, repairable tooling fixes, and authorized source/proxy validation",
     "Source/PIT authority synchronization implementing the explicit historical-reconstruction decision before formal state recording",
+    "P5/P7 pool-composition candidate research, source validation, deterministic materialization, and intra-pool weighting under the explicit pool-objective-preserving redesign decision",
     "Sequential Job2 block execution after declared prerequisites pass",
     "Autonomous Candidate creation, comparison, combination, retention, replacement, and rejection inside Job2 functional-module and frozen-boundary limits",
     "Bounded hypothesis research, ablation, and dominated-Candidate elimination",
@@ -105,7 +111,7 @@
   "reserved_user_decisions": [
     "Freeze",
     "Irreducible return-risk trade-off without a clear robust winner",
-    "Functional-module topology, ownership, frozen-boundary, or G-definition change",
+    "Functional-module topology, ownership, frozen-boundary, or G-definition change outside the explicit P5/P7 pool-composition redesign",
     "Cross-Job transition and any 2026 outcome opening"
   ],
   "hard_interrupt_criteria": [

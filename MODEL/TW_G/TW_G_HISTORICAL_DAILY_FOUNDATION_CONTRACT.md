@@ -189,7 +189,28 @@ LOCK if release/vintage proof passes:
 
 NA: P4.4b Forward policy trajectory 0.9 until historical SEP/dot extraction is proven.
 
-### P5 — budget 12; public hard floor 4.0 = 33.3%; conditional 7.5 = 62.5%
+### Authorized P5/P7 pool-composition exception — Job2 only
+
+`CENTRAL/ACTIVE_JOB_CONTRACT.json` records a narrow user-authorized exception
+for Block A: P5 and P7 retain their fixed pool-level economic objectives and
+budgets of 12 and 8, but their sensor composition, formulas, source
+implementation, and intra-pool weights may be redesigned. This is not a
+change to PoolRisk normalization, CoverageFactor, StressBreadth, G taxonomy,
+thresholds, caps, or Recovery Wave 2, and it does not reopen P1-P4/P6.
+
+- P5 objective: broad Taiwan listed/OTC corporate fundamental, earnings,
+  cash-return, and demand deterioration; it is not a single-company or
+  strategy-outcome measure.
+- P7 objective: Taiwan market valuation, leverage, concentration/crowding,
+  and speculative-participation fragility.
+- Every redesigned contribution requires source/PIT acceptance, a deterministic
+  replay, and an explicit old/new construct, timing, unit, valid-interval, and
+  lineage map. Original sensors remain historical/recovery evidence and must
+  never be overwritten as exact recoveries.
+- The formal Candidate-B complete-year P5/P7 breadth requirement remains in
+  force. A redesign creates neither a formal ledger nor a release by itself.
+
+### Historical P5 composition — budget 12; preserved recovery baseline
 LOCK hard floor:
 - P5.1 TW monthly revenue breadth 2.5 — current conservative M+1/10 after-close -> next tradable open contract.
 - P5.5 Export orders 1.5 — official release timing.
@@ -212,7 +233,7 @@ LOCK:
 Use official release calendars and release-to-release velocity.
 Optional/NA: P6.6, P6.7, P6.8 until exact source/definition validates.
 
-### P7 — budget 8; candidate hard floor 4.5 = 56.25%; conditional 6.0 = 75%
+### Historical P7 composition — budget 8; preserved recovery baseline
 LOCK if exact denominator/timing proof passes:
 - P7.1 Market valuation 1.5 — official TWSE historical P/E/P/B route.
 - P7.2 Equity risk premium 1.0 — only after exact Taiwan 10Y government-yield series/frequency alignment frozen.
@@ -243,7 +264,7 @@ NA: P7.6, P7.10 until exact source/formula contracts exist.
 
 ## 5. Source acceptance gate
 
-For JOB42 source/PIT recovery, `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md` is the controlling tier and source-independence policy. It supersedes an official-only interpretation of this gate without changing any original sensor contract or G behavior. The requirements below remain mandatory for every Tier A/B/C promotion.
+For JOB42 source/PIT recovery, `MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md` is the controlling tier and source-independence policy. It supersedes an official-only interpretation of this gate without changing any original sensor contract or G behavior, except for the separately recorded narrow Job2 P5/P7 pool-composition exception. The requirements below remain mandatory for every Tier A/B/C promotion.
 
 A sensor may contribute to formal daily coverage only when its source proves applicable items:
 1. 2017-2025 coverage or explicit valid sub-intervals;
@@ -326,7 +347,7 @@ does not own current Version selection or establish a formal Job2 model version.
 The current frozen-engine state remains
 `TW_G_FROZEN_FOR_JOB1_RESEARCH__JOB2_G_GATE_BLOCKED`.
 
-Individual sensor-source proposals are not competing TW-G model versions. They are exactly `CERTIFIED`, `PROVISIONAL_RESEARCH_ONLY`, or `REJECTED` under `TW_G3_SOURCE_ACCEPTANCE_POLICY.md`, with integrity/disposition evidence in `TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`. A source proposal becomes usable only through that policy's source/PIT gates and deterministic replay; it cannot become an implicit model candidate or change this frozen engine. Therefore TW-G has no active managed model candidate.
+Individual sensor-source proposals are not competing TW-G model versions. They are exactly `CERTIFIED`, `PROVISIONAL_RESEARCH_ONLY`, or `REJECTED` under `TW_G3_SOURCE_ACCEPTANCE_POLICY.md`, with integrity/disposition evidence in `TW_G3_SENSOR_INTEGRITY_MANIFEST.csv`. A source proposal becomes usable only through that policy's source/PIT gates and deterministic replay; it cannot become an implicit model candidate or change this frozen engine. The sole exception is an explicit Job2 P5/P7 redesign record under the active Job Contract, which preserves the old semantic history while it validates a new pool-internal composition. Therefore TW-G has no active managed model candidate.
 
 ## Reference Data Index
 

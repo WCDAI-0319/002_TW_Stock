@@ -2,7 +2,13 @@
 
 Owner: `MODEL/TW_G/`
 Effective task: `JOB42-TWG3-EVIDENCE-TIER-DUAL-TRACK-RECOVERY-20260913`
-Scope: source/PIT certification only. This policy never changes a sensor's original semantics, formula, weight, pool budget, threshold, or engine behavior.
+Scope: source/PIT certification. The policy normally does not change a sensor's
+original semantics, formula, weight, pool budget, threshold, or engine
+behavior. The sole current exception is the user-authorized Job2 P5/P7
+pool-composition redesign recorded in `CENTRAL/ACTIVE_JOB_CONTRACT.json`:
+P5/P7 sensor composition, formulas, source implementation, and intra-pool
+weights may be rebuilt while their fixed pool objectives and budgets (12/8)
+and all global G behavior remain unchanged.
 
 ## Canonical policy
 
@@ -19,7 +25,7 @@ Every candidate is exactly one of `CERTIFIED`, `PROVISIONAL_RESEARCH_ONLY`, or `
 
 ## Promotion controls
 
-1. Preserve original source/semantic contracts. Sidecars and proxies never inherit an original slot or weight.
+1. Preserve original source/semantic contracts. Sidecars and proxies never inherit an original slot or weight. For the narrow authorized P5/P7 redesign, retain the original contract as historical evidence and record an explicit old/new objective, formula, timing, unit, coverage, and lineage map; never overwrite it as though it were an exact recovery.
 2. Record source URL/reference, upstream, tier, acquisition/as-of time, raw hash, schema/units, valid interval, release/vintage rule, and independence evidence.
 3. Use a conservative post-publication eligible decision time unless a stricter documented rule is available.
 4. Prove deterministic normalization and replay before changing the integrity manifest or date-level coverage.
