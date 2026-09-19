@@ -6,9 +6,9 @@
   "probes": [
     {"id": "P5.3_P5.8_MOPS_XBRL", "http_status": 200, "payload_bytes": 65, "semantic_result": "portal redirect only; no source-contract claim"},
     {"id": "P5.5_MOEA_EXPORT_ORDERS", "http_status": 200, "payload_bytes": 176243, "semantic_result": "official survey reachable; historical release chain unvalidated"},
-    {"id": "P7.1_TWSE_BWIBBU", "http_status": 200, "payload_bytes": 61, "semantic_result": "chosen query returned no data; endpoint parameters/trading-date validation remains required"},
+    {"id": "P7.1_TWSE_BWIBBU", "http_status": 200, "payload_bytes": 813, "semantic_result": "rwd/en/afterTrading/BWIBBU with stockNo=2330 returned a 2017-01 daily P/E/PB panel; full-universe batch and cross-market aggregation remain required"},
     {"id": "P7.3_P7.9_TWSE_QFIIS", "http_status": 200, "payload_bytes": 167981, "semantic_result": "fund/MI_QFIIS with selectType=ALLBUT0999 returned 1,362 current-date issued-share and foreign-holding rows; historical continuity remains unvalidated"},
-    {"id": "P7.5_TWSE_MARGIN", "http_status": 200, "payload_bytes": 106342, "semantic_result": "official 2021-04-20 response returned data; denominator and PIT chain remain required"},
+    {"id": "P7.5_TWSE_MARGIN", "http_status": 200, "payload_bytes": 95858, "semantic_result": "official 2017-01-12 and 2026-09-18 same-date margin/issued-share/close bundles were retained; denominator construction and PIT chain remain required"},
     {"id": "P7.4_TPEX_MARKET_VALUE", "http_status": 200, "payload_bytes": 9343, "semantic_result": "official historical page reachable; extraction contract remains required"},
     {"id": "P7.2_CBC_10Y", "http_status": 200, "payload_bytes": 28339, "semantic_result": "official SDDS page reachable; exact series alignment remains required"}
   ]
