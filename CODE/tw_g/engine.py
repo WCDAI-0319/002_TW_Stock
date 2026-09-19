@@ -13,6 +13,20 @@ CORE_POOLS = ("P1", "P2", "P3")
 SINGLE_POOL_COLLAPSE_POOLS = ("P1", "P2", "P3", "P4")
 
 
+def validate_pool_budgets(pool_budgets: Mapping[str, float]) -> dict[str, float]:
+    """Validate a full, strictly-positive relative seven-pool composition."""
+    expected = set(POOL_BUDGETS)
+    received = set(pool_budgets)
+    if received != expected:
+        raise ValueError(f"pool budgets must contain exactly {sorted(expected)}")
+    normalized = {pool: float(pool_budgets[pool]) for pool in POOL_BUDGETS}
+    if any(value <= 0.0 for value in normalized.values()):
+        raise ValueError("every pool budget must be strictly positive")
+    if abs(sum(normalized.values()) - 100.0) > 1e-9:
+        raise ValueError("pool budgets must sum to 100")
+    return normalized
+
+
 @dataclass(frozen=True)
 class SensorRisk:
     sensor_id: str
@@ -162,10 +176,10 @@ def rolling_pit_percentile(values: Sequence[float | None], frequency: str) -> Pe
     return PercentileResult(mid_rank_percentile(window, window[-1]), len(window), mode, red_eligible)
 
 
-def stress_breadth(pools: Mapping[str, PoolSnapshot]) -> float:
+def stress_breadth(pools: Mapping[str, PoolSnapshot], pool_budgets: Mapping[str, float] = POOL_BUDGETS) -> float:
     state_scores = {"Healthy": 0.0, "Weak": 0.5, "NG": 1.0}
     total = 0.0
-    for pool_id in POOL_BUDGETS:
+    for pool_id in pool_budgets:
         pool = pools.get(pool_id)
         if pool is None:
             continue
@@ -251,7 +265,8 @@ def p1_recovery_confirmed(
 
 
 class TWGStateEngine:
-    def __init__(self) -> None:
+    def __init__(self, *, pool_budgets: Mapping[str, float] | None = None) -> None:
+        self.pool_budgets = validate_pool_budgets(pool_budgets or POOL_BUDGETS)
         self.pressure = 0.0
         self._history: list[DailyStateInput] = []
         self._pending_single_pool: set[str] = set()
@@ -260,8 +275,8 @@ class TWGStateEngine:
         self._p3_entry_events: list[tuple[int, float, str]] = []
 
     def step(self, current: DailyStateInput) -> DailyStateResult:
-        breadth = stress_breadth(current.pools)
-        active_non_p7 = [pool_id for pool_id in POOL_BUDGETS if pool_id != "P7" and self._non_healthy(current, pool_id)]
+        breadth = stress_breadth(current.pools, self.pool_budgets)
+        active_non_p7 = [pool_id for pool_id in self.pool_budgets if pool_id != "P7" and self._non_healthy(current, pool_id)]
         core_participates = any(pool_id in CORE_POOLS for pool_id in active_non_p7)
         orange_a = breadth >= 1.5 and len(active_non_p7) >= 2 and core_participates
 
@@ -350,7 +365,7 @@ class TWGStateEngine:
                 or (
                     current.pools.get("P7") is not None
                     and current.pools["P7"].state == "NG"
-                    and any(self._non_healthy(current, pool) for pool in POOL_BUDGETS if pool != "P7")
+                    and any(self._non_healthy(current, pool) for pool in self.pool_budgets if pool != "P7")
                 )
             )
         )

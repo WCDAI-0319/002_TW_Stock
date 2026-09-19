@@ -14,6 +14,7 @@ from CODE.tw_g.engine import (
     POOL_BUDGETS,
     SensorRisk,
     TWGStateEngine,
+    validate_pool_budgets,
     p1_acceleration_on,
     pool_snapshot,
     rolling_pit_percentile,
@@ -242,6 +243,7 @@ def materialize_foundation(
     output_dir: Path,
     source_hashes: Mapping[str, str],
     source_evidence_verified: bool,
+    pool_budgets: Mapping[str, float] | None = None,
 ) -> dict[str, Path]:
     reject_forbidden_input_columns(fred_l1.columns)
     if round2_observations is not None:
@@ -284,10 +286,11 @@ def materialize_foundation(
         for date, rows in decision_panel.groupby("decision_date", sort=True)
     }
 
-    engine = TWGStateEngine()
-    pool_risk_history: dict[str, list[float | None]] = {pool: [] for pool in POOL_BUDGETS}
-    pool_delta5_history: dict[str, list[float | None]] = {pool: [] for pool in POOL_BUDGETS}
-    pool_delta20_history: dict[str, list[float | None]] = {pool: [] for pool in POOL_BUDGETS}
+    active_pool_budgets = validate_pool_budgets(pool_budgets or POOL_BUDGETS)
+    engine = TWGStateEngine(pool_budgets=active_pool_budgets)
+    pool_risk_history: dict[str, list[float | None]] = {pool: [] for pool in active_pool_budgets}
+    pool_delta5_history: dict[str, list[float | None]] = {pool: [] for pool in active_pool_budgets}
+    pool_delta20_history: dict[str, list[float | None]] = {pool: [] for pool in active_pool_budgets}
     ledger_rows: list[dict[str, object]] = []
     pool_rows: list[dict[str, object]] = []
     last_sensor_available_at: dict[str, str] = {}
@@ -297,7 +300,7 @@ def materialize_foundation(
         pools = {}
         core_sensor_percentiles: dict[str, tuple[float, ...]] = {}
         effective_observation_pools: set[str] = set()
-        for pool_id, budget in POOL_BUDGETS.items():
+        for pool_id, budget in active_pool_budgets.items():
             sensors: list[SensorRisk] = []
             valid_sensor_risks: list[float] = []
             for contract in by_pool.get(pool_id, []):
