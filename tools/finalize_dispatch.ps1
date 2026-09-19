@@ -45,6 +45,15 @@ $taskClass = Get-DispatchValue $input 'task_class'
 $recordedRouteClass = Get-DispatchValue $runningState 'skill_route_class'
 $recordedSkillChain = Get-DispatchValue $runningState 'resolved_skill_chain'
 $routerTransition = $null
+$reviewStateAlreadyBound = $false
+if ($taskClass -eq 'architecture_review' -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
+    try {
+        $reviewState = Get-Content -LiteralPath $architectureReviewState -Raw | ConvertFrom-Json
+        $reviewStateAlreadyBound = ($reviewState.last_architecture_review_task_id -eq $TaskId -and -not [string]::IsNullOrWhiteSpace([string]$reviewState.last_architecture_review_main_sha))
+    } catch {
+        throw 'NOT_TERMINAL:architecture_review_state_read_failed'
+    }
+}
 if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf) -and $taskClass) {
     if (-not $recordedRouteClass) { throw 'NOT_TERMINAL:routed_running_state_missing_skill_route_class' }
     if (-not $recordedSkillChain) { throw 'NOT_TERMINAL:routed_running_state_missing_resolved_skill_chain' }
@@ -73,7 +82,7 @@ if ($LASTEXITCODE -ne 0) {
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:main_push_failed' }
 }
 
-if ($routerTransition -and $routerTransition.review_completed) {
+if ($routerTransition -and $routerTransition.review_completed -and -not $reviewStateAlreadyBound) {
     $reviewEvidenceSha = (git rev-parse HEAD).Trim()
     $python = Resolve-PythonExecutable
     $routerOutput = (& $python $skillRouter bind-review-sha --state $architectureReviewState --task-id $TaskId --main-sha $reviewEvidenceSha 2>&1 | Out-String).Trim()

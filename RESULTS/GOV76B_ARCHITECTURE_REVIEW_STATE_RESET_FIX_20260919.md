@@ -7,7 +7,7 @@
 
 This was a lifecycle implementation defect, not a new architecture redesign. `tools/finalize_dispatch.ps1` coerced the multiline remote RUNNING state to a scalar before line-anchored metadata parsing. That lost `skill_route_class`, so the routed terminal-transition block was silently skipped and GOV76A left `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` at its null baseline.
 
-The finalizer now preserves the remote state as line-oriented input. When routing lifecycle files are present for a task with `task_class`, it fails closed if `skill_route_class` or `resolved_skill_chain` is absent, or if the recorded route class differs from the dispatch task class. A routed `architecture_review` COMPLETE therefore executes the existing router transition, stages the reset state, and performs the existing SHA-bind transaction.
+The finalizer now preserves the remote state as line-oriented input. When routing lifecycle files are present for a task with `task_class`, it fails closed if `skill_route_class` or `resolved_skill_chain` is absent, or if the recorded route class differs from the dispatch task class. A routed `architecture_review` COMPLETE therefore executes the existing router transition, stages the reset state, and performs the existing SHA-bind transaction. A replay while the dispatch is still RUNNING recognizes an already bound review task and does not produce another binding commit.
 
 The SHA field records the immutable terminal-evidence checkpoint; the following state-binding commit necessarily has a distinct Git object ID, because embedding that commit's own hash in its content would change the hash. The recorded checkpoint is verified as an ancestor of the final acknowledged main SHA.
 
@@ -25,7 +25,7 @@ No model, data, research, G-release predicate, source, 2026 outcome, or cadence-
 | Check | Result |
 | --- | --- |
 | Red regression | PASS — pre-fix integration test reproduced skipped reset and absent fail-closed metadata handling. |
-| Focused finalizer/router/terminal regressions | PASS — 22 tests. |
+| Focused finalizer/router/terminal regressions | PASS — 23 tests. |
 | Executor lifecycle regression | PASS — `tools/test_executor_lifecycle.ps1`. |
 | Repository ownership audit | PASS — no violations. |
 | Rule audit / workspace hygiene / `git diff --check` | PASS — scoped governed inventory is clean; only task-owned changes and expected ignored caches are present. |

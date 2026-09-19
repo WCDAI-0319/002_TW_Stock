@@ -97,7 +97,7 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
             raise RuntimeError(result.stderr)
         return result.stdout.strip()
 
-    def _fixture(self, include_route_metadata: bool) -> tuple[tempfile.TemporaryDirectory, Path, str]:
+    def _fixture(self, include_route_metadata: bool, complete_ack: bool = True) -> tuple[tempfile.TemporaryDirectory, Path, str]:
         temporary = tempfile.TemporaryDirectory()
         root = Path(temporary.name) / "repo"
         self._git(root.parent, "init", "--bare", "--initial-branch=main", str(root.parent / "origin.git"))
@@ -114,7 +114,7 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
         shutil.copy2(FINALIZER, tools / "finalize_dispatch.ps1")
         shutil.copy2(ROOT / "tools" / "skill_router.py", tools / "skill_router.py")
         (tools / "validate_terminal_evidence.ps1").write_text("'PASS'\n", encoding="utf-8")
-        (tools / "ack_dispatch.ps1").write_text(
+        ack_script = (
             "param()\n"
             "git checkout gpt-dispatch | Out-Null\n"
             "$input = (Get-Content CENTRAL/CODEX_INPUT.md) -replace '^status:\\s*READY$', 'status: COMPLETE'\n"
@@ -122,9 +122,9 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
             "[System.IO.File]::WriteAllLines((Join-Path (Get-Location) 'CENTRAL/CODEX_INPUT.md'), [string[]]$input)\n"
             "[System.IO.File]::WriteAllLines((Join-Path (Get-Location) 'CENTRAL/CODEX_JOB_STATE.md'), [string[]]$state)\n"
             "git add CENTRAL; git commit -m 'ack stub' | Out-Null; git push origin gpt-dispatch | Out-Null\n"
-            "git checkout main | Out-Null\n",
-            encoding="utf-8",
+            "git checkout main | Out-Null\n"
         )
+        (tools / "ack_dispatch.ps1").write_text(ack_script if complete_ack else "param()\n", encoding="utf-8")
         shutil.copy2(ROOT / "CENTRAL" / "SKILL_ROUTING_POLICY.json", central / "SKILL_ROUTING_POLICY.json")
         (central / "ARCHITECTURE_REVIEW_STATE.json").write_text(
             json.dumps(
@@ -204,6 +204,14 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
             result = self._run_finalizer(root)
             self.assertNotEqual(0, result.returncode)
             self.assertIn("NOT_TERMINAL:routed_running_state_missing_skill_route_class", result.stderr + result.stdout)
+
+    def test_replaying_a_running_review_after_its_state_is_bound_does_not_create_another_binding_commit(self):
+        temporary, root, _ = self._fixture(include_route_metadata=True, complete_ack=False)
+        with temporary:
+            self.assertNotEqual(0, self._run_finalizer(root).returncode)
+            first_head = self._git(root, "rev-parse", "HEAD")
+            self.assertNotEqual(0, self._run_finalizer(root).returncode)
+            self.assertEqual(first_head, self._git(root, "rev-parse", "HEAD"))
 
 
 if __name__ == "__main__":
