@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main SHA 90827328ec595d1bc28c7f1a8e4fcf85764a6cf4 governance.yml run 35428830841 is pending; await completed SUCCESS before terminal ACK.
+executor_status: ACTIVE
 task_id: JOB2-AUTONOMOUS-CONTINUATION-A5-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: bcabc99135bf0148dd9c6b9351ca38f4527eae3d
