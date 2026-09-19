@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB2A3-TWG-TRUST-POLICY-RELAXATION-RECONCILIATION-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 53f352c22f774a5f8d6507b6eafcffca62053f2e
@@ -8,6 +8,3 @@ dispatch_base_commit: 3c8d559321a151f9fa4dd98e47d2f4f8f00d9864
 dispatch_parent_commit: 172ee995e34ddbccf2fe9463bbcbe34f17647452
 mainline_job: JOB2
 uses_2026_outcomes: false
-executor_status: ACTIVE
-running_main_base: 3c8d559321a151f9fa4dd98e47d2f4f8f00d9864
-running_input_blob: 53f352c22f774a5f8d6507b6eafcffca62053f2e
