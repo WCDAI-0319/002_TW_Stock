@@ -73,18 +73,28 @@ class TerminalWorkflowReliabilityTests(unittest.TestCase):
 
     def test_terminal_status_token_passes_when_status_validator_passes(self):
         current_task_id = "JOB2A3-TWG-TRUST-POLICY-RELAXATION-RECONCILIATION-20260919"
-        result = subprocess.run(
-            [
-                "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(TERMINAL_EVIDENCE),
-                "-RepoPath", str(ROOT), "-Evidence", str(ROOT / "RESULTS" / "JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"),
-                "-TaskId", current_task_id, "-Status", "COMPLETE", "-TerminalStatusSyncToken", "JOB2A3",
-            ],
-            capture_output=True,
-            text=True,
-        )
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            (repo / "CENTRAL").mkdir()
+            (repo / "CENTRAL" / "CURRENT_STATUS.md").write_text(
+                "Current terminal status: JOB2A3\n\n## Next Gate\nJOB2A3 is synchronized.\n",
+                encoding="utf-8",
+            )
+            evidence = repo / "evidence.md"
+            evidence.write_text(f"Task: {current_task_id}\nStatus: COMPLETE\n", encoding="utf-8")
 
-        self.assertEqual(0, result.returncode, result.stderr)
-        self.assertIn("PASS", result.stdout)
+            result = subprocess.run(
+                [
+                    "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(TERMINAL_EVIDENCE),
+                    "-RepoPath", str(repo), "-Evidence", str(evidence),
+                    "-TaskId", current_task_id, "-Status", "COMPLETE", "-TerminalStatusSyncToken", "JOB2A3",
+                ],
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertIn("PASS", result.stdout)
 
 
 class FinalizerArchitectureReviewStateTests(unittest.TestCase):

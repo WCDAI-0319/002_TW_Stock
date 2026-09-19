@@ -1,17 +1,110 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB2_ACTIVE_G_RELEASE_DECISION_ENVELOPE_20260919",
+  "contract_id": "JOB2_ACTIVE_AUTONOMOUS_EXECUTION_ENVELOPE_20260919",
   "status": "ACTIVE",
   "mainline_job": "JOB2",
-  "objective": "Resolve the canonical formal G-release predicate before any authorized downstream Job2 Block work.",
-  "success_criteria": ["User selects or revises one formal G-release gate", "No downstream Block B-G work begins before that decision"],
-  "authority_pointers": ["CENTRAL/ROADMAP.md#Job-2", "CENTRAL/CURRENT_STATUS.md", "RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md", "RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"],
-  "frozen_boundaries": ["Job1 research freeze", "2026 sealed", "No G formula/weight/cap change", "No allocation, sizing, portfolio/NAV, compounding, or G-conditioned alpha work"],
-  "allowed_autonomous_decisions": ["In-envelope evidence validation and reconciliation", "Repairable tooling/test fixes", "Authorized source substitutions under existing data rules", "Candidate elimination that does not canonize a gate"],
-  "reserved_user_decisions": ["JOB2_G_RELEASE_GATE_SELECTION", "JOB2_G_RELEASE_GATE_REVISION", "JOB2_BLOCK_B_G_AUTHORIZATION"],
-  "hard_interrupt_criteria": ["Exact decision outside this envelope", "Explicit reserved-user decision", "Unavailable external dependency/result", "Unavoidable session ending", "Recoverable blocker"],
-  "soft_checkpoints": ["code-review where applicable", "Job drift check: objective, envelope, frozen authority, PIT/source/holdout, cumulative scope, next-block prerequisites, structural architecture risk"],
-  "closure_criteria": ["Record decision package and terminal evidence", "Synchronize current status", "Leave next authorized gate explicit"],
-  "provenance": ["CENTRAL/ROADMAP.md", "CENTRAL/CURRENT_STATUS.md", "RESULTS/GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_20260919.md"]
+  "approved_by_user_on": "2026-09-19",
+  "objective": "Execute the Roadmap-defined Job2 safety and capital chain autonomously, while preserving frozen boundaries and escalating only decisions that remain explicitly reserved.",
+  "success_criteria": [
+    "Formal G release is evaluated against the selected Balanced Engine-Aligned predicate",
+    "The ordered Job2 chain completes with evidence-backed block conclusions",
+    "Managed Candidate, Freeze, material trade-off, and cross-Job decisions remain user-owned"
+  ],
+  "authority_pointers": [
+    "CENTRAL/SPEC.md",
+    "CENTRAL/ROADMAP.md#Job-2",
+    "CENTRAL/CURRENT_STATUS.md",
+    "MODEL/ARCHITECTURE.md",
+    "MODEL/LATEST_MODEL.md",
+    "DATA/PROJECT_DATA_TRUST_POLICY.md",
+    "RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md",
+    "RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"
+  ],
+  "user_decisions": {
+    "formal_g_release": {
+      "selection": "BALANCED_ENGINE_ALIGNED_CANDIDATE_B",
+      "rule": "P1 and P6 may be degraded at 40-59%; P2, P3, and P4 require at least 60%; GLOBAL requires at least 40%; P5 and P7 remain complete-year breadth conditions; mathematical warm-up is documented, while non-mathematical source gaps are never waived.",
+      "formal_admissibility": ["HISTORICAL_VERIFIED", "HISTORICAL_VERIFIED_RECONSTRUCTION"],
+      "current_state": "NOT_RELEASED; the selected predicate does not alter current P5/P7 zero coverage, 2017 gap, or formal ledger absence."
+    },
+    "historical_reconstruction": {
+      "selection": "CONTINUOUS_FORWARD_CHAIN_WITH_BULK_HISTORY_C",
+      "rule": "Once a source has a verified, continuously reproducible post-2026 forward chain, its same-source historical bulk may be used for Job2 reconstruction without requiring historical live captures or repeated-capture formality. Exclude known errors, known definition discontinuities, and known unavailable intervals; never manufacture a favourable value for an unknown gap.",
+      "authority_alignment": "This planning Contract records the user decision but does not mutate DATA trust states. The next authorized source/PIT closure task must synchronize the DATA trust authority before it records any formal verdict under this doctrine."
+    },
+    "source_fallback": {
+      "selection": "SEMANTIC_EQUIVALENT_PROXY_B",
+      "rule": "An alternate source or proxy may enter autonomous validation only with an explicit mapping to the canonical sensor, timing alignment, unit/scale treatment, and continuity evidence. It may not silently change the G formula, sensor economic meaning, or fill NA favourably."
+    },
+    "crash_recovery": {
+      "selection": "EVIDENCE_BALANCED_NO_PRESET_PRIORITY_B",
+      "rule": "Do not preset Crash or Recovery priority. Research may form and validate a layered Recovery-strength signal and threshold for bounded re-entry, subject to frozen G caps and cross-year evidence on false positives, recovery delay, missed upside, MDD, and execution feasibility."
+    },
+    "allocation_sizing": {
+      "selection": "PARETO_CLEAR_ROBUST_WINNER_A",
+      "rule": "Autonomously eliminate alternatives dominated across relevant return, downside, utilization, robustness, and execution dimensions. Advance a clear robust winner; retain irreducible return-risk trade-offs for a user decision."
+    },
+    "research_scope": {
+      "selection": "BOUNDED_AUTONOMY_A",
+      "rule": "Within existing strong priors and functional-module boundaries, autonomous variants, layering, ablation, validation, and clearly failing-candidate elimination are allowed. New directions remain diagnostic until their material value is surfaced for the existing managed-Candidate decision."
+    }
+  },
+  "execution_scope": {
+    "ordered_blocks": [
+      "A_MARKET_SAFETY_G_FORMAL_RELEASE",
+      "B_CAUSAL_STACKING_CROSS_LANE_CONFIRMATION",
+      "C_CRASH",
+      "D_RECOVERY",
+      "E_ALLOCATION_M",
+      "F_SIZING",
+      "G_PORTFOLIO_DAILY_NAV_AND_2017_2025_EVALUATION"
+    ],
+    "autonomy_rule": "Internal traceable tasks are not human gates. Block B-G work may begin after Block A has evidence-backed formal G release under the selected predicate; the chain remains sequential and subject to its declared prerequisites.",
+    "next_internal_execution_task": "JOB2A4_TWG_DATA_TRUST_ALIGNMENT_AND_FORMAL_G_RELEASE_CLOSURE"
+  },
+  "frozen_boundaries": [
+    "Job1 research freeze and functional Module Version cutover",
+    "2026 strategy outcomes sealed",
+    "No G formula, threshold, weight, cap, state taxonomy, or sensor economic-meaning change through this Contract",
+    "G remains outer exposure permission and never ranks alpha candidates",
+    "Job4 exclusively owns G-conditioned alpha interaction optimization",
+    "No leverage, short directional exposure, or derivatives directional exposure"
+  ],
+  "allowed_autonomous_decisions": [
+    "In-envelope evidence validation, reconciliation, repairable tooling fixes, and authorized source/proxy validation",
+    "Source/PIT authority synchronization implementing the explicit historical-reconstruction decision before formal state recording",
+    "Sequential Job2 block execution after declared prerequisites pass",
+    "Bounded hypothesis research, ablation, and dominated-candidate elimination",
+    "Architecture-preserving refactors and ordinary review fixes"
+  ],
+  "reserved_user_decisions": [
+    "Managed Candidate promotion or Freeze",
+    "Irreducible return-risk trade-off without a clear robust winner",
+    "Functional-module topology, ownership, frozen-boundary, or G-definition change",
+    "Cross-Job transition and any 2026 outcome opening"
+  ],
+  "hard_interrupt_criteria": [
+    "Decision outside this Contract or an explicit reserved-user decision",
+    "Unavailable external dependency after authorized alternatives are exhausted",
+    "Unavoidable session ending or recoverable execution blocker",
+    "Exact-SHA remote CI pending or failed at terminal finalization"
+  ],
+  "soft_checkpoints": [
+    "Code review where applicable",
+    "Block-boundary drift check: objective, evidence, frozen authority, PIT/source/holdout, cumulative scope, and structural architecture risk",
+    "Candidate-formation reminder before material research evidence is discarded or a phase closes"
+  ],
+  "closure_criteria": [
+    "Record each Job2 block conclusion and its evidence",
+    "Synchronize current status at durable terminal checkpoints",
+    "Present only the reserved decision or Roadmap transition still required"
+  ],
+  "provenance": [
+    "CENTRAL/ROADMAP.md",
+    "CENTRAL/CURRENT_STATUS.md",
+    "RESULTS/JOB2_DECISION_ENVELOPE_PREFLIGHT_20260919.md",
+    "RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md",
+    "RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"
+  ]
 }

@@ -17,7 +17,7 @@ if ($text -notmatch [regex]::Escape($TaskId) -or $text -notmatch [regex]::Escape
 
 if ($TerminalStatusSyncToken) {
     try {
-        & (Join-Path $PSScriptRoot 'validate_terminal_current_status.ps1') -Token $TerminalStatusSyncToken
+        & (Join-Path $PSScriptRoot 'validate_terminal_current_status.ps1') -Token $TerminalStatusSyncToken -RepoPath $RepoPath
     } catch {
         throw 'NOT_TERMINAL:current_status_sync_failed'
     }
