@@ -11,6 +11,7 @@ from tools.remote_governance_verification import resolve_auth_token
 ROOT = Path(__file__).resolve().parents[1]
 TERMINAL_EVIDENCE = ROOT / "tools" / "validate_terminal_evidence.ps1"
 FINALIZER = ROOT / "tools" / "finalize_dispatch.ps1"
+ACK_DISPATCH = ROOT / "tools" / "ack_dispatch.ps1"
 TASK_ID = "GOV74R-TERMINAL-WORKFLOW-RELIABILITY-FIX-20260919"
 
 
@@ -95,6 +96,12 @@ class TerminalWorkflowReliabilityTests(unittest.TestCase):
 
             self.assertEqual(0, result.returncode, result.stderr)
             self.assertIn("PASS", result.stdout)
+
+    def test_every_terminal_ack_requires_exact_remote_governance_success(self):
+        source = ACK_DISPATCH.read_text(encoding="utf-8")
+
+        self.assertIn("if (-not $TestMode)", source)
+        self.assertNotIn('if ($Status -eq "COMPLETE" -and -not $TestMode)', source)
 
 
 class FinalizerArchitectureReviewStateTests(unittest.TestCase):

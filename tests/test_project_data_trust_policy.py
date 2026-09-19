@@ -23,6 +23,12 @@ class ProjectDataTrustPolicyTests(unittest.TestCase):
         self.assertIn("FORWARD_ONLY_SHADOW", text)
         self.assertIn("Only FORWARD_PIT_CERTIFIABLE may unlock historical relaxation.", text)
 
+    def test_policy_allows_bulk_history_only_after_continuous_forward_reproduction(self):
+        text = POLICY.read_text(encoding="utf-8")
+        self.assertIn("verified continuously reproducible forward chain", text)
+        self.assertIn("same-source historical bulk", text)
+        self.assertIn("does not relax provenance, available-at treatment, semantic continuity, revision handling", text)
+
     def test_policy_preserves_free_only_and_2026_outcome_seal(self):
         text = POLICY.read_text(encoding="utf-8").lower()
         self.assertIn("free-only", text)

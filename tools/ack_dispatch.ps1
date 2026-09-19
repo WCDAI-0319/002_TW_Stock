@@ -40,17 +40,17 @@ if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch 
 $remoteState = git show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
 if (($remoteState | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
 if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }
-if ($Status -eq "COMPLETE" -and -not $TestMode) {
+if (-not $TestMode) {
     git fetch origin main
-    if ($LASTEXITCODE -ne 0) { throw "terminal COMPLETE requires fetching origin/main for remote CI verification" }
+    if ($LASTEXITCODE -ne 0) { throw "terminal ACK requires fetching origin/main for remote CI verification" }
     $head = (git rev-parse HEAD).Trim()
     $remoteMain = (git rev-parse origin/main).Trim()
-    if ($head -ne $remoteMain) { throw "terminal COMPLETE requires the exact main HEAD to be pushed before remote CI verification" }
+    if ($head -ne $remoteMain) { throw "terminal ACK requires the exact main HEAD to be pushed before remote CI verification" }
     $remoteAudit = Join-Path $PSScriptRoot 'remote_governance_verification.py'
     if (-not (Test-Path -LiteralPath $remoteAudit -PathType Leaf)) { throw "remote governance verification tool missing" }
     $python = Resolve-PythonExecutable
     $remoteOutput = (& $python $remoteAudit --sha $head --branch main --workflow governance.yml --json 2>&1 | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0) { throw "terminal COMPLETE requires an exact successful remote governance workflow: $remoteOutput" }
+    if ($LASTEXITCODE -ne 0) { throw "terminal ACK requires an exact successful remote governance workflow: $remoteOutput" }
 }
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
