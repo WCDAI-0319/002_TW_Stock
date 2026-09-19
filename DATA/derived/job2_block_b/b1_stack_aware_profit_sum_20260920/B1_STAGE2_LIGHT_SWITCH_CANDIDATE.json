@@ -1,0 +1,21 @@
+{
+  "candidate_id": "LIGHT_SWITCH_015",
+  "basis": "B1_STACK_AWARE_PROFIT_SUM_20260920",
+  "composition_lock_sha256": "cdca5874e8b1e99c0906e5cdc13d73068d94a799837612924f036bd3f3cd11f2",
+  "composition": "COMPOSITION_027",
+  "status": "CURRENT_STAGE2_CANDIDATE__NOT_FREEZE",
+  "controls_source": "DATA/derived/job2_g_gate/job2_light_switch_20260919/light_switch_candidate_controls.csv",
+  "controls": {
+    "yellow_stress_breadth": 0.5, "yellow_velocity": 70.0,
+    "orange_stress_breadth": 1.5, "orange_min_non_p7_pools": 2, "orange_velocity": 95.0, "orange_min_velocity_pools": 2,
+    "orange_extreme_percentile": 98.5, "orange_secondary_percentile": 95.0, "orange_secondary_count": 3,
+    "pressure_decay": 0.9, "pressure_increment": 4.0, "pressure_stress_floor": 1.0, "pressure_red": 25.0,
+    "red_velocity": 95.0, "fast_red_min_pools": 2, "fast_red_min_accelerations": 2,
+    "extreme_red_velocity": 99.0, "extreme_red_min_pools": 2,
+    "catastrophic_percentile": 99.5, "catastrophic_sensor_count": 2,
+    "single_pool_percentile": 95.0, "single_pool_sensor_count": 2, "single_pool_velocity": 99.0, "single_pool_confirmation_observations": 2,
+    "p1_acceleration_velocity": 85.0, "p1_acceleration_ratio": 1.25,
+    "p1_p3_window_min": 1, "p1_p3_window_max": 5, "p1_p3_deterioration": 20.0, "p1_p3_velocity": 85.0, "p1_p3_strong_velocity": 95.0
+  },
+  "uses_2026_outcomes": false
+}
