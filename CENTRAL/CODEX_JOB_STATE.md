@@ -1,10 +1,11 @@
-status: COMPLETE
-task_id: GOV76R-SKILL-ROUTER-ARCHITECTURE-REVIEW-AUTOMATION-20260919
+status: READY
+task_id: GOV76A-WORKFLOW-ARCHITECTURE-BASELINE-REVIEW-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: d633722b5aaa2bd009492e1e1dde4a6eec95bbf5
+input_hash_or_blob: d13aee6cf3ff47475ed3aff53681d32a192d43b3
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 4ec196b24b6332de53c5efacca2c5b1857d13a3e
-dispatch_parent_commit: 215ab70933e3c8d35245fee1a46e4da416a22bad
+dispatch_base_commit: 4a12fb0ccdb37ff892cacf0f15a330235df9f43c
+dispatch_parent_commit: ba2315410936f3cc252f53932e863638282f1d3d
 mainline_job: JOB2
 uses_2026_outcomes: false
+task_class: architecture_review
