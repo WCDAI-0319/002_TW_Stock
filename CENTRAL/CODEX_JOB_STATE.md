@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: B1 stack-aware profit_sum completed and selected LIGHT_SWITCH_015 with COMPOSITION_027 unchanged. Block C Crash D5/D7 historical PIT evidence remains the only currently non-exhausted external dependency; durable blocker RESULTS/JOB2_BLOCK_C_CRASH_DEPENDENCY_GATE_20260919.md at main HEAD.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
