@@ -1,80 +1,96 @@
-status: COMPLETE
-task_id: GOV77R-WORKFLOW-JOB-CONTRACT-AND-DEFERRED-REVIEW-20260919
-task_class: code_workflow
+status: READY
+task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
+task_class: documentation
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 71aa229819fce7031c91db56325889bc37313fed
-dispatch_parent_commit: 1ce1b5180f4583aa450a9595fd4f4443cc632323
+dispatch_base_commit: 95c43b41fc9085f237911e0c098d327828bb6e8e
+dispatch_parent_commit: 508f21eb3f6c75cbb1070e70220fcb21b53495cc
 mainline_job: JOB2
+job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV77R
-additional_skills: SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
+terminal_status_sync_token: JOB2PREFLIGHT
+required_skills: global:wayfinder,global:grill-with-docs,global:to-questionnaire,global:to-spec
 
 objective:
-Implement the already approved workflow correction from RESULTS/GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_20260919.md. Preserve the GOV76R Skill Router where sound, add a Job-level Contract / Decision Envelope, convert architecture-review cadence from a hard launch blocker to a deferred DUE signal, narrow PENDING to truly out-of-envelope decisions, preserve fine-grained task traceability without micro human gates, and support post-Job drill-down without implicit reopen.
+Expand the current narrow Job2 Decision Envelope into a full Roadmap-Job2 launch envelope so Job2 can run autonomously across its major internal blocks with minimal user interruption. This task is the first real use of the approved Job-launch planning flow.
 
-authority:
-- CENTRAL/ROADMAP.md: six Roadmap Jobs and cross-Job user gates.
-- CENTRAL/WORKSPACE_POLICY.md: lifecycle semantics.
-- CENTRAL/SKILL_ROUTING_POLICY.json: HOW routing.
-- CENTRAL/ARCHITECTURE_REVIEW_STATE.json: review cadence state.
-- RESULTS/GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_20260919.md: approved correction design.
-- RESULTS/GOV76B_ARCHITECTURE_REVIEW_STATE_RESET_FIX_20260919.md: terminal lifecycle repair prerequisite now complete.
-- Existing MODEL/DATA/research authorities remain unchanged.
+flow:
+1. Use wayfinder breadth-first to confirm Job2 destination, KPI/success criteria, major internal blocks, frozen boundaries, and classes of foreseeable decisions.
+2. Use grill-with-docs to surface only material unresolved decision principles that could otherwise interrupt execution later.
+3. Use to-questionnaire to batch ALL foreseeable user decisions into one concise questionnaire.
+4. PENDING exactly once for that questionnaire.
+5. After the user answers, Continue the SAME RUNNING task.
+6. Apply the answers with to-spec to update CENTRAL/ACTIVE_JOB_CONTRACT.json into the full Job2 Contract / Decision Envelope.
+7. Verify the contract supports autonomous Job2 execution and terminalize COMPLETE.
 
-required_changes:
-1. Define Roadmap Job != execution task != user gate. Task boundaries do not imply user gates.
-2. Add one concise pointer-based active Job Contract / Decision Envelope owner in CENTRAL with Job objective, success criteria, authority pointers, frozen boundaries, allowed autonomous decisions, prohibited work, pre-approved decision principles, reserved-user decisions, hard-interrupt criteria, major blocks/soft-check boundaries, closure criteria, and provenance.
-3. Internal tasks inherit the active Job Contract by exact reference and describe only their bounded delta.
-4. Define material Job-launch planning as:
-   wayfinder -> grill-with-docs -> to-questionnaire -> user answers -> to-spec -> freeze Job Contract/Decision Envelope -> READY/RUNNING.
-   This project intentionally batches foreseeable decisions and does not adopt Matt's one-ticket-per-session cadence.
-5. Do not retroactively force a new launch questionnaire for current Job2. Build the minimum Job2 Contract from already approved ROADMAP/current authorities/JOB2A3/user decisions; leave only genuinely unresolved items as reserved-user decisions.
-6. Narrow PENDING: valid only for an exact decision outside the active envelope or an explicit reserved-user decision. In-envelope bugs, test failures, implementation choices, authorized source substitutions, candidate elimination, refactors, review findings, and repairable research failures must be handled autonomously.
-7. Soft checkpoint = existing code-review where applicable + thin Job drift check:
-   objective, envelope, frozen authority, PIT/source/holdout, cumulative scope, next-block prerequisites, structural architecture risk.
-   Outcomes: PASS -> continue; REPAIRABLE_WITHIN_ENVELOPE -> repair/recheck/continue; OUTSIDE_ENVELOPE -> precise PENDING.
-8. Convert architecture cadence triggers (7 days / 50 qualifying tasks / Roadmap transition signal) to durable/coalesced ARCH_REVIEW_DUE. Cadence alone must not block an authorized internal task or interrupt ACTIVE execution. Surface DUE at a natural task/Job boundary. Successful review resets baselines; review task is not self-counted.
-9. ROADMAP cross-Job transition remains the only normal transition user gate; architecture DUE must not create a second independent gate.
-10. Define completed-Job drill-down mode: bounded evidence/provenance investigation may add diagnostics/comparison without silently changing frozen conclusion/current authority or advancing ROADMAP. If findings would change a frozen conclusion, end with explicit REVISION/REOPEN candidate for user authorization.
-11. Preserve micro-task IDs, locks, commits, Results, and terminal evidence for traceability, but reduce token/context cost by using concise delta dispatches that point to the active Job Contract and exact authorities instead of restating generic HOW/full Job context.
-12. Keep generic skills HOW-only; project-local skills/domain rules retain precedence.
+critical_adaptation:
+- Do NOT use Matt's one-ticket-per-session cadence.
+- Do NOT ask questions one-by-one.
+- The first run must produce one consolidated questionnaire for the user.
+- Do NOT ask questions whose answers are already explicit in ROADMAP, WORKSPACE_POLICY, CURRENT_STATUS, JOB1 freeze, JOB2A3 trust reconciliation, or existing user-approved governance decisions.
+- Ask only decisions that would materially alter Job2 direction and cannot be resolved from existing authority.
+- Every question should include: the decision, why it matters, 2-4 concrete options where appropriate, the recommended default if evidence supports one, and what future behavior the answer authorizes.
+- Prefer policy-level questions that resolve whole classes of future cases over narrow one-off cases.
 
-tests:
-Cover at minimum:
-- cadence marks DUE but does not block normal internal task launch;
-- ACTIVE task is not interrupted by DUE;
-- simultaneous DUE reasons coalesce;
-- successful review clears DUE/resets baselines;
-- task inherits exact active Job Contract;
-- in-envelope decision continues without PENDING;
-- out-of-envelope/reserved-user decision yields precise PENDING;
-- repairable bug/test failure does not PENDING;
-- one internal task may follow another without user round-trip;
-- drill-down cannot silently mutate frozen Job conclusion/current authority;
-- drill-down needing conclusion change yields revision/reopen candidate;
-- concise delta-dispatch validation;
-- existing router/lifecycle/terminal/write-scope regressions remain green.
+Job2 intended autonomous scope:
+After the expanded envelope is approved, Job2 should be able to continue through the Roadmap-defined chain as far as evidence and authority allow:
+Market Safety / G -> causal stacking / cross-lane confirmation -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV -> 2017-2025 evaluation package.
+Internal execution tasks may remain fine-grained for traceability, but they must not become automatic human gates.
+
+questionnaire_focus:
+Surface foreseeable unresolved principles in areas such as:
+- formal G release philosophy / degraded-information tolerance / core-vs-breadth requirements;
+- source/PIT fallback and proxy/reconstruction boundaries not already decided;
+- candidate elimination and promotion principles;
+- Crash/Recovery interaction and strong-prior handling where ROADMAP leaves discretion;
+- allocation/sizing risk-vs-return tradeoff principles;
+- acceptable autonomous tuning/search boundaries versus decisions reserved for user;
+- when a structural architecture change is significant enough to interrupt rather than repair autonomously;
+- any other Job2-wide fork that existing authority cannot resolve.
+
+Do NOT ask about:
+- decisions already frozen in Job1;
+- 2026 outcomes (sealed);
+- ordinary implementation details;
+- bug fixes, tests, refactors, source substitutions already authorized by policy;
+- routine code-review findings;
+- cadence architecture review;
+- matters that can be decided by existing objective/KPI/authority without user preference.
+
+first_run_expected_behavior:
+- Read incrementally: README -> CURRENT_STATUS -> ROADMAP Job2 -> ACTIVE_JOB_CONTRACT -> WORKSPACE_POLICY -> exact pointers needed to avoid duplicate questions.
+- Produce the consolidated questionnaire in the user-facing PENDING response and record the exact decision request with set_executor_status.ps1 -Action PENDING.
+- Do not mutate model/data/research truth on the first run.
+- Do not prematurely update ACTIVE_JOB_CONTRACT before user answers.
+- Do not terminalize COMPLETE before the questionnaire answers are incorporated.
+
+resume_behavior_after_user_answers:
+On Continue, treat the supplied answers as authoritative for this Job2 launch.
+- Use to-spec to synthesize the full pointer-based Job2 Contract / Decision Envelope.
+- Keep the contract concise; point to canonical model/data authorities instead of copying them.
+- Preserve six-Job ROADMAP ownership.
+- Make reserved-user decisions only those the user explicitly chooses to retain.
+- Define hard interrupts only for decisions outside the approved envelope, external dependencies, or existing lifecycle exceptions.
+- Define major soft-check boundaries across the Job2 chain without creating user gates.
+- Do not start substantive Job2 research/model work inside this planning task.
+- Finish with a compact summary of what Job2 is now authorized to do autonomously and the exact next internal execution task.
 
 guardrails:
-- Governance/workflow only.
-- No G A/B/C selection.
-- No model/data/source/research truth changes.
+- Planning/contract expansion only.
+- No selection/canonization of G A/B/C unless the user's questionnaire answer explicitly decides it.
+- No model/data/source/research mutation other than ACTIVE_JOB_CONTRACT after user answers.
 - No 2026 outcome access.
-- Preserve exact-SHA governance and GOV74R/GOV76B terminal safety.
-- No new agent/subagent/worker.
+- No new agents/subagents/workers.
+- Preserve exact-SHA governance and existing terminal safety.
 
 output:
-RESULTS/GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_20260919.md
-
-verification:
-focused tests; lifecycle/router/terminal regressions; ownership audit; rule audit; model-version/cutover audit; git diff --check; workspace hygiene; exact final main SHA governance.yml SUCCESS before terminal ACK.
+RESULTS/JOB2_DECISION_ENVELOPE_PREFLIGHT_20260919.md
 
 completion:
-GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_COMPLETE
-GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_BLOCKED
-GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_FAILED
+JOB2_DECISION_ENVELOPE_PREFLIGHT_COMPLETE
+JOB2_DECISION_ENVELOPE_PREFLIGHT_BLOCKED
+JOB2_DECISION_ENVELOPE_PREFLIGHT_FAILED
 
 interruption_rule:
-Continue through implementation, tests, code-review, audit, commit/push, exact-SHA CI and terminal ACK. Do not voluntarily stop at internal phases, soft checkpoints, task boundaries, or context limits. Only a genuine out-of-envelope user decision, unavailable external dependency/result, unavoidable session ending, recoverable blocker, or final exact-SHA CI may interrupt.
+The expected first-run user yield is a single PENDING questionnaire. After Continue, do not stop again for questions already answered or for in-envelope implementation choices. Only a genuinely new outside-envelope decision, unavailable external dependency/result, unavoidable session ending, or recoverable blocker may interrupt.
