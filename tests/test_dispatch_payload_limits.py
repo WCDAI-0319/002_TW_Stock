@@ -262,14 +262,14 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             evidence.write_text("TEST\nBLOCKED\n", encoding="utf-8")
             evidence.write_text("TEST\nBLOCKED\n", encoding="utf-8")
             result = subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "BLOCKED", "-BlockerEvidence", "RESULTS/blocked.md", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "BLOCKED", "-BlockerEvidence", "RESULTS/blocked.md", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"), "-TestMode"],
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertNotEqual(0, result.returncode)
             self._git(repo, "add", "RESULTS/blocked.md")
             self._git(repo, "commit", "-m", "bind blocked evidence")
             result = subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "BLOCKED", "-BlockerEvidence", "RESULTS/blocked.md", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")],
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ACK), "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "BLOCKED", "-BlockerEvidence", "RESULTS/blocked.md", "-InputBlob", self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"), "-TestMode"],
                 cwd=repo, capture_output=True, text=True,
             )
             self.assertEqual(0, result.returncode, result.stderr)
@@ -287,6 +287,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
                 "-RepoPath", str(repo), "-TaskId", "TEST", "-Status", "FAILED",
                 "-BlockerEvidence", "RESULTS/failed.md", "-InputBlob",
                 self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md"),
+                "-TestMode",
             ]
             rejected = subprocess.run(command, cwd=repo, capture_output=True, text=True)
             self.assertNotEqual(0, rejected.returncode)
