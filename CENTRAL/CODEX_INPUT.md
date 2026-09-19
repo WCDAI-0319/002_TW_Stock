@@ -10,7 +10,7 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB2PREFLIGHT
-required_skills: global:wayfinder,global:grill-with-docs,global:to-questionnaire,global:to-spec
+additional_skills: global:wayfinder,global:grill-with-docs,global:to-questionnaire,global:to-spec
 
 objective:
 Expand the current narrow Job2 Decision Envelope into a full Roadmap-Job2 launch envelope so Job2 can run autonomously across its major internal blocks with minimal user interruption. This task is the first real use of the approved Job-launch planning flow.
