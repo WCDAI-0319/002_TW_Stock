@@ -1,153 +1,79 @@
-status: COMPLETE
-task_id: GOV76R-SKILL-ROUTER-ARCHITECTURE-REVIEW-AUTOMATION-20260919
+status: READY
+task_id: GOV76A-WORKFLOW-ARCHITECTURE-BASELINE-REVIEW-20260919
+task_class: architecture_review
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 4ec196b24b6332de53c5efacca2c5b1857d13a3e
-dispatch_parent_commit: 215ab70933e3c8d35245fee1a46e4da416a22bad
+dispatch_base_commit: 4a12fb0ccdb37ff892cacf0f15a330235df9f43c
+dispatch_parent_commit: ba2315410936f3cc252f53932e863638282f1d3d
 mainline_job: JOB2
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV76R
+terminal_status_sync_token: GOV76A
 
 objective:
-Add deterministic skill routing and architecture-review automation to the existing dispatch/executor governance without changing TW_Stock model/data/research semantics. Use the newly installed global Matt Pocock skills as reusable HOW modules while preserving TW_Stock project skills and governance as higher-priority domain authority.
+Perform the one required read-only architecture-review baseline created by GOV76R, focused narrowly on workflow/control-plane architecture. Do not refactor or alter model/data/research truth. Produce findings and a next-job plan that can support the already discussed corrective governance upgrade.
 
-design_principle:
-- Skill owns HOW.
-- Dispatch owns WHAT, scope, exact authority pointers, and completion.
-- TW_Stock project-local skills/domain rules override generic global skills on conflict.
-- Do not bloat CODEX_INPUT by restating generic skill procedures already owned by a skill.
+required_skills:
+- global: improve-codebase-architecture
+- SKILLS/rule_audit/SKILL.md
+- SKILLS/workspace-hygiene/SKILL.md
 
-part_a_skill_router:
-Implement a deterministic routing policy used by job preparation/execution.
+review_scope:
+Review the current workflow architecture against the six-job ROADMAP and current execution lifecycle, with special attention to:
+1. Whether ROADMAP Job boundaries versus execution-task boundaries are represented clearly enough to avoid artificial human gates.
+2. Whether skill routing is HOW-only and can run inside a Roadmap Job without creating new mainline Job boundaries.
+3. Whether PENDING/INTERRUPTED semantics encourage unnecessary user interruption.
+4. Whether the current architecture-review trigger should be blocking or should become a deferred DUE marker evaluated at natural task boundaries.
+5. Whether a Job-level launch contract / Decision Envelope is needed so foreseeable decisions can be resolved before RUNNING and reused throughout the Job.
+6. Whether the planning chain wayfinder -> grill-with-docs -> to-questionnaire -> user answers -> to-spec can support a Job launch preflight without forcing Matt's original one-ticket-per-session cadence.
+7. Whether code-review plus a thin Job-level drift check is sufficient as the normal soft-checkpoint mechanism.
+8. Whether completed Roadmap Jobs can support side drill-down investigations that add evidence without implicitly reopening or rewriting the frozen Job conclusion.
+9. Token/context costs of preserving fine-grained task IDs for traceability versus repeated recovery, duplicated HOW instructions, and micro user gates.
 
-Minimum routing:
-1. bug/test failure/unexpected behavior:
-   diagnosing-bugs -> tdd -> implement -> code-review
-2. ordinary executable-code/workflow behavior change:
-   implement -> tdd -> code-review
-3. architecture/spec decision with unresolved choices or ambiguity:
-   grill-with-docs (or grill-me where docs are irrelevant) -> to-spec -> explicit user decision gate before implementation
-4. large feature with multiple independently deliverable vertical slices:
-   grill-with-docs -> to-spec -> to-tickets -> implement -> tdd -> code-review
-5. research/model/data investigation:
-   preserve existing TW_Stock research/data skills as primary; generic research skill may assist only when non-conflicting
-6. pure documentation/non-behavioral metadata changes:
-   do not force TDD; use only relevant project governance/review skills
-7. architecture review task:
-   improve-codebase-architecture, read-only review mode; no automatic refactor
+constraints:
+- READ-ONLY architecture review. No refactor, no policy mutation, no model/data/research mutation.
+- Do not inspect 2026 strategy outcomes.
+- Incremental read first: README -> CURRENT_STATUS -> ROADMAP -> WORKSPACE_POLICY -> GOV76R routing/state exact pointers -> only necessary implementation/tests.
+- No broad model/result scan unless needed to evaluate workflow ownership.
+- Treat the six ROADMAP Jobs as the intended mainline units; identify conflicts rather than silently changing authority.
+- Preserve completed historical task IDs/results as provenance.
+- Do not create agents/subagents/workers beyond what the installed improve-codebase-architecture skill itself strictly requires for read-only analysis; if it expects parallel reviewers but project policy forbids spawning, run single-session review instead.
 
-router_requirements:
-- Route by explicit task characteristics, not fuzzy free-form preference.
-- Allow a dispatch to override/add skills explicitly.
-- Never silently remove required project-local skills.
-- Record resolved skill chain in task/preflight evidence.
-- Fail closed on missing required skill; do not silently substitute a similarly named skill.
-- Avoid duplicate invocation when project-local and global names overlap.
-- Prefer project-local exact skill path over global skill with same responsibility.
-- Existing backup/rule-audit/workspace-hygiene/release/data/research governance remains intact where applicable.
+required_output:
+RESULTS/GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_20260919.md
 
-part_b_architecture_review_automation:
-Create deterministic trigger state and checks for improve-codebase-architecture.
+The report must contain:
+- Architecture findings
+- severity/impact
+- shallow-module / authority-overlap / navigation / context-cost findings
+- explicit assessment of current hard-blocking architecture-review trigger
+- explicit assessment of Job vs Task vs User Gate semantics
+- explicit assessment of a Job Decision Envelope / launch preflight
+- explicit assessment of drill-down-after-job-complete semantics
+- Next-job plan
 
-Trigger if ANY is true:
-A. >= 7 calendar days since last completed architecture review;
-B. >= 50 qualifying dispatches since last completed architecture review;
-C. ROADMAP is about to transition to a different phase/stage than last reviewed phase.
-
-qualifying_dispatch_definition:
-- Count one when a NEW unique task_id first successfully transitions READY -> RUNNING.
-- Do not count Continue/resume, terminal status sync, ACK, retry of same locked task_id, or CI-only terminal follow-up.
-- Governance jobs count if they are new task_ids and actually enter RUNNING.
-
-phase_transition_rule:
-- A phase transition must trigger architecture review BEFORE the first implementation/research job of the new phase is allowed to enter RUNNING.
-- The review itself is allowed to run to satisfy this gate.
-- Do not infer a phase change from prose if ROADMAP does not expose a stable phase/stage identity; establish the minimal canonical phase identifier needed.
-
-review_state:
-Persist deterministic canonical state containing at minimum:
-- last_architecture_review_at
-- qualifying_dispatch_count_since_review
-- last_reviewed_roadmap_phase
-- last_architecture_review_task_id
-- last_architecture_review_main_sha
-
-reset/coalescing:
-- On successful architecture review completion, reset the 7-day and 50-dispatch baselines together and record current ROADMAP phase.
-- If multiple triggers are true simultaneously, create/require only ONE architecture review.
-- Do not recursively count the architecture-review task toward the just-reset 50-dispatch baseline.
-
-architecture_review_behavior:
-- Use globally installed improve-codebase-architecture skill.
-- Review only; do NOT autonomously refactor.
-- Produce architecture findings grouped by severity/impact, shallow-module/authority-overlap/navigation/context-cost risks, and recommended next jobs.
-- Any recommended refactor becomes a separate future dispatch subject to normal user/dispatch authorization.
-- Architecture review may inspect repo architecture broadly as required by the skill, but must respect sealed 2026 outcomes and existing data/model boundaries.
-
-part_c_job_planning_integration:
-After an architecture review, generate a bounded next-job plan:
-- no automatic execution of suggested refactors;
-- identify which findings are blockers vs optional debt;
-- map accepted/blocking findings into candidate future JOB/GOV tasks;
-- preserve ROADMAP ownership and user decision gates;
-- if no material issue is found, record PASS and continue the previously planned roadmap work.
-
-automation_scope:
-Integrate these checks into the existing do-job/preflight/dispatch lifecycle at the smallest correct control point so users do not need to manually invoke the router or architecture-review trigger.
-
-do_not_change:
-- main canonical truth model.
-- gpt-dispatch control-plane ownership.
-- READY -> RUNNING -> terminal lifecycle semantics.
-- exact-SHA governance success requirement.
-- terminal evidence workflow fixed by GOV74R.
-- model formulas, G gates, data trust outcomes, Job2 research truth.
-- 2026 sealed outcomes.
-
-tests:
-Add focused tests for:
-- each router class and explicit override;
-- missing-skill fail-closed behavior;
-- local-over-global precedence;
-- unique READY->RUNNING counting;
-- Continue/retry/ACK non-counting;
-- 49 -> 50 dispatch trigger;
-- 6-day vs 7-day time trigger with deterministic fixture time;
-- ROADMAP phase transition blocking next-phase work until review;
-- simultaneous triggers coalescing to one review;
-- baseline reset after successful review;
-- architecture review not self-counting after reset;
-- no automatic refactor/change from architecture review;
-- existing executor lifecycle and terminal workflow regressions.
-
-implementation_constraints:
-- Incremental read only before editing: README -> CURRENT_STATUS -> relevant dispatch/preflight/lifecycle/ROADMAP authorities -> exact pointers. No full repo rescan just to understand the workflow.
-- Use installed diagnosing-bugs/tdd/implement/code-review skills where applicable to this tooling change, plus project backup/rule-audit/workspace-hygiene skills.
-- No new agent/subagent/worker required for this job.
-- Keep the implementation modular but avoid shallow wrapper modules; prefer deep interfaces and one clear owner per policy/state.
-
-outputs:
-- canonical routing policy/state/automation files in the appropriate existing governance ownership locations;
-- focused tests;
-- RESULTS/GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_20260919.md
-- update README/CURRENT_STATUS/ROADMAP pointers only where ownership requires it.
+next_job_plan_requirement:
+If findings support the discussed correction, recommend one bounded governance task (GOV77R) that:
+- keeps the existing Skill Router where sound;
+- changes architecture-review trigger from blocking gate to deferred DUE marker at natural task boundaries;
+- establishes Job launch planning using wayfinder + grill-with-docs + to-questionnaire + user answers + to-spec;
+- establishes one active Job Contract / Decision Envelope inherited by internal tasks;
+- narrows PENDING to decisions outside the active envelope;
+- retains fine-grained execution task IDs without making them human gates;
+- permits side drill-down tasks after Job completion without implicit Job reopen;
+- uses code-review plus a thin Job-level drift check as soft checkpoint behavior.
 
 verification:
-- focused routing/trigger tests;
-- executor lifecycle regression;
-- terminal workflow regression;
-- repository ownership audit;
-- rule audit;
-- model-version/cutover audit proving no model change;
-- git diff --check;
-- workspace hygiene;
-- exact final main SHA governance.yml SUCCESS before terminal ACK.
+- repository ownership audit
+- rule audit
+- git diff --check
+- workspace hygiene
+- exact final main SHA governance.yml SUCCESS before terminal ACK
 
 completion:
-GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_COMPLETE
-GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_BLOCKED
-GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_FAILED
+GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_COMPLETE
+GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_BLOCKED
+GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_FAILED
 
 interruption_rule:
-Continue through design verification, implementation, tests, audit, commit/push, exact-SHA CI and terminal ACK. Do not stop merely for checkpoint/context conservation. Only genuine external dependency, unavoidable session ending, recoverable blocker, or final exact-SHA CI may interrupt.
+Complete the read-only review and terminalization in one run. Do not stop for checkpoint/context conservation. Only genuine external dependency, unavoidable session ending, recoverable blocker, or final exact-SHA CI may interrupt.
