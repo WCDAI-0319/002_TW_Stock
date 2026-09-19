@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main SHA 807bb34afb70872ddb6dbe1a0c6854c81560d69e governance.yml run 35430460513 is pending; terminal ACK requires its exact successful result.
+executor_status: ACTIVE
 task_id: GOV78R-WORKFLOW-SKILL-INTEGRATION-V2-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 9c5263235a096d41417e5cee771e60e88e882651
