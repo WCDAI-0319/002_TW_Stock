@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV76B-ARCHITECTURE-REVIEW-STATE-RESET-FIX-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 4fedad18c1b4026717a6bafd84735990c4fb7ffd
@@ -12,6 +12,3 @@ task_class: architecture_review
 skill_route_override: bug
 skill_route_class: architecture_review
 resolved_skill_chain: global:diagnosing-bugs|global:tdd|global:implement|global:code-review|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
-executor_status: ACTIVE
-running_main_base: bcd6a6b6aaf033c4f832ceea254d57cb36c58432
-running_input_blob: 4fedad18c1b4026717a6bafd84735990c4fb7ffd
