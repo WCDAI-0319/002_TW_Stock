@@ -1,185 +1,208 @@
-status: BLOCKED
-task_id: GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919
+status: READY
+task_id: JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 807bb34afb70872ddb6dbe1a0c6854c81560d69e
-dispatch_parent_commit: fa9d37d21e0817745dd12c38e96742e573358c54
+dispatch_base_commit: 3b8b26e0c02489ece0db48d6c9b44ff5ebd7308f
+dispatch_parent_commit: 48d92210f37c8ab259d706370bf339ea4cf21647
 mainline_job: JOB2
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOBCONTROLLER
+terminal_status_sync_token: P5P7REDESIGN
 use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.md,SKILLS/validation/SKILL.md,SKILLS/profit_sum/SKILL.md,SKILLS/performance/SKILL.md,SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
 additional_skills: global:diagnosing-bugs,global:tdd,global:implement,global:code-review
 
 objective:
-Convert execution from task-scoped stop/start behavior to Job-scoped autonomous execution, then immediately use that workflow to resume active Job2. One user invocation of do job should keep the same outer RUNNING lock and advance the active Roadmap Job through internal work units until a genuine user gate, genuine all-paths-exhausted Job blocker, Job completion, or unavoidable execution exception. Internal block/task checkpoints must not automatically become user-facing stops.
+Resume the active Roadmap Job2 under the Job-scoped controller. Replace the exhausted source-locked P5/P7 sensor implementation with a user-approved pool-level redesign, formalize G if the redesigned P5/P7 pools pass source/PIT/readiness gates, then continue autonomously through Job2 Blocks B-G and the Job2 conclusion package under the same outer RUNNING transaction unless a genuine user gate or all-paths-exhausted blocker is reached.
 
-design_principle:
-Do NOT create a daemon, watcher, background service, new agent tier, parallel control plane, or another active authority file unless strictly necessary. CENTRAL/ACTIVE_JOB_CONTRACT.json is the Job Controller decision envelope. The outer gpt-dispatch transaction is the Job-run lock. Internal work units are traceable checkpoints/evidence, not separate READY/RUNNING/ACK transactions unless a future explicit user decision changes this design.
+user_approved_delta:
+The user explicitly authorizes a bounded redesign of P5 and P7 because the original sensor/source implementation is blocking Job2 while the pool-level economic objectives remain valid.
 
-user_intent:
-- "do job" should mean advance the active Roadmap Job, not merely finish one micro-dispatch.
-- Fine-grained internal units remain useful for traceability, rollback, results, tests, and attribution, but are not user gates.
-- An internal path being BLOCKED does not mean the block/Job is BLOCKED if another authorized in-envelope path remains.
-- GPT/coordinator planning/user decisions remain outside the Codex execution loop; Codex must not recreate questionnaire/HITL for in-envelope work.
-- User should normally see the Job again only at Freeze/irreducible trade-off/cross-Job transition/2026 opening/true architecture-frozen-boundary decision, or when every productive in-envelope path is genuinely exhausted.
+P5 frozen pool objective:
+- Corporate fundamental / earnings deterioration breadth across Taiwan listed/OTC companies.
+- The pool should detect broad weakening in company revenue/profitability/cash-return/demand fundamentals, not merely one company's deterioration or a downstream strategy outcome.
 
-PHASE 1 ??JOB-SCOPED EXECUTION CONTRACT
+P7 frozen pool objective:
+- Market valuation / leverage / concentration / speculative-excess fragility.
+- The pool should detect market-level overheating and fragility arising from expensive valuation, leverage, crowding/concentration, and speculative participation.
 
-A. Authority semantics
-Update the smallest current authorities/tools/tests needed so all agree:
-1. ACTIVE_JOB_CONTRACT is the sole Job-level Decision Envelope/controller authority.
-2. A Job-scoped dispatch may declare execution_scope: ROADMAP_JOB.
-3. The outer dispatch task_id is a Job-run transaction/lock. It remains RUNNING/ACTIVE across internal work units.
-4. Internal work units may have IDs, result sections, checkpoint commits, test records, and status such as PASS/FAILED_PATH/BLOCKED_PATH, but these are not gpt-dispatch terminal states.
-5. Internal COMPLETE is a checkpoint, not a reason to yield to the user.
-6. Internal BLOCKED_PATH requires the executor to enumerate remaining authorized alternatives and continue another path when one exists.
-7. Outer BLOCKED is legal only when all currently actionable in-envelope alternatives relevant to the Job prerequisite are exhausted, or all remaining paths depend on genuinely unavailable external evidence/input and no other productive in-envelope work can advance the Job.
-8. A short-lived external result such as exact-SHA CI pending remains INTERRUPTED; a future publication/date that does not yet exist may support a genuine evidence BLOCKED only after all present alternatives are exhausted.
-9. PENDING remains only for a reserved-user/outside-envelope decision.
-10. Architecture-review DUE remains deferred and must not interrupt an ACTIVE Job run.
+This authorization supersedes prior wording that prohibited any P5/P7 sensor-economic-meaning change ONLY to the extent needed to replace/rebuild P5/P7 sensor composition inside these fixed pool objectives. It does NOT authorize reopening P1-P4/P6, global G aggregation/state logic, pool budgets, G caps, Crash/Recovery definitions, Job1 frozen alpha, or Job4-owned G-conditioned alpha interaction.
 
-B. No micro-dispatch chaining requirement
-Do not solve this by having Codex manufacture new gpt-dispatch READY tasks or mutate coordinator-owned dispatch prose.
-Instead, make the normal pattern:
-outer Job-scoped dispatch -> internal work-unit loop under same RUNNING lock -> one outer terminal ACK.
-The coordinator may still issue task-scoped dispatches when explicitly appropriate, but Roadmap Job execution should prefer Job scope.
+redesign_boundaries:
+1. Preserve:
+   - P5 pool budget = 12.
+   - P7 pool budget = 8.
+   - global P1-P7 pool budgets otherwise unchanged.
+   - PoolRisk aggregation, normalization framework, coverage-factor concept, StressBreadth logic, G state taxonomy, G caps and Recovery Wave 2 cap unless an existing current authority already says otherwise.
+   - Candidate-B pool-level formal release philosophy: P5/P7 remain complete-year breadth requirements. Re-express coverage against the redesigned pool composition/budgets; do not weaken the breadth requirement merely to pass.
+2. P5/P7 sensor composition, exact formulas, source implementation, and intra-pool weights may be redesigned when justified by economic coverage, source/PIT quality, nonredundancy and reproducibility.
+3. Do NOT select sensors, formulas, weights, thresholds, or transforms using strategy return, trade PnL, NAV, alpha outcomes, downstream Job2 performance, calendar-year winner identity, or 2026 strategy outcomes.
+4. 2026 official source/publication observations may be used only for source-chain/forward-reproducibility/available-at validation, never for strategy outcome or model-performance selection.
+5. Prefer simple, interpretable, economically distinct sensors with stable official/free source chains and deterministic 2017-2025 reconstruction.
+6. Avoid duplicate measurement of the same construct within a pool and avoid material duplication of P1-P4/P6.
+7. Preserve higher-is-riskier normalization before pool aggregation.
+8. If an existing original sensor remains strong and source/PIT-complete, it may remain. The redesign is not required to replace everything.
+9. Near proxies become valid only if adopted transparently as NEW redesigned sensor definitions inside the fixed pool objective; they must not masquerade as the old slot identity.
+10. Historical sidecar/semantic-break records remain history; do not silently overwrite them as though they were exact-original recovery.
 
-C. Blocking/exhaustion contract
-Define a concise evidence requirement for an outer BLOCKED:
-- blocked prerequisite/objective;
-- attempted in-envelope paths;
-- outcome of each path;
-- unattempted paths and why each is not actionable / outside envelope / requires unavailable future evidence;
-- exact evidence needed to unblock;
-- proof that no other current in-envelope productive path can advance the Job.
-A single failed URL, unavailable provider, pending forward capture, one source family, or one failed Candidate is never sufficient by itself when alternatives remain.
+PHASE 0 — AUTHORITY SYNC:
+Before research:
+- Update CENTRAL/ACTIVE_JOB_CONTRACT.json to record this explicit P5/P7 pool-redesign authorization and remove the conflicting blanket frozen-boundary wording for P5/P7 only.
+- Update MODEL/TW_G current authority minimally so pool-level objective is frozen while P5/P7 sensor implementation is redesignable under this task.
+- Preserve provenance: old original-sensor definitions remain historical/recovery evidence, not deleted.
+- Update CURRENT_STATUS only at durable checkpoints/outer terminal.
+This sync is not a user gate.
 
-D. do-job semantics
-Update documentation/tooling/tests as minimally necessary so "do job" for execution_scope ROADMAP_JOB means continue the current active Job under its Contract rather than intentionally stop at each internal task boundary.
-Do not break existing TASK-scoped dispatch compatibility.
+PHASE 1 — P5/P7 REDESIGN RESEARCH, NO PERFORMANCE SELECTION:
+Use incremental reads and current official/source authorities. Do not broad-rescan Run One.
 
-E. Tests
-Add focused regression coverage proving at least:
-- ROADMAP_JOB dispatch can remain one RUNNING transaction through multiple internal checkpoints.
-- internal COMPLETE does not require terminal ACK.
-- BLOCKED_PATH with a declared remaining authorized path cannot outer-terminalize BLOCKED.
-- outer BLOCKED requires alternatives-exhausted evidence.
-- PENDING still requires outside-envelope/reserved user decision.
-- TASK-scoped legacy behavior remains compatible.
-- coordinator-owned planning is not recreated on Codex side.
-- no daemon/watcher/new control-plane authority is introduced.
+A. P5 candidate sensor families to evaluate may include, but are not limited to:
+- monthly revenue growth breadth / deterioration breadth;
+- operating-profit or operating-margin breadth;
+- EPS/profitability breadth when first-release PIT reconstruction is defensible;
+- cash-flow / FCF / capex-return deterioration breadth;
+- export / electronic export / demand/order momentum when official release timing is reproducible;
+- semiconductor/ICT demand breadth only if distinct from P6 macro export activity and source/PIT semantics are clear.
 
-PHASE 2 ??USE THE NEW CONTROLLER IMMEDIATELY FOR JOB2
+B. P7 candidate sensor families may include, but are not limited to:
+- broad Taiwan market valuation level/percentile (P/E, P/B, earnings yield) under a defensible cross-market universe;
+- equity-risk-premium style valuation spread where Taiwan 10Y and market earnings yield are aligned;
+- margin leverage level/growth normalized by defensible same-scope market value;
+- TSMC/top-N concentration and broader market-cap concentration;
+- sector concentration/HHI with dated industry/lifecycle mapping;
+- turnover/speculative participation normalized by market value;
+- IPO/new-listing speculative activity;
+- unprofitable/high-valuation speculative participation if PIT profitability and universe are reconstructible;
+- foreign ownership/crowding concentration where publication/vintage chain is defensible.
 
-After Phase 1 local tests/audits pass, DO NOT terminalize merely because the controller implementation is complete. Continue the SAME RUNNING outer transaction into active Job2 using CENTRAL/ACTIVE_JOB_CONTRACT.json.
+For each proposed sensor record:
+- economic construct and why it belongs to P5 or P7;
+- formula/risk direction/cadence;
+- exact universe/population;
+- official/free source identity and source tier;
+- historical 2017-2025 coverage;
+- observation/release/available-at timing;
+- revision/vintage behavior;
+- forward reproducibility;
+- deterministic reconstruction path;
+- redundancy versus other sensors/pools;
+- chosen weight and rationale;
+- whether it replaces an old slot, retains an old sensor, or is a new redesigned sensor.
+No downstream performance evidence is allowed in this selection.
 
-Job2 north-star objective:
-With Job1 frozen alpha rules unchanged, 2026 sealed, PIT-safe/real-world executable inputs only, optimize the Job2 stacking/safety/capital/portfolio system so that for each calendar year 2017-2025 an independent NT$1,000,000 starting capital produces the strongest defensible year-end wealth/result, while controlling unacceptable MDD, fragility/overfit, capital inefficiency, and execution infeasibility. Secondary diagnostics explain this primary objective; they do not replace it.
+C. Sensor-set selection:
+- Build a small number of coherent P5 and P7 pool-design Candidates based on economic completeness, PIT/source strength, coverage, redundancy, interpretability, and forward maintainability.
+- Use project research/data/validation procedures; do not use optimize against strategy PnL for choosing the sensor set.
+- Select the strongest defensible pool design autonomously when evidence clearly dominates. If there is a genuinely irreducible MATERIAL conceptual trade-off between pool designs that existing objectives cannot resolve, PENDING may be used; ordinary differences are not a user gate.
+- Prefer a robust pool with enough independent weight coverage to satisfy the formal breadth test over a fragile many-sensor design.
 
-CURRENT PREREQUISITE ??BLOCK A / FORMAL G:
-The current state is NOT yet a genuine all-paths-exhausted Job blocker merely because P5.1 awaits a second forward capture.
-Resume P5/P7 closure and exhaust currently actionable authorized alternatives.
+PHASE 2 — MATERIALIZE / VALIDATE REDESIGNED P5/P7:
+- Materialize official/raw/derived evidence with provenance/hashes.
+- Implement deterministic 2017-2025 daily or release-held-forward series using only data actually available at each decision time.
+- Validate forward source/reproduction chain under the project trust doctrine.
+- Update DATA dependency/trust authority only where justified.
+- Validate pool-level coverage by year and sensor contribution.
+- Rebuild/reconcile TW-G daily ledger using redesigned P5/P7 while preserving all other G engine semantics.
+- Produce exact before/after semantic map showing old P5/P7 implementation -> new redesigned pool implementation.
+- Run no strategy PnL/NAV/alpha evaluation during sensor design or G reconstruction.
 
-Known current evidence:
-- Candidate B requires P5 >= 4.8/12 and P7 >= 3.2/8 valid weight over the required share of a complete year.
-- P5.1 historical MOPS replay exists; first forward capture exists but is not yet continuous-forward-chain certified.
-- P5.1 alone = 2.5/12.
-- JOB2A5 identified other unresolved original paths including P5.3, P5.5, P5.8 and P7.1/P7.2/P7.3/P7.4/P7.5/P7.7/P7.8/P7.9, plus frozen semantic-break slots that must remain NA unless exact semantics can be restored.
-- Existing semantic-equivalent proxy authority remains available under ACTIVE_JOB_CONTRACT when exact mapping/timing/units/continuity/revision/forward reproducibility are proven.
+PHASE 3 — FORMAL G RELEASE:
+Apply the selected Balanced Engine-Aligned formal release philosophy to the redesigned pool implementation.
+- P1/P6/global degraded rules remain as already approved.
+- P2/P3/P4 existing requirements remain.
+- P5/P7 remain complete-year breadth gates under their redesigned pool budgets.
+- mathematical warm-up remains distinct from source gaps.
+If the predicate passes:
+- materialize the formal 2017-2025 G ledger/release evidence;
+- validate Module/Data/reference/PIT integrity;
+- immediately continue into Blocks B-G under the same ROADMAP_JOB lock.
+If it fails:
+- continue redesign/source work while an actionable in-envelope path remains.
+- outer BLOCKED only with alternatives-exhausted proof under GOV79R controller rules.
 
-Required Block-A continuation behavior:
-1. Build a current path ledger for every P5/P7 sensor that could contribute to the required weights. Mark ACTIONABLE_NOW / FUTURE_EVIDENCE_ONLY / SEMANTIC_BREAK / EXHAUSTED / OUTSIDE_ENVELOPE with evidence.
-2. Do not wait on P5.1 while other ACTIONABLE_NOW paths exist.
-3. Pursue actionable exact/official or authorized semantic-equivalent source chains in priority order based on expected coverage contribution, source authority, historical availability, and closure cost.
-4. Primary/official deterministic sources preferred. Alternate/proxy paths require explicit sensor mapping, timing, scale, continuity, revision, universe/taxonomy, historical interval, and forward reproducibility evidence.
-5. Apply the approved continuous-forward-chain historical doctrine; never favorable-fill unknowns.
-6. After each meaningful closure batch, update DATA trust only where justified and recompute Candidate-B pool/year/row readiness.
-7. Continue until either:
-   a) Candidate B formal G release passes -> materialize formal G ledger and immediately proceed to B-G; or
-   b) every present in-envelope P5/P7 path that can materially contribute is exhausted/unavailable -> outer Job2 may become evidence-backed BLOCKED under the new alternatives-exhausted contract.
-8. A provider WAF failure alone is a path failure, not a Job blocker; try alternate official endpoints, archived official bulk, semantic-equivalent authorized sources, or other sensors when allowed.
-9. Do not weaken Candidate B breadth or G semantics merely to pass.
+PHASE 4 — JOB2 B-G, CONDITIONAL ON FORMAL G RELEASE:
+North-star:
+For each calendar year 2017-2025 independently start with NT$1,000,000 and maximize defensible year-end wealth within PIT-safe/real-world executable constraints, while avoiding unacceptable MDD, fragility/overfit, capital inefficiency, and infeasible execution. Secondary diagnostics explain the primary wealth result.
 
-IF BLOCK A RELEASES ??CONTINUE B-G WITHOUT USER STOP:
-Use the integrated workflow from GOV78R:
-research/data -> optimize -> Candidate -> validation -> profit_sum/performance as applicable -> recursive optimize when evidence warrants -> finalist Candidate(s).
+B. Causal stacking/cross-lane confirmation:
+- frozen Job1 Monster50/Rapid20 alpha rules unchanged;
+- optimize only Job2-owned stacking/confirmation;
+- Candidate creation/comparison autonomous.
 
-B-G authority:
-- Job1 Monster50/Rapid20 Select/Entry/Profit/Exit frozen rules are immutable here.
-- Job2 may recursively cross-compare/backtrack/retune/recombine B-G within Job2 ownership.
-- G remains outer market-safety/exposure permission under current architecture; do not cross back into frozen Job1 alpha/G-conditioned alpha behavior reserved to Job4.
-- Candidate creation/validation/comparison is autonomous; Freeze remains user-owned.
-- Real-world facts/fees/taxes/available-at/executable prices/settlement/slippage are evidence constraints, not performance knobs.
-- Within feasible reality, allocation/sizing/execution policy may be optimized for integrated outcomes.
+C. Crash:
+- optimize PIT-safe generated Crash state/permission Candidates;
+- assess protection, false positives, missed upside, MDD.
 
-B:
-Optimize causal stacking/cross-lane confirmation with frozen Job1 outputs.
+D. Recovery:
+- jointly optimize Recovery with G/Crash evidence;
+- assess delay, false recovery, missed upside and re-entry quality.
 
-C:
-Optimize Crash candidates using forward-generated/PIT-safe state/permission architecture; assess protection, false positives, missed upside, MDD.
+E. Allocation/M:
+- optimize ranking/allocation inside G/Crash limits;
+- G remains outer exposure permission under current architecture, not Job1 alpha ranking.
 
-D:
-Optimize Recovery jointly with Crash/G evidence; assess recovery delay, false recovery, missed upside.
+F. Sizing:
+- optimize size/add/reduce inside caps;
+- no leverage/short directional/derivative directional exposure.
 
-E:
-Optimize Allocation/M and branch priority inside G/Crash limits; G does not exceed/replace current architecture role.
+G. Portfolio/daily NAV:
+- executable accounting/execution facts are evidence constraints, not free knobs;
+- use SKILLS/profit_sum/SKILL.md YEARLY_RESET;
+- each 2017-2025 calendar year independently begins NT$1,000,000;
+- PRIMARY table: year, starting capital, year-end value, yearly return.
+- SECONDARY: MDD, utilization, idle cash, turnover, opportunity loss, exposure, Crash false positives, Recovery delay, missed upside, robustness/execution.
 
-F:
-Optimize sizing/add/reduce, never beyond G cap; no leverage/short directional/derivatives directional exposure.
+Recursive optimization:
+- B-G may cross-compare/backtrack/retune/recombine under Job2 ownership using full-stack evidence.
+- Job1 freeze remains immutable.
+- use small attributable experimental deltas while allowing recursive full-stack search.
+- stop when Pareto frontier/robust region is materially stable and further search adds little value/information; do not chase trivial CAGR noise.
 
-G:
-Build executable daily NAV and apply SKILLS/profit_sum/SKILL.md YEARLY_RESET:
-2017..2025 each start NT$1,000,000 independently; primary output for every year = year-end value + yearly return.
-Secondary: MDD, utilization, idle cash, opportunity loss, turnover, exposure, crash false positives, recovery delay, missed upside, robustness/execution.
+Final workflow:
+research/data -> optimize -> Candidate -> validation -> profit_sum/performance as applicable -> recursive optimize -> finalist Candidate(s) -> GPT coordinator review -> USER Freeze -> validation Freeze profile -> release.
+Do not Freeze or enter Job3 automatically.
 
-Recursive loop:
-Use full-stack profit_sum/performance evidence to revisit B-G candidates where justified. One local winner need not remain globally optimal. Preserve attribution with small reproducible deltas while allowing cross-block iterative search. Stop the optimization loop when the Pareto frontier/robust region is materially stable and further search adds little information/value; do not chase trivial CAGR noise indefinitely.
-
-FINAL JOB2 USER GATE:
-Only after Job2 conclusion package exists:
-- integrity/PIT status;
-- primary 2017-2025 NT$1M -> year-end table;
-- up to 3 meaningful finalists only if genuine trade-offs remain;
-- MDD/utilization/robustness/execution/risk comparison;
-- concise B-G attribution;
-- recommendation;
-- exact Freeze/cross-Job decision required from user.
-Do not Freeze or enter Job3 without user decision.
-
-skills_integration:
-Use project-local TW_Stock skills as domain procedures. Use global diagnosing-bugs/TDD/implement/code-review as supporting HOW where applicable. Do not create new domain skills.
+job_controller_rules:
+- Same outer ROADMAP_JOB RUNNING lock across all internal phases.
+- Internal COMPLETE/BLOCKED_PATH are checkpoints only.
+- Continue alternative in-envelope paths automatically.
+- PENDING only for exact reserved-user/outside-envelope decision.
+- BLOCKED only when all present productive in-envelope alternatives are exhausted.
+- Do not stop just because P5/P7 redesign, G release, B, C, D, E, F, or G individually completes.
 
 outputs:
-- minimal Job-scoped controller/lifecycle authority and tooling/tests
-- RESULTS/GOV79R_JOB_SCOPED_AUTO_CHAINING_AND_JOB2_RESUME_20260919.md
-- internal Job2 work-unit evidence/checkpoints as needed without new gpt-dispatch terminal transactions
-- updated CURRENT_STATUS only at durable checkpoints/outer terminal
-- if Job2 reaches conclusion: full Job2 conclusion package
-- if truly blocked: alternatives-exhausted blocker matrix
+- updated active Job2 contract and P5/P7 pool-level authority
+- P5/P7 redesign research/evidence and semantic map
+- redesigned P5/P7 deterministic historical panels
+- formal G ledger/release if predicate passes
+- downstream B-G Candidate/evidence artifacts if unlocked
+- Job2 2017-2025 YEARLY_RESET primary wealth table if unlocked
+- RESULTS/JOB2_P5P7_POOL_REDESIGN_THROUGH_G_20260919.md
+- final Job2 conclusion package if reached
+- alternatives-exhausted blocker proof only if genuinely necessary
 
 verification:
-- focused controller lifecycle tests
-- dispatch/terminal regression tests
-- rule audit
-- repository ownership audit
-- model/reference/dependency audits where touched
-- git diff --check
-- workspace hygiene
+- no strategy performance used for P5/P7 sensor selection/design
 - no 2026 strategy outcome leakage
-- exact final main SHA governance.yml SUCCESS before ONE outer terminal ACK
+- P1-P4/P6 and global G engine unchanged except explicit P5/P7 redesign interface
+- Job1 frozen alpha unchanged
+- source/PIT/replay/data dependency validation
+- Candidate/Validation lifecycle audits
+- profit_sum/performance separation
+- rule audit, repository ownership audit, model/reference/dependency audits
+- git diff --check, workspace hygiene
+- exact final main SHA governance.yml SUCCESS before outer terminal ACK
 
 completion:
-GOV79R_JOB_CONTROLLER_AND_JOB2_COMPLETE
-GOV79R_JOB_CONTROLLER_AND_JOB2_BLOCKED
-GOV79R_JOB_CONTROLLER_AND_JOB2_PENDING_USER
-GOV79R_JOB_CONTROLLER_AND_JOB2_FAILED
+JOB2_P5P7_REDESIGN_AND_JOB2_COMPLETE
+JOB2_P5P7_REDESIGN_AND_JOB2_BLOCKED
+JOB2_P5P7_REDESIGN_AND_JOB2_PENDING_USER
+JOB2_P5P7_REDESIGN_AND_JOB2_FAILED
 
 interruption_rule:
-Do not yield merely because Phase 1 controller work completed, an internal work unit completed, one source path failed, one Candidate failed, one block checkpoint finished, or a new internal next step is obvious. Remain ACTIVE and continue.
-PENDING only for exact reserved-user/outside-envelope decision.
-INTERRUPTED only for genuine short-lived external result/CI or unavoidable execution interruption.
-BLOCKED only after alternatives-exhausted evidence proves no current in-envelope productive path can advance the active Job prerequisite.
+Do not yield after authority sync, redesign research, a sensor-set Candidate choice, source materialization, formal G release, or any B-G block checkpoint. Continue under the Job controller.
+PENDING only for Freeze, cross-Job transition, irreducible material trade-off, true topology/frozen-boundary change outside this authorization, or another exact reserved-user decision.
+INTERRUPTED only for a short-lived external result/CI or unavoidable execution interruption.
+BLOCKED only after all present in-envelope productive alternatives are exhausted with required evidence.
