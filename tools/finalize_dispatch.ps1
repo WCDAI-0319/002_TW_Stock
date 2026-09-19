@@ -40,11 +40,15 @@ if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
 $skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
 $skillRoutingPolicy = Join-Path $root 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $root 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
-$runningState = [string](git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
+$runningState = @(git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
 $taskClass = Get-DispatchValue $input 'task_class'
 $recordedRouteClass = Get-DispatchValue $runningState 'skill_route_class'
+$recordedSkillChain = Get-DispatchValue $runningState 'resolved_skill_chain'
 $routerTransition = $null
-if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf) -and $recordedRouteClass) {
+if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf) -and $taskClass) {
+    if (-not $recordedRouteClass) { throw 'NOT_TERMINAL:routed_running_state_missing_skill_route_class' }
+    if (-not $recordedSkillChain) { throw 'NOT_TERMINAL:routed_running_state_missing_resolved_skill_chain' }
+    if ($recordedRouteClass -ne $taskClass) { throw 'NOT_TERMINAL:routed_running_state_route_class_mismatch' }
     if ($taskClass -eq 'architecture_review' -and $Status -eq 'COMPLETE') {
         $reviewPolicy = Get-Content -LiteralPath $skillRoutingPolicy -Raw | ConvertFrom-Json
         $reviewEvidence = Get-Content -LiteralPath (Join-Path $root $Evidence) -Raw

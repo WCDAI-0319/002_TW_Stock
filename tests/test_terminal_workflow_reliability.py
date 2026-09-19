@@ -1,3 +1,5 @@
+import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -8,6 +10,7 @@ from tools.remote_governance_verification import resolve_auth_token
 
 ROOT = Path(__file__).resolve().parents[1]
 TERMINAL_EVIDENCE = ROOT / "tools" / "validate_terminal_evidence.ps1"
+FINALIZER = ROOT / "tools" / "finalize_dispatch.ps1"
 TASK_ID = "GOV74R-TERMINAL-WORKFLOW-RELIABILITY-FIX-20260919"
 
 
@@ -82,6 +85,125 @@ class TerminalWorkflowReliabilityTests(unittest.TestCase):
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn("PASS", result.stdout)
+
+
+class FinalizerArchitectureReviewStateTests(unittest.TestCase):
+    task_id = "GOV76B-FINALIZER-ROUTE-METADATA-TEST"
+
+    @staticmethod
+    def _git(root: Path, *args: str) -> str:
+        result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+        if result.returncode:
+            raise RuntimeError(result.stderr)
+        return result.stdout.strip()
+
+    def _fixture(self, include_route_metadata: bool) -> tuple[tempfile.TemporaryDirectory, Path, str]:
+        temporary = tempfile.TemporaryDirectory()
+        root = Path(temporary.name) / "repo"
+        self._git(root.parent, "init", "--bare", "--initial-branch=main", str(root.parent / "origin.git"))
+        self._git(root.parent / "origin.git", "config", "core.logAllRefUpdates", "true")
+        self._git(root.parent, "clone", str(root.parent / "origin.git"), str(root))
+        self._git(root, "config", "user.email", "test@example.invalid")
+        self._git(root, "config", "user.name", "terminal workflow test")
+        tools = root / "tools"
+        central = root / "CENTRAL"
+        results = root / "RESULTS"
+        tools.mkdir(parents=True)
+        central.mkdir()
+        results.mkdir()
+        shutil.copy2(FINALIZER, tools / "finalize_dispatch.ps1")
+        shutil.copy2(ROOT / "tools" / "skill_router.py", tools / "skill_router.py")
+        (tools / "validate_terminal_evidence.ps1").write_text("'PASS'\n", encoding="utf-8")
+        (tools / "ack_dispatch.ps1").write_text(
+            "param()\n"
+            "git checkout gpt-dispatch | Out-Null\n"
+            "$input = (Get-Content CENTRAL/CODEX_INPUT.md) -replace '^status:\\s*READY$', 'status: COMPLETE'\n"
+            "$state = (Get-Content CENTRAL/CODEX_JOB_STATE.md) -replace '^status:\\s*RUNNING$', 'status: COMPLETE'\n"
+            "[System.IO.File]::WriteAllLines((Join-Path (Get-Location) 'CENTRAL/CODEX_INPUT.md'), [string[]]$input)\n"
+            "[System.IO.File]::WriteAllLines((Join-Path (Get-Location) 'CENTRAL/CODEX_JOB_STATE.md'), [string[]]$state)\n"
+            "git add CENTRAL; git commit -m 'ack stub' | Out-Null; git push origin gpt-dispatch | Out-Null\n"
+            "git checkout main | Out-Null\n",
+            encoding="utf-8",
+        )
+        shutil.copy2(ROOT / "CENTRAL" / "SKILL_ROUTING_POLICY.json", central / "SKILL_ROUTING_POLICY.json")
+        (central / "ARCHITECTURE_REVIEW_STATE.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "last_architecture_review_at": None,
+                    "qualifying_dispatch_count_since_review": 0,
+                    "counted_task_ids_since_review": [],
+                    "last_reviewed_roadmap_phase": None,
+                    "last_architecture_review_task_id": None,
+                    "last_architecture_review_main_sha": None,
+                }
+            ),
+            encoding="utf-8",
+        )
+        (results / "evidence.md").write_text(
+            "# evidence\n\nArchitecture findings\n\nNext-job plan\n",
+            encoding="utf-8",
+        )
+        self._git(root, "add", ".")
+        self._git(root, "commit", "-m", "base")
+        self._git(root, "push", "origin", "main")
+        base = self._git(root, "rev-parse", "HEAD")
+        self._git(root, "checkout", "-b", "gpt-dispatch")
+        input_text = (
+            "status: READY\n"
+            f"task_id: {self.task_id}\n"
+            "task_class: architecture_review\n"
+            "mainline_job: JOB2\n"
+        )
+        (central / "CODEX_INPUT.md").write_text(input_text, encoding="utf-8")
+        state_text = "status: RUNNING\n" + f"task_id: {self.task_id}\n"
+        if include_route_metadata:
+            state_text += "skill_route_class: architecture_review\nresolved_skill_chain: global:improve-codebase-architecture\n"
+        (central / "CODEX_JOB_STATE.md").write_text(state_text, encoding="utf-8")
+        self._git(root, "add", "CENTRAL")
+        self._git(root, "commit", "-m", "running dispatch")
+        self._git(root, "push", "origin", "gpt-dispatch")
+        self._git(root, "checkout", "main")
+        runtime = tools / ".runtime" / "codex"
+        runtime.mkdir(parents=True)
+        (runtime / "CODEX_INPUT.md").write_text(input_text, encoding="utf-8")
+        return temporary, root, base
+
+    def _run_finalizer(self, root: Path) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [
+                "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(root / "tools" / "finalize_dispatch.ps1"),
+                "-TaskId", self.task_id,
+                "-Status", "COMPLETE",
+                "-Evidence", "RESULTS/evidence.md",
+                "-InputBlob", "fixture-blob",
+            ],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_architecture_review_terminal_reset_and_sha_binding_use_multiline_running_metadata(self):
+        temporary, root, _ = self._fixture(include_route_metadata=True)
+        with temporary:
+            result = self._run_finalizer(root)
+            self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+            state = json.loads((root / "CENTRAL" / "ARCHITECTURE_REVIEW_STATE.json").read_text(encoding="utf-8"))
+            self.assertIsNotNone(state["last_architecture_review_at"])
+            self.assertEqual(0, state["qualifying_dispatch_count_since_review"])
+            self.assertEqual([], state["counted_task_ids_since_review"])
+            self.assertEqual("JOB2", state["last_reviewed_roadmap_phase"])
+            self.assertEqual(self.task_id, state["last_architecture_review_task_id"])
+            review_evidence_sha = self._git(root, "rev-parse", "HEAD^")
+            self.assertEqual(review_evidence_sha, state["last_architecture_review_main_sha"])
+            self._git(root, "merge-base", "--is-ancestor", state["last_architecture_review_main_sha"], "HEAD")
+
+    def test_routed_running_task_missing_route_metadata_fails_closed(self):
+        temporary, root, _ = self._fixture(include_route_metadata=False)
+        with temporary:
+            result = self._run_finalizer(root)
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("NOT_TERMINAL:routed_running_state_missing_skill_route_class", result.stderr + result.stdout)
 
 
 if __name__ == "__main__":

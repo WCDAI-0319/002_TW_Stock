@@ -165,6 +165,11 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
         self.assertEqual([], reset["counted_task_ids_since_review"])
         self.assertEqual("JOB3", reset["last_reviewed_roadmap_phase"])
         self.assertEqual("ARCH-NEW", reset["last_architecture_review_task_id"])
+        next_task_gate = skill_router.evaluate_architecture_gate(
+            reset, "JOB3", "code_workflow", self.NOW + timedelta(minutes=1), task_id="TASK-A"
+        )
+        self.assertFalse(next_task_gate.required)
+        self.assertNotIn("unreviewed_baseline", next_task_gate.reasons)
         bound = skill_router.bind_review_main_sha(reset, "ARCH-NEW", "b" * 40)
         replay = skill_router.apply_terminal_transition(
             copy.deepcopy(bound), {"task_id": "ARCH-NEW", "task_class": "architecture_review"}, "COMPLETE", "JOB3", self.NOW + timedelta(minutes=1)
