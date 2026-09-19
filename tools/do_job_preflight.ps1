@@ -163,7 +163,15 @@ $skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
 $skillRoutingPolicy = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $RepoPath 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
 $roadmapPath = Join-Path $RepoPath 'CENTRAL/ROADMAP.md'
+$activeJobContract = Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
 $routerPayload = $null
+if (Test-Path -LiteralPath $activeJobContract -PathType Leaf) {
+    if ($inbox.job_contract -ne 'CENTRAL/ACTIVE_JOB_CONTRACT.json') { Stop-Preflight 'dispatch must inherit the active Job Contract by exact reference' $ChangedPaths }
+    try {
+        $contract = Get-Content -LiteralPath $activeJobContract -Raw | ConvertFrom-Json
+        if ($contract.status -ne 'ACTIVE' -or $contract.mainline_job -ne $inbox.mainline_job) { Stop-Preflight 'active Job Contract does not match dispatch mainline_job' $ChangedPaths }
+    } catch { Stop-Preflight "active Job Contract failed closed: $($_.Exception.Message)" $ChangedPaths }
+}
 if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
     if (-not (Test-Path -LiteralPath $roadmapPath -PathType Leaf)) { Stop-Preflight "skill routing failed closed: ROADMAP phase authority missing" $ChangedPaths }
     try {
@@ -173,10 +181,6 @@ if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -Litera
         $routerPayload = $routerOutput | ConvertFrom-Json
     } catch {
         Stop-Preflight "skill routing failed closed: $($_.Exception.Message)" $ChangedPaths
-    }
-    if ($routerPayload.architecture_review_gate.required) {
-        $reasons = @($routerPayload.architecture_review_gate.reasons) -join ','
-        Stop-Preflight "architecture review required before RUNNING lock: $reasons" $ChangedPaths
     }
 }
 
@@ -195,7 +199,7 @@ if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the contro
 
 $routeClass = if ($routerPayload) { [string]$routerPayload.task_class } else { '' }
 $resolvedChain = if ($routerPayload) { @($routerPayload.resolved_skill_chain) -join '|' } else { '' }
-$reviewTriggers = if ($routerPayload) { @($routerPayload.architecture_review_gate.reasons) -join ',' } else { '' }
+$reviewTriggers = if ($routerPayload -and $routerPayload.architecture_review_gate.due) { @($routerPayload.architecture_review_gate.reasons) -join ',' } else { '' }
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob $routeClass $resolvedChain $reviewTriggers } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 git fetch origin $DispatchBranch
 $runningHead = (git rev-parse "origin/$DispatchBranch").Trim()

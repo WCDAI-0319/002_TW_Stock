@@ -44,6 +44,7 @@ $runningState = @(git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
 $taskClass = Get-DispatchValue $input 'task_class'
 $recordedRouteClass = Get-DispatchValue $runningState 'skill_route_class'
 $recordedSkillChain = Get-DispatchValue $runningState 'resolved_skill_chain'
+$recordedReviewDueReasons = Get-DispatchValue $runningState 'architecture_review_triggers'
 $routerTransition = $null
 $reviewStateAlreadyBound = $false
 if ($taskClass -eq 'architecture_review' -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
@@ -66,7 +67,9 @@ if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -Litera
         }
     }
     $python = Resolve-PythonExecutable
-    $routerOutput = (& $python $skillRouter terminal --input (Join-Path $root 'tools/.runtime/codex/CODEX_INPUT.md') --policy $skillRoutingPolicy --state $architectureReviewState --status $Status 2>&1 | Out-String).Trim()
+    $dueArguments = @()
+    if ($recordedReviewDueReasons) { $dueArguments = @('--due-reasons', $recordedReviewDueReasons) }
+    $routerOutput = (& $python $skillRouter terminal --input (Join-Path $root 'tools/.runtime/codex/CODEX_INPUT.md') --policy $skillRoutingPolicy --state $architectureReviewState --status $Status @dueArguments 2>&1 | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:architecture_review_state_update_failed:$routerOutput" }
     $routerTransition = $routerOutput | ConvertFrom-Json
     git add -- $architectureReviewState

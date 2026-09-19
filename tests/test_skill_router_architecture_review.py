@@ -110,7 +110,7 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
         state.update(changes)
         return state
 
-    def test_49_to_50_prospectively_requires_one_review(self):
+    def test_49_to_50_prospectively_marks_due_without_blocking(self):
         state = self._state(
             last_architecture_review_at=(self.NOW - timedelta(days=6)).isoformat().replace("+00:00", "Z"),
             qualifying_dispatch_count_since_review=49,
@@ -119,7 +119,8 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
         gate = skill_router.evaluate_architecture_gate(
             state, "JOB2", "code_workflow", self.NOW
         )
-        self.assertTrue(gate.required)
+        self.assertFalse(gate.required)
+        self.assertTrue(gate.due)
         self.assertEqual(["dispatch_count"], gate.reasons)
 
     def test_six_days_does_not_trigger_but_seven_days_does(self):
@@ -127,16 +128,19 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
         self.assertFalse(skill_router.evaluate_architecture_gate(state, "JOB2", "code_workflow", self.NOW).required)
         state["last_architecture_review_at"] = (self.NOW - timedelta(days=7)).isoformat().replace("+00:00", "Z")
         gate = skill_router.evaluate_architecture_gate(state, "JOB2", "code_workflow", self.NOW)
-        self.assertTrue(gate.required)
+        self.assertFalse(gate.required)
+        self.assertTrue(gate.due)
         self.assertEqual(["calendar_age"], gate.reasons)
 
-    def test_phase_transition_blocks_new_phase_work_but_allows_the_review(self):
+    def test_phase_transition_marks_due_without_blocking_new_phase_work(self):
         state = self._state()
         gate = skill_router.evaluate_architecture_gate(state, "JOB3", "research_data", self.NOW)
-        self.assertTrue(gate.required)
+        self.assertFalse(gate.required)
+        self.assertTrue(gate.due)
         self.assertIn("roadmap_phase", gate.reasons)
         review_gate = skill_router.evaluate_architecture_gate(state, "JOB3", "architecture_review", self.NOW)
         self.assertFalse(review_gate.required)
+        self.assertFalse(review_gate.due)
 
     def test_simultaneous_triggers_coalesce_to_one_required_review(self):
         state = self._state(
@@ -145,9 +149,10 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
             counted_task_ids_since_review=[f"TASK-{i}" for i in range(49)],
         )
         gate = skill_router.evaluate_architecture_gate(state, "JOB3", "code_workflow", self.NOW)
-        self.assertTrue(gate.required)
+        self.assertFalse(gate.required)
+        self.assertTrue(gate.due)
         self.assertEqual({"calendar_age", "dispatch_count", "roadmap_phase"}, set(gate.reasons))
-        self.assertEqual(1, gate.review_jobs_required)
+        self.assertEqual(0, gate.review_jobs_required)
 
     def test_terminal_transition_counts_unique_locks_but_not_review_itself(self):
         state = self._state()
@@ -272,7 +277,7 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
             self.assertIn("skill_route_class: code_workflow", locked)
             self.assertIn("resolved_skill_chain: global:implement|global:tdd|global:code-review", locked)
 
-    def test_unreviewed_baseline_blocks_a_non_review_job_before_lock(self):
+    def test_unreviewed_baseline_marks_due_and_allows_a_non_review_lock(self):
         temporary, repo, base = self._fixture(
             ArchitectureReviewTriggerTests._state(
                 last_architecture_review_at=None,
@@ -283,8 +288,10 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
         )
         with temporary:
             code, payload = self._preflight(repo, base)
-            self.assertNotEqual(0, code)
-            self.assertIn("architecture review required", payload["reason"])
+            self.assertEqual(0, code, payload)
+            self._git(repo, "fetch", "origin", "gpt-dispatch")
+            locked = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
+            self.assertIn("architecture_review_triggers: unreviewed_baseline", locked)
 
     def test_roadmap_phase_identity_requires_a_stable_job_heading(self):
         with tempfile.TemporaryDirectory() as root:

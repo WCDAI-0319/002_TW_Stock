@@ -26,6 +26,7 @@ class ResolvedSkill:
 @dataclass(frozen=True)
 class ArchitectureGate:
     required: bool
+    due: bool
     reasons: list[str]
     review_jobs_required: int
 
@@ -68,7 +69,7 @@ def load_policy(path: Path) -> dict[str, Any]:
 
 def load_state(path: Path) -> dict[str, Any]:
     state = json.loads(path.read_text(encoding="utf-8"))
-    if state.get("schema_version") != 1:
+    if state.get("schema_version") not in {1, 2}:
         raise RoutingError("unsupported architecture-review state schema")
     required = {
         "last_architecture_review_at",
@@ -81,6 +82,11 @@ def load_state(path: Path) -> dict[str, Any]:
     missing = sorted(required - set(state))
     if missing:
         raise RoutingError("architecture-review state missing: " + ", ".join(missing))
+    if state["schema_version"] == 1:
+        state.update({"architecture_review_due": False, "architecture_review_due_reasons": [], "architecture_review_due_at": None})
+        state["schema_version"] = 2
+    if not isinstance(state.get("architecture_review_due"), bool) or not isinstance(state.get("architecture_review_due_reasons"), list):
+        raise RoutingError("architecture-review due state is invalid")
     return state
 
 
@@ -160,7 +166,7 @@ def evaluate_architecture_gate(
 ) -> ArchitectureGate:
     review = (policy or {"architecture_review": {"calendar_days": 7, "qualifying_dispatches": 50}})["architecture_review"]
     if task_class == "architecture_review":
-        return ArchitectureGate(False, [], 0)
+        return ArchitectureGate(False, False, [], 0)
 
     reasons: list[str] = []
     last_review = _parse_time(state["last_architecture_review_at"])
@@ -180,7 +186,7 @@ def evaluate_architecture_gate(
     if last_phase is not None and last_phase != roadmap_phase:
         reasons.append("roadmap_phase")
 
-    return ArchitectureGate(bool(reasons), reasons, 1 if reasons else 0)
+    return ArchitectureGate(False, bool(reasons), reasons, 0)
 
 
 def describe_review_completion(
@@ -201,7 +207,7 @@ def describe_review_completion(
 
 def apply_terminal_transition(
     state: dict[str, Any], metadata: dict[str, str], terminal_status: str, roadmap_phase: str, now: datetime,
-    policy: dict[str, Any] | None = None,
+    policy: dict[str, Any] | None = None, due_reasons: list[str] | None = None,
 ) -> dict[str, Any]:
     task_id = metadata.get("task_id")
     if not task_id:
@@ -221,6 +227,9 @@ def apply_terminal_transition(
         state["last_reviewed_roadmap_phase"] = roadmap_phase
         state["last_architecture_review_task_id"] = task_id
         state["last_architecture_review_main_sha"] = None
+        state["architecture_review_due"] = False
+        state["architecture_review_due_reasons"] = []
+        state["architecture_review_due_at"] = None
         return state
 
     counted = list(state["counted_task_ids_since_review"])
@@ -228,6 +237,11 @@ def apply_terminal_transition(
         counted.append(task_id)
         state["counted_task_ids_since_review"] = counted
         state["qualifying_dispatch_count_since_review"] = len(counted)
+    if due_reasons:
+        prior = set(state["architecture_review_due_reasons"])
+        state["architecture_review_due_reasons"] = sorted(prior | set(due_reasons))
+        state["architecture_review_due"] = True
+        state["architecture_review_due_at"] = _format_time(now)
     return state
 
 
@@ -271,7 +285,8 @@ def _command_terminal(args: argparse.Namespace) -> dict[str, Any]:
     state = load_state(state_path)
     metadata = read_metadata(Path(args.input))
     now = _parse_time(args.now) or datetime.now(timezone.utc)
-    updated = apply_terminal_transition(state, metadata, args.status, metadata["mainline_job"], now, policy)
+    due_reasons = [reason for reason in (args.due_reasons or "").split(",") if reason]
+    updated = apply_terminal_transition(state, metadata, args.status, metadata["mainline_job"], now, policy, due_reasons)
     write_state(state_path, updated)
     return {
         "review_completed": metadata.get("task_class") == "architecture_review" and args.status == "COMPLETE",
@@ -302,6 +317,7 @@ def main() -> int:
     terminal.add_argument("--policy", required=True)
     terminal.add_argument("--state", required=True)
     terminal.add_argument("--status", required=True, choices=["COMPLETE", "BLOCKED", "FAILED"])
+    terminal.add_argument("--due-reasons", default="")
     terminal.add_argument("--now")
     bind = subparsers.add_parser("bind-review-sha")
     bind.add_argument("--state", required=True)

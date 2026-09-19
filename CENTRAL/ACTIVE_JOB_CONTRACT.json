@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+  "contract_id": "JOB2_ACTIVE_G_RELEASE_DECISION_ENVELOPE_20260919",
+  "status": "ACTIVE",
+  "mainline_job": "JOB2",
+  "objective": "Resolve the canonical formal G-release predicate before any authorized downstream Job2 Block work.",
+  "success_criteria": ["User selects or revises one formal G-release gate", "No downstream Block B-G work begins before that decision"],
+  "authority_pointers": ["CENTRAL/ROADMAP.md#Job-2", "CENTRAL/CURRENT_STATUS.md", "RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md", "RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"],
+  "frozen_boundaries": ["Job1 research freeze", "2026 sealed", "No G formula/weight/cap change", "No allocation, sizing, portfolio/NAV, compounding, or G-conditioned alpha work"],
+  "allowed_autonomous_decisions": ["In-envelope evidence validation and reconciliation", "Repairable tooling/test fixes", "Authorized source substitutions under existing data rules", "Candidate elimination that does not canonize a gate"],
+  "reserved_user_decisions": ["JOB2_G_RELEASE_GATE_SELECTION", "JOB2_G_RELEASE_GATE_REVISION", "JOB2_BLOCK_B_G_AUTHORIZATION"],
+  "hard_interrupt_criteria": ["Exact decision outside this envelope", "Explicit reserved-user decision", "Unavailable external dependency/result", "Unavoidable session ending", "Recoverable blocker"],
+  "soft_checkpoints": ["code-review where applicable", "Job drift check: objective, envelope, frozen authority, PIT/source/holdout, cumulative scope, next-block prerequisites, structural architecture risk"],
+  "closure_criteria": ["Record decision package and terminal evidence", "Synchronize current status", "Leave next authorized gate explicit"],
+  "provenance": ["CENTRAL/ROADMAP.md", "CENTRAL/CURRENT_STATUS.md", "RESULTS/GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_20260919.md"]
+}
