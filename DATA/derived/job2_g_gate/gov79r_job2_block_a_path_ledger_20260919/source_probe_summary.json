@@ -11,6 +11,6 @@
     {"id": "P7.5_TWSE_MARGIN", "http_status": 200, "payload_bytes": 95858, "semantic_result": "official 2017-01-12 and 2026-09-18 margin/issued-share/market-index-context bundles were retained; MI_INDEX is not a per-security close source, so denominator construction and PIT chain remain required"},
     {"id": "P7.7_TWSE_STOCK_DAY", "http_status": 200, "payload_bytes": 2442, "semantic_result": "retained official STOCK_DAY panels for 2330 contain 16 2017-01 and 14 2026-09 price rows; this is not full-universe, lifecycle, TPEx, or PIT certification evidence"},
     {"id": "P7.4_TPEX_MARKET_VALUE", "http_status": 200, "payload_bytes": 222540, "semantic_result": "retained dated official TPEx market-value panels for 2017-01-12 and 2026-09-18; sector taxonomy, lifecycle, cross-market join, and PIT availability remain unvalidated"},
-    {"id": "P7.2_CBC_10Y", "http_status": 200, "payload_bytes": 28339, "semantic_result": "official SDDS page reachable; exact series alignment remains required"}
+    {"id": "P7.2_CBC_10Y", "http_status": 200, "payload_bytes": 28339, "semantic_result": "CBC SDDS defines a daily highest-volume 10Y secondary-market weighted-average yield, publicly released next business day, with revisions marked; replayable historical extraction and matched market earnings-yield remain required"}
   ]
 }
