@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV75R-INSTALL-MATT-POCOCK-SKILLS-20260919
+status: READY
+task_id: GOV76R-SKILL-ROUTER-ARCHITECTURE-REVIEW-AUTOMATION-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b7207dd0bca9d351620b99212384f2a85b1059d3
+input_hash_or_blob: d633722b5aaa2bd009492e1e1dde4a6eec95bbf5
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f760f3a0d58e462d84d8a03d8f2206a40b0cee63
-dispatch_parent_commit: 313676798ef9033f16c152555565c787d5e12dce
+dispatch_base_commit: 4ec196b24b6332de53c5efacca2c5b1857d13a3e
+dispatch_parent_commit: 215ab70933e3c8d35245fee1a46e4da416a22bad
 mainline_job: JOB2
 uses_2026_outcomes: false
