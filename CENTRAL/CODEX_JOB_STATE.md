@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Exact-SHA governance CI is pending for main 2268a008eaad0192cc081cc4ab1a2dd2172b793b (run 35424372694); terminal ACK must wait for a successful result.
 task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 728d815377f07be31fa22d65266360f537ad0320
