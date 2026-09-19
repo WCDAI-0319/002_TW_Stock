@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV75R-INSTALL-MATT-POCOCK-SKILLS-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: b7207dd0bca9d351620b99212384f2a85b1059d3
@@ -8,3 +8,6 @@ dispatch_base_commit: f760f3a0d58e462d84d8a03d8f2206a40b0cee63
 dispatch_parent_commit: 313676798ef9033f16c152555565c787d5e12dce
 mainline_job: JOB2
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: f760f3a0d58e462d84d8a03d8f2206a40b0cee63
+running_input_blob: b7207dd0bca9d351620b99212384f2a85b1059d3
