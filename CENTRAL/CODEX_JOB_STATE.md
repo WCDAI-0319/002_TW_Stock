@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV76R-SKILL-ROUTER-ARCHITECTURE-REVIEW-AUTOMATION-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d633722b5aaa2bd009492e1e1dde4a6eec95bbf5
@@ -8,3 +8,6 @@ dispatch_base_commit: 4ec196b24b6332de53c5efacca2c5b1857d13a3e
 dispatch_parent_commit: 215ab70933e3c8d35245fee1a46e4da416a22bad
 mainline_job: JOB2
 uses_2026_outcomes: false
+executor_status: ACTIVE
+running_main_base: 4ec196b24b6332de53c5efacca2c5b1857d13a3e
+running_input_blob: d633722b5aaa2bd009492e1e1dde4a6eec95bbf5
