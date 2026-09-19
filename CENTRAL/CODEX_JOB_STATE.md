@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Resume decision authorized. On Continue, read DATA/Download/JOB2_BLOCK_C_RESUME_CRASH_SOURCE_AND_PROFIT_SUM_20260919.md on gpt-dispatch; resume same ROADMAP_JOB. It combines Crash D5/D7 source closure, stack-aware profit_sum checkpoint, and mandatory final YEARLY_RESET AUM/NAV profit_sum with Stage-2-only light-switch retune if needed.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
