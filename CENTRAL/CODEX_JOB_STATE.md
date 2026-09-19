@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main SHA 3b8b26e0c02489ece0db48d6c9b44ff5ebd7308f governance.yml is pending; resume only after exact-SHA CI terminal result.
+executor_status: ACTIVE
 task_id: GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 26ef1911b4c26ec6b482060f2cbd2d8319468ae1
