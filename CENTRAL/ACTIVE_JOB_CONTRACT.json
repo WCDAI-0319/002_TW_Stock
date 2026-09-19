@@ -73,7 +73,17 @@
       "G_PORTFOLIO_DAILY_NAV_AND_2017_2025_EVALUATION"
     ],
     "autonomy_rule": "Internal traceable tasks are not human gates. Block B-G work may begin after Block A has evidence-backed formal G release under the selected predicate; the chain remains sequential and subject to its declared prerequisites.",
-    "next_internal_execution_task": "JOB2-AUTONOMOUS-CONTINUATION-A5-THROUGH-G-20260919"
+    "next_internal_execution_task": "JOB2-AUTONOMOUS-CONTINUATION-A5-THROUGH-G-20260919",
+    "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "outer_transaction": "ROADMAP_JOB dispatches retain one outer RUNNING lock across internal work units; internal checkpoint status never creates a gpt-dispatch terminal transaction.",
+    "internal_path_rule": "A BLOCKED_PATH must enumerate remaining authorized alternatives and continue whenever one is actionable. Internal COMPLETE is a checkpoint, not a user-facing stop.",
+    "outer_blocked_evidence_required": [
+      "Blocked prerequisite",
+      "Attempted in-envelope paths",
+      "Unattempted paths and disposition",
+      "Exact evidence needed to unblock",
+      "No other productive in-envelope path"
+    ]
   },
   "frozen_boundaries": [
     "Job1 research freeze and functional Module Version cutover",

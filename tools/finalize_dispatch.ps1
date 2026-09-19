@@ -37,6 +37,15 @@ $token = if ($tokenMatch.Count -eq 1) { $tokenMatch[0].Matches[0].Groups[1].Valu
 & (Join-Path $PSScriptRoot 'validate_terminal_evidence.ps1') -RepoPath $root -TaskId $TaskId -Status $Status -Evidence $Evidence -TerminalStatusSyncToken $token
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
 
+$executionScope = Get-DispatchValue $input 'execution_scope'
+if ($Status -eq 'BLOCKED' -and $executionScope -eq 'ROADMAP_JOB') {
+    $controller = Join-Path $PSScriptRoot 'job_controller.py'
+    if (-not (Test-Path -LiteralPath $controller -PathType Leaf)) { throw 'NOT_TERMINAL:roadmap_job_controller_missing' }
+    $python = Resolve-PythonExecutable
+    & $python $controller validate-blocker --evidence (Join-Path $root $Evidence) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete' }
+}
+
 $skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
 $skillRoutingPolicy = Join-Path $root 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $root 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'

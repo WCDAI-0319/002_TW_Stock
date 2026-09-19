@@ -22,7 +22,7 @@ class DispatchRunningLockTests(unittest.TestCase):
         self._git(repo, "commit", "-m", message)
         return self._git(repo, "rev-parse", "HEAD")
 
-    def _repo(self) -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
+    def _repo(self, execution_scope: str = "TASK") -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
         temporary = tempfile.TemporaryDirectory()
         repo = Path(temporary.name)
         self._git(repo, "init", "-b", "main")
@@ -49,6 +49,7 @@ class DispatchRunningLockTests(unittest.TestCase):
             f"dispatch_base_commit: {base}\n"
             "mainline_job: JOB1\n"
             "uses_2026_outcomes: false\n"
+            f"execution_scope: {execution_scope}\n"
             "ingress: DATA/Download/lock/HANDOFF.md\n"
             + ("x" * 6000)
         )
@@ -129,6 +130,16 @@ class DispatchRunningLockTests(unittest.TestCase):
             self.assertIn("RUNNING", second["reason"])
             self.assertNotIn("dispatch_base_commit", second["reason"])
             self.assertEqual("main", self._git(repo, "branch", "--show-current"))
+
+    def test_roadmap_job_scope_is_durably_recorded_with_the_running_lock(self):
+        temporary, repo, base = self._repo("ROADMAP_JOB")
+        with temporary:
+            code, payload = self._preflight(repo, base)
+            self.assertEqual(0, code, payload)
+            self._git(repo, "fetch", "origin", "gpt-dispatch")
+            state = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
+            self.assertIn("status: RUNNING", state)
+            self.assertIn("execution_scope: ROADMAP_JOB", state)
 
     def test_write_scope_accepts_multiple_allowed_control_commits_after_declared_parent(self):
         temporary, repo, base = self._repo()

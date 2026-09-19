@@ -1,0 +1,15 @@
+{
+  "task_id": "GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919",
+  "label": "AVAILABILITY_ONLY_NON_FORMAL_NOT_PIT_CERTIFICATION_NOT_PERFORMANCE",
+  "retrieved_on": "2026-09-19",
+  "no_2026_strategy_outcomes_used": true,
+  "probes": [
+    {"id": "P5.3_P5.8_MOPS_XBRL", "http_status": 200, "payload_bytes": 65, "semantic_result": "portal redirect only; no source-contract claim"},
+    {"id": "P5.5_MOEA_EXPORT_ORDERS", "http_status": 200, "payload_bytes": 176243, "semantic_result": "official survey reachable; historical release chain unvalidated"},
+    {"id": "P7.1_TWSE_BWIBBU", "http_status": 200, "payload_bytes": 61, "semantic_result": "chosen query returned no data; endpoint parameters/trading-date validation remains required"},
+    {"id": "P7.3_P7.9_TWSE_QFIIS", "http_status": 200, "payload_bytes": 9875, "semantic_result": "official historical page reachable; fields and continuity unvalidated"},
+    {"id": "P7.5_TWSE_MARGIN", "http_status": 200, "payload_bytes": 106342, "semantic_result": "official 2021-04-20 response returned data; denominator and PIT chain remain required"},
+    {"id": "P7.4_TPEX_MARKET_VALUE", "http_status": 200, "payload_bytes": 9343, "semantic_result": "official historical page reachable; extraction contract remains required"},
+    {"id": "P7.2_CBC_10Y", "http_status": 200, "payload_bytes": 28339, "semantic_result": "official SDDS page reachable; exact series alignment remains required"}
+  ]
+}
