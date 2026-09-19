@@ -1,7 +1,7 @@
 status: READY
 task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: d73e8468f39c146514962d35ae88553c391fad09
+input_hash_or_blob: 728d815377f07be31fa22d65266360f537ad0320
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 95c43b41fc9085f237911e0c098d327828bb6e8e
