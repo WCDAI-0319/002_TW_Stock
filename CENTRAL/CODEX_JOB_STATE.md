@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main SHA 8274c5df26384743004f43c673e004892991440b governance.yml run 35425769353 is REMOTE_WORKFLOW_PENDING; final control-plane ACK waits for a successful exact-SHA run.
+executor_status: ACTIVE
 task_id: JOB2A4-TWG-DATA-TRUST-ALIGNMENT-AND-FORMAL-G-RELEASE-CLOSURE-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 6b48a491f27a8e5a61ec096ecfbe0c18973d67ed
