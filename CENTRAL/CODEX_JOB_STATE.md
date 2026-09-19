@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: User decision requested: consolidated Job2 launch-envelope questionnaire covering formal G release, autonomous source/PIT, candidate, Crash/Recovery, risk and interruption principles.
+executor_status: ACTIVE
 task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 728d815377f07be31fa22d65266360f537ad0320
