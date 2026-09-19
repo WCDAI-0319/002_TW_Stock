@@ -1,0 +1,49 @@
+{
+  "task_id": "GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919",
+  "label": "SOURCE_PROVENANCE_ONLY_NON_FORMAL_NOT_PIT_CERTIFICATION_NOT_PERFORMANCE",
+  "source_id": "SRC_TWG_P7_1",
+  "bundle": "TWSE_TPEX_ALL_MARKET_VALUATION_SAME_DATE",
+  "historical_route_probe_bundle": {
+    "raw_directory": "DATA/raw/forward_pit/SRC_TWG_P7_1_SAME_DATE_BUNDLE/20260919T090112_0000",
+    "trading_date": "2017-01-12",
+    "retrieved_at": "2026-09-19T09:01:12+00:00",
+    "source_urls": {
+      "TWSE_BWIBBU": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?date=20170112&selectType=ALL&response=json",
+      "TPEX_PE": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=106/01/12&cate="
+    },
+    "row_counts": {
+      "TWSE_BWIBBU": 891,
+      "TPEX_PE": 730
+    },
+    "sha256": {
+      "TWSE_BWIBBU": "11e4847884c2b1c6e9fb7e088a370f9c525de6aa95dd3fe7b5ecda275761bda3",
+      "TPEX_PE": "da9c7d6d81a715426ee0918fa024f934d11277a7f6c31110f8d4d3c620ff95b4"
+    },
+    "decision_use": "NOT_PERMITTED_PENDING_SOURCE_CHAIN_CERTIFICATION",
+    "trust_state_changed": false,
+    "no_2026_strategy_outcomes_used": true
+  },
+  "current_route_probe_bundle": {
+    "raw_directory": "DATA/raw/forward_pit/SRC_TWG_P7_1_SAME_DATE_BUNDLE/20260919T090113_0000",
+    "trading_date": "2026-09-18",
+    "retrieved_at": "2026-09-19T09:01:13+00:00",
+    "row_counts": {
+      "TWSE_BWIBBU": 1078,
+      "TPEX_PE": 887
+    },
+    "sha256": {
+      "TWSE_BWIBBU": "47f5b976b90b42fae2e170fb9f70b0478a85393ed07b5edab8035b846bfeacf7",
+      "TPEX_PE": "b9089f997b808e907ee3f47fe5accc4340f71040dae1b3038dd33539b4f0f7fa"
+    },
+    "decision_use": "NOT_PERMITTED_PENDING_SOURCE_CHAIN_CERTIFICATION",
+    "trust_state_changed": false,
+    "no_2026_strategy_outcomes_used": true
+  },
+  "remaining_requirements": [
+    "dated cross-market eligible-universe and lifecycle contract",
+    "same-date market-cap weights matched to both valuation panels",
+    "revision, missing, and outage treatment",
+    "exchange-publication or decision-time availability evidence",
+    "2017-2025 deterministic annual replay"
+  ]
+}
