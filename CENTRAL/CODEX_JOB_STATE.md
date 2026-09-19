@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: New actionable Block C route authorized. On Continue, read DATA/Download/JOB2_BLOCK_C_D5_D7_OFFICIAL_HISTORICAL_RECONSTRUCTION_PLAN_20260920.md on gpt-dispatch. TWSE MI_INDEX historical date reports are an official reconstruction candidate for 0050 OHLC + breadth; probe this route before treating Crash D5/D7 as externally exhausted. Preserve COMPOSITION_027 and LIGHT_SWITCH_015.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
