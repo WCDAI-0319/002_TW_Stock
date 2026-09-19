@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV77R-WORKFLOW-JOB-CONTRACT-AND-DEFERRED-REVIEW-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 0037051b5d39d15e39a06932462f7ada9481fa4d
@@ -9,3 +9,8 @@ dispatch_parent_commit: 1ce1b5180f4583aa450a9595fd4f4443cc632323
 mainline_job: JOB2
 uses_2026_outcomes: false
 task_class: code_workflow
+skill_route_class: code_workflow
+resolved_skill_chain: global:implement|global:tdd|global:code-review|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+executor_status: ACTIVE
+running_main_base: 71aa229819fce7031c91db56325889bc37313fed
+running_input_blob: 0037051b5d39d15e39a06932462f7ada9481fa4d
