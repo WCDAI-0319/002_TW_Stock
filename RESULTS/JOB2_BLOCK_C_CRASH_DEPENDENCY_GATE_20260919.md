@@ -20,3 +20,13 @@ availability/revision timing, followed by reproducible D7 generation and the
 documented D5 high==low convention resolution. Until then Recovery depends on
 the same unavailable D7 state, and Allocation/Sizing/Portfolio cannot receive a
 formal Crash permission input.
+
+## Resume audit — 2026-09-20
+
+The supplied legacy recovery package was inspected read-only. It contains
+2017--2025 nested yearly market archives plus M10 selected/yearly result tables,
+but no D5-to-D7 generator, observation-level publication/availability ledger,
+or revision inventory. It is retained historical comparison evidence only. The
+official forward capture establishes the first source-continuity observation;
+one capture is not a continuously reproducible forward chain and cannot waive
+the missing historical PIT evidence under the active reconstruction doctrine.
