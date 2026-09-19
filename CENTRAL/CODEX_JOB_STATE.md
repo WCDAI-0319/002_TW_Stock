@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Block C historical Crash D5/D7 PIT evidence remains externally unavailable after official forward-source capture. The retained forward capture proves continuity only and cannot certify 2017-2025 availability/revisions. Durable request and boundary: DATA/REQUESTS/JOB2_BLOCK_C_CRASH_D5_PIT_REQUEST_20260919.md and DATA/JOB2_BLOCK_C_CRASH_D5_FORWARD_CAPTURE_20260919.md at main d2db486.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
