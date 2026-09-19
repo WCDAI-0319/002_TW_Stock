@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV74R-TERMINAL-WORKFLOW-RELIABILITY-FIX-20260919
+status: READY
+task_id: JOB2A3-TWG-TRUST-POLICY-RELAXATION-RECONCILIATION-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 717384885caf4ae2ff2816fbd3d4f4759d13a757
+input_hash_or_blob: 53f352c22f774a5f8d6507b6eafcffca62053f2e
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c59cea840e61275a9c3a3ed5d0b79c8882065491
-dispatch_parent_commit: 242d98bc2c7f48d89cd3a9c5d9e82b982d3d36f8
+dispatch_base_commit: 3c8d559321a151f9fa4dd98e47d2f4f8f00d9864
+dispatch_parent_commit: 172ee995e34ddbccf2fe9463bbcbe34f17647452
 mainline_job: JOB2
 uses_2026_outcomes: false
