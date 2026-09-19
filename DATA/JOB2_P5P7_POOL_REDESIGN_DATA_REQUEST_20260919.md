@@ -16,4 +16,3 @@ Job2 Block A / Candidate-B formal-release evaluation only.
 Excluded: strategy outcomes, alpha/PnL/NAV fields, future labels, unidentified
 bulk downloads, favourable fills for gaps, and sources without deterministic
 lineage or timing documentation.
-

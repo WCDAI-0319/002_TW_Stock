@@ -1,6 +1,6 @@
 # Job2 P5/P7 pool redesign — problem brief
 
-Task: `JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919`  
+Task: `JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919`
 Evidence class: `AVAILABILITY_ONLY / NON_FORMAL / NOT_PIT_CERTIFICATION / NOT_PERFORMANCE`
 
 ## Decision problem
@@ -44,4 +44,3 @@ redundancy disposition, intra-pool weight, and old/new mapping. A candidate
 may enter formal-ledger work only after the governing source/PIT controls and
 deterministic replay pass; this brief itself grants neither trust promotion nor
 formal G release.
-
