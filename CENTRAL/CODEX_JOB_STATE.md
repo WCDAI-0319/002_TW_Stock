@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV76A-WORKFLOW-ARCHITECTURE-BASELINE-REVIEW-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d13aee6cf3ff47475ed3aff53681d32a192d43b3
@@ -11,6 +11,3 @@ uses_2026_outcomes: false
 task_class: architecture_review
 skill_route_class: architecture_review
 resolved_skill_chain: global:improve-codebase-architecture
-executor_status: ACTIVE
-running_main_base: 4a12fb0ccdb37ff892cacf0f15a330235df9f43c
-running_input_blob: d13aee6cf3ff47475ed3aff53681d32a192d43b3
