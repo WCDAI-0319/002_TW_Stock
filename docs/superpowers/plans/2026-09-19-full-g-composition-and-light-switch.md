@@ -57,6 +57,6 @@
 - Create: `DATA/derived/job2_g_gate/job2_light_switch_20260919/`
 - Create: `RESULTS/JOB2_TWG_LIGHT_SWITCH_OPTIMIZATION_20260919.md`
 
-- [ ] Write failing tests that reject a composition override and verify independent NT$1,000,000 yearly resets.
-- [ ] Implement bounded search only over the authorized existing controls and yearly-reset primary evaluation with required diagnostics.
-- [ ] Run full relevant tests, deterministic replay, and formal G validation before continuing to the next Job2 block.
+- [x] Write failing tests that reject a composition override and verify independent NT$1,000,000 yearly resets.
+- [x] Implement bounded search only over the authorized existing controls and yearly-reset primary evaluation with required diagnostics.
+- [x] Run full relevant tests, deterministic 48-candidate replay, and formal G validation before continuing to Block B.
