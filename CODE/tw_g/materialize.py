@@ -244,7 +244,8 @@ def materialize_foundation(
     source_hashes: Mapping[str, str],
     source_evidence_verified: bool,
     pool_budgets: Mapping[str, float] | None = None,
-) -> dict[str, Path]:
+    write_artifacts: bool = True,
+) -> dict[str, Path | pd.DataFrame]:
     reject_forbidden_input_columns(fred_l1.columns)
     if round2_observations is not None:
         reject_forbidden_input_columns(round2_observations.columns)
@@ -416,6 +417,12 @@ def materialize_foundation(
     coverage_frame = pool_frame[
         ["decision_date", "pool", "valid_weight_coverage", "coverage_factor", "confidence"]
     ].copy()
+    if not write_artifacts:
+        return {
+            "daily_g_ledger_frame": ledger_frame,
+            "pool_state_frame": pool_frame,
+            "coverage_frame": coverage_frame,
+        }
     source_matrix = _source_certification_matrix(sensor_contracts, risk_observations, source_hashes)
     conceptual_blanks = permanent_conceptual_blanks(source_matrix)
     if conceptual_blanks:

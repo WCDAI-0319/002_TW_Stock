@@ -1,4 +1,8 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pandas as pd
 
 from CODE.tw_g.engine import (
     DailyStateInput,
@@ -6,6 +10,7 @@ from CODE.tw_g.engine import (
     TWGStateEngine,
     validate_pool_budgets,
 )
+from CODE.tw_g.materialize import materialize_foundation
 
 
 def _pool() -> PoolSnapshot:
@@ -26,6 +31,22 @@ class TWGCompositionConfigTests(unittest.TestCase):
             validate_pool_budgets({"P1": 25, "P2": 15, "P3": 20, "P4": 12, "P5": 12, "P6": 8, "P7": 0})
         with self.assertRaises(ValueError):
             validate_pool_budgets({"P1": 25, "P2": 15, "P3": 20, "P4": 12, "P5": 12, "P6": 8, "P7": 9})
+
+    def test_in_memory_materialization_returns_a_daily_ledger_without_artifacts(self):
+        certification = pd.DataFrame([{"pool": "P4", "sensor_id": "P4.3", "sensor_weight": 1.5}])
+        with TemporaryDirectory() as output_directory:
+            result = materialize_foundation(
+                decision_dates=["2020-01-02"],
+                fred_l1=pd.DataFrame(),
+                certification=certification,
+                output_dir=Path(output_directory),
+                source_hashes={},
+                source_evidence_verified=True,
+                write_artifacts=False,
+            )
+
+        self.assertIn("daily_g_ledger_frame", result)
+        self.assertEqual(["2020-01-02"], result["daily_g_ledger_frame"]["decision_date"].tolist())
 
 
 if __name__ == "__main__":
