@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 
-from CODE.research.capture_job2_p7_5_margin_forward import capture, source_url
+from CODE.research.capture_job2_p7_5_margin_forward import capture, capture_same_scope_bundle, source_url, source_urls
 
 
 class _Response:
@@ -45,6 +45,25 @@ class Job2P75ForwardCaptureTests(unittest.TestCase):
             self.assertEqual("NOT_PERMITTED_PENDING_SOURCE_CHAIN_CERTIFICATION", metadata["decision_use"])
             self.assertFalse(metadata["trust_state_changed"])
             self.assertEqual(payload, (target / "payload.json").read_bytes())
+
+    def test_same_scope_bundle_retains_margin_issued_shares_and_close_inputs(self):
+        payloads = {
+            "MI_MARGN": b'{"stat":"OK","tables":[{"data":[["margin"]]}]}',
+            "MI_QFIIS": b'{"stat":"OK","data":[["shares"]]}',
+            "MI_INDEX": b'{"tables":[{"data":[["close"]]}]}',
+        }
+
+        def opener(request, **_kwargs):
+            return _Response(next(payload for key, payload in payloads.items() if key in request.full_url))
+
+        with tempfile.TemporaryDirectory() as temporary:
+            target = capture_same_scope_bundle("2026-09-18", Path(temporary), opener=opener)
+            metadata = json.loads((target / "metadata.json").read_text(encoding="utf-8"))
+
+            self.assertEqual(source_urls("2026-09-18"), metadata["source_urls"])
+            self.assertEqual(set(payloads), set(metadata["payloads"]))
+            self.assertTrue(all((target / filename).is_file() for filename in metadata["payloads"].values()))
+            self.assertFalse(metadata["trust_state_changed"])
 
 
 if __name__ == "__main__":

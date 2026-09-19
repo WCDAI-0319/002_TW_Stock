@@ -22,6 +22,26 @@ def source_url(trading_date: str) -> str:
     )
 
 
+def source_urls(trading_date: str) -> dict[str, str]:
+    parsed = date.fromisoformat(trading_date)
+    date_value = f"{parsed:%Y%m%d}"
+    return {
+        "MI_MARGN": source_url(trading_date),
+        "MI_QFIIS": f"https://www.twse.com.tw/fund/MI_QFIIS?response=json&date={date_value}&selectType=ALLBUT0999",
+        "MI_INDEX": f"https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date={date_value}&type=ALL",
+    }
+
+
+def _validated_document(source_key: str, payload: bytes) -> None:
+    document = json.loads(payload.decode("utf-8"))
+    if source_key == "MI_QFIIS":
+        valid = document.get("stat") == "OK" and document.get("data")
+    else:
+        valid = document.get("stat", "OK") == "OK" and document.get("tables")
+    if not valid:
+        raise ValueError(f"official P7.5 {source_key} response did not contain a populated table")
+
+
 def capture(trading_date: str, output_root: Path, *, opener=urlopen, timeout_seconds: int = 20) -> Path:
     url = source_url(trading_date)
     request = Request(url, headers={"User-Agent": "TW-Stock-GOV79R-P7.5-forward-PIT/1.0"})
@@ -30,9 +50,7 @@ def capture(trading_date: str, output_root: Path, *, opener=urlopen, timeout_sec
         payload = response.read()
         if response.status != 200 or not payload:
             raise ValueError("official P7.5 source did not return a usable response")
-        document = json.loads(payload.decode("utf-8"))
-        if document.get("stat") != "OK" or not document.get("tables"):
-            raise ValueError("official P7.5 response did not contain a populated historical table")
+        _validated_document("MI_MARGN", payload)
         stamp = retrieved_at.replace("-", "").replace(":", "").replace("+", "_")
         target = output_root / "SRC_TWG_P7_5" / stamp
         target.mkdir(parents=True, exist_ok=False)
@@ -52,6 +70,52 @@ def capture(trading_date: str, output_root: Path, *, opener=urlopen, timeout_sec
             "no_2026_strategy_outcomes_used": True,
         }
         (target / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def capture_same_scope_bundle(trading_date: str, output_root: Path, *, opener=urlopen, timeout_seconds: int = 20) -> Path:
+    """Retain the three official same-date inputs needed to study P7.5's denominator.
+
+    The bundle is source provenance only. It deliberately does not calculate a
+    market-cap denominator or a P7.5 value.
+    """
+    urls = source_urls(trading_date)
+    retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stamp = retrieved_at.replace("-", "").replace(":", "").replace("+", "_")
+    target = output_root / "SRC_TWG_P7_5_SAME_SCOPE_BUNDLE" / stamp
+    target.mkdir(parents=True, exist_ok=False)
+    filenames = {"MI_MARGN": "margin.json", "MI_QFIIS": "issued_shares.json", "MI_INDEX": "closes.json"}
+    hashes: dict[str, str] = {}
+    headers: dict[str, dict[str, str | int | None]] = {}
+    for source_key, url in urls.items():
+        request = Request(url, headers={"User-Agent": "TW-Stock-GOV79R-P7.5-forward-PIT/1.0"})
+        with opener(request, timeout=timeout_seconds) as response:
+            payload = response.read()
+            if response.status != 200 or not payload:
+                raise ValueError(f"official P7.5 {source_key} source did not return a usable response")
+            _validated_document(source_key, payload)
+            (target / filenames[source_key]).write_bytes(payload)
+            hashes[source_key] = hashlib.sha256(payload).hexdigest()
+            headers[source_key] = {
+                "http_status": response.status,
+                "content_type": response.headers.get("Content-Type"),
+                "last_modified": response.headers.get("Last-Modified"),
+                "payload_bytes": len(payload),
+            }
+    metadata = {
+        "source_id": "SRC_TWG_P7_5",
+        "bundle": "TWSE_MARGIN_ISSUED_SHARES_CLOSES_SAME_DATE",
+        "trading_date": trading_date,
+        "retrieved_at": retrieved_at,
+        "source_urls": urls,
+        "payloads": filenames,
+        "sha256": hashes,
+        "responses": headers,
+        "decision_use": "NOT_PERMITTED_PENDING_SOURCE_CHAIN_CERTIFICATION",
+        "trust_state_changed": False,
+        "no_2026_strategy_outcomes_used": True,
+    }
+    (target / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return target
 
 
