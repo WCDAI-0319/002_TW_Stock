@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: PENDING
+executor_note: Stage 2 light-switch sensitivity has no authorized parameter definition or range; clarify whether it means G cap mapping, exposure implementation, or another bounded control.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
@@ -13,6 +15,5 @@ task_class: research_data
 skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
 running_main_base: 46494b0eb8ec77461684cc005d6f019ee4b5ed80
 running_input_blob: cebf94045fa3d490069f02acaf89e757e91448bc
