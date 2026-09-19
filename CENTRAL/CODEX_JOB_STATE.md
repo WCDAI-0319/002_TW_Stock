@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Resume acceptance gate updated. On Continue, MUST execute DATA/Download/JOB2_BLOCK_C_HISTORICAL_PROBE_ACCEPTANCE_GATE_20260920.md. No further Crash INTERRUPTED/BLOCKED is valid until the TWSE MI_INDEX historical-date probe is actually run across 2017-2025 and durable probe matrix/result memo are committed. Another forward capture is explicitly insufficient. Preserve COMPOSITION_027 and LIGHT_SWITCH_015.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
