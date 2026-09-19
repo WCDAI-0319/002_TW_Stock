@@ -1,96 +1,85 @@
-status: COMPLETE
-task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
-task_class: documentation
+status: READY
+task_id: JOB2A4-TWG-DATA-TRUST-ALIGNMENT-AND-FORMAL-G-RELEASE-CLOSURE-20260919
+task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 95c43b41fc9085f237911e0c098d327828bb6e8e
-dispatch_parent_commit: 508f21eb3f6c75cbb1070e70220fcb21b53495cc
+dispatch_base_commit: 2268a008eaad0192cc081cc4ab1a2dd2172b793b
+dispatch_parent_commit: 4387ee0fffcbcd6999413864f07a5281a9d24fb1
 mainline_job: JOB2
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB2PREFLIGHT
-additional_skills: global:wayfinder,global:grill-with-docs,global:to-questionnaire,global:to-spec
+terminal_status_sync_token: JOB2A4
+additional_skills: global:implement,global:tdd,global:code-review
 
 objective:
-Expand the current narrow Job2 Decision Envelope into a full Roadmap-Job2 launch envelope so Job2 can run autonomously across its major internal blocks with minimal user interruption. This task is the first real use of the approved Job-launch planning flow.
+Execute Job2 Block A under the approved ACTIVE_JOB_CONTRACT: first synchronize coordinator/executor planning ownership, then align DATA trust authority to the approved Job2 reconstruction doctrine, close the selected Balanced Engine-Aligned formal G predicate as far as existing and authorized evidence permits, and materialize formal release evidence only if the predicate actually passes.
 
-flow:
-1. Use wayfinder breadth-first to confirm Job2 destination, KPI/success criteria, major internal blocks, frozen boundaries, and classes of foreseeable decisions.
-2. Use grill-with-docs to surface only material unresolved decision principles that could otherwise interrupt execution later.
-3. Use to-questionnaire to batch ALL foreseeable user decisions into one concise questionnaire.
-4. PENDING exactly once for that questionnaire.
-5. After the user answers, Continue the SAME RUNNING task.
-6. Apply the answers with to-spec to update CENTRAL/ACTIVE_JOB_CONTRACT.json into the full Job2 Contract / Decision Envelope.
-7. Verify the contract supports autonomous Job2 execution and terminalize COMPLETE.
+exact_authority:
+- CENTRAL/ACTIVE_JOB_CONTRACT.json
+- CENTRAL/ROADMAP.md#Job-2
+- CENTRAL/WORKSPACE_POLICY.md
+- DATA/PROJECT_DATA_TRUST_POLICY.md
+- DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv
+- RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md
+- RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md
 
-critical_adaptation:
-- Do NOT use Matt's one-ticket-per-session cadence.
-- Do NOT ask questions one-by-one.
-- The first run must produce one consolidated questionnaire for the user.
-- Do NOT ask questions whose answers are already explicit in ROADMAP, WORKSPACE_POLICY, CURRENT_STATUS, JOB1 freeze, JOB2A3 trust reconciliation, or existing user-approved governance decisions.
-- Ask only decisions that would materially alter Job2 direction and cannot be resolved from existing authority.
-- Every question should include: the decision, why it matters, 2-4 concrete options where appropriate, the recommended default if evidence supports one, and what future behavior the answer authorizes.
-- Prefer policy-level questions that resolve whole classes of future cases over narrow one-off cases.
+phase_0_required_workflow_sync:
+Before substantive Block A work, make the minimal durable workflow clarification:
+- GPT/PGT coordinator owns material Job planning: wayfinder/grill/questionnaire/user decision/Decision Envelope synthesis.
+- Codex/local executor owns repository synchronization and execution from an already approved Job Contract: research, data, implementation, TDD, review, evidence, terminalization.
+- Normal Job-launch planning must not be re-created as Codex HITL.
+- Executor may PENDING only for an exact reserved-user or outside-envelope decision under ACTIVE_JOB_CONTRACT.
+Update only the smallest canonical workflow authority/doc pointer required. Verify it, then CONTINUE in this same task; do not terminalize or ask for another user approval after this sync.
 
-Job2 intended autonomous scope:
-After the expanded envelope is approved, Job2 should be able to continue through the Roadmap-defined chain as far as evidence and authority allow:
-Market Safety / G -> causal stacking / cross-lane confirmation -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV -> 2017-2025 evaluation package.
-Internal execution tasks may remain fine-grained for traceability, but they must not become automatic human gates.
+block_a_contract:
+Apply the already approved Job2 decisions:
+- Formal G predicate = JOB2A2 Candidate B / Balanced Engine-Aligned.
+- Historical reconstruction = verified continuous forward chain may support same-source historical bulk reconstruction without historical repeated-capture formality; preserve explicit gaps/discontinuities and never favorable-fill unknowns.
+- Source fallback = semantic-equivalent proxy allowed only with explicit mapping, timing alignment, units/scale, continuity, and unchanged sensor meaning.
+- Current individual trust baseline = JOB2A3 reconciled truth; do not revert to blanket repeated-capture gating.
+- 2026 strategy outcomes remain sealed.
 
-questionnaire_focus:
-Surface foreseeable unresolved principles in areas such as:
-- formal G release philosophy / degraded-information tolerance / core-vs-breadth requirements;
-- source/PIT fallback and proxy/reconstruction boundaries not already decided;
-- candidate elimination and promotion principles;
-- Crash/Recovery interaction and strong-prior handling where ROADMAP leaves discretion;
-- allocation/sizing risk-vs-return tradeoff principles;
-- acceptable autonomous tuning/search boundaries versus decisions reserved for user;
-- when a structural architecture change is significant enough to interrupt rather than repair autonomously;
-- any other Job2-wide fork that existing authority cannot resolve.
+required_work:
+1. Incremental read only: CURRENT_STATUS -> ACTIVE_JOB_CONTRACT -> DATA trust policy/manifest -> JOB2A3 reconciliation -> JOB2A2 selected predicate -> exact source/sensor pointers needed.
+2. Synchronize DATA/PROJECT_DATA_TRUST_POLICY.md to the user-approved continuous-forward-chain historical reconstruction doctrine without weakening provenance, available-at, semantic continuity, revision handling, or explicit NA/gap rules.
+3. Re-evaluate the 69 TW-G sensors deterministically under the aligned doctrine using existing evidence and any source/proxy validation already authorized by the active contract.
+4. Where a pending sensor can be closed by an already-authorized exact/semantic-equivalent source path and existing evidence, validate and promote only if evidence actually satisfies the aligned policy.
+5. Do not promote from URL existence alone; fail closed on unresolved semantics/timing/continuity.
+6. Recompute pool/year/formal row readiness for the selected Candidate B predicate.
+7. Separate mathematical warm-up from source-unavailable intervals and gate-policy failure.
+8. P5/P7 complete-year breadth requirements remain binding; do not silently weaken or defer them.
+9. If the selected predicate passes for a defensible formal interval/year, materialize the formal G-release evidence/ledger required to unblock the next sequential Job2 block.
+10. If it does not pass after all in-envelope authorized closure work is exhausted, finish with an exact evidence-backed Block A blocker state and the smallest next internal action allowed by the active contract. Do not ask the user unless the remaining action is truly outside/reserved by the Decision Envelope.
+11. Do not start Blocks B-G unless Block A reaches evidence-backed formal release in this task and the active contract/prerequisites explicitly permit same-task continuation. Otherwise terminalize Block A cleanly for the next internal task.
 
-Do NOT ask about:
-- decisions already frozen in Job1;
-- 2026 outcomes (sealed);
-- ordinary implementation details;
-- bug fixes, tests, refactors, source substitutions already authorized by policy;
-- routine code-review findings;
-- cadence architecture review;
-- matters that can be decided by existing objective/KPI/authority without user preference.
+soft_checkpoint:
+At each natural sub-block boundary run applicable research/data validation; use code-review for code/tooling changes plus the Job-level drift check from WORKSPACE_POLICY. PASS or REPAIRABLE_WITHIN_ENVELOPE continues automatically. Only OUTSIDE_ENVELOPE may PENDING.
 
-first_run_expected_behavior:
-- Read incrementally: README -> CURRENT_STATUS -> ROADMAP Job2 -> ACTIVE_JOB_CONTRACT -> WORKSPACE_POLICY -> exact pointers needed to avoid duplicate questions.
-- Produce the consolidated questionnaire in the user-facing PENDING response and record the exact decision request with set_executor_status.ps1 -Action PENDING.
-- Do not mutate model/data/research truth on the first run.
-- Do not prematurely update ACTIVE_JOB_CONTRACT before user answers.
-- Do not terminalize COMPLETE before the questionnaire answers are incorporated.
+outputs:
+- updated canonical DATA trust authority/manifest only where justified
+- deterministic reconciled sensor/pool/year/formal-readiness evidence under selected Candidate B
+- formal G release artifact/ledger only if predicate passes
+- RESULTS/JOB2A4_TWG_DATA_TRUST_ALIGNMENT_AND_FORMAL_G_RELEASE_CLOSURE_20260919.md
+- minimal CURRENT_STATUS sync
 
-resume_behavior_after_user_answers:
-On Continue, treat the supplied answers as authoritative for this Job2 launch.
-- Use to-spec to synthesize the full pointer-based Job2 Contract / Decision Envelope.
-- Keep the contract concise; point to canonical model/data authorities instead of copying them.
-- Preserve six-Job ROADMAP ownership.
-- Make reserved-user decisions only those the user explicitly chooses to retain.
-- Define hard interrupts only for decisions outside the approved envelope, external dependencies, or existing lifecycle exceptions.
-- Define major soft-check boundaries across the Job2 chain without creating user gates.
-- Do not start substantive Job2 research/model work inside this planning task.
-- Finish with a compact summary of what Job2 is now authorized to do autonomously and the exact next internal execution task.
-
-guardrails:
-- Planning/contract expansion only.
-- No selection/canonization of G A/B/C unless the user's questionnaire answer explicitly decides it.
-- No model/data/source/research mutation other than ACTIVE_JOB_CONTRACT after user answers.
-- No 2026 outcome access.
-- No new agents/subagents/workers.
-- Preserve exact-SHA governance and existing terminal safety.
-
-output:
-RESULTS/JOB2_DECISION_ENVELOPE_PREFLIGHT_20260919.md
+tests_and_verification:
+- deterministic 69-sensor trust reconciliation
+- selected Candidate B readiness tests
+- no 2026 outcome/alpha/PnL leakage
+- DATA/source validator
+- relevant model-version/cutover audits proving no model-version change unless a formal G release artifact is explicitly allowed without version promotion
+- focused workflow ownership regression if code/policy tooling changes
+- repository ownership audit
+- rule audit
+- git diff --check
+- workspace hygiene
+- exact final main SHA governance.yml SUCCESS before terminal ACK
 
 completion:
-JOB2_DECISION_ENVELOPE_PREFLIGHT_COMPLETE
-JOB2_DECISION_ENVELOPE_PREFLIGHT_BLOCKED
-JOB2_DECISION_ENVELOPE_PREFLIGHT_FAILED
+JOB2A4_FORMAL_G_RELEASE_COMPLETE
+JOB2A4_FORMAL_G_RELEASE_BLOCKED
+JOB2A4_FORMAL_G_RELEASE_FAILED
 
 interruption_rule:
-The expected first-run user yield is a single PENDING questionnaire. After Continue, do not stop again for questions already answered or for in-envelope implementation choices. Only a genuinely new outside-envelope decision, unavailable external dependency/result, unavoidable session ending, or recoverable blocker may interrupt.
+Do not voluntarily stop after phase_0, trust-policy alignment, sensor reconciliation, source/proxy validation, or readiness recomputation. Continue through all in-envelope Block A work, verification, commit/push, exact-SHA CI and terminal ACK. PENDING is only for an exact reserved-user/outside-envelope decision; ordinary evidence gaps that are exhausted become evidence-backed BLOCKED, not a preference-to-stop checkpoint.
