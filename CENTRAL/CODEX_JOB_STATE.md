@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Second official Crash D5 forward capture completed: HTTP 200 and no revision, but it is not a new trading-day observation and cannot establish the continuous forward-chain or historical 2017-2025 availability/revision evidence required for Block C. Durable capture record at main HEAD.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
