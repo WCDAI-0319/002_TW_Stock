@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
@@ -27,7 +27,7 @@ user_intent:
 - GPT/coordinator planning/user decisions remain outside the Codex execution loop; Codex must not recreate questionnaire/HITL for in-envelope work.
 - User should normally see the Job again only at Freeze/irreducible trade-off/cross-Job transition/2026 opening/true architecture-frozen-boundary decision, or when every productive in-envelope path is genuinely exhausted.
 
-PHASE 1 — JOB-SCOPED EXECUTION CONTRACT
+PHASE 1 ??JOB-SCOPED EXECUTION CONTRACT
 
 A. Authority semantics
 Update the smallest current authorities/tools/tests needed so all agree:
@@ -73,14 +73,14 @@ Add focused regression coverage proving at least:
 - coordinator-owned planning is not recreated on Codex side.
 - no daemon/watcher/new control-plane authority is introduced.
 
-PHASE 2 — USE THE NEW CONTROLLER IMMEDIATELY FOR JOB2
+PHASE 2 ??USE THE NEW CONTROLLER IMMEDIATELY FOR JOB2
 
 After Phase 1 local tests/audits pass, DO NOT terminalize merely because the controller implementation is complete. Continue the SAME RUNNING outer transaction into active Job2 using CENTRAL/ACTIVE_JOB_CONTRACT.json.
 
 Job2 north-star objective:
 With Job1 frozen alpha rules unchanged, 2026 sealed, PIT-safe/real-world executable inputs only, optimize the Job2 stacking/safety/capital/portfolio system so that for each calendar year 2017-2025 an independent NT$1,000,000 starting capital produces the strongest defensible year-end wealth/result, while controlling unacceptable MDD, fragility/overfit, capital inefficiency, and execution infeasibility. Secondary diagnostics explain this primary objective; they do not replace it.
 
-CURRENT PREREQUISITE — BLOCK A / FORMAL G:
+CURRENT PREREQUISITE ??BLOCK A / FORMAL G:
 The current state is NOT yet a genuine all-paths-exhausted Job blocker merely because P5.1 awaits a second forward capture.
 Resume P5/P7 closure and exhaust currently actionable authorized alternatives.
 
@@ -104,7 +104,7 @@ Required Block-A continuation behavior:
 8. A provider WAF failure alone is a path failure, not a Job blocker; try alternate official endpoints, archived official bulk, semantic-equivalent authorized sources, or other sensors when allowed.
 9. Do not weaken Candidate B breadth or G semantics merely to pass.
 
-IF BLOCK A RELEASES — CONTINUE B-G WITHOUT USER STOP:
+IF BLOCK A RELEASES ??CONTINUE B-G WITHOUT USER STOP:
 Use the integrated workflow from GOV78R:
 research/data -> optimize -> Candidate -> validation -> profit_sum/performance as applicable -> recursive optimize when evidence warrants -> finalist Candidate(s).
 
