@@ -1,162 +1,128 @@
-status: BLOCKED
-task_id: JOB2-AUTONOMOUS-CONTINUATION-A5-THROUGH-G-20260919
-task_class: research_data
+status: READY
+task_id: GOV78R-WORKFLOW-SKILL-INTEGRATION-V2-20260919
+task_class: code_workflow
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: fe341ac6a34af57b9fcc41c77bcd251d5b79fdd4
-dispatch_parent_commit: d5001dea099c12a0114ab797199b033b89d295d3
+dispatch_base_commit: 90827328ec595d1bc28c7f1a8e4fcf85764a6cf4
+dispatch_parent_commit: f83839f8a6128746fced925ecde7122db0cd3a44
 mainline_job: JOB2
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB2CONT
-additional_skills: global:implement,global:tdd,global:code-review,global:diagnosing-bugs
+terminal_status_sync_token: SKILLV2
+use_skills: SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
 
 objective:
-Continue Job2 autonomously from the current Block-A P5/P7 breadth blocker. First durably synchronize the user's newly approved Job2 autonomy decisions, then execute JOB2A5 P5/P7 semantic-source/breadth closure. If and only if Block A reaches evidence-backed formal G release, continue in the SAME RUNNING task through Job2 Blocks B-G, including permitted cross-block recursive optimization, until Job2 reaches its Roadmap conclusion package or a genuine contract-defined blocker/user gate.
+Refactor the existing TW_Stock workflow/skills into a coherent v2 in which project-local TW_Stock skills are the authoritative project-specialized procedures and Matt/global skills are methodology sources/supporting methods. Do not add new domain skills or duplicate validation/optimization concepts. Reconcile Candidate/Freeze semantics and simplify routing so future Job2+ work uses one consistent workflow.
 
-exact_authority:
-- CENTRAL/ACTIVE_JOB_CONTRACT.json
-- CENTRAL/ROADMAP.md#Job-2
-- CENTRAL/WORKSPACE_POLICY.md
-- MODEL/ARCHITECTURE.md
-- MODEL/LATEST_MODEL.md
-- MODEL/JOB1_RESEARCH_FREEZE.yaml
-- MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml
-- DATA/PROJECT_DATA_TRUST_POLICY.md
-- DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv
-- RESULTS/JOB2A4_TWG_DATA_TRUST_ALIGNMENT_AND_FORMAL_G_RELEASE_CLOSURE_20260919.md
-- RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md
-- RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md
+user-approved_design:
+1. Project-local TW_Stock skills are specialized versions for this project. Absorb useful Matt methodology into them rather than creating parallel domain skills.
+2. Do NOT add domain skills such as model_bug, model_optimization, candidate_validation, portfolio_evaluation, or similar aliases.
+3. Candidate is one unified concept. Inside an active Job Contract, AI may autonomously create, modify, validate, compare, combine, retain, replace, and reject Candidates. Candidate creation/promotion/validation is not itself a user gate.
+4. Freeze remains user-owned. Cross-Job transition and irreducible material trade-offs remain user-owned.
+5. Validation and Performance are distinct:
+   - validation = structural/reproducibility/version/dependency/PIT/trust integrity of Candidate or Freeze state.
+   - performance = performance evaluation of a fixed Candidate/package without tuning.
+6. profit_sum = stacked portfolio/yearly-reset comparison. In Job2 its primary result is each calendar year 2017-2025 independently starting with NT$1,000,000 and reporting year-end value/return. MDD, utilization, idle cash, turnover, missed upside, crash/recovery diagnostics, etc. explain the primary result; they do not replace it.
+7. optimize = Candidate search/optimization. Job2 B-G may recursively cross-compare, backtrack, retune and recombine within Job2 ownership using full-stack evidence. Job1 frozen Select/Entry/Profit/Exit remain untouched; Job4 retains G-conditioned changes that cross back into frozen Job1 alpha.
+8. Matt/global methods are HOW-support:
+   - diagnosing-bugs method when a domain workflow hits a bug;
+   - TDD for applicable code changes;
+   - code-review before accepting material implementation;
+   - improve-codebase-architecture for architecture review;
+   - planning methods (wayfinder/grill/questionnaire/to-spec) remain GPT/coordinator-side for material Job planning and must not be automatically recreated as Codex HITL.
+9. Do not expand the skill taxonomy merely to represent task categories. Router chooses/supports existing project skills and global execution methods; it does not invent new domain skills.
 
-phase_0_user_authority_sync:
-The following decisions are explicitly user-approved and supersede narrower prior wording where it conflicts. Apply them minimally to CENTRAL/ACTIVE_JOB_CONTRACT.json and the smallest canonical lifecycle/workflow authorities needed for consistency before substantive work. This sync is not a user gate and must not terminate the task.
+required_work:
+A. PRE-CHECK / BACKUP
+- Incremental read only: WORKSPACE_POLICY, ACTIVE_JOB_CONTRACT, SKILL_ROUTING_POLICY, MODEL/ARCHITECTURE lifecycle section, existing SKILLS/* exact files touched, relevant router/dispatch tests.
+- Use the existing backup skill before modifications and preserve required backup/history structure.
+- Identify all current semantic conflicts specifically around Candidate, managed Candidate, user-approved Candidate, frozen candidate, Performance-vs-Validation ownership, and Codex-side planning meta-skill routing.
 
-1. Candidate semantics:
-- Use one unified concept: Candidate.
-- AI may autonomously create, modify, retain, compare, combine, replace, and reject Candidates inside the active Job.
-- Candidate creation/promotion/retention is NOT a user gate merely because it is a Candidate.
-- Eliminate the special user-gated "Managed Candidate promotion" concept/wording where it conflicts with this decision.
-- Candidate lifecycle must remain reproducible and traceable under existing Module Version/dependency/PIT rules.
-- Freeze remains a user decision.
-- An irreducible material trade-off with no evidence-backed clear choice remains a user decision.
-- Do not silently equate Candidate with Freeze/current. Preserve whatever pointer/version mechanics are required for unambiguous current-vs-candidate truth.
+B. PROJECT SKILL INTEGRATION
+Update existing skills minimally and concretely; no new skill directories.
 
-2. Job2 recursive optimization authority:
-- Within Job2, Blocks B-G belong to one integrated stacking/safety/capital/portfolio optimization space.
-- AI may cross-compare, iterate, backtrack, retune, recombine, and recursively optimize B-G parameters/Candidates based on full-stack evidence.
-- A locally best block result does not have to remain fixed if another B-G combination yields a better integrated result.
-- Job1 frozen alpha identities/rules remain fixed: do not retune/reopen Monster50 or Rapid20 Job1 Select/Entry/Profit/Exit frozen rules.
-- Job4 remains the owner of G-conditioned changes that reach back into Job1 alpha modules or otherwise cross the frozen Job1 boundary.
-- No 2026 outcomes.
+SKILLS/optimize/SKILL.md:
+- Keep PIT-safe, baseline/champion, cross-year robustness and reproducibility requirements.
+- Add explicit hypothesis/success-criteria/baseline discipline and small attributable experiment discipline.
+- One experimental delta/block at a time may remain a method for attribution, but must NOT prohibit Job2 recursive B-G optimization across iterations/full-stack feedback.
+- Job2 may reopen any Job2-owned B-G block based on full-stack evidence; Job1 freeze remains hard boundary.
+- Candidate results remain Candidates; Candidate creation does not require user approval.
+- Performance/profit_sum/validation have distinct downstream roles; optimize itself does not Freeze or Release.
+- When code defects occur, apply diagnosing-bugs/TDD/code-review methodology without creating a new project bug skill.
 
-3. Execution/capital autonomy:
-- Within real-world, PIT-safe, legally/operationally feasible constraints, AI may autonomously optimize Job2 execution/capital policies rather than defaulting to the most conservative convention.
-- Optimization objectives must consider total return, capital utilization, MDD/downside, robustness/stability, and execution feasibility; do not optimize a single KPI blindly.
-- Real-world facts/constraints are NOT free optimization knobs: fees, taxes, available-at timing, executable price knowledge, settlement/cash availability, slippage facts/models, and other market/accounting facts must be evidence-based and cannot be selected merely because they improve backtest results.
-- If multiple feasible execution policies exist, compare them as strategy Candidates; choose/iterate autonomously unless an irreducible material trade-off remains.
+SKILLS/validation/SKILL.md:
+- Remove the requirement that a Candidate must first be user-approved.
+- Candidate profile may run for any Candidate created within an authorized active Job Contract.
+- Validation owns structure, reproducibility, exact definition/parameters, Module Version transaction where applicable, dependency equality, PIT/trust/reference integrity, audits/CI.
+- Candidate validation must not imply Freeze/current adoption.
+- Preserve unambiguous current/frozen truth even when LATEST_MODEL points to a latest snapshot containing Candidates.
+- Freeze profile still requires explicit user approval and strict trust requirements.
+- Do not duplicate performance evaluation responsibilities.
 
-phase_0_consistency:
-- Update reserved_user_decisions so Candidate creation/promotion is no longer reserved; Freeze remains reserved.
-- Update research/autonomy wording so new Candidate directions inside Job2 B-G may be researched and compared autonomously when they remain inside functional-module ownership/frozen boundaries.
-- Preserve cross-Job transition as a user gate.
-- Preserve exact architecture/module ownership and fail closed on a true topology/frozen-boundary change.
-- Do not create a new agent/subagent/worker.
+SKILLS/performance/SKILL.md:
+- Change from "frozen candidate" validation wording to evaluation of a FIXED Candidate/package without tuning.
+- Candidate need not already be Freeze.
+- Performance owns trade/performance metrics, yearly tables, robustness/sensitivity/attribution where applicable; it does not own structural Candidate validation, promotion, Freeze, Release, or parameter tuning.
+- Preserve 2026 seal before Job5 and PIT/source/comparison-basis disclosure.
+- Clarify handoff: performance evidence informs Candidate comparison and final user Freeze decision; it does not itself Freeze.
 
-block_a5_p5_p7_closure:
-Start from the JOB2A4 evidence-backed blocker. Pursue P5 and P7 only as needed to satisfy the selected Balanced Engine-Aligned Candidate-B formal G predicate.
-Required behavior:
-1. Incremental read only. Do not full-repo rescan.
-2. Enumerate exact P5/P7 sensors, their current trust states, formulas/semantics, timing/available-at requirements, weights, and the minimum coverage contribution needed for the complete-year breadth gate.
-3. Search/recover/materialize exact-source or semantic-equivalent source/proxy paths authorized by ACTIVE_JOB_CONTRACT.
-4. Prefer primary/official deterministic sources where available. A semantic-equivalent path must document canonical sensor mapping, timing alignment, units/scale, definition continuity, revision behavior, historical interval, and forward reproducibility.
-5. The approved continuous-forward-chain doctrine applies: once the forward chain is verified and continuous, same-source historical bulk reconstruction is allowed without historical repeated-capture formality; known errors/discontinuities/unavailable intervals remain explicit.
-6. Do not promote from URL existence, vague source-family similarity, or favorable backfill. Unknown remains NA/fail-closed.
-7. Materialize enough deterministic historical evidence to recompute daily P5/P7 coverage and Candidate-B complete-year breadth.
-8. Reconcile DATA trust state only when evidence passes canonical policy.
-9. Recompute the 69-sensor, pool/year/row/formal readiness evidence after each justified closure batch.
-10. If Candidate B passes, materialize the formal 2017-2025 G ledger/release artifact required by architecture and continue immediately into Blocks B-G.
-11. If authorized paths are exhausted and Candidate B still fails, terminalize evidence-backed BLOCKED with exact residual P5/P7 sensors, missing evidence/source intervals, achieved coverage by year, and smallest next action. Do not ask the user merely because source work is difficult.
+SKILLS/profit_sum/SKILL.md:
+- Keep stacked-trade/portfolio aggregate distinct from non-stacked Performance.
+- Make YEARLY_RESET the explicit Job2 primary comparison basis unless a task explicitly authorizes another basis.
+- For Job2, primary output is year-by-year: start capital (default NT$1,000,000), year-end value, yearly return for 2017-2025.
+- Secondary diagnostics include MDD, utilization, idle cash, turnover, exposure/opportunity loss and relevant crash/recovery costs where available.
+- profit_sum reports/evaluates; it does not tune, validate model structure, Freeze, or Release.
 
-conditional_blocks_b_to_g:
-These sections activate only after an evidence-backed formal G release exists.
+Review SKILLS/research/SKILL.md and SKILLS/data/SKILL.md only for a SMALL targeted integration if necessary to absorb clearly useful primary-source/hypothesis/reproducibility methodology. Do not rewrite them merely for style.
+Review SKILLS/release/SKILL.md only for consistency with Candidate -> validation/performance -> user Freeze -> release semantics; edit only if an actual conflict exists.
 
-B_CAUSAL_STACKING_CROSS_LANE_CONFIRMATION:
-- Start from frozen Job1 Monster50/Rapid20 outputs and JOB2_ENTRY_OWNERSHIP_CONTRACT strong-prior evidence.
-- Job2 may optimize only stacking/confirmation behavior; do not change frozen Job1 Select/Entry/Profit/Exit rules.
-- Generate deterministic forward-safe stacking/confirmation Candidates, including but not limited to the retained M50-anchored Rapid high-precision family where justified.
-- Parameters such as confirmation window, strength, precedence, overlap/duplicate handling, and stacking thresholds are Job2-owned and may be optimized.
-- Use causal/PIT-safe inputs only.
+C. AUTHORITY RECONCILIATION
+- Reconcile CENTRAL/WORKSPACE_POLICY.md, CENTRAL/ACTIVE_JOB_CONTRACT.json, and MODEL/ARCHITECTURE.md lifecycle wording only as needed so they agree:
+  Candidate autonomous inside active Job; Freeze user-owned; no "managed Candidate" special user-gated lifecycle remains.
+- Do NOT change functional module topology, Job1 frozen model rules, G formula/state semantics, Job2 source gate, Roadmap ownership, or 2026 seal.
+- Candidate remains distinct from Freeze/current. Preserve existing Module Version snapshot architecture unless a semantic contradiction requires a minimal wording repair.
+- If historical/result files contain old "managed Candidate" wording, leave them as historical evidence unless they are incorrectly presented as current authority.
 
-C_CRASH:
-- Use the strong-prior D5-style features -> D7-style generated candidate-stage/permission architecture where compatible, but do not treat old finite lookup schedules as authority.
-- Research/compare Crash Candidates on false positives, crash protection, downside/MDD, missed upside, and execution feasibility.
+D. ROUTER V2 SIMPLIFICATION
+Update CENTRAL/SKILL_ROUTING_POLICY.json and tooling/tests only as needed:
+- project-local TW_Stock skill is the primary domain procedure when explicitly selected by dispatch/use_skills or an existing project-primary mapping.
+- global Matt skills are supporting methodology, not duplicate domain owners.
+- GPT/coordinator planning chain must not be auto-routed as a Codex execution HITL flow.
+- Avoid adding new domain task classes solely to mirror optimize/validation/performance/profit_sum.
+- Preserve current bug/code execution support where useful: diagnosing-bugs/TDD/implement/code-review may remain global support methods.
+- Preserve architecture-review behavior.
+- Prefer backward compatibility: if legacy task_class identifiers are referenced by tests/tooling, retain the identifiers but mark/route them consistently rather than creating another taxonomy.
+- Keep router understandable from the file itself with concise comments/fields; avoid an elaborate ontology.
 
-D_RECOVERY:
-- Research/compare Recovery Candidates without preset priority over Crash.
-- Measure first/second-wave participation, recovery delay, false recovery cost, missed upside, MDD, and interaction with G/Crash.
-- Preserve frozen G caps and state semantics.
+E. WORKFLOW CONTRACT
+Make the normal model-research lifecycle explicit and concise:
+research/data -> optimize -> Candidate -> validation -> profit_sum/performance as applicable -> iterate optimize if evidence warrants -> finalist Candidate(s) -> GPT coordinator review -> USER Freeze -> validation Freeze profile -> release.
+Notes:
+- Not every task needs every skill.
+- profit_sum is the Job2 stacked/yearly-reset lens; performance is fixed-Candidate performance evaluation.
+- Validation is integrity/governance, not a performance synonym.
+- Matt methods are embedded/supporting HOW, not a parallel lifecycle.
 
-E_ALLOCATION_M:
-- M owns candidate ranking/distribution within allowed exposure; G is outer cap and does not rank.
-- I remains neutral unless separately authorized by existing authority.
-- Optimize allocation/branch-priority policies inside Job2 based on integrated evidence.
+F. TESTS / AUDIT
+Add or update focused regression tests so at minimum:
+- Candidate validation does not require user approval.
+- Freeze still requires explicit user approval.
+- performance does not require already-Frozen status and cannot tune/promote.
+- optimize does not prohibit Job2 recursive B-G iteration but preserves Job1 frozen boundary.
+- profit_sum Job2 YEARLY_RESET primary output contract is explicit.
+- router does not automatically recreate GPT planning questionnaire flow on Codex side.
+- no new duplicate domain skill directories/classes were introduced.
+Run relevant unit tests, rule audit, repository ownership audit, model/reference/dependency audits as applicable, git diff --check, and workspace hygiene.
+Fix in-envelope failures autonomously.
 
-F_SIZING:
-- Optimize sizing/add/reduce inside G/Crash limits.
-- Never expand exposure beyond G cap; no leverage/short directional/derivatives directional exposure.
-
-G_PORTFOLIO_DAILY_NAV_AND_2017_2025_EVALUATION:
-- Build executable daily portfolio/NAV under evidence-based market/accounting constraints.
-- Each calendar year independently starts Jan 1 with NT$1,000,000 and ends at year-end mark-to-market.
-- Evaluate 2017-2025 yearly return, CAGR reference, MDD, capital utilization, idle cash, opportunity loss, turnover, exposure, crash behavior, losing-year behavior, G regime exposure, crash false positives, recovery delay, missed upside, and execution feasibility.
-- Compare meaningful Candidate combinations, not only each block's local best.
-- B-G may recursively iterate/backtrack based on full-stack evidence until convergence/clear robust frontier, subject to compute/time practicality and the frozen Job1 boundary.
-- Avoid year-specific exceptions and avoid tuning to calendar identity.
-- 2026 remains sealed.
-
-optimization_and_selection_rule:
-- AI may autonomously create and manage Candidates and eliminate clearly dominated/failing Candidates.
-- Prefer evidence-backed Pareto improvement across return, downside, utilization, robustness, and execution.
-- A clear robust winner may advance autonomously inside Job2.
-- Do not stop merely because two Candidates differ; only PENDING when the remaining choice is a genuinely irreducible MATERIAL trade-off that the approved objectives/evidence cannot resolve.
-- At Job2 conclusion, preserve meaningful finalists and present the Roadmap conclusion package. Freeze/cross-Job transition remains user-owned.
-
-soft_checkpoints:
-At each major block boundary and after material recursive changes:
-- run applicable tests/data/PIT validation;
-- run code-review for code/tooling changes;
-- run Job-level drift check against objective, ACTIVE_JOB_CONTRACT, Job1 freeze, PIT/source/holdout, cumulative scope, architecture ownership, and 2026 seal.
-PASS or REPAIRABLE_WITHIN_ENVELOPE => repair/recheck/continue automatically.
-OUTSIDE_ENVELOPE => precise PENDING only for the exact unresolved decision.
-
-outputs:
-- updated ACTIVE_JOB_CONTRACT and minimal lifecycle/workflow authority sync for the three approved decisions
-- A5 P5/P7 source/proxy mapping and evidence package
-- updated DATA trust/coverage evidence only where justified
-- formal G release/ledger if and only if Candidate B passes
-- if G releases: reproducible Block B-G Candidate/evidence artifacts, integrated full-stack evaluation, and Job2 conclusion package
-- RESULTS/JOB2_AUTONOMOUS_CONTINUATION_A5_THROUGH_G_20260919.md
-- minimal CURRENT_STATUS synchronization at durable terminal state
-
-verification:
-- Candidate lifecycle/authority regression after phase_0 sync
-- deterministic P5/P7 source/PIT/coverage reconciliation
-- selected Candidate-B formal readiness tests
-- no Job1 frozen-rule mutation
-- no 2026 outcome/strategy leakage
-- no downstream NAV/PnL/future-label feedback into upstream alpha
-- module/reference/dependency audits
-- repository ownership audit
-- rule audit
-- git diff --check
-- workspace hygiene
-- exact final main SHA governance.yml SUCCESS before terminal ACK
+output:
+RESULTS/GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_20260919.md
 
 completion:
-JOB2_AUTONOMOUS_CONTINUATION_COMPLETE
-JOB2_AUTONOMOUS_CONTINUATION_BLOCKED
-JOB2_AUTONOMOUS_CONTINUATION_FAILED
+GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE
+GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_BLOCKED
+GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_FAILED
 
 interruption_rule:
-Do not stop after authority sync, A5 source discovery/materialization, successful G release, or any ordinary B-G block completion. Continue autonomously across B-G and permitted recursive iterations. PENDING is only for Freeze, cross-Job transition, an irreducible material trade-off, a true topology/frozen-boundary change, or another exact outside-envelope decision. External dependency/CI waiting uses INTERRUPTED. An exhausted evidence/source path is BLOCKED, not PENDING.
+This is an already-approved governance/skill integration. Do not PENDING for wording choices, ordinary test failures, router compatibility repairs, or documentation reconciliation. PENDING only if an unavoidable change would alter functional model topology, Job1 frozen model semantics, Job2 G/source release criteria, 2026 seal, or another user-reserved boundary. Otherwise repair/recheck/continue through exact-SHA CI and terminal ACK.
