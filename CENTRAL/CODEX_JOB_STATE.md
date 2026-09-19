@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Exact main SHA 3b8b26e0c02489ece0db48d6c9b44ff5ebd7308f governance.yml is pending; resume only after exact-SHA CI terminal result.
 task_id: GOV79R-JOB-SCOPED-AUTO-CHAINING-AND-JOB2-RESUME-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 26ef1911b4c26ec6b482060f2cbd2d8319468ae1
@@ -13,6 +15,5 @@ uses_2026_outcomes: false
 task_class: research_data
 skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
-executor_status: ACTIVE
 running_main_base: 807bb34afb70872ddb6dbe1a0c6854c81560d69e
 running_input_blob: 26ef1911b4c26ec6b482060f2cbd2d8319468ae1
