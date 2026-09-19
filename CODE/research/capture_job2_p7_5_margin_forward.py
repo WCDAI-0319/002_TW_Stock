@@ -74,9 +74,10 @@ def capture(trading_date: str, output_root: Path, *, opener=urlopen, timeout_sec
 
 
 def capture_same_scope_bundle(trading_date: str, output_root: Path, *, opener=urlopen, timeout_seconds: int = 20) -> Path:
-    """Retain the three official same-date inputs needed to study P7.5's denominator.
+    """Retain margin, issued-share, and market-index context for a dated probe.
 
-    The bundle is source provenance only. It deliberately does not calculate a
+    MI_INDEX is a market-index panel, not a per-security close panel.  The
+    bundle is therefore source provenance only and cannot construct a
     market-cap denominator or a P7.5 value.
     """
     urls = source_urls(trading_date)
@@ -84,7 +85,7 @@ def capture_same_scope_bundle(trading_date: str, output_root: Path, *, opener=ur
     stamp = retrieved_at.replace("-", "").replace(":", "").replace("+", "_")
     target = output_root / "SRC_TWG_P7_5_SAME_SCOPE_BUNDLE" / stamp
     target.mkdir(parents=True, exist_ok=False)
-    filenames = {"MI_MARGN": "margin.json", "MI_QFIIS": "issued_shares.json", "MI_INDEX": "closes.json"}
+    filenames = {"MI_MARGN": "margin.json", "MI_QFIIS": "issued_shares.json", "MI_INDEX": "market_index.json"}
     hashes: dict[str, str] = {}
     headers: dict[str, dict[str, str | int | None]] = {}
     for source_key, url in urls.items():
@@ -104,7 +105,7 @@ def capture_same_scope_bundle(trading_date: str, output_root: Path, *, opener=ur
             }
     metadata = {
         "source_id": "SRC_TWG_P7_5",
-        "bundle": "TWSE_MARGIN_ISSUED_SHARES_CLOSES_SAME_DATE",
+        "bundle": "TWSE_MARGIN_ISSUED_SHARES_MARKET_INDEX_CONTEXT_SAME_DATE",
         "trading_date": trading_date,
         "retrieved_at": retrieved_at,
         "source_urls": urls,

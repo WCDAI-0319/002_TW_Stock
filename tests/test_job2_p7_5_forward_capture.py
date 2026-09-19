@@ -46,7 +46,7 @@ class Job2P75ForwardCaptureTests(unittest.TestCase):
             self.assertFalse(metadata["trust_state_changed"])
             self.assertEqual(payload, (target / "payload.json").read_bytes())
 
-    def test_same_scope_bundle_retains_margin_issued_shares_and_close_inputs(self):
+    def test_same_scope_bundle_retains_margin_issued_shares_and_market_index_context(self):
         payloads = {
             "MI_MARGN": b'{"stat":"OK","tables":[{"data":[["margin"]]}]}',
             "MI_QFIIS": b'{"stat":"OK","data":[["shares"]]}',
@@ -61,9 +61,11 @@ class Job2P75ForwardCaptureTests(unittest.TestCase):
             metadata = json.loads((target / "metadata.json").read_text(encoding="utf-8"))
 
             self.assertEqual(source_urls("2026-09-18"), metadata["source_urls"])
+            self.assertEqual("TWSE_MARGIN_ISSUED_SHARES_MARKET_INDEX_CONTEXT_SAME_DATE", metadata["bundle"])
             self.assertEqual(set(payloads), set(metadata["payloads"]))
             self.assertTrue(all((target / filename).is_file() for filename in metadata["payloads"].values()))
             self.assertFalse(metadata["trust_state_changed"])
+            self.assertNotIn("market_cap_denominator", metadata)
 
 
 if __name__ == "__main__":
