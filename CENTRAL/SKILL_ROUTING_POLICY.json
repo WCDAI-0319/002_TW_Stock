@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "owner": "CENTRAL/SKILL_ROUTING_POLICY.json",
+  "purpose": "Deterministic dispatch skill routing; project-local skills and domain authorities take precedence over generic global skills.",
+  "task_classes": {
+    "bug": ["global:diagnosing-bugs", "global:tdd", "global:implement", "global:code-review"],
+    "code_workflow": ["global:implement", "global:tdd", "global:code-review"],
+    "architecture_decision": ["global:grill-with-docs", "global:to-spec"],
+    "large_feature": ["global:grill-with-docs", "global:to-spec", "global:to-tickets", "global:implement", "global:tdd", "global:code-review"],
+    "research_data": [],
+    "documentation": [],
+    "architecture_review": ["global:improve-codebase-architecture"]
+  },
+  "project_primary_skills": {
+    "research_data": ["SKILLS/research/SKILL.md", "SKILLS/data/SKILL.md"]
+  },
+  "dispatch_fields": {
+    "classification": "task_class",
+    "route_override": "skill_route_override",
+    "declared_project_skills": "use_skills",
+    "additional_skills": "additional_skills",
+    "required_project_skills": "required_skills"
+  },
+  "architecture_review": {
+    "calendar_days": 7,
+    "qualifying_dispatches": 50,
+    "roadmap_phase_source": "mainline_job",
+    "review_mode": "review_only",
+    "required_result_sections": ["Architecture findings", "Next-job plan"],
+    "next_job_plan_policy": "separate_dispatch_with_user_authorization"
+  }
+}

@@ -14,7 +14,9 @@ CENTRAL_ALLOWED = {
     "DISCUSSION_BRIEF.md",
     "OPEN_PROBLEMS.md",
     "ROADMAP.md",
+    "SKILL_ROUTING_POLICY.json",
     "SPEC.md",
+    "ARCHITECTURE_REVIEW_STATE.json",
     "WORKSPACE_POLICY.md",
 }
 

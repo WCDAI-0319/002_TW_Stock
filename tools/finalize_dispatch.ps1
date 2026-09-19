@@ -8,6 +8,27 @@ param(
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
 
+function Get-DispatchValue([string[]]$Lines, [string]$Name) {
+    $matches = @($Lines | Select-String ("^{0}:\s*(.+)$" -f [regex]::Escape($Name)))
+    if ($matches.Count -ne 1) { return '' }
+    return $matches[0].Matches[0].Groups[1].Value.Trim()
+}
+
+function Resolve-PythonExecutable {
+    $candidates = @()
+    $command = Get-Command python -ErrorAction SilentlyContinue
+    if ($command) { $candidates += $command.Source }
+    $localPython = Join-Path $env:LOCALAPPDATA "Programs\Python"
+    if (Test-Path -LiteralPath $localPython) {
+        $candidates += @(Get-ChildItem -LiteralPath $localPython -Recurse -Filter python.exe -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    }
+    foreach ($candidate in @($candidates | Select-Object -Unique)) {
+        & $candidate --version *> $null
+        if ($LASTEXITCODE -eq 0) { return $candidate }
+    }
+    throw "architecture-review state requires a working Python executable"
+}
+
 # This is the only final-main-push path: validate all terminal evidence before
 # staging or pushing, then verify the exact pushed SHA before ACK.
 $input = git show origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md
@@ -16,6 +37,29 @@ $token = if ($tokenMatch.Count -eq 1) { $tokenMatch[0].Matches[0].Groups[1].Valu
 & (Join-Path $PSScriptRoot 'validate_terminal_evidence.ps1') -RepoPath $root -TaskId $TaskId -Status $Status -Evidence $Evidence -TerminalStatusSyncToken $token
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
 
+$skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
+$skillRoutingPolicy = Join-Path $root 'CENTRAL/SKILL_ROUTING_POLICY.json'
+$architectureReviewState = Join-Path $root 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
+$runningState = [string](git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
+$taskClass = Get-DispatchValue $input 'task_class'
+$recordedRouteClass = Get-DispatchValue $runningState 'skill_route_class'
+$routerTransition = $null
+if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf) -and $recordedRouteClass) {
+    if ($taskClass -eq 'architecture_review' -and $Status -eq 'COMPLETE') {
+        $reviewPolicy = Get-Content -LiteralPath $skillRoutingPolicy -Raw | ConvertFrom-Json
+        $reviewEvidence = Get-Content -LiteralPath (Join-Path $root $Evidence) -Raw
+        foreach ($section in @($reviewPolicy.architecture_review.required_result_sections)) {
+            if ($reviewEvidence -notmatch [regex]::Escape([string]$section)) { throw "NOT_TERMINAL:architecture_review_evidence_missing_section:$section" }
+        }
+    }
+    $python = Resolve-PythonExecutable
+    $routerOutput = (& $python $skillRouter terminal --input (Join-Path $root 'tools/.runtime/codex/CODEX_INPUT.md') --policy $skillRoutingPolicy --state $architectureReviewState --status $Status 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:architecture_review_state_update_failed:$routerOutput" }
+    $routerTransition = $routerOutput | ConvertFrom-Json
+    git add -- $architectureReviewState
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_state_stage_failed' }
+}
+
 git add -- $Evidence
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
@@ -23,6 +67,22 @@ if ($LASTEXITCODE -ne 0) {
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:evidence_commit_failed' }
     git push origin main
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:main_push_failed' }
+}
+
+if ($routerTransition -and $routerTransition.review_completed) {
+    $reviewEvidenceSha = (git rev-parse HEAD).Trim()
+    $python = Resolve-PythonExecutable
+    $routerOutput = (& $python $skillRouter bind-review-sha --state $architectureReviewState --task-id $TaskId --main-sha $reviewEvidenceSha 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:architecture_review_sha_bind_failed:$routerOutput" }
+    git add -- $architectureReviewState
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_sha_stage_failed' }
+    git diff --cached --quiet
+    if ($LASTEXITCODE -ne 0) {
+        git commit -m "record architecture review state $TaskId"
+        if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_sha_commit_failed' }
+        git push origin main
+        if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_sha_push_failed' }
+    }
 }
 
 git fetch origin main gpt-dispatch
