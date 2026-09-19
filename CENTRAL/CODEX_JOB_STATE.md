@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: PENDING
+executor_note: User decision requested: consolidated Job2 launch-envelope questionnaire covering formal G release, autonomous source/PIT, candidate, Crash/Recovery, risk and interruption principles.
 task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 728d815377f07be31fa22d65266360f537ad0320
@@ -12,6 +14,5 @@ uses_2026_outcomes: false
 task_class: documentation
 skill_route_class: documentation
 resolved_skill_chain: global:wayfinder|global:grill-with-docs|global:to-questionnaire|global:to-spec
-executor_status: ACTIVE
 running_main_base: 95c43b41fc9085f237911e0c098d327828bb6e8e
 running_input_blob: 728d815377f07be31fa22d65266360f537ad0320
