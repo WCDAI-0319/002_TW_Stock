@@ -1,5 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
+status: BLOCKED
 task_id: JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: dd7674ad8ac636a94ecfe4fb94ad786413dad9a7
@@ -14,5 +13,3 @@ task_class: research_data
 skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 execution_scope: ROADMAP_JOB
-running_main_base: 3b8b26e0c02489ece0db48d6c9b44ff5ebd7308f
-running_input_blob: dd7674ad8ac636a94ecfe4fb94ad786413dad9a7

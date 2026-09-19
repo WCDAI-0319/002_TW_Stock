@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
@@ -47,7 +47,7 @@ redesign_boundaries:
 9. Near proxies become valid only if adopted transparently as NEW redesigned sensor definitions inside the fixed pool objective; they must not masquerade as the old slot identity.
 10. Historical sidecar/semantic-break records remain history; do not silently overwrite them as though they were exact-original recovery.
 
-PHASE 0 — AUTHORITY SYNC:
+PHASE 0 ??AUTHORITY SYNC:
 Before research:
 - Update CENTRAL/ACTIVE_JOB_CONTRACT.json to record this explicit P5/P7 pool-redesign authorization and remove the conflicting blanket frozen-boundary wording for P5/P7 only.
 - Update MODEL/TW_G current authority minimally so pool-level objective is frozen while P5/P7 sensor implementation is redesignable under this task.
@@ -55,7 +55,7 @@ Before research:
 - Update CURRENT_STATUS only at durable checkpoints/outer terminal.
 This sync is not a user gate.
 
-PHASE 1 — P5/P7 REDESIGN RESEARCH, NO PERFORMANCE SELECTION:
+PHASE 1 ??P5/P7 REDESIGN RESEARCH, NO PERFORMANCE SELECTION:
 Use incremental reads and current official/source authorities. Do not broad-rescan Run One.
 
 A. P5 candidate sensor families to evaluate may include, but are not limited to:
@@ -98,7 +98,7 @@ C. Sensor-set selection:
 - Select the strongest defensible pool design autonomously when evidence clearly dominates. If there is a genuinely irreducible MATERIAL conceptual trade-off between pool designs that existing objectives cannot resolve, PENDING may be used; ordinary differences are not a user gate.
 - Prefer a robust pool with enough independent weight coverage to satisfy the formal breadth test over a fragile many-sensor design.
 
-PHASE 2 — MATERIALIZE / VALIDATE REDESIGNED P5/P7:
+PHASE 2 ??MATERIALIZE / VALIDATE REDESIGNED P5/P7:
 - Materialize official/raw/derived evidence with provenance/hashes.
 - Implement deterministic 2017-2025 daily or release-held-forward series using only data actually available at each decision time.
 - Validate forward source/reproduction chain under the project trust doctrine.
@@ -108,7 +108,7 @@ PHASE 2 — MATERIALIZE / VALIDATE REDESIGNED P5/P7:
 - Produce exact before/after semantic map showing old P5/P7 implementation -> new redesigned pool implementation.
 - Run no strategy PnL/NAV/alpha evaluation during sensor design or G reconstruction.
 
-PHASE 3 — FORMAL G RELEASE:
+PHASE 3 ??FORMAL G RELEASE:
 Apply the selected Balanced Engine-Aligned formal release philosophy to the redesigned pool implementation.
 - P1/P6/global degraded rules remain as already approved.
 - P2/P3/P4 existing requirements remain.
@@ -122,7 +122,7 @@ If it fails:
 - continue redesign/source work while an actionable in-envelope path remains.
 - outer BLOCKED only with alternatives-exhausted proof under GOV79R controller rules.
 
-PHASE 4 — JOB2 B-G, CONDITIONAL ON FORMAL G RELEASE:
+PHASE 4 ??JOB2 B-G, CONDITIONAL ON FORMAL G RELEASE:
 North-star:
 For each calendar year 2017-2025 independently start with NT$1,000,000 and maximize defensible year-end wealth within PIT-safe/real-world executable constraints, while avoiding unacceptable MDD, fragility/overfit, capital inefficiency, and infeasible execution. Secondary diagnostics explain the primary wealth result.
 
