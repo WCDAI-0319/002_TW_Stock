@@ -5,8 +5,8 @@
   "task_classes": {
     "bug": ["global:diagnosing-bugs", "global:tdd", "global:implement", "global:code-review"],
     "code_workflow": ["global:implement", "global:tdd", "global:code-review"],
-    "architecture_decision": ["global:grill-with-docs", "global:to-spec"],
-    "large_feature": ["global:grill-with-docs", "global:to-spec", "global:to-tickets", "global:implement", "global:tdd", "global:code-review"],
+    "architecture_decision": ["global:improve-codebase-architecture"],
+    "large_feature": ["global:implement", "global:tdd", "global:code-review"],
     "research_data": [],
     "documentation": [],
     "architecture_review": ["global:improve-codebase-architecture"]
@@ -14,6 +14,7 @@
   "project_primary_skills": {
     "research_data": ["SKILLS/research/SKILL.md", "SKILLS/data/SKILL.md"]
   },
+  "routing_notes": "Project-local procedures selected by dispatch are primary. Global methods are execution support. GPT/coordinator planning methods are never auto-routed as Codex HITL flows.",
   "dispatch_fields": {
     "classification": "task_class",
     "route_override": "skill_route_override",

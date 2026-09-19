@@ -23,7 +23,7 @@ Run One artifacts are evidence, not authority. Explicit validated contracts, use
 
 ## Module Version Lifecycle And Current CUTOVER
 
-Module is the version-management unit. A Module Version is a complete canonical research-state snapshot for one module: it includes every applicable lane/submodel state, Freeze, still-valid managed Candidates, reference dependencies, and a completed Validation transaction. Unchanged lanes are copied forward into the next snapshot; a reader must never need a long inheritance chain to reconstruct current module truth.
+Module is the version-management unit. A Module Version is a complete canonical research-state snapshot for one module: it includes every applicable lane/submodel state, Freeze, still-valid Candidates, reference dependencies, and a completed Validation transaction. Unchanged lanes are copied forward into the next snapshot; a reader must never need a long inheritance chain to reconstruct current module truth.
 
 `CANDIDATE` and `FROZEN/current` are the only lifecycle levels. `RETAINED`, `REJECTED`, `SUPERSEDED`, `DIAGNOSTIC_ONLY`, and `HISTORICAL_ONLY` are disposition/history labels, never promotion levels. Candidate formation may create a Module Version before it wins or freezes.
 
@@ -35,23 +35,23 @@ The following table is only a migration/compatibility map. After cutover, a comp
 
 | Legacy input | Legacy role | Current/frozen truth | Candidate truth and disposition |
 | --- | --- | --- | --- |
-| Job1 Monster50 + Rapid20 package | `MODEL/JOB1_RESEARCH_FREEZE.yaml` | The exact JOB80-derived selectors, exits, labels, and independent-trade semantics are the one frozen research package. | No active managed candidate survives. `M50-R2-D31STYLE-V1`, `M50-R2-D31D36-RESEARCH-PROTOCOL-V1`, and pre-freeze Rapid20 alternatives are retained research/diagnostic artifacts, not parallel selectable versions. |
+| Job1 Monster50 + Rapid20 package | `MODEL/JOB1_RESEARCH_FREEZE.yaml` | The exact JOB80-derived selectors, exits, labels, and independent-trade semantics are the one frozen research package. | No active Candidate survives. `M50-R2-D31STYLE-V1`, `M50-R2-D31D36-RESEARCH-PROTOCOL-V1`, and pre-freeze Rapid20 alternatives are retained research/diagnostic artifacts, not parallel selectable versions. |
 | Monster50 recovered detail | `MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md` for explanatory/source detail; it cannot override the Job1 freeze | Its D31/D36 archived implementation is diagnostic-only; the outcome-safe rebuild is not promoted. | The local Lifecycle Record names every retained/rejected research artifact and points to its exact protocol/evidence when one exists. |
 | Rapid20 recovered detail | `MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md` for explanatory/source detail; it cannot override the Job1 freeze | `D46-MAX-T40-20BD` is already the frozen Job1 research exit component. | The previous D46 candidate wording is superseded by the freeze; D62 is rejected and D56/D58/D63/Filler20 remain historical-only. |
 | TW-G state engine | `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` | Frozen Job1 research state-engine semantics; Job2 G gate remains blocked. | Sensor-source candidates are governed by `TW_G3_SOURCE_ACCEPTANCE_POLICY.md` and the integrity manifest, not a competing model-version candidate. |
-| Job2 cross-lane stacking | `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml` | No formal Job2 model version is current while the G gate is blocked. | The retained M50/Rapid family is research evidence only, lacks a formal deterministic rule, and is not a managed model candidate. |
+| Job2 cross-lane stacking | `MODEL/JOB2_ENTRY_OWNERSHIP_CONTRACT.yaml` | No formal Job2 model version is current while the G gate is blocked. | The retained M50/Rapid family is research evidence only, lacks a formal deterministic rule, and is not an active Candidate. |
 
 `MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml` and `MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml` are recovered operational detail/history. Their pre-freeze maturity or candidate wording is superseded wherever `JOB1_RESEARCH_FREEZE.yaml` says so and must not be read as active lifecycle truth.
 
 ### Candidate reminder, disposition, and freeze rules
 
-A research executor must surface a candidate-formation reminder to the user whenever an alternative has a clear purpose or concrete benefit in a meaningful dimension, before the research state is discarded or the phase closes. The user alone decides whether it becomes a managed Candidate. “Not final,” “not the winner,” or “research ongoing” never suppresses the reminder. A declined alternative remains job/result evidence only.
+A research executor preserves any alternative with a clear purpose or concrete benefit as traceable Candidate/Job evidence before it is discarded or the phase closes. Within an active Job Contract, Candidate creation, modification, validation, comparison, combination, retention, replacement, and rejection are autonomous. “Not final,” “not the winner,” or “research ongoing” never suppresses the evidence record. Freeze, an irreducible material trade-off, and cross-Job transition remain user-owned.
 
-A user-approved Candidate is recorded only in the next complete Module Version snapshot, with one identity, purpose/benefit, reproducible definition/parameters, evidence, complete effective canonical dependency identities, source/PIT state, blockers, and disposition. A bounded protocol, source probe, diagnostic rebuild, legacy clause, or evidence family without that complete owner record is retained/rejected/historical evidence, not an implicit candidate.
+A Candidate requiring a Module Version record is recorded in the next complete snapshot, with one identity, purpose/benefit, reproducible definition/parameters, evidence, complete effective canonical dependency identities, source/PIT state, blockers, and disposition. A bounded protocol, source probe, diagnostic rebuild, legacy clause, or evidence family without that complete owner record is retained/rejected/historical evidence, not an implicit Candidate.
 
 A Candidate becomes Freeze only through a new complete Module Version snapshot that identifies the final contract, validation/reconciliation evidence, complete effective dependency identities, and prior lineage/disposition. `LATEST_MODEL` is updated in the same transaction. A pointer summarizes truth; it never creates, promotes, or overrides a Version owner. Any conflict fails closed and requires reconciliation before use.
 
-Every managed Candidate and Freeze declares its complete effective Reference Data dependency set using identities from `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`. MODEL does not duplicate provider URLs, hashes, provenance, or mutable trust facts: DATA remains authoritative for those facts.
+Every Candidate and Freeze declares its complete effective Reference Data dependency set using identities from `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`. MODEL does not duplicate provider URLs, hashes, provenance, or mutable trust facts: DATA remains authoritative for those facts.
 
 ## G / Market Safety
 

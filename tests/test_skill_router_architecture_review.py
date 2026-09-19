@@ -45,8 +45,8 @@ class SkillRouterTests(unittest.TestCase):
         expected = {
             "bug": ["diagnosing-bugs", "tdd", "implement", "code-review"],
             "code_workflow": ["implement", "tdd", "code-review"],
-            "architecture_decision": ["grill-with-docs", "to-spec"],
-            "large_feature": ["grill-with-docs", "to-spec", "to-tickets", "implement", "tdd", "code-review"],
+            "architecture_decision": ["improve-codebase-architecture"],
+            "large_feature": ["implement", "tdd", "code-review"],
             "documentation": [],
             "architecture_review": ["improve-codebase-architecture"],
         }
@@ -78,6 +78,22 @@ class SkillRouterTests(unittest.TestCase):
             ["diagnosing-bugs", "tdd", "implement", "code-review", "grill-me"],
             [item.name for item in chain],
         )
+
+    def test_explicit_project_procedure_precedes_global_execution_methods(self):
+        local = self.root / "SKILLS" / "optimize" / "SKILL.md"
+        local.parent.mkdir(parents=True)
+        local.write_text("# optimize\n", encoding="utf-8")
+
+        chain = self._resolve({"task_class": "code_workflow", "use_skills": "SKILLS/optimize/SKILL.md"})
+
+        self.assertEqual("optimize", chain[0].name)
+        self.assertEqual(["implement", "tdd", "code-review"], [item.name for item in chain[1:]])
+
+    def test_codex_router_does_not_auto_create_gpt_planning_flow(self):
+        for task_class in ("architecture_decision", "large_feature"):
+            with self.subTest(task_class=task_class):
+                names = [item.name for item in self._resolve({"task_class": task_class})]
+                self.assertFalse({"grill-with-docs", "to-spec", "to-tickets"} & set(names))
 
     def test_missing_required_skill_fails_closed(self):
         (self.global_root / "tdd" / "SKILL.md").unlink()

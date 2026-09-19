@@ -144,10 +144,16 @@ def resolve_skill_chain(
     if route_class not in routes:
         raise RoutingError("skill_route_override is not a known task_class")
 
+    # A declared project procedure is the domain owner; global skills are
+    # supporting methods. Coordinator planning is deliberately absent from
+    # policy routes and therefore cannot become an executor-side HITL flow.
+    declared = _entries(metadata.get("required_skills")) + _entries(metadata.get("use_skills"))
+    project_declared = [token for token in declared if not token.startswith("global:")]
+    global_declared = [token for token in declared if token.startswith("global:")]
     tokens = list(policy.get("project_primary_skills", {}).get(task_class, []))
+    tokens.extend(project_declared)
     tokens.extend(routes[route_class])
-    tokens.extend(_entries(metadata.get("required_skills")))
-    tokens.extend(_entries(metadata.get("use_skills")))
+    tokens.extend(global_declared)
     tokens.extend(_entries(metadata.get("additional_skills")))
 
     resolved: list[ResolvedSkill] = []

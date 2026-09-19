@@ -1,10 +1,10 @@
 ---
 name: performance
-description: Use to validate a frozen Run Two candidate; not to tune rules, promote a model, or claim a release without user approval.
+description: Evaluate a fixed Candidate/package without tuning; not structural validation, promotion, Freeze, or release.
 ---
 
 # Performance
 
-Validate a frozen package without changing its rules. Performance is trade-level and non-stacked: state source hashes, PIT status, data range, comparison basis, and 0050 convention. Produce a compact yearly table and attribution evidence in `RESULTS/`; label non-NAV work as diagnostic/equal-unit and expose blockers rather than inferring them.
+Evaluate a fixed Candidate/package without changing its parameters. A Candidate need not already be Freeze. Performance owns trade/performance metrics, yearly tables, and applicable robustness, sensitivity, and attribution evidence; state source hashes, PIT status, data range, comparison basis, and 0050 convention. Label non-NAV work as diagnostic/equal-unit and expose blockers rather than inferring them.
 
-Exclude 2026 before Job 5, retain Run One as read-only evidence, and do not edit canonical `MODEL/`. A passing validation is only a recommendation for explicit user approval and `SKILLS/release/SKILL.md`.
+Performance does not tune, promote, Freeze, or Release, and does not own structural Candidate validation. Its evidence informs Candidate comparison and a final user Freeze decision, but does not itself Freeze anything. Exclude 2026 before Job5, retain Run One as read-only evidence, and do not edit canonical `MODEL/`.
