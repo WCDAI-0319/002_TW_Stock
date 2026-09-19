@@ -11,199 +11,206 @@ execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: TRUSTRECON
-use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.md,SKILLS/validation/SKILL.md,SKILLS/profit_sum/SKILL.md,SKILLS/performance/SKILL.md,SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
+use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.md,SKILLS/validation/SKILL.md,SKILLS/performance/SKILL.md,SKILLS/profit_sum/SKILL.md,SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
 additional_skills: global:diagnosing-bugs,global:tdd,global:implement,global:code-review
 
 objective:
-Resume active Roadmap Job2 under the Job Controller. First reconcile TW-G/source-specific trust handling to the user-approved project-wide doctrine that repeated multi-cycle captures are strengthening evidence, not a blanket prerequisite. Re-evaluate all TW-G dependencies that are blocked only by this stricter repeated-publication formality. If the formal G gate then passes, continue autonomously through Job2 Blocks B-G and the Job2 conclusion package under the same outer RUNNING lock.
+Resume active Roadmap Job2 under the Job Controller. First reconcile source-specific trust handling to the user-approved project-wide doctrine that repeated future captures are strengthening evidence, not a blanket prerequisite. Re-evaluate all TW-G inputs blocked only by that excessive formality. Then execute the user-approved two-stage G optimization pipeline: Stage 1 tunes G composition weights against frozen Job1 non-stacked performance; Stage 2 locks that composition and tunes G light-switch sensitivity using stacked YEARLY_RESET profit_sum. If G becomes valid and optimized, continue through the remaining Job2 blocks under the same ROADMAP_JOB transaction until the Job2 user gate or a genuine all-paths-exhausted blocker.
 
-user_approved_trust_delta:
-The user explicitly authorizes the following interpretation and generalization:
+critical_user_decisions:
+1. Historical/forward trust doctrine:
+- Do NOT require a second/different future publication merely because a source is periodic.
+- Repeated multi-cycle captures strengthen confidence but are not a blanket prerequisite.
+- One complete deterministic source chain may support FORWARD_PIT_CERTIFIABLE / HISTORICAL_VERIFIED_RECONSTRUCTION when exact source identity, semantics, decision-time rule, immutable retained provenance/hash, schema/units, deterministic replay, revision/missing fail-closed treatment, and historical continuity are already evidenced.
+- A source-specific second-capture requirement remains valid only if revision/version/availability behavior cannot otherwise be established.
+- Apply this doctrine consistently across all 69 TW-G sensors, not only P5R.1.
+- Sensors still missing semantics, timing, universe, revision treatment, provenance, or deterministic replay remain fail-closed.
 
-1. A distinct second/later publication is NOT automatically required merely because a source is monthly/quarterly or because only one current forward publication has been captured.
-2. For an official/free source, historical reconstruction may qualify as HISTORICAL_VERIFIED_RECONSTRUCTION when ALL of the following are already evidenced:
-   - exact source identity and lineage;
-   - exact sensor/pool economic semantics;
-   - deterministic extraction/normalization/replay;
-   - immutable retained raw artifact/hash/provenance for the current chain;
-   - observation/release/available-at rule sufficient to prevent lookahead;
-   - stable schema/units or a deterministic meaning-preserving mapping;
-   - historical 2017-2025 coverage or an explicit valid interval;
-   - historical/forward semantic continuity;
-   - a fail-closed rule for missing/outage/revision behavior;
-   - no known definition break or unresolved source-version ambiguity that would materially change decision-time meaning.
-3. Repeated multi-cycle capture remains REQUIRED only when a source-specific property cannot otherwise be resolved, such as:
-   - mutable/overwritten publication with unknown effective vintage;
-   - unknown revision behavior that can alter decision-time values;
-   - unstable schema/identity that a single chain cannot establish;
-   - ambiguous publication timing/availability;
-   - another exact source-specific reason recorded in evidence.
-4. Historical live captures or repeated historical captures are NOT required when the above doctrine and same-source historical bulk/replay gates pass.
-5. Apply this rule consistently to ALL TW-G sensors/dependencies, not only P5R.1, when their remaining blocker is the same repeated-capture/distinct-publication formality.
-6. This authorization does NOT waive real gaps in semantics, formula definition, universe/population, timing, revision treatment, provenance, historical coverage, source identity, or deterministic replay. Those remain fail-closed.
-7. Do not use strategy performance, PnL, NAV, future labels, calendar-year winner identity, or 2026 strategy outcomes to decide trust or source acceptance.
+2. Optimization data split:
+- Use the full 2017-2025 period for Job2 optimization.
+- Do NOT introduce rolling, expanding, annual holdout, walk-forward selection, or year-by-year calibration/validation as a new selection framework.
+- 2026 remains the sole sealed final validation period owned by Job5.
+- Cross-year tables/robustness diagnostics may be reported, but they do not create a separate holdout scheme.
 
-important_existing_authority:
-DATA/PROJECT_DATA_TRUST_POLICY.md already states that repeated multi-cycle immutable captures are strengthening evidence, not a blanket prerequisite, and that one complete deterministic reconstruction chain may establish forward certification when source identity, semantics, timing, immutable artifact/provenance, deterministic replay, and fail-closed revision/missing treatment are already evidenced.
-Therefore this task should reconcile stricter TW-G/source-specific interpretation drift back to the project-wide authority unless a documented source-specific reason legitimately remains stricter.
+3. Two-stage G optimization:
+Stage 1 = COMPOSITION.
+Stage 2 = LIGHT-SWITCH SENSITIVITY.
+Do not tune both layers freely at the same time.
 
-PHASE 0 — AUTHORITY RECONCILIATION:
+PHASE 0 — AUTHORITY / TRUST RECONCILIATION:
 - Incremental read only.
-- Synchronize CENTRAL/ACTIVE_JOB_CONTRACT.json with this user decision.
-- Reconcile MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md, MODEL/TW_G/TW_G3_SEMANTIC_EQUIVALENCE_POLICY.md, MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md, DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv, and other exact current source/trust authority only where their current wording/record incorrectly requires repeated/distinct publications as a generic rule.
-- Preserve legitimate source-specific stricter requirements when evidence shows they are necessary; record the reason explicitly.
-- Do not relax P5/P7 pool objectives/budgets, global G semantics, Job1 freeze, 2026 seal, or other module ownership.
+- Reconcile CENTRAL/ACTIVE_JOB_CONTRACT.json, DATA/PROJECT_DATA_TRUST_POLICY.md, TW-G source acceptance/current authority and CURRENT_STATUS so the project-wide repeated-capture doctrine controls unless a source-specific stricter reason is explicitly evidenced.
+- Re-evaluate all 69 TW-G sensors for cases blocked only by blanket repeated-capture/multi-cycle formality.
+- Record exact before/after trust verdicts and reasons.
+- Do not promote any input whose actual semantic/PIT/provenance requirements remain incomplete.
+- P5/P7 pool redesign authorization remains active.
+- No strategy PnL/NAV/2026 outcomes may be used to decide source eligibility or sensor economic definitions.
 
-PHASE 1 — PROJECT-WIDE TW-G TRUST RE-EVALUATION:
-Re-evaluate all 69 TW-G sensors/dependencies deterministically.
+PHASE 1 — FINALIZE G SENSOR SET BEFORE PERFORMANCE TUNING:
+Purpose:
+Establish a source/PIT-valid and economically coherent sensor set before any performance-driven weighting.
 
-For every sensor currently PARTIAL/PENDING/HISTORICAL_FAIL or otherwise non-formal, classify its remaining blockers into:
-A. REPEATED_CAPTURE_FORMALITY_ONLY
-B. SOURCE_SPECIFIC_MULTI_CYCLE_REQUIRED
-C. REAL_SEMANTIC_OR_TIMING_GAP
-D. UNIVERSE/POPULATION/TAXONOMY_GAP
-E. REVISION/VINTAGE_GAP
-F. PROVENANCE/HISTORICAL_COVERAGE_GAP
-G. OTHER_EXACT_BLOCKER
+Rules:
+- P1-P4/P6 existing valid sensor definitions remain unless trust reconciliation changes only their admissibility, not economic meaning.
+- P5/P7 may use the already authorized pool-level redesign.
+- P5/P7 sensor membership/formulas are chosen from economic objective, source/PIT quality, nonredundancy, interpretability and reproducibility only.
+- Do NOT use Job1 performance, strategy return, PnL, NAV or 2026 to choose which sensor definitions exist.
+- Once the eligible sensor set is established for Stage 1, formulas/economic constructs are fixed during Stage 1 weight tuning.
 
-For class A:
-- remove the blanket repeated-publication blocker;
-- promote only if every other canonical trust/source/replay requirement actually passes;
-- synchronize dependency manifest/forward source registry/integrity state as required.
-
-For class B:
-- retain the stricter requirement and state the exact source-specific reason why one chain is insufficient.
-
-For C-G:
-- remain fail-closed; do not disguise the blocker as repeated-capture formality.
-
-This review must include redesigned P5/P7 candidates and every other TW-G dependency affected by the same historical governance drift.
-
-PHASE 2 — P5/P7 REDESIGN RE-EVALUATION:
-Reassess the current redesign:
-- P5R.1_REPORTED_REVENUE_DETERIORATION_BREADTH
-- P7R.1_MARGIN_FINANCING_LEVEL
-- retained P5R.2/P5R.3 and P7R.2/P7R.3 alternatives
-
-P5R.1:
-- Determine whether existing official MOPS 2017-2025 four-lane archive + current official forward publication chain + deterministic parser + conservative M+1/10 after-close -> next-TW-open rule + explicit fail-closed missing/revision handling is sufficient under the reconciled project doctrine.
-- Do NOT require a second publication merely as ritual evidence if no unresolved source-specific mutability/revision/identity/timing fact remains.
-- If a real source-specific ambiguity remains, identify it precisely and retain the blocker.
-
-P7R.1:
-- Validate the level transform from the official MI_MARGN lineage separately from P2.5's velocity/deleveraging use.
-- Prove semantic non-redundancy at the pool-role level, exact available-at rule, valid historical interval, deterministic percentile construction, and no favorable gaps.
-- If sufficient, formalize the redesigned P7 contribution.
-
-Also re-evaluate retained P5/P7 candidates if the reconciled doctrine unlocks them; do not stop after the first pass if stronger multi-sensor pool coverage is now available.
-
-pool_quality_guard:
-Formal coverage passing is necessary but not sufficient for design quality. Avoid a fragile pool whose entire formal breadth rests on one arbitrary sensor merely because its weight equals the 40% gate, when other independently valid, economically distinct sensors are now available under the reconciled doctrine.
-Prefer a defensible multi-construct pool when evidence supports it, while preserving P5=12, P7=8 and the fixed pool objectives. Do not invent extra sensors solely to increase coverage.
-
-PHASE 3 — REBUILD FORMAL G:
-After justified trust updates:
-- rebuild P5/P7 deterministic historical values;
-- recompute all 69 sensor eligibility and pool coverage;
-- rebuild the 2017-2025 G ledger with unchanged global engine semantics;
-- apply the selected Balanced Engine-Aligned Candidate-B formal release predicate;
-- separate mathematical warm-up, valid-interval limitations, and true source gaps.
-
-If formal G releases:
-- materialize formal G ledger/release evidence;
-- run validation/audits;
-- continue immediately into Job2 B-G under the same ROADMAP_JOB lock.
-
-If formal G still does not release:
-- continue any newly actionable in-envelope source/semantic-equivalent path exposed by the trust reconciliation.
-- outer BLOCKED only after GOV79R alternatives-exhausted evidence proves no current productive in-envelope path remains.
-
-PHASE 4 — JOB2 B-G IF UNLOCKED:
-Use GOV78R integrated skill workflow and current active Job2 Contract.
-
+PHASE 2 — G STAGE 1: COMPOSITION WEIGHT OPTIMIZATION USING PERFORMANCE:
 North-star:
-For each calendar year 2017-2025 independently start with NT$1,000,000 and optimize the Job2 stacking/safety/capital/portfolio system for strongest defensible year-end wealth within PIT-safe, real-world executable constraints, while controlling unacceptable MDD, fragility/overfit, capital inefficiency and execution infeasibility.
+Start from the frozen Job1 result as baseline. Ask whether applying G can improve the existing Job1 non-stacked trade-level profit/performance result before any portfolio stacking/compounding effects.
 
-B:
-Causal stacking/cross-lane confirmation; Job1 Monster50/Rapid20 frozen alpha rules unchanged.
+Use SKILLS/performance/SKILL.md as the evaluation lens and SKILLS/optimize/SKILL.md for search.
+- Recover the exact existing Job1/performance result basis from canonical authority; do not invent a new single-trade metric if one already exists.
+- Job1 Select/Entry/Profit/Exit are immutable.
+- Use the full 2017-2025 period.
+- 2026 sealed.
+- Keep the G light-switch/transition sensitivity rules fixed at the current baseline during this stage.
+- Keep downstream Crash/Recovery/Allocation/Sizing/portfolio stacking out of this stage.
 
-C:
-Crash Candidate optimization.
+Parameters allowed to tune in Stage 1:
+- P1-P7 pool relative weights/budgets only if the current G architecture permits their optimization under this explicit authorization.
+- Within-pool eligible sensor weights.
+- P5/P7 redesigned intra-pool weights after their sensor set is fixed.
+- Normalization semantics, risk direction, source timing and sensor economic definitions are not performance knobs.
 
-D:
-Recovery optimization jointly with G/Crash evidence.
+Primary selection criterion:
+- Improve the frozen Job1 non-stacked performance/profit result with G applied, using the established performance convention.
+Secondary constraints/diagnostics:
+- avoid pathological concentration in one sensor/pool;
+- avoid fragile isolated parameter spikes;
+- preserve interpretable risk direction and source/PIT legality;
+- inspect 2017-2025 yearly consistency as diagnostics only, not holdout selection.
 
-E:
-Allocation/M optimization within G/Crash limits.
+Search discipline:
+- Prefer robust plateau/nearby-stable regions over a single sharp numerical peak when performance is materially similar.
+- Preserve meaningful Candidates and rejected alternatives.
+- Do not chase trivial numerical noise indefinitely.
 
-F:
-Sizing/add/reduce optimization; no leverage/short directional/derivative directional exposure.
+Stage-1 output:
+- one evidence-backed G composition Candidate selected autonomously when there is a clear robust winner;
+- exact P1-P7 pool weights and all active sensor weights;
+- Job1 baseline vs Job1+G non-stacked performance comparison;
+- sensitivity/robustness neighborhood;
+- attribution showing which composition changes matter.
 
-G:
-Daily portfolio/NAV + SKILLS/profit_sum/SKILL.md YEARLY_RESET.
-Primary output for each 2017-2025 year:
-- start capital = NT$1,000,000
-- year-end value
-- yearly return
-Secondary diagnostics:
-MDD, utilization, idle cash, opportunity loss, turnover, exposure, crash false positives, recovery delay, missed upside, robustness/execution.
+STAGE LOCK:
+After Stage 1 selects the G composition, record a Job2 internal G_COMPOSITION_STAGE_LOCK.
+This is NOT lifecycle Freeze/current and does not require user approval.
+From this point through the remainder of Job2:
+- P1-P7 pool proportions and sensor weights are fixed;
+- Stage 2 and downstream Job2 work may NOT retune them;
+- reopen composition only for a discovered implementation/data/contract defect or an explicit later user-authorized structural reopen.
+This stage lock exists specifically to prevent high-dimensional compensation between composition weights and light thresholds.
 
-Recursive optimization:
-B-G may cross-compare/backtrack/retune/recombine under Job2 ownership using full-stack evidence. Job1 frozen alpha remains immutable. Stop when the Pareto frontier/robust region is materially stable and further search adds little value/information.
+PHASE 3 — G STAGE 2: STACKED PROFIT_SUM LIGHT-SWITCH SENSITIVITY:
+Purpose:
+With composition fixed, optimize how the G risk score translates into Green/Yellow/Orange/Red switching behavior under actual stacked capital use.
 
-final_user_gate:
-Do not Freeze or enter Job3 automatically.
-At Job2 conclusion produce:
-- integrity/PIT status;
-- primary 2017-2025 NT$1M -> year-end wealth table;
-- up to 3 meaningful finalists only if genuine trade-offs remain;
-- MDD/utilization/robustness/execution comparison;
-- concise B-G attribution;
-- recommendation;
-- exact Freeze/cross-Job decision for user.
+Use SKILLS/profit_sum/SKILL.md as the primary result lens and SKILLS/optimize/SKILL.md for tuning.
+- Each calendar year 2017-2025 independently starts with NT$1,000,000.
+- PRIMARY KPI: year-end value and yearly return.
+- The main objective is to make the portfolio lose less and earn more, not to maximize crash-detection accuracy in isolation.
+- MDD, capital utilization, idle cash, missed upside, turnover, false positives, regime exposure and recovery delay are diagnostics/constraints that explain the wealth result.
+
+Parameters allowed to tune in Stage 2:
+- Green/Yellow/Orange/Red switching thresholds/sensitivity;
+- state transition/hysteresis or persistence sensitivity where already part of G;
+- velocity/acceleration/coupling sensitivity that controls light changes;
+- G-side recovery/light release sensitivity where part of current G state engine.
+
+Parameters NOT allowed to move in Stage 2:
+- Stage-locked P1-P7 pool proportions;
+- Stage-locked sensor weights;
+- sensor economic definitions/formulas/source semantics;
+- Job1 alpha rules;
+- P1-P7 source/PIT truth;
+- unless separately authorized, keep the existing light-to-exposure-cap mapping fixed during this initial Stage-2 tuning; downstream Allocation/Sizing owns later capital distribution work.
+
+Stage-2 selection:
+- Optimize on full 2017-2025.
+- Prefer materially stable high-wealth regions over isolated peaks.
+- Do not use 2026.
+- Crash-detection metrics are explanatory diagnostics, not the sole objective.
+
+Stage-2 output:
+- fixed G composition from Stage 1;
+- tuned light-switch sensitivity Candidate;
+- 2017-2025 YEARLY_RESET primary wealth table;
+- comparison against Job1 baseline and Stage-1 fixed-light baseline;
+- MDD/utilization/missed-upside diagnostics;
+- exact final G Candidate definition for Job2 downstream use.
+
+PHASE 4 — FORMAL G VALIDATION / JOB2 HANDOFF:
+- Run validation on the resulting fixed G Candidate: reproducibility, Module Version/dependencies, source/PIT/trust, references, audits/CI.
+- Formalize the G ledger only when trust/readiness and the optimized G definition are both complete.
+- Do not confuse validation with performance evaluation.
+- Do not lifecycle Freeze G without user approval; the Stage-1 composition lock is an internal optimization lock only.
+- If formal G passes, continue automatically into the remaining Job2 chain under the same outer ROADMAP_JOB transaction.
+
+PHASE 5 — REMAINING JOB2 B-G:
+Proceed with the existing active Job2 Contract:
+B causal stacking/cross-lane confirmation;
+C Crash;
+D Recovery;
+E Allocation/M;
+F Sizing;
+G Portfolio/daily NAV.
+
+Rules:
+- Job1 frozen alpha unchanged.
+- Stage-locked G composition remains unchanged.
+- Stage-2 G light sensitivity remains the current G Candidate input to downstream research.
+- Candidate creation/comparison/validation remains autonomous.
+- B-G may recursively optimize their own Job2-owned parameters, but do not reopen Stage-1 G composition.
+- If downstream evidence exposes a genuine G implementation/data defect, repair it; if it merely suggests another composition might backtest better, defer that reopen unless explicitly user-authorized.
+- Use profit_sum YEARLY_RESET for final Job2 wealth evaluation.
+- Final Job2 package must lead with 2017-2025 NT$1,000,000 -> year-end value/return table, followed by MDD/utilization/robustness/execution and concise B-G attribution.
+- Freeze/cross-Job transition remain user-owned.
 
 job_controller_rules:
-- same outer ROADMAP_JOB RUNNING lock across all internal phases;
-- internal COMPLETE/BLOCKED_PATH are checkpoints only;
-- continue other in-envelope paths automatically;
-- PENDING only for an exact reserved-user/outside-envelope decision;
+- Maintain the same outer ROADMAP_JOB RUNNING lock across all internal phases.
+- Internal COMPLETE/BLOCKED_PATH are checkpoints only.
+- Continue alternatives automatically while any in-envelope productive path remains.
+- PENDING only for a genuine reserved-user/outside-envelope decision.
 - BLOCKED only after all present productive in-envelope alternatives are exhausted.
-
-outputs:
-- reconciled active Job2 trust decision
-- TW-G 69-sensor blocker reclassification matrix
-- updated trust/dependency/source authorities only where justified
-- redesigned P5/P7 formal evidence if justified
-- formal G ledger/release if predicate passes
-- B-G Candidate/evidence artifacts if unlocked
-- Job2 YEARLY_RESET primary wealth table if unlocked
-- RESULTS/JOB2_TRUST_DOCTRINE_RECONCILE_THROUGH_G_20260919.md
-- final Job2 conclusion package if reached
-- alternatives-exhausted blocker package only if genuinely necessary
+- Do not stop merely because trust reconciliation, Stage 1, Stage 2, G validation, or any later Job2 block individually completes.
 
 verification:
-- no trust promotion based only on URL existence or user desire to proceed
-- repeated capture removed only when it was the sole unnecessary formalism
-- no unresolved semantic/timing/revision/universe/provenance gap silently waived
-- no strategy performance used for source/trust selection
-- no 2026 strategy outcome leakage
-- Job1 frozen alpha unchanged
-- P1-P4/P6 and global G engine unchanged except justified trust-state availability
-- source/PIT/replay/data dependency validation
-- candidate/validation lifecycle audits
-- profit_sum/performance separation
-- rule audit, repository ownership audit, model/reference/dependency audits
-- git diff --check, workspace hygiene
-- exact final main SHA governance.yml SUCCESS before outer terminal ACK
+- full 2017-2025 optimization only; no rolling/walk-forward selection introduced;
+- 2026 strategy outcomes remain sealed;
+- source/sensor eligibility is not selected using strategy performance;
+- Stage 1 changes composition only while light sensitivity is fixed;
+- Stage 2 changes light sensitivity only while composition is locked;
+- Job1 frozen rules unchanged;
+- validation/performance/profit_sum ownership remains distinct;
+- no downstream result feeds source/PIT truth;
+- rule audit, repository ownership audit, model/reference/dependency audits;
+- git diff --check, workspace hygiene;
+- exact final main SHA governance.yml SUCCESS before outer terminal ACK.
+
+outputs:
+- trust-doctrine reconciliation across all affected TW-G sensors;
+- finalized eligible G sensor set;
+- Stage-1 G composition optimization evidence;
+- G_COMPOSITION_STAGE_LOCK record;
+- Stage-2 light-sensitivity optimization evidence;
+- formal G Candidate/ledger if valid;
+- downstream Job2 B-G evidence if unlocked;
+- Job2 final YEARLY_RESET wealth table if reached;
+- RESULTS/JOB2_G_TWO_STAGE_OPTIMIZATION_THROUGH_G_20260919.md
+- final Job2 conclusion package if reached;
+- alternatives-exhausted blocker proof only if genuinely necessary.
 
 completion:
-JOB2_TRUST_RECONCILE_AND_JOB2_COMPLETE
-JOB2_TRUST_RECONCILE_AND_JOB2_BLOCKED
-JOB2_TRUST_RECONCILE_AND_JOB2_PENDING_USER
-JOB2_TRUST_RECONCILE_AND_JOB2_FAILED
+JOB2_G_TWO_STAGE_OPTIMIZATION_AND_JOB2_COMPLETE
+JOB2_G_TWO_STAGE_OPTIMIZATION_AND_JOB2_BLOCKED
+JOB2_G_TWO_STAGE_OPTIMIZATION_AND_JOB2_PENDING_USER
+JOB2_G_TWO_STAGE_OPTIMIZATION_AND_JOB2_FAILED
 
 interruption_rule:
-Do not yield after trust-policy reconciliation, a sensor promotion, P5/P7 re-evaluation, formal G release, or any B-G block checkpoint. Continue under the Job Controller.
-PENDING only for Freeze, cross-Job transition, irreducible material trade-off, true topology/frozen-boundary change outside current authorization, or another exact reserved-user decision.
-INTERRUPTED only for a short-lived external result/CI or unavoidable execution interruption.
+Do not yield after trust reconciliation, Stage 1 composition selection, stage lock, Stage 2 sensitivity selection, G validation, or ordinary B-G checkpoints. Continue under the Job Controller.
+PENDING only for Freeze, cross-Job transition, irreducible material trade-off, true architecture/frozen-boundary change outside this authorization, or another exact reserved-user decision.
+INTERRUPTED only for short-lived external verification/CI or unavoidable execution interruption.
 BLOCKED only after all present in-envelope productive alternatives are exhausted with required evidence.
