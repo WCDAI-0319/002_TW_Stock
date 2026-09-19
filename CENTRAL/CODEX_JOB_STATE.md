@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Block C requires unavailable external decision-time Crash D5/D7 source evidence; existing authorized alternatives are historical-fail diagnostics only. Durable blocker: RESULTS/JOB2_BLOCK_C_CRASH_DEPENDENCY_GATE_20260919.md at main 3050d3b.
+executor_note: Resume decision authorized. On Continue, read DATA/Download/JOB2_BLOCK_C_RESUME_CRASH_SOURCE_AND_PROFIT_SUM_20260919.md on gpt-dispatch; resume same ROADMAP_JOB. It combines Crash D5/D7 source closure, stack-aware profit_sum checkpoint, and mandatory final YEARLY_RESET AUM/NAV profit_sum with Stage-2-only light-switch retune if needed.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
@@ -13,7 +13,6 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
 skill_route_class: research_data
-resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 execution_scope: ROADMAP_JOB
 running_main_base: 46494b0eb8ec77461684cc005d6f019ee4b5ed80
 running_input_blob: cebf94045fa3d490069f02acaf89e757e91448bc
