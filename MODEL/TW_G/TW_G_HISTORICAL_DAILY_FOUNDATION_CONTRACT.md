@@ -313,7 +313,7 @@ Status: `TW_G_FROZEN_FOR_JOB1_RESEARCH__JOB2_G_GATE_BLOCKED`.
 
 This contract owns frozen state-engine semantics, not the current source/PIT count. Current materialized-evidence authority is `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` plus the JOB83R reconciliation at `DATA/derived/job2_entry/job83r_twg_gate_20260916/`.
 
-The current deterministic 2,194-row research ledger is `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv`. It has 69 conceptual sensors: 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, zero permanent conceptual blanks, and 0/69 formally historical-verified under `DATA/PROJECT_DATA_TRUST_POLICY.md`. The 2017 ledger has no usable G state and P5/P7 have no operational historical coverage; missing values remain `NA`, never favourable fills or zeroes.
+The current deterministic 2,194-row research ledger is `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv`. Under the reconciled `DATA/PROJECT_DATA_TRUST_POLICY.md`, 34 of its 69 conceptual sensors are `FORWARD_PIT_CERTIFIABLE` / `HISTORICAL_VERIFIED_RECONSTRUCTION`; 1 remains `PARTIAL` and 34 remain `PENDING`. The individual-input reconciliation preserves each valid interval and does not itself provide a formal G row/pool/global release predicate. The 2017 ledger has no usable G state and P5/P7 have no operational historical coverage; missing values remain `NA`, never favourable fills or zeroes.
 
 Therefore the present Job2 entry gate is `JOB2_G_GATE_BLOCKED`. Historical Job37/Job34 checkpoints remain provenance only and cannot supersede this reconciliation. No allocation, sizing, portfolio/NAV, or G-conditioned alpha work is authorized by this contract.
 

@@ -21,6 +21,23 @@ class PitEvidenceTests(unittest.TestCase):
             "FORWARD_PIT_CERTIFIABLE",
         )
 
+    def test_deterministic_reconstruction_can_certify_without_blanket_repeat(self) -> None:
+        from CODE.research.pit_evidence import assess_capture_series
+
+        capture = [{"capture_id": "one", "captured_at": "2026-09-14T00:00:00Z", "raw_sha256": "a" * 64}]
+        self.assertEqual(
+            "FORWARD_PIT_CERTIFIABLE",
+            assess_capture_series(capture, deterministic_reconstruction=True),
+        )
+        self.assertEqual(
+            "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE",
+            assess_capture_series(
+                capture,
+                deterministic_reconstruction=True,
+                repeated_capture_required=True,
+            ),
+        )
+
     def test_capture_writes_immutable_raw_and_metadata(self) -> None:
         from CODE.research.pit_evidence import record_capture
 

@@ -62,7 +62,7 @@ No portfolio compounding, allocation, GIM optimization, or NAV optimization in J
 
 Job1 research is closed at `MODEL/JOB1_RESEARCH_FREEZE.yaml` with status `JOB1_RESEARCH_COMPLETE_FROZEN__RESEARCH_ONLY__NOT_PIT_CERTIFIED__2026_SEALED`. Its selectors, thresholds, tiers, exits, labels, and independent-trade accounting must not be reopened by source/PIT blockers.
 
-Rapid20 formal source certification remains blocked pending complete official OHLCV, independent lifecycle/transfer, discontinuity-event, and 0050 continuity inventories. TW-G source/PIT truth is now the JOB83R reconciliation: 69 conceptual sensors, 34 research-integrity `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, and 0/69 project-wide formal historical verification. The Job2 G gate is therefore `JOB2_G_GATE_BLOCKED`.
+Rapid20 formal source certification remains blocked pending complete official OHLCV, independent lifecycle/transfer, discontinuity-event, and 0050 continuity inventories. TW-G source/PIT truth is the JOB2A3 reconciliation: 69 conceptual sensors, 34 deterministic/replay-backed `HISTORICAL_VERIFIED_RECONSTRUCTION`, 1 `PARTIAL`, and 34 `PENDING`. This individual-input reconciliation does not supply the still-absent formal row/pool/global release predicate; the Job2 G gate therefore remains `JOB2_G_GATE_BLOCKED`.
 
 ## Job 2 - Portfolio / Market Safety / Allocation / Sizing
 

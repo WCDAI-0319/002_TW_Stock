@@ -115,14 +115,15 @@ class ForwardPitCaptureTests(unittest.TestCase):
             with registry.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fields); writer.writeheader()
                 for source_id in ("SRC_SUCCESS", "SRC_FAILURE", "SRC_BLOCKED"):
-                    writer.writerow({"source_id": source_id, "product_or_endpoint": source_id + " route", "evidence_path": "old", "forward_status": "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE", "automation_feasibility": "ROUTE_RESOLVED_CAPTURE_PENDING" if source_id != "SRC_BLOCKED" else "BLOCKED_PRECISE_ROUTE_OR_SEMANTICS", "exact_blocker": "unchanged"})
+                    writer.writerow({"source_id": source_id, "product_or_endpoint": source_id + " route", "evidence_path": "old", "forward_status": "FORWARD_PIT_CERTIFIABLE" if source_id == "SRC_SUCCESS" else "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE", "automation_feasibility": "CERTIFIED_DETERMINISTIC_RECONSTRUCTION" if source_id == "SRC_SUCCESS" else ("ROUTE_RESOLVED_CAPTURE_PENDING" if source_id != "SRC_BLOCKED" else "BLOCKED_PRECISE_ROUTE_OR_SEMANTICS"), "exact_blocker": "unchanged"})
             apply_isolated_first_capture_results(registry, [
                 {"source_id": "SRC_SUCCESS", "capture_outcome": "CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT", "metadata_path": "DATA/raw/forward_pit/SRC_SUCCESS/metadata.json", "error_evidence": ""},
                 {"source_id": "SRC_FAILURE", "capture_outcome": "CAPTURE_FAILED_ROUTE_RESPONSE", "metadata_path": "", "error_evidence": "HTTP 404"},
             ])
             with registry.open(encoding="utf-8", newline="") as handle:
                 rows = {row["source_id"]: row for row in csv.DictReader(handle)}
-            self.assertEqual(rows["SRC_SUCCESS"]["automation_feasibility"], "CAPTURED_PENDING_REPEAT")
+            self.assertEqual(rows["SRC_SUCCESS"]["automation_feasibility"], "CERTIFIED_DETERMINISTIC_RECONSTRUCTION")
+            self.assertEqual(rows["SRC_SUCCESS"]["forward_status"], "FORWARD_PIT_CERTIFIABLE")
             self.assertEqual(rows["SRC_SUCCESS"]["evidence_path"], "DATA/raw/forward_pit/SRC_SUCCESS/metadata.json")
             self.assertEqual(rows["SRC_FAILURE"]["automation_feasibility"], "ROUTE_RESOLVED_CAPTURE_PENDING")
             self.assertIn("HTTP 404", rows["SRC_FAILURE"]["exact_blocker"])

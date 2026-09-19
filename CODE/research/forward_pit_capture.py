@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 
 PENDING = "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE"
+CERTIFIABLE = "FORWARD_PIT_CERTIFIABLE"
 UNRESOLVED = "NOT_ATTEMPTED_AUTHORITY_ENDPOINT_UNRESOLVED"
 SUCCESS = "CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT"
 
@@ -305,14 +306,18 @@ def apply_isolated_first_capture_results(registry_path: Path, results: list[dict
         result = by_source.get(row["source_id"])
         if result is None:
             continue
-        row["forward_status"] = PENDING
+        certified = row["forward_status"] == CERTIFIABLE
+        if not certified:
+            row["forward_status"] = PENDING
         if result["capture_outcome"] == SUCCESS:
             row["evidence_path"] = result["metadata_path"]
-            row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
-            row["exact_blocker"] = "First immutable observation retained; additional distinct publication/session observations and revision checks remain required before certification."
+            if not certified:
+                row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
+                row["exact_blocker"] = "First immutable observation retained; additional distinct publication/session observations are strengthening evidence. Require them for certification only when the source-specific contract cannot otherwise establish availability or revision behavior."
         else:
-            row["automation_feasibility"] = "ROUTE_RESOLVED_CAPTURE_PENDING"
-            row["exact_blocker"] = f"Exact free route retained; JOB71R {result['capture_outcome']}: {result['error_evidence']}"
+            if not certified:
+                row["automation_feasibility"] = "ROUTE_RESOLVED_CAPTURE_PENDING"
+                row["exact_blocker"] = f"Exact free route retained; JOB71R {result['capture_outcome']}: {result['error_evidence']}"
     _atomic_write_rows(registry_path, fields, rows)
 
 
@@ -501,13 +506,15 @@ def apply_prospective_evidence_results(
             continue
         if result["job72_outcome"] == "RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT":
             row["evidence_path"] = result["metadata_path"]
-            row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
-            row["forward_status"] = PENDING
-            row["exact_blocker"] = "First immutable observation retained after JOB72R retry; additional distinct publication/session observations and revision checks remain required before certification."
+            if row["forward_status"] != CERTIFIABLE:
+                row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
+                row["forward_status"] = PENDING
+                row["exact_blocker"] = "First immutable observation retained after JOB72R retry; additional distinct publication/session observations are strengthening evidence. Require them for certification only when the source-specific contract cannot otherwise establish availability or revision behavior."
         elif result["baseline"] == "A_TRANSIENT_RETRY":
-            row["automation_feasibility"] = "ROUTE_RESOLVED_CAPTURE_PENDING"
-            row["forward_status"] = PENDING
-            row["exact_blocker"] = f"Exact free route retained; JOB72R {result['job72_outcome']}: {result['error_evidence']}"
+            if row["forward_status"] != CERTIFIABLE:
+                row["automation_feasibility"] = "ROUTE_RESOLVED_CAPTURE_PENDING"
+                row["forward_status"] = PENDING
+                row["exact_blocker"] = f"Exact free route retained; JOB72R {result['job72_outcome']}: {result['error_evidence']}"
     _atomic_write_rows(registry_path, registry_fields, registry_rows)
     with schedule_path.open(encoding="utf-8", newline="") as handle:
         schedule_reader = csv.DictReader(handle)
@@ -545,15 +552,19 @@ def apply_bootstrap_results(registry_path: Path, results: list[dict[str, str]]) 
     by_source = {result["source_id"]: result for result in results}
     for row in rows:
         result = by_source[row["source_id"]]
+        certified = row["forward_status"] == CERTIFIABLE
         if result["capture_result"] == "CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT":
             row["product_or_endpoint"] = result["identity"]
             row["evidence_path"] = result["metadata_path"]
-            row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
-            row["exact_blocker"] = "First immutable observation retained; additional distinct publication/session observations and revision checks remain required before certification."
+            if not certified:
+                row["automation_feasibility"] = "CAPTURED_PENDING_REPEAT"
+                row["exact_blocker"] = "First immutable observation retained; additional distinct publication/session observations are strengthening evidence. Require them for certification only when the source-specific contract cannot otherwise establish availability or revision behavior."
         else:
-            row["automation_feasibility"] = "BLOCKED_EXACT_ROUTE_UNRESOLVED"
-            row["exact_blocker"] = result["exact_blocker"]
-        row["forward_status"] = PENDING
+            if not certified:
+                row["automation_feasibility"] = "BLOCKED_EXACT_ROUTE_UNRESOLVED"
+                row["exact_blocker"] = result["exact_blocker"]
+        if row["forward_status"] != CERTIFIABLE:
+            row["forward_status"] = PENDING
     with registry_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader(); writer.writerows(rows)

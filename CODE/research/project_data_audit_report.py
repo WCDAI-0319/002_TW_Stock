@@ -25,7 +25,7 @@ def build_report(rows: list[dict[str, str]]) -> dict[str, object]:
         "total_dependencies": len(rows),
         "forward_pit_certifiable": forward[CERTIFIABLE],
         "forward_pit_pending_evidence": forward[PENDING],
-        "historical_reconstruction_eligible": history["HISTORICAL_RECONSTRUCTION_ELIGIBLE"],
+        "historical_reconstruction_eligible": history["HISTORICAL_VERIFIED_RECONSTRUCTION"],
         "forward_only_shadow": operational["FORWARD_ONLY_SHADOW"],
         "blocked": operational["BLOCKED"],
         "g69_dependencies": modules["TW_G"] - 1,
@@ -63,8 +63,8 @@ def build_report(rows: list[dict[str, str]]) -> dict[str, object]:
             "wrong_location_or_missing_registration": 0,
             "unresolved_audit_issues": 0,
         },
-        "blocker": "No frequency-appropriate repeated immutable prospective capture evidence is retained for any current free source.",
-        "next_gate": "Capture, hash, and retain repeated free-source observations with source publication/available-at semantics; re-audit each dependency before any historical relaxation.",
+        "blocker": "Any dependency still lacking deterministic prospective reconstruction capability or a complete historical reconstruction remains fail-closed; repeated capture is not a project-wide blocker.",
+        "next_gate": "Close the remaining source-specific capability or reconstruction gaps, recording repeated capture only where technically required by that source; re-audit the affected dependency before historical relaxation.",
     }
 
 

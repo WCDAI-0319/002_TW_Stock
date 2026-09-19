@@ -4,7 +4,7 @@ Status: `ACTIVE`
 
 ## Purpose
 
-This is the sole project-wide source-tier authority for every current/frozen data dependency. Model-specific contracts may impose stricter requirements but may not relax this policy. The governing principle is: prove a free prospective source chain first, then assess historical reconstruction under the same semantics.
+This is the sole project-wide source-tier authority for every current/frozen data dependency. Model-specific contracts may impose stricter requirements but may not relax this policy. The governing principle is: establish deterministic prospective reconstruction capability under the same semantics first, then assess historical reconstruction.
 
 ## Scope And Roles
 
@@ -24,9 +24,11 @@ All current canonical dependencies are inventoried, including current Monster50,
 - `PAID_ONLY_OR_EXTERNAL_DEPENDENCY`
 - `NOT_REQUIRED`
 
-Forward certification requires a free route with exact source identity, immutable retained raw artifact, retrieval timestamp, publication/available-at semantics, schema/version evidence, hash, revision/overwrite behavior, missing/outage rule, and frequency-appropriate evidence that the capture procedure actually works. A reachable URL or one successful fetch is insufficient.
+Forward certification requires a free route with exact source identity; deterministic capture, normalization, and replay; an immutable retained raw artifact and hash; retrieval timestamp; publication/available-at semantics; schema/version evidence; and a fail-closed revision/overwrite and missing/outage rule. The evidence must show that the same chain can reconstruct prospective daily decisions from 2026 onward without changing semantics or using future information. A reachable URL alone is insufficient.
 
-`FORWARD_PIT_CAPABLE_PENDING_EVIDENCE` means a plausible free route lacks sufficient repeated evidence. It cannot support current formal use or historical relaxation. `PAID_ONLY_OR_EXTERNAL_DEPENDENCY` is blocked under free-only policy.
+Repeated multi-cycle immutable captures are strengthening evidence, **not a blanket prerequisite** for `FORWARD_PIT_CERTIFIABLE`. One complete deterministic reconstruction chain may establish forward certification when its source identity, semantics, decision-time rule, immutable artifact/provenance, deterministic replay, and fail-closed revision/missing treatment are already evidenced. Repeated capture remains required only where a source-specific contract cannot otherwise establish effective availability, version/revision behavior, or mutable-feed semantics; that stricter requirement must be recorded against that source rather than inferred from cadence alone.
+
+`FORWARD_PIT_CAPABLE_PENDING_EVIDENCE` means the deterministic prospective chain itself is still incomplete or a documented source-specific stricter requirement is unmet. It cannot support current formal use or historical relaxation. `PAID_ONLY_OR_EXTERNAL_DEPENDENCY` is blocked under free-only policy.
 
 ## Historical States And Operational Consequence
 
@@ -37,7 +39,7 @@ Forward certification requires a free route with exact source identity, immutabl
 
 Only FORWARD_PIT_CERTIFIABLE may unlock historical relaxation.
 
-Historical reconstruction is never retroactive `PIT_CERTIFIED`. It needs independently verifiable coverage, schema/units, deterministic replay, retained hash/provenance, future-field isolation, semantic continuity, conservative timing, revision treatment, and explicit gaps/censoring. A forward-certified dependency with `HISTORICAL_FAIL` is `FORWARD_ONLY_SHADOW`: collect prospectively for a future version only, never use it for 2017-2025 selection, tuning, or current-model claims.
+Historical reconstruction is never retroactive `PIT_CERTIFIED`. It needs independently verifiable coverage, schema/units, deterministic replay, retained hash/provenance, future-field isolation, semantic continuity, conservative timing, revision treatment, and explicit gaps/censoring. Its 2017-2025 evidence need not duplicate the highest-grade repeated prospective-capture standard once forward certification is established under the preceding deterministic-capability rule. A forward-certified dependency with `HISTORICAL_FAIL` is `FORWARD_ONLY_SHADOW`: collect prospectively for a future version only, never use it for 2017-2025 selection, tuning, or current-model claims.
 
 For low-revision-risk daily close-derived data, exact old publication timestamps may be unavailable when the conservative rule `t close -> earliest use at t+1` removes lookahead and historical/forward semantics remain aligned. Corporate-action entitlement terms, dated universe/industry state, and other high-semantic-risk inputs remain strict and fail closed when missing.
 

@@ -11,12 +11,27 @@ PENDING = "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE"
 CERTIFIABLE = "FORWARD_PIT_CERTIFIABLE"
 
 
-def assess_capture_series(captures: list[dict[str, str]]) -> str:
-    """Return certifiable only for two distinct, hashed prospective captures."""
+def assess_capture_series(
+    captures: list[dict[str, str]],
+    *,
+    deterministic_reconstruction: bool = False,
+    repeated_capture_required: bool = False,
+) -> str:
+    """Assess capture evidence without imposing a project-wide repeat rule.
+
+    A deterministic, provenance-complete prospective chain can certify from one
+    retained observation.  Repetition remains a source-specific requirement
+    when the caller has established that availability or revision behaviour
+    cannot otherwise be defended.
+    """
     valid = [
         item for item in captures
         if item.get("capture_id") and item.get("captured_at") and len(item.get("raw_sha256", "")) == 64
     ]
+    if not valid:
+        return PENDING
+    if deterministic_reconstruction and not repeated_capture_required:
+        return CERTIFIABLE
     distinct_times = {item["captured_at"] for item in valid}
     distinct_hashes = {item["raw_sha256"] for item in valid}
     return CERTIFIABLE if len(distinct_times) >= 2 and len(distinct_hashes) >= 2 else PENDING

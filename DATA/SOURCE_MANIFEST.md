@@ -31,7 +31,7 @@ The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-cl
 | --- | --- | --- | --- | --- |
 | `TW-G-HISTORICAL-DAILY-FOUNDATION-20260910` | historical deterministic TW-G checkpoint | `DATA/derived/tw_g_job1/historical_daily_foundation_20260910/` | `BLOCKED_CHECKPOINT_NON_CANONICAL` | Historical provenance only; it is not current source/PIT authority. |
 | `TW-G-JOB37-ALFRED-SLOOS-INITIAL-RELEASE-20260912` | historical ALFRED initial-release recovery | `DATA/raw/tw_g/job37_20260912/alfred/` and `DATA/derived/tw_g_job1/historical_daily_foundation_job37_20260912/` | `PIT_CERTIFIED` for P2.4 only | A single historical sensor recovery does not alter current TW-G completeness or the Job2 G gate. |
-| `TW-G3-JOB83R-CURRENT-RECONCILIATION-20260916` | current deterministic research foundation plus JOB83R source/PIT reconciliation | `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/` and `DATA/derived/job2_entry/job83r_twg_gate_20260916/` | `RESEARCH_INTEGRITY_ONLY__JOB2_G_GATE_BLOCKED` | Current evidence is 69 conceptual sensors: 34 `COMPLETE`, 1 `PARTIAL`, 34 `PENDING`, and 0/69 formal historical verification under `DATA/PROJECT_DATA_TRUST_POLICY.md`. |
+| `TW-G3-JOB2A3-TRUST-RECONCILIATION-20260919` | current deterministic foundation plus reconciled individual-input trust | `DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/` and `DATA/derived/job2_g_gate/job2a3_trust_reconciliation_20260919/` | `HISTORICAL_RECONSTRUCTION_INPUTS__JOB2_G_GATE_BLOCKED` | Current evidence is 69 conceptual sensors: 34 `FORWARD_PIT_CERTIFIABLE` / `HISTORICAL_VERIFIED_RECONSTRUCTION`, 1 `PARTIAL`, 34 `PENDING`; the absent formal G release predicate leaves Job2 blocked. |
 
 ## Canonicalized Former Download Inputs
 

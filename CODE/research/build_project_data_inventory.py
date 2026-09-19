@@ -82,7 +82,7 @@ def main() -> None:
         ("SRC_TWG_GLOBAL_MACRO", "official/free provider family", "TW-G macro/market source family", "MIXED", "MODEL/TW_G/TW_G3_SOURCE_ACCEPTANCE_POLICY.md"),
     ]
     for source_id, provider, endpoint, frequency, evidence in raw_sources:
-        sources[source_id] = _source(source_id, provider, endpoint, frequency, evidence, "No repeated immutable prospective capture evidence is retained for JOB68R certification.")
+        sources[source_id] = _source(source_id, provider, endpoint, frequency, evidence, "Deterministic prospective reconstruction capability has not yet been reconciled for this source.")
 
     rows = [
         _dependency("M50_RAW_MARKET_BENCHMARK", "Monster50", "Universe_Select_Entry", "raw market and 0050 benchmark", "DECISION_TIME", "MODEL/Monster50/CURRENT_REBUILT_DEPENDENCY_MANIFEST.json", "SRC_TWSE_LIVE_MARKET"),
@@ -109,7 +109,7 @@ def main() -> None:
         series = sensor["current_series_id"].strip() or sensor["sensor_id"]
         source_id = "SRC_TWG_" + "".join(character if character.isalnum() else "_" for character in series)
         if source_id not in sources:
-            sources[source_id] = _source(source_id, "TW-G documented source family", series, "MIXED", "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv", "No repeated immutable prospective capture evidence is retained for this exact G sensor source.")
+            sources[source_id] = _source(source_id, "TW-G documented source family", series, "MIXED", "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv", "Deterministic prospective reconstruction capability has not yet been reconciled for this exact G sensor source.")
         rows.append(_dependency(
             "G_SENSOR_" + sensor["sensor_id"].replace(".", "_"), "TW_G", "G_SENSOR", sensor["original_semantics"], "DECISION_TIME",
             "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv", source_id,
