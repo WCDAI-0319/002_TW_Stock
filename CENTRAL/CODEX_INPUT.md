@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB2-DECISION-ENVELOPE-PREFLIGHT-20260919
 task_class: documentation
 target_repo: WCDAI-0319/002_TW_Stock
