@@ -1,10 +1,10 @@
 status: READY
 task_id: GOV75R-INSTALL-MATT-POCOCK-SKILLS-20260919
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: f5b58cd9caf8d40de792cca4614f97dcb542ff61
+input_hash_or_blob: b7207dd0bca9d351620b99212384f2a85b1059d3
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: f760f3a0d58e462d84d8a03d8f2206a40b0cee63
-dispatch_parent_commit: 58568a12b5f604e390f097497d4148bbf0b6a439
+dispatch_parent_commit: 313676798ef9033f16c152555565c787d5e12dce
 mainline_job: JOB2
 uses_2026_outcomes: false
