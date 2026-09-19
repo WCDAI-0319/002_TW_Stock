@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact-SHA governance CI for d252a9219ab7c761a73886887b5f9a6041ab8d4d is still pending (run 35442426444); resume only to verify and finalize the already-complete BLOCKED external gate.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: dd7674ad8ac636a94ecfe4fb94ad786413dad9a7
