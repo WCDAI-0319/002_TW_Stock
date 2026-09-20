@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Block G autonomous execution-liquidity repair authorized. On Continue, read DATA/Download/JOB2_BLOCK_G_EXECUTION_LIQUIDITY_REPAIR_20260921.md. Classify all 28 shortfalls, repair missing market-source rows where possible, then evaluate source-backed first-tradable-open forced exit and PIT-safe execution eligibility for genuine unavailable trading. Do not default to intentional G-cap breach. If an execution-honest Portfolio/NAV Candidate is obtained, continue true YEARLY_RESET profit_sum -> LIGHT_SWITCH_015 revalidation -> bounded Job2 refinement -> final package in the SAME ROADMAP_JOB.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
