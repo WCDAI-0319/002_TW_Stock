@@ -45,8 +45,10 @@ The authorized generator path has now been executed and is recorded in
 `RESULTS/JOB2_BLOCK_E_RUN_ONE_GENERATOR_RECOVERY_20260920.md`.  It recovers
 10,496 non-formal D31/D32 state rows from actual generators and proves the
 D72/D65/D63 dependency route.  It does not make D79 evaluable: all
-`prior_closed_code_losses_60d` remain unknown because the necessary D63 base
-source is absent and archived D72 rows have zero exact frozen identity joins.
+`prior_closed_code_losses_60d` remain unknown for frozen identities.  The
+later D63 recovery and exact D65-G2/D72 regeneration did recover the old D63
+source, but its 221 base identities still have zero exact frozen identity
+joins; see `RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md`.
 
 ## Gate consequence
 
@@ -56,8 +58,8 @@ RADAR/CORE, deriving closed-loss pressure from subsequently completed trades,
 or grafting D73 labels would respectively alter the formula or introduce
 look-ahead/lineage substitution.
 
-The precise unblocker remains a provenance-preserving reconstruction of the
-D65 base route (including the missing D63 source) for the exact frozen Job1
+The precise unblocker remains a provenance-preserving D63 accepted-path
+generation or fully equivalent D65 base route for the exact frozen Job1
 identities, so the date-level signal state can provide all four D79 fields,
 their input formulas, and each field's decision-time `available_at` rule.
 Until it exists, Allocation/M, Sizing, executable Portfolio/NAV, and final

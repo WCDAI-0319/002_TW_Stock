@@ -112,11 +112,13 @@ The generated summary records the frozen, D31, and Rapid source hashes:
 
 ## Gate consequence
 
-This completes the requested Run One/archive generator recovery.  It proves a
-partial, explicitly non-formal signal reconstruction, and separately proves
-the exact D72 base-route dependency that prevents completion.  The remaining
-external/recoverable blocker is the missing D63 accepted-path source (or an
-equivalent, provenance-preserving D65 base-route reconstruction for the exact
-frozen identities).  Until that source exists, Allocation, Sizing,
-Portfolio/NAV, final true YEARLY_RESET profit_sum, and the Job2 final package
-cannot be run without inventing M inputs.
+This completes the requested Run One/archive generator recovery.  The later
+D63/D65/D72 recovery found the preserved D63 source and re-executed its exact
+D65-G2/D72 path; see
+`RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md`.  That stronger
+test still has zero exact frozen identity joins.  The remaining
+external/recoverable blocker is therefore a provenance-preserving D63
+accepted-path generation (or fully equivalent D65-G2 base route) for the exact
+frozen identities, not merely recovery of the old D63 CSV.  Until it exists,
+Allocation, Sizing, Portfolio/NAV, final true YEARLY_RESET profit_sum, and the
+Job2 final package cannot be run without inventing M inputs.
