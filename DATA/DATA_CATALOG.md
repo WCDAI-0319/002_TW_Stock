@@ -115,6 +115,12 @@ The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOU
 | `M50-MARKET-TWSE-20170103` | official listed-market day response | `DATA/raw/monster50_pit/TWSE/market/2017-01-03/` | `2017-01-03` | daily | raw response plus normalized OHLCV | historical endpoint retrieval does not prove original availability | raw/adjusted reconciliation absent | `PIT_AMBER` | 982 rows; source bytes/hash are recorded. Do not use for formal scanner or full-period validation. |
 | `TWSE-TWT49U-EXRIGHT-2017-2025` | official ex-right/ex-dividend reference-price events | ignored `DATA/raw/monster50_pit/TWSE/ex_right/<year>/` | 2017-2025 | event | raw response plus normalized event rows | event-date close then next session; historical retrieval does not prove original availability | source revision/vintage risk remains | `PIT_PROXY_RESEARCH_ONLY` | 9,002 events; only use to quarantine the event date and next 60 trading sessions in raw-price research replay, never as formal adjusted-price certification. |
 
+## Job2 Block C D5 Reconstruction
+
+| ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `CRASH-D5-TWSE-MI_INDEX-2017-2025` | Crash raw feature foundation | `DATA/derived/job2_block_c/d5_materialization_20260920/` | 2,194 trading dates, 2017-01-03--2025-12-31 | daily | 0050 OHLC/returns/volatility/location; stock breadth; directional volumes; raw SHA/provenance | T close to earliest T+1 execution | retained bytes expose later revisions | `HISTORICAL_VERIFIED_RECONSTRUCTION` | five no-0050 dates, 20D reset after the gap, two high-equals-low rows, and initial mathematical warm-up fail closed; source result is not retroactive PIT certification. |
+
 ## Project-wide Forward PIT Gate
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md` is the cross-module forward-PIT and historical-reconstruction authority. Existing source-specific and formal gates remain stricter where they require more.
