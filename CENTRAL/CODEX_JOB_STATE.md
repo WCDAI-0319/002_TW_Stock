@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Block E correction authorized: D79 is diagnostic/strong-prior, not mandatory canonical. On Continue, read DATA/Download/JOB2_BLOCK_E_NEW_ALLOCATION_CANDIDATE_PATH_20260920.md and research PIT-safe new Allocation/M Candidates from frozen Job1 decision-time identities plus valid Job2 upstream states. If a clear robust winner exists, continue automatically through Sizing->Portfolio/NAV->true YEARLY_RESET profit_sum->Job2 final package. Preserve COMPOSITION_027, current LIGHT_SWITCH_015 unless final true portfolio evidence later dominates it, frozen Job1, and sealed 2026.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
