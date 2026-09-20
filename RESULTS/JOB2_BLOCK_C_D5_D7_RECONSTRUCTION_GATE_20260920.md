@@ -21,6 +21,12 @@ ledger is `DATA/derived/job2_block_c/d7_rebuild_20260920/d7_stage_2017_2025.csv`
 | source/warm-up missing, permission `0.00` | 47 |
 
 The D7 output SHA-256 is
-`e10c1825458b884292022245b4765010f5e6ed546617b2d788d11461b3c2e143`.
+`bf79998d7ba7a8a42fd6100225144f4ac6e7ed5cf34ffb6c4f65d6fc66d2d6ca`.
+The cited D7 recurrence is fully materialized: `net_crash` and
+`net_recovery` are the positive pressure difference; debt begins at
+`EARLY_SYSTEMIC`; RCR confirms only when debt is repaid and recovery pressure
+passes on two of the latest three valid observations.  It yields 51 confirmed
+Recovery events. Missing inputs neither accrue recovery credit nor release
+permission.
 This is a deterministic data/source closure and generated strong-prior replay,
 not an optimized Crash candidate, portfolio NAV, or performance claim.

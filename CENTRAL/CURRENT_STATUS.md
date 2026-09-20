@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB2_BLOCK_C_CRASH_VALIDATION_ACTIVE`
+mainline_status: `JOB2_BLOCK_D_RECOVERY_VALIDATION_ACTIVE`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV74R_TERMINAL_WORKFLOW_RELIABILITY_COMPLETE__GOV75R_GLOBAL_SKILLS_INSTALL_COMPLETE__GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_COMPLETE__GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_COMPLETE__GOV76B_ARCHITECTURE_REVIEW_STATE_RESET_FIX_COMPLETE__GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_COMPLETE__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_D5_D7_SOURCE_RECONSTRUCTION_PASSED__CRASH_VALIDATION_ACTIVE`
+job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_COMPLETE_NO_CRASH_PROMOTION__BLOCK_D_RECOVERY_VALIDATION_ACTIVE`
 
 ## Operative truth
 
@@ -14,12 +14,13 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOC
 - Stage 2 selected `LIGHT_SWITCH_041` from 48 locked-composition light-switch sensitivity candidates using the disclosed NT$1,000,000 yearly-reset equal-notional independent-trade proxy. The formal Candidate-B readiness replay is now `RELEASED`: 333 row-ready dates, a 333-date interval, and complete P5/P7 years in 2019-2023. This is formal G release only; it does not Freeze G. Block B is authorized and active.
 - Block B replayed the retained causal M50-Radar × Rapid-HP W3 confirmation using only its pre-outcome M50 anchor and unchanged frozen M50 trades: 253 matched trades over eight years, mean return 12.8913%, but material 2020 concentration and negative 2018/2019. It remains evidence-only, not a live-rule promotion. Block C is active.
 - B1 stack-aware profit_sum retained the same Block-B evidence-only boundary and reopened only Stage-2 light-switch sensitivity: `LIGHT_SWITCH_041` is materially dominated, so `LIGHT_SWITCH_015` is the current Stage-2 Candidate. `COMPOSITION_027` remains locked.
-- Block C1 passed the official dated TWSE `MI_INDEX` reconstruction route. Full D5 materialization now covers all 2,194 2017-2025 decision dates with per-response raw SHA-256 provenance. The source/PIT gate records `HISTORICAL_VERIFIED_RECONSTRUCTION`, conservative `T close -> T+1` use, and explicit no-imputation handling for the 2025-06-11--17 0050 gap and two high-equals-low rows. Frozen D7 has been generated; Crash validation is active.
+- Block C1 passed the official dated TWSE `MI_INDEX` reconstruction route. Full D5 materialization now covers all 2,194 2017-2025 decision dates with per-response raw SHA-256 provenance. The source/PIT gate records `HISTORICAL_VERIFIED_RECONSTRUCTION`, conservative `T close -> T+1` use, and explicit no-imputation handling for the 2025-06-11--17 0050 gap and two high-equals-low rows. Frozen D7, including its exact RCR recurrence, is generated.
+- Block C Crash validation rejected standalone promotion of D7: its 2018-2025 YEARLY_RESET independent-trade proxy has a small, mixed MDD benefit but lower return/profit and no clear robust winner. The fixed D7 stage plus 51 RCR-confirmed events remains a valid source-reconstructed input for sequential Recovery validation.
 
 ## Current evidence
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md`, `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`, and `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` own source truth. `DATA/JOB2_BLOCK_C_CRASH_D5_SOURCE_PIT_GATE_20260920.md` owns the D5 source/PIT verdict and `RESULTS/JOB2_BLOCK_C_D5_D7_RECONSTRUCTION_GATE_20260920.md` the generated D7 evidence. `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` owns individual sensor lineage/status. `RESULTS/JOB2_TWG_FULL_COMPOSITION_OPTIMIZATION_20260919.md` and `RESULTS/JOB2_TWG_LIGHT_SWITCH_OPTIMIZATION_20260919.md` record the active G evidence. `DATA/derived/job2_g_gate/job2_full_composition_20260919/G_COMPOSITION_STAGE_LOCK.json` owns the immutable Stage-1 candidate composition; it is not a lifecycle Freeze.
 
-## Next Gate — Block C Crash validation `TRUSTRECON`
+## Next Gate — Block D Recovery validation `TRUSTRECON`
 
-Validate the frozen D5-to-D7 Crash strong prior against the sealed 2017-2025 source-reconstructed ledger, frozen Job1 identities, `COMPOSITION_027`, and `LIGHT_SWITCH_015`. Recovery, Allocation, Sizing, Portfolio/NAV, and 2026 remain governed by their ordered downstream prerequisites.
+Validate the fixed D7 RCR-confirmation output as a bounded Recovery-strength/re-entry input against frozen Job1 identities, `COMPOSITION_027`, `LIGHT_SWITCH_015`, and the sealed 2017-2025 window. Allocation, Sizing, Portfolio/NAV, and 2026 remain governed by their ordered downstream prerequisites.

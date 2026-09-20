@@ -1,6 +1,6 @@
 import unittest
 
-from CODE.research.rebuild_job2_block_c_d7 import rebuild_row
+from CODE.research.rebuild_job2_block_c_d7 import apply_rcr, rebuild_row
 
 
 def row(**overrides):
@@ -18,6 +18,15 @@ class D7RebuildTests(unittest.TestCase):
         rebuilt = rebuild_row(row(tw50_vol20=""))
         self.assertEqual("SOURCE_OR_WARMUP_MISSING", rebuilt["stage"])
         self.assertEqual("0.00", rebuilt["candidate_permission"])
+
+    def test_rcr_confirms_only_after_debt_is_repaid_and_two_of_three_recoveries(self):
+        rows = [
+            rebuild_row(row()),
+            rebuild_row(row(tw50_ret_1d="0.05", tw50_ret_2d="0.01", tw50_ret_3d="0.01", advancer_ratio="0.8", decliner_ratio="0.1", up_volume_ratio="0.8", down_volume_ratio="0.1", tw50_close_location="0.9")),
+            rebuild_row(row(tw50_ret_1d="0.05", tw50_ret_2d="0.01", tw50_ret_3d="0.01", advancer_ratio="0.8", decliner_ratio="0.1", up_volume_ratio="0.8", down_volume_ratio="0.1", tw50_close_location="0.9")),
+        ]
+        rebuilt = apply_rcr(rows)
+        self.assertEqual("True", rebuilt[-1]["recovery_confirmed"])
 
 
 if __name__ == "__main__":
