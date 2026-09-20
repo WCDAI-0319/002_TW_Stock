@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Block E Run One/archive generator recovery committed on main 045688618d8627f558cc94ce088ac4f0d335adab: D72 exact closed-loss reconstruction requires the unavailable D63 accepted-path source (or provenance-preserving D65 base-route reconstruction); archived D72 has zero exact frozen identity joins. Evidence: RESULTS/JOB2_BLOCK_E_RUN_ONE_GENERATOR_RECOVERY_20260920.md.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
