@@ -39,6 +39,15 @@ Source hashes are retained in `d79_lineage_summary.json`:
 - Job79 independent ledger: `1a4ad4dc4b4fdd026684b3df8d6a992bee9a15040ea66b306679421a46e8459b`
 - D73 accepted ledger (evidence only): `f4213f15d31fc8dc6150c668e3b5f94d5ef155a198a874250ac3e7393be982a7`
 
+## Targeted Run One/archive generator recovery
+
+The authorized generator path has now been executed and is recorded in
+`RESULTS/JOB2_BLOCK_E_RUN_ONE_GENERATOR_RECOVERY_20260920.md`.  It recovers
+10,496 non-formal D31/D32 state rows from actual generators and proves the
+D72/D65/D63 dependency route.  It does not make D79 evaluable: all
+`prior_closed_code_losses_60d` remain unknown because the necessary D63 base
+source is absent and archived D72 rows have zero exact frozen identity joins.
+
 ## Gate consequence
 
 The D79 formula is available but not evaluable over the frozen Job1 identities.
@@ -47,7 +56,9 @@ RADAR/CORE, deriving closed-loss pressure from subsequently completed trades,
 or grafting D73 labels would respectively alter the formula or introduce
 look-ahead/lineage substitution.
 
-The precise unblocker remains a frozen date-level Job1 signal-state
-reconstruction providing all four D79 fields, their input formulas, and each
-field's decision-time `available_at` rule.  Until it exists, Allocation/M,
-Sizing, executable Portfolio/NAV, and final true YEARLY_RESET are fail-closed.
+The precise unblocker remains a provenance-preserving reconstruction of the
+D65 base route (including the missing D63 source) for the exact frozen Job1
+identities, so the date-level signal state can provide all four D79 fields,
+their input formulas, and each field's decision-time `available_at` rule.
+Until it exists, Allocation/M, Sizing, executable Portfolio/NAV, and final
+true YEARLY_RESET are fail-closed.
