@@ -1,0 +1,347 @@
+"""Materialize the first stateful Job2 Portfolio / Execution NAV candidate.
+
+This runner applies the fixed equal-M and uncapped-Sizing candidates without
+changing any Job1 trade identity or exit.  It is a research execution model:
+fractional lots, zero costs, and inherited PIT-proxy market data are explicit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from CODE.research.legacy_market_loader import load_nested_yearly_market_csv
+
+
+INITIAL_CAPITAL = 1_000_000.0
+CAP_TOLERANCE = 1e-5
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_SOURCE = Path(r"C:\Users\User\Desktop\OPEN_AI\飆股\HISTORY\legacy_sources")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def execution_cap_with_buffer(formal_g_cap: float, buffer_multiplier: float) -> float:
+    if not 0 < buffer_multiplier <= 1:
+        raise ValueError("buffer_multiplier must be in (0, 1]")
+    return formal_g_cap * buffer_multiplier
+
+
+def reduce_lots_to_cap(lots: pd.DataFrame, *, cap_value: float) -> tuple[pd.DataFrame, float]:
+    """Pro-rata opening reduction; it never expands a lot or leaves excess gross."""
+    if cap_value < 0:
+        raise ValueError("cap_value must be non-negative")
+    result = lots.copy()
+    if result.empty:
+        return result, 0.0
+    gross = float((result.shares * result.open_price).sum())
+    if gross <= cap_value + 1e-8:
+        return result, 0.0
+    factor = 0.0 if cap_value == 0 else cap_value / gross
+    result["shares"] = result.shares * factor
+    return result, gross - float((result.shares * result.open_price).sum())
+
+
+def reduce_tradable_lots_to_cap(lots: pd.DataFrame, *, cap_value: float) -> tuple[pd.DataFrame, float, float]:
+    """Reduce only tradable lots and expose any cap shortfall caused by suspension."""
+    if lots.empty:
+        return lots.copy(), 0.0, 0.0
+    if "tradable" not in lots:
+        raise ValueError("lots require a tradable flag")
+    result = lots.copy()
+    untradable = result.loc[~result.tradable]
+    untradable_gross = float((untradable.shares * untradable.open_price).sum())
+    tradable = result.loc[result.tradable]
+    reduced, sold_value = reduce_lots_to_cap(tradable, cap_value=max(0.0, cap_value - untradable_gross))
+    result.loc[reduced.index, "shares"] = reduced.shares
+    gross_after = float((result.shares * result.open_price).sum())
+    return result, sold_value, max(0.0, gross_after - cap_value)
+
+
+def _archive_for_year(source: Path, year: int) -> Path:
+    return source / ("01_Raw_Market_2017_2021.zip" if year <= 2021 else "02_Raw_Market_2022_2025.zip")
+
+
+def _load_trades(path: Path) -> pd.DataFrame:
+    trades = pd.read_csv(path, parse_dates=["signal_date", "entry_date", "exit_date"])
+    trades["code"] = trades.code.astype(str).str.zfill(4)
+    if trades[["signal_date", "entry_date", "exit_date"]].stack().max() > pd.Timestamp("2025-12-31"):
+        raise ValueError("sealed 2026 trade input detected")
+    if not trades.m_score.eq(1.0).all():
+        raise ValueError("Block G requires fixed equal-M Allocation Candidate")
+    if not np.allclose(trades.sized_allocation_fraction, trades.allocation_fraction):
+        raise ValueError("Block G requires the selected uncapped Sizing Candidate")
+    return trades.sort_values(["entry_date", "code", "exit_date"]).reset_index(drop=True)
+
+
+def _execution_caps(g_ledger_path: Path, sessions: pd.DatetimeIndex) -> tuple[dict[pd.Timestamp, float], dict[pd.Timestamp, float]]:
+    g = pd.read_csv(g_ledger_path, usecols=["decision_date", "current_cap"])
+    g["decision_date"] = pd.to_datetime(g.decision_date)
+    decision_caps = g.set_index("decision_date").current_cap.to_dict()
+    execution: dict[pd.Timestamp, float] = {}
+    previous: pd.Timestamp | None = None
+    for date in sessions:
+        cap = 0.0 if previous is None else decision_caps.get(previous, 0.0)
+        execution[date] = 0.0 if pd.isna(cap) else float(cap)
+        previous = date
+    direct = {date: (0.0 if pd.isna(cap) else float(cap)) for date, cap in decision_caps.items()}
+    return execution, direct
+
+
+def is_next_observable_session(observed_sessions: pd.DatetimeIndex, signal_date: pd.Timestamp, entry_date: pd.Timestamp) -> bool:
+    """Match Job79R's code-specific next-observable-open execution semantics."""
+    positions = {date: index for index, date in enumerate(observed_sessions)}
+    return positions.get(entry_date) == positions.get(signal_date, -2) + 1
+
+
+def is_valid_frozen_exit_price(price: float, *, open_price: float, high: float, low: float, close: float) -> bool:
+    """Accept a frozen open/close/target/trailing exit only when observable that day."""
+    return bool(
+        np.isclose(price, open_price)
+        or np.isclose(price, close)
+        or (low - 1e-8 <= price <= high + 1e-8)
+    )
+
+
+def resolve_exit_execution_price(frozen_price: float, *, open_price: float, high: float, low: float, close: float) -> tuple[float, str]:
+    """Retain an observable frozen fill, otherwise use the observed gap open."""
+    if is_valid_frozen_exit_price(frozen_price, open_price=open_price, high=high, low=low, close=close):
+        return frozen_price, "FROZEN_PRICE_OBSERVED"
+    if frozen_price < low:
+        return open_price, "GAP_UP_TARGET_OPEN"
+    if frozen_price > high:
+        return open_price, "GAP_DOWN_STOP_OPEN"
+    raise ValueError("unclassifiable frozen exit execution price")
+
+
+def _assert_trade_timing(trades: pd.DataFrame, market: pd.DataFrame, direct_caps: dict[pd.Timestamp, float]) -> None:
+    observed = {
+        code: pd.DatetimeIndex(sorted(block.date.unique()))
+        for code, block in market.groupby("code", sort=False)
+    }
+    for row in trades[["code", "signal_date", "entry_date", "current_cap"]].drop_duplicates().itertuples(index=False):
+        if not is_next_observable_session(observed.get(row.code, pd.DatetimeIndex([])), row.signal_date, row.entry_date):
+            raise ValueError(f"not-next-observable-open timing: {row.code} {row.signal_date.date()} -> {row.entry_date.date()}")
+        if not np.isclose(float(row.current_cap), direct_caps.get(row.signal_date, 0.0)):
+            raise ValueError(f"G cap mismatch for frozen signal date {row.signal_date.date()}")
+
+
+def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict[pd.Timestamp, float], sessions: pd.DatetimeIndex, buffer_multiplier: float) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int]]:
+    market = market.copy()
+    market["date"] = pd.to_datetime(market.date)
+    market["code"] = market.code.astype(str).str.zfill(4)
+    market = market.dropna(subset=["open", "high", "low", "close"])
+    entries = {date: block.copy() for date, block in trades.groupby("entry_date", sort=False)}
+    market_days = {date: block.set_index("code") for date, block in market.groupby("date", sort=True)}
+    active = pd.DataFrame(columns=["lot_id", "code", "shares", "exit_date", "exit_price", "entry_date", "entry_price", "last_mark_price", "tradable"])
+    cash = INITIAL_CAPITAL
+    nav_rows: list[dict[str, object]] = []
+    lot_events: list[dict[str, object]] = []
+    reductions: list[dict[str, object]] = []
+    next_lot_id = 0
+    for date in sessions:
+        day = market_days.get(date)
+        if day is None:
+            day = pd.DataFrame(columns=["open", "close"])
+        opening = day.open
+        closing = day.close
+        if not active.empty:
+            exit_mask = active.exit_date.eq(date)
+            exiting = active.loc[exit_mask].copy()
+            if not exiting.empty:
+                exit_open = opening.reindex(exiting.code).to_numpy(dtype=float)
+                exit_high = day.high.reindex(exiting.code).to_numpy(dtype=float)
+                exit_low = day.low.reindex(exiting.code).to_numpy(dtype=float)
+                exit_close = closing.reindex(exiting.code).to_numpy(dtype=float)
+                if np.isnan(exit_open).any() or np.isnan(exit_high).any() or np.isnan(exit_low).any() or np.isnan(exit_close).any():
+                    raise ValueError(f"missing exit OHLC on {date.date()}")
+                resolved = [
+                    resolve_exit_execution_price(price, open_price=open_price, high=high, low=low, close=close)
+                    for price, open_price, high, low, close in zip(exiting.exit_price.to_numpy(dtype=float), exit_open, exit_high, exit_low, exit_close, strict=True)
+                ]
+                execution_prices = np.array([item[0] for item in resolved], dtype=float)
+                conventions = [item[1] for item in resolved]
+                values = exiting.shares.to_numpy(dtype=float) * execution_prices
+                cash += float(values.sum())
+                lot_events.extend(
+                    {
+                        "date": date, "event_type": "FROZEN_EXIT", "lot_id": int(row.lot_id), "code": row.code,
+                        "shares": float(row.shares), "price": float(execution_price), "frozen_exit_price": float(row.exit_price),
+                        "exit_fill_convention": convention, "notional": float(value),
+                    }
+                    for row, value, execution_price, convention in zip(exiting.itertuples(index=False), values, execution_prices, conventions, strict=True)
+                )
+                active = active.loc[~exit_mask].copy()
+        if active.empty:
+            gross_before = 0.0
+        else:
+            observed_open = opening.reindex(active.code).to_numpy(dtype=float)
+            active["tradable"] = ~np.isnan(observed_open)
+            active["open_price"] = np.where(active.tradable, observed_open, active.last_mark_price.to_numpy(dtype=float))
+            if active.open_price.isna().any():
+                raise ValueError(f"missing prior mark for active lot on {date.date()}")
+            gross_before = float((active.shares * active.open_price).sum())
+        nav_open_pre = cash + gross_before
+        cap = execution_cap_with_buffer(execution_caps.get(date, 0.0), buffer_multiplier)
+        cap_value = cap * nav_open_pre
+        active, reduction_value, cap_shortfall = reduce_tradable_lots_to_cap(active, cap_value=cap_value)
+        cash += reduction_value
+        untradable_gross = 0.0 if active.empty else float((active.loc[~active.tradable, "shares"] * active.loc[~active.tradable, "open_price"]).sum())
+        if reduction_value > 1e-8 or cap_shortfall > 1e-8:
+            reductions.append({"date": date, "g_cap": cap, "reduction_notional": reduction_value, "reduced_lot_count": int(active.tradable.sum()), "untradable_gross": untradable_gross, "cap_shortfall": cap_shortfall})
+        gross_after_reduction = 0.0 if active.empty else float((active.shares * active.open_price).sum())
+        new = entries.get(date, pd.DataFrame())
+        funded_count = 0
+        entry_notional = 0.0
+        if not new.empty and cap > 0:
+            residual_capital = max(0.0, cap_value - gross_after_reduction)
+            entry_notional = min(cash, residual_capital)
+            if entry_notional > 1e-8:
+                entry_prices = opening.reindex(new.code).to_numpy(dtype=float)
+                if np.isnan(entry_prices).any() or not np.allclose(entry_prices, new.entry_price.to_numpy(dtype=float)):
+                    raise ValueError(f"frozen entry-price mismatch on {date.date()}")
+                per_lot = entry_notional / len(new)
+                created = new[["code", "exit_date", "exit_price", "entry_date", "entry_price"]].copy()
+                created["shares"] = per_lot / entry_prices
+                created["lot_id"] = np.arange(next_lot_id, next_lot_id + len(created), dtype=int)
+                next_lot_id += len(created)
+                created["last_mark_price"] = created.entry_price
+                created["tradable"] = True
+                active = pd.concat([active.drop(columns=["open_price"], errors="ignore"), created], ignore_index=True)
+                cash -= entry_notional
+                funded_count = len(created)
+                lot_events.extend(
+                    {
+                        "date": date, "event_type": "FROZEN_ENTRY", "lot_id": int(row.lot_id), "code": row.code,
+                        "shares": float(row.shares), "price": float(row.entry_price), "notional": float(per_lot),
+                    }
+                    for row in created.itertuples(index=False)
+                )
+        if active.empty:
+            gross_close = 0.0
+        else:
+            close_prices = closing.reindex(active.code).to_numpy(dtype=float)
+            active["last_mark_price"] = np.where(np.isnan(close_prices), active.last_mark_price.to_numpy(dtype=float), close_prices)
+            if active.last_mark_price.isna().any():
+                raise ValueError(f"missing prior close mark for active lot on {date.date()}")
+            gross_close = float((active.shares.to_numpy(dtype=float) * active.last_mark_price.to_numpy(dtype=float)).sum())
+        nav_close = cash + gross_close
+        gross_open = gross_after_reduction + entry_notional
+        nav_rows.append(
+            {
+                "date": date, "g_cap_for_open": cap, "opening_nav": nav_open_pre, "cash_close": cash,
+                "gross_open": gross_open, "gross_close": gross_close, "nav_close": nav_close,
+                "funded_entry_count": funded_count, "entry_notional": entry_notional,
+                "cap_reduction_notional": reduction_value, "untradable_gross_open": untradable_gross,
+                "cap_shortfall": cap_shortfall, "open_cap_invariant": cap_shortfall <= CAP_TOLERANCE,
+            }
+        )
+    nav = pd.DataFrame(nav_rows)
+    nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
+    events = pd.DataFrame(lot_events)
+    reduction_frame = pd.DataFrame(reductions)
+    stats = {
+        "starting_capital": INITIAL_CAPITAL,
+        "year_end_value": float(nav.nav_close.iloc[-1]),
+        "yearly_return": float(nav.nav_close.iloc[-1] / INITIAL_CAPITAL - 1.0),
+        "mdd": float(nav.drawdown.min()),
+        "mean_gross_utilization": float((nav.gross_close / nav.nav_close).mean()),
+        "mean_idle_cash": float((nav.cash_close / nav.nav_close).mean()),
+        "funded_entry_lots": int((events.event_type == "FROZEN_ENTRY").sum()) if not events.empty else 0,
+        "frozen_exit_lots": int((events.event_type == "FROZEN_EXIT").sum()) if not events.empty else 0,
+        "gap_price_adjusted_exit_lots": int((events.exit_fill_convention.isin(["GAP_UP_TARGET_OPEN", "GAP_DOWN_STOP_OPEN"])).sum()) if not events.empty and "exit_fill_convention" in events else 0,
+        "entry_notional": float(nav.entry_notional.sum()),
+        "exit_notional": float(events.loc[events.event_type.eq("FROZEN_EXIT"), "notional"].sum()) if not events.empty else 0.0,
+        "cap_reduction_notional": float(nav.cap_reduction_notional.sum()),
+        "maximum_cap_shortfall": float(nav.cap_shortfall.max()),
+        "cap_shortfall_sessions": int((nav.cap_shortfall > CAP_TOLERANCE).sum()),
+        "turnover_notional": float(nav.entry_notional.sum() + (events.loc[events.event_type.eq("FROZEN_EXIT"), "notional"].sum() if not events.empty else 0.0) + nav.cap_reduction_notional.sum()),
+        "sessions": int(len(nav)),
+        "all_open_cap_invariants_pass": bool(nav.open_cap_invariant.all()),
+    }
+    return nav, events, reduction_frame, stats
+
+
+def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, buffer_multiplier: float = 1.0) -> None:
+    trades = _load_trades(trades_path)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    all_nav: list[pd.DataFrame] = []
+    all_events: list[pd.DataFrame] = []
+    all_reductions: list[pd.DataFrame] = []
+    annual: list[dict[str, float | int]] = []
+    excluded_cross_year = int((trades.entry_date.dt.year.ne(trades.exit_date.dt.year)).sum())
+    for year in range(2017, 2026):
+        market = load_nested_yearly_market_csv(_archive_for_year(source, year), year)
+        market["date"] = pd.to_datetime(market.date)
+        sessions = pd.DatetimeIndex(sorted(market.date.unique()))
+        execution_caps, direct_caps = _execution_caps(g_ledger_path, sessions)
+        year_trades = trades.loc[trades.entry_date.dt.year.eq(year) & trades.exit_date.dt.year.eq(year)].copy()
+        _assert_trade_timing(year_trades, market, direct_caps)
+        relevant_codes = set(year_trades.code)
+        market = market.loc[market.code.astype(str).str.zfill(4).isin(relevant_codes)].copy() if relevant_codes else market.iloc[0:0].copy()
+        if year_trades.empty:
+            dates = sessions
+            nav = pd.DataFrame({"date": dates, "g_cap_for_open": [execution_caps[d] for d in dates]})
+            nav["opening_nav"] = INITIAL_CAPITAL; nav["cash_close"] = INITIAL_CAPITAL
+            nav["gross_open"] = 0.0; nav["gross_close"] = 0.0; nav["nav_close"] = INITIAL_CAPITAL
+            nav["funded_entry_count"] = 0; nav["entry_notional"] = 0.0; nav["cap_reduction_notional"] = 0.0; nav["untradable_gross_open"] = 0.0; nav["cap_shortfall"] = 0.0
+            nav["open_cap_invariant"] = True; nav["drawdown"] = 0.0
+            events = pd.DataFrame(); reductions = pd.DataFrame()
+            stats = {"starting_capital": INITIAL_CAPITAL, "year_end_value": INITIAL_CAPITAL, "yearly_return": 0.0, "mdd": 0.0, "mean_gross_utilization": 0.0, "mean_idle_cash": 1.0, "funded_entry_lots": 0, "frozen_exit_lots": 0, "gap_price_adjusted_exit_lots": 0, "entry_notional": 0.0, "exit_notional": 0.0, "cap_reduction_notional": 0.0, "maximum_cap_shortfall": 0.0, "cap_shortfall_sessions": 0, "turnover_notional": 0.0, "sessions": int(len(nav)), "all_open_cap_invariants_pass": True}
+        else:
+            nav, events, reductions, stats = replay_year(year_trades, market, execution_caps, sessions, buffer_multiplier)
+        nav["year"] = year
+        if not events.empty:
+            events["year"] = year
+        if not reductions.empty:
+            reductions["year"] = year
+        all_nav.append(nav); all_events.append(events); all_reductions.append(reductions)
+        annual.append({"year": year, **stats, "frozen_trade_identities_in_year": int(len(year_trades))})
+    annual_frame = pd.DataFrame(annual)
+    nav_frame = pd.concat(all_nav, ignore_index=True)
+    events_frame = pd.concat([x for x in all_events if not x.empty], ignore_index=True) if any(not x.empty for x in all_events) else pd.DataFrame()
+    reductions_frame = pd.concat([x for x in all_reductions if not x.empty], ignore_index=True) if any(not x.empty for x in all_reductions) else pd.DataFrame()
+    annual_frame.to_csv(output_dir / "yearly_reset_portfolio_profit_sum.csv", index=False)
+    nav_frame.to_csv(output_dir / "daily_mark_to_market_nav.csv.gz", index=False, compression="gzip")
+    events_frame.to_csv(output_dir / "executed_lot_events.csv.gz", index=False, compression="gzip")
+    reductions_frame.to_csv(output_dir / "cap_reduction_events.csv.gz", index=False, compression="gzip")
+    manifest = {
+        "basis": "TRUE_STATEFUL_DAILY_MARK_TO_MARKET_YEARLY_RESET_PORTFOLIO_NAV__FRACTIONAL_ZERO_COST_RESEARCH_EXECUTION",
+        "status": "CANDIDATE_EVALUATED_NOT_LIFECYCLE_FREEZE",
+        "uses_2026_outcomes": False,
+        "composition_lock": "COMPOSITION_027",
+        "g_outer_cap_candidate": "LIGHT_SWITCH_015",
+        "allocation_candidate": "EQUAL_SCORE_BASELINE",
+        "sizing_candidate": "UNCAPPED_EQUAL_M_BASELINE",
+        "execution_buffer_multiplier": buffer_multiplier,
+        "market_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+        "trade_input_sha256": sha256(trades_path),
+        "g_ledger_sha256": sha256(g_ledger_path),
+        "market_archive_sha256": {str(_archive_for_year(source, year).name): sha256(_archive_for_year(source, year)) for year in (2017, 2022)},
+        "excluded_cross_year_frozen_identities": excluded_cross_year,
+        "all_open_cap_invariants_pass": bool(annual_frame.all_open_cap_invariants_pass.all()),
+        "maximum_cap_shortfall": float(annual_frame.maximum_cap_shortfall.max()),
+        "cap_shortfall_sessions": int(annual_frame.cap_shortfall_sessions.sum()),
+        "gap_price_adjusted_exit_lots": int(annual_frame.gap_price_adjusted_exit_lots.sum()),
+        "mean_year_end_value": float(annual_frame.year_end_value.mean()),
+        "profit_sum_ntd": float((annual_frame.year_end_value - INITIAL_CAPITAL).sum()),
+    }
+    (output_dir / "portfolio_nav_result.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--trades", type=Path, required=True)
+    parser.add_argument("--g-ledger", type=Path, required=True)
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--execution-buffer-multiplier", type=float, default=1.0)
+    args = parser.parse_args()
+    run(args.trades, args.g_ledger, args.source, args.output_dir, args.execution_buffer_multiplier)
