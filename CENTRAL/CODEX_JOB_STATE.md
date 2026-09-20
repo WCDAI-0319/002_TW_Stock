@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Continue using DATA/Download/JOB2_BLOCK_E_RUN1_D79_SIGNAL_STATE_RECOVERY_20260920.md on gpt-dispatch. Recover exact D79 decision-time inputs from archived/Run One evidence before treating Block E as exhausted.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
