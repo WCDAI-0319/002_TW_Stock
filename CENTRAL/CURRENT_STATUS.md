@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB2_BLOCK_E_ALLOCATION_M_FROZEN_INPUT_BLOCKED`
+mainline_status: `JOB2_BLOCK_E_ALLOCATION_CANDIDATE_SELECTED__BLOCK_F_SIZING_ACTIVE`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV74R_TERMINAL_WORKFLOW_RELIABILITY_COMPLETE__GOV75R_GLOBAL_SKILLS_INSTALL_COMPLETE__GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_COMPLETE__GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_COMPLETE__GOV76B_ARCHITECTURE_REVIEW_STATE_RESET_FIX_COMPLETE__GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_COMPLETE__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_COMPLETE_NO_CRASH_PROMOTION__BLOCK_D_COMPLETE_NO_NEW_RECOVERY_OVERLAY__BLOCK_E_FROZEN_INPUT_BLOCKED`
+job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_COMPLETE_NO_CRASH_PROMOTION__BLOCK_D_COMPLETE_NO_NEW_RECOVERY_OVERLAY__BLOCK_E_EQUAL_SCORE_CANDIDATE_SELECTED__BLOCK_F_ACTIVE`
 
 ## Operative truth
 
@@ -17,12 +17,15 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOC
 - Block C1 passed the official dated TWSE `MI_INDEX` reconstruction route. Full D5 materialization now covers all 2,194 2017-2025 decision dates with per-response raw SHA-256 provenance. The source/PIT gate records `HISTORICAL_VERIFIED_RECONSTRUCTION`, conservative `T close -> T+1` use, and explicit no-imputation handling for the 2025-06-11--17 0050 gap and two high-equals-low rows. Frozen D7, including its exact RCR recurrence, is generated.
 - Block C Crash validation rejected standalone promotion of D7: its 2018-2025 YEARLY_RESET independent-trade proxy has a small, mixed MDD benefit but lower return/profit and no clear robust winner. The fixed D7 stage plus 51 RCR-confirmed events remains a valid source-reconstructed input for sequential Recovery validation.
 - Block D Recovery materialized and evaluated those 51 RCR events. Cross-year performance is mixed, so no new re-entry overlay is promoted; `NO_NEW_RECOVERY_OVERLAY` preserves the existing frozen safety boundaries for downstream capital research.
-- Block E completed its exact frozen-lineage audit, Run One signal-state recovery, and the now-recovered D63 → D65-G2 → D72 reconstruction. The D65/D72 route exactly reproduces all 1,547 archived D72 variant identities (including effective exits and closed-loss memory), but its 221 base identities still have zero exact frozen Job1 identity joins. The 10,496 non-formal D31/D32 state rows and partial D73/D69 same-key memory remain insufficient because no frozen `prior_closed_code_losses_60d` may be invented. Allocation, Sizing, Portfolio/NAV, and final true YEARLY_RESET remain fail-closed.
+- Block E retained the completed D79 lineage/D63-D65-D72 reconstruction as diagnostic evidence, then applied the controller correction that D79 is not canonical. A 293-candidate PIT-safe Allocation/M sweep used frozen lane/tier identities, strictly-prior closed-loss memory, and `LIGHT_SWITCH_015` only as outer G cap. No tier or memory tilt clears the material Pareto bar, so `EQUAL_SCORE_BASELINE` is selected: M=1 within every eligible daily cohort, normalized inside the valid G cap. This is an Allocation Candidate, not executable NAV; Block F Sizing is active.
 
 ## Current evidence
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md`, `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`, and `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` own source truth. `DATA/JOB2_BLOCK_C_CRASH_D5_SOURCE_PIT_GATE_20260920.md` owns the D5 source/PIT verdict and `RESULTS/JOB2_BLOCK_C_D5_D7_RECONSTRUCTION_GATE_20260920.md` the generated D7 evidence. `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` owns individual sensor lineage/status. `RESULTS/JOB2_TWG_FULL_COMPOSITION_OPTIMIZATION_20260919.md` and `RESULTS/JOB2_TWG_LIGHT_SWITCH_OPTIMIZATION_20260919.md` record the active G evidence. `DATA/derived/job2_g_gate/job2_full_composition_20260919/G_COMPOSITION_STAGE_LOCK.json` owns the immutable Stage-1 candidate composition; it is not a lifecycle Freeze.
 
-## Next Gate — Block E Allocation / M frozen-input reconstruction `TRUSTRECON`
+## Next Gate — Block F Sizing `TRUSTRECON`
 
-Provide a provenance-preserving D63 accepted-path generation or fully equivalent D65-G2 base route for exact frozen Job1 identities. Only then can the date-level state panel supply D79's `prior_closed_code_losses_60d` alongside the partially recovered inputs without changing semantics. Sizing, Portfolio/NAV, and 2026 remain blocked until this input gate passes. Evidence is `RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md`.
+Evaluate bounded, PIT-safe Sizing Candidates over the fixed equal-M Allocation
+Candidate and frozen G cap. Preserve frozen Job1 identities, `COMPOSITION_027`,
+`LIGHT_SWITCH_015`, the G cap mapping, and sealed 2026. Evidence is
+`RESULTS/JOB2_BLOCK_E_PIT_SAFE_ALLOCATION_CANDIDATES_20260921.md`.

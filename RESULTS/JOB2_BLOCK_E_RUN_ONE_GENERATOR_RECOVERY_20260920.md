@@ -1,6 +1,6 @@
 # Job2 Block E — Run One / archive generator recovery
 
-Status: `BLOCKED__PARTIAL_NON_FORMAL_SIGNAL_STATE_RECOVERED__D72_BASE_ROUTE_UNAVAILABLE`
+Status: `SUPERSEDED_FOR_ALLOCATION__PARTIAL_NON_FORMAL_SIGNAL_STATE_RECOVERED__D72_BASE_ROUTE_UNAVAILABLE`
 
 Basis: `RUN_ONE_ARCHIVE_GENERATOR_RECOVERY__AVAILABILITY_ONLY__NON_FORMAL__NOT_PIT_CERTIFICATION__NOT_PERFORMANCE__NOT_ALLOCATION_OR_PORTFOLIO_NAV`
 
@@ -110,7 +110,7 @@ are `tests/test_job2_block_e_d79_generator_recovery.py`.
 The generated summary records the frozen, D31, and Rapid source hashes:
 `d79_generator_recovery_summary.json`.
 
-## Gate consequence
+## Historical gate consequence
 
 This completes the requested Run One/archive generator recovery.  The later
 D63/D65/D72 recovery found the preserved D63 source and re-executed its exact
@@ -119,6 +119,8 @@ D65-G2/D72 path; see
 test still has zero exact frozen identity joins.  The remaining
 external/recoverable blocker is therefore a provenance-preserving D63
 accepted-path generation (or fully equivalent D65-G2 base route) for the exact
-frozen identities, not merely recovery of the old D63 CSV.  Until it exists,
-Allocation, Sizing, Portfolio/NAV, final true YEARLY_RESET profit_sum, and the
-Job2 final package cannot be run without inventing M inputs.
+frozen identities, not merely recovery of the old D63 CSV.  It blocks only a
+future exact legacy-D79 diagnostic reconstruction. The active controller
+subsequently clarified that D79 is not a canonical Allocation/M prerequisite;
+the separate PIT-safe Allocation Candidate path is recorded in
+`RESULTS/JOB2_BLOCK_E_PIT_SAFE_ALLOCATION_CANDIDATES_20260921.md`.

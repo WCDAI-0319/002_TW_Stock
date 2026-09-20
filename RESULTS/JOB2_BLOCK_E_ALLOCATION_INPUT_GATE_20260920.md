@@ -1,6 +1,6 @@
 # Job2 Block E — Allocation/M frozen-input lineage gate
 
-Status: `BLOCKED_FROZEN_SIGNAL_STATE_RECONSTRUCTION_REQUIRED`
+Status: `SUPERSEDED__D79_DIAGNOSTIC_NOT_CANONICAL_ALLOCATION_PREREQUISITE`
 
 Basis: `FROZEN_JOB1_IDENTITY_LINEAGE_AUDIT__D79_INPUT_FEASIBILITY__NOT_ALLOCATION_OR_PORTFOLIO_NAV`
 
@@ -50,7 +50,16 @@ later D63 recovery and exact D65-G2/D72 regeneration did recover the old D63
 source, but its 221 base identities still have zero exact frozen identity
 joins; see `RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md`.
 
-## Gate consequence
+## Supersession
+
+The active Block E controller corrects the original premise: D79 is an
+implemented non-canonical diagnostic, not a mandatory Allocation/M formula.
+The completed D79 lineage/reconstruction work remains valid diagnostic
+evidence, but no longer blocks new PIT-safe Allocation Candidates.  The
+selected Candidate and replacement evidence are in
+`RESULTS/JOB2_BLOCK_E_PIT_SAFE_ALLOCATION_CANDIDATES_20260921.md`.
+
+## Historical gate consequence
 
 The D79 formula is available but not evaluable over the frozen Job1 identities.
 Defaulting missing fields to zero, inferring Strong/Weak/Addon from
@@ -58,9 +67,6 @@ RADAR/CORE, deriving closed-loss pressure from subsequently completed trades,
 or grafting D73 labels would respectively alter the formula or introduce
 look-ahead/lineage substitution.
 
-The precise unblocker remains a provenance-preserving D63 accepted-path
-generation or fully equivalent D65 base route for the exact frozen Job1
-identities, so the date-level signal state can provide all four D79 fields,
-their input formulas, and each field's decision-time `available_at` rule.
-Until it exists, Allocation/M, Sizing, executable Portfolio/NAV, and final
-true YEARLY_RESET are fail-closed.
+The precise unblocker remains relevant only if a future task elects to evaluate
+the legacy D79 diagnostic over exact frozen identities. It is not an
+Allocation/M, Sizing, Portfolio/NAV, or YEARLY_RESET prerequisite.

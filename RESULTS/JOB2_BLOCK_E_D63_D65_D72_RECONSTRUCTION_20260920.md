@@ -49,6 +49,7 @@ remaining dependency is a provenance-preserving D63 accepted-path generation
 for the exact frozen Job1 identities (or a fully equivalent exact D65-G2 base
 route).  Only then can the fourth D79 input be generated without look-ahead.
 
-Allocation/M, Sizing, Portfolio/NAV, true YEARLY_RESET profit_sum, and the
-final Job2 package remain blocked.  No G composition, light-switch, frozen
-Job1 identity, source/PIT state, or 2026 outcome changed.
+This blocks only a future exact legacy-D79 diagnostic reconstruction. It does
+not block the PIT-safe new Allocation/M Candidate path authorized on
+2026-09-20. No G composition, light-switch, frozen Job1 identity, source/PIT
+state, or 2026 outcome changed.
