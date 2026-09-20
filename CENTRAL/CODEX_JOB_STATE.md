@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Block G terminal authority/execution blocker: 28 material G=0 opening cap shortfalls remain because frozen open lots have no market row and cannot be sold; a cap-compliant Portfolio/NAV Candidate requires an authorized liquidity eligibility filter, emergency valuation/liquidation or temporary-cap-breach policy, or a source-backed execution convention. Evidence: main e00b56626cf6b3eae1a2921f733cebbfcba2906f; RESULTS/JOB2_BLOCK_G_PORTFOLIO_NAV_EXECUTION_GATE_20260921.md.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
