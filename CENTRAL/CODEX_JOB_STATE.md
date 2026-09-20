@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Block E D63/D65/D72 recovery committed on main 1cd4ed45cf68de29d9ee91f297a859a40a3d5630: preserved D63 was recovered and the exact D65-G2/D72 path reproduces archived D72, but its 221 base identities have zero exact joins to frozen Job1. External dependency: provenance-preserving D63 accepted-path generation or equivalent D65-G2 base route for exact frozen identities. Evidence: RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md.
+executor_note: Final Block E reconstruction path authorized. On Continue, read DATA/Download/JOB2_BLOCK_E_FROZEN_D63_ACCEPTED_PATH_REGEN_20260920.md. Re-execute exact Run One D63 acceptance logic on frozen Job1 identities, then exact D65-G2/D72 to regenerate prior_closed_code_losses_60d. Do not reuse the old zero-join D63 lineage. If D79 becomes evaluable, continue Allocation->Sizing->Portfolio/NAV->true YEARLY_RESET profit_sum->Job2 final package in the same ROADMAP_JOB.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
