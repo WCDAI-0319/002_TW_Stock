@@ -17,7 +17,7 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOC
 - Block C1 passed the official dated TWSE `MI_INDEX` reconstruction route. Full D5 materialization now covers all 2,194 2017-2025 decision dates with per-response raw SHA-256 provenance. The source/PIT gate records `HISTORICAL_VERIFIED_RECONSTRUCTION`, conservative `T close -> T+1` use, and explicit no-imputation handling for the 2025-06-11--17 0050 gap and two high-equals-low rows. Frozen D7, including its exact RCR recurrence, is generated.
 - Block C Crash validation rejected standalone promotion of D7: its 2018-2025 YEARLY_RESET independent-trade proxy has a small, mixed MDD benefit but lower return/profit and no clear robust winner. The fixed D7 stage plus 51 RCR-confirmed events remains a valid source-reconstructed input for sequential Recovery validation.
 - Block D Recovery materialized and evaluated those 51 RCR events. Cross-year performance is mixed, so no new re-entry overlay is promoted; `NO_NEW_RECOVERY_OVERLAY` preserves the existing frozen safety boundaries for downstream capital research.
-- Block E cannot materialize D79 M without changing its semantics: the frozen Job1 retained ledger lacks exact decision-time entry tier/strength and two prior-pressure fields. Legacy D73/D79 schedules are non-PIT evidence only. Allocation, Sizing, Portfolio/NAV, and final true YEARLY_RESET are fail-closed pending a date-level frozen signal-state reconstruction.
+- Block E completed its exact frozen-lineage audit: all 515,088 frozen Job1 identities join Job79, but its RADAR/CORE labels yield zero D79 STRONG/WEAK/ADDON/BRIDGE/RECLAIM semantic matches; `entry_strength` and both prior-pressure fields remain absent. The archived D73 row set contains the labels but has zero exact frozen-identity overlap and remains evidence-only. Allocation, Sizing, Portfolio/NAV, and final true YEARLY_RESET are fail-closed pending a date-level frozen signal-state reconstruction.
 
 ## Current evidence
 
@@ -25,4 +25,4 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOC
 
 ## Next Gate — Block E Allocation / M frozen-input reconstruction `TRUSTRECON`
 
-Provide a date-level frozen Job1 signal-state panel for the exact D79 inputs `entry_tier`, `entry_strength`, `prior_same_key_count_10d`, and `prior_closed_code_losses_60d`, each with decision-time availability/provenance. Sizing, Portfolio/NAV, and 2026 remain blocked until this input gate passes.
+Provide a date-level frozen Job1 signal-state panel for the exact D79 inputs `entry_tier`, `entry_strength`, `prior_same_key_count_10d`, and `prior_closed_code_losses_60d`, each with D79-semantic labels, input formulas, and decision-time availability/provenance. Sizing, Portfolio/NAV, and 2026 remain blocked until this input gate passes. The replayable failed-lineage evidence is `RESULTS/JOB2_BLOCK_E_ALLOCATION_INPUT_GATE_20260920.md`.

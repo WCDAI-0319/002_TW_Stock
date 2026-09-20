@@ -1,18 +1,53 @@
-# Job2 Block E — Allocation/M input gate
+# Job2 Block E — Allocation/M frozen-input lineage gate
 
 Status: `BLOCKED_FROZEN_SIGNAL_STATE_RECONSTRUCTION_REQUIRED`
 
-The D79 formula is available, but its exact decision-time inputs are not in
-the frozen Job1 retained ledger: `entry_tier`, `entry_strength`,
-`prior_same_key_count_10d`, and `prior_closed_code_losses_60d` are absent.
-The ledger contains lane/tier/selector identity and realized outcomes, but
-those cannot be substituted: mapping them to Strong/Weak/Addon or deriving
-loss pressure from later completed outcomes would silently change M semantics
-or introduce look-ahead.
+Basis: `FROZEN_JOB1_IDENTITY_LINEAGE_AUDIT__D79_INPUT_FEASIBILITY__NOT_ALLOCATION_OR_PORTFOLIO_NAV`
 
-The legacy D73/D79 schedules are evidence-only and explicitly non-PIT. They
-cannot be promoted as a replacement input panel. Therefore the exact evidence
-needed to unblock is a frozen, date-level Job1 signal-state reconstruction
-with those four fields and each field's available-at rule. Until it exists,
-D79 allocation, Sizing, executable Portfolio/NAV, and final true YEARLY_RESET
-evaluation are fail-closed.
+## Completed exact-lineage audit
+
+The deterministic audit is implemented in
+`CODE/research/audit_job2_block_e_d79_lineage.py`; its outputs are in
+`DATA/derived/job2_block_e/d79_frozen_lineage_audit_20260920/`.  It compares
+only 2017-2025 frozen Job1 identities with the retained Job79 source and the
+archived D73 accepted-trade evidence.  It does not calculate allocation, NAV,
+or any performance result, and it does not use 2026.
+
+| check | result |
+|---|---:|
+| frozen retained-policy rows / identities | 515,088 / 515,088 |
+| exact Job79 `entry_tier` identity joins | 515,088 |
+| joined Job79 labels with a D79 scoring semantic | 0 |
+| exact D73 accepted-label identity joins | 0 |
+| resolved D79 decision-time inputs | 0 / 4 |
+
+Job79 has only `MONSTER50_RADAR`, `MONSTER50_CORE`, `RAPID20_RADAR`,
+`RAPID20_CORE`, and `RAPID20_HIGH_PRECISION`.  These are frozen selection-tier
+labels, not any D79 `STRONG`, `WEAK`, `ADDON`, `BRIDGE`, or `RECLAIM` class, so
+they cannot be relabelled without changing the M formula's input semantics.
+`entry_strength`, `prior_same_key_count_10d`, and
+`prior_closed_code_losses_60d` are absent from the frozen/Job79 lineage.
+
+The archived D73 schedule carries the four labels, but has zero exact overlap
+with the frozen Job1 date/code/entry-date/lane identity.  Its own lineage audit
+also marks those labels and memory state `NON_PIT_DIAGNOSTIC_ONLY`.  It remains
+evidence/detail only and is not a substitute source.
+
+Source hashes are retained in `d79_lineage_summary.json`:
+
+- frozen Job1 retained-policy ledger: `49374de2d1e51a61d0e49e6ff09cb0f130ec1d50a621959d33b0208e38b0f6b2`
+- Job79 independent ledger: `1a4ad4dc4b4fdd026684b3df8d6a992bee9a15040ea66b306679421a46e8459b`
+- D73 accepted ledger (evidence only): `f4213f15d31fc8dc6150c668e3b5f94d5ef155a198a874250ac3e7393be982a7`
+
+## Gate consequence
+
+The D79 formula is available but not evaluable over the frozen Job1 identities.
+Defaulting missing fields to zero, inferring Strong/Weak/Addon from
+RADAR/CORE, deriving closed-loss pressure from subsequently completed trades,
+or grafting D73 labels would respectively alter the formula or introduce
+look-ahead/lineage substitution.
+
+The precise unblocker remains a frozen date-level Job1 signal-state
+reconstruction providing all four D79 fields, their input formulas, and each
+field's decision-time `available_at` rule.  Until it exists, Allocation/M,
+Sizing, executable Portfolio/NAV, and final true YEARLY_RESET are fail-closed.
