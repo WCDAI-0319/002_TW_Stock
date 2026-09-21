@@ -1,7 +1,7 @@
 status: READY
 task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: dd1565e8d755ef216225697d3fc6b0687af86924
+input_hash_or_blob: a6a3b408a7307e896cc94cccf2f55a9b77ad06be
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 3bb79913c733b1b67c593570bdbd1799a24169ad
