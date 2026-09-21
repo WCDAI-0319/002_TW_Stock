@@ -1,0 +1,788 @@
+{
+  "status": "FORMAL_SOURCE_BACKED_0050_TOTAL_RETURN_RECONSTRUCTION_COMPLETE",
+  "benchmark": "0050_TOTAL_RETURN",
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "yearly_reset_start_capital_ntd": 1000000.0,
+  "return_convention": "Official daily close; each official cash distribution is reinvested at the ex-date close; official 2025-06-18 1:4 split multiplies units without adding return.",
+  "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "scope_note": "Formal source-backed benchmark reconstruction for evaluation. It does not certify frozen strategy inputs or live performance.",
+  "source_records": [
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201701.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170101&stockNo=0050",
+      "sha256": "c8b8284609dd4d051e1edf77af50e7c26cbe109c5f952ffff6e3c44f9f58a514"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201702.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170201&stockNo=0050",
+      "sha256": "38a4d3fc980f20d3be5d8922ddae112030d509baba8b184b282f1b0161256eaa"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201703.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170301&stockNo=0050",
+      "sha256": "ddd754f76f47a5ac053a89972043883f8e441bb6cfd8de7e98808dd0aa93422b"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201704.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170401&stockNo=0050",
+      "sha256": "0580738bc040179082f133443fae4343a74e3fc09be99a37dde8a788e1f09709"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201705.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170501&stockNo=0050",
+      "sha256": "6d707dd7745be75b6daa06670ff941e921d0c87840a5c86eee98df55178842e9"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201706.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170601&stockNo=0050",
+      "sha256": "c8dae4276188a47e0b6b80fabc2787ee87f45d1275476d9de2fa467121767b7a"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201707.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170701&stockNo=0050",
+      "sha256": "085eefb7ace14605a6f202923b00855f5dcf6181041b528879aaefef12838fd6"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201708.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170801&stockNo=0050",
+      "sha256": "96b5c5143f87f81118c1aac1cda1cf7014487d6b5c6ffe796ccee61159a7f0f8"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201709.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20170901&stockNo=0050",
+      "sha256": "f00fa15fc42ee10f314f54681ed1515cfe237dfe643e6ee0660cda14534dbcfd"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201710.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20171001&stockNo=0050",
+      "sha256": "c6452378848c48265f71fade5610faf6b65c3b0f8acab5fa60ad00eb72f48866"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201711.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20171101&stockNo=0050",
+      "sha256": "16b1954b447fb805e33130f3b353ed62cd1d763af7e44b53ffc40f9b20ff87d8"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201712.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20171201&stockNo=0050",
+      "sha256": "c125a7b5abb9a980e3f81a558e8e739fc2f3477b8f445b3ec568cc8d2936d53d"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201801.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180101&stockNo=0050",
+      "sha256": "21543abe71337bd589e549eceb159c6a0083adfc32feb38301c35c6850427676"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201802.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180201&stockNo=0050",
+      "sha256": "62ff78bb614e46fb11d55358ee29f13fe40597f4eb7fe4f45d3f5035ae9ea08d"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201803.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180301&stockNo=0050",
+      "sha256": "206be76587a75d3b18d4534485f0df8333a24ea0fa012ffcbda1a79a296eb03d"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201804.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180401&stockNo=0050",
+      "sha256": "944bb6dda790a77b0adfa57900d67f2e304a03c61443f84f391d0dcf938396e5"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201805.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180501&stockNo=0050",
+      "sha256": "8fff4695127b536b8c692929539cd33d7aff3d378724a8a75e494c794c3831f4"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201806.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180601&stockNo=0050",
+      "sha256": "0ed6cb89270cba0eb7a6e9b04b9c8c2d170857e57669f6feb079dd60646b50e3"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201807.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180701&stockNo=0050",
+      "sha256": "157e154a750fa1d770eaccdbfe047fd467b4270e8c304f0ba5fd1ccc3b481316"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201808.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180801&stockNo=0050",
+      "sha256": "057cbadd12def335538eecbbd197915e7044328db5f1bf3d04f0a9ba7fee268f"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201809.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20180901&stockNo=0050",
+      "sha256": "98c68ffe93aa32b23615a02e739ab0dfbfd9309be8e820c8991943c913dda952"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201810.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20181001&stockNo=0050",
+      "sha256": "5ad47c7bdad0828f17b443db561bade421a66583a9023dc057b8ce01ededc9ea"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201811.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20181101&stockNo=0050",
+      "sha256": "472e9efd11e3a97a6c45004ad98ba828630006bc359fba9fa222d5910e971fee"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201812.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20181201&stockNo=0050",
+      "sha256": "da1b790d0540ffcb58980521323b46b462001186b24c4dc70d78cb2e5502049b"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201901.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190101&stockNo=0050",
+      "sha256": "ca77dc493f6ebd114244aaebfbb8ecff5ab30c77b868aabf783d026e7c467e00"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201902.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190201&stockNo=0050",
+      "sha256": "dbcd9c1b3f8b29b50e1dd60da3925b986de3c57453c14c979124611326146e27"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201903.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190301&stockNo=0050",
+      "sha256": "94171d38fd1d7bbac77e96d5a27a4d3169dfc27667fab2daac6b7ca24cc14300"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201904.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190401&stockNo=0050",
+      "sha256": "a47e7e4ea8b39fa0d94aa0d05f603ba8b94ac614d143ff3795e7ef21ccefcf79"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201905.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190501&stockNo=0050",
+      "sha256": "783ce63e3d05a3f6c5ef1870a53f4a3a85e8a7f488f79f4227205dd4f7ee4a49"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201906.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190601&stockNo=0050",
+      "sha256": "df272a7303d08f270c3fe21185132f4b22c3e56d894274ec7055880e397f0bef"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201907.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190701&stockNo=0050",
+      "sha256": "ae4ddf2888478ef4865174dc1ad1b75db80d4c84e9d9a34894f3b7ee74146a8f"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201908.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190801&stockNo=0050",
+      "sha256": "ce82a0d4f9d47b85e12bd05641e1cb3492b3a3c41493d9372b62a21819a2ed9b"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201909.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20190901&stockNo=0050",
+      "sha256": "8df8495fd77ba03d2dad515e669220202dde2f33c12562f8706790a9d0029de6"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201910.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20191001&stockNo=0050",
+      "sha256": "1eca7d558e8b59972cea5851f07a04c8758d8c8ed47160fe999a0c50c4c0f0ec"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201911.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20191101&stockNo=0050",
+      "sha256": "dabe18e79388edce0268a58f3a4e2e2062628347375e52192a2505c1fa712a34"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_201912.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20191201&stockNo=0050",
+      "sha256": "3db5a16c53649896cb1ea0e0cb49eb3d9becd0488c2b945464210cea0cbd996e"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202001.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200101&stockNo=0050",
+      "sha256": "6ab3f85e11603c72d3711ed194cb7212a836dad5facc0bbaedf9fa69431fc89c"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202002.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200201&stockNo=0050",
+      "sha256": "57b5bfc29da874f6b79a95976a584c8171af1a320f134b4c86ad0e0b8a72fc1f"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202003.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200301&stockNo=0050",
+      "sha256": "fe466d05858497eeba73378a4db30696ded22aefd22edfb24708dd78b71ff9be"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202004.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200401&stockNo=0050",
+      "sha256": "4b09a7959bfd3bc21ae816bc15304a29eb6b7edfc917b84e17720038d6ce5bf2"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202005.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200501&stockNo=0050",
+      "sha256": "a0916d2a0a74f6c2175b3328b8eddadaaa7a55740b8b3355d57059b2b3ec510a"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202006.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200601&stockNo=0050",
+      "sha256": "bc7d37fa601459a127cf6767005e754e0c0f14d9de4f0217b42088067b70b95c"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202007.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200701&stockNo=0050",
+      "sha256": "33b8b2185c17f2b26ffeb41202d9b980c4c639c84443fd9281b9962383f2b3c6"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202008.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200801&stockNo=0050",
+      "sha256": "16b1150da1bfcb447febefc612b4bada02a495f460b4eec17d41061064a11158"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202009.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20200901&stockNo=0050",
+      "sha256": "271ee97fa40fc9b51b82400986725a86aeff4c637e5a23fe83afa32ddefc33a6"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202010.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20201001&stockNo=0050",
+      "sha256": "824a47042de4c5691aaca87e7f97f06d2cad8c1f7167b90674c7b3d68cf1054e"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202011.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20201101&stockNo=0050",
+      "sha256": "487ac006c064f60430b2a9cd319ee4a3b8ce411b7ba26495951961919fae6a8a"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202012.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20201201&stockNo=0050",
+      "sha256": "ba3c138c4b121bb6863057caac75416764dd2b59796b40a657df5734bfcd03ca"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202101.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210101&stockNo=0050",
+      "sha256": "ea8bac57bf1c97d04f3cd32d5f3a832ea3dc5602ca7f05c9a808589f7e61b7df"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202102.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210201&stockNo=0050",
+      "sha256": "5b47a1bb51f9b70ec87f9dfb02fe03e54c98fdbb7366d76247ca58e680ea8f76"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202103.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210301&stockNo=0050",
+      "sha256": "83ce6811dc27720129daa9c57ee0f554a6f822abea0b759b2ae70b5fbdaa4ac7"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202104.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210401&stockNo=0050",
+      "sha256": "b3b7312329e395efd5965fcf805ee787f48862fa27f084e8fd0edf42db604dab"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202105.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210501&stockNo=0050",
+      "sha256": "e75a6ac8aad13eeb3c8ba3007a33d1f4b522133fa9b70ff0c58e11306f98ed9b"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202106.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210601&stockNo=0050",
+      "sha256": "9da1eb012f41caca6f62eeed7534071edc1cdd21edd29c506fa3be16bbf4143f"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202107.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210701&stockNo=0050",
+      "sha256": "2b24cbb967db1dfb0cdf7ec39c7aa68a20677749003526e302f2ad0ab1ae738e"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202108.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210801&stockNo=0050",
+      "sha256": "015d35f692e8fa3ee86a4662851b1cc75abe5e254bfef2d8a0c05af1842dc693"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202109.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210901&stockNo=0050",
+      "sha256": "fce6a18cdd9a0e265c6c3f7bbcbc2ee682967616203f067d1028dab38fe9fd45"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202110.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20211001&stockNo=0050",
+      "sha256": "5ad63b18be452f9d8945a81015f79c4153861c98ccf3973b6ec7ea0552aa4d80"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202111.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20211101&stockNo=0050",
+      "sha256": "010c54c5191014c636c853f66cf3ec2206a9d9fbda1333a55c70605eef40ae9b"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202112.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20211201&stockNo=0050",
+      "sha256": "2711fb31fdbd953425306d9bdb6abf86fb0171bb199d47ced7971d48e551718d"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202201.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220101&stockNo=0050",
+      "sha256": "17d04cfc2186d9a700f0c919518f74bdbb614d079febdfd6802d672155704d13"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202202.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220201&stockNo=0050",
+      "sha256": "6c079091580483d4ee23e6cee39e6bccb3edcab33dbcc464f0f87acf8f88771f"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202203.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220301&stockNo=0050",
+      "sha256": "32faf585aea4d1af37e095e72ae62b11abc6a6803ef732cc62d82afbf2bf5cd5"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202204.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220401&stockNo=0050",
+      "sha256": "fe0143ec160ae21d2c033846b915ebb1d30ceac8d58e958decbefffa8c29c6bb"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202205.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220501&stockNo=0050",
+      "sha256": "a2f77a46641f3a273ed01811f7a75a292bd1a5a7cefe80bd99b5643c0b1917fb"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202206.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220601&stockNo=0050",
+      "sha256": "acc7f3ed4909773e3ac80a282c35b3a51d54ebdb9a2b344df5a641d1a03fbcc9"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202207.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220701&stockNo=0050",
+      "sha256": "01f43bc6775af2a2b801bdc3287a07083f8a37bb8e9f48e842455816134693c0"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202208.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220801&stockNo=0050",
+      "sha256": "b704f66f189f8b6b194c9967647b5739a6a2bc67e70c3246114469f786bf58a6"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202209.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20220901&stockNo=0050",
+      "sha256": "6a76ca6c80a686f735b8b17d0b12a0304e70abe28a37cd6cccca5e8808b4bdea"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202210.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20221001&stockNo=0050",
+      "sha256": "91b09a096b05428f8425ca163377e2621f7391976eaa64629702c872e2128812"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202211.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20221101&stockNo=0050",
+      "sha256": "71b990561db61987300af1ee0a3153bb8497c31284490756829ace3ba6eeae87"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202212.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20221201&stockNo=0050",
+      "sha256": "62efc0344a8d0ce2b1bdc2bc381d0eb5809d38de27b01c487192e1abb06b1870"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202301.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230101&stockNo=0050",
+      "sha256": "aff83f23242e3353f43d82eb15a0c59f90867094ba6831d4fc13bf057577ae03"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202302.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230201&stockNo=0050",
+      "sha256": "95814758f3fd300caad7a393e9be2fb18449025b4633dbfeb10a37b99a86a373"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202303.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230301&stockNo=0050",
+      "sha256": "fd5a5307daefde7ba237369c5f94a01b29e0b43eb0346083c24d102d8ee8958d"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202304.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230401&stockNo=0050",
+      "sha256": "b24989ccd0950407a6b6d53c76aa34f77a67be9f7e9e0541b98e09d14ca30869"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202305.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230501&stockNo=0050",
+      "sha256": "f3f51d2a8ee9314bcb7c0f16f4e23e344ea12bab4cf2ce669cacffc6d9cf0999"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202306.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230601&stockNo=0050",
+      "sha256": "29a414c406641abbf606aced1a7940d087162e9cdd572be6df7807bf3349cedd"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202307.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230701&stockNo=0050",
+      "sha256": "9f9efeec77a474dab34b93abfc10cc45753d1ec9ed0837a435f7ca0a78bb4525"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202308.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230801&stockNo=0050",
+      "sha256": "ec3c99a93200fad4b50526ce5d6aa16fc97f27bf4563a57b5c1fc27c9258afda"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202309.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20230901&stockNo=0050",
+      "sha256": "283a624e2690f3a9f0e793eb6e891d21029871d2bf5e986f0c03911dd3db82fc"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202310.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20231001&stockNo=0050",
+      "sha256": "14c20fa59d4697efb7c5a7e1934183c141f20124fa3c0975188b3a347832afca"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202311.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20231101&stockNo=0050",
+      "sha256": "e7147b9755ffbb9ca27bf821533038985f32e98cee6a89b02a1aa63347c2fff0"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202312.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20231201&stockNo=0050",
+      "sha256": "d05d60515f1da91c1c649fc0f38097d8ff2b6b62ff30d6658187d8fe0c0369b1"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202401.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240101&stockNo=0050",
+      "sha256": "81b3c4b88bba504ad47c61d269002ef34057e7e87c07819bc817d9c66851338e"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202402.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240201&stockNo=0050",
+      "sha256": "34b02e64c7be981289cb6b1cf2093efddd8cc86b936095204e6d92671669faa0"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202403.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240301&stockNo=0050",
+      "sha256": "9b2cc370942bbea5ee14789e73a341901d5b06753522b55b85ea977de4ac7626"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202404.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240401&stockNo=0050",
+      "sha256": "d7b094f5bffe1ec30a62101e8b4f2db564169e6d0b3d2324329c206d3ab11b3a"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202405.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240501&stockNo=0050",
+      "sha256": "3b3dc020f3162b945faf87fc8211088e09e4a34613c2387c49b4a717034367a3"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202406.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240601&stockNo=0050",
+      "sha256": "640d07eacf709126db7b43251873083325b03092602a54ddf8bc9842fe37251c"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202407.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240701&stockNo=0050",
+      "sha256": "e48deffa74b3f625e1645598d8da812b0464f2de68ddf9160870710c4276a8a6"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202408.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240801&stockNo=0050",
+      "sha256": "a7e4ebdca1a8439b922efc05d7918a97a1f5f768dfef0a64840d586b9af2ce2f"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202409.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20240901&stockNo=0050",
+      "sha256": "5ae60b7cc0830429da59a065b6171fd6c30c04518cb378a9c2e7dcdd56a00665"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202410.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20241001&stockNo=0050",
+      "sha256": "61c1a6f075623f838be5ddddfcf2311631af74dc7e837cb637e5d5cdef3e6106"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202411.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20241101&stockNo=0050",
+      "sha256": "5f6c0b290bf14f9277f1d32380af64f695a40a93d9c76d592c5d10e3fb25168c"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202412.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20241201&stockNo=0050",
+      "sha256": "101c35c1249661d61b91f400d385893e6a9b215e7999e990eaa727803b0aa955"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202501.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250101&stockNo=0050",
+      "sha256": "f1ab65d11e093f4c51fad8fdadfdf702f1dd9a4f9654d2a4602b72aa99f735fc"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202502.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250201&stockNo=0050",
+      "sha256": "7344a27d79fdb4c0bb1627b7f31a10257e5d159de6974c4407810272706640f3"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202503.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250301&stockNo=0050",
+      "sha256": "1b87a5208f027979cff165d7143423f1709a5d0a736cd511bae63263671b9577"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202504.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250401&stockNo=0050",
+      "sha256": "e87974e1f178b1a24c700c4fb5c40bda6bba44b8198980a1d5c7c9549dcf3dc2"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202505.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250501&stockNo=0050",
+      "sha256": "93c6e94a77526f4e12110583fc74b0fab6f9046013ea720e1e63f8698c27f08e"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202506.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250601&stockNo=0050",
+      "sha256": "f8cb6ba266a3dd533ede619ef68744b87a2bfe9792bb275aa34a4b2b0598802d"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202507.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250701&stockNo=0050",
+      "sha256": "6133e8cddea5a183de82d843b257c3120085a5663443113739f97f40a0a34602"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202508.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250801&stockNo=0050",
+      "sha256": "82d7f1f4cbb37b95a80cf178027a0642e7508268d2a3752b4a8609186e4ec179"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202509.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250901&stockNo=0050",
+      "sha256": "412133823f6f171a67a92bbfe14145784446f863a76eb479b4f4898db0c24828"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202510.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20251001&stockNo=0050",
+      "sha256": "a8d196bd6f20dc95406655ea8debf533a40be7482c5a22d88e8f6589a2e04b2c"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202511.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20251101&stockNo=0050",
+      "sha256": "ef0125936c60eca28350965db8d1190a27039203e744c70d7105d6e8c623b3e4"
+    },
+    {
+      "source_kind": "TWSE_STOCK_DAY",
+      "path": "official_raw\\stock_day\\0050_202512.json",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20251201&stockNo=0050",
+      "sha256": "2eaf317993500338f8fcc2546518012e587dea5f85794580c546684bf77bf172"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2017.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2017&startDate=2017&stkNo=0050",
+      "sha256": "0c8493188f5e86de6a5481d805f8ba040ff93d1ee1e7ff92f242dcda482eafe2"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2017.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20170101&endDate=20171231",
+      "sha256": "62c5529c85879c17f5aab0038baf1faaea295d5f2098b8511aff29034ddc2b1f"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2018.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2018&startDate=2018&stkNo=0050",
+      "sha256": "0c00a12b444e69b20d380be7c87bb487c35d2a5ba08f1b82603b86dc903d569c"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2018.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20180101&endDate=20181231",
+      "sha256": "98d890357e6ea792536e873ca7ec1b5916b95a7e036428a932aa7675d70e3a2c"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2019.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2019&startDate=2019&stkNo=0050",
+      "sha256": "41dd692f17df56ae91b71be9fef7c5a70a98586af1a29f7a8f440ad6a3d2927f"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2019.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20190101&endDate=20191231",
+      "sha256": "d369978192a825c5c6b7b92f46ee5a32d7b6ed4b8c2e03725048d2c5ca97b5ce"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2020.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2020&startDate=2020&stkNo=0050",
+      "sha256": "49d22408d01e71d22a44333a4698a1b1c583f0ffeecaf0fd402726bea6e582e8"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2020.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20200101&endDate=20201231",
+      "sha256": "71648649349f5ec351e641f4f5a3ed11d4bb208a04a8e9a448b1ca232b43cfd7"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2021.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2021&startDate=2021&stkNo=0050",
+      "sha256": "472f7037cf9385294105d79ba6c780f0d8af37e7b960c148e7891e58bd453a48"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2021.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20210101&endDate=20211231",
+      "sha256": "7ca00e6a32f5d3058809bef38c1c57fa3b0b97ae331c4c5b52d25fc8b2a369d8"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2022.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2022&startDate=2022&stkNo=0050",
+      "sha256": "d90ec39c87915b5d083a4c3f9ef55eb40a372d2309c2812cf4fae061f42db650"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2022.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20220101&endDate=20221231",
+      "sha256": "454bf927832ef52f8598416eb5cd8a2c89b0c7fcc8aad398e29c337be6dec472"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2023.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2023&startDate=2023&stkNo=0050",
+      "sha256": "63410889e172e18a070759c3c81405df818cfd7fa081ce070d6121c10a56d50d"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2023.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20230101&endDate=20231231",
+      "sha256": "f9460b5218455f666c801eef086ffb686253164802648ce0fa442e677481249a"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2024.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2024&startDate=2024&stkNo=0050",
+      "sha256": "f88ff6a303fd4a897b18912c4ac483f50fc46113a88c7334aabdec7964f68e1c"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2024.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20240101&endDate=20241231",
+      "sha256": "3eb2fa6ab79f5e1f9bd668071efbfdffd44eccf6667c9b5df2a3e633eced2124"
+    },
+    {
+      "source_kind": "TWSE_ETF_DIVIDEND_LIST",
+      "path": "official_raw\\dividends\\0050_dividend_list_2025.html",
+      "url": "https://www.twse.com.tw/en/ETFortune-institute/dividendList?endDate=2025&startDate=2025&stkNo=0050",
+      "sha256": "cb789e590c0e74d7ed572503ab54ab6fd93d127066c16c92912c82d6ab8d037d"
+    },
+    {
+      "source_kind": "TWSE_TWT49U",
+      "path": "official_raw\\ex_right\\0050_twt49u_2025.json",
+      "url": "https://www.twse.com.tw/rwd/en/exRight/TWT49U?response=json&startDate=20250101&endDate=20251231",
+      "sha256": "2a9f180c9620b72916607b93953dbd042a9a1c1693f600c72b362af9f77578ad"
+    },
+    {
+      "source_kind": "TWSE_0050_SPLIT_ANNOUNCEMENT",
+      "path": "official_raw\\splits\\0050_2025_4_for_1_official_announcement.html",
+      "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00005&date=20250617&fund=0050&seq=1&type=other",
+      "sha256": "f4de1fb6598ec234b38e34dcbd45d2ec753c93aafaee68e8c8dccb2525216521"
+    }
+  ],
+  "output_sha256": {
+    "0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "0050_total_return_yearly_reset_2017_2025.csv": "6fc14ce71c8701a7e9de63e7e16f842a89aea7d916dbb4f9fc1f10afe4c19332",
+    "0050_distribution_twt49u_reconciliation.csv": "87f5d9c13c4a02bfa00809023ad29f12bedbcefcda2c8a208074bf2fec94e7b1"
+  }
+}

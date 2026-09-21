@@ -48,6 +48,7 @@ The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-cl
 | ID | Source | Local path | Status | Limitation |
 | --- | --- | --- | --- | --- |
 | `M50-CA-ACCOUNTING-CLOSURE-20260910` | official TWSE TWT49U deterministic source snapshots | `DATA/derived/monster50_job1/ca_accounting_closure_20260910/official_source_snapshots/` | `PIT_PROXY_RESEARCH_ONLY` | The 111 strict affected events have date/pre-close/reference-price evidence, but the public historical payload lacks cash dividend, free-share, rights ratio, and subscription price. Every event is source-missing fail-closed; no reference-price inference is used. |
+| `EVALUATION-0050-TOTAL-RETURN-JOB3R-20260921` | official TWSE `STOCK_DAY`, ETF dividend list, TWT49U, and 0050 2025 split announcement | `DATA/derived/job3_revision/0050_total_return_20260921/official_raw/` | `PIT_PROXY_RESEARCH_ONLY` | The Job3 revision retains every raw response and its SHA256; it reconciles each official cash distribution against TWT49U and applies the official 2025 1:4 split. This is a benchmark-only Total Return reconstruction, not a formal PIT certification of strategy inputs. |
 
 | ID | Source | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Provenance | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

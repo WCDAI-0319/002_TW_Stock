@@ -120,6 +120,7 @@ The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOU
 | ID | Role | Local path | Period | Frequency | Schema | Available-at rule | Revision risk | PIT status | Known limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `CRASH-D5-TWSE-MI_INDEX-2017-2025` | Crash raw feature foundation | `DATA/derived/job2_block_c/d5_materialization_20260920/` | 2,194 trading dates, 2017-01-03--2025-12-31 | daily | 0050 OHLC/returns/volatility/location; stock breadth; directional volumes; raw SHA/provenance | T close to earliest T+1 execution | retained bytes expose later revisions | `HISTORICAL_VERIFIED_RECONSTRUCTION` | five no-0050 dates, 20D reset after the gap, two high-equals-low rows, and initial mathematical warm-up fail closed; source result is not retroactive PIT certification. |
+| `EVALUATION-0050-TOTAL-RETURN-JOB3R-20260921` | formal source-backed evaluation benchmark | `DATA/derived/job3_revision/0050_total_return_20260921/` | 2017-01-03--2025-12-31 | daily / yearly-reset | official monthly 0050 close, official distribution list, TWT49U cross-check, official 2025 split announcement; retained raw bytes and SHA256 manifest | evaluation only; cash distributions reinvest at ex-date close; split preserves units/value | historical endpoint and current retrieval vintage | `PIT_PROXY_RESEARCH_ONLY` | Formal source-backed Total Return reconstruction for benchmark parity only; does not certify frozen strategy inputs, live execution, or performance. |
 
 ## Project-wide Forward PIT Gate
 
