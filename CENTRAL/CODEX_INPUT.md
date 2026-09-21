@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
