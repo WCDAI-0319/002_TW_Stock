@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB3A_ATTRIBUTION_RECONCILIATION_ENVELOPE_20260921",
+  "contract_id": "JOB3_ATTRIBUTION_THEN_BOUNDED_INTEGRATED_REPAIR_20260921",
   "status": "ACTIVE",
   "mainline_job": "JOB3",
   "approved_by_user_on": "2026-09-21",
-  "phase": "JOB3A_ANALYSIS_ONLY",
-  "objective": "Freeze the Job2 model and perform 2017-2025 Strategy vs formal 0050 Total Return attribution plus Run One -> Run Two reconciliation, explicit 2025 deep-dive, and cross-module interaction analysis. Produce evidence-backed root causes and a bounded Job3B repair proposal, but do not repair or tune in Job3A.",
+  "phase": "JOB3A_THEN_CONDITIONAL_JOB3B",
+  "objective": "Execute Roadmap Job3 end-to-end through analysis-first attribution and bounded integrated repair. First complete Job3A without model changes; then, only when evidence supports generalizable cross-year repair hypotheses, execute bounded Job3B and produce INTEGRATED_BASELINE_V1. 2026 remains sealed and cross-Job transition remains user-owned.",
   "authority_pointers": [
     "CENTRAL/SPEC.md",
     "CENTRAL/ROADMAP.md#Job-3---0050-Relative-Attribution--Integrated-Repair",
@@ -17,12 +17,14 @@
     "RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md"
   ],
   "success_criteria": [
-    "Formal or explicitly caveated Strategy-vs-0050 Total Return yearly comparison for 2017-2025 using aligned dividend, corporate-action, calendar-year, MTM, and NT$1,000,000 YEARLY_RESET conventions",
-    "Run One -> Run Two reconciliation isolates semantic/accounting/model differences without treating Run One artifacts as current authority",
-    "Explicit 2025 deep-dive identifies which layers explain the observed degradation without year-specific fitting",
-    "Cross-module attribution covers Select, Entry, Profit, Exit, G, Crash, Recovery, Allocation, Sizing, capital utilization, liquidity eligibility, Portfolio/Execution, Data/PIT, regime, and interactions",
-    "Root-cause matrix distinguishes evidence-backed causes from hypotheses and quantifies annual impact where practical",
-    "Job3B repair candidates are proposed only from explicit interaction hypotheses; no repair is executed in Job3A"
+    "Complete Run One -> Run Two reconciliation and 2017-2025 Strategy-vs-0050 Total Return attribution before any repair",
+    "Complete explicit 2025 deep-dive and cross-module interaction analysis without using calendar-year identity as a model input",
+    "Use 2025 findings only to generate generalizable hypotheses/rules that apply identically across the full 2017-2025 development period",
+    "Do not select or retain a repair solely because it improves 2025; require cross-year evidence, robustness, PIT sanity, and interaction-consistent mechanism",
+    "Bound Job3B to at most 3 genuinely distinct repair paths derived from Job3A root causes",
+    "Validate Job3B candidates with before/after, ablation/contribution where practical, annual impact, MDD, utilization, idle cash, turnover, execution, 0050-relative results, parameter-neighborhood/stability where relevant, and PIT/source sanity",
+    "Produce one evidence-backed INTEGRATED_BASELINE_V1 when a clear robust winner exists; otherwise stop at an irreducible trade-off user gate",
+    "Never inspect or use 2026 strategy outcomes"
   ],
   "execution_scope": {
     "ordered_blocks": [
@@ -31,25 +33,26 @@
       "A3_2017_2025_MODULE_ATTRIBUTION",
       "A4_2025_DEEP_DIVE",
       "A5_CROSS_MODULE_INTERACTION_MATRIX",
-      "A6_ROOT_CAUSE_SYNTHESIS_AND_JOB3B_PROPOSAL"
+      "A6_ROOT_CAUSE_SYNTHESIS",
+      "B1_FORM_UP_TO_3_GENERALIZABLE_REPAIR_PATHS",
+      "B2_IMPLEMENT_AND_ABLATE_BOUNDED_REPAIRS",
+      "B3_FULL_STACK_YEARLY_RESET_VALIDATION",
+      "B4_ROBUSTNESS_AND_ADVERSARIAL_REVIEW",
+      "B5_SELECT_INTEGRATED_BASELINE_V1_OR_SURFACE_IRREDUCIBLE_TRADEOFF"
     ],
     "outer_transaction": "ROADMAP_JOB",
-    "autonomy_rule": "Complete all Job3A analysis blocks without intermediate user stops unless a reserved decision or genuine all-paths-exhausted blocker is reached.",
-    "terminal_gate": "JOB3A_COMPLETE__AWAITING_JOB3B_USER_DECISION"
+    "autonomy_rule": "One outer RUNNING lock spans Job3A and authorized Job3B. Do not stop at the A->B boundary when an evidence-backed generalizable repair path exists. Continue through INTEGRATED_BASELINE_V1 unless a reserved decision or genuine all-paths-exhausted blocker is reached.",
+    "terminal_gate": "JOB3_COMPLETE__INTEGRATED_BASELINE_V1__AWAITING_JOB4_USER_DECISION"
   },
   "frozen_boundaries": [
-    "Job2 lifecycle Freeze remains canonical and must not be altered",
-    "COMPOSITION_027 remains frozen",
-    "LIGHT_SWITCH_015 remains frozen",
-    "EQUAL_SCORE_BASELINE remains frozen",
-    "UNCAPPED_EQUAL_M_BASELINE remains frozen",
-    "OBSERVABLE_10D remains frozen",
-    "FIRST_TRADABLE_OPEN_FORCED_EXIT remains frozen",
-    "Job1 Select / Entry / Profit / Exit remain frozen",
-    "No parameter tuning, Candidate promotion, repair, or module-version change in Job3A",
-    "No year-specific exception or post-hoc 2025 fitting",
+    "Job2 lifecycle Freeze remains the immutable comparison baseline; Job3B may create new Job3 candidate/module versions but must not rewrite Job2 history or its freeze record",
     "2026 strategy outcomes remain sealed",
-    "No hidden G redefinition"
+    "No calendar-year identity, 2025 flag, date-specific exception, or year-specific threshold may be used as a model feature or execution rule",
+    "A 2025-observed failure may motivate a new rule only if the rule has an economic/causal rationale independent of year identity, applies unchanged to all 2017-2025 observations, and is validated cross-year",
+    "Do not select a repair solely on 2025 improvement; a candidate that improves 2025 but degrades full-period robustness or depends on a 2025-specific pattern is rejected",
+    "No hidden G redefinition; any change to G definition/taxonomy/exposure mapping remains reserved",
+    "Job4 continues to own G-conditioned recursive cross-module optimization. Job3B may repair cross-module interactions only within Roadmap Job3's integrated-repair authority and may not turn G into an alpha-ranking target",
+    "No leverage, short directional exposure, or derivatives directional exposure"
   ],
   "benchmark_contract": {
     "benchmark": "0050 Total Return",
@@ -63,49 +66,54 @@
     ]
   },
   "required_analysis": [
-    "Before/after where a semantic bridge exists",
-    "Ablation/contribution where practical",
-    "Annual impact for 2017-2025",
-    "PIT/source sanity",
-    "Capital utilization and idle cash attribution",
-    "Liquidity-filter opportunity cost versus execution robustness",
-    "Run One -> Run Two accounting/execution semantic bridge",
-    "2025-specific decomposition used only as diagnosis, never as a tuning target",
-    "Interaction analysis rather than isolated single-module blame"
+    "Before/after semantic bridge Run One -> Run Two",
+    "Formal or explicitly diagnostic 0050 Total Return parity",
+    "Annual 2017-2025 attribution",
+    "2025 deep-dive as diagnosis/hypothesis generator, not an isolated fitting target",
+    "Cross-module interaction matrix",
+    "Root-cause classification: CONFIRMED / SUPPORTED_HYPOTHESIS / UNSUPPORTED",
+    "For every Job3B repair: explicit causal mechanism, affected modules, PIT risk, overfit risk, expected cross-year effect, and falsification test",
+    "For every Job3B finalist: annual before/after, 0050-relative outcome, MDD, utilization, idle cash, turnover, execution, missed upside, parameter-neighborhood/stability where relevant, and ablation/contribution where practical",
+    "Check whether gains persist outside 2025; a 2025-only gain is insufficient evidence"
   ],
   "delegation": {
     "authorized": true,
     "max_analysis_agents": 3,
     "coordinator_required": true,
-    "rule": "Agents are read-only analytical workstreams under one Job3A ROADMAP_JOB; coordinator is the sole integrator/writer. No parallel core-model jobs and no overlapping repo mutation.",
+    "rule": "Job3A may use up to three read-only analytical agents. In Job3B the coordinator is the sole implementation/writer; agents may perform read-only validation/adversarial review only. No overlapping code/model mutations and no parallel core-model Jobs.",
     "suggested_workstreams": [
-      "Agent A: formal 0050 yearly-relative baseline and annual attribution",
-      "Agent B: Run One -> Run Two reconciliation with explicit 2025 bridge",
-      "Agent C: cross-module interaction / utilization / execution attribution",
-      "Coordinator: reconcile overlaps, contradictions, root-cause matrix, and Job3B proposal"
+      "Agent A: 0050 benchmark parity + annual relative attribution",
+      "Agent B: Run One -> Run Two reconciliation + 2025 bridge",
+      "Agent C: interaction / utilization / execution attribution and later adversarial validation",
+      "Coordinator: root-cause synthesis, Job3B repair implementation, full-stack integration, final selection"
     ]
   },
   "allowed_autonomous_decisions": [
-    "Read and reconcile exact evidence pointers needed for Job3A",
-    "Build diagnostic bridges, attribution tables, ablations, and interaction matrices",
-    "Repair analysis tooling only when model semantics and frozen outputs do not change",
-    "Classify evidence-backed cause vs plausible hypothesis vs unsupported explanation",
-    "Recommend up to 3 meaningful Job3B repair candidates if genuine alternatives exist"
+    "Complete all Job3A analysis without intermediate user stops",
+    "Form up to 3 genuinely distinct Job3B repair paths when supported by Job3A evidence",
+    "Implement bounded multi-module repairs with explicit interaction hypotheses",
+    "Tune parameters within those bounded repair paths using the full 2017-2025 development/evaluation period while respecting project validation rules and without year-specific exceptions",
+    "Use 2025 as one diagnostic signal and one component of cross-year evaluation, never as the sole selection target",
+    "Eliminate dominated or non-robust candidates",
+    "Select a clear robust Job3B winner and create INTEGRATED_BASELINE_V1",
+    "Perform read-only adversarial review and architecture-preserving implementation fixes"
   ],
   "reserved_user_decisions": [
-    "Authorize or decline Job3B repair",
-    "Reopen or revise any Job2 frozen conclusion",
-    "Any year-specific exception",
+    "Irreducible return-risk trade-off without a clear robust winner",
+    "Reopen or rewrite Job2 frozen history/conclusion rather than create a Job3 successor",
+    "Any calendar-year-specific exception or 2025-only rule",
+    "Any G taxonomy/definition/exposure-cap mapping change",
+    "Any functional-module topology/ownership change outside existing Job3 integrated-repair authority",
     "Any use of 2026 strategy outcomes",
-    "Any new model topology or G-definition change"
+    "Cross-Job transition from Job3 to Job4"
   ],
   "closure_criteria": [
-    "Durable Job3A attribution/reconciliation package exists on main",
-    "2017-2025 Strategy-vs-0050 yearly table is present with formal/diagnostic status",
-    "2025 deep-dive is explicitly reconciled to full-period evidence",
-    "Cross-module interaction matrix and root-cause synthesis are complete",
-    "No Job3B repair has been executed",
-    "Stop at JOB3A_COMPLETE__AWAITING_JOB3B_USER_DECISION"
+    "Durable Job3A attribution/reconciliation package exists",
+    "At most 3 evidence-backed Job3B repair paths were considered when justified",
+    "Job3B validation includes cross-year before/after and interaction evidence",
+    "INTEGRATED_BASELINE_V1 is produced if a clear robust winner exists; otherwise a concise trade-off package is produced",
+    "2026 remains sealed",
+    "Stop at Job3 -> Job4 user gate or an explicit reserved-decision gate"
   ],
-  "provenance": "User explicitly authorized Job3A on 2026-09-21 after Job2 lifecycle Freeze; Job3B remains unapproved."
+  "provenance": "User explicitly expanded the previously READY Job3A task on 2026-09-21 before execution: Job3A analysis may flow directly into bounded Job3B integrated repair. 2025 may motivate generalizable rules but never 2025-specific rules or 2025-only selection."
 }
