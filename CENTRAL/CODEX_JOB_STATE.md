@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: User authorized Job2 lifecycle Freeze on COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT. Resume SAME RUNNING ROADMAP_JOB, perform durable Freeze and terminal sync, preserve PIT_PROXY_RESEARCH_ONLY limitation, then stop at Job2 -> Job3 user gate. Authority: DATA/Download/JOB2_LIFECYCLE_FREEZE_AUTH_20260921.md.
+executor_status: INTERRUPTED
+executor_note: Exact main SHA aee2d0020abf07f080259bbdfcf78237a2d32c39 is pushed with complete Job2 lifecycle Freeze evidence. Terminal ACK is awaiting external governance.yml run 35578149609, currently REMOTE_WORKFLOW_PENDING; no main mutation or new task is permitted before exact-SHA CI is successful.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
