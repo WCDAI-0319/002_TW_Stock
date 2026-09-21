@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Authorized Block G liquidity-filter path exhausted: no-filter plus 5/10/20-session decision-time continuous positive-volume eligibility candidates were built; strict OBSERVABLE_20D still has 11 material G=0 untradable-lot cap shortfalls (max NT$3,405.88). Further work needs new liquidity/execution semantics authority. Evidence: main 8d050406cbb? RESULTS/JOB2_BLOCK_G_LIQUIDITY_ELIGIBILITY_GATE_20260921.md.
+executor_note: FIRST_TRADABLE_OPEN_FORCED_EXIT authorized for Block G. On Continue, read DATA/Download/JOB2_BLOCK_G_FIRST_TRADABLE_OPEN_FORCED_EXIT_AUTH_20260921.md. Treat unavailable-to-trade holdings as involuntary locked exposure, mark with last observable value, prohibit new buys while required G=0, and force-exit at first source-backed tradable open. Compare no-filter and existing PIT-safe liquidity filters under this execution semantic. If a valid Portfolio/Execution Candidate emerges, continue final true YEARLY_RESET profit_sum -> LIGHT_SWITCH_015 revalidation -> bounded Job2 refinement -> final package in the SAME ROADMAP_JOB.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
