@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: FINAL_SHA_REMOTE_GOVERNANCE_CI_PENDING__a0b4acfa73a4793f20649c9faa2a86ad3a2c957e
+executor_status: ACTIVE
 task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1df2775fe811dae03bc7063e02feb25ffc5a3e65
