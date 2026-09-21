@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: REMOTE_GOVERNANCE_CI_PENDING: governance.yml run 35627476883 for exact main SHA fa70426be18b881fe7624930d15c5caf6151756f; all local Job3 revision evidence and checks are committed and pushed.
+executor_status: ACTIVE
 task_id: JOB3-REVISION-BENCHMARK-FIRST-INTEGRATED-REPAIR-20260921
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 0c73e7d87e0d698be76526177d6d6f9af5388416
