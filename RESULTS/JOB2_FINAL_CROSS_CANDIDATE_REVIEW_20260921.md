@@ -1,7 +1,10 @@
 # Job2 final cross-candidate execution review
 
-Status: `LIFECYCLE_FREEZE_DECISION_REQUIRED`; no candidate is canonized by this
-report.
+Status: `LIFECYCLE_FREEZE_COMPLETE__OBSERVABLE_10D_SELECTED`.
+
+The user selected `OBSERVABLE_10D` for the Job2 lifecycle Freeze. This report
+remains the fixed comparison evidence; it does not make a formal PIT-certified
+live-performance claim.
 
 This is the authorized fixed cross-candidate review. It is
 `AVAILABILITY-ONLY / PIT_PROXY_RESEARCH_ONLY / NON-FORMAL /
@@ -55,15 +58,15 @@ corresponding 5D and 10D counts are 3,872 / 5,079 and 7,592 / 10,527. These
 outcomes are diagnostics only and were not available to, or used by, the
 eligibility filters.
 
-## Decision implication
+## Decision implication (resolved)
 
 `OBSERVABLE_10D` is the evidence-leading candidate on the full 2017--2025
-YEARLY_RESET primary metric and aggregate MDD, but no automatic selection is
-made: it gives up 2025 versus the simplest no-filter rule. `OBSERVABLE_20D`
-is not preferred merely for lower lock/gap counts, because it is not robustly
-equivalent on the primary and drawdown metrics. The lifecycle Freeze decision
-must choose a candidate (or decline Freeze); this report leaves all existing
-locks intact and does not reopen Stage 2.
+YEARLY_RESET primary metric and aggregate MDD, while giving up 2025 versus the
+simplest no-filter rule. The user accepted that diagnostic trade-off and
+selected OBS10. `OBSERVABLE_20D` is not preferred merely for lower lock/gap
+counts, because it is not robustly equivalent on the primary and drawdown
+metrics. The selection leaves all existing locks intact and does not reopen
+Stage 2.
 
 Durable evidence:
 

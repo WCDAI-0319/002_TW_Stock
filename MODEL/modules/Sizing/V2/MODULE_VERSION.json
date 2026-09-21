@@ -1,0 +1,7 @@
+{
+  "schema": "MODULE_VERSION_V1", "module": "Sizing", "version": "V2", "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {"Core": {"current_state_identity": "UNCAPPED_EQUAL_M_BASELINE", "semantics": "The selected sizing rule applies no additional concentration ceiling beyond the fixed Allocation/M and G-cap rules. Sizing cannot expand exposure beyond G.", "provenance": ["RESULTS/JOB2_BLOCK_F_PIT_SAFE_SIZING_CANDIDATES_20260921.md", "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"]}},
+  "freeze": {"owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml", "identity": "JOB2_LIFECYCLE_FREEZE__UNCAPPED_EQUAL_M_BASELINE", "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED", "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY", "representation_migration_only": false},
+  "candidates": [], "reference_dependencies": {"Core": []},
+  "validation": {"transaction_id": "JOB2-LIFECYCLE-FREEZE-20260921", "reference_completeness": "PASS", "status": "PASS", "kind": "FREEZE_PROMOTION", "reverse_equivalence": {"selection": "selected UNCAPPED_EQUAL_M_BASELINE", "holdout": "2026 sealed"}}
+}

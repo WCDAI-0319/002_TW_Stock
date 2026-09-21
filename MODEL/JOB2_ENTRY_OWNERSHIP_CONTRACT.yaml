@@ -1,4 +1,4 @@
-status: ACTIVE__JOB2_G_GATE_BLOCKED
+status: JOB2_LIFECYCLE_FROZEN__PIT_PROXY_RESEARCH_ONLY__NOT_PIT_CERTIFIED
 task_id: JOB83R-JOB1-FREEZE-AND-JOB2-ENTRY-GATE-20260916
 mainline_job: JOB2
 uses_2026_outcomes: false
@@ -38,7 +38,7 @@ stacking_ownership:
 
 model_version_lifecycle:
   canonical_owner: MODEL/LATEST_MODEL.md functional Module Version composition
-  current_formal_job2_model: NONE__G_GATE_BLOCKED
+  current_formal_job2_model: JOB2_LIFECYCLE_FREEZE_20260921
   retained_stacking_family:
     identity: M50_ANCHORED_RAPID_HIGH_PRECISION_RECENT_CONFIRMATION
     disposition: RETAINED_RESEARCH_EVIDENCE_ONLY__NOT_MANAGED_MODEL_CANDIDATE
@@ -46,19 +46,21 @@ model_version_lifecycle:
       The evidence is causal stacking research, not an exact deterministic live rule or a
       promoted Version; it cannot change the frozen Job1 base or authorize allocation.
   pointer_requirement: >-
-    This file pins the Job2 entry/stacking boundary and blocked state; MODEL/LATEST_MODEL.md
-    composes the functional Module Version representation and cannot authorize a Job2 model
-    or alter this contract.
+    This file pins the Job2 entry/stacking boundary; MODEL/LATEST_MODEL.md composes the
+    functional Module Version representation. The frozen Job2 package is pinned by
+    MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml and does not promote causal-stacking evidence
+    into a live alpha rule.
 
 entry_gate:
-  market_safety_g: JOB2_G_GATE_BLOCKED
-  evidence: RESULTS/JOB83R_JOB1_FREEZE_AND_JOB2_ENTRY_GATE_20260916.md
-  portfolio_allocation_nav_authorized_now: false
+  market_safety_g: JOB2_G_RELEASED__COMPOSITION_027__LIGHT_SWITCH_015
+  evidence: RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md
+  portfolio_allocation_nav_authorized_now: true
   reason: >-
-    Current TW-G has 34 individually reconciled historical-reconstruction inputs, but not a
-    canonically released 2017-2025 Job2 conditioning ledger: the formal row/pool/global
-    release predicate is absent, 2017 has no usable G state, P5 and P7 have zero operational
-    panel coverage across 2017-2025, and no frozen missing-G portfolio fallback exists.
+    The user-authorized Job2 lifecycle Freeze selects COMPOSITION_027, LIGHT_SWITCH_015,
+    EQUAL_SCORE_BASELINE, UNCAPPED_EQUAL_M_BASELINE, OBSERVABLE_10D, and
+    FIRST_TRADABLE_OPEN_FORCED_EXIT. This authorization is research-model-only:
+    PIT_PROXY_RESEARCH_ONLY remains explicit and no formal PIT-certified live-performance
+    claim is made.
 
 boundaries:
   job1_base: FROZEN

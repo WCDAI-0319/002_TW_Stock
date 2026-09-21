@@ -1,0 +1,44 @@
+status: JOB2_LIFECYCLE_FROZEN__RESEARCH_MODEL__NOT_PIT_CERTIFIED
+freeze_id: JOB2_LIFECYCLE_FREEZE_20260921
+mainline_job: JOB2
+uses_2026_outcomes: false
+
+composition:
+  g_market_safety: COMPOSITION_027
+  g_light_switch: LIGHT_SWITCH_015
+  allocation_m: EQUAL_SCORE_BASELINE
+  sizing: UNCAPPED_EQUAL_M_BASELINE
+  liquidity_eligibility: OBSERVABLE_10D
+  locked_exposure_execution: FIRST_TRADABLE_OPEN_FORCED_EXIT
+
+module_versions:
+  Select: MODEL/modules/Select/V2/MODULE_VERSION.json
+  Entry: MODEL/modules/Entry/V2/MODULE_VERSION.json
+  Profit: MODEL/modules/Profit/V2/MODULE_VERSION.json
+  Exit: MODEL/modules/Exit/V2/MODULE_VERSION.json
+  G / Market Safety: MODEL/modules/G_Market_Safety/V2/MODULE_VERSION.json
+  Crash: MODEL/modules/Crash/V2/MODULE_VERSION.json
+  Recovery: MODEL/modules/Recovery/V2/MODULE_VERSION.json
+  Allocation / M: MODEL/modules/Allocation_M/V2/MODULE_VERSION.json
+  Sizing: MODEL/modules/Sizing/V2/MODULE_VERSION.json
+  Portfolio / Execution: MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json
+
+evidence:
+  final_cross_candidate_review: RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md
+  final_matrix: DATA/derived/job2_block_g/final_cross_candidate_review_20260921_v1/cross_candidate_execution_matrix.csv
+  yearly_reset_matrix: DATA/derived/job2_block_g/final_cross_candidate_review_20260921_v1/cross_candidate_yearly_reset_matrix.csv
+
+limitations:
+  market_pit_status: PIT_PROXY_RESEARCH_ONLY
+  formal_pit_certified_live_performance: false
+  2026_strategy_outcomes: SEALED
+  job3_not_started: true
+  scope: Lifecycle/model decision Freeze only; not a formal PIT-certified live-performance release.
+
+retained_job2_decisions:
+  job1_select_entry_profit_exit: FROZEN_UNCHANGED
+  causal_stacking: EVIDENCE_ONLY_NOT_LIVE_RULE
+  crash: NO_NEW_CRASH_PERMISSION_OVERLAY
+  recovery: NO_NEW_RECOVERY_OVERLAY
+  allocation: EQUAL_SCORE_BASELINE
+  sizing: UNCAPPED_EQUAL_M_BASELINE

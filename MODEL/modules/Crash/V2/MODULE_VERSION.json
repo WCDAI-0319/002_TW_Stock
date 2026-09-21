@@ -1,0 +1,8 @@
+{
+  "schema": "MODULE_VERSION_V1", "module": "Crash", "version": "V2", "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {"Core": {"current_state_identity": "NO_NEW_CRASH_PERMISSION_OVERLAY", "semantics": "D5/D7 reconstruction and 51 RCR-confirmed events remain evidence; standalone Crash promotion was rejected. No new Crash permission overlay is applied in the frozen Job2 package.", "provenance": ["RESULTS/JOB2_BLOCK_C_D5_D7_RECONSTRUCTION_GATE_20260920.md", "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"]}},
+  "freeze": {"owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml", "identity": "JOB2_LIFECYCLE_FREEZE__NO_NEW_CRASH_PERMISSION_OVERLAY", "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED", "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY", "representation_migration_only": false},
+  "candidates": [{"identity": "D7_Crash", "disposition": "REJECTED_FOR_STANDALONE_PROMOTION", "evidence": "RESULTS/JOB2_BLOCK_C_D5_D7_RECONSTRUCTION_GATE_20260920.md"}],
+  "reference_dependencies": {"Core": []},
+  "validation": {"transaction_id": "JOB2-LIFECYCLE-FREEZE-20260921", "reference_completeness": "PASS", "status": "PASS", "kind": "FREEZE_PROMOTION", "reverse_equivalence": {"policy": "no new crash overlay", "holdout": "2026 sealed"}}
+}

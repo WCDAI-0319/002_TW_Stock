@@ -1,0 +1,11 @@
+{
+  "schema": "MODULE_VERSION_V1", "module": "Entry", "version": "V2", "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {"frozen_entry_identities": ["B_PARENT_REFERENCE", "B_SOFT_W0.5_S3.50"], "semantics": "Frozen M50 D31/D36 entry identities are unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.", "provenance": ["MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"]},
+    "Rapid20": {"frozen_entry_identities": ["D93_8_PARENT_UNCAPPED", "REFINE_S_R0.450_V2.500_D36_ON", "W_V2.100_R0.750_D36_ON"], "semantics": "Frozen R20 D93-8/D32/D36 entry identities are unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.", "provenance": ["MODEL/JOB1_RESEARCH_FREEZE.yaml", "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml", "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"]}
+  },
+  "freeze": {"owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml", "identity": "JOB2_LIFECYCLE_FREEZE__FROZEN_JOB1_ENTRY", "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED", "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY", "representation_migration_only": false},
+  "candidates": [],
+  "reference_dependencies": {"Monster50": ["M50_RAW_MARKET_BENCHMARK", "M50_DATED_INDUSTRY", "M50_CA_ACCOUNTING", "M50_D31_D36_GENERATOR"], "Rapid20": ["R20_RAW_MARKET_BENCHMARK", "R20_LIFECYCLE_CA", "R20_PRIOR_YEAR_THRESHOLDS", "R20_D32_D36_ENTRY"]},
+  "validation": {"transaction_id": "JOB2-LIFECYCLE-FREEZE-20260921", "reference_completeness": "PASS", "status": "PASS", "kind": "FREEZE_PROMOTION", "reverse_equivalence": {"identities": "byte-equivalent to Entry/V1", "delta": "only lifecycle composition owner", "holdout": "2026 sealed"}}
+}

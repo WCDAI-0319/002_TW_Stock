@@ -1,6 +1,6 @@
 # Latest Model
 
-Status: `FUNCTIONAL_MODULE_VERSION_CUTOVER__NO_RELEASED_RUN_TWO_PORTFOLIO_MODEL`
+Status: `FUNCTIONAL_MODULE_VERSION_CUTOVER__JOB2_LIFECYCLE_FROZEN__PIT_PROXY_RESEARCH_ONLY__NOT_PIT_CERTIFIED`
 
 ## Module Version Composition
 
@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V1/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V1/MODULE_VERSION.json` |
-| Profit | `MODEL/modules/Profit/V1/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V1/MODULE_VERSION.json` |
-| G / Market Safety | `MODEL/modules/G_Market_Safety/V1/MODULE_VERSION.json` |
-| Crash | `MODEL/modules/Crash/V1/MODULE_VERSION.json` |
-| Recovery | `MODEL/modules/Recovery/V1/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V1/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V1/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V1/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V2/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V2/MODULE_VERSION.json` |
+| Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V2/MODULE_VERSION.json` |
+| G / Market Safety | `MODEL/modules/G_Market_Safety/V2/MODULE_VERSION.json` |
+| Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
+| Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V2/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V2/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -35,7 +35,10 @@ G gate and stacking boundary. `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTR
 owns detailed TW-G engine/source semantics. They are not parallel Module Version
 registries or current-version owners.
 
-The complete composition preserves `RESEARCH_ONLY`, `BLOCKED`, `SPEC_GAP`,
-`NOT_ASSIGNED`, and `NOT_AUTHORIZED` states exactly. It does not authorize
-allocation, sizing, portfolio/NAV, compounding, source/PIT promotion, release,
-or access to 2026 strategy outcomes.
+`MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` pins this exact V2 composition and
+its final Job2 selection: `COMPOSITION_027` + `LIGHT_SWITCH_015` +
+`EQUAL_SCORE_BASELINE` + `UNCAPPED_EQUAL_M_BASELINE` + `OBSERVABLE_10D` +
+`FIRST_TRADABLE_OPEN_FORCED_EXIT`. This is a lifecycle/model decision Freeze;
+the inherited market panel remains `PIT_PROXY_RESEARCH_ONLY`, so it is not a
+formal PIT-certified live-performance release. 2026 strategy outcomes remain
+sealed, and Job3 is not opened by this pointer update.

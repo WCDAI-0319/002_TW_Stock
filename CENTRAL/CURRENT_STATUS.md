@@ -1,34 +1,45 @@
 # Current Status
 
-mainline_status: `JOB2_FINAL_CROSS_CANDIDATE_REVIEW_COMPLETE__AWAITING_LIFECYCLE_FREEZE_GATE`
-governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV74R_TERMINAL_WORKFLOW_RELIABILITY_COMPLETE__GOV75R_GLOBAL_SKILLS_INSTALL_COMPLETE__GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_COMPLETE__GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_COMPLETE__GOV76B_ARCHITECTURE_REVIEW_STATE_RESET_FIX_COMPLETE__GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_COMPLETE__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_COMPLETE_NO_CRASH_PROMOTION__BLOCK_D_COMPLETE_NO_NEW_RECOVERY_OVERLAY__BLOCK_E_EQUAL_SCORE_CANDIDATE_SELECTED__BLOCK_F_UNCAPPED_CANDIDATE_SELECTED__BLOCK_G_FINAL_CROSS_CANDIDATE_REVIEW_COMPLETE__AWAITING_LIFECYCLE_FREEZE_GATE`
+mainline_status: `JOB2_LIFECYCLE_FROZEN__JOB3_USER_GATE__PIT_PROXY_RESEARCH_ONLY`
+governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
+job_status: `JOB2_COMPLETE__LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED`
 
 ## Operative truth
 
-- `CENTRAL/ACTIVE_JOB_CONTRACT.json` remains the active full Job2 Decision Envelope. The canonical formal G predicate is JOB2A2 Candidate B / Balanced Engine-Aligned: P1/P6/global may be degraded at 40-59%, P2/P3/P4 require at least 60%, and P5/P7 remain complete-year breadth requirements.
-- The project-wide doctrine is now applied source-specifically: a complete deterministic source chain may support historical reconstruction without a distinct later capture merely because its source is periodic. Repeated captures strengthen confidence; they remain mandatory only for an explicitly evidenced unresolved source-specific version, revision, or availability gap.
-- P5R.1 and P7R.1 are the active, authorized pool-internal replacements. Their source/PIT verdicts are eligible: P5R.1 has a 2017-2025 MOPS four-lane deterministic replay plus immutable forward provenance; P7R.1 uses the existing certified MI_MARGN source as a level construct distinct from P2.5 velocity. The 69-sensor tally is 36 reconstructed, 1 partial, and 32 pending.
-- The P5R.1/P7R.1 baseline was materialized and replayed through the unchanged G engine. Candidate B passes with 781 row-ready dates, a 781-date interval, and complete P5/P7 years in 2019-2023; P7 correctly expires after 2024-07-11. No G formula, threshold, cap, state taxonomy, model Version, Job1 alpha rule, DATA trust outside the two authorized replacements, or 2026 strategy outcome changed. Blocks B-G remain locked until both optimization stages and formal validation finish.
-- The prior P5/P7-only Stage-1 comparison is superseded as a bounded sensitivity record. The authorized full Stage-1 redo has completed: 64 deterministic 2017-2025 full-composition replays selected `COMPOSITION_027` under the internal `G_COMPOSITION_STAGE_LOCK`. Every pool and every materialized sensor retains positive weight; no unavailable sensor is promoted. This is not a lifecycle Freeze or a formal release.
-- Stage 2 selected `LIGHT_SWITCH_041` from 48 locked-composition light-switch sensitivity candidates using the disclosed NT$1,000,000 yearly-reset equal-notional independent-trade proxy. The formal Candidate-B readiness replay is now `RELEASED`: 333 row-ready dates, a 333-date interval, and complete P5/P7 years in 2019-2023. This is formal G release only; it does not Freeze G. Block B is authorized and active.
-- Block B replayed the retained causal M50-Radar × Rapid-HP W3 confirmation using only its pre-outcome M50 anchor and unchanged frozen M50 trades: 253 matched trades over eight years, mean return 12.8913%, but material 2020 concentration and negative 2018/2019. It remains evidence-only, not a live-rule promotion. Block C is active.
-- B1 stack-aware profit_sum retained the same Block-B evidence-only boundary and reopened only Stage-2 light-switch sensitivity: `LIGHT_SWITCH_041` is materially dominated, so `LIGHT_SWITCH_015` is the current Stage-2 Candidate. `COMPOSITION_027` remains locked.
-- Block C1 passed the official dated TWSE `MI_INDEX` reconstruction route. Full D5 materialization now covers all 2,194 2017-2025 decision dates with per-response raw SHA-256 provenance. The source/PIT gate records `HISTORICAL_VERIFIED_RECONSTRUCTION`, conservative `T close -> T+1` use, and explicit no-imputation handling for the 2025-06-11--17 0050 gap and two high-equals-low rows. Frozen D7, including its exact RCR recurrence, is generated.
-- Block C Crash validation rejected standalone promotion of D7: its 2018-2025 YEARLY_RESET independent-trade proxy has a small, mixed MDD benefit but lower return/profit and no clear robust winner. The fixed D7 stage plus 51 RCR-confirmed events remains a valid source-reconstructed input for sequential Recovery validation.
-- Block D Recovery materialized and evaluated those 51 RCR events. Cross-year performance is mixed, so no new re-entry overlay is promoted; `NO_NEW_RECOVERY_OVERLAY` preserves the existing frozen safety boundaries for downstream capital research.
-- Block E retained the completed D79 lineage/D63-D65-D72 reconstruction as diagnostic evidence, then applied the controller correction that D79 is not canonical. A 293-candidate PIT-safe Allocation/M sweep used frozen lane/tier identities, strictly-prior closed-loss memory, and `LIGHT_SWITCH_015` only as outer G cap. No tier or memory tilt clears the material Pareto bar, so `EQUAL_SCORE_BASELINE` is selected: M=1 within every eligible daily cohort, normalized inside the valid G cap. This is an Allocation Candidate, not executable NAV; Block F Sizing is active.
-- Block F tested a bounded, PIT-safe per-position concentration ceiling over that fixed equal-M Allocation Candidate. Each 5%--0.25% ceiling can only reduce size; no cap produces the required material return improvement while retaining downside. `UNCAPPED_EQUAL_M_BASELINE` is selected, so Block G may now create the first stateful cash/overlap/fill/NAV Candidate.
-- Block G completed the authorized fixed no-filter/OBS5/OBS10/OBS20 cross-candidate review under `FIRST_TRADABLE_OPEN_FORCED_EXIT`. All four stateful YEARLY_RESET candidates now have zero material target-cap shortfalls while separately recording locked exposure. `OBSERVABLE_10D` leads the full-period primary metric and aggregate MDD, but gives up 2025 versus no-filter; no candidate is canonized. The inherited market panel remains `PIT_PROXY_RESEARCH_ONLY`, so the only current gate is the explicit lifecycle Freeze decision in `RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md`.
+- Job2 is lifecycle-frozen at `COMPOSITION_027` + `LIGHT_SWITCH_015` +
+  `EQUAL_SCORE_BASELINE` + `UNCAPPED_EQUAL_M_BASELINE` + `OBSERVABLE_10D` +
+  `FIRST_TRADABLE_OPEN_FORCED_EXIT`.
+- `MODEL/LATEST_MODEL.md` composes the complete V2 functional Module snapshots;
+  `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` pins their exact Job2 composition.
+  Frozen Job1 Select / Entry / Profit / Exit identities are unchanged. Crash
+  and Recovery retain their no-new-overlay decisions; causal stacking remains
+  evidence-only, not a live alpha rule.
+- This is a lifecycle/model decision Freeze only. The inherited market panel
+  remains `PIT_PROXY_RESEARCH_ONLY`; it is not formal PIT-certified live
+  performance, a production release, or an authorization to inspect 2026.
+- The final fixed no-filter / OBS5 / OBS10 / OBS20 review selected OBS10 by
+  explicit user decision. All four fixed candidates had zero material
+  target-cap-shortfall sessions under the locked-exposure convention; the
+  selected candidate leads the 2017--2025 YEARLY_RESET primary metric and
+  aggregate MDD in that fixed comparison. Its lower 2025 result versus
+  no-filter is an accepted diagnostic trade-off and did not reopen tuning.
 
 ## Current evidence
 
-`DATA/PROJECT_DATA_TRUST_POLICY.md`, `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`, and `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` own source truth. `DATA/JOB2_BLOCK_C_CRASH_D5_SOURCE_PIT_GATE_20260920.md` owns the D5 source/PIT verdict and `RESULTS/JOB2_BLOCK_C_D5_D7_RECONSTRUCTION_GATE_20260920.md` the generated D7 evidence. `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` owns individual sensor lineage/status. `RESULTS/JOB2_TWG_FULL_COMPOSITION_OPTIMIZATION_20260919.md` and `RESULTS/JOB2_TWG_LIGHT_SWITCH_OPTIMIZATION_20260919.md` record the active G evidence. `DATA/derived/job2_g_gate/job2_full_composition_20260919/G_COMPOSITION_STAGE_LOCK.json` owns the immutable Stage-1 candidate composition; it is not a lifecycle Freeze.
+- `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — exact freeze composition and
+  limitation.
+- `RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md` — final selection
+  evidence and caveats.
+- `DATA/derived/job2_block_g/final_cross_candidate_review_20260921_v1/` —
+  durable yearly-reset, execution, and exclusion matrices.
+- `DATA/PROJECT_DATA_TRUST_POLICY.md`, `DATA/DATA_CATALOG.md`, and
+  `DATA/SOURCE_MANIFEST.md` — canonical data/PIT/provenance authority.
 
-## Current Gate — Job2 lifecycle Freeze decision
+## Next Gate — Job2 → Job3 user decision `TRUSTRECON`
 
-The authorized final cross-candidate execution review is complete. All four
-fixed candidates are cap-compliant under the authorized forced-exit convention;
-their remaining choice is a lifecycle decision, not an internal execution
-blocker. `RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md` is the exact
-decision evidence. No Freeze has been made.
+Job2 is complete. Do not automatically create, dispatch, or execute Job3.
+The user must explicitly authorize Job3. Its carry-forward scope is Run One →
+Run Two attribution/reconciliation, explicit 2025 deep-dive, and interaction
+analysis across Alpha, G, liquidity eligibility, capital allocation, and
+execution semantics. Do not use those analyses to retro-fit this frozen Job2
+composition; 2026 remains sealed.
