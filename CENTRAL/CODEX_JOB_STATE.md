@@ -1,11 +1,11 @@
 status: READY
 task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: a6a3b408a7307e896cc94cccf2f55a9b77ad06be
+input_hash_or_blob: 1df2775fe811dae03bc7063e02feb25ffc5a3e65
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 3bb79913c733b1b67c593570bdbd1799a24169ad
-dispatch_parent_commit: 2f087fc1e08d5a93db556eb6f050a6f47ab65360
+dispatch_base_commit: b190069dbd48ea6de020bcd901b786b1586bd1da
+dispatch_parent_commit: f5e795c93fe605fd09378fe411ffd19e54df22fe
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
