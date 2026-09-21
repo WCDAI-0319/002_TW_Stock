@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: FINAL_SHA_REMOTE_GOVERNANCE_CI_PENDING__5be3d6f7ca90144bfbfff754c513d3992d8195dd
 task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1df2775fe811dae03bc7063e02feb25ffc5a3e65
@@ -14,6 +16,5 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
 running_main_base: b190069dbd48ea6de020bcd901b786b1586bd1da
 running_input_blob: 1df2775fe811dae03bc7063e02feb25ffc5a3e65
