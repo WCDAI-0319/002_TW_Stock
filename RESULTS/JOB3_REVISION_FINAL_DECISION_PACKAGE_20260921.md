@@ -1,6 +1,8 @@
 # Job3 revision — final decision package
 
-Status: `JOB3_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`.
+Task: `JOB3-REVISION-BENCHMARK-FIRST-INTEGRATED-REPAIR-20260921`.
+
+Status: `COMPLETE` — `JOB3_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`.
 
 Formal 0050 Total Return parity is now reconstructed from official sources.
 That evidence shows the prior integrated baseline is not an acceptable
