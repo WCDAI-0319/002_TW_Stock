@@ -4,8 +4,8 @@ Status: `JOB3_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DEC
 
 Formal 0050 Total Return parity is now reconstructed from official sources.
 That evidence shows the prior integrated baseline is not an acceptable
-benchmark-relative winner: it exceeds 0050 in only four of nine calendar years
-and materially trails in 2019, 2024, and 2025. However, neither authorized,
+benchmark-relative winner: it exceeds 0050 in only four of eight evaluable
+calendar years and materially trails in 2019, 2024, and 2025. However, neither authorized,
 evidence-backed and cross-year repair path survives: delayed G re-risking loses
 wealth, while all tested liquidity-policy alternatives lose mean
 benchmark-relative wealth or improve only a motivating year.

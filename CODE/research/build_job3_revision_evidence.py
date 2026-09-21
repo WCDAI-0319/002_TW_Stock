@@ -34,7 +34,7 @@ def build(benchmark_path: Path, portfolio_root: Path, reentry_root: Path, output
         "FROZEN_OBSERVABLE_10D": portfolio_root / "portfolio_nav_forced_exit_obs10_20260921_v1" / "yearly_reset_portfolio_profit_sum.csv",
         "LIQUIDITY_NO_FILTER": portfolio_root / "portfolio_nav_forced_exit_nofilter_20260921_v1" / "yearly_reset_portfolio_profit_sum.csv",
         "LIQUIDITY_OBSERVABLE_5D": portfolio_root / "portfolio_nav_forced_exit_obs5_20260921_v1" / "yearly_reset_portfolio_profit_sum.csv",
-        "LIQUIDITY_OBSERVABLE_20D": portfolio_root / "portfolio_nav_liquidity_obs20_20260921_v1" / "yearly_reset_portfolio_profit_sum.csv",
+        "LIQUIDITY_OBSERVABLE_20D": portfolio_root / "portfolio_nav_forced_exit_obs20_20260921_v1" / "yearly_reset_portfolio_profit_sum.csv",
     }
     for days in range(4):
         candidates[f"REENTRY_CONFIRM_{days}D"] = reentry_root / f"reentry_confirmation_{days}d_20260921_v1" / "yearly_reset_portfolio_profit_sum.csv"
@@ -45,12 +45,14 @@ def build(benchmark_path: Path, portfolio_root: Path, reentry_root: Path, output
         annual["excess_return"] = annual.strategy_return - annual.benchmark_return
         annual["excess_ending_wealth_ntd"] = annual.strategy_year_end_value - annual.benchmark_year_end_value
         annual["failure_mode"] = annual.year.map(FOCAL)
+        annual["benchmark_floor_evaluable"] = annual.year.ne(2017)
+        annual["meets_0050_floor_evaluable"] = annual.benchmark_floor_evaluable & annual.excess_return.ge(0)
         rows.append(annual)
     matrix = pd.concat(rows, ignore_index=True).sort_values(["candidate_id", "year"], kind="mergesort")
     baseline = matrix.loc[matrix.candidate_id.eq("FROZEN_OBSERVABLE_10D")].copy()
     comparison = (
         matrix.groupby("candidate_id", as_index=False)
-        .agg(mean_year_end_value_ntd=("strategy_year_end_value", "mean"), profit_sum_ntd=("strategy_year_end_value", lambda x: float((x - 1_000_000).sum())), mean_excess_return=("excess_return", "mean"), mean_excess_ending_wealth_ntd=("excess_ending_wealth_ntd", "mean"), years_meeting_0050_floor=("excess_return", lambda x: int((x >= 0).sum())), worst_mdd=("strategy_mdd", "min"), mean_mdd=("strategy_mdd", "mean"), mean_utilization=("mean_gross_utilization", "mean"), mean_idle_cash=("mean_idle_cash", "mean"))
+        .agg(mean_year_end_value_ntd=("strategy_year_end_value", "mean"), profit_sum_ntd=("strategy_year_end_value", lambda x: float((x - 1_000_000).sum())), mean_excess_return=("excess_return", "mean"), mean_excess_ending_wealth_ntd=("excess_ending_wealth_ntd", "mean"), years_meeting_0050_floor_evaluable=("meets_0050_floor_evaluable", "sum"), evaluable_years=("benchmark_floor_evaluable", "sum"), worst_mdd=("strategy_mdd", "min"), mean_mdd=("strategy_mdd", "mean"), mean_utilization=("mean_gross_utilization", "mean"), mean_idle_cash=("mean_idle_cash", "mean"))
         .sort_values("mean_excess_ending_wealth_ntd", ascending=False, kind="mergesort")
     )
     interactions = pd.DataFrame([
@@ -67,7 +69,7 @@ def build(benchmark_path: Path, portfolio_root: Path, reentry_root: Path, output
     matrix.to_csv(output_dir / "yearly_benchmark_failure_mode_matrix.csv", index=False)
     comparison.to_csv(output_dir / "repair_candidate_comparison.csv", index=False)
     interactions.to_csv(output_dir / "cross_module_interaction_matrix.csv", index=False)
-    result = {"status": "JOB3_REVISION_ATTRIBUTION_AND_REPAIR_EVIDENCE_COMPLETE", "uses_2026_outcomes": False, "benchmark_status": "FORMAL_SOURCE_BACKED_0050_TOTAL_RETURN", "market_pit_status": "PIT_PROXY_RESEARCH_ONLY", "candidate_count": int(len(comparison)), "baseline_years_meeting_0050_floor": int(comparison.loc[comparison.candidate_id.eq('FROZEN_OBSERVABLE_10D'), 'years_meeting_0050_floor'].iloc[0])}
+    result = {"status": "JOB3_REVISION_ATTRIBUTION_AND_REPAIR_EVIDENCE_COMPLETE", "uses_2026_outcomes": False, "benchmark_status": "FORMAL_SOURCE_BACKED_0050_TOTAL_RETURN", "market_pit_status": "PIT_PROXY_RESEARCH_ONLY", "candidate_count": int(len(comparison)), "baseline_years_meeting_0050_floor_evaluable": int(comparison.loc[comparison.candidate_id.eq('FROZEN_OBSERVABLE_10D'), 'years_meeting_0050_floor_evaluable'].iloc[0]), "baseline_evaluable_years": int(comparison.loc[comparison.candidate_id.eq('FROZEN_OBSERVABLE_10D'), 'evaluable_years'].iloc[0])}
     (output_dir / "job3_revision_evidence_manifest.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result
 
