@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: REMOTE_GOVERNANCE_CI_PENDING: governance.yml run 35634782092 for exact terminal main SHA 3ef1789373607fd4c0647aa6d849a62f87cd884c; terminal evidence is pushed and awaiting required exact-SHA success before ACK.
 task_id: JOB3-REVISION-BENCHMARK-FIRST-INTEGRATED-REPAIR-20260921
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 0c73e7d87e0d698be76526177d6d6f9af5388416
