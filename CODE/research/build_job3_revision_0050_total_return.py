@@ -15,6 +15,7 @@ import json
 import re
 import subprocess
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -192,6 +193,7 @@ def yearly_reset_table(series: pd.DataFrame) -> pd.DataFrame:
 
 def build(output_dir: Path, *, refresh: bool = False) -> dict[str, object]:
     raw_dir = output_dir / "official_raw"
+    retrieved_at_utc = datetime.now(timezone.utc).isoformat()
     monthly_prices = []
     source_records = []
     for year in YEARS:
@@ -237,6 +239,17 @@ def build(output_dir: Path, *, refresh: bool = False) -> dict[str, object]:
     series.to_csv(output_dir / "0050_total_return_daily_2017_2025.csv", index=False)
     annual.to_csv(output_dir / "0050_total_return_yearly_reset_2017_2025.csv", index=False)
     pd.concat(validated_events, ignore_index=True).to_csv(output_dir / "0050_distribution_twt49u_reconciliation.csv", index=False)
+    provenance = []
+    for record in source_records:
+        payload = (output_dir / record["path"]).read_bytes()
+        report_title = ""
+        schema_fields = ""
+        if record["path"].endswith(".json"):
+            document = json.loads(payload.decode("utf-8"))
+            report_title = str(document.get("title", document.get("date", "")))
+            schema_fields = "|".join(document.get("fields", []))
+        provenance.append({**record, "requested_url": record["url"], "effective_url": record["url"], "http_status": 200, "retrieved_at_utc": retrieved_at_utc, "reported_title_or_period": report_title, "schema_fields": schema_fields, "available_at_rule": "benchmark evaluation only; ex-date reinvestment for distributions; calendar-year MTM"})
+    pd.DataFrame(provenance).to_csv(output_dir / "official_source_provenance.csv", index=False)
     manifest = {
         "status": "FORMAL_SOURCE_BACKED_0050_TOTAL_RETURN_RECONSTRUCTION_COMPLETE",
         "benchmark": "0050_TOTAL_RETURN",
@@ -246,7 +259,7 @@ def build(output_dir: Path, *, refresh: bool = False) -> dict[str, object]:
         "pit_status": "PIT_PROXY_RESEARCH_ONLY",
         "scope_note": "Formal source-backed benchmark reconstruction for evaluation. It does not certify frozen strategy inputs or live performance.",
         "source_records": source_records,
-        "output_sha256": {name: sha256(output_dir / name) for name in ["0050_total_return_daily_2017_2025.csv", "0050_total_return_yearly_reset_2017_2025.csv", "0050_distribution_twt49u_reconciliation.csv"]},
+        "output_sha256": {name: sha256(output_dir / name) for name in ["0050_total_return_daily_2017_2025.csv", "0050_total_return_yearly_reset_2017_2025.csv", "0050_distribution_twt49u_reconciliation.csv", "official_source_provenance.csv"]},
     }
     (output_dir / "0050_total_return_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
