@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: PENDING
+executor_note: Job2 B-G Candidate package complete at main c4b3fba. Genuine lifecycle Freeze/cross-Job user gate: selected execution package is OBSERVABLE_20D plus FIRST_TRADABLE_OPEN_FORCED_EXIT, with zero material cap shortfalls. Candidate uses inherited PIT_PROXY_RESEARCH_ONLY market panel, so executor cannot Freeze/release without explicit user approval. Evidence: RESULTS/JOB2_FINAL_PACKAGE_20260921.md.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
