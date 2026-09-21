@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: Job2 B-G Candidate package complete at main c4b3fba. Genuine lifecycle Freeze/cross-Job user gate: selected execution package is OBSERVABLE_20D plus FIRST_TRADABLE_OPEN_FORCED_EXIT, with zero material cap shortfalls. Candidate uses inherited PIT_PROXY_RESEARCH_ONLY market panel, so executor cannot Freeze/release without explicit user approval. Evidence: RESULTS/JOB2_FINAL_PACKAGE_20260921.md.
+executor_status: ACTIVE
+executor_note: Job2 lifecycle Freeze is deferred by explicit user decision. Resume SAME RUNNING ROADMAP_JOB to produce final NO_FILTER/OBSERVABLE_5D/10D/20D + FIRST_TRADABLE_OPEN_FORCED_EXIT cross-candidate matrix under DATA/Download/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_AUTH_20260921.md; no free-form tuning, no new task, no 2026. Return to lifecycle Freeze user gate after durable evidence.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
