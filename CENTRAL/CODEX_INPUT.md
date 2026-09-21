@@ -3,8 +3,8 @@ task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 3bb79913c733b1b67c593570bdbd1799a24169ad
-dispatch_parent_commit: 2f087fc1e08d5a93db556eb6f050a6f47ab65360
+dispatch_base_commit: b190069dbd48ea6de020bcd901b786b1586bd1da
+dispatch_parent_commit: f5e795c93fe605fd09378fe411ffd19e54df22fe
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
@@ -171,7 +171,7 @@ Before RUNNING lock, if normal do job preflight stops solely because of the cove
 - do not stage/commit leftovers merely to clean the tree;
 - tracked modifications remain fail-closed;
 - after clean worktree, fetch and fast-forward local main FF-only;
-- local HEAD must equal 3bb79913c733b1b67c593570bdbd1799a24169ad;
+- local HEAD must equal b190069dbd48ea6de020bcd901b786b1586bd1da;
 - then re-run do job for this SAME READY transaction.
 
 terminal_behavior:
