@@ -40,7 +40,18 @@ def _market_with_history(source: Path, year: int) -> pd.DataFrame:
     return rows.loc[rows.volume.gt(0)].copy()
 
 
-def build(trades_path: Path, source: Path, output_dir: Path) -> None:
+def candidate_masks(result: pd.DataFrame, *, only_candidate: str | None = None) -> list[tuple[str, pd.Series]]:
+    candidates = [("NO_FILTER", pd.Series(True, index=result.index))]
+    candidates.extend((f"OBSERVABLE_{window}D", result[f"eligible_obs_{window}d"].astype(bool)) for window in WINDOWS)
+    if only_candidate is None:
+        return candidates
+    selected = [(candidate_id, eligible) for candidate_id, eligible in candidates if candidate_id == only_candidate]
+    if not selected:
+        raise ValueError(f"unknown candidate: {only_candidate}")
+    return selected
+
+
+def build(trades_path: Path, source: Path, output_dir: Path, only_candidate: str | None = None) -> None:
     trades = pd.read_csv(trades_path, parse_dates=["signal_date", "entry_date", "exit_date"])
     trades["code"] = trades.code.astype(str).str.zfill(4)
     if trades.signal_date.max() > pd.Timestamp("2025-12-31"):
@@ -68,9 +79,7 @@ def build(trades_path: Path, source: Path, output_dir: Path) -> None:
             result.loc[year_mask, f"eligible_obs_{window}d"] = consecutive.ge(window).to_numpy()
     output_dir.mkdir(parents=True, exist_ok=True)
     summary: list[dict[str, object]] = []
-    candidates = [("NO_FILTER", pd.Series(True, index=result.index))]
-    candidates.extend((f"OBSERVABLE_{window}D", result[f"eligible_obs_{window}d"].astype(bool)) for window in WINDOWS)
-    for candidate_id, eligible in candidates:
+    for candidate_id, eligible in candidate_masks(result, only_candidate=only_candidate):
         candidate = result.loc[eligible].copy()
         candidate["liquidity_candidate_id"] = candidate_id
         candidate["liquidity_available_at"] = "SIGNAL_DATE_CLOSE__TRAILING_OBSERVED_POSITIVE_VOLUME_SESSIONS_ONLY"
@@ -96,5 +105,6 @@ if __name__ == "__main__":
     parser.add_argument("--trades", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--only-candidate", choices=("NO_FILTER", "OBSERVABLE_5D", "OBSERVABLE_10D", "OBSERVABLE_20D"))
     args = parser.parse_args()
-    build(args.trades, args.source, args.output_dir)
+    build(args.trades, args.source, args.output_dir, args.only_candidate)
