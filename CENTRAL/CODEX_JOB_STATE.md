@@ -1,11 +1,11 @@
 status: READY
-task_id: JOB3A-0050-RELATIVE-ATTRIBUTION-RECONCILIATION-20260921
+task_id: JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 014ac325bcf94c7ad6d63d0c6e00d48232ce106c
+input_hash_or_blob: dd1565e8d755ef216225697d3fc6b0687af86924
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 4b4c242184973f685699e30d34285346cb5235ad
-dispatch_parent_commit: 9e605e64fa32e8929b00778478c74b5d29b773c5
+dispatch_base_commit: 3bb79913c733b1b67c593570bdbd1799a24169ad
+dispatch_parent_commit: 2f087fc1e08d5a93db556eb6f050a6f47ab65360
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
