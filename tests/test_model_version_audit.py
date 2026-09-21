@@ -22,11 +22,13 @@ class ModelVersionAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('CUTOVER', result.stdout)
 
-    def test_staged_exit_snapshot_is_complete_and_not_a_candidate(self):
-        snapshot = json.loads((ROOT / 'MODEL/modules/Exit/V1/MODULE_VERSION.json').read_text(encoding='utf-8'))
+    def test_frozen_exit_snapshot_is_complete_and_preserves_proxy_limitation(self):
+        snapshot = json.loads((ROOT / 'MODEL/modules/Exit/V2/MODULE_VERSION.json').read_text(encoding='utf-8'))
         self.assertEqual('Exit', snapshot['module'])
+        self.assertEqual('V2', snapshot['version'])
         self.assertEqual({'Monster50', 'Rapid20'}, set(snapshot['lanes']))
         self.assertEqual([], snapshot['candidates'])
+        self.assertEqual('PIT_PROXY_RESEARCH_ONLY', snapshot['freeze']['research_pit_limitation'])
         self.assertEqual({'M50_HOLD_EXIT_STATE'}, set(snapshot['reference_dependencies']['Monster50']))
         self.assertEqual({'R20_D46_EXIT'}, set(snapshot['reference_dependencies']['Rapid20']))
 
