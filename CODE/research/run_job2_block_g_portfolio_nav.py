@@ -41,6 +41,14 @@ def forced_exit_at_first_tradable_open(lots: pd.DataFrame) -> tuple[pd.DataFrame
     return lots.drop(index=forced.index).copy(), proceeds
 
 
+def locked_exposure_at_open(lots: pd.DataFrame) -> tuple[int, float]:
+    """Return involuntary G=0 locked lots separately from ordinary cap shortfall."""
+    if lots.empty:
+        return 0, 0.0
+    locked = lots.loc[lots.locked_due_g0.astype(bool)]
+    return int(len(locked)), float((locked.shares * locked.open_price).sum())
+
+
 def reduce_lots_to_cap(lots: pd.DataFrame, *, cap_value: float) -> tuple[pd.DataFrame, float]:
     """Pro-rata opening reduction; it never expands a lot or leaves excess gross."""
     if cap_value < 0:
@@ -147,7 +155,7 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
     market = market.dropna(subset=["open", "high", "low", "close"])
     entries = {date: block.copy() for date, block in trades.groupby("entry_date", sort=False)}
     market_days = {date: block.set_index("code") for date, block in market.groupby("date", sort=True)}
-    active = pd.DataFrame(columns=["lot_id", "code", "shares", "exit_date", "exit_price", "entry_date", "entry_price", "last_mark_price", "tradable", "locked_due_g0"])
+    active = pd.DataFrame(columns=["lot_id", "code", "shares", "exit_date", "exit_price", "entry_date", "entry_price", "last_mark_price", "tradable", "locked_due_g0", "locked_since_date"])
     cash = INITIAL_CAPITAL
     nav_rows: list[dict[str, object]] = []
     lot_events: list[dict[str, object]] = []
@@ -203,14 +211,23 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
             forced_rows = active.loc[active.locked_due_g0.astype(bool) & active.tradable.astype(bool)]
             if not forced_rows.empty:
                 cash += forced_proceeds
-                lot_events.extend({"date": date, "event_type": "FIRST_TRADABLE_OPEN_FORCED_EXIT", "lot_id": int(row.lot_id), "code": row.code, "shares": float(row.shares), "price": float(row.open_price), "notional": float(row.shares * row.open_price)} for row in forced_rows.itertuples(index=False))
+                lot_events.extend({"date": date, "event_type": "FIRST_TRADABLE_OPEN_FORCED_EXIT", "lot_id": int(row.lot_id), "code": row.code, "shares": float(row.shares), "price": float(row.open_price), "notional": float(row.shares * row.open_price), "locked_since_date": row.locked_since_date, "locked_duration_calendar_days": int((date - pd.Timestamp(row.locked_since_date)).days)} for row in forced_rows.itertuples(index=False))
                 active = forced
         active, reduction_value, cap_shortfall = reduce_tradable_lots_to_cap(active, cap_value=cap_value)
         cash += reduction_value
         untradable_gross = 0.0 if active.empty else float((active.loc[~active.tradable, "shares"] * active.loc[~active.tradable, "open_price"]).sum())
         if cap == 0 and not active.empty:
-            active.loc[~active.tradable, "locked_due_g0"] = True
+            newly_locked = ~active.tradable.astype(bool) & ~active.locked_due_g0.astype(bool)
+            if newly_locked.any():
+                newly_locked_rows = active.loc[newly_locked].copy()
+                active.loc[newly_locked, "locked_due_g0"] = True
+                active.loc[newly_locked, "locked_since_date"] = date
+                lot_events.extend(
+                    {"date": date, "event_type": "G0_LOCKED_EXPOSURE", "lot_id": int(row.lot_id), "code": row.code, "shares": float(row.shares), "price": float(row.open_price), "notional": float(row.shares * row.open_price)}
+                    for row in newly_locked_rows.itertuples(index=False)
+                )
             cap_shortfall = 0.0
+        locked_lot_count_open, locked_exposure_open = locked_exposure_at_open(active)
         if reduction_value > 1e-8 or cap_shortfall > 1e-8:
             reductions.append({"date": date, "g_cap": cap, "reduction_notional": reduction_value, "reduced_lot_count": int(active.tradable.sum()), "untradable_gross": untradable_gross, "cap_shortfall": cap_shortfall})
         gross_after_reduction = 0.0 if active.empty else float((active.shares * active.open_price).sum())
@@ -232,6 +249,7 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
                 created["last_mark_price"] = created.entry_price
                 created["tradable"] = True
                 created["locked_due_g0"] = False
+                created["locked_since_date"] = pd.NaT
                 active = pd.concat([active.drop(columns=["open_price"], errors="ignore"), created], ignore_index=True)
                 cash -= entry_notional
                 funded_count = len(created)
@@ -250,6 +268,8 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
             if active.last_mark_price.isna().any():
                 raise ValueError(f"missing prior close mark for active lot on {date.date()}")
             gross_close = float((active.shares.to_numpy(dtype=float) * active.last_mark_price.to_numpy(dtype=float)).sum())
+        locked_lot_count_close = 0 if active.empty else int(active.locked_due_g0.astype(bool).sum())
+        locked_exposure_close = 0.0 if active.empty else float((active.loc[active.locked_due_g0.astype(bool), "shares"] * active.loc[active.locked_due_g0.astype(bool), "last_mark_price"]).sum())
         nav_close = cash + gross_close
         gross_open = gross_after_reduction + entry_notional
         nav_rows.append(
@@ -258,6 +278,8 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
                 "gross_open": gross_open, "gross_close": gross_close, "nav_close": nav_close,
                 "funded_entry_count": funded_count, "entry_notional": entry_notional,
                 "cap_reduction_notional": reduction_value, "untradable_gross_open": untradable_gross,
+                "locked_lot_count_open": locked_lot_count_open, "locked_exposure_open": locked_exposure_open,
+                "locked_lot_count_close": locked_lot_count_close, "locked_exposure_close": locked_exposure_close,
                 "cap_shortfall": cap_shortfall, "open_cap_invariant": cap_shortfall <= CAP_TOLERANCE,
             }
         )
@@ -280,6 +302,11 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
         "cap_reduction_notional": float(nav.cap_reduction_notional.sum()),
         "maximum_cap_shortfall": float(nav.cap_shortfall.max()),
         "cap_shortfall_sessions": int((nav.cap_shortfall > CAP_TOLERANCE).sum()),
+        "g0_locked_exposure_lots": int((events.event_type == "G0_LOCKED_EXPOSURE").sum()) if not events.empty else 0,
+        "forced_exit_lots": int((events.event_type == "FIRST_TRADABLE_OPEN_FORCED_EXIT").sum()) if not events.empty else 0,
+        "maximum_locked_exposure": float(nav.locked_exposure_open.max()),
+        "locked_exposure_sessions": int((nav.locked_exposure_open > CAP_TOLERANCE).sum()),
+        "maximum_locked_duration_calendar_days": int(events.loc[events.event_type.eq("FIRST_TRADABLE_OPEN_FORCED_EXIT"), "locked_duration_calendar_days"].max()) if not events.empty and (events.event_type == "FIRST_TRADABLE_OPEN_FORCED_EXIT").any() else 0,
         "turnover_notional": float(nav.entry_notional.sum() + (events.loc[events.event_type.eq("FROZEN_EXIT"), "notional"].sum() if not events.empty else 0.0) + nav.cap_reduction_notional.sum()),
         "sessions": int(len(nav)),
         "all_open_cap_invariants_pass": bool(nav.open_cap_invariant.all()),
@@ -309,10 +336,10 @@ def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, 
             nav = pd.DataFrame({"date": dates, "g_cap_for_open": [execution_caps[d] for d in dates]})
             nav["opening_nav"] = INITIAL_CAPITAL; nav["cash_close"] = INITIAL_CAPITAL
             nav["gross_open"] = 0.0; nav["gross_close"] = 0.0; nav["nav_close"] = INITIAL_CAPITAL
-            nav["funded_entry_count"] = 0; nav["entry_notional"] = 0.0; nav["cap_reduction_notional"] = 0.0; nav["untradable_gross_open"] = 0.0; nav["cap_shortfall"] = 0.0
+            nav["funded_entry_count"] = 0; nav["entry_notional"] = 0.0; nav["cap_reduction_notional"] = 0.0; nav["untradable_gross_open"] = 0.0; nav["locked_lot_count_open"] = 0; nav["locked_exposure_open"] = 0.0; nav["locked_lot_count_close"] = 0; nav["locked_exposure_close"] = 0.0; nav["cap_shortfall"] = 0.0
             nav["open_cap_invariant"] = True; nav["drawdown"] = 0.0
             events = pd.DataFrame(); reductions = pd.DataFrame()
-            stats = {"starting_capital": INITIAL_CAPITAL, "year_end_value": INITIAL_CAPITAL, "yearly_return": 0.0, "mdd": 0.0, "mean_gross_utilization": 0.0, "mean_idle_cash": 1.0, "funded_entry_lots": 0, "frozen_exit_lots": 0, "gap_price_adjusted_exit_lots": 0, "entry_notional": 0.0, "exit_notional": 0.0, "cap_reduction_notional": 0.0, "maximum_cap_shortfall": 0.0, "cap_shortfall_sessions": 0, "turnover_notional": 0.0, "sessions": int(len(nav)), "all_open_cap_invariants_pass": True}
+            stats = {"starting_capital": INITIAL_CAPITAL, "year_end_value": INITIAL_CAPITAL, "yearly_return": 0.0, "mdd": 0.0, "mean_gross_utilization": 0.0, "mean_idle_cash": 1.0, "funded_entry_lots": 0, "frozen_exit_lots": 0, "gap_price_adjusted_exit_lots": 0, "entry_notional": 0.0, "exit_notional": 0.0, "cap_reduction_notional": 0.0, "maximum_cap_shortfall": 0.0, "cap_shortfall_sessions": 0, "g0_locked_exposure_lots": 0, "forced_exit_lots": 0, "maximum_locked_exposure": 0.0, "locked_exposure_sessions": 0, "maximum_locked_duration_calendar_days": 0, "turnover_notional": 0.0, "sessions": int(len(nav)), "all_open_cap_invariants_pass": True}
         else:
             nav, events, reductions, stats = replay_year(year_trades, market, execution_caps, sessions, buffer_multiplier)
         nav["year"] = year
@@ -348,6 +375,11 @@ def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, 
         "maximum_cap_shortfall": float(annual_frame.maximum_cap_shortfall.max()),
         "cap_shortfall_sessions": int(annual_frame.cap_shortfall_sessions.sum()),
         "gap_price_adjusted_exit_lots": int(annual_frame.gap_price_adjusted_exit_lots.sum()),
+        "g0_locked_exposure_lots": int(annual_frame.g0_locked_exposure_lots.sum()),
+        "forced_exit_lots": int(annual_frame.forced_exit_lots.sum()),
+        "locked_exposure_sessions": int(annual_frame.locked_exposure_sessions.sum()),
+        "maximum_locked_exposure": float(annual_frame.maximum_locked_exposure.max()),
+        "maximum_locked_duration_calendar_days": int(annual_frame.maximum_locked_duration_calendar_days.max()),
         "mean_year_end_value": float(annual_frame.year_end_value.mean()),
         "profit_sum_ntd": float((annual_frame.year_end_value - INITIAL_CAPITAL).sum()),
     }

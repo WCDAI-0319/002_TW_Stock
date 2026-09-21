@@ -2,10 +2,18 @@ import unittest
 
 import pandas as pd
 
-from CODE.research.run_job2_block_g_portfolio_nav import execution_cap_with_buffer, is_next_observable_session, is_valid_frozen_exit_price, reduce_lots_to_cap, reduce_tradable_lots_to_cap, resolve_exit_execution_price, forced_exit_at_first_tradable_open
+from CODE.research.run_job2_block_g_portfolio_nav import execution_cap_with_buffer, is_next_observable_session, is_valid_frozen_exit_price, locked_exposure_at_open, reduce_lots_to_cap, reduce_tradable_lots_to_cap, resolve_exit_execution_price, forced_exit_at_first_tradable_open
 
 
 class PortfolioNavTests(unittest.TestCase):
+    def test_locked_exposure_is_reported_separately_from_a_cap_shortfall(self):
+        lots = pd.DataFrame(
+            {"shares": [2.0, 3.0], "locked_due_g0": [True, False], "open_price": [10.0, 20.0]}
+        )
+        count, notional = locked_exposure_at_open(lots)
+        self.assertEqual(1, count)
+        self.assertEqual(20.0, notional)
+
     def test_locked_lot_exits_only_on_first_later_tradable_open(self):
         lots = pd.DataFrame({"shares": [2.0], "locked_due_g0": [True], "tradable": [True], "open_price": [10.0]})
         remaining, proceeds = forced_exit_at_first_tradable_open(lots)

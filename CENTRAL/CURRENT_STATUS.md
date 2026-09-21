@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB2_PORTFOLIO_EXECUTION_CANDIDATE_COMPLETE__AWAITING_LIFECYCLE_FREEZE_GATE`
+mainline_status: `JOB2_FINAL_CROSS_CANDIDATE_REVIEW_COMPLETE__AWAITING_LIFECYCLE_FREEZE_GATE`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV74R_TERMINAL_WORKFLOW_RELIABILITY_COMPLETE__GOV75R_GLOBAL_SKILLS_INSTALL_COMPLETE__GOV76R_SKILL_ROUTER_ARCHITECTURE_REVIEW_AUTOMATION_COMPLETE__GOV76A_WORKFLOW_ARCHITECTURE_BASELINE_REVIEW_COMPLETE__GOV76B_ARCHITECTURE_REVIEW_STATE_RESET_FIX_COMPLETE__GOV77R_WORKFLOW_JOB_CONTRACT_AND_DEFERRED_REVIEW_COMPLETE__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_COMPLETE_NO_CRASH_PROMOTION__BLOCK_D_COMPLETE_NO_NEW_RECOVERY_OVERLAY__BLOCK_E_EQUAL_SCORE_CANDIDATE_SELECTED__BLOCK_F_UNCAPPED_CANDIDATE_SELECTED__BLOCK_G_EXECUTION_LIQUIDITY_BLOCKED`
+job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOCK_C_COMPLETE_NO_CRASH_PROMOTION__BLOCK_D_COMPLETE_NO_NEW_RECOVERY_OVERLAY__BLOCK_E_EQUAL_SCORE_CANDIDATE_SELECTED__BLOCK_F_UNCAPPED_CANDIDATE_SELECTED__BLOCK_G_FINAL_CROSS_CANDIDATE_REVIEW_COMPLETE__AWAITING_LIFECYCLE_FREEZE_GATE`
 
 ## Operative truth
 
@@ -19,17 +19,16 @@ job_status: `JOB2_TWG_STAGE2_SELECTED__FORMAL_G_RELEASED__BLOCK_B_COMPLETE__BLOC
 - Block D Recovery materialized and evaluated those 51 RCR events. Cross-year performance is mixed, so no new re-entry overlay is promoted; `NO_NEW_RECOVERY_OVERLAY` preserves the existing frozen safety boundaries for downstream capital research.
 - Block E retained the completed D79 lineage/D63-D65-D72 reconstruction as diagnostic evidence, then applied the controller correction that D79 is not canonical. A 293-candidate PIT-safe Allocation/M sweep used frozen lane/tier identities, strictly-prior closed-loss memory, and `LIGHT_SWITCH_015` only as outer G cap. No tier or memory tilt clears the material Pareto bar, so `EQUAL_SCORE_BASELINE` is selected: M=1 within every eligible daily cohort, normalized inside the valid G cap. This is an Allocation Candidate, not executable NAV; Block F Sizing is active.
 - Block F tested a bounded, PIT-safe per-position concentration ceiling over that fixed equal-M Allocation Candidate. Each 5%--0.25% ceiling can only reduce size; no cap produces the required material return improvement while retaining downside. `UNCAPPED_EQUAL_M_BASELINE` is selected, so Block G may now create the first stateful cash/overlap/fill/NAV Candidate.
-- Block G materialized that stateful daily MTM and YEARLY_RESET research candidate. It reconciles 89 funded target-gap fills to observable opens, but 28 material G=0 opening cap shortfalls remain where frozen open lots have no trade row and cannot be sold. A 95% uniform deployment buffer cannot solve a zero-cap untradable lot. The inherited market panel is also `PIT_PROXY_RESEARCH_ONLY`; no formal Portfolio/NAV Candidate or Job2 lifecycle completion is possible without an authority/source decision on liquidity eligibility, emergency treatment, or permitted temporary cap breach.
+- Block G completed the authorized fixed no-filter/OBS5/OBS10/OBS20 cross-candidate review under `FIRST_TRADABLE_OPEN_FORCED_EXIT`. All four stateful YEARLY_RESET candidates now have zero material target-cap shortfalls while separately recording locked exposure. `OBSERVABLE_10D` leads the full-period primary metric and aggregate MDD, but gives up 2025 versus no-filter; no candidate is canonized. The inherited market panel remains `PIT_PROXY_RESEARCH_ONLY`, so the only current gate is the explicit lifecycle Freeze decision in `RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md`.
 
 ## Current evidence
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md`, `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv`, and `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` own source truth. `DATA/JOB2_BLOCK_C_CRASH_D5_SOURCE_PIT_GATE_20260920.md` owns the D5 source/PIT verdict and `RESULTS/JOB2_BLOCK_C_D5_D7_RECONSTRUCTION_GATE_20260920.md` the generated D7 evidence. `MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv` owns individual sensor lineage/status. `RESULTS/JOB2_TWG_FULL_COMPOSITION_OPTIMIZATION_20260919.md` and `RESULTS/JOB2_TWG_LIGHT_SWITCH_OPTIMIZATION_20260919.md` record the active G evidence. `DATA/derived/job2_g_gate/job2_full_composition_20260919/G_COMPOSITION_STAGE_LOCK.json` owns the immutable Stage-1 candidate composition; it is not a lifecycle Freeze.
 
-## Current Blocker — Block G Portfolio / daily NAV `TRUSTRECON`
+## Current Gate — Job2 lifecycle Freeze decision
 
-The first stateful candidate is evaluated but fails the executable G-cap gate:
-28 material G=0 sessions retain unsellable frozen lots. A user/authority
-decision must select a liquidity eligibility filter, emergency
-valuation/liquidation or temporary-cap-breach policy, or a source-backed
-execution convention. Evidence is
-`RESULTS/JOB2_BLOCK_G_PORTFOLIO_NAV_EXECUTION_GATE_20260921.md`.
+The authorized final cross-candidate execution review is complete. All four
+fixed candidates are cap-compliant under the authorized forced-exit convention;
+their remaining choice is a lifecycle decision, not an internal execution
+blocker. `RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md` is the exact
+decision evidence. No Freeze has been made.
