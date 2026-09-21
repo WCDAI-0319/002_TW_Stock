@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: JOB2 final fixed NO_FILTER/OBS5/OBS10/OBS20 plus FIRST_TRADABLE_OPEN_FORCED_EXIT cross-candidate review is durable on main 925c95171f13ee8fb5b44b77715fa0977ae26c2c. All four have zero material target-cap shortfalls; lifecycle Freeze requires an explicit user choice. COMPOSITION_027 and LIGHT_SWITCH_015 remain locked; 2026 remains sealed.
+executor_status: ACTIVE
+executor_note: User authorized Job2 lifecycle Freeze on COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT. Resume SAME RUNNING ROADMAP_JOB, perform durable Freeze and terminal sync, preserve PIT_PROXY_RESEARCH_ONLY limitation, then stop at Job2 -> Job3 user gate. Authority: DATA/Download/JOB2_LIFECYCLE_FREEZE_AUTH_20260921.md.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
