@@ -13,6 +13,7 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
 skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 execution_scope: ROADMAP_JOB
 running_main_base: 46494b0eb8ec77461684cc005d6f019ee4b5ed80
 running_input_blob: cebf94045fa3d490069f02acaf89e757e91448bc
