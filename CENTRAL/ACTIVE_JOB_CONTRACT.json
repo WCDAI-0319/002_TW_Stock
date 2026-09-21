@@ -1,146 +1,111 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB2_ACTIVE_AUTONOMOUS_EXECUTION_ENVELOPE_20260919",
+  "contract_id": "JOB3A_ATTRIBUTION_RECONCILIATION_ENVELOPE_20260921",
   "status": "ACTIVE",
-  "mainline_job": "JOB2",
-  "approved_by_user_on": "2026-09-19",
-  "objective": "Execute the Roadmap-defined Job2 safety and capital chain autonomously, including full seven-pool G composition optimization followed by bounded existing light-switch sensitivity optimization, while preserving source/PIT truth and every expressly frozen boundary.",
-  "success_criteria": [
-    "Formal G release is evaluated against the selected Balanced Engine-Aligned predicate",
-    "The ordered Job2 chain completes with evidence-backed block conclusions",
-    "Freeze, irreducible material trade-off, and cross-Job decisions remain user-owned"
-  ],
+  "mainline_job": "JOB3",
+  "approved_by_user_on": "2026-09-21",
+  "phase": "JOB3A_ANALYSIS_ONLY",
+  "objective": "Freeze the Job2 model and perform 2017-2025 Strategy vs formal 0050 Total Return attribution plus Run One -> Run Two reconciliation, explicit 2025 deep-dive, and cross-module interaction analysis. Produce evidence-backed root causes and a bounded Job3B repair proposal, but do not repair or tune in Job3A.",
   "authority_pointers": [
     "CENTRAL/SPEC.md",
-    "CENTRAL/ROADMAP.md#Job-2",
+    "CENTRAL/ROADMAP.md#Job-3---0050-Relative-Attribution--Integrated-Repair",
     "CENTRAL/CURRENT_STATUS.md",
-    "MODEL/ARCHITECTURE.md",
+    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
     "MODEL/LATEST_MODEL.md",
     "DATA/PROJECT_DATA_TRUST_POLICY.md",
-    "RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md",
-    "RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"
+    "RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md"
   ],
-  "user_decisions": {
-    "formal_g_release": {
-      "selection": "BALANCED_ENGINE_ALIGNED_CANDIDATE_B",
-      "rule": "P1 and P6 may be degraded at 40-59%; P2, P3, and P4 require at least 60%; GLOBAL requires at least 40%; P5 and P7 remain complete-year breadth conditions; mathematical warm-up is documented, while non-mathematical source gaps are never waived.",
-      "formal_admissibility": ["HISTORICAL_VERIFIED", "HISTORICAL_VERIFIED_RECONSTRUCTION"],
-      "current_state": "NOT_RELEASED; the selected predicate does not alter current P5/P7 zero coverage, 2017 gap, or formal ledger absence."
-    },
-    "historical_reconstruction": {
-      "selection": "CONTINUOUS_FORWARD_CHAIN_WITH_BULK_HISTORY_C",
-      "rule": "Once a source has a verified, continuously reproducible post-2026 forward chain, its same-source historical bulk may be used for Job2 reconstruction without requiring historical live captures or repeated-capture formality. Exclude known errors, known definition discontinuities, and known unavailable intervals; never manufacture a favourable value for an unknown gap.",
-      "authority_alignment": "This planning Contract records the user decision but does not mutate DATA trust states. The next authorized source/PIT closure task must synchronize the DATA trust authority before it records any formal verdict under this doctrine."
-    },
-    "source_fallback": {
-      "selection": "SEMANTIC_EQUIVALENT_PROXY_B",
-      "rule": "An alternate source or proxy may enter autonomous validation only with an explicit mapping to the canonical sensor, timing alignment, unit/scale treatment, and continuity evidence. It may not silently change the G formula, sensor economic meaning, or fill NA favourably."
-    },
-    "p5_p7_pool_redesign": {
-      "selection": "POOL_OBJECTIVE_PRESERVING_RED_DESIGN_20260919",
-      "rule": "P5 and P7 retain their respective fixed economic objectives and budgets of 12 and 8. Their sensor composition, exact formulas, source implementation, and intra-pool weights may be redesigned autonomously only for economic coverage, source/PIT quality, non-redundancy, interpretability, and reproducibility. Each redesign must retain an explicit old/new semantic and timing map. P1-P4/P6, PoolRisk normalization, CoverageFactor, StressBreadth, G state taxonomy, thresholds, caps, and Recovery Wave 2 are unchanged.",
-      "provenance": "JOB2-ROADMAP-CONTINUATION-P5P7-POOL-REDESIGN-THROUGH-G-20260919 dispatch; user-authorized bounded exception."
-    },
-    "full_g_composition_and_light_switch_optimization": {
-      "selection": "FULL_G_COMPOSITION_THEN_BOUNDED_LIGHT_SWITCH_20260919",
-      "rule": "Stage 1 may tune relative P1-P7 pool budgets and eligible in-pool sensor weights against frozen 2017-2025 Job1 non-stacked performance. Every pool retains a strictly positive functional budget; sensor definitions, source/PIT truth, state-transition logic, caps, Recovery Wave 2, Job1 rules, and 2026 remain fixed. Lock the selected robust composition internally as G_COMPOSITION_STAGE_LOCK. Stage 2 may not alter that composition, but may tune only existing Green/Yellow/Orange/Red switching thresholds, StressBreadth thresholds, velocity/acceleration thresholds, existing P1xP3 coupling window/deterioration confirmations, and existing state-persistence/hysteresis controls. Stage 2 primary evaluation is 2017-2025 YEARLY_RESET profit_sum with each year independently initialized at NT$1,000,000; MDD, utilization, idle cash, missed upside, turnover, false positives, and regime behavior are diagnostics. Recovery Wave 2, exposure-cap mapping 1.00/0.80/0.50/0.00, source/PIT, sensor definitions, and Job1 Select/Entry/Profit/Exit remain excluded.",
-      "provenance": "User decision in current ROADMAP_JOB continuation on 2026-09-19."
-    },
-    "crash_recovery": {
-      "selection": "EVIDENCE_BALANCED_NO_PRESET_PRIORITY_B",
-      "rule": "Do not preset Crash or Recovery priority. Research may form and validate a layered Recovery-strength signal and threshold for bounded re-entry, subject to frozen G caps and cross-year evidence on false positives, recovery delay, missed upside, MDD, and execution feasibility."
-    },
-    "allocation_sizing": {
-      "selection": "PARETO_CLEAR_ROBUST_WINNER_A",
-      "rule": "Autonomously eliminate alternatives dominated across relevant return, downside, utilization, robustness, and execution dimensions. Advance a clear robust winner; retain irreducible return-risk trade-offs for a user decision."
-    },
-    "research_scope": {
-      "selection": "BOUNDED_AUTONOMY_A",
-      "rule": "Within existing strong priors and functional-module boundaries, autonomous variants, layering, ablation, validation, Candidate creation, Candidate comparison, Candidate combination, Candidate retention, Candidate replacement, and clearly failing-Candidate elimination are allowed. Candidate status is traceable evidence, not a user gate or a substitute for Freeze/current authority."
-    },
-    "candidate_lifecycle": {
-      "selection": "UNIFIED_AUTONOMOUS_CANDIDATE_20260919",
-      "rule": "Use one unified Candidate concept. AI may autonomously create, modify, retain, compare, combine, replace, promote within Job2 research, and reject Candidates while preserving reproducible module-Version, dependency, PIT, and current-versus-Candidate pointers. Freeze remains user-owned."
-    },
-    "job2_recursive_optimization": {
-      "selection": "INTEGRATED_B_TO_G_AUTONOMY_20260919",
-      "rule": "After evidence-backed Block A formal G release, Blocks B-G are one integrated stacking/safety/capital/portfolio optimization space. AI may cross-compare, backtrack, retune, and recombine Job2-owned Candidates against full-stack evidence. Job1 Select/Entry/Profit/Exit identities remain frozen; Job4 owns any G-conditioned change that crosses the frozen Job1 boundary."
-    },
-    "execution_capital_autonomy": {
-      "selection": "PIT_SAFE_FEASIBLE_AUTONOMY_20260919",
-      "rule": "Within evidence-based PIT-safe legal and operational constraints, AI may optimize execution and capital Candidates for total return, utilization, downside/MDD, robustness, stability, and execution feasibility. Facts such as fees, taxes, available-at timing, executable prices, settlement/cash availability, and slippage are evidence constraints, never free optimization knobs."
-    }
-  },
+  "success_criteria": [
+    "Formal or explicitly caveated Strategy-vs-0050 Total Return yearly comparison for 2017-2025 using aligned dividend, corporate-action, calendar-year, MTM, and NT$1,000,000 YEARLY_RESET conventions",
+    "Run One -> Run Two reconciliation isolates semantic/accounting/model differences without treating Run One artifacts as current authority",
+    "Explicit 2025 deep-dive identifies which layers explain the observed degradation without year-specific fitting",
+    "Cross-module attribution covers Select, Entry, Profit, Exit, G, Crash, Recovery, Allocation, Sizing, capital utilization, liquidity eligibility, Portfolio/Execution, Data/PIT, regime, and interactions",
+    "Root-cause matrix distinguishes evidence-backed causes from hypotheses and quantifies annual impact where practical",
+    "Job3B repair candidates are proposed only from explicit interaction hypotheses; no repair is executed in Job3A"
+  ],
   "execution_scope": {
     "ordered_blocks": [
-      "A_MARKET_SAFETY_G_FORMAL_RELEASE",
-      "B_CAUSAL_STACKING_CROSS_LANE_CONFIRMATION",
-      "C_CRASH",
-      "D_RECOVERY",
-      "E_ALLOCATION_M",
-      "F_SIZING",
-      "G_PORTFOLIO_DAILY_NAV_AND_2017_2025_EVALUATION"
+      "A1_RUN_ONE_TO_RUN_TWO_RECONCILIATION",
+      "A2_0050_TOTAL_RETURN_BENCHMARK_PARITY_AND_YEARLY_RELATIVE_BASELINE",
+      "A3_2017_2025_MODULE_ATTRIBUTION",
+      "A4_2025_DEEP_DIVE",
+      "A5_CROSS_MODULE_INTERACTION_MATRIX",
+      "A6_ROOT_CAUSE_SYNTHESIS_AND_JOB3B_PROPOSAL"
     ],
-    "autonomy_rule": "Internal traceable tasks are not human gates. Block B-G work may begin after Block A has evidence-backed formal G release under the selected predicate; the chain remains sequential and subject to its declared prerequisites.",
-    "next_internal_execution_task": "JOB2-B-CAUSAL-STACKING-CROSS-LANE-CONFIRMATION-20260919",
-    "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-    "outer_transaction": "ROADMAP_JOB dispatches retain one outer RUNNING lock across internal work units; internal checkpoint status never creates a gpt-dispatch terminal transaction.",
-    "internal_path_rule": "A BLOCKED_PATH must enumerate remaining authorized alternatives and continue whenever one is actionable. Internal COMPLETE is a checkpoint, not a user-facing stop.",
-    "outer_blocked_evidence_required": [
-      "Blocked prerequisite",
-      "Attempted in-envelope paths",
-      "Unattempted paths and disposition",
-      "Exact evidence needed to unblock",
-      "No other productive in-envelope path"
-    ]
+    "outer_transaction": "ROADMAP_JOB",
+    "autonomy_rule": "Complete all Job3A analysis blocks without intermediate user stops unless a reserved decision or genuine all-paths-exhausted blocker is reached.",
+    "terminal_gate": "JOB3A_COMPLETE__AWAITING_JOB3B_USER_DECISION"
   },
   "frozen_boundaries": [
-    "Job1 research freeze and functional Module Version cutover",
-    "2026 strategy outcomes sealed",
-    "Sensor economic definitions, source/PIT truth, G exposure-cap mapping, Recovery Wave 2, Job1 Select/Entry/Profit/Exit, and 2026 outcomes remain frozen. Stage 1 may tune all seven strictly-positive pool budgets and eligible in-pool sensor weights; Stage 2 may tune only the expressly authorized existing light-switch thresholds and persistence controls with the Stage-1 composition locked.",
-    "G remains outer exposure permission and never ranks alpha candidates",
-    "Job4 exclusively owns G-conditioned alpha interaction optimization",
-    "No leverage, short directional exposure, or derivatives directional exposure"
+    "Job2 lifecycle Freeze remains canonical and must not be altered",
+    "COMPOSITION_027 remains frozen",
+    "LIGHT_SWITCH_015 remains frozen",
+    "EQUAL_SCORE_BASELINE remains frozen",
+    "UNCAPPED_EQUAL_M_BASELINE remains frozen",
+    "OBSERVABLE_10D remains frozen",
+    "FIRST_TRADABLE_OPEN_FORCED_EXIT remains frozen",
+    "Job1 Select / Entry / Profit / Exit remain frozen",
+    "No parameter tuning, Candidate promotion, repair, or module-version change in Job3A",
+    "No year-specific exception or post-hoc 2025 fitting",
+    "2026 strategy outcomes remain sealed",
+    "No hidden G redefinition"
   ],
+  "benchmark_contract": {
+    "benchmark": "0050 Total Return",
+    "rules": [
+      "Align dividend treatment",
+      "Align corporate-action treatment",
+      "Align calendar-year boundaries",
+      "Align year-end mark-to-market convention",
+      "Use NT$1,000,000 yearly initial capital for YEARLY_RESET comparisons",
+      "If source/convention is insufficient, mark comparison diagnostic rather than formal"
+    ]
+  },
+  "required_analysis": [
+    "Before/after where a semantic bridge exists",
+    "Ablation/contribution where practical",
+    "Annual impact for 2017-2025",
+    "PIT/source sanity",
+    "Capital utilization and idle cash attribution",
+    "Liquidity-filter opportunity cost versus execution robustness",
+    "Run One -> Run Two accounting/execution semantic bridge",
+    "2025-specific decomposition used only as diagnosis, never as a tuning target",
+    "Interaction analysis rather than isolated single-module blame"
+  ],
+  "delegation": {
+    "authorized": true,
+    "max_analysis_agents": 3,
+    "coordinator_required": true,
+    "rule": "Agents are read-only analytical workstreams under one Job3A ROADMAP_JOB; coordinator is the sole integrator/writer. No parallel core-model jobs and no overlapping repo mutation.",
+    "suggested_workstreams": [
+      "Agent A: formal 0050 yearly-relative baseline and annual attribution",
+      "Agent B: Run One -> Run Two reconciliation with explicit 2025 bridge",
+      "Agent C: cross-module interaction / utilization / execution attribution",
+      "Coordinator: reconcile overlaps, contradictions, root-cause matrix, and Job3B proposal"
+    ]
+  },
   "allowed_autonomous_decisions": [
-    "In-envelope evidence validation, reconciliation, repairable tooling fixes, and authorized source/proxy validation",
-    "Source/PIT authority synchronization implementing the explicit historical-reconstruction decision before formal state recording",
-    "Full P1-P7 composition candidate research: strictly-positive relative pool budgets plus eligible in-pool sensor weighting, with fixed sensor/source/PIT semantics and fixed light-switch logic",
-    "Stage-2 existing G light-switch sensitivity optimization after G_COMPOSITION_STAGE_LOCK, limited to the authorized threshold, coupling, and persistence controls",
-    "Sequential Job2 block execution after declared prerequisites pass",
-    "Autonomous Candidate creation, comparison, combination, retention, replacement, and rejection inside Job2 functional-module and frozen-boundary limits",
-    "Bounded hypothesis research, ablation, and dominated-Candidate elimination",
-    "Integrated Job2 Blocks B-G recursive optimization after formal G release, including evidence-based execution/capital Candidate comparison",
-    "Architecture-preserving refactors and ordinary review fixes"
+    "Read and reconcile exact evidence pointers needed for Job3A",
+    "Build diagnostic bridges, attribution tables, ablations, and interaction matrices",
+    "Repair analysis tooling only when model semantics and frozen outputs do not change",
+    "Classify evidence-backed cause vs plausible hypothesis vs unsupported explanation",
+    "Recommend up to 3 meaningful Job3B repair candidates if genuine alternatives exist"
   ],
   "reserved_user_decisions": [
-    "Freeze",
-    "Irreducible return-risk trade-off without a clear robust winner",
-    "Functional-module topology, ownership, frozen-boundary, or G-definition change outside the explicit P5/P7 pool-composition redesign",
-    "Cross-Job transition and any 2026 outcome opening"
-  ],
-  "hard_interrupt_criteria": [
-    "Decision outside this Contract or an explicit reserved-user decision",
-    "Unavailable external dependency after authorized alternatives are exhausted",
-    "Unavoidable session ending or recoverable execution blocker",
-    "Exact-SHA remote CI pending or failed at terminal finalization"
-  ],
-  "soft_checkpoints": [
-    "Code review where applicable",
-    "Block-boundary drift check: objective, evidence, frozen authority, PIT/source/holdout, cumulative scope, and structural architecture risk",
-    "Candidate-formation reminder before material research evidence is discarded or a phase closes"
+    "Authorize or decline Job3B repair",
+    "Reopen or revise any Job2 frozen conclusion",
+    "Any year-specific exception",
+    "Any use of 2026 strategy outcomes",
+    "Any new model topology or G-definition change"
   ],
   "closure_criteria": [
-    "Record each Job2 block conclusion and its evidence",
-    "Synchronize current status at durable terminal checkpoints",
-    "Present only the reserved decision or Roadmap transition still required"
+    "Durable Job3A attribution/reconciliation package exists on main",
+    "2017-2025 Strategy-vs-0050 yearly table is present with formal/diagnostic status",
+    "2025 deep-dive is explicitly reconciled to full-period evidence",
+    "Cross-module interaction matrix and root-cause synthesis are complete",
+    "No Job3B repair has been executed",
+    "Stop at JOB3A_COMPLETE__AWAITING_JOB3B_USER_DECISION"
   ],
-  "provenance": [
-    "CENTRAL/ROADMAP.md",
-    "CENTRAL/CURRENT_STATUS.md",
-    "RESULTS/JOB2_DECISION_ENVELOPE_PREFLIGHT_20260919.md",
-    "RESULTS/JOB2A2_TWG_FORMAL_G_RELEASE_GATE_DECISION_PACKAGE_20260919.md",
-    "RESULTS/JOB2A3_TWG_TRUST_POLICY_RELAXATION_RECONCILIATION_20260919.md"
-  ]
+  "provenance": "User explicitly authorized Job3A on 2026-09-21 after Job2 lifecycle Freeze; Job3B remains unapproved."
 }
