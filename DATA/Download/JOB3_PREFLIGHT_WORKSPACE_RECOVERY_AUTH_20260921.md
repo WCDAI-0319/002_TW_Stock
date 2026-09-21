@@ -23,7 +23,7 @@ This is NOT Job3 model execution, NOT a new Roadmap Job, and NOT permission to r
    - no force/reset that discards local tracked work;
    - exact FF-only to `origin/main`.
 8. Verify local `HEAD` equals the current Job3 dispatch base:
-   `3bb79913c733b1b67c593570bdbd1799a24169ad`.
+   `b190069dbd48ea6de020bcd901b786b1586bd1da`.
 9. Re-run normal `do job` preflight for the SAME READY task:
    `JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921`.
 10. Once RUNNING lock is acquired, execute Job3 under `CENTRAL/ACTIVE_JOB_CONTRACT.json`, including the already-authorized conditional transition from Job3A attribution into bounded Job3B integrated repair when its contract conditions are met.
