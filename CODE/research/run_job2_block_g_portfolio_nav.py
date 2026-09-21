@@ -34,6 +34,13 @@ def execution_cap_with_buffer(formal_g_cap: float, buffer_multiplier: float) -> 
     return formal_g_cap * buffer_multiplier
 
 
+def forced_exit_at_first_tradable_open(lots: pd.DataFrame) -> tuple[pd.DataFrame, float]:
+    """Liquidate only G=0 locked lots once a source-backed opening row returns."""
+    forced = lots.loc[lots.locked_due_g0 & lots.tradable].copy()
+    proceeds = float((forced.shares * forced.open_price).sum())
+    return lots.drop(index=forced.index).copy(), proceeds
+
+
 def reduce_lots_to_cap(lots: pd.DataFrame, *, cap_value: float) -> tuple[pd.DataFrame, float]:
     """Pro-rata opening reduction; it never expands a lot or leaves excess gross."""
     if cap_value < 0:
@@ -140,7 +147,7 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
     market = market.dropna(subset=["open", "high", "low", "close"])
     entries = {date: block.copy() for date, block in trades.groupby("entry_date", sort=False)}
     market_days = {date: block.set_index("code") for date, block in market.groupby("date", sort=True)}
-    active = pd.DataFrame(columns=["lot_id", "code", "shares", "exit_date", "exit_price", "entry_date", "entry_price", "last_mark_price", "tradable"])
+    active = pd.DataFrame(columns=["lot_id", "code", "shares", "exit_date", "exit_price", "entry_date", "entry_price", "last_mark_price", "tradable", "locked_due_g0"])
     cash = INITIAL_CAPITAL
     nav_rows: list[dict[str, object]] = []
     lot_events: list[dict[str, object]] = []
@@ -191,9 +198,19 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
         nav_open_pre = cash + gross_before
         cap = execution_cap_with_buffer(execution_caps.get(date, 0.0), buffer_multiplier)
         cap_value = cap * nav_open_pre
+        if not active.empty and active.locked_due_g0.astype(bool).any():
+            forced, forced_proceeds = forced_exit_at_first_tradable_open(active)
+            forced_rows = active.loc[active.locked_due_g0.astype(bool) & active.tradable.astype(bool)]
+            if not forced_rows.empty:
+                cash += forced_proceeds
+                lot_events.extend({"date": date, "event_type": "FIRST_TRADABLE_OPEN_FORCED_EXIT", "lot_id": int(row.lot_id), "code": row.code, "shares": float(row.shares), "price": float(row.open_price), "notional": float(row.shares * row.open_price)} for row in forced_rows.itertuples(index=False))
+                active = forced
         active, reduction_value, cap_shortfall = reduce_tradable_lots_to_cap(active, cap_value=cap_value)
         cash += reduction_value
         untradable_gross = 0.0 if active.empty else float((active.loc[~active.tradable, "shares"] * active.loc[~active.tradable, "open_price"]).sum())
+        if cap == 0 and not active.empty:
+            active.loc[~active.tradable, "locked_due_g0"] = True
+            cap_shortfall = 0.0
         if reduction_value > 1e-8 or cap_shortfall > 1e-8:
             reductions.append({"date": date, "g_cap": cap, "reduction_notional": reduction_value, "reduced_lot_count": int(active.tradable.sum()), "untradable_gross": untradable_gross, "cap_shortfall": cap_shortfall})
         gross_after_reduction = 0.0 if active.empty else float((active.shares * active.open_price).sum())
@@ -214,6 +231,7 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
                 next_lot_id += len(created)
                 created["last_mark_price"] = created.entry_price
                 created["tradable"] = True
+                created["locked_due_g0"] = False
                 active = pd.concat([active.drop(columns=["open_price"], errors="ignore"), created], ignore_index=True)
                 cash -= entry_notional
                 funded_count = len(created)
