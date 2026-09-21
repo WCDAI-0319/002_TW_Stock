@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: REMOTE_GOVERNANCE_CI_PENDING: governance.yml run 35627476883 for exact main SHA fa70426be18b881fe7624930d15c5caf6151756f; all local Job3 revision evidence and checks are committed and pushed.
 task_id: JOB3-REVISION-BENCHMARK-FIRST-INTEGRATED-REPAIR-20260921
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 0c73e7d87e0d698be76526177d6d6f9af5388416
@@ -14,6 +16,5 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
 running_main_base: 58c4856616d8913bdf7c0919c7f2983b377a87ff
 running_input_blob: 0c73e7d87e0d698be76526177d6d6f9af5388416
