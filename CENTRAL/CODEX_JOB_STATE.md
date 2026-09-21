@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: FIRST_TRADABLE_OPEN_FORCED_EXIT authorized for Block G. On Continue, read DATA/Download/JOB2_BLOCK_G_FIRST_TRADABLE_OPEN_FORCED_EXIT_AUTH_20260921.md. Treat unavailable-to-trade holdings as involuntary locked exposure, mark with last observable value, prohibit new buys while required G=0, and force-exit at first source-backed tradable open. Compare no-filter and existing PIT-safe liquidity filters under this execution semantic. If a valid Portfolio/Execution Candidate emerges, continue final true YEARLY_RESET profit_sum -> LIGHT_SWITCH_015 revalidation -> bounded Job2 refinement -> final package in the SAME ROADMAP_JOB.
+executor_status: ACTIVE
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
