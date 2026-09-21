@@ -105,3 +105,9 @@ Continue through all Job3A blocks. Intermediate agent completion, partial attrib
 1. JOB3A_COMPLETE__AWAITING_JOB3B_USER_DECISION, or
 2. a genuine all-paths-exhausted blocker with exact missing evidence and remaining-path disposition.
 Do not start Job3B automatically.
+
+preflight_recovery_authority:
+- DATA/Download/JOB3A_PREFLIGHT_WORKSPACE_RECOVERY_AUTH_20260921.md
+
+preflight_recovery_rule:
+If normal do job preflight stops before RUNNING solely because of the local Job2 leftover/untracked-artifact and stale-local-main condition covered by the authority above, apply that reversible recovery exactly, then re-run do job for this same READY task. Do not convert recovery into Job3A execution before the RUNNING lock.
