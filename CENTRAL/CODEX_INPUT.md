@@ -162,7 +162,7 @@ required_outputs:
 - concise CENTRAL/CURRENT_STATUS.md terminal sync
 
 preflight_recovery_authority:
-- DATA/Download/JOB3A_PREFLIGHT_WORKSPACE_RECOVERY_AUTH_20260921.md
+- DATA/Download/JOB3_PREFLIGHT_WORKSPACE_RECOVERY_AUTH_20260921.md
 
 preflight_recovery_rule:
 Before RUNNING lock, if normal do job preflight stops solely because of the covered stale-local-main plus completed-Job2 untracked-artifact condition, apply the reversible recovery authority exactly:
