@@ -7,7 +7,7 @@ uses_2026_outcomes: false
 
 The user explicitly authorizes the minimum reversible local workspace recovery needed to make the existing Job3A READY transaction eligible for normal `do job` preflight.
 
-This is NOT Job3A execution, NOT a new Roadmap Job, and NOT permission to mutate frozen Job2 conclusions.
+This is NOT Job3 execution, NOT a new Roadmap Job, and NOT permission to mutate frozen Job2 conclusions.
 
 ## Allowed recovery sequence
 
@@ -27,7 +27,7 @@ This is NOT Job3A execution, NOT a new Roadmap Job, and NOT permission to mutate
    - no force/reset that discards local tracked work;
    - use only an exact fast-forward to `origin/main`.
 8. Verify local `HEAD` equals the Job3A dispatch base:
-   `4b4c242184973f685699e30d34285346cb5235ad`.
+   `3bb79913c733b1b67c593570bdbd1799a24169ad`.
 9. Re-run the normal `do job` preflight for the SAME READY task.
 10. Once RUNNING lock is acquired, execute Job3A under its existing contract. Do not restore the quarantined Job2 leftovers into the active worktree unless an exact Job3A evidence need requires one and it can be read without changing Job2 authority.
 
