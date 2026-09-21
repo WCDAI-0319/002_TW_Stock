@@ -1,5 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
+executor_status: INTERRUPTED
+executor_note: Authorized Block G liquidity-filter path exhausted: no-filter plus 5/10/20-session decision-time continuous positive-volume eligibility candidates were built; strict OBSERVABLE_20D still has 11 material G=0 untradable-lot cap shortfalls (max NT$3,405.88). Further work needs new liquidity/execution semantics authority. Evidence: main 8d050406cbb? RESULTS/JOB2_BLOCK_G_LIQUIDITY_ELIGIBILITY_GATE_20260921.md.
 task_id: JOB2-ROADMAP-CONTINUATION-TRUST-DOCTRINE-RECONCILE-THROUGH-G-20260919
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: cebf94045fa3d490069f02acaf89e757e91448bc
