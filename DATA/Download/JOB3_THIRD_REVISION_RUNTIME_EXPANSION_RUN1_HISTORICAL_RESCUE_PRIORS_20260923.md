@@ -203,3 +203,65 @@ Only candidates with meaningful 2019 recovery should advance to full
 - Do not stop after a rejected branch; continue autonomously through the
   remaining evidence-backed registry until the existing Job3 terminal condition
   or a genuine all-paths-exhausted blocker.
+
+
+## Continuous execution mandate
+
+The user has explicitly instructed that this RUNNING Job3 must not pause for
+manual "Continue" messages at internal checkpoints.
+
+From the current checkpoint onward:
+
+- continue executing all currently authorized and technically possible work in
+  this same RUNNING Job3 lock;
+- do not return control merely because one substep, one hypothesis, one
+  implementation milestone, one screen, one replay, or one report has
+  completed;
+- do not stop after saying "next step";
+- do not require the user to re-authorize already-authorized work;
+- use Run One historical rescue evidence proactively to generate and prioritize
+  the next valid research path;
+- if a candidate is rejected, persist the rejection and immediately continue to
+  the next evidence-backed candidate;
+- if a candidate passes a problem-year screen, immediately continue through the
+  required stateful NAV, side-effect, and robustness gates as already
+  authorized;
+- continue until the existing Job3 terminal condition is reached.
+
+A pause is allowed only for a genuine blocker that cannot be resolved from the
+repo, current authorities, available data, or existing implementation paths.
+Internal uncertainty, candidate rejection, implementation work, test failures
+with a diagnosable cause, or the end of a single Codex turn are not user-owned
+decision gates.
+
+Current execution checkpoint:
+- H02 I×tier rejected;
+- H04 cross-lane add rejected;
+- H03 I-confirmed repeat is the sole surviving repeat candidate;
+- ignition ledger complete with second/third+ ordinal;
+- per-code ceiling guard implemented and tested;
+- ADD_25 second-only generated 826 add orders;
+- independent add-lot accounting is the immediate unfinished implementation.
+
+Required immediate continuation:
+1. finish independent add-lot accounting;
+2. integrate add lots into the stateful NAV engine;
+3. verify NO_ADD exact baseline;
+4. run ADD_25, ADD_50, ADD_100, DIMINISHING, and second-vs-third+ attribution
+   where technically valid;
+5. evaluate 2019 problem-year recovery first;
+6. advance only meaningful survivors to full 2017-2025 side-effect and
+   robustness validation;
+7. continue into Run One-inspired strength-aware lifecycle:
+   - strong / I-confirmed repeat -> add and/or conditional hold extension;
+   - repeated weak / no-follow-through -> tighter proof / faster failure exit;
+   - stale weak holding -> fresh strong/I-confirmed capital replacement;
+   - relaxed discovery x conditional tight failure exit;
+8. continue autonomous evidence mining / hypothesis generation from Run One and
+   current Job3 diagnostics;
+9. produce the causal matrix, integrated repair comparison, adversarial review,
+   and final Job3 decision package;
+10. stop only at Job3 terminal or a genuine external/all-paths-exhausted
+    blocker.
+
+Do not read 2026. Do not create a new Job. Do not restart completed work.
