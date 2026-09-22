@@ -3,7 +3,7 @@ task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 7b47f2aac824a86e7570fd2bf158ead7636ce310
+dispatch_base_commit: 40861f3b09390da222fec3f3d22105e9d4acfba2
 dispatch_parent_commit: 5f9262ce76849902d42e4fbb0a722311c689e47d
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
@@ -15,7 +15,7 @@ use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.
 additional_skills: global:diagnosing-bugs,global:tdd,global:implement,global:code-review
 
 objective:
-Execute the user-authorized Job3 third revision. The second revision identified large 2019/2024/2025 benchmark deficits and a supported upstream-alpha x participation residual, but could not assign causality because Select, Entry/Profit/Exit, and Allocation/Sizing executable counterfactuals were missing. Build those counterfactuals first. Only after causal identification may you tune implicated modules. 0050 Total Return outperformance is a minimum floor, not the endpoint. Do not inspect 2026.
+Execute the user-authorized Job3 third revision. The second revision identified large 2019/2024/2025 benchmark deficits and a supported upstream-alpha x participation residual, but could not assign causality because Select, Entry/Profit/Exit, Allocation/Sizing, and G counterfactuals were insufficient. Build those counterfactuals first. G itself is an eligible Job3 target: global G composition, state thresholds/light-switch behavior, and exposure-cap mapping may be tuned. Only downstream specialization by G state is reserved for Job4. Only after causal identification may you tune implicated modules. 0050 Total Return outperformance is a minimum floor, not the endpoint. Do not inspect 2026.
 
 incremental_read:
 1. README.md
@@ -34,8 +34,8 @@ delegation:
 Use up to 3 read-only analytical agents plus 1 coordinator when efficient.
 - Agent A: Select frontier / near-miss / funded-vs-unfunded counterfactual.
 - Agent B: Entry + Profit/Exit executable counterfactuals and separately labeled oracle bounds.
-- Agent C: Allocation/Sizing/capital-displacement counterfactual.
-- Coordinator: define common accounting, ensure one-factor comparability, be sole repo/code/model writer, synthesize causal matrix, select and implement repair targets.
+- Agent C: Allocation/Sizing/capital-displacement plus global-G counterfactual and exposure/protection diagnostics.
+- Coordinator: define common accounting, ensure one-factor comparability, be sole repo/code/model writer, synthesize causal matrix including G, select and implement repair targets.
 No overlapping mutations or parallel Roadmap Jobs.
 
 T0 BASELINE:
@@ -79,8 +79,24 @@ Goal: determine whether alpha exists but capital is systematically displaced or 
 - Report 2019/2024/2025 and control-year changes in wealth, 0050 excess, MDD, utilization, idle cash, concentration and turnover.
 - Produce causal verdict: CONFIRMED_TARGET / FALSIFIED / UNIDENTIFIED_WITH_EXACT_MISSING_EVIDENCE.
 
-T4 CAUSAL MATRIX:
-- Normalize all T1-T3 effects to the same yearly-reset accounting.
+T4 GLOBAL G COUNTERFACTUAL:
+Goal: determine whether the globally defined G itself is materially too conservative, too aggressive, mistimed, or poorly mapped to exposure.
+- Hold Select, Entry, Profit/Exit, liquidity, Allocation/Sizing and execution semantics fixed.
+- Treat G as its own one-factor family.
+- Test bounded, hypothesis-driven alternatives for:
+  a) G composition / sensor aggregation where current PIT-safe source coverage permits;
+  b) global state thresholds / light-switch semantics;
+  c) exposure-cap mapping for the G states.
+- Every G candidate must use the same logic unchanged across 2017-2025.
+- Report annual state occupancy, transition dates/counts, published cap path, utilization versus cap, false de-risking opportunity cost, protection benefit, cap-transition turnover, MDD, formal 0050 excess and wealth.
+- Use 2020/2021/2022 as controls so improving 2019/2024/2025 does not simply destroy downside protection.
+- Test nearby parameter/state-map neighborhoods; reject exact-point optima.
+- A better global G may be promoted in Job3.
+- Do NOT create different Select/Entry/Profit/Exit/Allocation/Sizing rules for different G states; that specialization belongs to Job4.
+- Produce G verdict: CONFIRMED_TARGET / FALSIFIED / UNIDENTIFIED_WITH_EXACT_MISSING_EVIDENCE.
+
+T5 CAUSAL MATRIX:
+- Normalize all T1-T4 effects to the same yearly-reset accounting.
 - Build direct and interaction identification for:
   Select x Allocation,
   Entry x Exit,
@@ -89,35 +105,35 @@ T4 CAUSAL MATRIX:
   G x capital deployment.
 - Avoid double counting.
 - Rank mechanisms by directly recoverable benchmark-relative opportunity, confidence, robustness and implementation complexity.
-- Explicitly separate a Job3-owned causal mechanism from a systematic G-conditioned-alpha dependency that belongs to Job4.
+- Explicitly separate: (1) a globally better G, which is Job3-owned and tunable here; from (2) downstream rules specialized by G state, which belong to Job4.
 
 NO-TUNING GATE:
-Do not form repair candidates until T1-T4 produce durable causal verdicts. This is an internal gate, not a user stop.
+Do not form repair candidates until T1-T5 produce durable causal verdicts. This is an internal gate, not a user stop.
 
-T5 REPAIR TARGET SELECTION:
+T6 REPAIR TARGET SELECTION:
 - Reopen only modules with a material CONFIRMED_TARGET or strongly identified year-agnostic mechanism.
 - If Select is implicated, tune only PIT-safe Select rules/parameters from the decision-time candidate frontier.
 - If Entry or Profit/Exit is implicated, tune only executable observable rules.
 - If Allocation/Sizing is implicated, tune only decision-time portfolio rules while preserving G caps.
 - Do not reopen unrelated modules.
-- If the only robust mechanism is systematic G-conditioned Alpha behavior, record it as Job4-owned and do not implement it here.
+- If G itself is implicated, global G composition/state thresholds/light-switch/exposure-cap mapping may be tuned here. If the mechanism instead requires different downstream Alpha/portfolio rules by G state, record that specialization as Job4-owned and do not implement that branch here.
 
-T6 REPAIR PATHS:
+T7 REPAIR PATHS:
 - Form 2-3 genuinely distinct paths only when supported by causal evidence.
 - Nearby thresholds/parameters are sensitivity points, not distinct paths.
 - Every path must state root cause, exact observable logic, modules changed, PIT risk, overfit risk, expected annual effects and falsification test.
 - No year/date-specific rule.
 
-T7 BOUNDED IMPLEMENTATION/TUNING:
+T8 BOUNDED IMPLEMENTATION/TUNING:
 - Coordinator is sole writer.
 - Bounded hypothesis-driven search only.
 - Apply unchanged across 2017-2025.
 - Create successor Candidate/Module Version lineage; never rewrite Job2/previous Job3 freezes.
 - No 2026.
-- No G taxonomy/cap-map change.
-- No systematic GREEN/YELLOW/ORANGE/RED-conditioned Alpha rules.
+- Global G composition/state thresholds/light-switch/exposure-cap mapping MAY change when supported by T4/T5 causal evidence and cross-year validation.
+- No downstream GREEN/YELLOW/ORANGE/RED-specific Select/Entry/Profit/Exit/Allocation/Sizing branches; those remain Job4.
 
-T8 FULL-STACK VALIDATION:
+T9 FULL-STACK VALIDATION:
 For each finalist:
 - 2017-2025 YEARLY_RESET strategy return/year-end value
 - formal 0050 Total Return and annual excess
@@ -141,13 +157,13 @@ SELECTION_STANDARD:
 - Preserve useful downside-protection behavior such as 2022 unless a materially superior trade-off justifies otherwise.
 - Simpler wins when materially equivalent.
 
-T9 ADVERSARIAL REVIEW:
+T10 ADVERSARIAL REVIEW:
 - Test focal-year concentration, regime concentration, exact-point fragility, leakage, hidden future information, and mechanism mismatch.
 - Reject oracle-derived live rules.
 - Preserve meaningful rejected candidates and reasons.
 - Stop for user only on irreducible material trade-off.
 
-T10 FINAL:
+T11 FINAL:
 - If one robust candidate materially improves prior integrated baseline, promote a revised integrated successor with exact lineage.
 - If none survives, retain prior baseline and identify the remaining unresolved mechanism / Job4-owned hypothesis.
 - Do not start Job4.
@@ -157,6 +173,7 @@ required_outputs:
 - RESULTS/JOB3_THIRD_REVISION_SELECT_COUNTERFACTUAL_20260922.md
 - RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md
 - RESULTS/JOB3_THIRD_REVISION_ALLOCATION_SIZING_COUNTERFACTUAL_20260922.md
+- RESULTS/JOB3_THIRD_REVISION_G_COUNTERFACTUAL_20260922.md
 - RESULTS/JOB3_THIRD_REVISION_CAUSAL_IDENTIFICATION_MATRIX_20260922.md
 - RESULTS/JOB3_THIRD_REVISION_REPAIR_TARGETS_20260922.md
 - RESULTS/JOB3_THIRD_REVISION_CANDIDATE_COMPARISON_20260922.md
@@ -167,7 +184,7 @@ required_outputs:
 
 terminal_behavior:
 One outer RUNNING lock spans counterfactual identification and any authorized repair.
-Do not stop at T1/T2/T3/T4 completion, agent completion, a rejected path, or internal checkpoint.
+Do not stop at T1/T2/T3/T4/T5 completion, agent completion, a rejected path, or internal checkpoint.
 Stop only at:
 1. JOB3_THIRD_REVISION_COMPLETE__REVISED_INTEGRATED_BASELINE__AWAITING_JOB4_USER_DECISION;
 2. JOB3_THIRD_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION;
