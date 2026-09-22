@@ -67,7 +67,7 @@ try {
     $inputPath = Join-Path $work "CENTRAL/CODEX_INPUT.md"
     $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
     $updatedInput = @((Get-Content $inputPath) -replace '^status:\s*READY$', "status: $Status")
-    $updatedState = @((Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' }) -replace '^status:\s*RUNNING$', "status: $Status")
+    $updatedState = @((Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^executor_checkpoint:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' }) -replace '^status:\s*RUNNING$', "status: $Status")
     [System.IO.File]::WriteAllLines($inputPath, [string[]]$updatedInput, (New-Object System.Text.UTF8Encoding($false)))
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updatedState, (New-Object System.Text.UTF8Encoding($false)))
     $ingressMatch = @($input | Select-String '^ingress:\s*(.+)$')

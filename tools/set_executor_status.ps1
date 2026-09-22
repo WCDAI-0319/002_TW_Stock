@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory = $true)][string]$TaskId,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$Reason,
+    [string]$CheckpointSha,
     [string]$RepoPath
 )
 
@@ -21,19 +22,26 @@ $currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Val
 if ($Action -in @("PENDING","INTERRUPT") -and $currentValue -ne "ACTIVE") { throw "executor is not ACTIVE" }
 if ($Action -eq "CONTINUE" -and $currentValue -notin @("PENDING","INTERRUPTED")) { throw "executor is not resumable" }
 if ($Action -in @("PENDING", "INTERRUPT") -and [string]::IsNullOrWhiteSpace($Reason)) { throw "$Action requires an exact yield reason" }
+if ($Action -eq "INTERRUPT") {
+    git fetch origin main
+    $remoteMain = (git rev-parse origin/main).Trim()
+    if ([string]::IsNullOrWhiteSpace($CheckpointSha)) { $CheckpointSha = $remoteMain }
+    if ($CheckpointSha -ne $remoteMain) { throw "INTERRUPT checkpoint must equal latest origin/main SHA" }
+}
 $next = if ($Action -eq "PENDING") { "PENDING" } elseif ($Action -eq "INTERRUPT") { "INTERRUPTED" } else { "ACTIVE" }
 $note = if ($Action -eq "CONTINUE") { "" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"
-    $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' })
+    $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^executor_checkpoint:\s*' })
     $updated = @()
     foreach ($line in $lines) {
         $updated += $line
         if ($line -match '^status:\s*RUNNING$') {
             $updated += "executor_status: $next"
             if ($note) { $updated += "executor_note: $note" }
+            if ($Action -eq "INTERRUPT") { $updated += "executor_checkpoint: $CheckpointSha" }
         }
     }
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))

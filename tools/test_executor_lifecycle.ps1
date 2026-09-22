@@ -49,6 +49,7 @@ try {
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
     Require ($state -match 'status: RUNNING') 'Activity transition changed dispatch lifecycle.'
     Require ($state -match 'executor_status: INTERRUPTED') 'INTERRUPT transition failed.'
+    Require ($state -match "executor_checkpoint: $mainBefore") 'INTERRUPT did not persist remote main checkpoint.'
     Require ((git -C $work rev-parse origin/main).Trim() -eq $mainBefore) 'Activity transition changed main.'
 
     git -C $work checkout main | Out-Null
@@ -60,6 +61,7 @@ try {
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
     Require ($state -match 'status: COMPLETE') 'Terminal ACK did not complete the dispatch state.'
     Require ($state -notmatch 'executor_note:') 'Terminal ACK did not clear the yield note.'
+    Require ($state -notmatch 'executor_checkpoint:') 'Terminal ACK did not clear the yield checkpoint.'
     'PASS: executor lifecycle transitions preserve the RUNNING lock/main until terminal ACK and clear yield notes.'
 } finally {
     Set-Location -LiteralPath $originalLocation
