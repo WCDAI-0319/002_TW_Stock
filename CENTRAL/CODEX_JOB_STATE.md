@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d50b8874623ce63cda00d0a3fa8f2f25ca11f068
@@ -11,4 +11,9 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
 skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
+architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+running_main_base: 40861f3b09390da222fec3f3d22105e9d4acfba2
+running_input_blob: d50b8874623ce63cda00d0a3fa8f2f25ca11f068
