@@ -1,28 +1,35 @@
 # Current Status
 
-mainline_status: `JOB3_SECOND_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`
+mainline_status: `JOB3_THIRD_REVISION_AUTHORIZED__COUNTERFACTUAL_IDENTIFICATION_READY`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB3_SECOND_REVISION_ROOT_CAUSE_FIRST__PRIOR_BASELINE_RETAINED__2026_SEALED`
-terminal_status_sync_token: `JOB3ROOTCAUSE`
+job_status: `JOB3_REOPENED__CAUSAL_COUNTERFACTUALS_BEFORE_FURTHER_TUNING__2026_SEALED`
 
 ## Operative truth
 
-- Job2 lifecycle Freeze remains immutable historical evidence.
+- Job2 lifecycle Freeze and prior Job3 terminal packages remain immutable historical evidence.
 - Formal source-backed `0050 Total Return` for 2017-2025 remains the benchmark authority.
-- The Job3 second revision completed a reproducible, no-tuning root-cause decomposition for 2019, 2024 and 2025, with 2020--2023 controls. The three material benchmark deficits are real, but their residual cannot be causally and year-agnostically assigned to a Job3-owned module.
-- Liquidity relaxation and delayed G re-entry are rejected by retained cross-year policy evidence. Execution locks, gaps and turnover remain risk/accounting diagnostics under the zero-cost research execution model, not loss attribution.
-- No new repair candidate was legally admissible; the prior integrated baseline is retained unchanged: `COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT`.
-- The retained package remains `PIT_PROXY_RESEARCH_ONLY`, not formal PIT-certified live performance. No model composition, module ownership, G taxonomy, G cap map, or 2026 strategy outcome changed.
-- Job4 is reserved for the user-owned transition and is not authorized.
+- The prior Job3 second revision established material deficits in 2019, 2024 and 2025 and a supported upstream-alpha x participation residual, but could not causally assign that residual to Select, Entry/Profit/Exit, Allocation/Sizing, or another non-G module because required executable counterfactuals were absent.
+- The active Job3 third revision fills those identification gaps before any additional tuning.
+- Required counterfactual families are:
+  1. Select frontier / near-miss / funded-vs-unfunded;
+  2. Entry + Profit/Exit executable alternatives, with oracle diagnostics clearly non-promotable;
+  3. Allocation/Sizing/capital-displacement alternatives with Alpha, G, liquidity and execution held fixed.
+- Each primary experiment changes one module/family at a time. Combined repair is permitted only after single-module causal attribution exists.
+- Counterfactual diagnostics may use ex-post outcomes only as labeled attribution bounds. Any live/promoted rule must use decision-time observable PIT-safe inputs only.
+- Do not use future winners, future return, benchmark leaders, MFE, calendar-year identity, or a 2019/2024/2025 flag as a live feature.
+- Systematic G-conditioned Alpha rules remain Job4-owned. G taxonomy/definition/exposure-cap mapping remains unchanged.
+- Beating 0050 is a minimum floor, not the endpoint. Added complexity must earn material robust benchmark-relative benefit.
+- 2026 strategy outcomes remain sealed. Job4 is not authorized.
 
 ## Current evidence / authority
 
-- `RESULTS/JOB3_SECOND_REVISION_FINAL_DECISION_PACKAGE_20260922.md` — terminal Job3 second-revision decision package.
-- `RESULTS/JOB3_SECOND_REVISION_2019_ROOT_CAUSE_20260922.md`, `RESULTS/JOB3_SECOND_REVISION_2024_ROOT_CAUSE_20260922.md`, and `RESULTS/JOB3_SECOND_REVISION_2025_ROOT_CAUSE_20260922.md` — no-tuning losing-year decompositions.
-- `RESULTS/JOB3_SECOND_REVISION_CROSS_YEAR_ROOT_CAUSE_MATRIX_20260922.md` and `RESULTS/JOB3_SECOND_REVISION_REPAIR_TARGETS_20260922.md` — control synthesis and no-target decision.
-- `DATA/derived/job3_second_revision/root_cause_20260922/` — reproducible diagnostic tables and input hashes.
-- `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — immutable Job2 baseline.
+- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active Job3 third-revision counterfactual-identification envelope.
+- `RESULTS/JOB3_SECOND_REVISION_FINAL_DECISION_PACKAGE_20260922.md` — prior terminal package.
+- `RESULTS/JOB3_SECOND_REVISION_CROSS_YEAR_ROOT_CAUSE_MATRIX_20260922.md` — supported residual and falsified prior repairs.
+- `RESULTS/JOB3_SECOND_REVISION_REPAIR_TARGETS_20260922.md` — exact identification gaps motivating this revision.
+- `RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md` — formal benchmark.
+- `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — immutable baseline.
 
-## Next Gate
+## Current Gate
 
-`JOB3ROOTCAUSE`: Job3 is terminal with the prior baseline retained because no bounded, causal, year-agnostic repair path survived the root-cause decision standard. Stop at the Job3 -> Job4 user gate. 2026 remains sealed.
+Job3 third revision is user-authorized and ready for dispatch. Build causal counterfactuals first, identify the implicated module(s), then perform bounded year-agnostic repair only where evidence supports it. Stop at Job3 -> Job4 user gate, a reserved irreducible trade-off, or a genuine all-paths-exhausted blocker. 2026 remains sealed.
