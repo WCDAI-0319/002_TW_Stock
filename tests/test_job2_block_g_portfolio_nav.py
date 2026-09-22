@@ -1,11 +1,22 @@
 import unittest
 
+import numpy as np
 import pandas as pd
 
-from CODE.research.run_job2_block_g_portfolio_nav import execution_cap_with_buffer, is_next_observable_session, is_valid_frozen_exit_price, locked_exposure_at_open, reduce_lots_to_cap, reduce_tradable_lots_to_cap, resolve_exit_execution_price, forced_exit_at_first_tradable_open
+from CODE.research.run_job2_block_g_portfolio_nav import deployment_notionals, execution_cap_with_buffer, is_next_observable_session, is_valid_frozen_exit_price, locked_exposure_at_open, reduce_lots_to_cap, reduce_tradable_lots_to_cap, resolve_exit_execution_price, forced_exit_at_first_tradable_open
 
 
 class PortfolioNavTests(unittest.TestCase):
+    def test_deployment_notionals_respect_admissible_sizing_weights(self):
+        new = pd.DataFrame({"sized_allocation_fraction": [0.1, 0.3]})
+        actual = deployment_notionals(new, entry_notional=100.0)
+        self.assertTrue(np.allclose([25.0, 75.0], actual))
+
+    def test_deployment_notionals_preserve_equal_score_baseline(self):
+        new = pd.DataFrame({"sized_allocation_fraction": [1.0, 1.0, 1.0]})
+        actual = deployment_notionals(new, entry_notional=90.0)
+        self.assertTrue(np.allclose([30.0, 30.0, 30.0], actual))
+
     def test_locked_exposure_is_reported_separately_from_a_cap_shortfall(self):
         lots = pd.DataFrame(
             {"shares": [2.0, 3.0], "locked_due_g0": [True, False], "open_price": [10.0, 20.0]}

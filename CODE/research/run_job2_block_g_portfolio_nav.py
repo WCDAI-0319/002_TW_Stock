@@ -1,8 +1,9 @@
-"""Materialize the first stateful Job2 Portfolio / Execution NAV candidate.
+"""Materialize stateful Portfolio / Execution NAV research candidates.
 
-This runner applies the fixed equal-M and uncapped-Sizing candidates without
-changing any Job1 trade identity or exit.  It is a research execution model:
-fractional lots, zero costs, and inherited PIT-proxy market data are explicit.
+The frozen equal-M/uncapped input replays exactly.  Authorized research inputs
+may instead supply already-admissible decision-time allocation/sizing fractions
+without changing trade identities or exits.  Fractional lots, zero costs, and
+inherited PIT-proxy market data are explicit.
 """
 
 from __future__ import annotations
@@ -32,6 +33,24 @@ def execution_cap_with_buffer(formal_g_cap: float, buffer_multiplier: float) -> 
     if not 0 < buffer_multiplier <= 1:
         raise ValueError("buffer_multiplier must be in (0, 1]")
     return formal_g_cap * buffer_multiplier
+
+
+def deployment_notionals(new: pd.DataFrame, *, entry_notional: float) -> np.ndarray:
+    """Allocate a funded cohort by its already-admissible sizing fractions.
+
+    Equal fractions intentionally replay the frozen equal-M/uncapped baseline
+    exactly.  Counterfactual allocation and sizing inputs may change only these
+    decision-time fractions; they cannot create capital or exceed the funded
+    cohort notional.
+    """
+    if entry_notional < 0:
+        raise ValueError("entry_notional must be non-negative")
+    weights = new.sized_allocation_fraction.to_numpy(dtype=float)
+    if len(weights) == 0:
+        return weights
+    if not np.isfinite(weights).all() or (weights <= 0).any():
+        raise ValueError("sized allocation fractions must be finite and positive")
+    return entry_notional * weights / weights.sum()
 
 
 def forced_exit_at_first_tradable_open(lots: pd.DataFrame) -> tuple[pd.DataFrame, float]:
@@ -89,10 +108,18 @@ def _load_trades(path: Path) -> pd.DataFrame:
     trades["code"] = trades.code.astype(str).str.zfill(4)
     if trades[["signal_date", "entry_date", "exit_date"]].stack().max() > pd.Timestamp("2025-12-31"):
         raise ValueError("sealed 2026 trade input detected")
-    if not trades.m_score.eq(1.0).all():
-        raise ValueError("Block G requires fixed equal-M Allocation Candidate")
-    if not np.allclose(trades.sized_allocation_fraction, trades.allocation_fraction):
-        raise ValueError("Block G requires the selected uncapped Sizing Candidate")
+    required = {"m_score", "allocation_fraction", "sized_allocation_fraction"}
+    missing = required.difference(trades.columns)
+    if missing:
+        raise ValueError(f"trade input missing allocation fields: {sorted(missing)}")
+    if not np.isfinite(trades.m_score).all() or (trades.m_score <= 0).any():
+        raise ValueError("m_score must be finite and positive")
+    if not np.isfinite(trades.allocation_fraction).all() or (trades.allocation_fraction < 0).any():
+        raise ValueError("allocation_fraction must be finite and non-negative")
+    if not np.isfinite(trades.sized_allocation_fraction).all() or (trades.sized_allocation_fraction < 0).any():
+        raise ValueError("sized_allocation_fraction must be finite and non-negative")
+    if (trades.sized_allocation_fraction > trades.allocation_fraction + CAP_TOLERANCE).any():
+        raise ValueError("sized allocation cannot exceed its allocation fraction")
     return trades.sort_values(["entry_date", "code", "exit_date"]).reset_index(drop=True)
 
 
@@ -238,28 +265,41 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
             residual_capital = max(0.0, cap_value - gross_after_reduction)
             entry_notional = min(cash, residual_capital)
             if entry_notional > 1e-8:
-                entry_prices = opening.reindex(new.code).to_numpy(dtype=float)
-                if np.isnan(entry_prices).any() or not np.allclose(entry_prices, new.entry_price.to_numpy(dtype=float)):
-                    raise ValueError(f"frozen entry-price mismatch on {date.date()}")
-                per_lot = entry_notional / len(new)
-                created = new[["code", "exit_date", "exit_price", "entry_date", "entry_price"]].copy()
-                created["shares"] = per_lot / entry_prices
-                created["lot_id"] = np.arange(next_lot_id, next_lot_id + len(created), dtype=int)
-                next_lot_id += len(created)
-                created["last_mark_price"] = created.entry_price
-                created["tradable"] = True
-                created["locked_due_g0"] = False
-                created["locked_since_date"] = pd.NaT
-                active = pd.concat([active.drop(columns=["open_price"], errors="ignore"), created], ignore_index=True)
-                cash -= entry_notional
-                funded_count = len(created)
-                lot_events.extend(
-                    {
-                        "date": date, "event_type": "FROZEN_ENTRY", "lot_id": int(row.lot_id), "code": row.code,
-                        "shares": float(row.shares), "price": float(row.entry_price), "notional": float(per_lot),
-                    }
-                    for row in created.itertuples(index=False)
+                frozen_equal_uncapped = bool(
+                    new.m_score.eq(1.0).all()
+                    and np.allclose(new.sized_allocation_fraction, new.allocation_fraction)
                 )
+                deployable = new if frozen_equal_uncapped else new.loc[new.sized_allocation_fraction > 0].copy()
+                if deployable.empty:
+                    entry_notional = 0.0
+                else:
+                    entry_prices = opening.reindex(deployable.code).to_numpy(dtype=float)
+                    if np.isnan(entry_prices).any() or not np.allclose(entry_prices, deployable.entry_price.to_numpy(dtype=float)):
+                        raise ValueError(f"frozen entry-price mismatch on {date.date()}")
+                    entry_notionals = (
+                        np.full(len(deployable), entry_notional / len(deployable))
+                        if frozen_equal_uncapped
+                        else deployment_notionals(deployable, entry_notional=entry_notional)
+                    )
+                    created = deployable[["code", "exit_date", "exit_price", "entry_date", "entry_price"]].copy()
+                    created["entry_notional"] = entry_notionals
+                    created["shares"] = entry_notionals / entry_prices
+                    created["lot_id"] = np.arange(next_lot_id, next_lot_id + len(created), dtype=int)
+                    next_lot_id += len(created)
+                    created["last_mark_price"] = created.entry_price
+                    created["tradable"] = True
+                    created["locked_due_g0"] = False
+                    created["locked_since_date"] = pd.NaT
+                    active = pd.concat([active.drop(columns=["open_price"], errors="ignore"), created], ignore_index=True)
+                    cash -= entry_notional
+                    funded_count = len(created)
+                    lot_events.extend(
+                        {
+                            "date": date, "event_type": "FROZEN_ENTRY", "lot_id": int(row.lot_id), "code": row.code,
+                            "shares": float(row.shares), "price": float(row.entry_price), "notional": float(row.entry_notional),
+                        }
+                        for row in created.itertuples(index=False)
+                    )
         if active.empty:
             gross_close = 0.0
         else:
