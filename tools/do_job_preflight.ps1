@@ -85,7 +85,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
         if ($SkillRouteClass) { $routerLines += "skill_route_class: $SkillRouteClass" }
         if ($ResolvedSkillChain) { $routerLines += "resolved_skill_chain: $ResolvedSkillChain" }
         if ($ArchitectureReviewTriggers) { $routerLines += "architecture_review_triggers: $ArchitectureReviewTriggers" }
-        $updated = @("status: RUNNING") + $lines + $routerLines + @("execution_scope: $ExecutionScope", "executor_status: ACTIVE", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
+        $updated = @("status: RUNNING") + $lines + $routerLines + @("execution_scope: $ExecutionScope", "executor_status: INTERRUPTED", "executor_note: detached control-plane state; no response hook proves live execution", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
         [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
         git -C $work add $StatePath
         git -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null

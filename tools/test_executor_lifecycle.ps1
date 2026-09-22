@@ -42,8 +42,8 @@ try {
 
     & $tool -Action CONTINUE -TaskId $taskId -InputBlob $blob -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
-    Require ($state -match 'executor_status: ACTIVE') 'CONTINUE transition failed.'
-    Require ($state -notmatch 'executor_note:') 'CONTINUE did not clear the yield note.'
+    Require ($state -match 'executor_status: INTERRUPTED') 'CONTINUE must persist detached state.'
+    Require ($state -match 'detached control-plane state') 'CONTINUE did not document detached state.'
 
     & $tool -Action INTERRUPT -TaskId $taskId -InputBlob $blob -Reason 'resumable session boundary' -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')

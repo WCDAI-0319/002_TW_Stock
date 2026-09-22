@@ -19,7 +19,8 @@ if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -n
 if (($input | Select-String '^status:\s*READY$').Count -ne 1 -or ($state | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not an active RUNNING task" }
 $current = @($state | Select-String '^executor_status:\s*(ACTIVE|INTERRUPTED|PENDING)$')
 $currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Value } else { "ACTIVE" }
-if ($Action -in @("PENDING","INTERRUPT") -and $currentValue -ne "ACTIVE") { throw "executor is not ACTIVE" }
+if ($Action -eq "PENDING" -and $currentValue -ne "ACTIVE") { throw "executor is not attached for a pending user decision" }
+if ($Action -eq "INTERRUPT" -and $currentValue -notin @("ACTIVE","INTERRUPTED")) { throw "executor is not interruptible" }
 if ($Action -eq "CONTINUE" -and $currentValue -notin @("PENDING","INTERRUPTED")) { throw "executor is not resumable" }
 if ($Action -in @("PENDING", "INTERRUPT") -and [string]::IsNullOrWhiteSpace($Reason)) { throw "$Action requires an exact yield reason" }
 if ($Action -eq "INTERRUPT") {
@@ -28,8 +29,12 @@ if ($Action -eq "INTERRUPT") {
     if ([string]::IsNullOrWhiteSpace($CheckpointSha)) { $CheckpointSha = $remoteMain }
     if ($CheckpointSha -ne $remoteMain) { throw "INTERRUPT checkpoint must equal latest origin/main SHA" }
 }
-$next = if ($Action -eq "PENDING") { "PENDING" } elseif ($Action -eq "INTERRUPT") { "INTERRUPTED" } else { "ACTIVE" }
-$note = if ($Action -eq "CONTINUE") { "" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
+if ($Action -eq "CONTINUE") {
+    git fetch origin main
+    $CheckpointSha = (git rev-parse origin/main).Trim()
+}
+$next = if ($Action -eq "PENDING") { "PENDING" } else { "INTERRUPTED" }
+$note = if ($Action -eq "CONTINUE") { "detached control-plane state; no response hook proves live execution" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
@@ -41,7 +46,7 @@ try {
         if ($line -match '^status:\s*RUNNING$') {
             $updated += "executor_status: $next"
             if ($note) { $updated += "executor_note: $note" }
-            if ($Action -eq "INTERRUPT") { $updated += "executor_checkpoint: $CheckpointSha" }
+            if ($Action -in @("INTERRUPT","CONTINUE")) { $updated += "executor_checkpoint: $CheckpointSha" }
         }
     }
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
