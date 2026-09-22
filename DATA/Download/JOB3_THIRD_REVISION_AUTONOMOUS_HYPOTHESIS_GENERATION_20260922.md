@@ -67,9 +67,137 @@ Examples already visible in the repo:
 These are not exhaustive. Search the existing Job1/Job2/Job3 evidence for other
 mechanisms before proposing blind candidates.
 
+
+## Problem-year-first research order
+
+The research order is explicitly **problem-year first**, followed by cross-year
+side-effect validation.
+
+This does NOT authorize year-specific live rules. It changes the experimental
+sequence only.
+
+### Stage 0 — establish target gaps
+
+Primary repair years:
+- 2019: large benchmark deficit with positive upstream alpha; primary question is
+  participation / capital deployment / capture.
+- 2024: large benchmark deficit with weaker upstream yield plus participation
+  interaction.
+- 2025: largest benchmark deficit with clearly weak upstream candidate quality.
+
+2023 is a near-control / small deficit, not a primary optimization target.
+2020, 2021, 2022 are important positive/downside controls.
+
+### Stage 1 — target-year diagnostic screen
+
+For every new hypothesis, first ask:
+
+1. Does the mechanism directly address the diagnosed failure mode?
+2. Does it improve at least one primary problem year materially?
+3. Does it avoid clearly worsening another primary problem year for the same
+   mechanism class, unless there is a strong compensating rationale?
+4. Is the effect large enough to matter relative to the original benchmark gap?
+
+Use the problem-year data to prioritize and cheaply screen hypotheses.
+
+Do not run expensive full-period NAV on every speculative branch.
+
+Suggested target-year priority:
+
+#### 2019 first
+Prioritize:
+- capital replacement / opportunity routing;
+- repeat ignition and add-on;
+- cross-lane confirmation;
+- I x M / tier allocation;
+- winner extension;
+- ranked allocation x global G;
+- relaxed discovery x failure exit where it increases usable participation.
+
+The candidate must show measurable recovery of the 2019 benchmark gap before
+being considered a serious 2019 repair path.
+
+#### 2025 first
+Prioritize:
+- weak-pool suppression;
+- I x tier / I x M;
+- strong-pool concentration;
+- cross-lane confirmation;
+- repeat ignition quality;
+- weak-trade early failure exit;
+- capital recycling;
+- relaxed Select/Entry x tight failure Exit factorial.
+
+The candidate must improve 2025 because of better quality/capital routing, not
+merely by adding more trades.
+
+#### 2024 after / alongside 2025 quality tests
+Prioritize:
+- I/tier quality separation;
+- weak-trade release;
+- strength-aware allocation;
+- winner extension;
+- global-G timing only where it also remains credible in 2019/2022 controls.
+
+### Stage 2 — target-year interaction screen
+
+If a main effect or a mechanism-motivated pair shows promise in a problem year,
+test the smallest interpretable interaction needed to explain it.
+
+Examples:
+- I x tier;
+- repeat ignition x add size;
+- strong pool x hold extension;
+- relaxed Select x tight Exit;
+- freshness x capital replacement;
+- ranked allocation x global G.
+
+A neutral main effect may still proceed when a pre-specified interaction
+mechanism requires both components.
+
+### Stage 3 — side-effect gate
+
+Only hypotheses that produce a meaningful target-year improvement advance to
+full 2017–2025 side-effect validation.
+
+Then measure:
+- changes in 2020/2021/2022/2023;
+- whether another problem year deteriorates;
+- worst and mean MDD;
+- turnover / concentration;
+- utilization / idle cash;
+- locked / forced exits;
+- lane/tier contribution;
+- parameter-neighbour stability.
+
+Reject a candidate when target-year gain is paid for by an unacceptable loss in
+control years or downside protection.
+
+### Stage 4 — robustness / overfit gate
+
+For survivors:
+- run unchanged logic across all 2017–2025;
+- focal-year exclusion / leave-one-year-out;
+- nearby parameter neighbourhood;
+- concentration by code / lane / tier / period;
+- complexity-adjusted incremental benefit.
+
+The problem years guide discovery; they never become features.
+
+### Stage 5 — synthesis
+
+Combine survivors only after their mechanisms are supported.
+
+Prefer a repair path that:
+1. directly closes meaningful portions of 2019/2024/2025 gaps;
+2. has limited side effects elsewhere;
+3. survives focal-year exclusion;
+4. improves the integrated portfolio, not merely an independent-trade proxy.
+
+
 ## Autonomous research loop
 
-At each internal checkpoint:
+At each internal checkpoint, follow the problem-year-first order above:
 
 1. EVIDENCE MINE
    - inspect durable diagnostics already produced;
