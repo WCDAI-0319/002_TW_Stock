@@ -1,0 +1,8 @@
+interaction,available_fields,status,reason
+Alpha x G,"lane,tier,signal_date,g_state,current_cap,realized_return",DESCRIPTIVE_ONLY,signal-time state conditions the opportunity set; no orthogonal G counterfactual
+Alpha x liquidity,exact frozen-to-OBS10 identity membership and realized path,BUNDLED_POLICY_ONLY,"eligibility changes cash, overlap and opportunity set; no isolated alpha causal estimate"
+Entry x Exit,"signal/entry/exit dates, MFE, MAE, realized return, exit reason",DESCRIPTIVE_ONLY,no alternate executable entry or exit path is retained
+G x Allocation/Sizing,"current_cap,m_score,allocation_fraction,max_position_share,sized_allocation_fraction",MECHANICAL_ONLY,selected baseline has m_score=1 and equal sized allocation; no separate executable ablation
+liquidity x utilization,"four policy yearly NAV, utilization and idle cash",BUNDLED_POLICY_ONLY,policy replay is deterministic but changes downstream cash path
+Exit x regime,exit reason and signal-time state only,UNIDENTIFIED,no exit-time G state is retained
+Alpha x G x liquidity,signal-time lane/tier/state plus policy replay,UNIDENTIFIED,no factorial variation; components cannot be non-additively apportioned

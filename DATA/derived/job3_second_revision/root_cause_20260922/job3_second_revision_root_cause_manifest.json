@@ -1,0 +1,33 @@
+{
+  "status": "JOB3_SECOND_REVISION_S0_S4_NO_TUNING_DIAGNOSTIC_EVIDENCE_COMPLETE",
+  "purpose": "diagnosis only; no candidate, rule, G change, or performance promotion",
+  "focal_years": [
+    2019,
+    2024,
+    2025
+  ],
+  "control_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "uses_2026_outcomes": false,
+  "market_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "causal_boundary": "Cohort, signal-state, G/execution and policy tables are descriptive or mechanical unless an explicit frozen-policy comparison identifies a causal policy result.",
+  "input_sha256": {
+    "DATA\\derived\\job1_final\\job80r_final_research_contract_20260915\\retained_policy_trade_ledger.csv.gz": "49374de2d1e51a61d0e49e6ff09cb0f130ec1d50a621959d33b0208e38b0f6b2",
+    "DATA\\derived\\job3_attribution\\rebuilt_obs10_liquidity_20260921_v1\\observable_10d_signal_ledger.csv.gz": "504889520e927c904b2480eee768cbf87a895dcb1aed57c50d90d2cba9e5d414",
+    "DATA\\derived\\job2_block_g\\portfolio_nav_forced_exit_obs10_20260921_v1\\yearly_reset_portfolio_profit_sum.csv": "8eb785f304c7975989dcc274c5516da0111ac309f5c97770639915584d1a7f60",
+    "DATA\\derived\\job2_block_g\\portfolio_nav_forced_exit_obs10_20260921_v1\\daily_mark_to_market_nav.csv.gz": "749dbff957af137c989970801a15525e9ccf370b3326f0a2686e603f130a347f",
+    "DATA\\derived\\job2_block_e\\allocation_candidates_20260921_v3\\light_switch_015_replay\\daily_g_ledger_2017_2025.csv": "a59c744935c51e468dc5bbbbf786321d561857646495ff8397e0f627d8c0b20d",
+    "DATA\\derived\\job3_revision\\0050_total_return_20260921\\0050_total_return_yearly_reset_2017_2025.csv": "6fc14ce71c8701a7e9de63e7e16f842a89aea7d916dbb4f9fc1f10afe4c19332"
+  },
+  "market_archive_sha256": {
+    "01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+    "02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a"
+  },
+  "frozen_identity_count": 515088,
+  "obs10_identity_count": 496969,
+  "obs10_excluded_identity_count": 18119
+}
