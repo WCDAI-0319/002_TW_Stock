@@ -1,7 +1,7 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: turn_returned_to_user__local_H03_opening_exposure_fix_unpushed__remote_main_2d35ab1411245054e011ec1a38eabd53012687c5
-executor_checkpoint: 2d35ab1411245054e011ec1a38eabd53012687c5
+executor_note: Hotfix v2 committed and pushed; local H03 add-lot work remains unpushed and must be revalidated on resume.
+executor_checkpoint: 06dd7ee6c20eaa89ee0b7354494ce44c8ca60caa
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d50b8874623ce63cda00d0a3fa8f2f25ca11f068
