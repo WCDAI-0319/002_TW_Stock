@@ -13,11 +13,12 @@ job_status: `JOB3_REOPENED__CAUSAL_COUNTERFACTUALS_BEFORE_FURTHER_TUNING__2026_S
 - Required counterfactual families are:
   1. Select frontier / near-miss / funded-vs-unfunded;
   2. Entry + Profit/Exit executable alternatives, with oracle diagnostics clearly non-promotable;
-  3. Allocation/Sizing/capital-displacement alternatives with Alpha, G, liquidity and execution held fixed.
+  3. Allocation/Sizing/capital-displacement alternatives;
+  4. Global G alternatives: composition/state thresholds/light-switch/exposure-cap mapping, with downstream module behavior held fixed.
 - Each primary experiment changes one module/family at a time. Combined repair is permitted only after single-module causal attribution exists.
 - Counterfactual diagnostics may use ex-post outcomes only as labeled attribution bounds. Any live/promoted rule must use decision-time observable PIT-safe inputs only.
 - Do not use future winners, future return, benchmark leaders, MFE, calendar-year identity, or a 2019/2024/2025 flag as a live feature.
-- Systematic G-conditioned Alpha rules remain Job4-owned. G taxonomy/definition/exposure-cap mapping remains unchanged.
+- G itself is a valid Job3 target. Global G composition, state thresholds/light-switch semantics, and exposure-cap mapping may be tuned when the rule is PIT-safe, year-agnostic, and validated across 2017-2025. Job4 remains owner only of downstream specialization by G state (for example different Select/Entry/Profit/Exit/Allocation/Sizing rules in GREEN/YELLOW/ORANGE/RED).
 - Beating 0050 is a minimum floor, not the endpoint. Added complexity must earn material robust benchmark-relative benefit.
 - 2026 strategy outcomes remain sealed. Job4 is not authorized.
 
@@ -32,4 +33,4 @@ job_status: `JOB3_REOPENED__CAUSAL_COUNTERFACTUALS_BEFORE_FURTHER_TUNING__2026_S
 
 ## Current Gate
 
-Job3 third revision is user-authorized and ready for dispatch. Build causal counterfactuals first, identify the implicated module(s), then perform bounded year-agnostic repair only where evidence supports it. Stop at Job3 -> Job4 user gate, a reserved irreducible trade-off, or a genuine all-paths-exhausted blocker. 2026 remains sealed.
+Job3 third revision is user-authorized and ready for dispatch. Build causal counterfactuals first, including G as its own global one-factor family, identify the implicated module(s), then perform bounded year-agnostic repair only where evidence supports it. Stop at Job3 -> Job4 user gate, a reserved irreducible trade-off, or a genuine all-paths-exhausted blocker. 2026 remains sealed.
