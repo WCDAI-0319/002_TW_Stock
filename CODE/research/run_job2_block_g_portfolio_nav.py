@@ -53,6 +53,13 @@ def deployment_notionals(new: pd.DataFrame, *, entry_notional: float) -> np.ndar
     return entry_notional * weights / weights.sum()
 
 
+def bounded_add_on_notional(*, requested: float, current_code_notional: float, nav_open: float, per_code_ceiling: float) -> float:
+    """Bound an add lot by cash/G residual caller and a no-leverage code ceiling."""
+    if requested < 0 or current_code_notional < 0 or nav_open < 0 or not 0 < per_code_ceiling <= 1:
+        raise ValueError("invalid add-on bounds")
+    return max(0.0, min(requested, per_code_ceiling * nav_open - current_code_notional))
+
+
 def forced_exit_at_first_tradable_open(lots: pd.DataFrame) -> tuple[pd.DataFrame, float]:
     """Liquidate only G=0 locked lots once a source-backed opening row returns."""
     forced = lots.loc[lots.locked_due_g0 & lots.tradable].copy()
