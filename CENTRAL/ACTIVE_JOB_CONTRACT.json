@@ -6,7 +6,7 @@
   "mainline_job": "JOB3",
   "approved_by_user_on": "2026-09-22",
   "phase": "JOB3_THIRD_REVISION__COUNTERFACTUAL_IDENTIFICATION_THEN_TARGETED_REPAIR",
-  "objective": "Reopen Job3 after the second revision established a large upstream-alpha x participation residual but could not causally assign it to a non-G module because the needed executable counterfactuals were absent. Build PIT-safe one-factor-at-a-time counterfactual experiments for Select, Entry/Profit/Exit, and Allocation/Sizing/capital deployment while holding other modules fixed. Use those experiments to identify causal opportunity cost, then tune only the implicated year-agnostic module(s). Formal 0050 Total Return remains the floor, not the endpoint. 2026 remains sealed.",
+  "objective": "Reopen Job3 after the second revision established a large upstream-alpha x participation residual but could not causally assign it because executable counterfactuals were absent. Build PIT-safe one-factor-at-a-time counterfactual experiments for Select, Entry/Profit/Exit, Allocation/Sizing/capital deployment, and G itself. G is a valid Job3 repair target: its global composition, state thresholds/light-switch semantics, and exposure-cap mapping may be tuned if a year-agnostic causal mechanism is demonstrated. Only G-conditioned downstream specialization (different Select/Entry/Profit/Exit/Allocation rules by G state) remains Job4-owned. Formal 0050 Total Return remains the floor, not the endpoint. 2026 remains sealed.",
   "authority_pointers": [
     "CENTRAL/SPEC.md",
     "CENTRAL/ROADMAP.md#Job-3---0050-Relative-Attribution--Integrated-Repair",
@@ -26,8 +26,9 @@
     "Counterfactual diagnostics may use ex-post outcomes only to measure attribution; any promoted live rule must use decision-time observable PIT-safe inputs only",
     "For Select, recover or reconstruct the decision-time candidate frontier / near-miss set needed to compare the frozen selected set with adjacent admissible alternatives; do not cherry-pick future winners or benchmark leaders",
     "For Entry/Profit/Exit, compare bounded executable alternatives using the same frozen signals and selection identities where feasible, and explicitly distinguish non-executable oracle diagnostics from promotable candidates",
-    "For Allocation/Sizing, replay deterministic capital-allocation alternatives with Alpha, G, liquidity and execution held fixed so capital displacement and under-funding can be measured causally",
     "Quantify each counterfactual's annual benchmark-relative effect for 2019, 2024, 2025 and control years 2020-2023, with ablation and interaction checks",
+    "Construct a separate G counterfactual family that holds Alpha/Entry/Exit/liquidity/allocation/execution semantics fixed while varying only globally applicable G composition, state threshold/light-switch behavior, or exposure-cap mapping",
+    "Permit G promotion in Job3 only when the improved G is year-agnostic, PIT-safe, materially improves benchmark-relative outcomes across controls, and does not rely on downstream G-specific Alpha rules",
     "Identify at least one repair target only if its counterfactual effect is material, year-agnostic, mechanism-consistent and robust outside the motivating years",
     "If a target is identified, perform bounded hypothesis-driven tuning only on implicated modules and then full-stack 2017-2025 validation",
     "Do not accept a candidate merely for narrowly beating 0050; complexity must earn material robust excess return with acceptable MDD, execution and PIT/source integrity",
@@ -39,13 +40,14 @@
       "T1_SELECT_FRONTIER_COUNTERFACTUAL",
       "T2_ENTRY_PROFIT_EXIT_COUNTERFACTUAL",
       "T3_ALLOCATION_SIZING_CAPITAL_COUNTERFACTUAL",
-      "T4_CROSS_MODULE_IDENTIFICATION_MATRIX",
-      "T5_SELECT_CAUSAL_REPAIR_TARGETS",
-      "T6_FORM_2_TO_3_TARGETED_REPAIR_PATHS",
-      "T7_BOUNDED_IMPLEMENTATION_AND_TUNING",
-      "T8_FULL_STACK_2017_2025_FORMAL_0050_VALIDATION",
-      "T9_ADVERSARIAL_REVIEW_STABILITY_AND_COMPLEXITY",
-      "T10_SELECT_REVISED_INTEGRATED_BASELINE_OR_RETAIN_PRIOR"
+      "T4_G_GLOBAL_COUNTERFACTUAL",
+      "T5_CROSS_MODULE_IDENTIFICATION_MATRIX",
+      "T6_SELECT_CAUSAL_REPAIR_TARGETS",
+      "T7_FORM_2_TO_3_TARGETED_REPAIR_PATHS",
+      "T8_BOUNDED_IMPLEMENTATION_AND_TUNING",
+      "T9_FULL_STACK_2017_2025_FORMAL_0050_VALIDATION",
+      "T10_ADVERSARIAL_REVIEW_STABILITY_AND_COMPLEXITY",
+      "T11_SELECT_REVISED_INTEGRATED_BASELINE_OR_RETAIN_PRIOR"
     ],
     "outer_transaction": "ROADMAP_JOB",
     "autonomy_rule": "One RUNNING ROADMAP_JOB lock spans counterfactual identification through any evidence-backed repair. Do not stop after a counterfactual block or one rejected path. Continue until a revised baseline is selected, all admissible paths are exhausted, or a reserved irreducible trade-off is reached.",
@@ -57,9 +59,9 @@
     "No calendar-year/date identity or 2019/2024/2025 flag may enter a rule",
     "No future winner, future return, benchmark-leader hindsight, or ex-post MFE may be used as a live selection/entry/exit feature",
     "Oracle or hindsight counterfactuals are allowed only as clearly labeled diagnostic upper bounds and may never be promoted",
-    "No hidden G taxonomy/definition/exposure-cap mapping change",
-    "Systematic G-conditioned Select/Entry/Profit/Exit behavior remains Job4 ownership; Job3 may diagnose that dependency but may not implement it",
-    "No leverage, short directional exposure, or derivatives directional exposure"
+    "No leverage, short directional exposure, or derivatives directional exposure",
+    "Job3 may tune G globally: composition/sensor aggregation, state thresholds/light-switch semantics, and exposure-cap mapping are eligible when applied identically across 2017-2025 and supported by PIT-safe evidence",
+    "Job4 exclusively owns downstream specialization conditioned on G state, e.g. different Select/Entry/Profit/Exit/Allocation/Sizing rules for GREEN/YELLOW/ORANGE/RED; Job3 must not implement those state-specific downstream branches"
   ],
   "benchmark_contract": {
     "benchmark": "0050 Total Return",
@@ -84,7 +86,10 @@
     "Measure capital displacement: which higher-quality eligible signals are unfunded/underfunded because of concurrent lower-quality holdings or allocation mechanics",
     "2019, 2024, 2025 attribution plus 2020-2023 controls for every counterfactual",
     "Interaction identification matrix for Select x Allocation, Entry x Exit, Alpha x capital deployment, liquidity x capital deployment, and G x capital deployment, without implementing Job4-only G-conditioned alpha",
-    "For each serious repair candidate: annual formal 0050 excess, year-end wealth, MDD, utilization, turnover, execution diagnostics, lane/tier contribution, PIT status, parameter-neighborhood stability, leave-one-year-out/focal-year-exclusion robustness, and complexity-adjusted benefit"
+    "For each serious repair candidate: annual formal 0050 excess, year-end wealth, MDD, utilization, turnover, execution diagnostics, lane/tier contribution, PIT status, parameter-neighborhood stability, leave-one-year-out/focal-year-exclusion robustness, and complexity-adjusted benefit",
+    "G global counterfactual: hold Select/Entry/Profit/Exit/liquidity/Allocation/Sizing/execution fixed and independently vary G composition/state thresholds/light-switch and exposure-cap mapping in bounded hypothesis-driven families",
+    "For every G candidate report state occupancy by year, exposure opportunity/protection effect, transition turnover, benchmark-relative return, MDD, utilization, false de-risking, false re-risking, and sensitivity to nearby G parameterizations",
+    "Distinguish a better global G from a need for G-conditioned downstream specialization; only the former is Job3-owned"
   ],
   "delegation": {
     "authorized": true,
@@ -92,10 +97,10 @@
     "coordinator_required": true,
     "rule": "Use up to three read-only agents for independent counterfactual construction/validation. Coordinator defines common accounting, is sole repo/code/model writer, integrates the causal matrix, chooses repair targets, and implements any successor candidates.",
     "suggested_workstreams": [
-      "Agent A: Select frontier / near-miss / funded-vs-unfunded counterfactual with 2019/2024/2025 and controls",
+      "Agent A: Select frontier / near-miss / funded-vs-unfunded counterfactual",
       "Agent B: Entry + Profit/Exit executable counterfactuals and oracle-bound diagnostics",
-      "Agent C: Allocation/Sizing/capital-displacement counterfactual and interaction checks",
-      "Coordinator: enforce one-factor comparability, reconcile annual effects, select causal targets, implement bounded repair and full-stack validation"
+      "Agent C: Allocation/Sizing/capital-displacement plus global-G counterfactual and exposure/protection diagnostics",
+      "Coordinator: enforce one-factor comparability, reconcile annual effects, select causal targets including G, implement bounded repair and full-stack validation"
     ]
   },
   "allowed_autonomous_decisions": [
@@ -107,13 +112,14 @@
     "Promote only counterfactual-supported, year-agnostic repair hypotheses into bounded Job3 successor candidates",
     "Tune implicated modules over 2017-2025 with robustness and complexity controls",
     "Reject false targets even when an oracle diagnostic shows large theoretical upside",
-    "Select one revised integrated baseline if a clear robust winner materially improves the prior baseline"
+    "Select one revised integrated baseline if a clear robust winner materially improves the prior baseline",
+    "Build and test bounded global G successor candidates, including G composition, state thresholds/light-switch semantics, and exposure-cap mappings, using 2017-2025 only",
+    "Promote a revised global G in Job3 if it materially and robustly improves the integrated system without G-state-specific downstream Alpha branches"
   ],
   "reserved_user_decisions": [
     "Any use of future/outcome information in a promoted live rule",
     "Any calendar-year/date-specific rule",
-    "Any G taxonomy/definition/exposure-cap mapping change",
-    "Any systematic G-conditioned Alpha rule reserved for Job4",
+    "Any downstream G-conditioned module specialization (different Select/Entry/Profit/Exit/Allocation/Sizing behavior by G state), reserved for Job4",
     "Any functional-module topology/ownership change outside existing architecture",
     "Any use of 2026 outcomes",
     "Irreducible material return-risk or complexity-performance trade-off",
@@ -121,6 +127,7 @@
   ],
   "closure_criteria": [
     "Select, Entry/Profit/Exit, and Allocation/Sizing each have a reproducible counterfactual attribution or an exact documented impossibility after exhausting canonical evidence",
+    "Global G has its own reproducible counterfactual attribution and may be promoted if a robust year-agnostic improvement is identified",
     "Cross-year controls distinguish structural effects from isolated-year effects",
     "Any repair target is explicitly supported by a causal counterfactual rather than descriptive association",
     "At least 2 distinct repair paths are tested when two or more causal targets survive; fewer is allowed only with explicit falsification of the others",
@@ -129,7 +136,7 @@
     "2026 remains sealed",
     "Stop at Job3 -> Job4 gate"
   ],
-  "provenance": "User requested 'Read and next' on 2026-09-22 after the second Job3 revision concluded that large losing-year residuals existed but could not be causally assigned because Select, Entry/Exit, and Allocation/Sizing counterfactuals were missing. This third revision fills those identification gaps before any further tuning.",
+  "provenance": "User requested 'Read and next' on 2026-09-22 after the second Job3 revision concluded that large losing-year residuals existed but could not be causally assigned because Select, Entry/Exit, and Allocation/Sizing counterfactuals were missing. This third revision fills those identification gaps before any further tuning. User clarified on 2026-09-22 that G itself remains tunable in Job3: first improve the global G, then Job4 will optimize specialized downstream behavior within each G state.",
   "repair_target_policy": {
     "diagnosis_first": true,
     "allowed_targets": [
@@ -166,6 +173,7 @@
     "one_factor_rule": "Each primary counterfactual changes one owned module/family at a time while holding other frozen semantics fixed. Combined candidates are allowed only after single-module attribution exists.",
     "select": "Use decision-time candidate frontier or near-miss alternatives reconstructed from PIT-safe source fields. Never select based on future performance.",
     "entry_exit": "Use observable post-signal/post-entry rules. Signal-close execution is diagnostic only unless actually executable under the project convention.",
-    "allocation_sizing": "Use only decision-time features already legitimately available; preserve G cap and portfolio accounting."
+    "allocation_sizing": "Use only decision-time features already legitimately available; preserve G cap and portfolio accounting.",
+    "g": "G is an eligible one-factor family. Vary only global G construction/state/cap behavior while downstream modules remain identical. G-specific downstream branching is prohibited until Job4."
   }
 }
