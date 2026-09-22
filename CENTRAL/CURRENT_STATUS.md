@@ -1,27 +1,31 @@
 # Current Status
 
-mainline_status: `JOB3REVISION__JOB3_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`
+mainline_status: `JOB3_SECOND_REVISION_AUTHORIZED__ROOT_CAUSE_FIRST_TARGETED_REPAIR_READY`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `FORMAL_0050_TOTAL_RETURN_RECONSTRUCTED__NO_ROBUST_JOB3_REPAIR_WINNER__2026_SEALED`
+job_status: `JOB3_REOPENED__LOSING_YEAR_ATTRIBUTION_BEFORE_TUNING__2026_SEALED`
 
 ## Operative truth
 
-- Job2 lifecycle Freeze remains immutable historical evidence; the prior Job3 no-change package remains the retained integrated baseline after revision, not a rewritten Freeze.
-- Job3 revision achieved formal source-backed 0050 Total Return parity for 2017--2025: official monthly closes, official ETF distributions reconciled with TWT49U, and the official 2025 1:4 split announcement are retained with hashes under `DATA/derived/job3_revision/0050_total_return_20260921/`.
-- Formal benchmark evidence shows the retained OBS10 baseline meets the 0050 return floor in 4 of 8 evaluable years. 2017 is a separately retained zero-trade frozen-identity coverage boundary; the material benchmark deficits are 2019, 2024, and 2025. 2022 is a downside-protection positive control.
-- Two genuine evidence-backed repair mechanisms were tested unchanged across 2017--2025: delayed G re-risking and liquidity eligibility variation. Neither is a robust winner: delayed re-risking loses wealth; no-filter, 5D, and 20D alternatives lose mean benchmark-relative wealth or improve only an isolated motivating year.
-- No revised integrated baseline is selected. The retained package is `COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT`.
-- Market/strategy limitation remains `PIT_PROXY_RESEARCH_ONLY`; this is not formal PIT-certified live performance. 2026 strategy outcomes remain sealed. Job4 is not started.
+- Job2 lifecycle Freeze remains immutable historical evidence.
+- The prior Job3 and Job3-revision terminal packages remain comparison baselines only. The user has explicitly reopened Job3 again because the previous repair search did not first establish sufficiently deep module-level root causes for the benchmark-deficit years.
+- Formal source-backed `0050 Total Return` for 2017-2025 is already available and remains the benchmark authority.
+- The active Job3 second revision is diagnosis-first: no repair/tuning may begin until 2019, 2024, and 2025 each have a durable root-cause waterfall and cross-year controls identify the implicated module(s).
+- Diagnosis must consider Select, Entry, Profit, Exit, G participation, Crash/Recovery, liquidity eligibility, Allocation/M, Sizing, capital utilization, and Portfolio/Execution. The repair target is determined by evidence, not chosen in advance.
+- Once root causes are established, Job3 may create bounded year-agnostic successor repairs in implicated existing modules, including Select, Entry, Profit, Exit, Crash, Recovery, Allocation/M, Sizing, liquidity eligibility, and Portfolio/Execution.
+- Systematic G-conditioned Alpha behavior by GREEN/YELLOW/ORANGE/RED remains Job4 ownership and is not implemented in this Job3 revision. G taxonomy/definition/exposure-cap mapping also remains unchanged.
+- Any rule motivated by 2019, 2024, or 2025 must apply unchanged across 2017-2025 and must not use calendar-year/date identity.
+- Beating 0050 is a minimum floor, not the endpoint. Added complexity must earn material benchmark-relative benefit with acceptable MDD, robustness, PIT/source integrity, utilization, turnover, and execution realism.
+- 2026 strategy outcomes remain sealed. Job4 is not authorized.
 
-## Current evidence
+## Current evidence / authority
 
-- `RESULTS/JOB3_REVISION_FINAL_DECISION_PACKAGE_20260921.md` — terminal decision and boundaries.
-- `RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md` — benchmark reconstruction method and provenance.
-- `RESULTS/JOB3_REVISION_YEARLY_FAILURE_MODE_MATRIX_20260921.md` — yearly formal relative results.
-- `RESULTS/JOB3_REVISION_INTERACTION_MATRIX_20260921.md` and `RESULTS/JOB3_REVISION_REPAIR_CANDIDATE_COMPARISON_20260921.md` — interaction limits and rejected repair paths.
+- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active root-cause-first Job3 second-revision envelope.
+- `RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md` — formal 0050 Total Return benchmark.
+- `RESULTS/JOB3_REVISION_YEARLY_FAILURE_MODE_MATRIX_20260921.md` — current yearly benchmark deficits.
+- `RESULTS/JOB3_REVISION_INTERACTION_MATRIX_20260921.md` — prior limited interaction evidence.
+- `RESULTS/JOB3_REVISION_FINAL_DECISION_PACKAGE_20260921.md` — prior terminal package, retained as comparison evidence.
+- `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — immutable Job2 baseline.
 
-## Next Gate
+## Current Gate
 
-`JOB3REVISION__JOB3_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`.
-
-Job4 remains user-owned. Do not begin it or inspect 2026 without explicit authorization.
+Job3 second revision is user-authorized and ready for dispatch. First diagnose the losing years, then reopen and tune only the implicated module(s), validate full-stack against formal 0050 Total Return, and stop only at the Job3 -> Job4 user gate, a reserved irreducible trade-off, or a genuine all-paths-exhausted blocker. 2026 remains sealed.
