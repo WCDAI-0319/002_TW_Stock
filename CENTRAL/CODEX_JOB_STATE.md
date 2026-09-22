@@ -1,6 +1,5 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main SHA 634ddd2dcfe1073311b87ef2b7fb990e1094fb63 governance.yml run 35679198769 remains REMOTE_WORKFLOW_PENDING; terminal ACK requires an exact successful remote workflow.
+executor_status: ACTIVE
 task_id: JOB3-SECOND-REVISION-ROOT-CAUSE-FIRST-TARGETED-REPAIR-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 364c8ca3c92a0279e93f01e74d1c69727cb13a89
