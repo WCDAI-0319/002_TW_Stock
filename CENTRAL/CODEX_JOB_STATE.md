@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Exact main SHA 634ddd2dcfe1073311b87ef2b7fb990e1094fb63 governance.yml run 35679198769 remains REMOTE_WORKFLOW_PENDING; terminal ACK requires an exact successful remote workflow.
 task_id: JOB3-SECOND-REVISION-ROOT-CAUSE-FIRST-TARGETED-REPAIR-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 364c8ca3c92a0279e93f01e74d1c69727cb13a89
@@ -14,6 +16,5 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
 running_main_base: 95c98886a7caa3be69b54ff211f64c155c189cc9
 running_input_blob: 364c8ca3c92a0279e93f01e74d1c69727cb13a89
