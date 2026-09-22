@@ -96,3 +96,56 @@ repair on main:
 
 This hotfix is control-plane authority for the currently RUNNING Job and does
 not authorize 2026 access or a new Job.
+
+
+## Hotfix v2 — root cause after first repair
+
+The first permanent repair on main at
+`2d35ab1411245054e011ec1a38eabd53012687c5` is insufficient.
+
+It added `record_executor_boundary.ps1` and checkpoint persistence, but there is
+no platform-level response hook that forces that helper to execute before every
+Codex user-facing return. Therefore Codex can still:
+1. resume and persist ACTIVE;
+2. perform local work;
+3. return a progress message;
+4. leave durable gpt-dispatch state falsely ACTIVE.
+
+This exact failure happened again after 2d35ab.
+
+### Safe semantic rule until a real response hook exists
+
+For this repository, a completed non-terminal Codex response MUST be interpreted
+as a session boundary. It is not evidence of background execution.
+
+The executor MUST NOT claim work is "currently running" after returning control.
+
+The durable source of research truth is:
+- pushed main evidence/checkpoint;
+- not prose about local in-progress work.
+
+### Required second repair
+
+Before further H03 research, repair lifecycle semantics so the control plane
+fails conservative rather than falsely live.
+
+Minimum acceptable design:
+- outer `status: RUNNING` remains the Job lock;
+- user-visible liveness must not be inferred from durable `executor_status: ACTIVE`;
+- any non-terminal returned response must be treated as detached/interrupted
+  unless a real externally observable execution/heartbeat mechanism exists;
+- do not introduce or simulate a fake heartbeat/background service;
+- update README/WORKSPACE_POLICY/tests to make the distinction explicit;
+- add regression evidence reproducing the post-2d35ab stale-ACTIVE case and
+  proving the chosen conservative behavior.
+
+If the platform cannot provide a response hook, document that limitation
+explicitly and remove any workflow claim that the repo can reliably know
+real-time executor liveness after a chat turn ends.
+
+Current truth after the reproduced failure:
+- Job: RUNNING
+- executor: INTERRUPTED / detached
+- latest durable main: 2d35ab1411245054e011ec1a38eabd53012687c5
+- H03 opening-exposure fix/replay progress reported after 2d35ab is local
+  unpushed work and must be recovered/revalidated on resume.
