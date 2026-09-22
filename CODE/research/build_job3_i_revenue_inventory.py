@@ -66,7 +66,10 @@ def attach_latest_revenue(trades: pd.DataFrame, panel: pd.DataFrame) -> pd.DataF
     target = trades.copy()
     target["code"] = target.code.astype(str).str.zfill(4)
     target["signal_date"] = pd.to_datetime(target.signal_date, errors="raise")
-    right = panel.sort_values(["company_code", "available_at"])
+    right = panel.copy()
+    right["company_code"] = right.company_code.astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(4)
+    right["available_at"] = pd.to_datetime(right.available_at, errors="raise")
+    right = right.sort_values(["company_code", "available_at"])
     pieces: list[pd.DataFrame] = []
     for code, group in target.groupby("code", sort=False):
         observed = right.loc[right.company_code.eq(code)]

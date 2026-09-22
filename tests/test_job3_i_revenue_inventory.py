@@ -17,7 +17,7 @@ class RevenueAvailabilityTests(unittest.TestCase):
     def test_attach_is_backward_only_by_issuer(self):
         trades = pd.DataFrame({"code": ["1101", "1101", "2201"], "signal_date": ["2020-02-10", "2020-02-12", "2020-02-12"]})
         panel = pd.DataFrame({
-            "company_code": ["1101", "1101"],
+            "company_code": [1101, 1101],
             "available_at": pd.to_datetime(["2020-02-11", "2020-02-12"]),
             "revenue_month": ["2019-12", "2020-01"],
             "revenue_yoy_pct": [1.0, 2.0],
