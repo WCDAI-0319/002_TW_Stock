@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Hotfix v2 committed and pushed; local H03 add-lot work remains unpushed and must be revalidated on resume.
+executor_note: detached control-plane state; no response hook proves live execution
 executor_checkpoint: 06dd7ee6c20eaa89ee0b7354494ce44c8ca60caa
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
