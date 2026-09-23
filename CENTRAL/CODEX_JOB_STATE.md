@@ -1,7 +1,7 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-executor_checkpoint: d1f5cfb7b25fd943629aad5d6bf98a04490e1060
+executor_note: Exact-SHA remote governance workflow is pending for main 11a151c65c28541a4c870d1dd9c84c6505ca6be2 (run 35852088137); terminal ACK requires a successful result.
+executor_checkpoint: 11a151c65c28541a4c870d1dd9c84c6505ca6be2
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d50b8874623ce63cda00d0a3fa8f2f25ca11f068
