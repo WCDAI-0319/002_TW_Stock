@@ -182,12 +182,13 @@ def _assert_trade_timing(trades: pd.DataFrame, market: pd.DataFrame, direct_caps
             raise ValueError(f"G cap mismatch for frozen signal date {row.signal_date.date()}")
 
 
-def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict[pd.Timestamp, float], sessions: pd.DatetimeIndex, buffer_multiplier: float) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int]]:
+def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict[pd.Timestamp, float], sessions: pd.DatetimeIndex, buffer_multiplier: float, add_orders: pd.DataFrame | None = None, per_code_ceiling: float = 0.10) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int]]:
     market = market.copy()
     market["date"] = pd.to_datetime(market.date)
     market["code"] = market.code.astype(str).str.zfill(4)
     market = market.dropna(subset=["open", "high", "low", "close"])
     entries = {date: block.copy() for date, block in trades.groupby("entry_date", sort=False)}
+    add_by_date = {} if add_orders is None else {date: block.copy() for date, block in add_orders.groupby("entry_date", sort=False)}
     market_days = {date: block.set_index("code") for date, block in market.groupby("date", sort=True)}
     active = pd.DataFrame(columns=["lot_id", "code", "shares", "exit_date", "exit_price", "entry_date", "entry_price", "last_mark_price", "tradable", "locked_due_g0", "locked_since_date"])
     cash = INITIAL_CAPITAL
@@ -265,6 +266,22 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
         if reduction_value > 1e-8 or cap_shortfall > 1e-8:
             reductions.append({"date": date, "g_cap": cap, "reduction_notional": reduction_value, "reduced_lot_count": int(active.tradable.sum()), "untradable_gross": untradable_gross, "cap_shortfall": cap_shortfall})
         gross_after_reduction = 0.0 if active.empty else float((active.shares * active.open_price).sum())
+        add = add_by_date.get(date, pd.DataFrame())
+        if not add.empty and cap > 0 and not active.empty:
+            for order in add.itertuples(index=False):
+                held = active.loc[active.code.eq(order.code)]
+                if held.empty or pd.isna(opening.get(order.code)):
+                    continue
+                held_open = opening.reindex(held.code).to_numpy(dtype=float)
+                held_prices = np.where(np.isnan(held_open), held.last_mark_price.to_numpy(dtype=float), held_open)
+                code_notional = float((held.shares.to_numpy(dtype=float) * held_prices).sum())
+                residual = max(0.0, cap_value - gross_after_reduction)
+                requested = code_notional * float(order.add_fraction)
+                notional = min(cash, residual, bounded_add_on_notional(requested=requested, current_code_notional=code_notional, nav_open=nav_open_pre, per_code_ceiling=per_code_ceiling))
+                if notional <= 1e-8: continue
+                price=float(opening.loc[order.code]); created=pd.DataFrame([{"code":order.code,"exit_date":order.exit_date,"exit_price":order.exit_price,"entry_date":date,"entry_price":price,"entry_notional":notional,"shares":notional/price,"lot_id":next_lot_id,"last_mark_price":price,"tradable":True,"locked_due_g0":False,"locked_since_date":pd.NaT}]); next_lot_id+=1
+                active=pd.concat([active.drop(columns=["open_price"],errors="ignore"),created],ignore_index=True); cash-=notional; gross_after_reduction+=notional
+                lot_events.append({"date":date,"event_type":"I_CONFIRMED_REPEAT_ADD","lot_id":int(created.lot_id.iloc[0]),"code":order.code,"shares":float(created.shares.iloc[0]),"price":price,"notional":notional})
         new = entries.get(date, pd.DataFrame())
         funded_count = 0
         entry_notional = 0.0
@@ -361,8 +378,11 @@ def replay_year(trades: pd.DataFrame, market: pd.DataFrame, execution_caps: dict
     return nav, events, reduction_frame, stats
 
 
-def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, buffer_multiplier: float = 1.0) -> None:
+def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, buffer_multiplier: float = 1.0, add_orders_path: Path | None = None, per_code_ceiling: float = 0.10) -> None:
     trades = _load_trades(trades_path)
+    add_orders = None if add_orders_path is None else pd.read_csv(add_orders_path, parse_dates=["signal_date", "entry_date", "exit_date"], low_memory=False)
+    if add_orders is not None:
+        add_orders["code"] = add_orders.code.astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(4)
     output_dir.mkdir(parents=True, exist_ok=True)
     all_nav: list[pd.DataFrame] = []
     all_events: list[pd.DataFrame] = []
@@ -388,7 +408,8 @@ def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, 
             events = pd.DataFrame(); reductions = pd.DataFrame()
             stats = {"starting_capital": INITIAL_CAPITAL, "year_end_value": INITIAL_CAPITAL, "yearly_return": 0.0, "mdd": 0.0, "mean_gross_utilization": 0.0, "mean_idle_cash": 1.0, "funded_entry_lots": 0, "frozen_exit_lots": 0, "gap_price_adjusted_exit_lots": 0, "entry_notional": 0.0, "exit_notional": 0.0, "cap_reduction_notional": 0.0, "maximum_cap_shortfall": 0.0, "cap_shortfall_sessions": 0, "g0_locked_exposure_lots": 0, "forced_exit_lots": 0, "maximum_locked_exposure": 0.0, "locked_exposure_sessions": 0, "maximum_locked_duration_calendar_days": 0, "turnover_notional": 0.0, "sessions": int(len(nav)), "all_open_cap_invariants_pass": True}
         else:
-            nav, events, reductions, stats = replay_year(year_trades, market, execution_caps, sessions, buffer_multiplier)
+            year_add = None if add_orders is None else add_orders.loc[add_orders.entry_date.dt.year.eq(year)].copy()
+            nav, events, reductions, stats = replay_year(year_trades, market, execution_caps, sessions, buffer_multiplier, year_add, per_code_ceiling)
         nav["year"] = year
         if not events.empty:
             events["year"] = year
@@ -440,5 +461,7 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--execution-buffer-multiplier", type=float, default=1.0)
+    parser.add_argument("--add-orders", type=Path)
+    parser.add_argument("--per-code-ceiling", type=float, default=0.10)
     args = parser.parse_args()
-    run(args.trades, args.g_ledger, args.source, args.output_dir, args.execution_buffer_multiplier)
+    run(args.trades, args.g_ledger, args.source, args.output_dir, args.execution_buffer_multiplier, args.add_orders, args.per_code_ceiling)
