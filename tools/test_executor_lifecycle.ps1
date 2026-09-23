@@ -45,6 +45,18 @@ try {
     Require ($state -match 'executor_status: INTERRUPTED') 'CONTINUE must persist detached state.'
     Require ($state -match 'detached control-plane state') 'CONTINUE did not document detached state.'
 
+    $missingDetachedReasonRejected = $false
+    try { & $tool -Action PENDING -TaskId $taskId -InputBlob $blob -RepoPath $work } catch { $missingDetachedReasonRejected = $true }
+    Require $missingDetachedReasonRejected 'Detached PENDING without an exact reason must fail.'
+
+    & $tool -Action PENDING -TaskId $taskId -InputBlob $blob -Reason 'detached flow reached a user decision' -RepoPath $work
+    $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
+    Require ($state -match 'executor_status: PENDING') 'INTERRUPTED -> PENDING transition failed.'
+
+    & $tool -Action CONTINUE -TaskId $taskId -InputBlob $blob -RepoPath $work
+    $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
+    Require ($state -match 'executor_status: INTERRUPTED') 'Second CONTINUE must remain detached.'
+
     & $tool -Action INTERRUPT -TaskId $taskId -InputBlob $blob -Reason 'resumable session boundary' -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
     Require ($state -match 'status: RUNNING') 'Activity transition changed dispatch lifecycle.'

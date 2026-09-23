@@ -190,18 +190,18 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual("TEST", payload["remote_task_id"])
             self.assertEqual("READY", payload["remote_dispatch_status"])
 
-    def test_detached_continue_then_pending_then_continue_updates_only_executor_activity(self):
+    def test_detached_lifecycle_never_persists_active_after_control_returns(self):
         temporary, repo, base = self._dispatch_repo()
         with temporary:
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code, payload)
             input_blob = self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
-            for action, expected in (("CONTINUE", "ACTIVE"), ("PENDING", "PENDING"), ("CONTINUE", "ACTIVE")):
+            for action, expected in (("INTERRUPT", "INTERRUPTED"), ("PENDING", "PENDING"), ("CONTINUE", "INTERRUPTED"), ("PENDING", "PENDING"), ("CONTINUE", "INTERRUPTED")):
                 command = [
                     "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
                     "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,
                 ]
-                if action == "PENDING":
+                if action in ("PENDING", "INTERRUPT"):
                     command += ["-Reason", "fixture pause"]
                 result = subprocess.run(
                     command,

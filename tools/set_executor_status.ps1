@@ -19,7 +19,7 @@ if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -n
 if (($input | Select-String '^status:\s*READY$').Count -ne 1 -or ($state | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not an active RUNNING task" }
 $current = @($state | Select-String '^executor_status:\s*(ACTIVE|INTERRUPTED|PENDING)$')
 $currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Value } else { "ACTIVE" }
-if ($Action -eq "PENDING" -and $currentValue -ne "ACTIVE") { throw "executor is not attached for a pending user decision" }
+if ($Action -eq "PENDING" -and $currentValue -notin @("ACTIVE", "INTERRUPTED")) { throw "executor is not at a user-decision boundary" }
 if ($Action -eq "INTERRUPT" -and $currentValue -notin @("ACTIVE","INTERRUPTED")) { throw "executor is not interruptible" }
 if ($Action -eq "CONTINUE" -and $currentValue -notin @("PENDING","INTERRUPTED")) { throw "executor is not resumable" }
 if ($Action -in @("PENDING", "INTERRUPT") -and [string]::IsNullOrWhiteSpace($Reason)) { throw "$Action requires an exact yield reason" }
@@ -35,7 +35,7 @@ if ($Action -eq "CONTINUE") {
 }
 $next = switch ($Action) {
     "PENDING" { "PENDING" }
-    "CONTINUE" { "ACTIVE" }
+    "CONTINUE" { "INTERRUPTED" }
     "INTERRUPT" { "INTERRUPTED" }
 }
 $note = if ($Action -eq "CONTINUE") { "detached control-plane state; no response hook proves live execution" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
