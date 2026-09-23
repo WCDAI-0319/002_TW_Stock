@@ -37,7 +37,7 @@ work is retained as non-blocking evidence while R1--R6 proceeds.
 | --- | --- | --- | --- | --- |
 | R1 D56 targeted coverage | Current adjacent Rapid frontier, targeted restoration only | Pending | Pending | `PENDING` |
 | R2 D58 wide + conditional quick failure | Frozen/relaxed discovery x frozen/conditional exit 2x2 | Pending | Pending | `PENDING` |
-| R3 D62/D63 no follow-through | `D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN`, only weak or I-unconfirmed non-HP frozen identities | 2025: **+3.892539pp** (6.019344% to 9.911882%); 27,567 next-open failure exits | Candidate changes only target-year 2025; 2017--2024 returns unchanged; YEARLY_RESET profit-sum +NT$38,925.39; all open-cap invariants pass | `ADVANCE_TO_NEIGHBOUR_AND_ADVERSARIAL_VALIDATION` |
+| R3 D62/D63 no follow-through | D1/D3 next-open failure overlay only on weak or I-unconfirmed non-HP frozen identities | 2025 neighbours F1 **+2.525744pp**, F2 **+2.488321pp**, F3 **+3.892539pp** | Each candidate changes only target-year 2025; 2017--2024 returns unchanged; all open-cap invariants pass | `SURVIVES_LOCAL_NEIGHBOUR_SCREEN__REQUIRES_R1_R5_AND_INTEGRATED_REVIEW` |
 | R4 D69 repeated weak/add-on pressure | Bounded current repeated-weak negative permission | Pending | Pending | `PENDING` |
 | R5 D72 weak-repeat proof tightening | D3-style next-open proof only after repeated weak pressure | Pending | Pending | `PENDING` |
 | R6 D73/D74 integrated lifecycle | Combine only validated R1--R5 mechanisms | Pending | Pending | `BLOCKED_ON_R1_R5_VALIDATION` |
@@ -55,11 +55,23 @@ The applied rule observes D1/D3 after entry and releases no earlier than the
 following observable open.  `HIGH_PRECISION` and I-confirmed rows are
 controls; they do not inherit weak/no-follow-through tightening.
 
+The local fixed-neighbour screen is directionally stable:
+
+| Variant | Applied next-open exits | 2025 delta pp |
+| --- | ---: | ---: |
+| `D62-F1-D1-CLOSE-DOWN-NEXTOPEN` | 19,799 | +2.525744 |
+| `D62-F2-D3-MFE4-NEXTOPEN` | 24,350 | +2.488321 |
+| `D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN` | 27,567 | +3.892539 |
+
 Durable result manifests and yearly NAV are:
 
 - `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json`
 - `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_nav_20260923/yearly_reset_portfolio_profit_sum.csv`
 - `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_nav_20260923/portfolio_nav_result.json`
+- `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f1_2025_pre_liquidity.csv.manifest.json`
+- `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f1_2025_nav_20260923/yearly_reset_portfolio_profit_sum.csv`
+- `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f2_2025_pre_liquidity.csv.manifest.json`
+- `DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f2_2025_nav_20260923/yearly_reset_portfolio_profit_sum.csv`
 
 Next work is mandatory R3 F1/F2 neighbour validation, then R1/R2/R4/R5; R6
 may only combine survivors.  Nothing here authorizes a model promotion or a
