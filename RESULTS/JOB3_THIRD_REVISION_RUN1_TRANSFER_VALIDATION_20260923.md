@@ -37,10 +37,10 @@ work is retained as non-blocking evidence while R1--R6 proceeds.
 | --- | --- | --- | --- | --- |
 | R1 D56 targeted coverage | Current `REFINE_S_R0.450_V2.500_D36_OFF` frontier, fixed `D46-MAX-T40-20BD`, then frozen OBS10 | 16 pre-liquidity restored identities / 9 codes, but **0** pass OBS10 | 2019 NAV delta 0.000000pp; formal 0050 gap recovery 0.000000pp | `REJECTED__TARGETED_RESTORATION_NOT_EXECUTABLE_UNDER_FROZEN_OBS10` |
 | R2 D58 wide + conditional quick failure | Mandatory Select x next-open conditional failure-exit 2x2 | Conditional exit improves 2025 +3.892539pp; relaxed Select contributes only +0.008466pp beyond it and harms 2019 -0.045211pp | No interaction justification for relaxed discovery | `REJECT_RELAXED_DISCOVERY__RETAIN_CONDITIONAL_EXIT_FOR_R6` |
-| R3 D62/D63 no follow-through | D1/D3 next-open failure overlay only on weak or I-unconfirmed non-HP frozen identities | 2025 neighbours F1 **+2.525744pp**, F2 **+2.488321pp**, F3 **+3.892539pp** | Each candidate changes only target-year 2025; 2017--2024 returns unchanged; all open-cap invariants pass | `SURVIVES_LOCAL_NEIGHBOUR_SCREEN__REQUIRES_R1_R5_AND_INTEGRATED_REVIEW` |
-| R4 D69 repeated weak/add-on pressure | Exact 10-session prior same-code/lane count, Monster50 RADAR only, I-confirmed excluded | 159,885 would be blocked (2019 27,609; 2025 19,193), not a bounded analogue | No NAV: current carrier lacks discrete weak/addon state and would silently turn D69 into mass entry suppression | `FAIL_CLOSED__NO_FAITHFUL_CURRENT_STATE_MAPPING` |
-| R5 D72 weak-repeat proof tightening | Requires the same D69 weak/addon repeat state before D3 proof can be applied | No faithful bounded trigger exists in current carrier | Applying it to RADAR rows would inherit the R4 mass-state error; applying it by realized outcomes is forbidden | `FAIL_CLOSED__DEPENDS_ON_UNAVAILABLE_R4_STATE` |
-| R6 integrated strength-aware lifecycle | Combine only surviving current mechanisms | R3 next-open weak/unconfirmed failure exit survives; R1 and relaxed discovery rejected; R4/R5 fail closed | Integrated candidate is intentionally limited to R3 pending final robustness, without historical D69/D72 reconstruction claims | `R3_ONLY_INTEGRATION_CANDIDATE__NOT_D73_D74_RECONSTRUCTION` |
+| R3 D62/D63 no follow-through | D1/D3 next-open failure overlay only on weak or I-unconfirmed non-HP frozen identities | Full-period F1/F2/F3 rule neighbourhood tested | F3 is positive but F2 is negative; no stable parameter promotion | `REJECTED_FOR_PROMOTION__NEIGHBOUR_UNSTABLE` |
+| R4 D69 repeated weak/add-on pressure | Exact recovered weak state, 10-session same-code count; strong excluded | 109 exact D69 blocks; 2019 -0.047925pp standalone | -NT$95.80 standalone; R3 interaction +NT$579.98 but degrades 2019 vs R3 | `REJECTED__NEGATIVE_OR_IMMATERIAL_EFFECT` |
+| R5 D72 weak-repeat proof tightening | Recovered weak-repeat state; D5-to-D3, next observable open; strong untouched | 253 pressure rows, 2 qualifying releases; 2019/2024/2025 all 0.000000pp | Zero standalone and zero R3 interaction | `REJECTED__NO_MARGINAL_EFFECT` |
+| R6 integrated strength-aware lifecycle | R3, R3+R4, R3+R5, R3+R4+R5 in identical stateful NAV | R3+R4 has +NT$579.98 vs R3 but -0.040119pp in 2019; R5 has no marginal impact | All four cells replayed; no recoverable combination earns a robust promotion | `COMPLETE__NO_PARAMETER_PROMOTION` |
 
 ## R3 implementation evidence
 
@@ -116,7 +116,7 @@ exit, while retaining the known 2019 degradation.  It does not rescue broad
 discovery and is rejected.  The conditional-exit mechanism remains an R6
 input candidate independently of relaxed Select.
 
-## R4--R6 state-mapping closure
+## Superseded pre-recovery R4--R6 state-mapping record
 
 The current frozen carrier exposes `MONSTER50/RADAR`, but not Run One's
 discrete `WEAK_IGNITION` and `BALANCED_ADDON` states.  To avoid treating a
@@ -133,12 +133,9 @@ D3 proof window applies.  Generalizing it to all RADAR rows would repeat the
 R4 scope error; using a future loss/no-follow-through label would violate
 decision-time rules.  R5 consequently fails closed.
 
-R6 is completed as the only defensible current integration: frozen Select,
-frozen G/Crash outer controls, and the R3 weak-or-I-unconfirmed non-HP
-next-open failure exit.  It is explicitly **not** a reconstruction or claim
-of the historical D73/D74 package, because R4/R5 have no faithful current
-state mapping.  Its final robustness/adversarial comparison remains the
-authorized next Job3 validation unit.
+This pre-recovery record is retained only to show why a RADAR proxy was not
+accepted.  It is superseded by the exact state reconstruction and full R6
+matrix below.
 
 ## 2026-09-23 full recovery authority supersession — complete
 
@@ -188,9 +185,12 @@ current-carrier join and remains unmapped.
 The exact D69 session convention is now implemented on the G decision
 calendar, not a RADAR proxy or lifetime ordinal.  It finds 109 weak-state
 blocks and 253 weak-repeat D72 pressure events.  Strong ignition is excluded
-from both overlays.  The D72 D3 next-open implementation is ready for the
-2025 first stateful validation; R4/R5/R6 remain `IN_PROGRESS` until their
-specified NAV and integrated comparisons are complete.
+from both overlays.  State coverage is year-agnostic: weak counts are
+8/48/115/84/68/27/46/36 in 2018--2025; 98.111911% of Monster50 identities
+remain explicitly `OTHER_UNMAPPED`, rather than being silently treated as
+weak.  Recovered strong/weak identities map across current CORE/RADAR as
+3,198/5,712 and 158/274 respectively; `BALANCED_ADDON` remains explicitly
+unmapped because no exact current decision-time construction was recovered.
 
 Evidence: `CODE/research/build_job3_run1_state_ledger.py`,
 `CODE/research/build_job3_run1_d72_weak_repeat_exit.py`, and
@@ -268,16 +268,45 @@ control and a worse aggregate daily MDD.  The F1/F2/F3 set is therefore
 durable causal evidence that current weak/unconfirmed failure exits have
 material potential, but no specific R6 parameter is promoted.
 
+### R6 — mandatory recovered-state integration matrix
+
+The R6 matrix uses F3 only as the best R3 point-result input, then applies
+the recovered R4/R5 mechanisms without changing Select, G/Crash, liquidity,
+allocation, sizing, execution, or frozen YEARLY_RESET eligibility.  An R5
+exit can replace an R3 exit only when its next-observable release is earlier;
+this prevents a later proof event from undoing an already-effective R3 exit.
+All four stateful replays pass opening-cap invariants, have no leverage, and
+retain the same forced-exit / locked-exposure accounting convention.
+
+| R6 cell | recovered change over R3 F3 | full-period delta vs frozen control | marginal delta vs R3 F3 | 2019 delta vs frozen control | 2024 | 2025 | result |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `R3_ONLY` | F3 exit overlay | +NT$192,299.96 | -- | +2.724805pp | +0.175932pp | +3.892539pp | point-result only |
+| `R3_PLUS_R4` | remove 109 exact D69 weak-repeat entries | +NT$192,879.94 | +NT$579.98 | +2.684686pp | +0.164820pp | +3.894074pp | immaterial; worsens 2019/2024 vs R3 |
+| `R3_PLUS_R5` | earliest of R3/R5 exits | +NT$192,299.96 | NT$0.00 | +2.724805pp | +0.175932pp | +3.892539pp | R5 never precedes R3 |
+| `R3_PLUS_R4_PLUS_R5` | both recovered overlays | +NT$192,879.94 | +NT$579.98 | +2.684686pp | +0.164820pp | +3.894074pp | same as R3+R4 |
+
+R5 had two qualifying 2025 D3 releases, but neither was earlier than F3's
+already-observable exit; its zero effect is a semantic result of the
+conservative earliest-exit composition, not a missing-column or OBS10
+shortcut.  R4's small full-period interaction is not sufficient to reverse
+its standalone negative problem-year result, and it has no recovered
+`BALANCED_ADDON` component.  The matrix completes the required current-model
+analogue; it does not claim that the historical D73/D74 accepted path is a
+deployable truth.
+
 **R6 disposition:**
 `REJECTED_FOR_PROMOTION__IMMEDIATE_NEIGHBOUR_UNSTABLE__RETAIN_CAUSAL_EVIDENCE_ONLY`.
-R4 remains `REJECTED__NEGATIVE_PROBLEM_YEAR_EFFECT`; R5 remains
-`REJECTED__NO_MARGINAL_PORTFOLIO_EFFECT`.  Together these complete the
-Run One R4--R6 transfer-validation requirements without claiming a D69/D72
-historical package reconstruction or a live/PIT-certified performance result.
+R4 remains `REJECTED__NEGATIVE_OR_IMMATERIAL_EFFECT`; R5 remains
+`REJECTED__NO_MARGINAL_EFFECT`.  Together these complete the Run One R4--R6
+transfer-validation requirements without claiming a D69/D72 historical
+package reconstruction or a live/PIT-certified performance result.
 
 Primary evidence:
 
 - `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_f1_year_agnostic.csv.manifest.json`
 - `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_f2_year_agnostic.csv.manifest.json`
 - `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_f3_year_agnostic_nav/yearly_reset_portfolio_profit_sum.csv`
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_r4_nav/yearly_reset_portfolio_profit_sum.csv`
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_r5_nav/yearly_reset_portfolio_profit_sum.csv`
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_r4_r5_nav/yearly_reset_portfolio_profit_sum.csv`
 - `DATA/derived/job3_third_revision/run1_full_recovery_20260923/current_engine_frozen_obs10_control/yearly_reset_portfolio_profit_sum.csv`
