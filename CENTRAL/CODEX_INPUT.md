@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB3-CORRECTIVE-FORMAL-0050-T7T10-LIFECYCLE-V2-20260923
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
@@ -16,7 +16,7 @@ use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.
 additional_skills: global:diagnosing-bugs,global:tdd,global:implement,global:code-review
 
 objective:
-Execute the user-authorized Job3 corrective Roadmap Job. Consume the declared ingress as the corrective authority. Restore Hotfix-v2 detached executor semantics, supersede the incorrect “formal 0050 unavailable” premise with the existing source-backed 0050 Total Return series, complete the missing T7-T10 repair-path/full-stack/adversarial work for I and Allocation survivors, and then produce a corrected T11 terminal decision. Do not start Job4. Do not inspect 2026.
+Execute the user-authorized Job3 corrective Roadmap Job. Consume the declared ingress as the corrective authority. Restore Hotfix-v2 detached executor semantics, supersede the incorrect ?ormal 0050 unavailable??premise with the existing source-backed 0050 Total Return series, complete the missing T7-T10 repair-path/full-stack/adversarial work for I and Allocation survivors, and then produce a corrected T11 terminal decision. Do not start Job4. Do not inspect 2026.
 
 incremental_read:
 1. README.md
