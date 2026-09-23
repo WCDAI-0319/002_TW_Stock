@@ -1,7 +1,7 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-executor_checkpoint: 06dd7ee6c20eaa89ee0b7354494ce44c8ca60caa
+executor_note: Run One transfer validation persisted through R3 local-neighbour screen and R1 targeted identity screen; next executable unit is R1 fixed-exit/stateful-NAV replay, then R2/R4/R5/R6.
+executor_checkpoint: 93ff894af367068d308bde4b4995286b3c01862c
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d50b8874623ce63cda00d0a3fa8f2f25ca11f068
