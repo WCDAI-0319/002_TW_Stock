@@ -265,3 +265,84 @@ Required immediate continuation:
     blocker.
 
 Do not read 2026. Do not create a new Job. Do not restart completed work.
+
+
+## Mandatory Run One transfer-validation block
+
+This block is REQUIRED in the current Job3. It is not optional follow-up and it
+must not be skipped merely because H03 repeat add-on is weak.
+
+Purpose:
+validate, on the CURRENT Job1+Job2 frozen baseline and CURRENT stateful NAV
+engine, the mechanisms that Run One previously showed as effective rescue paths.
+
+The historical Run One result is a prior, not deployable truth. Each mechanism
+must be rebuilt outcome-safely with current decision-time data and next-open
+execution.
+
+### Required sequence
+
+R1. Targeted coverage recovery
+- Re-test the D56 lesson:
+  targeted relaxation/restoration only, not blanket no-D36/no-filter expansion.
+- Use current adjacent selectors / exact reconstructable Rapid frontier.
+- Goal: determine whether selective recovery adds useful 2019 opportunities
+  without broad quality dilution.
+
+R2. Wide + conditional quick-failure
+- Re-test the D58 mechanism on current model:
+  broader discovery is only allowed together with quick proof/failure handling.
+- Mandatory 2x2:
+  frozen Select + frozen Exit
+  relaxed Select + frozen Exit
+  frozen Select + conditional tight failure Exit
+  relaxed Select + conditional tight failure Exit.
+- This is mandatory even though relaxed Select alone already failed.
+
+R3. No-follow-through failure logic
+- Rebuild D62/D63 concepts outcome-safely:
+  observable D1/D3 post-entry states;
+  next-open execution;
+  no same-day-close fiction.
+- Start with weak / unconfirmed pools rather than blanket application.
+- Primary target: 2025 weak-quality / no-follow-through losses.
+
+R4. Repeated weak / addon pressure
+- Re-test D69 lesson:
+  repeated weak/addon behavior is a negative permission signal;
+  strong ignition must be treated separately.
+- Do not copy old thresholds blindly; test bounded current equivalents.
+
+R5. Weak-repeat proof tightening
+- Re-test D72 lesson:
+  allow entry, but tighten proof window after repeated weak pressure.
+- Compare baseline proof window versus D3-style tightening after repeat weak
+  evidence.
+- Strong/I-confirmed paths are controls and must not inherit weak tightening.
+
+R6. Integrated strength-aware lifecycle
+- Combine only mechanisms that survive R1-R5:
+  strong/I-confirmed -> retain/add/extend where supported;
+  weak/repeated no-follow-through -> tighter proof / faster exit;
+  stale weak -> fresh strong/I-confirmed capital replacement;
+  current Crash/G permission remains outer risk control.
+- This is the current-model analogue of the D73/D74 integrated rescue.
+
+### Execution policy
+
+- H03 ADD_25 weakness does NOT terminate or defer this Run One block.
+- H03 may be concluded/rejected and then R1-R6 must continue automatically.
+- Problem-year-first screening still applies:
+  2019 for capture/participation mechanisms;
+  2025 for weak/no-follow-through mechanisms;
+  2024 as mixed-control.
+- Only survivors advance to full 2017-2025 side-effect/robustness validation.
+- Do not stop between R1-R6 unless a genuine external/all-paths-exhausted
+  blocker exists.
+- Persist each rejection/advance and continue immediately.
+- Produce a final transfer matrix:
+  historical Run One mechanism -> current reconstruction -> problem-year result
+  -> full-period side effect -> disposition.
+
+Required report:
+RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md
