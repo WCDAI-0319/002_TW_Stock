@@ -33,7 +33,11 @@ if ($Action -eq "CONTINUE") {
     git fetch origin main
     $CheckpointSha = (git rev-parse origin/main).Trim()
 }
-$next = if ($Action -eq "PENDING") { "PENDING" } else { "INTERRUPTED" }
+$next = switch ($Action) {
+    "PENDING" { "PENDING" }
+    "CONTINUE" { "ACTIVE" }
+    "INTERRUPT" { "INTERRUPTED" }
+}
 $note = if ($Action -eq "CONTINUE") { "detached control-plane state; no response hook proves live execution" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
 $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
