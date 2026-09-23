@@ -17,6 +17,11 @@ def _archive(source: Path, year: int) -> Path:
     return source / ("01_Raw_Market_2017_2021.zip" if year <= 2021 else "02_Raw_Market_2022_2025.zip")
 
 
+def required_market_years_for_r1() -> tuple[int, int, int]:
+    """Include the following year so late-2019 D46 identities can close deterministically."""
+    return (2018, 2019, 2020)
+
+
 def build(base: pd.DataFrame, frontier: pd.DataFrame, market: pd.DataFrame, g: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     base = base.copy()
     for col in ("signal_date", "entry_date", "exit_date"):
@@ -49,15 +54,23 @@ def build(base: pd.DataFrame, frontier: pd.DataFrame, market: pd.DataFrame, g: p
     return combined, len(new)
 
 
+def apply_restored_liquidity_policy(rows: pd.DataFrame, *, skip_liquidity_filter: bool) -> pd.DataFrame:
+    """Keep the reconstructed identities intact when an external availability sweep follows."""
+    if skip_liquidity_filter:
+        return rows.copy()
+    restored = rows.source_job.eq("JOB3_R1_D56_TARGETED_RECONSTRUCTION")
+    return rows.loc[~restored | rows.eligible_obs_10d.fillna(False).astype(bool)].copy()
+
+
 def main() -> None:
-    p=argparse.ArgumentParser(); p.add_argument('--base',type=Path,required=True); p.add_argument('--frontier',type=Path,required=True); p.add_argument('--g-ledger',type=Path,required=True); p.add_argument('--source',type=Path,required=True); p.add_argument('--output',type=Path,required=True); a=p.parse_args()
-    base=pd.read_csv(a.base,low_memory=False); frontier=pd.read_csv(a.frontier,low_memory=False); market=pd.concat([load_nested_yearly_market_csv(_archive(a.source,y),y) for y in (2018,2019)],ignore_index=True); market['date']=pd.to_datetime(market.date); market['code']=market.code.astype(str).str.zfill(4)
+    p=argparse.ArgumentParser(); p.add_argument('--base',type=Path,required=True); p.add_argument('--frontier',type=Path,required=True); p.add_argument('--g-ledger',type=Path,required=True); p.add_argument('--source',type=Path,required=True); p.add_argument('--output',type=Path,required=True); p.add_argument('--skip-liquidity-filter',action='store_true'); a=p.parse_args()
+    base=pd.read_csv(a.base,low_memory=False); frontier=pd.read_csv(a.frontier,low_memory=False); market=pd.concat([load_nested_yearly_market_csv(_archive(a.source,y),y) for y in required_market_years_for_r1()],ignore_index=True); market['date']=pd.to_datetime(market.date); market['code']=market.code.astype(str).str.zfill(4)
     output,n=build(base,frontier,market,pd.read_csv(a.g_ledger,parse_dates=['decision_date']))
     # Apply the frozen OBS10 rule only to newly restored rows; incumbent rows are already eligible.
     sessions=pd.DatetimeIndex(sorted(market.date.unique())); observed={c:pd.DatetimeIndex(sorted(x.date.unique())) for c,x in market.groupby('code')}
     extra=output.source_job.eq('JOB3_R1_D56_TARGETED_RECONSTRUCTION')
     output.loc[extra,'eligible_obs_10d']=[has_continuous_observability(observed.get(c,pd.DatetimeIndex([])),sessions,d,10) for c,d in output.loc[extra,['code','signal_date']].itertuples(index=False)]
-    output=output.loc[output.eligible_obs_10d.fillna(False).astype(bool)].copy()
+    output=apply_restored_liquidity_policy(output, skip_liquidity_filter=a.skip_liquidity_filter)
     if output[['signal_date','entry_date','exit_date']].stack().max()>pd.Timestamp('2025-12-31'): raise ValueError('sealed 2026 output')
     a.output.parent.mkdir(parents=True,exist_ok=True); output.to_csv(a.output,index=False,compression='gzip'); print({'restored_d46_identities':n,'obs10_retained':int((output.source_job=='JOB3_R1_D56_TARGETED_RECONSTRUCTION').sum())})
 

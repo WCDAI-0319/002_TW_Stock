@@ -48,6 +48,11 @@ def build(
     result["code"] = result.code.astype(str).str.zfill(4)
     if result[["signal_date", "entry_date", "exit_date"]].stack().max() > pd.Timestamp("2025-12-31"):
         raise ValueError("sealed 2026 base ledger detected")
+    # YEARLY_RESET eligibility belongs to the frozen identity, not the
+    # counterfactual exit.  Without this pin, an earlier exit can silently
+    # admit a trade that the frozen annual carrier excluded for crossing year
+    # end, which would turn an Exit test into an Entry-universe change.
+    result["yearly_reset_eligibility_exit_date"] = result.exit_date
 
     # ``attach_latest_revenue`` groups by code and concatenates groups, so its
     # positional index is not a safe carrier identity.  Preserve the original

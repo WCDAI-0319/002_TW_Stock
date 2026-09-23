@@ -112,6 +112,8 @@ def _archive_for_year(source: Path, year: int) -> Path:
 
 def _load_trades(path: Path) -> pd.DataFrame:
     trades = pd.read_csv(path, parse_dates=["signal_date", "entry_date", "exit_date"])
+    if "yearly_reset_eligibility_exit_date" in trades:
+        trades["yearly_reset_eligibility_exit_date"] = pd.to_datetime(trades.yearly_reset_eligibility_exit_date, errors="raise")
     trades["code"] = trades.code.astype(str).str.zfill(4)
     if trades[["signal_date", "entry_date", "exit_date"]].stack().max() > pd.Timestamp("2025-12-31"):
         raise ValueError("sealed 2026 trade input detected")
@@ -130,6 +132,14 @@ def _load_trades(path: Path) -> pd.DataFrame:
     return trades.sort_values(["entry_date", "code", "exit_date"]).reset_index(drop=True)
 
 
+def yearly_reset_trades_for_year(trades: pd.DataFrame, year: int) -> pd.DataFrame:
+    """Keep annual eligibility fixed when an exit-only challenger changes exit timing."""
+    eligibility_exit = pd.to_datetime(
+        trades.get("yearly_reset_eligibility_exit_date", trades.exit_date), errors="raise"
+    )
+    return trades.loc[trades.entry_date.dt.year.eq(year) & eligibility_exit.dt.year.eq(year)].copy()
+
+
 def _execution_caps(g_ledger_path: Path, sessions: pd.DatetimeIndex) -> tuple[dict[pd.Timestamp, float], dict[pd.Timestamp, float]]:
     g = pd.read_csv(g_ledger_path, usecols=["decision_date", "current_cap"])
     g["decision_date"] = pd.to_datetime(g.decision_date)
@@ -146,6 +156,12 @@ def _execution_caps(g_ledger_path: Path, sessions: pd.DatetimeIndex) -> tuple[di
 
 def is_next_observable_session(observed_sessions: pd.DatetimeIndex, signal_date: pd.Timestamp, entry_date: pd.Timestamp) -> bool:
     """Match Job79R's code-specific next-observable-open execution semantics."""
+    if len(observed_sessions) and signal_date < observed_sessions.min() and entry_date == observed_sessions.min():
+        # YEARLY_RESET replays a calendar year independently.  A signal from
+        # the preceding year's final session can therefore execute at this
+        # year's first observable open without appearing in the local market
+        # slice.  It is still the next observable open, not a same-day fill.
+        return True
     positions = {date: index for index, date in enumerate(observed_sessions)}
     return positions.get(entry_date) == positions.get(signal_date, -2) + 1
 
@@ -394,7 +410,7 @@ def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path, 
         market["date"] = pd.to_datetime(market.date)
         sessions = pd.DatetimeIndex(sorted(market.date.unique()))
         execution_caps, direct_caps = _execution_caps(g_ledger_path, sessions)
-        year_trades = trades.loc[trades.entry_date.dt.year.eq(year) & trades.exit_date.dt.year.eq(year)].copy()
+        year_trades = yearly_reset_trades_for_year(trades, year)
         _assert_trade_timing(year_trades, market, direct_caps)
         relevant_codes = set(year_trades.code)
         market = market.loc[market.code.astype(str).str.zfill(4).isin(relevant_codes)].copy() if relevant_codes else market.iloc[0:0].copy()

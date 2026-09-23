@@ -139,3 +139,96 @@ next-open failure exit.  It is explicitly **not** a reconstruction or claim
 of the historical D73/D74 package, because R4/R5 have no faithful current
 state mapping.  Its final robustness/adversarial comparison remains the
 authorized next Job3 validation unit.
+
+## 2026-09-23 full recovery authority supersession — in progress
+
+`JOB3_THIRD_REVISION_RUN1_FULL_RECOVERY_VALIDATION_20260923` supersedes the
+earlier R1/R4/R5/R6 fail-closed dispositions above.  The rows below are the
+current recovery record; no lifecycle or model promotion follows from them.
+All inputs remain 2017--2025 decision-time carrier evidence with 2026 sealed,
+and all NAV remains `PIT_PROXY_RESEARCH_ONLY`.
+
+### R1 — full D46 and execution-availability recovery
+
+The former R1 builder loaded only 2018--2019 market rows.  It consequently
+dropped eight valid December-2019 decisions whose D46 exits occur in 2020.
+The repaired builder loads 2018--2020 and retains all 16 reconstructed
+identities (nine codes) before the availability branch.  The YEARLY_RESET
+engine was also regression-tested for a prior-calendar-year signal executing
+at the current year's first observable open.
+
+| availability branch | restored executable identities | 2019 return | marginal delta vs appropriate no-R1 control | R1 disposition |
+| --- | ---: | ---: | ---: | --- |
+| `NO_FILTER` | 16 | 14.699573% | -0.101724pp vs frozen OBS10 | no participation recovery |
+| `OBSERVABLE_5D` | 9 | 14.786850% | -0.014447pp vs frozen OBS10 | no participation recovery |
+| `OBSERVABLE_10D` | 3 | 14.801297% | 0.000000pp vs frozen OBS10 | no marginal contribution |
+| `OBSERVABLE_20D` | 3 | 15.064700% | 0.000000pp vs matching OBS20 no-R1 control | no marginal contribution |
+
+Every branch was replayed in the stateful NAV engine with fixed current G,
+next-observable-open execution, no leverage, and open-cap invariants passing.
+Thus the restored identities are neither an alpha recovery nor a
+liquidity-suppressed alpha recovery.  The 0050 2019 gap is not recovered.
+
+Evidence: `CODE/research/build_job3_r1_targeted_nav_input.py`,
+`DATA/derived/job3_third_revision/r1_full_recovery_20260923/`, and the four
+`nav_*` yearly-reset outputs under that directory.
+
+### R4/R5 state recovery matrix
+
+The missing M50D23-0006 weak clause was recovered from
+`MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml`:
+`industry_rs20 >= 0.00873596277146 AND ret20 <= 0.795691408487`.
+The recovered D31/D36 state panel is then joined only by exact frozen identity
+keys and is available after signal-day close for T+1 execution.  It produces
+8,910 `STRONG_IGNITION`, 432 `WEAK_IGNITION`, and 487,627 explicit
+`OTHER_UNMAPPED` identities on the OBS10 carrier.  No `BALANCED_ADDON`
+identity is invented: its archived accepted-path construction has no exact
+current-carrier join and remains unmapped.
+
+The exact D69 session convention is now implemented on the G decision
+calendar, not a RADAR proxy or lifetime ordinal.  It finds 109 weak-state
+blocks and 253 weak-repeat D72 pressure events.  Strong ignition is excluded
+from both overlays.  The D72 D3 next-open implementation is ready for the
+2025 first stateful validation; R4/R5/R6 remain `IN_PROGRESS` until their
+specified NAV and integrated comparisons are complete.
+
+Evidence: `CODE/research/build_job3_run1_state_ledger.py`,
+`CODE/research/build_job3_run1_d72_weak_repeat_exit.py`, and
+`DATA/derived/job3_third_revision/run1_full_recovery_20260923/`.
+
+### R4/R5/R6 completed stateful checkpoints
+
+The rebuilt R4 and R5 stateful NAVs use the same frozen OBS10 control and
+current G cap.  R4's 109 exact recovered D69 weak-state blocks reduce 2019
+by 0.047925pp and 2024 by 0.010670pp, for a -NT$95.80 full-period
+profit-sum delta.  R4 is therefore `REJECTED__NEGATIVE_PROBLEM_YEAR_EFFECT`.
+
+R5 reconstructs the D72 weak-only D3 guard.  Of 253 recovered weak-repeat
+pressure identities, two qualified for a next-open D3 release in 2025; its
+stateful NAV delta is exactly zero across 2019, 2024, 2025, and full-period
+profit sum.  R5 is `REJECTED__NO_MARGINAL_PORTFOLIO_EFFECT`.
+
+For R6, the initial 2025-only F3 screen is retained only as a screen.  The
+promotion-relevant run applies the same `D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN`
+rule to every 2017--2025 decision-year, while retaining each frozen trade's
+original YEARLY_RESET eligibility date.  The latter pin prevents an
+exit-only challenger from admitting a formerly cross-year identity.
+
+| year | R6 F3 delta vs same-engine frozen OBS10 control |
+| ---: | ---: |
+| 2018 | +3.324445pp |
+| 2019 | +2.724805pp |
+| 2020 | -0.606750pp |
+| 2021 | +6.735988pp |
+| 2022 | -1.218126pp |
+| 2023 | +4.201162pp |
+| 2024 | +0.175932pp |
+| 2025 | +3.892539pp |
+
+The year-agnostic F3 candidate increases YEARLY_RESET profit sum by
+NT$192,299.96.  It has no leverage or open-cap violation.  Its cost is
+materially higher turnover and worsened MDD in 2018, 2019, 2021, 2022,
+2023, and 2024; 2020 and 2025 MDD improve.  Focal-year exclusion remains
+positive because the generalized rule also contributes outside 2025, but
+R6 is still `SURVIVES__PENDING_F1_F2_NEIGHBOUR_AND_LOYO_REVIEW`, not a
+model promotion.
