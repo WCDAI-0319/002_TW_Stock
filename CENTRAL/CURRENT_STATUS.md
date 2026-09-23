@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB3_THIRD_REVISION_AUTHORIZED__COUNTERFACTUAL_IDENTIFICATION_READY`
+mainline_status: `JOB3_THIRD_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB3_REOPENED__CAUSAL_COUNTERFACTUALS_BEFORE_FURTHER_TUNING__2026_SEALED`
+job_status: `JOB3_THIRD_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__2026_SEALED`
 
 ## Operative truth
 
@@ -34,4 +34,4 @@ job_status: `JOB3_REOPENED__CAUSAL_COUNTERFACTUALS_BEFORE_FURTHER_TUNING__2026_S
 
 ## Current Gate
 
-Job3 third revision is user-authorized and ready for dispatch. Build causal counterfactuals first, including G as its own global one-factor family, identify the implicated module(s), then perform bounded year-agnostic repair only where evidence supports it. Stop at Job3 -> Job4 user gate, a reserved irreducible trade-off, or a genuine all-paths-exhausted blocker. 2026 remains sealed.
+Job3 third revision is complete with the prior frozen baseline retained. I quality weighting and Allocation-034 remain research finalists but cannot clear the formal 0050 Total Return gate. Stop at the Job3 -> Job4 user gate. 2026 remains sealed.
