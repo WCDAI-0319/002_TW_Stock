@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB3_THIRD_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__AWAITING_JOB4_USER_DECISION`
+mainline_status: `JOB3_CORRECTIVE_FORMAL_0050_T7T10__RUNNING__2026_SEALED`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB3_THIRD_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__2026_SEALED`
+job_status: `JOB3_CORRECTIVE_FORMAL_0050_T7T10__RUNNING__2026_SEALED`
 
 ## Operative truth
 
@@ -34,4 +34,4 @@ job_status: `JOB3_THIRD_REVISION_COMPLETE__PRIOR_BASELINE_RETAINED__2026_SEALED`
 
 ## Current Gate
 
-Job3 third revision is complete with the prior frozen baseline retained. I quality weighting and Allocation-034 remain research finalists but cannot clear the formal 0050 Total Return gate. Stop at the Job3 -> Job4 user gate. 2026 remains sealed.
+The former Job3 third-revision terminal package is superseded for closure purposes: its claim that formal 0050 Total Return was unavailable conflicts with the source-backed reconstruction.  The corrective Job3 RUNNING lock must complete formal 0050-relative T7--T10 evaluation of I weighting, Allocation-034, and their integrated path before any Job3 -> Job4 gate. 2026 remains sealed.
