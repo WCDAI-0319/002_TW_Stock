@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: R1 stateful NAV and R2 mandatory 2x2 are committed; R1 rejected on frozen OBS10 and R2 rejects relaxed discovery while retaining conditional failure exit. Next ordered unit is R4 repeated weak/add-on negative-permission screen, then R5 and R6.
+executor_note: detached control-plane state; no response hook proves live execution
 executor_checkpoint: ab899e2dabcb9d01999d51760de0a266b516f6aa
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
