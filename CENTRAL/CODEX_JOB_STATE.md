@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Detached session boundary after C3 integrated stateful NAV replays; C4-C7 remain executable from local durable workspace.
+executor_checkpoint: 53a0003120af954bedd1187bb9738e1c671b98bc
 task_id: JOB3-CORRECTIVE-FORMAL-0050-T7T10-LIFECYCLE-V2-20260923
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 58105cebf28c4877e5bd16ac70ba6763440cb7bf
@@ -14,7 +17,5 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
 running_main_base: aea634da4b694dc2d285c695775888cad61575bd
 running_input_blob: 58105cebf28c4877e5bd16ac70ba6763440cb7bf
