@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: R4-R6 transfer validation persisted: R4/R5 fail closed because current frozen carrier lacks Run One discrete weak/addon state; R6 is the bounded R3-only conditional-exit integration, not a D73/D74 reconstruction. Next authorized work is final R3/R6 robustness and Job3 decision package.
+executor_note: detached control-plane state; no response hook proves live execution
 executor_checkpoint: dd716816773f293bb320a113f96320832d7437cf
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
