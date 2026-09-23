@@ -35,7 +35,7 @@ work is retained as non-blocking evidence while R1--R6 proceeds.
 
 | Run One mechanism | Current reconstruction | Problem-year result | Full-period side effect | Disposition |
 | --- | --- | --- | --- | --- |
-| R1 D56 targeted coverage | Current `REFINE_S_R0.450_V2.500_D36_OFF` frontier, subtract frozen Rapid identities | 2019 adds 16 identity dates / 9 codes and includes historical target code 5259; no labels used | Pending fixed-exit/stateful NAV replay | `ADVANCE_TO_FIXED_EXIT_REPLAY` |
+| R1 D56 targeted coverage | Current `REFINE_S_R0.450_V2.500_D36_OFF` frontier, fixed `D46-MAX-T40-20BD`, then frozen OBS10 | 16 pre-liquidity restored identities / 9 codes, but **0** pass OBS10 | 2019 NAV delta 0.000000pp; formal 0050 gap recovery 0.000000pp | `REJECTED__TARGETED_RESTORATION_NOT_EXECUTABLE_UNDER_FROZEN_OBS10` |
 | R2 D58 wide + conditional quick failure | Frozen/relaxed discovery x frozen/conditional exit 2x2 | Pending | Pending | `PENDING` |
 | R3 D62/D63 no follow-through | D1/D3 next-open failure overlay only on weak or I-unconfirmed non-HP frozen identities | 2025 neighbours F1 **+2.525744pp**, F2 **+2.488321pp**, F3 **+3.892539pp** | Each candidate changes only target-year 2025; 2017--2024 returns unchanged; all open-cap invariants pass | `SURVIVES_LOCAL_NEIGHBOUR_SCREEN__REQUIRES_R1_R5_AND_INTEGRATED_REVIEW` |
 | R4 D69 repeated weak/add-on pressure | Bounded current repeated-weak negative permission | Pending | Pending | `PENDING` |
@@ -84,8 +84,16 @@ adjacent Rapid selector `REFINE_S_R0.450_V2.500_D36_OFF` was screened against
 the frozen Rapid identities for 2019 using only `(signal_date, code)` keys.
 It has 42 selector identities against 34 frozen Rapid identities; the
 targeted restoration slice is 16 identities across 9 codes and includes
-`5259`.  The screen reads no labelled/outcome columns.  It therefore advances
-only to its fixed D46-family exit reconstruction and stateful NAV test; it is
-not an entry promotion.
+`5259`.  The screen reads no labelled/outcome columns.
 
-Evidence: `DATA/derived/job3_third_revision/r1_targeted_rapid_coverage_2019.json`.
+The required executable follow-through was then run: fixed current
+`D46-MAX-T40-20BD` exits, locked G ledger, equal-score / uncapped sizing, and
+frozen OBS10.  **None of the 16 reconstructed identities has ten consecutive
+observable positive-volume sessions at decision time.**  Therefore no R1
+lot enters the stateful NAV, which exactly reproduces the frozen 2019 return
+of 14.801297%.  Formal 0050 total return was 36.130078%, so the 21.328781pp
+baseline gap has 0.000000pp recovery.  R1 is rejected on executable
+observability, not on a post-hoc outcome filter.
+
+Evidence: `DATA/derived/job3_third_revision/r1_targeted_rapid_coverage_2019.json`,
+`DATA/derived/job3_third_revision/r1_targeted_d46_obs10_nav_20260923/`.
