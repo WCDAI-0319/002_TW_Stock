@@ -38,9 +38,9 @@ work is retained as non-blocking evidence while R1--R6 proceeds.
 | R1 D56 targeted coverage | Current `REFINE_S_R0.450_V2.500_D36_OFF` frontier, fixed `D46-MAX-T40-20BD`, then frozen OBS10 | 16 pre-liquidity restored identities / 9 codes, but **0** pass OBS10 | 2019 NAV delta 0.000000pp; formal 0050 gap recovery 0.000000pp | `REJECTED__TARGETED_RESTORATION_NOT_EXECUTABLE_UNDER_FROZEN_OBS10` |
 | R2 D58 wide + conditional quick failure | Mandatory Select x next-open conditional failure-exit 2x2 | Conditional exit improves 2025 +3.892539pp; relaxed Select contributes only +0.008466pp beyond it and harms 2019 -0.045211pp | No interaction justification for relaxed discovery | `REJECT_RELAXED_DISCOVERY__RETAIN_CONDITIONAL_EXIT_FOR_R6` |
 | R3 D62/D63 no follow-through | D1/D3 next-open failure overlay only on weak or I-unconfirmed non-HP frozen identities | 2025 neighbours F1 **+2.525744pp**, F2 **+2.488321pp**, F3 **+3.892539pp** | Each candidate changes only target-year 2025; 2017--2024 returns unchanged; all open-cap invariants pass | `SURVIVES_LOCAL_NEIGHBOUR_SCREEN__REQUIRES_R1_R5_AND_INTEGRATED_REVIEW` |
-| R4 D69 repeated weak/add-on pressure | Bounded current repeated-weak negative permission | Pending | Pending | `PENDING` |
-| R5 D72 weak-repeat proof tightening | D3-style next-open proof only after repeated weak pressure | Pending | Pending | `PENDING` |
-| R6 D73/D74 integrated lifecycle | Combine only validated R1--R5 mechanisms | Pending | Pending | `BLOCKED_ON_R1_R5_VALIDATION` |
+| R4 D69 repeated weak/add-on pressure | Exact 10-session prior same-code/lane count, Monster50 RADAR only, I-confirmed excluded | 159,885 would be blocked (2019 27,609; 2025 19,193), not a bounded analogue | No NAV: current carrier lacks discrete weak/addon state and would silently turn D69 into mass entry suppression | `FAIL_CLOSED__NO_FAITHFUL_CURRENT_STATE_MAPPING` |
+| R5 D72 weak-repeat proof tightening | Requires the same D69 weak/addon repeat state before D3 proof can be applied | No faithful bounded trigger exists in current carrier | Applying it to RADAR rows would inherit the R4 mass-state error; applying it by realized outcomes is forbidden | `FAIL_CLOSED__DEPENDS_ON_UNAVAILABLE_R4_STATE` |
+| R6 integrated strength-aware lifecycle | Combine only surviving current mechanisms | R3 next-open weak/unconfirmed failure exit survives; R1 and relaxed discovery rejected; R4/R5 fail closed | Integrated candidate is intentionally limited to R3 pending final robustness, without historical D69/D72 reconstruction claims | `R3_ONLY_INTEGRATION_CANDIDATE__NOT_D73_D74_RECONSTRUCTION` |
 
 ## R3 implementation evidence
 
@@ -115,3 +115,27 @@ The interaction is +0.008466pp in 2025 beyond frozen Select + conditional
 exit, while retaining the known 2019 degradation.  It does not rescue broad
 discovery and is rejected.  The conditional-exit mechanism remains an R6
 input candidate independently of relaxed Select.
+
+## R4--R6 state-mapping closure
+
+The current frozen carrier exposes `MONSTER50/RADAR`, but not Run One's
+discrete `WEAK_IGNITION` and `BALANCED_ADDON` states.  To avoid treating a
+lifetime repeat ordinal as D69 evidence, R4 recomputed the exact available
+analogue: prior same-code, same-lane entries within 10 sessions, with
+Monster50/RADAR scope and I-confirmed rows excluded.  That still marks
+159,885 rows (27,609 in 2019 and 19,193 in 2025).  This is orders of magnitude
+larger than the four historical D69 blocks and would be a new mass Select
+suppression, not a bounded transfer validation.  It is therefore rejected
+before NAV rather than tuned against outcomes.
+
+R5 requires that same unavailable weak/addon repeat state to decide when a
+D3 proof window applies.  Generalizing it to all RADAR rows would repeat the
+R4 scope error; using a future loss/no-follow-through label would violate
+decision-time rules.  R5 consequently fails closed.
+
+R6 is completed as the only defensible current integration: frozen Select,
+frozen G/Crash outer controls, and the R3 weak-or-I-unconfirmed non-HP
+next-open failure exit.  It is explicitly **not** a reconstruction or claim
+of the historical D73/D74 package, because R4/R5 have no faithful current
+state mapping.  Its final robustness/adversarial comparison remains the
+authorized next Job3 validation unit.
