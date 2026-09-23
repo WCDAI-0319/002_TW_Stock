@@ -214,3 +214,98 @@ Terminalize only when:
 
 Do not start Job4.
 Do not inspect 2026.
+
+
+## Preflight workspace-recovery authority — user approved
+
+This section authorizes a one-time PRE-PREFLIGHT recovery of local **untracked**
+leftovers that prevent acquisition of this same corrective Job3 RUNNING lock.
+It does not authorize a new Job, a model change, a tracked-file rewrite, or a
+broad cleanup.
+
+### Hard boundary
+
+Before moving anything, run:
+
+- `git status --porcelain --untracked-files=all`
+- `git diff --name-only`
+- `git diff --cached --name-only`
+
+If any tracked or staged path is modified, STOP this recovery and report those
+exact tracked paths. This authority covers only untracked files/directories.
+Do not reset, checkout, stash, stage, commit, or overwrite tracked work.
+
+### Classification and allowed action
+
+Classify every untracked path by exact path/hash/provenance. Preserve relative
+paths in all isolation locations.
+
+**A. Generated runtime/cache with no research evidence**
+Examples: `tools/.runtime/codex/**`, `__pycache__/**`, test caches, transient
+lock/temp files, obviously regenerated interpreter/runtime outputs.
+- May be deleted locally.
+- Do not delete any research table/report/code merely because it is generated.
+
+**B. Byte-identical or provenance-identical duplicate of evidence already durable on origin/main**
+- Verify the durable main counterpart or exact recorded SHA/provenance first.
+- Move the local duplicate under
+  `TEMPORARY/JOB3_CORRECTIVE_WORKSPACE_RECOVERY_20260923/<original-relative-path>`.
+- Record it in `TEMPORARY/MANIFEST.csv` as `PROMOTED` when the exact durable
+  counterpart is identified, or `DISCARDABLE` only when it is a pure duplicate
+  with no unique information.
+- `source_or_basis` must name the main path / commit / hash proving the disposition.
+
+**C. Clearly superseded old Job3 intermediate whose conclusion is already durable on main**
+- Move it to the same managed TEMPORARY recovery root.
+- Record it as `SUPERSEDED` with the exact durable result/commit that supersedes it.
+- Never infer supersession from filename alone.
+
+**D. Unique, ambiguous, conflicting, or not-yet-proven evidence**
+- Do NOT delete it and do NOT mark it DISCARDABLE/SUPERSEDED merely to satisfy preflight.
+- Move it outside the repository to a sibling quarantine root, e.g.
+  `../TW_Stock_WORKSPACE_RECOVERY/JOB3_CORRECTIVE_20260923/<original-relative-path>`.
+- Preserve bytes and relative paths.
+- Create a quarantine `MANIFEST.csv` with at least:
+  original_path, quarantine_path, size_bytes, sha256, classification,
+  suspected_task, reason, proposed_disposition.
+- Unknown/ambiguous rows remain `QUARANTINED_UNRESOLVED`.
+- Do not delete the external quarantine during this corrective Job.
+
+### Managed TEMPORARY manifest contract
+
+If `TEMPORARY/` is used, create/update `TEMPORARY/MANIFEST.csv` with the exact
+repository-required columns:
+
+`task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status`
+
+Use task_id:
+`JOB3-CORRECTIVE-FORMAL-0050-T7T10-LIFECYCLE-V2-20260923`
+
+Use main_base_commit:
+`aea634da4b694dc2d285c695775888cad61575bd`
+
+Only `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE` rows may remain in-repo at
+preflight. An active `TEMPORARY` or unmapped file must not be used to bypass the
+gate.
+
+### Recovery verification
+
+After classification/isolation:
+
+1. Re-run `git status --porcelain --untracked-files=all`.
+2. Confirm there are no tracked/staged mutations.
+3. Any remaining dirty paths must be only a fully mapped managed `TEMPORARY/`
+   set accepted by `CENTRAL/WORKSPACE_POLICY.md`.
+4. Re-run the normal `do job` preflight for the SAME READY corrective task.
+5. Do not create a replacement dispatch if preflight succeeds.
+
+### After the RUNNING lock is acquired
+
+The corrective Job must read the recovery/quarantine manifests before terminal
+closure. For any quarantined unique evidence that materially supports this Job
+or cannot be regenerated, promote it into the correct canonical DATA/RESULTS
+or scoped HISTORY backup with provenance before terminalization. Irrelevant or
+ambiguous external quarantine remains preserved; do not delete it automatically.
+
+This recovery is workspace hygiene only. It does not change any Job3 model
+conclusion, Candidate status, formal 0050 evidence, 2026 seal, or Job4 boundary.
