@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
