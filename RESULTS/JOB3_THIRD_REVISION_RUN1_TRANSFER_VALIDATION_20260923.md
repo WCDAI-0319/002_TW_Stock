@@ -1,6 +1,6 @@
 # Job3 Third Revision — Run One Transfer Validation
 
-Status: `IN_PROGRESS__R3_INITIAL_PROBLEM_YEAR_SURVIVOR__NOT_MODEL_PROMOTION`.
+Status: `COMPLETE__RUN1_TRANSFER_VALIDATION__NO_PARAMETER_PROMOTION`.
 
 Basis: `CURRENT_JOB1_JOB2_FROZEN_OBSERVABLE_10D_BASELINE__COMPOSITION_027__LIGHT_SWITCH_015__PIT_PROXY_RESEARCH_ONLY`.
 
@@ -140,7 +140,7 @@ of the historical D73/D74 package, because R4/R5 have no faithful current
 state mapping.  Its final robustness/adversarial comparison remains the
 authorized next Job3 validation unit.
 
-## 2026-09-23 full recovery authority supersession — in progress
+## 2026-09-23 full recovery authority supersession — complete
 
 `JOB3_THIRD_REVISION_RUN1_FULL_RECOVERY_VALIDATION_20260923` supersedes the
 earlier R1/R4/R5/R6 fail-closed dispositions above.  The rows below are the
@@ -228,7 +228,56 @@ exit-only challenger from admitting a formerly cross-year identity.
 The year-agnostic F3 candidate increases YEARLY_RESET profit sum by
 NT$192,299.96.  It has no leverage or open-cap violation.  Its cost is
 materially higher turnover and worsened MDD in 2018, 2019, 2021, 2022,
-2023, and 2024; 2020 and 2025 MDD improve.  Focal-year exclusion remains
-positive because the generalized rule also contributes outside 2025, but
-R6 is still `SURVIVES__PENDING_F1_F2_NEIGHBOUR_AND_LOYO_REVIEW`, not a
-model promotion.
+2023, and 2024; 2020 and 2025 MDD improve.  The required neighbouring-rule
+and focal-year checks are completed below.
+
+### R6 — full neighbouring-rule and focal-year validation
+
+All three D62 rules were rebuilt across the full 2017--2025 carrier, with
+the frozen identity's original YEARLY_RESET eligibility date pinned.  They
+therefore compare exit semantics only: they cannot admit an identity merely
+because an earlier counterfactual exit changes the calendar-year boundary.
+Each uses next-observable-open fills, the frozen `LIGHT_SWITCH_015` outer
+cap, no leverage, and passes every opening-cap invariant.
+
+| rule | full-period profit-sum delta vs same-engine control | 2019 delta | 2024 delta | 2025 delta | result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `F1 D1 close-down` | +NT$135,120.96 | +1.248395pp | +0.356738pp | +2.525744pp | positive but less selective |
+| `F2 D3 MFE4` | -NT$48,013.55 | +1.688579pp | +0.845299pp | +2.488321pp | negative full-period neighbour |
+| `F3 D1 down OR D3 MFE4` | +NT$192,299.96 | +2.724805pp | +0.175932pp | +3.892539pp | best point result |
+
+F3's positive result is not a single 2025 contribution: excluding each
+non-zero contribution year in turn leaves a positive YEARLY_RESET delta.
+The smallest retained delta is +NT$124,940.07 when 2021 is excluded; the
+2019- and 2025-excluded values remain +NT$165,051.91 and +NT$153,374.57.
+This passes focal-year dependence screening, but it does **not** pass a
+conservative immediate-neighbour rule: F2 is -NT$48,013.55, with -7.273789pp
+in 2018 and -9.992525pp in 2020.  The union rule F3 is consequently a
+point-result, not a stable tuning neighbourhood.
+
+| diagnostic | frozen control | F1 | F2 | F3 |
+| --- | ---: | ---: | ---: | ---: |
+| minimum daily drawdown | -26.384381% | -26.226225% | -30.186496% | -27.892912% |
+| execution lots (entry + exit) | 544,108 | 687,224 | 707,004 | 769,786 |
+| mean invested gross NAV | 60.411130% | 60.381386% | 60.318463% | 60.319646% |
+| mean idle cash | 39.588870% | 39.618614% | 39.681537% | 39.680354% |
+
+The stronger return does not arise from relaxing G, leverage, or additional
+capital utilization; it comes with 41.5% more execution lots than the
+control and a worse aggregate daily MDD.  The F1/F2/F3 set is therefore
+durable causal evidence that current weak/unconfirmed failure exits have
+material potential, but no specific R6 parameter is promoted.
+
+**R6 disposition:**
+`REJECTED_FOR_PROMOTION__IMMEDIATE_NEIGHBOUR_UNSTABLE__RETAIN_CAUSAL_EVIDENCE_ONLY`.
+R4 remains `REJECTED__NEGATIVE_PROBLEM_YEAR_EFFECT`; R5 remains
+`REJECTED__NO_MARGINAL_PORTFOLIO_EFFECT`.  Together these complete the
+Run One R4--R6 transfer-validation requirements without claiming a D69/D72
+historical package reconstruction or a live/PIT-certified performance result.
+
+Primary evidence:
+
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_f1_year_agnostic.csv.manifest.json`
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_f2_year_agnostic.csv.manifest.json`
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/r6_r3_f3_year_agnostic_nav/yearly_reset_portfolio_profit_sum.csv`
+- `DATA/derived/job3_third_revision/run1_full_recovery_20260923/current_engine_frozen_obs10_control/yearly_reset_portfolio_profit_sum.csv`

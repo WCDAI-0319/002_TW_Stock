@@ -30,6 +30,7 @@ job_status: `JOB3_REOPENED__CAUSAL_COUNTERFACTUALS_BEFORE_FURTHER_TUNING__2026_S
 - `RESULTS/JOB3_SECOND_REVISION_REPAIR_TARGETS_20260922.md` — exact identification gaps motivating this revision.
 - `RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md` — formal benchmark.
 - `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — immutable baseline.
+- `RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md` — completed Run One R1--R6 recovery/validation.  R4 and R5 are rejected; R6 has causal signal but no promotion because its immediate D62 neighbourhood is unstable.
 
 ## Current Gate
 

@@ -34,6 +34,13 @@ def _market(source: Path, years: list[int], codes: set[str]) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+def select_base_signal_year(base: pd.DataFrame, year: int) -> pd.DataFrame:
+    """Bound a recovery chunk without changing its decision-time identity set."""
+    result = base.copy()
+    result["signal_date"] = pd.to_datetime(result.signal_date, errors="raise")
+    return result.loc[result.signal_date.dt.year.eq(year)].copy()
+
+
 def build(
     base: pd.DataFrame,
     panel: pd.DataFrame,
@@ -46,6 +53,8 @@ def build(
     for column in ("signal_date", "entry_date", "exit_date"):
         result[column] = pd.to_datetime(result[column], errors="raise")
     result["code"] = result.code.astype(str).str.zfill(4)
+    if result.empty:
+        return result, 0
     if result[["signal_date", "entry_date", "exit_date"]].stack().max() > pd.Timestamp("2025-12-31"):
         raise ValueError("sealed 2026 base ledger detected")
     # YEARLY_RESET eligibility belongs to the frozen identity, not the
@@ -96,11 +105,15 @@ def main() -> None:
     parser.add_argument("--market-source", type=Path, required=True)
     parser.add_argument("--variant", default="D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN")
     parser.add_argument("--years", nargs="+", type=int, required=True)
+    parser.add_argument("--base-signal-year", type=int)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if any(year < 2017 or year > 2025 for year in args.years):
         raise ValueError("target years must be within sealed 2017-2025")
     base = pd.read_csv(args.base, low_memory=False)
+    base["_job3_carrier_row"] = base.index
+    if args.base_signal_year is not None:
+        base = select_base_signal_year(base, args.base_signal_year)
     panel = pd.read_csv(args.panel, parse_dates=["available_at"], low_memory=False)
     codes = set(base.code.astype(str).str.zfill(4))
     market = _market(args.market_source, args.years, codes)
