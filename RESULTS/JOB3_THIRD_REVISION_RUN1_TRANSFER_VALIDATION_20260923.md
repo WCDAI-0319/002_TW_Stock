@@ -35,7 +35,7 @@ work is retained as non-blocking evidence while R1--R6 proceeds.
 
 | Run One mechanism | Current reconstruction | Problem-year result | Full-period side effect | Disposition |
 | --- | --- | --- | --- | --- |
-| R1 D56 targeted coverage | Current adjacent Rapid frontier, targeted restoration only | Pending | Pending | `PENDING` |
+| R1 D56 targeted coverage | Current `REFINE_S_R0.450_V2.500_D36_OFF` frontier, subtract frozen Rapid identities | 2019 adds 16 identity dates / 9 codes and includes historical target code 5259; no labels used | Pending fixed-exit/stateful NAV replay | `ADVANCE_TO_FIXED_EXIT_REPLAY` |
 | R2 D58 wide + conditional quick failure | Frozen/relaxed discovery x frozen/conditional exit 2x2 | Pending | Pending | `PENDING` |
 | R3 D62/D63 no follow-through | D1/D3 next-open failure overlay only on weak or I-unconfirmed non-HP frozen identities | 2025 neighbours F1 **+2.525744pp**, F2 **+2.488321pp**, F3 **+3.892539pp** | Each candidate changes only target-year 2025; 2017--2024 returns unchanged; all open-cap invariants pass | `SURVIVES_LOCAL_NEIGHBOUR_SCREEN__REQUIRES_R1_R5_AND_INTEGRATED_REVIEW` |
 | R4 D69 repeated weak/add-on pressure | Bounded current repeated-weak negative permission | Pending | Pending | `PENDING` |
@@ -76,3 +76,16 @@ Durable result manifests and yearly NAV are:
 Next work is mandatory R3 F1/F2 neighbour validation, then R1/R2/R4/R5; R6
 may only combine survivors.  Nothing here authorizes a model promotion or a
 Job4 transition.
+
+## R1 targeted-coverage identity screen
+
+R1 does not use the broad no-filter or no-D36 path.  The exact current
+adjacent Rapid selector `REFINE_S_R0.450_V2.500_D36_OFF` was screened against
+the frozen Rapid identities for 2019 using only `(signal_date, code)` keys.
+It has 42 selector identities against 34 frozen Rapid identities; the
+targeted restoration slice is 16 identities across 9 codes and includes
+`5259`.  The screen reads no labelled/outcome columns.  It therefore advances
+only to its fixed D46-family exit reconstruction and stateful NAV test; it is
+not an entry promotion.
+
+Evidence: `DATA/derived/job3_third_revision/r1_targeted_rapid_coverage_2019.json`.
