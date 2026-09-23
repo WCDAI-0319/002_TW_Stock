@@ -1,7 +1,7 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-executor_checkpoint: dd716816773f293bb320a113f96320832d7437cf
+executor_note: Unavoidable executor session boundary after durable completion and push of the mandatory Run One R4-R6 recovery/validation matrix; Job3 T5-T11 remain under the same RUNNING lock.
+executor_checkpoint: d1f5cfb7b25fd943629aad5d6bf98a04490e1060
 task_id: JOB3-THIRD-REVISION-COUNTERFACTUAL-IDENTIFICATION-20260922
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d50b8874623ce63cda00d0a3fa8f2f25ca11f068
