@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Detached session boundary after required Rescue Envelope backup and contract synchronization; R0 reachable-envelope diagnostics remain next.
+executor_note: Detached session boundary after R0 identified overlapping-return oracle invalidity; next executable unit is stateful capital-constrained reachable-envelope replay.
 executor_checkpoint: 1cf70f42666c316c89bcf228869e1714bfbdcbe3
 task_id: JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924
 input_path: CENTRAL/CODEX_INPUT.md
