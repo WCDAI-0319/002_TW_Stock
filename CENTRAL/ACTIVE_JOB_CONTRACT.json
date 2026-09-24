@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB3_THIRD_REVISION_COUNTERFACTUAL_IDENTIFICATION_AND_TARGETED_REPAIR_20260922",
+  "contract_id": "JOB3_RESCUE_ENVELOPE_UPSTREAM_ALPHA_ARCHITECTURE_20260924",
   "status": "ACTIVE",
   "mainline_job": "JOB3",
   "approved_by_user_on": "2026-09-22",
-  "phase": "JOB3_THIRD_REVISION__COUNTERFACTUAL_IDENTIFICATION_THEN_TARGETED_REPAIR",
-  "objective": "Reopen Job3 after the second revision established a large upstream-alpha x participation residual but could not causally assign it because executable counterfactuals were absent. Build PIT-safe one-factor-at-a-time counterfactual experiments for Select, Entry/Profit/Exit, Allocation/Sizing/capital deployment, and G itself. G is a valid Job3 repair target: its global composition, state thresholds/light-switch semantics, and exposure-cap mapping may be tuned if a year-agnostic causal mechanism is demonstrated. Only G-conditioned downstream specialization (different Select/Entry/Profit/Exit/Allocation rules by G state) remains Job4-owned. Formal 0050 Total Return remains the floor, not the endpoint. 2026 remains sealed.",
+  "phase": "JOB3_RESCUE_ENVELOPE__R0_R7",
+  "objective": "Search PIT-safe, executable, year-agnostic rescue witnesses for formal 0050 gaps in 2019, 2024 and 2025 through reachable-envelope diagnostics, known mechanisms, upstream alpha, stateful lifecycle/capital routing and research-only architecture variants. Job4 remains closed and 2026 remains sealed.",
   "authority_pointers": [
     "CENTRAL/SPEC.md",
     "CENTRAL/ROADMAP.md#Job-3---0050-Relative-Attribution--Integrated-Repair",
@@ -36,22 +36,18 @@
   ],
   "execution_scope": {
     "ordered_blocks": [
-      "T0_REPRODUCE_BASELINE_AND_COUNTERFACTUAL_CONTRACT",
-      "T1_SELECT_FRONTIER_COUNTERFACTUAL",
-      "T2_ENTRY_PROFIT_EXIT_COUNTERFACTUAL",
-      "T3_ALLOCATION_SIZING_CAPITAL_COUNTERFACTUAL",
-      "T4_G_GLOBAL_COUNTERFACTUAL",
-      "T5_CROSS_MODULE_IDENTIFICATION_MATRIX",
-      "T6_SELECT_CAUSAL_REPAIR_TARGETS",
-      "T7_FORM_2_TO_3_TARGETED_REPAIR_PATHS",
-      "T8_BOUNDED_IMPLEMENTATION_AND_TUNING",
-      "T9_FULL_STACK_2017_2025_FORMAL_0050_VALIDATION",
-      "T10_ADVERSARIAL_REVIEW_STABILITY_AND_COMPLEXITY",
-      "T11_SELECT_REVISED_INTEGRATED_BASELINE_OR_RETAIN_PRIOR"
+      "R0_BASELINE_COMPARATOR_AND_REACHABLE_ENVELOPE",
+      "R1_KNOWN_MECHANISM_RESCUE_STACKS",
+      "R2_UPSTREAM_ALPHA_AND_SELECT_RESCUE",
+      "R3_STATEFUL_CAPITAL_ROUTING_AND_LIFECYCLE",
+      "R4_RESEARCH_ARCHITECTURE_VARIANTS",
+      "R5_SEARCH_DISCIPLINE_AND_CANDIDATE_REGISTRY",
+      "R6_FORMAL_RESCUE_WITNESS_VALIDATION",
+      "R7_JOB4_CONDITIONALITY_GATE"
     ],
     "outer_transaction": "ROADMAP_JOB",
     "autonomy_rule": "One RUNNING ROADMAP_JOB lock spans counterfactual identification through any evidence-backed repair. Do not stop after a counterfactual block or one rejected path. Continue until a revised baseline is selected, all admissible paths are exhausted, or a reserved irreducible trade-off is reached.",
-    "terminal_gate": "JOB3_THIRD_REVISION_COMPLETE__AWAITING_JOB4_USER_DECISION"
+    "terminal_gate": "JOB3_RESCUE_COMPLETE__WITNESSES_OR_EXHAUSTIVE_REACHABLE_ENVELOPE__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
     "Job2 lifecycle Freeze and all prior Job3 terminal packages remain immutable historical evidence",
