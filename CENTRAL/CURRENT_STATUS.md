@@ -1,37 +1,25 @@
 # Current Status
 
-mainline_status: `JOB3_RESCUE_ENVELOPE__R0_R7_RUNNING__2026_SEALED`
+mainline_status: `JOB3_RESCUE_COMPLETE__EXHAUSTIVE_REACHABLE_ENVELOPE__2026_SEALED`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB3_RESCUE_ENVELOPE__RUNNING__2026_SEALED`
+job_status: `JOB3_RESCUE_COMPLETE__NO_DURABLE_RESCUE_WITNESS__JOB4_NOT_STARTED`
 
 ## Operative truth
 
-- Job2 lifecycle Freeze and prior Job3 terminal packages remain immutable historical evidence.
-- Formal source-backed `0050 Total Return` for 2017-2025 remains the benchmark authority.
-- The prior Job3 second revision established material deficits in 2019, 2024 and 2025 and a supported upstream-alpha x participation residual, but could not causally assign that residual to Select, Entry/Profit/Exit, Allocation/Sizing, or another non-G module because required executable counterfactuals were absent.
-- The active Job3 third revision fills those identification gaps before any additional tuning.
-- Required counterfactual families are:
-  1. Select frontier / near-miss / funded-vs-unfunded;
-  2. Entry + Profit/Exit executable alternatives, with oracle diagnostics clearly non-promotable;
-  3. Allocation/Sizing/capital-displacement alternatives;
-  4. Global G alternatives: composition/state thresholds/light-switch/exposure-cap mapping, with downstream module behavior held fixed.
-- Each primary experiment changes one module/family at a time. Combined repair is permitted only after single-module causal attribution exists.
-- Counterfactual diagnostics may use ex-post outcomes only as labeled attribution bounds. Any live/promoted rule must use decision-time observable PIT-safe inputs only.
-- Do not use future winners, future return, benchmark leaders, MFE, calendar-year identity, or a 2019/2024/2025 flag as a live feature.
-- G itself is a valid Job3 target. Global G composition, state thresholds/light-switch semantics, and exposure-cap mapping may be tuned when the rule is PIT-safe, year-agnostic, and validated across 2017-2025. Job4 remains owner only of downstream specialization by G state (for example different Select/Entry/Profit/Exit/Allocation/Sizing rules in GREEN/YELLOW/ORANGE/RED).
-- Beating 0050 is a minimum floor, not the endpoint. Added complexity must earn material robust benchmark-relative benefit.
-- 2026 strategy outcomes remain sealed. Job4 is not authorized.
+- Job2 lifecycle Freeze remains the canonical current model truth; Job1/Job2 frozen history and prior Job3 packages remain immutable evidence.
+- Formal source-backed 0050 Total Return remains the benchmark authority for 2017-2025.
+- The completed Rescue envelope exhausted decision-time ranking, Allocation-034, legal Add/Reduce, replacement routing, bounded winner lifecycle, current-source Conviction v2, MOPS revenue confirmation, and the reachable external-source gate while holding the frozen G / `LIGHT_SWITCH_015` boundary fixed.
+- No durable rescue witness exists. The best reachable strategy returns are 15.7904% (2019), 25.8825% (2024), and 12.0742% (2025), versus formal 0050 36.1301%, 49.2776%, and 38.0523%.
+- 2026 outcomes remain sealed. Job4 was not started and remains a user-owned cross-Job decision.
 
 ## Current evidence / authority
 
-- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active Job3 third-revision counterfactual-identification envelope.
-- `RESULTS/JOB3_SECOND_REVISION_FINAL_DECISION_PACKAGE_20260922.md` — prior terminal package.
-- `RESULTS/JOB3_SECOND_REVISION_CROSS_YEAR_ROOT_CAUSE_MATRIX_20260922.md` — supported residual and falsified prior repairs.
-- `RESULTS/JOB3_SECOND_REVISION_REPAIR_TARGETS_20260922.md` — exact identification gaps motivating this revision.
+- `RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md` — terminal causal proof and target-year comparison.
+- `DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv` — reproducible annual 2017-2025 registry for every tested fixed candidate.
+- `DATA/derived/job3_rescue_20260924/t86_source_gate_20260925.json` — official T86 source-gate boundary; no historical source-fed candidate was lawful.
 - `RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md` — formal benchmark.
 - `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — immutable baseline.
-- `RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md` — completed Run One R1--R6 recovery/validation, including the required R3/R4/R5 integration matrix.  R4 and R5 are rejected; R6 has causal signal but no promotion because its immediate D62 neighbourhood is unstable.
 
-## Current Gate
+## Next Gate
 
-Job3 corrective completion supersedes the former terminal package's benchmark premise: formal source-backed 0050 Total Return was used for T7--T10 evaluation of I weighting, Allocation-034, and their integrated path. No repair earns promotion after formal 0050, downside, turnover, adjacency, focal-year and additive-interaction review. Retain the Job2 frozen baseline and stop at the Job3 -> Job4 user gate. 2026 remains sealed.
+`JOB3RESCUE`: Job3 is terminal under the exhaustive reachable-envelope condition. A future request may authorize a new, separately governed data-forward-capture task or the Job3 -> Job4 decision; neither is active now.

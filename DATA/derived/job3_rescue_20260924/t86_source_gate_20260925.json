@@ -1,0 +1,25 @@
+{
+  "basis": "JOB3_RESCUE_OFFICIAL_TWSE_T86_SOURCE_GATE",
+  "decision": "NOT_ELIGIBLE_FOR_2017_2025_DECISION_TIME_ABLATION",
+  "uses_2026_outcomes": false,
+  "endpoint_probe": "https://www.twse.com.tw/rwd/en/fund/T86?date={YYYYMMDD}&selectType=ALL&response=json",
+  "historical_schema_probes": {
+    "20190102": {"http_status": 200, "stat": "OK", "rows": 7310},
+    "20240102": {"http_status": 200, "stat": "OK", "rows": 14524},
+    "20250102": {"http_status": 200, "stat": "OK", "rows": 14573}
+  },
+  "available_fields": [
+    "security_code",
+    "foreign_investor_buy_sell_net",
+    "investment_trust_buy_sell_net",
+    "dealer_buy_sell_net",
+    "total_institutional_net"
+  ],
+  "policy_gate": {
+    "forward_status": "FORWARD_PIT_CAPABLE_PENDING_EVIDENCE",
+    "historical_status": "HISTORICAL_FAIL",
+    "reason": "The project trust policy allows historical decision-time reconstruction only after a deterministic forward-PIT chain is evidenced. A new forward capture would inspect a 2026 live observation, which is outside this Rescue task's sealed-outcome boundary."
+  },
+  "consequence": "Do not pull a historical bulk panel or run a source-fed candidate. Preserve the source request and revisit only under a separately authorized, seal-safe forward-capture/data-gate task.",
+  "paid_twse_eshop_route_used": false
+}
