@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-executor_checkpoint: 1cf70f42666c316c89bcf228869e1714bfbdcbe3
+status: COMPLETE
 task_id: JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 219c589e6007211ab542b62e3d0cd91563abadfe
@@ -17,5 +14,3 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-running_main_base: 5508e732ed02dc72a96c9ac35ce0acfbeaa99e19
-running_input_blob: 219c589e6007211ab542b62e3d0cd91563abadfe
