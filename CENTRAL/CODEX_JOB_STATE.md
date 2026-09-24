@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: Durable checkpoint: leader conversion attribution and bounded ret20-gated second-confirmation Add/Reduce replays completed; add path rejected. ReplacementEngine decision-time pairing seam is TDD-verified; next same-lock unit is stateful next-open replacement lot accounting and NAV.
+executor_note: detached control-plane state; no response hook proves live execution
 executor_checkpoint: 1cf70f42666c316c89bcf228869e1714bfbdcbe3
 task_id: JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924
 input_path: CENTRAL/CODEX_INPUT.md
