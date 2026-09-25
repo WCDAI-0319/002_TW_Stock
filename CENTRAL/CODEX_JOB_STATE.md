@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-CODEX-RUNTIME-UPGRADE-GPT6-ASTRA-20260925
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7b5f03c6eb2b35007e9cbcd323a43ce2f2f1a042
@@ -11,4 +11,10 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: code_workflow
 skill_route_class: code_workflow
+resolved_skill_chain: SKILLS/backup/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:implement|global:tdd|global:code-review
+architecture_review_triggers: roadmap_phase
 execution_scope: TASK
+executor_status: INTERRUPTED
+executor_note: detached control-plane state; no response hook proves live execution
+running_main_base: e7ad2ec11a840b16e199ddc9946993329440f522
+running_input_blob: 7b5f03c6eb2b35007e9cbcd323a43ce2f2f1a042
