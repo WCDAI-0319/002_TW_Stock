@@ -3,7 +3,7 @@ task_id: JOB3-INFORMATION-EXPANSION-T86-PIT-GATE-20260925
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: c1c2706e96e3996052035e383799dcacda7f1cba
+dispatch_base_commit: 2d162497db3eb4c8069ad0867759a9368ef78147
 dispatch_parent_commit: 8b87be87723a4cc602feaf5e48d28b05d978c3db
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
