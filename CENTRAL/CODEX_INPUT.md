@@ -1,36 +1,37 @@
-status: COMPLETE
-task_id: JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924
+status: READY
+task_id: JOB3-INFORMATION-EXPANSION-T86-PIT-GATE-20260925
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 5508e732ed02dc72a96c9ac35ce0acfbeaa99e19
-dispatch_parent_commit: f91b2d9f9574f5696b63b254294247bc871bdea9
+dispatch_base_commit: c1c2706e96e3996052035e383799dcacda7f1cba
+dispatch_parent_commit: 8b87be87723a4cc602feaf5e48d28b05d978c3db
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
+execution_scope: TASK
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB3RESCUE
-ingress: DATA/Download/JOB3_RESCUE_ENVELOPE_UPSTREAM_ALPHA_ARCHITECTURE_20260924.md
-use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.md,SKILLS/validation/SKILL.md,SKILLS/performance/SKILL.md,SKILLS/profit_sum/SKILL.md,SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
+terminal_status_sync_token: JOB3T86GATE
+ingress: DATA/Download/JOB3_INFORMATION_EXPANSION_T86_PIT_GATE_20260925.md
+use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/validation/SKILL.md,SKILLS/performance/SKILL.md,SKILLS/profit_sum/SKILL.md,SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
 additional_skills: global:diagnosing-bugs,global:tdd,global:implement,global:code-review
 
 objective:
-Execute the user-authorized Job3 Rescue Envelope. Consume the declared ingress as the authority delta. Before substantive work, synchronize the active Job3 contract/current status to the Rescue Envelope with backup/governance. Then run R0-R7 continuously: quantify reachable upper bounds, exhaust known mechanism stacks, develop new PIT-safe upstream alpha/select features and sources, build stateful capital-routing/lifecycle rescue mechanisms, redesign research architecture/parameters when needed, and search for executable year-agnostic RESCUE_WITNESS candidates that can individually reach or exceed formal 0050 Total Return in 2019, 2024, and 2025. Job4 remains closed until the ingress gate is satisfied. Do not inspect 2026.
+Execute the user-authorized bounded Job3 Information Expansion T86 PIT gate. First certify or fail closed on the official TWSE T86 forward-PIT chain under DATA/PROJECT_DATA_TRUST_POLICY.md. Only if forward certification succeeds, reconstruct 2017-2025 historical T86 and verify historical eligibility. Only if that succeeds, test bounded institutional-flow information value and pure-ranking stateful NAV versus the existing ret20 incumbent. This task must not reopen Job3 Rescue, promote a model, start Job4, or inspect/use 2026 strategy outcomes.
 
 incremental_read:
 1. README.md
 2. CENTRAL/CURRENT_STATUS.md
 3. CENTRAL/ACTIVE_JOB_CONTRACT.json
-4. declared ingress Rescue Envelope
-5. formal 0050 comparator
-6. corrective final package
-7. Run One transfer validation
-8. exact model/data/code pointers required by R0-R7
+4. DATA/PROJECT_DATA_TRUST_POLICY.md
+5. declared ingress
+6. RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md
+7. DATA/derived/job3_rescue_20260924/t86_source_gate_20260925.json
+8. exact source/data/code pointers needed for T0-T5
 No broad repo rescan.
 
 terminal_behavior:
-One RUNNING ROADMAP_JOB lock spans R0-R7.
-Do not stop after a failed candidate, non-promotable witness, architecture change, new source need, or internal checkpoint.
-Terminalize only when all three primary problem years have durable rescue witnesses plus a Job4 conditionality package, or when every authorized rescue/source/architecture path is exhausted with quantified reachable-envelope proof for each unresolved target.
-Do not start Job4. Do not inspect 2026.
+Run T0-T5 continuously under this one TASK lock.
+Do not stop at source capture, historical reconstruction, separability, or a single ablation.
+Terminalize only at one declared ingress terminal conclusion, or a genuine external dependency with exact blocker evidence.
+Do not start Job4.
+Do not inspect or use 2026 strategy outcomes.
