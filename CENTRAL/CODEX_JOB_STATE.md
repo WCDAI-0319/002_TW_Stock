@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: detached control-plane state; no response hook proves live execution
+executor_checkpoint: 9685a1e8c451065d15d63f2ede1a0f4a8a0192bd
 task_id: JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f14db70bbb9cd806a5265f4c6ef563c2a6d60808
@@ -14,7 +17,5 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
 running_main_base: 9685a1e8c451065d15d63f2ede1a0f4a8a0192bd
 running_input_blob: f14db70bbb9cd806a5265f4c6ef563c2a6d60808
