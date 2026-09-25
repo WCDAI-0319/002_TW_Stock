@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB3-T86-INFORMATION-VALUE-TEST-20260925
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 8d94a1930ac0db2d72ff6c5d37ae2674e3543066
@@ -11,4 +11,10 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
 skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
+architecture_review_triggers: roadmap_phase
 execution_scope: TASK
+executor_status: INTERRUPTED
+executor_note: detached control-plane state; no response hook proves live execution
+running_main_base: f56fb883a4753a19ba170537cae6ad1367e3091f
+running_input_blob: 8d94a1930ac0db2d72ff6c5d37ae2674e3543066
