@@ -245,9 +245,11 @@ def apply_terminal_transition(
         state["qualifying_dispatch_count_since_review"] = len(counted)
     if due_reasons:
         prior = set(state["architecture_review_due_reasons"])
-        state["architecture_review_due_reasons"] = sorted(prior | set(due_reasons))
-        state["architecture_review_due"] = True
-        state["architecture_review_due_at"] = _format_time(now)
+        updated_reasons = prior | set(due_reasons)
+        if not state["architecture_review_due"] or updated_reasons != prior:
+            state["architecture_review_due_reasons"] = sorted(updated_reasons)
+            state["architecture_review_due"] = True
+            state["architecture_review_due_at"] = _format_time(now)
     return state
 
 

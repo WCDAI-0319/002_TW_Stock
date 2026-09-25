@@ -197,6 +197,27 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
         )
         self.assertEqual(bound, replay)
 
+    def test_identical_terminal_retry_does_not_retimestamp_an_existing_due_gate(self):
+        state = self._state(
+            schema_version=2,
+            qualifying_dispatch_count_since_review=1,
+            counted_task_ids_since_review=["TASK-1"],
+            architecture_review_due=True,
+            architecture_review_due_reasons=["roadmap_phase"],
+            architecture_review_due_at="2026-09-19T02:00:00Z",
+        )
+
+        replay = skill_router.apply_terminal_transition(
+            copy.deepcopy(state),
+            {"task_id": "TASK-1", "task_class": "research_data"},
+            "COMPLETE",
+            "JOB3",
+            self.NOW + timedelta(minutes=5),
+            due_reasons=["roadmap_phase"],
+        )
+
+        self.assertEqual(state, replay)
+
     def test_review_transition_has_no_automatic_refactor_action(self):
         state = self._state()
         transition = skill_router.describe_review_completion(
