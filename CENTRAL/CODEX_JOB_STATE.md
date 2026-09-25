@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f14ce0d7baed2defd80dc7f171ab3e65a40e88ff
@@ -14,7 +14,3 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:diagnosing-bugs|global:tdd|global:implement|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: TASK
-executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-running_main_base: 48ea55df186a152dc88e1ec4303e380d179e1a66
-running_input_blob: f14ce0d7baed2defd80dc7f171ab3e65a40e88ff
