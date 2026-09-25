@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB3-INFORMATION-EXPANSION-T86-PIT-GATE-20260925
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
