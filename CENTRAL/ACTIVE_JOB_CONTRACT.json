@@ -1,67 +1,77 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "GOV-CODEX-RUNTIME-UPGRADE-GPT6-ASTRA-20260925",
-  "task_id": "GOV-CODEX-RUNTIME-UPGRADE-GPT6-ASTRA-20260925",
-  "status": "COMPLETE",
+  "contract_id": "JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925",
+  "task_id": "JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925",
+  "status": "ACTIVE",
   "mainline_job": "JOB3",
   "approved_by_user_on": "2026-09-25",
-  "phase": "POST_JOB3_RUNTIME_MODEL_UPGRADE_COMPLETE",
-  "objective": "Configure future Codex execution for this project to use GPT-6 Astra with high reasoning effort when supported and authorized, without changing strategy logic, model research, Job1/Job2 frozen history, terminal Job3 conclusions, or Job4 authorization. Defer prompt/skill/governance slimming to a later natural maintenance point.",
+  "phase": "JOB3_POST_RESCUE_T86_SOURCE_EVIDENCE_AND_HISTORICAL_REBUILD",
+  "objective": "Resolve the free official TWSE T86 publication/available-at and revision/overwrite evidence gap without relaxing DATA/PROJECT_DATA_TRUST_POLICY.md. If and only if the forward-PIT gate becomes certifiable, immediately reconstruct and validate same-source 2017-2025 T86 in the same task. Do not start Job4 or use 2026 strategy outcomes.",
   "authority_pointers": [
     "CENTRAL/CURRENT_STATUS.md",
     "CENTRAL/WORKSPACE_POLICY.md",
-    "RESULTS/JOB3_INFORMATION_EXPANSION_T86_PIT_GATE_20260925.md"
+    "DATA/PROJECT_DATA_TRUST_POLICY.md",
+    "RESULTS/JOB3_INFORMATION_EXPANSION_T86_PIT_GATE_20260925.md",
+    "DATA/derived/job3_t86_pit_gate_20260925/t86_forward_gate_20260925.json",
+    "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
   ],
   "success_criteria": [
-    "Inspect the installed Codex CLI/app runtime and determine the exact supported mechanism for selecting gpt-6-astra and high reasoning effort",
-    "Prefer a project-scoped Codex configuration if the installed runtime supports it; otherwise use the narrowest supported user-level configuration",
-    "Before mutating any external Codex configuration file, create a timestamped local backup outside the repository and preserve unrelated settings",
-    "Change only the effective model selection and reasoning-effort settings needed for future sessions",
-    "Do not expose, print, move, or rewrite authentication tokens, API keys, credentials, or unrelated Codex settings",
-    "Verify the effective future-session configuration resolves to GPT-6 Astra + high using local CLI/config introspection or an equivalent non-destructive check",
-    "If Astra is unavailable to this account/runtime, do not silently fall back; terminate with exact availability/configuration evidence",
-    "Do not perform the deferred README/AGENTS/skill/prompt/governance slimming in this task"
+    "Use only free official/public evidence to establish the T86 source timing, effective available-at rule, and revision/overwrite semantics strongly enough to satisfy DATA/PROJECT_DATA_TRUST_POLICY.md, or fail closed with exact evidence gap",
+    "Permit live/current T86 observations only for source/PIT evidence and immutable raw provenance; never inspect or use 2026 strategy trades, NAV, PnL, performance, labels, MFE/MAE, benchmark-relative outcomes, or 2026 price-return labels",
+    "Prefer source-native evidence such as official documentation, response metadata, report semantics, or deterministic observed publication behavior; do not substitute paid e-shop timing claims as the free endpoint contract",
+    "When direct source-native release metadata is absent, bounded repeated free-endpoint captures may be used only if they legitimately establish an effective conservative availability/revision contract under the project trust policy; document why that evidence is sufficient rather than assuming it",
+    "If forward certification passes, immediately reconstruct 2017-2025 same-source T86 without another user gate",
+    "Historical reconstruction must verify trading-date/security coverage, schema/units, deterministic replay, provenance/hashes, conservative earliest-use timing, revision treatment, explicit gaps, and no outcome-derived filling",
+    "Do not perform alpha tuning, Rescue reopening, model promotion, or Job4 optimization in this task"
   ],
   "execution_scope": {
     "ordered_blocks": [
-      "R0_RUNTIME_AND_CONFIG_DISCOVERY",
-      "R1_SCOPED_CONFIG_BACKUP",
-      "R2_GPT6_ASTRA_HIGH_CONFIGURATION",
-      "R3_EFFECTIVE_CONFIG_VERIFICATION",
-      "R4_TERMINAL_EVIDENCE"
+      "T0_RECONCILE_PRIOR_T86_BLOCKER",
+      "T1_SOURCE_NATIVE_TIMING_AND_REVISION_EVIDENCE",
+      "T2_FORWARD_PIT_CERTIFICATION_DECISION",
+      "T3_2017_2025_HISTORICAL_RECONSTRUCTION",
+      "T4_HISTORICAL_COVERAGE_SCHEMA_REPLAY_VALIDATION",
+      "T5_CANONICAL_SOURCE_AUTHORITY_SYNC",
+      "T6_TERMINAL_DECISION_PACKAGE"
     ],
     "outer_transaction": "TASK",
-    "autonomy_rule": "Run continuously through configuration and verification. Do not stop after discovery or backup unless an actual access/runtime blocker makes configuration impossible.",
-    "terminal_gate": "CODEX_RUNTIME_MODEL_UPGRADE_COMPLETE_OR_EXACT_BLOCKER"
+    "autonomy_rule": "Run continuously. Do not stop after one source probe, one capture, forward certification, or historical download. Once T2 passes, proceed directly through T3-T6. Fail closed only when the forward trust gate remains unresolved after exhausting lawful free-source evidence available to this task or when a genuine external dependency blocks all remaining work.",
+    "terminal_gate": "JOB3_T86_TIMING_REVISION_REBUILD_COMPLETE__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
     "Job1 and Job2 frozen history remain immutable",
-    "Terminal Job3 Rescue and T86 evidence conclusions remain immutable",
+    "Terminal Job3 Rescue conclusion remains immutable",
+    "Prior T86 gate evidence remains immutable historical evidence; this task may supersede only its forward-source verdict with new evidence",
     "Job4 remains not authorized",
     "2026 strategy outcomes remain sealed",
-    "No strategy/model parameter, research candidate, source/PIT rule, or backtest output may be changed",
-    "No broad README/AGENTS/skill/prompt/governance cleanup in this task",
-    "No silent fallback from GPT-6 Astra to another model"
+    "No paid source acquisition",
+    "No alpha/selection/ranking/sizing/lifecycle tuning or model promotion in this task",
+    "No historical T86 use unless T2 forward certification passes"
   ],
   "allowed_autonomous_decisions": [
-    "Inspect Codex CLI/app version, help, model/config commands and non-secret configuration files",
-    "Choose project-scoped versus user-scoped configuration based on what the installed runtime actually supports",
-    "Create an external backup of the affected Codex configuration before mutation",
-    "Set the exact supported GPT-6 Astra model identifier and high reasoning setting",
-    "Run a non-destructive effective-config/model availability smoke check"
+    "Search official/free TWSE documentation and free endpoint behavior for T86 timing, available-at, revision and overwrite evidence",
+    "Capture bounded repeated current T86 source snapshots with timestamps, headers, raw hashes and schema sidecars when needed for source-certification evidence",
+    "Define the most conservative lawful earliest-use rule supported by the evidence",
+    "Implement or repair deterministic T86 capture, normalize and replay tooling and focused tests",
+    "If forward certification passes, download/reconstruct 2017-2025 T86 directly and materialize durable raw/derived provenance",
+    "Update DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv, DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv, DATA/DATA_CATALOG.md, DATA/SOURCE_MANIFEST.md and an exact source-specific contract only to the extent supported by evidence",
+    "Classify unavoidable missing dates/rows explicitly rather than filling from outcomes"
   ],
   "reserved_user_decisions": [
-    "Accepting a fallback model if GPT-6 Astra is unavailable",
-    "Changing reasoning effort away from High as the project default",
-    "Starting deferred prompt/skill/governance slimming",
-    "Starting Job4 or reopening Job3 research"
+    "Any weakening of DATA/PROJECT_DATA_TRUST_POLICY.md",
+    "Any paid-source route",
+    "Any model/strategy use of reconstructed T86",
+    "Reopening Job3 Rescue or starting Job4",
+    "Any use of 2026 strategy outcomes"
   ],
   "closure_criteria": [
-    "Produce RESULTS/CODEX_RUNTIME_MODEL_UPGRADE_GPT6_ASTRA_20260925.md",
-    "Conclude CODEX_GPT6_ASTRA_HIGH_CONFIGURED or CODEX_GPT6_ASTRA_BLOCKED with exact reason",
-    "Synchronize CENTRAL/CURRENT_STATUS.md while preserving Job3/T86 terminal conclusions and Job4-not-started state",
-    "Do not commit external Codex config or its backup into this repository"
+    "Produce RESULTS/JOB3_T86_TIMING_REVISION_HISTORICAL_REBUILD_20260925.md",
+    "Preserve machine-readable evidence under DATA/derived/job3_t86_rebuild_20260925/",
+    "Conclude exactly one of T86_FORWARD_TIMING_REVISION_BLOCKED, T86_FORWARD_CERTIFIED__HISTORICAL_REBUILD_FAILED, or T86_FORWARD_CERTIFIED__HISTORICAL_REBUILD_VERIFIED",
+    "If historical rebuild verifies, report exact date/security coverage, gaps, canonical field mapping, earliest-use semantics, source hashes/manifests and deterministic replay result",
+    "Leave Job3 Rescue conclusion unchanged, Job4 unopened, and 2026 strategy outcomes sealed"
   ],
-  "provenance": "User authorized immediate project-development AI upgrade on 2026-09-25 and explicitly chose to defer non-mandatory document/governance slimming until a later project milestone."
+  "provenance": "User selected path A on 2026-09-25 and explicitly authorized direct 2017-2025 reconstruction in the same task immediately after the T86 forward timing/revision gate passes."
 }
