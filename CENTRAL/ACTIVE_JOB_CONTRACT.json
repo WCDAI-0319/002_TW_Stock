@@ -1,77 +1,81 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925",
-  "task_id": "JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925",
-  "status": "COMPLETE",
+  "contract_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+  "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+  "status": "ACTIVE",
   "mainline_job": "JOB3",
   "approved_by_user_on": "2026-09-25",
-  "phase": "JOB3_POST_RESCUE_T86_SOURCE_EVIDENCE_AND_HISTORICAL_REBUILD",
-  "objective": "Resolve the free official TWSE T86 publication/available-at and revision/overwrite evidence gap without relaxing DATA/PROJECT_DATA_TRUST_POLICY.md. If and only if the forward-PIT gate becomes certifiable, immediately reconstruct and validate same-source 2017-2025 T86 in the same task. Do not start Job4 or use 2026 strategy outcomes.",
+  "phase": "JOB3_POST_RESCUE_T86_INFORMATION_VALUE_TEST",
+  "objective": "Measure whether reconstructed, trust-qualified TWSE T86 institutional-flow data adds decision-time information beyond the incumbent ret20 ranking. Compare ret20, T86-only, and ret20+T86 using diagnostic separability and pure-ranking 2017-2025 YEARLY_RESET NAV while holding all non-ranking modules fixed. This task does not reopen Job3 Rescue, promote a model, or start Job4.",
   "authority_pointers": [
     "CENTRAL/CURRENT_STATUS.md",
-    "CENTRAL/WORKSPACE_POLICY.md",
     "DATA/PROJECT_DATA_TRUST_POLICY.md",
-    "RESULTS/JOB3_INFORMATION_EXPANSION_T86_PIT_GATE_20260925.md",
-    "DATA/derived/job3_t86_pit_gate_20260925/t86_forward_gate_20260925.json",
+    "DATA/T86_OBSERVED_VERSION_CONTRACT.md",
+    "RESULTS/JOB3_T86_TIMING_REVISION_HISTORICAL_REBUILD_20260925.md",
+    "DATA/derived/job3_t86_rebuild_20260925/terminal_summary.json",
     "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
-    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+    "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md"
   ],
   "success_criteria": [
-    "Use only free official/public evidence to establish the T86 source timing, effective available-at rule, and revision/overwrite semantics strongly enough to satisfy DATA/PROJECT_DATA_TRUST_POLICY.md, or fail closed with exact evidence gap",
-    "Permit live/current T86 observations only for source/PIT evidence and immutable raw provenance; never inspect or use 2026 strategy trades, NAV, PnL, performance, labels, MFE/MAE, benchmark-relative outcomes, or 2026 price-return labels",
-    "Prefer source-native evidence such as official documentation, response metadata, report semantics, or deterministic observed publication behavior; do not substitute paid e-shop timing claims as the free endpoint contract",
-    "When direct source-native release metadata is absent, bounded repeated free-endpoint captures may be used only if they legitimately establish an effective conservative availability/revision contract under the project trust policy; document why that evidence is sufficient rather than assuming it",
-    "If forward certification passes, immediately reconstruct 2017-2025 same-source T86 without another user gate",
-    "Historical reconstruction must verify trading-date/security coverage, schema/units, deterministic replay, provenance/hashes, conservative earliest-use timing, revision treatment, explicit gaps, and no outcome-derived filling",
-    "Do not perform alpha tuning, Rescue reopening, model promotion, or Job4 optimization in this task"
+    "Use only T86 fields whose historical semantics are valid under DATA/T86_OBSERVED_VERSION_CONTRACT.md; do not assume legacy/modern foreign or total equivalence where it is not proven",
+    "Build a small pre-declared PIT-safe T86 feature family using only reconstructed observations available by the declared earliest-use rule",
+    "Measure leader-label separability diagnostically for T86 features and incremental separability beyond ret20 without using leader labels at inference time",
+    "Compare exactly three primary ranking families: existing RET20_PRIORITY_ONLY reference, strongest defensible T86-only score, and RET20+T86 combined score",
+    "Use only a bounded neighbourhood around any T86 formulation that shows real incremental information; no giant grid or year-specific optimization",
+    "For pure-ranking NAV, hold frozen universe, Select eligibility, Entry, Exit, LIGHT_SWITCH_015 G, OBS10, sizing/add-reduce semantics, execution, shared cash, per-code caps and no-leverage accounting fixed",
+    "Run identical 2017-2025 YEARLY_RESET NAV and formal 0050 comparison for T86-only and RET20+T86 serious candidates",
+    "Report annual return/year-end wealth, 2019/2024/2025 formal excess and gap closure, MDD, utilization, idle cash, turnover, cap invariants, and leader funding conversion metrics",
+    "Do not inspect or use 2026 strategy outcomes",
+    "Do not promote a model or automatically reopen Job3 Rescue/Job4"
   ],
   "execution_scope": {
     "ordered_blocks": [
-      "T0_RECONCILE_PRIOR_T86_BLOCKER",
-      "T1_SOURCE_NATIVE_TIMING_AND_REVISION_EVIDENCE",
-      "T2_FORWARD_PIT_CERTIFICATION_DECISION",
-      "T3_2017_2025_HISTORICAL_RECONSTRUCTION",
-      "T4_HISTORICAL_COVERAGE_SCHEMA_REPLAY_VALIDATION",
-      "T5_CANONICAL_SOURCE_AUTHORITY_SYNC",
-      "T6_TERMINAL_DECISION_PACKAGE"
+      "T0_INPUT_AND_SEMANTIC_GATE",
+      "T1_T86_FEATURE_CONSTRUCTION",
+      "T2_SEPARABILITY_AND_INCREMENTAL_INFORMATION",
+      "T3_BOUNDED_SCORE_NEIGHBOURHOOD",
+      "T4_PURE_RANKING_STATEFUL_NAV",
+      "T5_CAUSAL_COMPARISON_AND_DECISION_PACKAGE"
     ],
     "outer_transaction": "TASK",
-    "autonomy_rule": "Run continuously. Do not stop after one source probe, one capture, forward certification, or historical download. Once T2 passes, proceed directly through T3-T6. Fail closed only when the forward trust gate remains unresolved after exhausting lawful free-source evidence available to this task or when a genuine external dependency blocks all remaining work.",
-    "terminal_gate": "JOB3_T86_TIMING_REVISION_REBUILD_COMPLETE__AWAITING_USER_DECISION"
+    "autonomy_rule": "Run continuously from semantic gate through terminal comparison. Do not stop after feature construction, separability, or one NAV. If a candidate fails, continue through the remaining pre-authorized comparison family.",
+    "terminal_gate": "JOB3_T86_INFORMATION_VALUE_TEST_COMPLETE__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
     "Job1 and Job2 frozen history remain immutable",
-    "Terminal Job3 Rescue conclusion remains immutable",
-    "Prior T86 gate evidence remains immutable historical evidence; this task may supersede only its forward-source verdict with new evidence",
+    "Terminal Job3 Rescue conclusion remains immutable; this task is a bounded post-Rescue information test",
+    "T86 source reconstruction authority is consumed as evidence, not rewritten except for exact task-owned derived research outputs",
     "Job4 remains not authorized",
     "2026 strategy outcomes remain sealed",
-    "No paid source acquisition",
-    "No alpha/selection/ranking/sizing/lifecycle tuning or model promotion in this task",
-    "No historical T86 use unless T2 forward certification passes"
+    "No year/date identity, future return, future winner, MFE/MAE, benchmark-leader hindsight, post-exit future return or 2026 information may enter a live score",
+    "No model promotion, Freeze, Select/Entry/Exit/G/sizing/lifecycle retuning in this task",
+    "Do not treat all selectType=ALL instruments as a strategy universe expansion"
   ],
   "allowed_autonomous_decisions": [
-    "Search official/free TWSE documentation and free endpoint behavior for T86 timing, available-at, revision and overwrite evidence",
-    "Capture bounded repeated current T86 source snapshots with timestamps, headers, raw hashes and schema sidecars when needed for source-certification evidence",
-    "Define the most conservative lawful earliest-use rule supported by the evidence",
-    "Implement or repair deterministic T86 capture, normalize and replay tooling and focused tests",
-    "If forward certification passes, download/reconstruct 2017-2025 T86 directly and materialize durable raw/derived provenance",
-    "Update DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv, DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv, DATA/DATA_CATALOG.md, DATA/SOURCE_MANIFEST.md and an exact source-specific contract only to the extent supported by evidence",
-    "Classify unavoidable missing dates/rows explicitly rather than filling from outcomes"
+    "Choose a small set of semantically valid T86 flow windows/normalizations supported by the reconstructed fields and canonical turnover data",
+    "Use investment-trust, dealer, modern foreign and other T86 fields only where their regime semantics are defensible; censor unavailable/non-comparable values rather than filling",
+    "Construct cross-sectional ranks/percentiles and small interpretable T86 scores",
+    "Run diagnostic leader AUC/rank-lift/enrichment and same-date control comparisons",
+    "Run T86-only and ret20-plus-T86 pure-ranking stateful NAV with frozen non-ranking modules",
+    "Test a weak/center/strong or equivalent three-point neighbourhood only if the center T86 formulation shows incremental value",
+    "Preserve meaningful rejected candidates and exact reason"
   ],
   "reserved_user_decisions": [
-    "Any weakening of DATA/PROJECT_DATA_TRUST_POLICY.md",
-    "Any paid-source route",
-    "Any model/strategy use of reconstructed T86",
-    "Reopening Job3 Rescue or starting Job4",
-    "Any use of 2026 strategy outcomes"
+    "Reopening Job3 Rescue based on this evidence",
+    "Starting Job4",
+    "Promoting or Freezing a T86-enabled model",
+    "Changing the T86 source trust semantics",
+    "Using paid data or 2026 strategy outcomes"
   ],
   "closure_criteria": [
-    "Produce RESULTS/JOB3_T86_TIMING_REVISION_HISTORICAL_REBUILD_20260925.md",
-    "Preserve machine-readable evidence under DATA/derived/job3_t86_rebuild_20260925/",
-    "Conclude exactly one of T86_FORWARD_TIMING_REVISION_BLOCKED, T86_FORWARD_CERTIFIED__HISTORICAL_REBUILD_FAILED, or T86_FORWARD_CERTIFIED__HISTORICAL_REBUILD_VERIFIED",
-    "If historical rebuild verifies, report exact date/security coverage, gaps, canonical field mapping, earliest-use semantics, source hashes/manifests and deterministic replay result",
-    "Leave Job3 Rescue conclusion unchanged, Job4 unopened, and 2026 strategy outcomes sealed"
+    "Produce RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+    "Preserve machine-readable outputs under DATA/derived/job3_t86_information_value_20260925/",
+    "Conclude exactly one of T86_NO_INCREMENTAL_INFORMATION_VALUE, T86_INCREMENTAL_SEPARABILITY_NO_NAV_VALUE, or T86_INCREMENTAL_INFORMATION_AND_NAV_VALUE_SUPPORTED",
+    "Quantify the effect relative to RET20_PRIORITY_ONLY and formal 0050 for 2019/2024/2025",
+    "Leave Job3 Rescue terminal, Job4 unopened, model unpromoted, and 2026 outcomes sealed"
   ],
-  "provenance": "User selected path A on 2026-09-25 and explicitly authorized direct 2017-2025 reconstruction in the same task immediately after the T86 forward timing/revision gate passes."
+  "provenance": "User explicitly authorized the proposed bounded T86 information-value test on 2026-09-25 after T86 forward certification and 2017-2025 historical reconstruction completed."
 }
