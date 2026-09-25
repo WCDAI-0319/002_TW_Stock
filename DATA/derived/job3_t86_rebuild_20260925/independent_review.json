@@ -1,0 +1,21 @@
+{
+  "task_id": "JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925",
+  "scope": "Code/semantics review; full materialized coverage is separately computed by historical_validation.json.",
+  "standards_reviewer": "t86_code_standards",
+  "spec_and_source_reviewer": "t86_official_evidence",
+  "standards_disposition": "No remaining blocker in reviewed fixes. Updated full-inventory reconciliation is required after the old loaded acquisition process exits.",
+  "resolved_findings": [
+    "Capture/network failures and incomplete attempt directories cannot disappear or silently fall back.",
+    "Certification no longer relies on assertions removable by optimized Python.",
+    "Source identity, scope/units/count, schema/groups and clock ordering are checked.",
+    "Historical verdict is conditional on computed coverage and explicit boolean semantics approval, not predetermined.",
+    "Conflicting same-date raw hashes and incomplete captures become explicit quarantine/gaps.",
+    "Incomplete-only captures count as attempted, not unattempted.",
+    "Historical publication time remains unknown; reconstructed next-session time is separately labeled.",
+    "Legacy comparable foreign is NA, with native unsplit amount retained. Dealer net is not incorrectly labeled domestic-only or adjusted twice."
+  ],
+  "source_disposition": "Low-revision policy permits conditional next-session reconstruction with explicit field censoring. Missing historical live captures/exact timestamps and hypothetical publisher corrections alone do not force failure. No fixed free-endpoint SLA or non-revision warranty is claimed.",
+  "verification": "Final focused suite passed 31 tests. Fresh reconciliation verified all 2194 dates. Independent export/artifact checks are recorded in verification_checks.json.",
+  "nonblocking_note": "Small duplicated hash/decompression helpers were not refactored solely for style during this bounded source task.",
+  "authorization": "No source verdict authorizes strategy/model use, Rescue reopening, Job4 or 2026 strategy outcomes."
+}

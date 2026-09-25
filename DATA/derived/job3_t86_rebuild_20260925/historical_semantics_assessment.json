@@ -1,0 +1,28 @@
+{
+  "task_id": "JOB3-T86-TIMING-REVISION-HISTORICAL-REBUILD-20260925",
+  "historical_timing_and_semantics_verified": true,
+  "scope": "Approved timing/field-censoring semantics only. Final verified reconstruction additionally requires complete reconciled calendar and successful raw replay.",
+  "policy_exception_considered": "Low-revision-risk daily close-derived data may use conservative next-session reconstruction; historical live captures and exact old publication timestamps are not universal prerequisites.",
+  "supporting_evidence": [
+    "Native T86 notes use original transactions and exclude brokerage adjustments, reducing one documented revision mechanism.",
+    "Current same-date byte-identical captures establish observed interval stability only.",
+    "2017-01-03 English/Chinese canonical net fields agree for 5354 of 5354 unique codes.",
+    "Legacy comparable foreign is now NA while native unsplit amounts and regime are retained; no missing split is manufactured.",
+    "The 2026-09-24 report was captured before the next scheduled session on 2026-09-29; the holiday interval is supporting evidence, not an ordinary overnight publication SLA.",
+    "No concrete routine delayed-publication or retrospective-restatement evidence was established by the bounded official-source review. Hypothetical publisher errors alone do not defeat the policy exception."
+  ],
+  "residual_uncertainty": [
+    "Original historical publication clocks and first-published vintages remain unknown; this is reconstruction, not retroactive PIT_CERTIFIED.",
+    "Source-native notes do not guarantee TWSE never corrects its own errors. The low-revision policy assumption accepts this residual risk, not a non-revision warranty.",
+    "Next-session availability is a policy-authorized reconstruction inference, not a source-guaranteed deadline. Future late/missing captures still yield no admissible input.",
+    "Legacy foreign is not equivalent to modern ex-foreign-dealer foreign; comparable field coverage remains explicitly censored. total_net is native-regime total, not independently proven cross-regime-equivalent.",
+    "ALL means source-returned rows including non-common-stock instruments, not proof of a complete listed-security universe."
+  ],
+  "timing_basis": "LOW_REVISION_NEXT_SESSION_RECONSTRUCTION_ASSUMPTION",
+  "reconstructed_earliest_use": "Next hash-pinned official calendar session at 09:00 Asia/Taipei; terminal 2025-12-31 maps to 2026-01-02 using official holiday metadata.",
+  "historical_available_at": null,
+  "clock_treatment": "Actual capture/validation clocks remain unchanged. Reconstructed earliest use is separate, never a backdated observation.",
+  "revision_treatment": "Pin this immutable reconstruction vintage. Conflicting raw hashes or incomplete attempts become explicit date gaps. Invalid schema/arithmetic and missing security rows are NA/quarantined, never interpolated or outcome-filled. Preserve failed attempts after recovery.",
+  "decision": "Accept bounded next-session reconstruction semantics and explicit legacy field censoring under unchanged trust policy, conditional on complete reconciled inventory/replay validation. No strategy/model use, Rescue reopening, Job4, or 2026 strategy outcomes are authorized.",
+  "review": "Independent official-source/spec review supports this conditional interpretation; code review confirms conflict/orphan/source-clock checks. Final coverage verdict remains computed, not predetermined."
+}

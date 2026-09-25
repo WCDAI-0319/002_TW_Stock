@@ -1,5 +1,29 @@
 # Source Manifest
 
+## T86 observed-version source evidence (2026-09-25)
+
+Official TWSE T86 source identity and semantics are in
+`DATA/T86_OBSERVED_VERSION_CONTRACT.md`. This source-only task retains immutable
+raw responses at ignored `DATA/raw/job3_t86_rebuild_20260925/`, with raw/compressed
+hashes, timestamps, schema and normalized replay hashes in
+`DATA/derived/job3_t86_rebuild_20260925/forward_gate.json`,
+`historical_capture_manifest.json`, `historical_attempts.json`, and
+`historical_normalization_manifest.json` in that same derived directory.
+`artifact_manifest.json` records retained task-source file hashes and sizes.
+Calendar provenance is the existing official MI_INDEX source-date manifest
+SHA256 `6ba3ba4f0c7448eb341e79be23c1a88ffba3db346e4097345a240b6f58ebad2f`.
+Historical reconstruction is `HISTORICAL_VERIFIED_RECONSTRUCTION`: 2,194/2,194
+dates, 24,745,170 rows, zero date gaps; 2,888 attempt receipts are retained.
+Legacy comparable foreign is NA for 236 dates / 1,737,196 rows. Reconstructed next-session
+09:00 Asia/Taipei earliest use is a separately labeled low-revision policy assumption,
+not observed publication. No historical available-at is backfilled.
+Local raw retention does not mean a fresh Git clone includes those ignored files.
+Use final normalization-manifest paths/hashes only; superseded intermediate exports
+remain evidence. Forward capability is `FORWARD_PIT_CERTIFIABLE` for observed versions;
+the source route recovered, but the observed 2026-09-24 report's later failed recapture
+still blocks its current admission. Source capability is not an uptime guarantee.
+Strategy/model use remains unapproved; frozen models and prior results are unchanged.
+
 Status: ACTIVE
 
 Current Job1 frozen-reference provenance: `JOB80-RESEARCH-CONTRACT` and `JOB80-RETAINED-LEDGER` are tracked JOB80R research outputs; their immutable Git identities remain in Job history and they retain `PIT_PROXY_RESEARCH_ONLY` status.

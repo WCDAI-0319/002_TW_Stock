@@ -1,0 +1,250 @@
+[
+  {
+    "url": "https://www.twse.com.tw/rwd/en/fund/T86?date=20180105&selectType=ALL&response=json",
+    "started_at": "2026-09-25T05:03:53.681401+00:00",
+    "status": 308,
+    "error": "HTTPError",
+    "headers": {
+      "Date": "Fri, 25 Sep 2026 05:03:54 GMT",
+      "Location": "/rwd/en/fund/T86?date=20180105&selectType=ALL&response=json",
+      "Content-Type": "application/octet-stream",
+      "Retry-After": null
+    },
+    "completed_at": "2026-09-25T05:03:54.226251+00:00",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "payload_bytes": 0,
+    "raw_path": "DATA/raw/job3_t86_rebuild_20260925/route_diagnostics/1371e7e5aac6441a8f853e61065d89d1/payload.bin"
+  },
+  {
+    "url": "https://www.twse.com.tw/fund/T86?date=20180105&selectType=ALL&response=json",
+    "started_at": "2026-09-25T05:11:46.938309+00:00",
+    "status": 200,
+    "final_url": "https://www.twse.com.tw/fund/T86?date=20180105&selectType=ALL&response=json",
+    "headers": {
+      "Date": "Fri, 25 Sep 2026 05:11:47 GMT",
+      "Location": null,
+      "Content-Type": "application/json;charset=UTF-8",
+      "Retry-After": null
+    },
+    "completed_at": "2026-09-25T05:11:47.988286+00:00",
+    "raw_sha256": "b56357a4d3d58dbbe92ef11662e927ecfe039cb01443bddf20bf7e52e58df450",
+    "payload_bytes": 1147171,
+    "raw_path": "DATA/raw/job3_t86_rebuild_20260925/route_diagnostics/1bf5ea6b84fd4aa597d0bb8d4ee7eb56/payload.bin",
+    "fields": [
+      "證券代號",
+      "證券名稱",
+      "外陸資買進股數(不含外資自營商)",
+      "外陸資賣出股數(不含外資自營商)",
+      "外陸資買賣超股數(不含外資自營商)",
+      "外資自營商買進股數",
+      "外資自營商賣出股數",
+      "外資自營商買賣超股數",
+      "投信買進股數",
+      "投信賣出股數",
+      "投信買賣超股數",
+      "自營商買賣超股數",
+      "自營商買進股數(自行買賣)",
+      "自營商賣出股數(自行買賣)",
+      "自營商買賣超股數(自行買賣)",
+      "自營商買進股數(避險)",
+      "自營商賣出股數(避險)",
+      "自營商買賣超股數(避險)",
+      "三大法人買賣超股數"
+    ],
+    "groups": null,
+    "row_count": 8779,
+    "report_date": "20180105"
+  },
+  {
+    "url": "https://www.twse.com.tw/rwd/en/fund/T86?date=20260924&selectType=ALL&response=json",
+    "started_at": "2026-09-25T05:11:53.001220+00:00",
+    "status": 200,
+    "final_url": "https://www.twse.com.tw/rwd/en/fund/T86?date=20260924&selectType=ALL&response=json",
+    "headers": {
+      "Date": "Fri, 25 Sep 2026 05:11:54 GMT",
+      "Location": null,
+      "Content-Type": "application/json;charset=UTF-8",
+      "Retry-After": null
+    },
+    "completed_at": "2026-09-25T05:11:54.510530+00:00",
+    "raw_sha256": "bb2f2be1e68040b35c18c97851a91259bcda4c2da9967584f303635d3aee8f0e",
+    "payload_bytes": 1746162,
+    "raw_path": "DATA/raw/job3_t86_rebuild_20260925/route_diagnostics/51d9bf1cade44967ad2bd7abd9ff3877/payload.bin",
+    "fields": [
+      "Security Code",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Dealers Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Difference"
+    ],
+    "groups": [
+      {
+        "start": 0,
+        "span": 1,
+        "title": ""
+      },
+      {
+        "start": 1,
+        "span": 3,
+        "title": "Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)"
+      },
+      {
+        "start": 4,
+        "span": 3,
+        "title": "Foreign Dealers"
+      },
+      {
+        "start": 7,
+        "span": 3,
+        "title": "Securities Investment Trust Companies"
+      },
+      {
+        "start": 10,
+        "span": 1,
+        "title": "Dealers Difference"
+      },
+      {
+        "start": 11,
+        "span": 3,
+        "title": "Dealers (Proprietary)"
+      },
+      {
+        "start": 14,
+        "span": 3,
+        "title": "Dealers (Hedge)"
+      },
+      {
+        "start": 17,
+        "span": 1,
+        "title": ""
+      }
+    ],
+    "row_count": 16765,
+    "report_date": "20260924"
+  },
+  {
+    "url": "https://www.twse.com.tw/rwd/en/fund/T86?date=20180105&selectType=ALL&response=json",
+    "started_at": "2026-09-25T05:11:40.889541+00:00",
+    "status": 200,
+    "final_url": "https://www.twse.com.tw/rwd/en/fund/T86?date=20180105&selectType=ALL&response=json",
+    "headers": {
+      "Date": "Fri, 25 Sep 2026 05:11:41 GMT",
+      "Location": null,
+      "Content-Type": "application/json;charset=UTF-8",
+      "Retry-After": null
+    },
+    "completed_at": "2026-09-25T05:11:41.930030+00:00",
+    "raw_sha256": "d6658d271a53c5e6ea99a20e0745b9a8c5d8cdd813fd0f0aa7f40f11b36f2529",
+    "payload_bytes": 936930,
+    "raw_path": "DATA/raw/job3_t86_rebuild_20260925/route_diagnostics/57d61a9b28a445d58b3dbe8250b5c328/payload.bin",
+    "fields": [
+      "Security Code",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Dealers Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Buy",
+      "Total Sell",
+      "Difference",
+      "Total Difference"
+    ],
+    "groups": [
+      {
+        "start": 0,
+        "span": 1,
+        "title": ""
+      },
+      {
+        "start": 1,
+        "span": 3,
+        "title": "Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)"
+      },
+      {
+        "start": 4,
+        "span": 3,
+        "title": "Foreign Dealers"
+      },
+      {
+        "start": 7,
+        "span": 3,
+        "title": "Securities Investment Trust Companies"
+      },
+      {
+        "start": 10,
+        "span": 1,
+        "title": "Dealers Difference"
+      },
+      {
+        "start": 11,
+        "span": 3,
+        "title": "Dealers (Proprietary)"
+      },
+      {
+        "start": 14,
+        "span": 3,
+        "title": "Dealers (Hedge)"
+      },
+      {
+        "start": 17,
+        "span": 1,
+        "title": ""
+      }
+    ],
+    "row_count": 8779,
+    "report_date": "20180105"
+  },
+  {
+    "url": "https://www.twse.com.tw/rwd/en/fund/T86?date=20260924&selectType=ALL&response=json",
+    "started_at": "2026-09-25T05:04:04.653242+00:00",
+    "status": 308,
+    "error": "HTTPError",
+    "headers": {
+      "Date": "Fri, 25 Sep 2026 05:04:05 GMT",
+      "Location": "/rwd/en/fund/T86?date=20260924&selectType=ALL&response=json",
+      "Content-Type": "application/octet-stream",
+      "Retry-After": null
+    },
+    "completed_at": "2026-09-25T05:04:05.126945+00:00",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "payload_bytes": 0,
+    "raw_path": "DATA/raw/job3_t86_rebuild_20260925/route_diagnostics/a8c85dd189954044b22e09d4c832f8de/payload.bin"
+  },
+  {
+    "url": "https://www.twse.com.tw/fund/T86?date=20180105&selectType=ALL&response=json",
+    "started_at": "2026-09-25T05:03:59.229869+00:00",
+    "status": 308,
+    "error": "HTTPError",
+    "headers": {
+      "Date": "Fri, 25 Sep 2026 05:03:59 GMT",
+      "Location": "/fund/T86?date=20180105&selectType=ALL&response=json",
+      "Content-Type": "application/octet-stream",
+      "Retry-After": null
+    },
+    "completed_at": "2026-09-25T05:03:59.649155+00:00",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "payload_bytes": 0,
+    "raw_path": "DATA/raw/job3_t86_rebuild_20260925/route_diagnostics/bce533706d5a4125bbec74fb24b12ece/payload.bin"
+  }
+]

@@ -1,5 +1,27 @@
 # Data Catalog
 
+## T86 observed-version evidence (2026-09-25)
+
+`SRC_TWG_P3_8` has prospective observed-version reconstruction capability, not a
+fixed publication SLA or historical PIT certification. The sole source-specific
+timing/schema/revision contract is `DATA/T86_OBSERVED_VERSION_CONTRACT.md`.
+Raw provenance: ignored `DATA/raw/job3_t86_rebuild_20260925/`; measured coverage,
+replay hashes and gaps: `DATA/derived/job3_t86_rebuild_20260925/`.
+Verified reconstruction panels: ignored `DATA/cleaned/job3_t86_rebuild_20260925/`;
+resolve exact current paths/hashes only through `historical_normalization_manifest.json`.
+Historical observed availability remains unknown; separately labeled reconstructed
+earliest use is next source-calendar session 09:00 Asia/Taipei under the low-revision
+policy assumption, not a source-guaranteed publication deadline.
+Daily integer-share fields normalize security code, foreign, trust, dealer and
+institutional total net. Early historical foreign is explicitly `LEGACY_FOREIGN_UNSPLIT`.
+Full 2017–2025 reconstruction has 2,194 dates / 24,745,170 rows, zero date gaps.
+Comparable foreign is NA for 236 legacy dates / 1,737,196 rows; native unsplit
+foreign is retained separately. Native total is not independently proven equivalent
+across regimes. ALL report rows include non-common-stock instruments, not a complete
+listed-stock universe claim. Current 2026 raw is source-certification-only.
+Disposition: `HISTORICAL_VERIFIED_RECONSTRUCTION`, not retroactive `PIT_CERTIFIED`.
+Strategy/model use remains blocked pending explicit user authorization; no promotion.
+
 Status: ACTIVE
 
 ## Data Authority
