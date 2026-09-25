@@ -73,6 +73,18 @@ Job 1 is a pure core alpha baseline and may not consume G as an active Select/En
 
 Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Job 4 exclusively owns approved G-conditioned cross-module interaction optimization, including any Select/Entry/Profit/Exit sensitivity to frozen G outputs. No alpha branch may redefine or tune G from alpha outcomes.
 
+#### Job4 approved research interface
+
+The active Job4 Contract may create research-only downstream interfaces that
+consume the most recent decision-time G state. Entry actions use the prior
+observable decision and execute no earlier than the next observable tradable
+open. Held-position lifecycle may respond to later observable G, but cannot
+rewrite an earlier decision. Missing/unknown G is explicit and conservative.
+Each G-conditioned successor has a same-module GLOBAL and no-op comparator;
+G-conditioned parameters cannot redefine G, relax zero-cap RED permission, or
+expand risk as G worsens. These interfaces are Candidate/research evidence only
+until an explicit user Freeze updates a complete Module Version.
+
 #### Latest Approved TW-G Fingerprint
 
 - Pool budgets P1-P7 are `25/15/20/12/12/8/8`.

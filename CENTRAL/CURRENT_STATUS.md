@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB3_RESCUE_COMPLETE__T86_INFORMATION_VALUE_TEST_COMPLETE__2026_STRATEGY_SEALED`
+mainline_status: `JOB4_G_CONDITIONED_ONE_SHOT_ACTIVATED__JOB3_TERMINALS_PRESERVED__2026_STRATEGY_SEALED`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB3_T86_INFORMATION_VALUE_TEST_COMPLETE__AWAITING_USER_DECISION__JOB4_NOT_STARTED`
+job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__ACTIVATED__READY_PUBLICATION_PENDING`
 
 ## Operative truth
 
@@ -13,12 +13,15 @@ job_status: `JOB3_T86_INFORMATION_VALUE_TEST_COMPLETE__AWAITING_USER_DECISION__J
 - Trust20 failed the incremental gate. Diagnostic-selected dealer20 persistence showed exploratory conditional AUC 0.51870, but its combined center improved only 3/8 invested years (mean increment -0.11693 pp versus ret20); weak/strong neighbours also had negative mean increments.
 - All non-ranking modules and the frozen execution engine stayed unchanged. G/cash checks passed; the inherited UNCAPPED_EQUAL_M convention is not a hard 10% initial per-code cap.
 - No tested T86 ranking is adopted. Source reconstruction remains qualified and is not independent PIT-certified strategy evidence.
-- 2026 strategy outcomes remain sealed. Job4 is not authorized. No model promotion/Freeze is permitted by this task.
+- The user authorized one bounded Job4 G-conditioned recursive optimization transaction: foundation, two optimization rounds, validation-only round and final package under one ROADMAP_JOB lock.
+- Job4 starts from the Job2 frozen composition; ret20 and T86 remain research controls only. G definitions/caps and all prior frozen/terminal evidence remain unchanged.
+- 2026 remains sealed. Job5, model Freeze/adoption, paid sources and trust-policy relaxation remain user decisions.
 - Project Codex runtime remains configured to GPT-6 Astra with High reasoning.
 
 ## Current evidence / authority
 
-- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — completed bounded T86 information-value contract.
+- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active Job4 decision envelope.
+- `docs/superpowers/plans/2026-09-25-job4-execution-plan.md` — canonical bounded execution plan.
 - `RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md` — terminal comparison, trade-offs and limitations.
 - `DATA/derived/job3_t86_information_value_20260925/terminal_summary.json` — terminal machine evidence; adjacent manifests preserve all local research outputs.
 - `DATA/derived/job3_t86_information_value_20260925/VERIFICATION.md` — focused/governance verification and disclosed unrelated full-suite failures.
@@ -31,4 +34,4 @@ job_status: `JOB3_T86_INFORMATION_VALUE_TEST_COMPLETE__AWAITING_USER_DECISION__J
 
 ## Next Gate
 
-`JOB3T86VALUE`: COMPLETE; await user/coordinator decision on any further scoped work. No automatic Rescue reopening, Job4, promotion/Freeze or 2026 access. Deferred architecture review remains due and does not retroactively block this completed in-envelope task.
+`JOB4FINAL`: publish one matching READY pair after activation exact-SHA governance CI, then acquire one ROADMAP_JOB lock and execute FOUNDATION -> ROUND1_MODULES -> ROUND2_INTERACTIONS -> ROUND3_VALIDATION -> FINAL_PACKAGE continuously. No Freeze, Job5 or 2026 outcomes.

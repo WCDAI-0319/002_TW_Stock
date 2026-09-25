@@ -1,83 +1,75 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
-  "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
-  "status": "COMPLETE",
-  "terminal_conclusion": "T86_INCREMENTAL_SEPARABILITY_NO_NAV_VALUE",
-  "terminal_result": "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
-  "mainline_job": "JOB3",
+  "contract_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
+  "task_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
+  "status": "ACTIVE",
+  "mainline_job": "JOB4",
   "approved_by_user_on": "2026-09-25",
-  "phase": "JOB3_POST_RESCUE_T86_INFORMATION_VALUE_TEST",
-  "objective": "Measure whether reconstructed, trust-qualified TWSE T86 institutional-flow data adds decision-time information beyond the incumbent ret20 ranking. Compare ret20, T86-only, and ret20+T86 using diagnostic separability and pure-ranking 2017-2025 YEARLY_RESET NAV while holding all non-ranking modules fixed. This task does not reopen Job3 Rescue, promote a model, or start Job4.",
+  "phase": "JOB4_ONE_SHOT_G_CONDITIONED_RECURSIVE_OPTIMIZATION",
+  "objective": "Determine whether decision-time conditioning on the frozen G state adds robust incremental portfolio value through two bounded optimization rounds, one validation-only round, and one final decision package. Starting composition is COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT. Ret20 and T86 are research controls only, not adopted starting components.",
+  "plan": "docs/superpowers/plans/2026-09-25-job4-execution-plan.md",
   "authority_pointers": [
+    "CENTRAL/SPEC.md",
+    "CENTRAL/ROADMAP.md",
     "CENTRAL/CURRENT_STATUS.md",
-    "DATA/PROJECT_DATA_TRUST_POLICY.md",
-    "DATA/T86_OBSERVED_VERSION_CONTRACT.md",
-    "RESULTS/JOB3_T86_TIMING_REVISION_HISTORICAL_REBUILD_20260925.md",
-    "DATA/derived/job3_t86_rebuild_20260925/terminal_summary.json",
-    "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
-    "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "MODEL/ARCHITECTURE.md",
+    "MODEL/LATEST_MODEL.md",
     "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
-    "RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md"
-  ],
-  "success_criteria": [
-    "Use only T86 fields whose historical semantics are valid under DATA/T86_OBSERVED_VERSION_CONTRACT.md; do not assume legacy/modern foreign or total equivalence where it is not proven",
-    "Build a small pre-declared PIT-safe T86 feature family using only reconstructed observations available by the declared earliest-use rule",
-    "Measure leader-label separability diagnostically for T86 features and incremental separability beyond ret20 without using leader labels at inference time",
-    "Compare exactly three primary ranking families: existing RET20_PRIORITY_ONLY reference, strongest defensible T86-only score, and RET20+T86 combined score",
-    "Use only a bounded neighbourhood around any T86 formulation that shows real incremental information; no giant grid or year-specific optimization",
-    "For pure-ranking NAV, hold frozen universe, Select eligibility, Entry, Exit, LIGHT_SWITCH_015 G, OBS10, sizing/add-reduce semantics, execution, shared cash, per-code caps and no-leverage accounting fixed",
-    "Run identical 2017-2025 YEARLY_RESET NAV and formal 0050 comparison for T86-only and RET20+T86 serious candidates",
-    "Report annual return/year-end wealth, 2019/2024/2025 formal excess and gap closure, MDD, utilization, idle cash, turnover, cap invariants, and leader funding conversion metrics",
-    "Do not inspect or use 2026 strategy outcomes",
-    "Do not promote a model or automatically reopen Job3 Rescue/Job4"
+    "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",
+    "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+    "DATA/derived/job3_t86_information_value_20260925/terminal_summary.json"
   ],
   "execution_scope": {
-    "ordered_blocks": [
-      "T0_INPUT_AND_SEMANTIC_GATE",
-      "T1_T86_FEATURE_CONSTRUCTION",
-      "T2_SEPARABILITY_AND_INCREMENTAL_INFORMATION",
-      "T3_BOUNDED_SCORE_NEIGHBOURHOOD",
-      "T4_PURE_RANKING_STATEFUL_NAV",
-      "T5_CAUSAL_COMPARISON_AND_DECISION_PACKAGE"
-    ],
-    "outer_transaction": "TASK",
-    "autonomy_rule": "Run continuously from semantic gate through terminal comparison. Do not stop after feature construction, separability, or one NAV. If a candidate fails, continue through the remaining pre-authorized comparison family.",
-    "terminal_gate": "JOB3_T86_INFORMATION_VALUE_TEST_COMPLETE__AWAITING_USER_DECISION"
+    "outer_transaction": "ROADMAP_JOB",
+    "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "ordered_blocks": ["FOUNDATION", "ROUND1_MODULES", "ROUND2_INTERACTIONS", "ROUND3_VALIDATION", "FINAL_PACKAGE"],
+    "autonomy_rule": "Acquire one outer RUNNING lock then continue through all ordered blocks. Internal family, candidate and round findings are checkpoints, not user-facing stop points. A failed or blocked path records exact evidence and continues to the next actionable in-envelope path.",
+    "terminal_gate": "JOB4_FINAL_DECISION_PACKAGE__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
-    "Job1 and Job2 frozen history remain immutable",
-    "Terminal Job3 Rescue conclusion remains immutable; this task is a bounded post-Rescue information test",
-    "T86 source reconstruction authority is consumed as evidence, not rewritten except for exact task-owned derived research outputs",
-    "Job4 remains not authorized",
-    "2026 strategy outcomes remain sealed",
-    "No year/date identity, future return, future winner, MFE/MAE, benchmark-leader hindsight, post-exit future return or 2026 information may enter a live score",
-    "No model promotion, Freeze, Select/Entry/Exit/G/sizing/lifecycle retuning in this task",
-    "Do not treat all selectType=ALL instruments as a strategy universe expansion"
+    "Job1 and Job2 freeze/history remain immutable; Job3 Rescue and T86 terminal evidence remain immutable.",
+    "Global G engine, sensors, source rules, state thresholds, four-state taxonomy, exposure-cap mapping, COMPOSITION_027, LIGHT_SWITCH_015 and Recovery Wave2 boundary are fixed.",
+    "No calendar-year/date identity, future return, winner label, MFE/MAE, post-exit return, benchmark hindsight or 2026 information may enter a live rule or candidate choice.",
+    "No leverage, short selling, duplicate full capital for overlapping identities, later-day proceeds funding earlier opens, or hidden cap expansion.",
+    "Job5, 2026 strategy outcomes, Freeze, trust-policy relaxation and paid sources remain unauthorized."
+  ],
+  "foundation_requirements": [
+    "Reconcile exact baseline identities, G ledger, code/version hashes, annual NAV, benchmark convention and local source manifests without globbing superseded artifacts.",
+    "Establish event-order, shared-cash, first-tradable locked-position, YEARLY_RESET eligibility, mark-to-market and initial/add/replacement-cap invariants; a concrete accounting repair is separately versioned and replays comparator and challengers on one basis.",
+    "Perform one scoped architecture review; predeclare outcome-free G-state support threshold and shared-rule fallback before candidate outcomes."
   ],
   "allowed_autonomous_decisions": [
-    "Choose a small set of semantically valid T86 flow windows/normalizations supported by the reconstructed fields and canonical turnover data",
-    "Use investment-trust, dealer, modern foreign and other T86 fields only where their regime semantics are defensible; censor unavailable/non-comparable values rather than filling",
-    "Construct cross-sectional ranks/percentiles and small interpretable T86 scores",
-    "Run diagnostic leader AUC/rank-lift/enrichment and same-date control comparisons",
-    "Run T86-only and ret20-plus-T86 pure-ranking stateful NAV with frozen non-ranking modules",
-    "Test a weak/center/strong or equivalent three-point neighbourhood only if the center T86 formulation shows incremental value",
-    "Preserve meaningful rejected candidates and exact reason"
+    "Construct PIT-safe research-only downstream G-conditioned successors for Select/ranking, Entry, Profit/Exit, Allocation/Sizing/Add-Reduce, Crash/Recovery permission and Portfolio/Execution, with paired global/no-op controls.",
+    "Run two bounded optimization rounds: one economical center and at most two adjacent variants per family; retain at most two surviving family candidates and at most three integrated finalists.",
+    "Run stated four-cell causal interactions, one bounded refinement, and validation-only chronological, leave-one-year-out, target-year-exclusion, transition, execution-cost and feasibility checks.",
+    "Create, validate, retain or reject research Candidates and task-owned artifacts; Candidate evidence never changes current model or Freeze.",
+    "Correct in-scope implementation defects with focused RED-to-GREEN tests and replay affected comparisons."
+  ],
+  "acceptance_rules": [
+    "A candidate is not robust merely by winning target years or one exact parameter. Compare matched global and conditional variants, yearly NAV, risk, concentration, support, execution and complexity.",
+    "Risk permission cannot expand as G deteriorates; RED entry when cap is zero is invalid rather than a candidate.",
+    "Unsupported state-specific estimates use the predeclared shared fallback and cannot win by sparse support.",
+    "Annual positivity and 0050 outperformance are objectives, not fitted constraints; record annual floor failure without year-specific exceptions.",
+    "Formal benchmark claims require dividend/corporate-action/calendar/initial-capital parity; otherwise label comparison qualified or diagnostic."
   ],
   "reserved_user_decisions": [
-    "Reopening Job3 Rescue based on this evidence",
-    "Starting Job4",
-    "Promoting or Freezing a T86-enabled model",
-    "Changing the T86 source trust semantics",
-    "Using paid data or 2026 strategy outcomes"
+    "Freeze or adoption of any Job4 candidate",
+    "Starting Job5 or reading 2026 strategy outcomes",
+    "Changing G definitions/caps, T86 trust semantics, source policy or using paid sources",
+    "Choosing among material final trade-off candidates"
   ],
+  "user_decisions": {
+    "candidate_lifecycle": {
+      "selection": "UNIFIED_AUTONOMOUS_CANDIDATE_20260919",
+      "scope": "Job4 research Candidates may be created and rejected autonomously; promotion remains a reserved Freeze decision."
+    }
+  },
   "closure_criteria": [
-    "Produce RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
-    "Preserve machine-readable outputs under DATA/derived/job3_t86_information_value_20260925/",
-    "Conclude exactly one of T86_NO_INCREMENTAL_INFORMATION_VALUE, T86_INCREMENTAL_SEPARABILITY_NO_NAV_VALUE, or T86_INCREMENTAL_INFORMATION_AND_NAV_VALUE_SUPPORTED",
-    "Quantify the effect relative to RET20_PRIORITY_ONLY and formal 0050 for 2019/2024/2025",
-    "Leave Job3 Rescue terminal, Job4 unopened, model unpromoted, and 2026 outcomes sealed"
+    "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md and DATA/derived/job4_20260925/ contain baseline manifests, preregistration, candidate registry, yearly/conditional/global/interaction/robustness/execution/PIT/rejection/final-verification evidence.",
+    "One terminal disposition: JOB4_COMPLETE__RECOMMENDED_CANDIDATE__AWAITING_USER_FREEZE, JOB4_COMPLETE__TRADEOFF_CANDIDATES__AWAITING_USER_DECISION, JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED, or JOB4_BLOCKED__ALL_REMAINING_IN_SCOPE_PATHS_REQUIRE_EXTERNAL_EVIDENCE.",
+    "State exactly tested versus untested paths; never call finite budget an exhaustive proof."
   ],
-  "provenance": "User explicitly authorized the proposed bounded T86 information-value test on 2026-09-25 after T86 forward certification and 2017-2025 historical reconstruction completed."
+  "provenance": "User explicitly authorized Job4 and one continuous two-round optimization plus validation execution on 2026-09-25 after completed Job3 T86 evidence; user did not authorize Freeze, Job5 or 2026 outcomes."
 }

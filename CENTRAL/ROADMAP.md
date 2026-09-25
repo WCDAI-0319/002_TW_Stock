@@ -96,6 +96,16 @@ Output `INTEGRATED_BASELINE_V1`, then user gate.
 
 ## Job 4 - G-Conditioned Recursive Block Optimization
 
+### Authorized one-shot execution — 2026-09-25
+
+User authorization is recorded in `CENTRAL/MAINLINE_AUTHORIZATION.json` and the
+sole operative envelope is `CENTRAL/ACTIVE_JOB_CONTRACT.json`. This activation
+supersedes the ordinary per-round user wait only for the bounded one-shot plan at
+`docs/superpowers/plans/2026-09-25-job4-execution-plan.md`: one ROADMAP_JOB lock
+executes FOUNDATION, ROUND1_MODULES, ROUND2_INTERACTIONS, ROUND3_VALIDATION and
+FINAL_PACKAGE continuously. Internal round checkpoints are evidence, not gates.
+Freeze/adoption and Job5/2026 remain explicit user decisions.
+
 Start from selected `INTEGRATED_BASELINE_V1`.
 
 Global G definition is frozen as `GREEN`, `YELLOW`, `ORANGE`, `RED`.
