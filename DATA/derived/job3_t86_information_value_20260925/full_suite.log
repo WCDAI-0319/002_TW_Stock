@@ -1,0 +1,99 @@
+SRC_A: CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT
+SRC_B: CAPTURE_FAILED_TRANSIENT_NETWORK
+SRC_RETRY: RETRY_CAPTURED_FIRST_OBSERVATION_PENDING_REPEAT
+SRC_REPEAT: NOT_DUE_FOR_DISTINCT_REPEAT
+....................................EFFE.............................................................................E...................E...........E.............................................................E.....................................................................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_reconciliation_renderer_preserves_69_sensor_and_pool_year_coverage (test_historical_reconstruction_gate.HistoricalReconstructionGateTests.test_reconciliation_renderer_preserves_69_sensor_and_pool_year_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_historical_reconstruction_gate.py", line 36, in test_reconciliation_renderer_preserves_69_sensor_and_pool_year_coverage
+    sensors = sensor_rows(
+              ^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\CODE\research\reconcile_twg_trust_policy.py", line 52, in sensor_rows
+    raise ValueError(f"non-COMPLETE sensor must remain historical fail: {sensor_id}")
+ValueError: non-COMPLETE sensor must remain historical fail: P3.8
+
+======================================================================
+ERROR: test_candidate_lifecycle_is_autonomous_but_freeze_remains_reserved (test_job2_autonomy_contract.Job2AutonomyContractTests.test_candidate_lifecycle_is_autonomous_but_freeze_remains_reserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_job2_autonomy_contract.py", line 13, in test_candidate_lifecycle_is_autonomous_but_freeze_remains_reserved
+    self.assertEqual("UNIFIED_AUTONOMOUS_CANDIDATE_20260919", contract["user_decisions"]["candidate_lifecycle"]["selection"])
+                                                              ~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'user_decisions'
+
+======================================================================
+ERROR: test_job3_integrated_baseline_attribution (unittest.loader._FailedTest.test_job3_integrated_baseline_attribution)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_job3_integrated_baseline_attribution
+Traceback (most recent call last):
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_job3_integrated_baseline_attribution.py", line 5, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_job3_revision_0050_total_return (unittest.loader._FailedTest.test_job3_revision_0050_total_return)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_job3_revision_0050_total_return
+Traceback (most recent call last):
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_job3_revision_0050_total_return.py", line 9, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_job3_second_revision_root_cause (unittest.loader._FailedTest.test_job3_second_revision_root_cause)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_job3_second_revision_root_cause
+Traceback (most recent call last):
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_job3_second_revision_root_cause.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_active_authorities_define_job_scoped_continuation_without_a_daemon (test_job_scoped_controller.JobScopedControllerTests.test_active_authorities_define_job_scoped_continuation_without_a_daemon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_job_scoped_controller.py", line 181, in test_active_authorities_define_job_scoped_continuation_without_a_daemon
+    self.assertEqual("CENTRAL/ACTIVE_JOB_CONTRACT.json", contract["execution_scope"]["controller_authority"])
+                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'controller_authority'
+
+======================================================================
+FAIL: test_reconstruction_only_follows_forward_certification_and_shadow_is_consistent (test_historical_reconstruction_gate.HistoricalReconstructionGateTests.test_reconstruction_only_follows_forward_certification_and_shadow_is_consistent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_historical_reconstruction_gate.py", line 12, in test_reconstruction_only_follows_forward_certification_and_shadow_is_consistent
+    self.assertIn(row["semantic_continuity_status"], {"EXACT", "CONSERVATIVE_EQUIVALENT"})
+AssertionError: 'EXPLICIT_LEGACY_FOREIGN_NA' not found in {'EXACT', 'CONSERVATIVE_EQUIVALENT'}
+
+======================================================================
+FAIL: test_twg_reconciliation_keeps_complete_integrity_slots_as_reconstructed_only (test_historical_reconstruction_gate.HistoricalReconstructionGateTests.test_twg_reconciliation_keeps_complete_integrity_slots_as_reconstructed_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tests\test_historical_reconstruction_gate.py", line 24, in test_twg_reconciliation_keeps_complete_integrity_slots_as_reconstructed_only
+    self.assertEqual(34, len(reconstructed))
+AssertionError: 34 != 37
+
+----------------------------------------------------------------------
+Ran 505 tests in 92.079s
+
+FAILED (failures=2, errors=6)
