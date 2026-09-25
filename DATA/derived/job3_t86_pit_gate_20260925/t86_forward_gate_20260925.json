@@ -1,0 +1,72 @@
+{
+  "task_id": "JOB3-INFORMATION-EXPANSION-T86-PIT-GATE-20260925",
+  "status": "COMPLETE",
+  "terminal_conclusion": "T86_FORWARD_GATE_BLOCKED",
+  "basis": "free official TWSE T86 forward-PIT source certification only",
+  "uses_2026_strategy_outcomes": false,
+  "2026_data_boundary": "Only source route, availability, schema, provenance, and replay metadata were inspected. No strategy trade, NAV, PnL, label, winner, MFE/MAE, benchmark-relative outcome, or price-return data was read or used.",
+  "source_identity": {
+    "source_id": "SRC_TWG_P3_8",
+    "provider": "Taiwan Stock Exchange",
+    "public_page": "https://www.twse.com.tw/en/trading/foreign/t86.html",
+    "dated_json_route": "https://www.twse.com.tw/rwd/en/fund/T86?date={YYYYMMDD}&selectType=ALL&response=json",
+    "page_coverage_statement": "The official public page states that the information is available since 2012/05/02."
+  },
+  "observations": [
+    {
+      "purpose": "current-session availability observation",
+      "trading_date": "2026-09-25",
+      "retrieved_at": "2026-09-25T02:47:51+00:00",
+      "http_date": "Fri, 25 Sep 2026 02:47:52 GMT",
+      "http_status": 200,
+      "capture_state": "NON_POPULATED_FAIL_CLOSED",
+      "payload_bytes": 29,
+      "raw_path": "DATA/raw/forward_pit/SRC_TWG_P3_8/20260925T024751_0000/payload.json",
+      "raw_sha256": "945680159d49425284ce9b6d85a454af5d7b8ced686ca53d7265d3dc6fdd8932",
+      "last_modified": null,
+      "etag": null
+    },
+    {
+      "purpose": "isolated schema and semantic observation",
+      "trading_date": "2026-09-24",
+      "retrieved_at": "2026-09-25T02:49:13+00:00",
+      "http_date": "Fri, 25 Sep 2026 02:49:14 GMT",
+      "http_status": 200,
+      "capture_state": "POPULATED_SCHEMA_VALID",
+      "payload_bytes": 1746162,
+      "raw_path": "DATA/raw/forward_pit/SRC_TWG_P3_8/20260925T024913_0000/payload.json",
+      "raw_sha256": "bb2f2be1e68040b35c18c97851a91259bcda4c2da9967584f303635d3aee8f0e",
+      "schema_path": "DATA/raw/forward_pit/SRC_TWG_P3_8/20260925T024913_0000/schema.json",
+      "schema_field_count": 18,
+      "schema_row_count": 16765,
+      "foreign_investors_group": {"start": 1, "span": 3, "semantics": "Total Buy, Total Sell, Difference; Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)"},
+      "total_difference_column": 17,
+      "last_modified": null,
+      "etag": null
+    }
+  ],
+  "deterministic_replay": {
+    "implementation": "CODE/research/capture_job3_t86_forward.py",
+    "method": "Replay retained raw JSON into a value-free schema containing document date, field names, group spans, notes, field count, and row count; no source rows are emitted into the derived sidecar.",
+    "canonical_schema_sha256": "12c5c864a90097492d33f10418f43d8b37f26068122042128043abc65b3d0f42",
+    "replay_semantic_match": true,
+    "line_ending_note": "Raw schema sidecar bytes use Windows CRLF while the replay probe serialized LF; canonical JSON comparison is identical."
+  },
+  "timing_and_revision_gate": {
+    "publication_timing_status": "UNKNOWN_FAIL_CLOSED",
+    "publication_timestamp_exposed_by_free_endpoint": false,
+    "revision_or_overwrite_token_exposed_by_free_endpoint": false,
+    "current_session_result": "At the retained 2026-09-25 10:47 Asia/Taipei observation, the dated current-session endpoint was HTTP 200 but non-populated.",
+    "public_page_result": "The official T86 public page identifies the report and historical availability but exposes no source-native release/available-at schedule or revision policy.",
+    "paid_route_boundary": "No paid data was acquired or used. A publicly visible TWSE e-shop description of a related paid three-institution report lists production times, but it is not proof of the free endpoint's publication time and is not used to certify availability.",
+    "missing_evidence": "A source-native, free-endpoint available-at/publication rule plus a contemporaneous populated observation at or after that rule, with immutable provenance sufficient to fail closed on later revision/overwrite, is absent."
+  },
+  "downstream_gate_result": {
+    "T1_historical_reconstruction": "NOT_RUN_FORWARD_GATE_BLOCKED",
+    "T2_feature_construction": "NOT_RUN_FORWARD_GATE_BLOCKED",
+    "T3_incremental_information": "NOT_RUN_FORWARD_GATE_BLOCKED",
+    "T4_stateful_nav": "NOT_RUN_FORWARD_GATE_BLOCKED",
+    "reason": "Historical T86 source retrieval, feature construction, separability, and NAV would violate the project forward-PIT trust policy before the missing timing/revision evidence is supplied."
+  },
+  "next_safe_evidence": "A separately authorized source-evidence capture at a documented free-endpoint availability time may attempt the missing forward chain. It must remain isolated from strategy research and must not use 2026 strategy outcomes."
+}
