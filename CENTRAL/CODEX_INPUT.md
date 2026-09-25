@@ -18,6 +18,19 @@ additional_skills: global:diagnosing-bugs,global:tdd,global:implement,global:cod
 objective:
 Execute the user-authorized bounded Job3 Information Expansion T86 PIT gate. First certify or fail closed on the official TWSE T86 forward-PIT chain under DATA/PROJECT_DATA_TRUST_POLICY.md. Only if forward certification succeeds, reconstruct 2017-2025 historical T86 and verify historical eligibility. Only if that succeeds, test bounded institutional-flow information value and pure-ranking stateful NAV versus the existing ret20 incumbent. This task must not reopen Job3 Rescue, promote a model, start Job4, or inspect/use 2026 strategy outcomes.
 
+preflight_recovery_authorization:
+The user explicitly authorizes one-time cleanup/migration of the local untracked Job3 Rescue replay artifacts that currently block preflight.
+- Do not modify tracked/staged files during this recovery.
+- Do not delete unique or ambiguous evidence.
+- First inventory the blocking untracked paths, sizes, and SHA256 where practical.
+- Proven disposable runtime/cache may be removed.
+- Proven duplicate/rebuildable/superseded replay detail may be moved out of the worktree or otherwise cleaned only after recording a manifest that maps source path -> disposition -> basis.
+- Unique/ambiguous evidence must be preserved outside the repository in a sibling quarantine/archive location with relative path + SHA256 manifest.
+- Do not commit the 1.66 GB replay payload merely to clean the tree.
+- Preserve already-canonical Rescue evidence on main unchanged.
+- After cleanup, verify the worktree is preflight-clean and rerun do job for THIS SAME READY task.
+- This authorization is only for the preflight-blocking Rescue leftovers; it does not authorize broader repository cleanup.
+
 incremental_read:
 1. README.md
 2. CENTRAL/CURRENT_STATUS.md
