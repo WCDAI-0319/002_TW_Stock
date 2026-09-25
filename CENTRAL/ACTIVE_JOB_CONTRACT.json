@@ -1,175 +1,75 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB3_RESCUE_ENVELOPE_UPSTREAM_ALPHA_ARCHITECTURE_20260924",
-  "status": "COMPLETE__EXHAUSTIVE_REACHABLE_ENVELOPE__NO_DURABLE_WITNESS",
+  "contract_id": "JOB3-INFORMATION-EXPANSION-T86-PIT-GATE-20260925",
+  "task_id": "JOB3-INFORMATION-EXPANSION-T86-PIT-GATE-20260925",
+  "status": "ACTIVE",
   "mainline_job": "JOB3",
-  "approved_by_user_on": "2026-09-22",
-  "phase": "JOB3_RESCUE_TERMINAL__EXHAUSTIVE_REACHABLE_ENVELOPE",
-  "objective": "Search PIT-safe, executable, year-agnostic rescue witnesses for formal 0050 gaps in 2019, 2024 and 2025 through reachable-envelope diagnostics, known mechanisms, upstream alpha, stateful lifecycle/capital routing and research-only architecture variants. Job4 remains closed and 2026 remains sealed.",
+  "approved_by_user_on": "2026-09-25",
+  "phase": "JOB3_POST_RESCUE_INFORMATION_EXPANSION__T86_PIT_GATE",
+  "objective": "Run a bounded evidence-only T86 Information Expansion gate after terminal Job3 Rescue: certify or fail closed on TWSE T86 forward PIT, then historical 2017-2025 reconstruction, then bounded incremental information-value and pure-ranking NAV ablation only if the preceding trust gates pass. Do not reopen Job3 Rescue, promote a model, start Job4, or inspect/use 2026 strategy outcomes.",
   "authority_pointers": [
     "CENTRAL/SPEC.md",
     "CENTRAL/ROADMAP.md#Job-3---0050-Relative-Attribution--Integrated-Repair",
     "CENTRAL/CURRENT_STATUS.md",
-    "MODEL/ARCHITECTURE.md",
-    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
-    "RESULTS/JOB3_SECOND_REVISION_FINAL_DECISION_PACKAGE_20260922.md",
-    "RESULTS/JOB3_SECOND_REVISION_CROSS_YEAR_ROOT_CAUSE_MATRIX_20260922.md",
-    "RESULTS/JOB3_SECOND_REVISION_REPAIR_TARGETS_20260922.md",
-    "RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md",
     "DATA/PROJECT_DATA_TRUST_POLICY.md",
-    "DATA/DATA_CATALOG.md",
-    "DATA/SOURCE_MANIFEST.md"
+    "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+    "DATA/derived/job3_rescue_20260924/t86_source_gate_20260925.json",
+    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md"
   ],
   "success_criteria": [
-    "Construct reproducible one-factor-at-a-time counterfactuals that independently identify Select, Entry/Profit/Exit, and Allocation/Sizing/capital-deployment opportunity cost while holding non-target modules fixed",
-    "Counterfactual diagnostics may use ex-post outcomes only to measure attribution; any promoted live rule must use decision-time observable PIT-safe inputs only",
-    "For Select, recover or reconstruct the decision-time candidate frontier / near-miss set needed to compare the frozen selected set with adjacent admissible alternatives; do not cherry-pick future winners or benchmark leaders",
-    "For Entry/Profit/Exit, compare bounded executable alternatives using the same frozen signals and selection identities where feasible, and explicitly distinguish non-executable oracle diagnostics from promotable candidates",
-    "Quantify each counterfactual's annual benchmark-relative effect for 2019, 2024, 2025 and control years 2020-2023, with ablation and interaction checks",
-    "Construct a separate G counterfactual family that holds Alpha/Entry/Exit/liquidity/allocation/execution semantics fixed while varying only globally applicable G composition, state threshold/light-switch behavior, or exposure-cap mapping",
-    "Permit G promotion in Job3 only when the improved G is year-agnostic, PIT-safe, materially improves benchmark-relative outcomes across controls, and does not rely on downstream G-specific Alpha rules",
-    "Identify at least one repair target only if its counterfactual effect is material, year-agnostic, mechanism-consistent and robust outside the motivating years",
-    "If a target is identified, perform bounded hypothesis-driven tuning only on implicated modules and then full-stack 2017-2025 validation",
-    "Do not accept a candidate merely for narrowly beating 0050; complexity must earn material robust excess return with acceptable MDD, execution and PIT/source integrity",
-    "Never inspect or use 2026 outcomes"
+    "Establish the complete free official TWSE T86 forward capture, normalization, replay, provenance, availability, schema, revision, outage and missing-data chain required by DATA/PROJECT_DATA_TRUST_POLICY.md, or fail closed with exact blocker evidence",
+    "Permit inspection of a current 2026 T86 source observation only for source/PIT certification metadata and raw provenance; never inspect or use 2026 strategy trades, NAV, PnL, performance, winner labels, MFE/MAE, or benchmark-relative strategy outcomes",
+    "Only if forward certification succeeds, reconstruct same-source 2017-2025 T86 with historical provenance, conservative availability timing, explicit gaps and no outcome-derived filling",
+    "Only if historical reconstruction passes, test a small PIT-safe institutional-flow feature family and quantify incremental separability beyond ret20",
+    "Only if T86 adds non-trivial incremental information, run pure-ranking 2017-2025 YEARLY_RESET NAV ablations with all non-ranking modules frozen",
+    "Do not reopen the terminal Job3 Rescue conclusion, do not promote or Freeze a model, and do not start Job4"
   ],
   "execution_scope": {
     "ordered_blocks": [
-      "R0_BASELINE_COMPARATOR_AND_REACHABLE_ENVELOPE",
-      "R1_KNOWN_MECHANISM_RESCUE_STACKS",
-      "R2_UPSTREAM_ALPHA_AND_SELECT_RESCUE",
-      "R3_STATEFUL_CAPITAL_ROUTING_AND_LIFECYCLE",
-      "R4_RESEARCH_ARCHITECTURE_VARIANTS",
-      "R5_SEARCH_DISCIPLINE_AND_CANDIDATE_REGISTRY",
-      "R6_FORMAL_RESCUE_WITNESS_VALIDATION",
-      "R7_JOB4_CONDITIONALITY_GATE"
+      "T0_FORWARD_PIT_CERTIFICATION",
+      "T1_HISTORICAL_RECONSTRUCTION_GATE",
+      "T2_BOUNDED_T86_FEATURE_CONSTRUCTION",
+      "T3_INCREMENTAL_INFORMATION_VALUE",
+      "T4_PURE_RANKING_STATEFUL_NAV_ABLATION",
+      "T5_DECISION_PACKAGE"
     ],
-    "outer_transaction": "ROADMAP_JOB",
-    "autonomy_rule": "One RUNNING ROADMAP_JOB lock spans counterfactual identification through any evidence-backed repair. Do not stop after a counterfactual block or one rejected path. Continue until a revised baseline is selected, all admissible paths are exhausted, or a reserved irreducible trade-off is reached.",
-    "terminal_gate": "JOB3_RESCUE_COMPLETE__WITNESSES_OR_EXHAUSTIVE_REACHABLE_ENVELOPE__AWAITING_USER_DECISION"
+    "outer_transaction": "TASK",
+    "autonomy_rule": "Run continuously through the first logically terminal gate. Do not stop at source capture, historical materialization, separability, or a single ablation.",
+    "terminal_gate": "JOB3_T86_INFORMATION_GATE_COMPLETE__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
-    "Job2 lifecycle Freeze and all prior Job3 terminal packages remain immutable historical evidence",
+    "Job1 and Job2 frozen history remains immutable",
+    "Terminal Job3 Rescue evidence and conclusion remain immutable and are not reopened by this evidence task",
+    "Job4 remains not authorized",
     "2026 strategy outcomes remain sealed",
-    "No calendar-year/date identity or 2019/2024/2025 flag may enter a rule",
-    "No future winner, future return, benchmark-leader hindsight, or ex-post MFE may be used as a live selection/entry/exit feature",
-    "Oracle or hindsight counterfactuals are allowed only as clearly labeled diagnostic upper bounds and may never be promoted",
-    "No leverage, short directional exposure, or derivatives directional exposure",
-    "Job3 may tune G globally: composition/sensor aggregation, state thresholds/light-switch semantics, and exposure-cap mapping are eligible when applied identically across 2017-2025 and supported by PIT-safe evidence",
-    "Job4 exclusively owns downstream specialization conditioned on G state, e.g. different Select/Entry/Profit/Exit/Allocation/Sizing rules for GREEN/YELLOW/ORANGE/RED; Job3 must not implement those state-specific downstream branches"
+    "A current 2026 T86 source observation may be inspected only for source availability/schema/provenance/available-at certification evidence",
+    "No year/date identity, future return, future winner, MFE/MAE, benchmark-leader hindsight, or 2026 outcome may enter a 2017-2025 decision rule",
+    "No model promotion, Freeze, leverage, shorts, or derivatives directional exposure"
   ],
-  "benchmark_contract": {
-    "benchmark": "0050 Total Return",
-    "status_required": "FORMAL_OR_EXACT_BLOCKER_AFTER_EXHAUSTIVE_SOURCE_RECONSTRUCTION",
-    "rules": [
-      "Prefer official/source-backed dividend, split, capital-reduction, distribution, and corporate-action records",
-      "Align dividend and corporate-action treatment with strategy capital accounting",
-      "Align calendar-year and year-end MTM conventions",
-      "Use NT$1,000,000 yearly initial capital for YEARLY_RESET comparisons",
-      "Do not substitute raw price return when Total Return parity is required",
-      "Record source/PIT/provenance and any unavoidable reconstruction assumptions explicitly"
-    ],
-    "minimum_interpretation": "0050 outperformance is a floor for candidate evaluation, not a sufficient endpoint. Prefer materially higher excess wealth/return with robust downside and execution characteristics."
-  },
-  "required_analysis": [
-    "Select frontier counterfactual: decision-time score/rank/threshold neighborhood, accepted versus near-miss candidates, lane/tier mix, funded-versus-unfunded identities, and annual opportunity-cost decomposition",
-    "Select counterfactual must preserve downstream Entry/Profit/Exit/G/liquidity/allocation/execution semantics while varying only the admissible selection frontier",
-    "Entry counterfactual: same selected signals, bounded executable timing alternatives after the signal becomes observable; quantify gap, delay, and missed-move effects",
-    "Profit/Exit counterfactual: same selected/entered positions, bounded executable exit alternatives derived from existing architecture/candidate families or economically defined PIT-safe rules; quantify capture ratio and drawdown trade-off",
-    "Clearly separate oracle hold/MFE diagnostics from executable exit candidates",
-    "Allocation/Sizing counterfactual: same eligible opportunity set, G caps and execution; compare exact equal-score/equal-M baseline to deterministic admissible alternatives using only decision-time features already available to the portfolio engine",
-    "Measure capital displacement: which higher-quality eligible signals are unfunded/underfunded because of concurrent lower-quality holdings or allocation mechanics",
-    "2019, 2024, 2025 attribution plus 2020-2023 controls for every counterfactual",
-    "Interaction identification matrix for Select x Allocation, Entry x Exit, Alpha x capital deployment, liquidity x capital deployment, and G x capital deployment, without implementing Job4-only G-conditioned alpha",
-    "For each serious repair candidate: annual formal 0050 excess, year-end wealth, MDD, utilization, turnover, execution diagnostics, lane/tier contribution, PIT status, parameter-neighborhood stability, leave-one-year-out/focal-year-exclusion robustness, and complexity-adjusted benefit",
-    "G global counterfactual: hold Select/Entry/Profit/Exit/liquidity/Allocation/Sizing/execution fixed and independently vary G composition/state thresholds/light-switch and exposure-cap mapping in bounded hypothesis-driven families",
-    "For every G candidate report state occupancy by year, exposure opportunity/protection effect, transition turnover, benchmark-relative return, MDD, utilization, false de-risking, false re-risking, and sensitivity to nearby G parameterizations",
-    "Distinguish a better global G from a need for G-conditioned downstream specialization; only the former is Job3-owned"
-  ],
-  "delegation": {
-    "authorized": true,
-    "max_analysis_agents": 3,
-    "coordinator_required": true,
-    "rule": "Use up to three read-only agents for independent counterfactual construction/validation. Coordinator defines common accounting, is sole repo/code/model writer, integrates the causal matrix, chooses repair targets, and implements any successor candidates.",
-    "suggested_workstreams": [
-      "Agent A: Select frontier / near-miss / funded-vs-unfunded counterfactual",
-      "Agent B: Entry + Profit/Exit executable counterfactuals and oracle-bound diagnostics",
-      "Agent C: Allocation/Sizing/capital-displacement plus global-G counterfactual and exposure/protection diagnostics",
-      "Coordinator: enforce one-factor comparability, reconcile annual effects, select causal targets including G, implement bounded repair and full-stack validation"
-    ]
-  },
   "allowed_autonomous_decisions": [
-    "Build missing diagnostic datasets from existing canonical raw/PIT sources when required for the authorized counterfactuals",
-    "Create read-only diagnostic counterfactual engines/tables without changing model authority",
-    "Reconstruct the decision-time selection frontier and near-miss candidates from existing model inputs/contracts",
-    "Run bounded executable Entry/Profit/Exit alternatives that remain within current module topology",
-    "Run deterministic Allocation/Sizing alternatives using already available decision-time inputs",
-    "Promote only counterfactual-supported, year-agnostic repair hypotheses into bounded Job3 successor candidates",
-    "Tune implicated modules over 2017-2025 with robustness and complexity controls",
-    "Reject false targets even when an oracle diagnostic shows large theoretical upside",
-    "Select one revised integrated baseline if a clear robust winner materially improves the prior baseline",
-    "Build and test bounded global G successor candidates, including G composition, state thresholds/light-switch semantics, and exposure-cap mappings, using 2017-2025 only",
-    "Promote a revised global G in Job3 if it materially and robustly improves the integrated system without G-state-specific downstream Alpha branches"
+    "Capture one or more free official TWSE T86 source observations when needed to establish the forward-PIT chain, while isolating them from strategy research",
+    "Implement deterministic source capture, normalization, replay and focused tests",
+    "Update canonical source/dependency authorities when supported by evidence",
+    "Reconstruct 2017-2025 T86 only after forward certification",
+    "Build bounded normalized institutional-flow features and diagnostic separability tables",
+    "Run T86-only and ret20-plus-T86 pure-ranking NAV ablations only after the historical gate passes",
+    "Fail closed at the earliest trust or source blocker and record the exact missing evidence"
   ],
   "reserved_user_decisions": [
-    "Any use of future/outcome information in a promoted live rule",
-    "Any calendar-year/date-specific rule",
-    "Any downstream G-conditioned module specialization (different Select/Entry/Profit/Exit/Allocation/Sizing behavior by G state), reserved for Job4",
-    "Any functional-module topology/ownership change outside existing architecture",
-    "Any use of 2026 outcomes",
-    "Irreducible material return-risk or complexity-performance trade-off",
-    "Cross-Job transition from Job3 to Job4"
+    "Reopening Job3 Rescue after this task",
+    "Starting Job4",
+    "Any model promotion or Freeze based on this task",
+    "Any use of 2026 strategy outcomes",
+    "Any paid-source acquisition"
   ],
   "closure_criteria": [
-    "Select, Entry/Profit/Exit, and Allocation/Sizing each have a reproducible counterfactual attribution or an exact documented impossibility after exhausting canonical evidence",
-    "Global G has its own reproducible counterfactual attribution and may be promoted if a robust year-agnostic improvement is identified",
-    "Cross-year controls distinguish structural effects from isolated-year effects",
-    "Any repair target is explicitly supported by a causal counterfactual rather than descriptive association",
-    "At least 2 distinct repair paths are tested when two or more causal targets survive; fewer is allowed only with explicit falsification of the others",
-    "Full-stack 2017-2025 formal 0050-relative validation is complete for finalists",
-    "A revised integrated baseline is promoted only for a material robust win; otherwise prior baseline is retained with the remaining Job4-owned hypothesis documented",
-    "2026 remains sealed",
-    "Stop at Job3 -> Job4 gate"
+    "Produce RESULTS/JOB3_INFORMATION_EXPANSION_T86_PIT_GATE_20260925.md",
+    "Preserve durable evidence under DATA/derived/job3_t86_pit_gate_20260925/",
+    "Synchronize canonical source/data authority files only to supported evidence",
+    "Conclude exactly one of T86_FORWARD_GATE_BLOCKED, T86_FORWARD_CERTIFIED__HISTORICAL_FAIL, T86_HISTORICAL_RECONSTRUCTION_VERIFIED__NO_INCREMENTAL_INFORMATION_VALUE, or T86_HISTORICAL_RECONSTRUCTION_VERIFIED__INCREMENTAL_INFORMATION_VALUE_SUPPORTED",
+    "Leave terminal Job3 Rescue conclusion intact, Job4 unopened, and 2026 strategy outcomes sealed"
   ],
-  "provenance": "User requested 'Read and next' on 2026-09-22 after the second Job3 revision concluded that large losing-year residuals existed but could not be causally assigned because Select, Entry/Exit, and Allocation/Sizing counterfactuals were missing. This third revision fills those identification gaps before any further tuning. User clarified on 2026-09-22 that G itself remains tunable in Job3: first improve the global G, then Job4 will optimize specialized downstream behavior within each G state.",
-  "repair_target_policy": {
-    "diagnosis_first": true,
-    "allowed_targets": [
-      "Select",
-      "Entry",
-      "Profit",
-      "Exit",
-      "Crash",
-      "Recovery",
-      "Allocation / M",
-      "Sizing",
-      "Liquidity eligibility",
-      "Portfolio / Execution"
-    ],
-    "conditional_rule": "Only reopen a target when S1-S4 evidence identifies a material failure mechanism owned by that target or a cross-module interaction requiring it. Unimplicated modules remain frozen for that repair path.",
-    "excluded_in_job3": [
-      "G taxonomy redefinition",
-      "G exposure-cap mapping change",
-      "systematic G-conditioned Select/Entry/Profit/Exit rules reserved for Job4",
-      "calendar-year-specific rules"
-    ]
-  },
-  "selection_standard": {
-    "benchmark": "0050 Total Return",
-    "floor": "A serious finalist should exceed formal 0050 meaningfully across the evaluated set where robustly achievable; merely small positive excess is not sufficient justification for added complexity.",
-    "primary": "Maximize robust benchmark-relative wealth/return subject to downside, execution, PIT/source, stability, and complexity constraints.",
-    "annual_target": "High priority: positive strategy return and no 0050 underperformance in each evaluable year where a robust year-agnostic solution exists. Do not force the annual floor through overfit.",
-    "complexity_rule": "Added rule/module complexity must earn material incremental benefit; otherwise prefer the simpler baseline."
-  },
-  "counterfactual_policy": {
-    "purpose": "Identify causal opportunity cost before tuning.",
-    "executable_first": true,
-    "oracle_diagnostics": "Allowed only as non-promotable upper/lower bounds with explicit labeling.",
-    "one_factor_rule": "Each primary counterfactual changes one owned module/family at a time while holding other frozen semantics fixed. Combined candidates are allowed only after single-module attribution exists.",
-    "select": "Use decision-time candidate frontier or near-miss alternatives reconstructed from PIT-safe source fields. Never select based on future performance.",
-    "entry_exit": "Use observable post-signal/post-entry rules. Signal-close execution is diagnostic only unless actually executable under the project convention.",
-    "allocation_sizing": "Use only decision-time features already legitimately available; preserve G cap and portfolio accounting.",
-    "g": "G is an eligible one-factor family. Vary only global G construction/state/cap behavior while downstream modules remain identical. G-specific downstream branching is prohibited until Job4."
-  }
+  "provenance": "User explicitly authorized this bounded T86 Information Expansion gate on 2026-09-25 after terminal Job3 Rescue found no durable rescue witness and identified the T86 trust gate as the next information-expansion path. This contract activation repairs the control-plane/main mismatch that correctly caused preflight to fail closed."
 }
