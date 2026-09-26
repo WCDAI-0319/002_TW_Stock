@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB4-TARGET-WEIGHT-SEMANTIC-REPAIR-20260926
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7105f2768d04209e65ad7ca476ccbba9be65908f
@@ -14,7 +14,3 @@ skill_route_class: code_workflow
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:implement|global:tdd|global:code-review
 architecture_review_triggers: calendar_age,roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-running_main_base: 941926b062789f415c2c32e2fcbed69956cd828a
-running_input_blob: 7105f2768d04209e65ad7ca476ccbba9be65908f

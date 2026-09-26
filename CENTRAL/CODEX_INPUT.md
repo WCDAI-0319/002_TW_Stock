@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4-TARGET-WEIGHT-SEMANTIC-REPAIR-20260926
 task_class: code_workflow
 target_repo: WCDAI-0319/002_TW_Stock
@@ -17,7 +17,7 @@ use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/validation/SKIL
 architecture_review_triggers: roadmap_phase
 
 objective:
-Audit and repair the mismatch between the user's canonical G×I×M full-portfolio target-weight semantics and the current residual-capacity Block G execution engine. Build a separate target-weight engine, prove semantics with focused tests, replay 2017-2025 with upstream rules fixed, redo leader exposure attribution, and inventory evidence for the subsequent add/reduce algorithm task.
+Audit and repair the mismatch between the user's canonical G?I?M full-portfolio target-weight semantics and the current residual-capacity Block G execution engine. Build a separate target-weight engine, prove semantics with focused tests, replay 2017-2025 with upstream rules fixed, redo leader exposure attribution, and inventory evidence for the subsequent add/reduce algorithm task.
 
 incremental_read:
 README -> CURRENT_STATUS -> ACTIVE_JOB_CONTRACT -> canonical_plan -> exact Allocation/Sizing/Block-G/Run1 semantic pointers named by the plan.
