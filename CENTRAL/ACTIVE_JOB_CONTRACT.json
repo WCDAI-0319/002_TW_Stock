@@ -1,71 +1,74 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
-  "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
-  "status": "COMPLETE",
-  "mainline_job": "JOB4",
-  "approved_by_user_on": "2026-09-26",
-  "phase": "JOB4_IM_ADDREDUCE_LIFECYCLE_OPTIMIZATION",
-  "objective": "On the corrected full-cohort target-weight engine, recover/rebuild decision-time I×M scoring, then optimize add/reduce execution and turnover around fixed targets, then optimize winner lifecycle/40BD, and integrate only causally supported layers.",
-  "plan": "docs/superpowers/plans/2026-09-26-job4-im-addreduce-lifecycle.md",
+  "contract_id": "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+  "task_id": "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+  "status": "ACTIVE",
+  "mainline_job": "JOB3",
+  "approved_by_user_on": "2026-09-27",
+  "phase": "JOB3_GENERAL_SOLUTION_G_PARTICIPATION_X_IM_CONCENTRATION",
+  "objective": "Find a year-agnostic general solution on the corrected full-cohort target-weight engine by separating total-exposure participation (G), cross-sectional I/M discrimination and concentration, loser dilution, and lifecycle. Add/Reduce action-count optimization is deferred to Job3.5.",
+  "plan": "docs/superpowers/plans/2026-09-27-job3-general-solution-gxm-concentration.md",
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
-    "MODEL/ARCHITECTURE.md",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
     "RESULTS/JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_20260926.md",
-    "DATA/derived/job4_target_weight_repair_20260926/semantic_ownership_matrix.csv",
-    "DATA/derived/job4_target_weight_repair_20260926/add_reduce_evidence_inventory.csv",
-    "DATA/derived/job4_target_weight_repair_20260926/next_algorithm_interaction_matrix.csv",
-    "CODE/research/run_job4_target_weight_portfolio.py",
-    "docs/superpowers/plans/2026-09-26-job4-im-addreduce-lifecycle.md"
+    "RESULTS/JOB4_IM_ADDREDUCE_LIFECYCLE_OPTIMIZATION_20260926.md",
+    "DATA/derived/job4_target_weight_repair_20260926/evidence/yearly_old_vs_target_weight_vs_0050.csv",
+    "DATA/derived/job4_im_addreduce_lifecycle_20260926/e_pnl_concentration_and_bottom_half_drag.csv",
+    "DATA/derived/job4_im_addreduce_lifecycle_20260926/e_leader_exposure_comparison.csv",
+    "CODE/research/run_job4_target_weight_portfolio.py"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "ordered_blocks": [
-      "IM_LINEAGE_RECOVERY",
-      "IM_TARGET_WEIGHT_REPLAY",
-      "ADD_REDUCE_OPTIMIZATION",
-      "WINNER_LIFECYCLE_OPTIMIZATION",
-      "INTERACTION_INTEGRATION",
-      "FINAL_VALIDATION",
+      "FOUNDATION_REPRODUCTION",
+      "G_PARTICIPATION_ATTRIBUTION",
+      "IM_DISCRIMINATION_AND_LOSER_DILUTION",
+      "CONCENTRATION_FAMILIES",
+      "G_X_CONCENTRATION_CAUSAL_MATRIX",
+      "LIFECYCLE_INTERACTION_CHECK",
+      "GENERAL_SOLUTION_VALIDATION",
       "FINAL_PACKAGE"
     ],
-    "autonomy_rule": "Run continuously. Freeze the research winner within each layer only for downstream ablation in this task; this is not a formal model Freeze. Candidate/family failure is not a stop.",
-    "terminal_gate": "JOB4_IM_ADDREDUCE_LIFECYCLE__AWAITING_USER_FREEZE_OR_DECISION"
+    "autonomy_rule": "Acquire one ROADMAP_JOB lock and run continuously through all blocks. A failed family/cell is a checkpoint, not a stop. Do not perform Job3.5 action-count optimization inside this task.",
+    "terminal_gate": "JOB3_GENERAL_SOLUTION__AWAITING_USER_GATE"
   },
   "frozen_boundaries": [
-    "Corrected full-cohort G×NAV and normalized I×M target-weight semantics remain fixed.",
-    "Old residual-capacity executor is historical diagnostic only.",
-    "Universe/Select/Entry and G definitions/caps remain fixed.",
-    "No automatic model Freeze, Job5, Job6, or 2026 outcomes.",
-    "No year/date identity, future return, future winner, MFE/MAE, post-exit return, or benchmark hindsight may enter live rules."
+    "Corrected full-cohort target-weight semantics remain binding: NAV X -> G×X total target exposure -> normalized positive I×M targets across the complete valid active cohort.",
+    "Old residual-capacity executor remains historical diagnostic only.",
+    "Job3.5 Add/Reduce action-count/turnover scheduling is excluded.",
+    "No year/date identity, future return, future winner, MFE/MAE, perfect exit, benchmark hindsight, or post-exit future return may enter executable rules.",
+    "No 2026 strategy outcomes; Job3.5/Job4/Job5/Job6 remain unopened.",
+    "No automatic Freeze or production promotion."
   ],
   "allowed_autonomous_decisions": [
-    "Recover prior I/M research lineage from exact repo/history pointers and reject unrecoverable semantics rather than invent them.",
-    "Reopen non-neutral I for research because the user explicitly authorized I×M optimization; adoption still requires the Job4 final user gate.",
-    "Replay ret20/Allocation-034/revenue and other source-valid decision-time score families on the corrected engine.",
-    "Test bounded no-trade/hysteresis, conviction-aware target-delta, observable-profit-state, event-driven repeat/add, and constrained execution-priority algorithms around fixed target weights.",
-    "Test fixed and dynamic winner lifecycle extensions after I×M and Add/Reduce are pinned for task-local ablation.",
-    "Integrate only supported layers and run full 2017-2025 validation."
+    "Quantify G participation opportunity cost with matched diagnostics and bounded year-agnostic G-cap challengers while preserving Red=0 and monotonic risk tightening.",
+    "Measure decision-time separability of weak/strong holdings using existing PIT-safe or PIT-proxy research features.",
+    "Construct bounded I/M concentration families including continuous score-power, low-conviction down-weighting, and exclusion only when pre-NAV evidence supports it.",
+    "Cross only supported G and concentration candidates in a compact 2D causal matrix.",
+    "Retest a bounded lifecycle neighbourhood only if Phase 4 materially changes the exposure architecture.",
+    "Pin up to three research finalists and run 2017-2025 robustness/validation."
   ],
   "acceptance_rules": [
-    "I owns information/fundamental confirmation; M owns candidate quality/allocation ranking; G remains outer exposure only.",
-    "A mere execution ordering cannot claim alpha when all deltas fully execute at the same price; Add/Reduce benefit must come from a declared turnover/action/liquidity/tracking constraint.",
-    "High unrealized profit alone cannot force reduction when target/conviction remains strong; profit-state rules require matched deterioration/target controls.",
-    "A finalist must improve broadly, survive strongest-year exclusion and adjacent parameters, and quantify turnover/MDD/execution trade-offs.",
-    "2019/2024/2025 are diagnostics, not fitting keys."
+    "2019/2024/2025 are diagnostics, not fitting keys; the same live rule applies across 2017-2025.",
+    "A G challenger cannot be selected solely for bull-market gains; 2022, MDD, false-risk exposure, recovery behavior, and utilization are mandatory.",
+    "A concentration challenger cannot use hindsight Top-N or realized leader identity.",
+    "Separate standalone G effect, standalone concentration effect, and interaction residual.",
+    "A GENERAL_SOLUTION candidate must survive strongest-year exclusion and adjacent-parameter checks with acceptable MDD/execution/PIT trade-offs."
   ],
   "reserved_user_decisions": [
-    "Formal Freeze/adoption of the Job4 final model",
-    "Starting Job5 fine-tuning or Job6/2026 evaluation",
-    "Changing G definitions/caps or target-weight semantics",
-    "Adopting a recovered historical I/M formula that lacks exact source/PIT authority"
+    "Selecting GENERAL_SOLUTION_V1 or choosing among material trade-off candidates",
+    "Starting Job3.5",
+    "Starting Job4/Job5/Job6 or reading 2026",
+    "Changing target-weight semantics or adopting non-source-valid historical I/M formulas"
   ],
   "closure_criteria": [
-    "Produce RESULTS/JOB4_IM_ADDREDUCE_LIFECYCLE_OPTIMIZATION_20260926.md and DATA/derived/job4_im_addreduce_lifecycle_20260926/.",
-    "Conclude JOB4_INTEGRATED_FINAL_CANDIDATE__AWAITING_USER_FREEZE, JOB4_INTEGRATED_TRADEOFF_CANDIDATES__AWAITING_USER_DECISION, or JOB4_IM_ADDREDUCE_LIFECYCLE__NO_ROBUST_IMPROVEMENT.",
-    "Preserve layer-by-layer causal evidence and final 2019/2024/2025 code/episode target-vs-actual exposure funnels."
+    "Produce RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md and DATA/derived/job3_general_solution_20260927/.",
+    "Conclude exactly one of JOB3_GENERAL_SOLUTION_V1__AWAITING_USER_GATE, JOB3_GENERAL_SOLUTION_TRADEOFFS__AWAITING_USER_DECISION, or JOB3_GENERAL_SOLUTION_SEARCH_BUDGET_EXHAUSTED__NO_ROBUST_WINNER.",
+    "Preserve complete G participation, I/M concentration, loser dilution, lifecycle interaction, yearly KPI, robustness, PIT and lineage evidence."
   ],
-  "provenance": "User authorized proceeding on 2026-09-26 after the target-weight semantic repair: first restore meaningful I×M weighting, then improve add/reduce algorithms using existing decision-time data, then tune winner lifecycle, while keeping 2026 sealed. Roadmap rephased by user on 2026-09-27: this completed task is retained as evidence feeding the renewed Job3 general-solution stage; it no longer represents a Job4 freeze gate."
+  "provenance": "User explicitly authorized dispatch on 2026-09-27 after rephasing the roadmap so Job3 finds the general solution before Job3.5 execution/action optimization."
 }
