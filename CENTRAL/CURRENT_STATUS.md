@@ -1,38 +1,39 @@
 # Current Status
 
-mainline_status: `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED__JOB3_TERMINALS_PRESERVED__2026_STRATEGY_SEALED`
-governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED`
+mainline_status: `JOB4_FINAL_INTEGRATED_MODEL_SEARCH_ACTIVE__JOB2_BASELINE_RETAINED__2026_STRATEGY_SEALED`
+governance_status: `ROADMAP_JOB4_JOB5_JOB6_SEMANTICS_CORRECTED__JOB4_SEARCH_CONTINUES`
+job_status: `JOB4_FINAL_INTEGRATED_MODEL_SEARCH__ACTIVE__JOB5_NOT_STARTED`
 
 ## Operative truth
 
-- Job2 lifecycle Freeze remains the canonical current model truth; Job1/Job2 frozen history and all prior Job3 packages remain immutable evidence.
-- Terminal Job3 Rescue remains complete with no durable rescue witness.
-- T86 source work is complete: forward observed-version use is `FORWARD_PIT_CERTIFIABLE` and 2017-2025 is `HISTORICAL_VERIFIED_RECONSTRUCTION`; this source verdict does not itself authorize model promotion.
-- The bounded information-value test is COMPLETE: `T86_INCREMENTAL_SEPARABILITY_NO_NAV_VALUE`. Six new 2017-2025 stateful NAV runs were compared with the exact ret20 reference.
-- Trust20 failed the incremental gate. Diagnostic-selected dealer20 persistence showed exploratory conditional AUC 0.51870, but its combined center improved only 3/8 invested years (mean increment -0.11693 pp versus ret20); weak/strong neighbours also had negative mean increments.
-- All non-ranking modules and the frozen execution engine stayed unchanged. G/cash checks passed; the inherited UNCAPPED_EQUAL_M convention is not a hard 10% initial per-code cap.
-- No tested T86 ranking is adopted. Source reconstruction remains qualified and is not independent PIT-certified strategy evidence.
-- Job4 is COMPLETE with `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED`: the frozen composition remains current, and no Job4 Candidate is adopted or Frozen.
-- Job4 starts from the Job2 frozen composition; ret20 and T86 remain research controls only. G definitions/caps and all prior frozen/terminal evidence remain unchanged.
-- 2026 remains sealed. Job5, model Freeze/adoption, paid sources and trust-policy relaxation remain user decisions.
-- Project Codex runtime remains configured to GPT-6 Astra with High reasoning.
+- Job2 lifecycle Freeze remains the canonical incumbent model truth until the user explicitly Freezes a later Final Integrated Model.
+- Job3 terminal evidence remains immutable research evidence; it did not produce a robust replacement baseline.
+- The completed `JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925` transaction is retained as one bounded Job4 research block. Its `NO_ROBUST_IMPROVEMENT` verdict applies to that block, not to the entire Job4 final-model search.
+- User corrected roadmap semantics on 2026-09-26:
+  - Job4 = Final Integrated Model Search.
+  - Job5 = bounded module fine-tuning after the Final Integrated Model is selected/frozen.
+  - Job6 = sealed 2026 forward/OOS check.
+- Active Job4 task: `JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926`.
+- Current search starts from the frozen Job2 incumbent and attributes return leakage through selection -> entry -> funded capital -> hold/winner participation -> exit -> capital recycle, then performs only evidence-backed bounded architecture repairs.
+- GLOBAL and cross-module repairs are permitted when causally justified; G-conditioning is not mandatory. G engine definitions/caps remain frozen.
+- 2019/2024/2025 are diagnostic target years, not fitting keys. No year-specific exception or hindsight input to live rules is allowed.
+- 2026 strategy outcomes remain sealed. Job5 and Job6 are not authorized. No model Freeze/adoption is authorized by this task.
+- Prior T86 source/reconstruction evidence remains qualified research evidence; tested T86 ranking was not adopted.
+- Project Codex runtime configuration is unchanged by this governance transition.
 
 ## Current evidence / authority
 
-- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active Job4 decision envelope.
-- `RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md` — terminal Job4 decision and trade-offs.
-- `docs/superpowers/plans/2026-09-25-job4-execution-plan.md` — canonical bounded execution plan.
-- `RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md` — terminal comparison, trade-offs and limitations.
-- `DATA/derived/job3_t86_information_value_20260925/terminal_summary.json` — terminal machine evidence; adjacent manifests preserve all local research outputs.
-- `DATA/derived/job3_t86_information_value_20260925/VERIFICATION.md` — focused/governance verification and disclosed unrelated full-suite failures.
-- `DATA/T86_OBSERVED_VERSION_CONTRACT.md` — source semantics and historical reconstruction boundary.
-- `RESULTS/JOB3_T86_TIMING_REVISION_HISTORICAL_REBUILD_20260925.md` — verified 2017-2025 T86 reconstruction.
-- `DATA/derived/job3_t86_rebuild_20260925/terminal_summary.json` — measured source/rebuild evidence.
-- `RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md` — immutable terminal Job3 Rescue conclusion.
-- `DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv` — incumbent ret20 and prior Rescue candidate evidence.
-- `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — immutable baseline.
+- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — sole active Job4 search envelope.
+- `CENTRAL/ROADMAP.md` — corrected Job4/Job5/Job6 phase semantics.
+- `docs/superpowers/plans/2026-09-26-job4-final-integrated-search.md` — current continuous execution plan.
+- `MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml` — frozen incumbent baseline.
+- `RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md` — completed G-conditioned Job4 block evidence.
+- `RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md` — prior Job3 Rescue evidence.
+- `RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md` — T86 information-value evidence.
+- `RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md` — formal 0050 total-return reconstruction.
 
 ## Next Gate
 
-`JOB4FINAL`: `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED`.  The frozen baseline remains current; a Freeze, Job5, changed source/trust policy, or 2026 outcomes requires a new explicit user decision.
+`JOB4FINALMODEL`: publish one matching READY pair, acquire one ROADMAP_JOB lock, then run FOUNDATION_ACCOUNTING_PARITY -> RETURN_LEAKAGE_ATTRIBUTION -> BOTTLENECK_RANKING -> up to three TARGETED_ARCHITECTURE_REPAIR_WAVES -> FINALIST_INTEGRATION -> ROBUSTNESS_VALIDATION -> FINAL_PACKAGE continuously.
+
+No Job5, no Job6, no 2026 access, and no automatic Freeze.
