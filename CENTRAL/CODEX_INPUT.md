@@ -42,3 +42,22 @@ terminal_outcomes:
 JOB4_FINAL_MODEL_CANDIDATE__AWAITING_USER_FREEZE
 JOB4_FINAL_MODEL_TRADEOFF_CANDIDATES__AWAITING_USER_DECISION
 JOB4_FINAL_SEARCH_BUDGET_EXHAUSTED__NO_ROBUST_CANDIDATE
+
+preflight_recovery_authorization:
+The user explicitly authorizes one-time recovery from the failed preflight for THIS READY task.
+Observed blockers: 146 untracked artifacts left by the completed prior Job4 block, and a stale local main at 1b16d6d61a11fd200584dd75a79fa2bf79f5bb07 while origin/main and this READY dispatch base are 9daa7a23c488b25990a1de7c04d9da70bf45bed6.
+Remote ancestry has been coordinator-verified: 9daa7a23 is a pure descendant of 1b16d6d6 (ahead by 12, behind by 0).
+
+Recovery is authorized BEFORE rerunning normal do-job preflight:
+1. Inventory only the 146 preflight-blocking untracked paths from the prior Job4 block, with relative path, size, and SHA256 where practical.
+2. Do not delete unique or ambiguous evidence. Do not touch tracked/staged files, prior terminal evidence, Job1/Job2/Job3 evidence, or existing quarantine.
+3. Proven disposable runtime/cache may be removed only with manifest disposition. Proven replay/detail artifacts that are unique or ambiguous must be moved outside the repository to a NEW sibling quarantine directory dedicated to this recovery. Preserve relative paths and a manifest mapping source -> disposition -> SHA256/size.
+4. Do not commit the replay/runtime payload merely to make the tree clean.
+5. Verify tracked worktree is unchanged and the repository is clean after recovery.
+6. Fetch origin and fast-forward the local main from 1b16d6d6 to the already-authorized origin/main 9daa7a23 using ff-only semantics. No reset --hard, force, rebase, merge commit, or branch rewrite. If origin/main is no longer exactly the dispatch base, STOP and report the new SHA rather than guessing.
+7. Re-read CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/CURRENT_STATUS.md and the READY pair after fast-forward. Require exact task/base/Job4 agreement.
+8. Rerun the ordinary do job preflight once. Do not bypass/disable validators or fabricate a lock.
+9. If preflight returns EXECUTE, acquire the single ROADMAP_JOB lock and continue the authorized Job4 Final Integrated Model Search. If it returns STOP for a new reason, report that exact blocker.
+
+This authorization is scoped only to the stated preflight recovery and does not authorize broader workspace cleanup.
+
