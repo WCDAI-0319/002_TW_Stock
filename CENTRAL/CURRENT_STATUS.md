@@ -1,34 +1,33 @@
 # Current Status
 
-mainline_status: `JOB3_GENERAL_SOLUTION_ACTIVE__JOB35_RESERVED__2026_SEALED`
-governance_status: `JOB3_GENERAL_SOLUTION_G_PARTICIPATION_X_IM_CONCENTRATION_ACTIVE`
-job_status: `JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927__ACTIVE__JOB35_NOT_STARTED`
+mainline_status: `JOB3_GENERAL_SOLUTION_PLANNED__JOB35_RESERVED__2026_SEALED`
+governance_status: `ROADMAP_REPHASED__JOB3_GENERAL_SOLUTION_BEFORE_EXECUTION_OPTIMIZATION`
+job_status: `JOB3_GENERAL_SOLUTION__PLANNED__AWAITING_USER_GO`
 
 ## Operative truth
 
-- User explicitly authorized dispatch of `JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927` on 2026-09-27.
-- Job3 owns the year-agnostic general-solution search. Job3.5 is reserved for Add/Reduce, action-count reduction, turnover and execution optimization; Job4 is final integration/robustness/freeze-candidate selection.
-- Corrected full-cohort target-weight semantics are binding: NAV X -> G×X total target exposure -> normalized positive I×M cross-sectional targets across all lifecycle-valid investable codes.
-- Old residual-capacity execution is historical diagnostic only.
-- Starting evidence includes the latest research I×M/lifecycle candidate, corrected leader-exposure evidence, bottom-half P&L drag, formal 0050 diagnostics, and frozen G ledger.
-- This task separates:
-  1. G participation / total-exposure drag;
-  2. I/M discrimination, concentration and loser dilution;
-  3. their interaction;
-  4. lifecycle only after the exposure architecture is pinned.
-- Add/Reduce action scheduling, no-trade bands, batching, action budgets and turnover optimization are excluded from this Job and deferred to Job3.5.
-- 2019/2024/2025 are diagnostics only; 2018/2020/2021/2022/2023 remain mandatory controls.
-- 2026 remains sealed. Job3.5/Job4/Job5/Job6 are not authorized to start. No automatic Freeze is allowed.
-
-## Current authority
-
-- `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active Job3 decision envelope.
-- `docs/superpowers/plans/2026-09-27-job3-general-solution-gxm-concentration.md` — canonical execution plan.
-- `RESULTS/JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_20260926.md` — corrected target-weight semantic foundation.
-- `RESULTS/JOB4_IM_ADDREDUCE_LIFECYCLE_OPTIMIZATION_20260926.md` — latest I×M/lifecycle research evidence, not Frozen.
+- User rephased the current research on 2026-09-27:
+  - Job3 = year-agnostic general solution search.
+  - Job3.5 = Add/Reduce, action-count reduction, turnover/execution optimization.
+  - Job4 = final integration, robustness and Freeze-candidate selection.
+  - Job5 = local module fine-tuning after final architecture selection.
+  - Job6 = sealed 2026 forward/OOS check.
+- The corrected full-cohort target-weight contract remains binding: NAV X -> G×X total exposure -> normalized positive I×M targets across the complete valid active cohort.
+- The completed `JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926` report remains immutable evidence, but its candidate is not Frozen and is now treated as input evidence for the renewed Job3 general-solution stage.
+- The latest research evidence shows:
+  - leader codes are almost always held; identity-level unfunded rate is not a valid “leader not bought” metric;
+  - I×M improves return and leader exposure;
+  - Add/Reduce action constraints tested so far reduce return versus exact-target convergence and are therefore deferred to Job3.5 as an execution/action-burden problem;
+  - dynamic lifecycle is useful but does not explain the large 2019/2024/2025 gaps;
+  - the remaining high-priority general-solution questions are G participation, I/M concentration and loser dilution.
+- Next planned work is `JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927`.
+- Its canonical plan is `docs/superpowers/plans/2026-09-27-job3-general-solution-gxm-concentration.md`.
+- No READY task has been published for this plan yet.
+- 2026 remains sealed. Job3.5, Job4 final integration, Job5 and Job6 are not authorized to start automatically.
 
 ## Next Gate
 
-`JOB3GENERAL`: publish one matching READY pair, acquire one ROADMAP_JOB lock, then run FOUNDATION_REPRODUCTION -> G_PARTICIPATION_ATTRIBUTION -> IM_DISCRIMINATION_AND_LOSER_DILUTION -> CONCENTRATION_FAMILIES -> G_X_CONCENTRATION_CAUSAL_MATRIX -> LIFECYCLE_INTERACTION_CHECK -> GENERAL_SOLUTION_VALIDATION -> FINAL_PACKAGE continuously.
+User GO is required to activate and dispatch `JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927`.
 
-No Job3.5, Job4, Job5, Job6, 2026 access, or automatic Freeze.
+The planned research order is:
+G participation attribution -> I/M discrimination and loser dilution -> bounded concentration -> 2D G × concentration causal matrix -> lifecycle interaction check -> 2017-2025 general-solution validation.
