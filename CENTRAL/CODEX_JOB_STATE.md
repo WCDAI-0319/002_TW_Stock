@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 256791bd7ccdbabefe0a0975d126eefee4abbca9
@@ -14,7 +14,3 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
 architecture_review_triggers: calendar_age,roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: INTERRUPTED
-executor_note: detached control-plane state; no response hook proves live execution
-running_main_base: 9daa7a23c488b25990a1de7c04d9da70bf45bed6
-running_input_blob: 256791bd7ccdbabefe0a0975d126eefee4abbca9
