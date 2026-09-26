@@ -1,19 +1,25 @@
 # Current Status
 
-mainline_status: `JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_ACTIVE__PRIOR_FINALIST_NOT_FROZEN__2026_SEALED`
-governance_status: `JOB4_PORTFOLIO_SEMANTIC_MISMATCH_UNDER_REPAIR`
-job_status: `JOB4_TARGET_WEIGHT_SEMANTIC_AUDIT_AND_REPAIR__ACTIVE__JOB5_NOT_STARTED`
+mainline_status: `JOB4_TARGET_WEIGHT_BASELINE_REBUILT__AWAITING_ALGORITHM_TUNE__PRIOR_FINALIST_NOT_FROZEN__2026_SEALED`
+governance_status: `JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_COMPLETE__USER_GATE`
+job_status: `JOB4_AWAITING_AUTHORIZED_ADD_REDUCE_OBJECTIVE__JOB5_NOT_STARTED`
 
 ## Operative truth
 
-- User clarified the canonical portfolio rule: current NAV X -> G determines total target exposure G×X -> all currently valid stocks compete by normalized decision-time I×M -> each code is rebalanced toward its target; existing holdings do not retain capital merely because they already occupy G capacity.
-- Current Block G implementation is not semantically equivalent: it reduces existing positions only for aggregate G-cap excess and funds new entries from residual capacity; allocation fractions apply within the new-entry cohort rather than the complete active target cohort.
-- Job2 Blocks E/F explicitly deferred cash/overlap/rebalancing to Block G. Their proxy tests did not validate executable full-portfolio rebalance semantics. Run1 independent-trade accounting also could not validate this invariant.
-- Therefore the prior Job4 finalist remains research evidence but is NOT Frozen. Leader-autopsy/funding conclusions that depend on the residual-capacity engine are deferred until the corrected baseline replay.
-- Active task: `JOB4-TARGET-WEIGHT-SEMANTIC-REPAIR-20260926`.
-- This task changes only portfolio rebalance semantics for the clean replay; upstream Select/Entry/Profit/Exit/G remain fixed. Smarter discretionary add/reduce priority logic is explicitly the NEXT stage, not mixed into this baseline.
-- 2026 remains sealed. Job5/Job6 are not authorized.
+- `JOB4-TARGET-WEIGHT-SEMANTIC-REPAIR-20260926` is complete. The prior Block G residual-capacity executor did not implement the canonical `G × NAV` outer exposure with full-cohort normalized `I × M` target weights.
+- A separate corrected target-weight engine and mandatory semantic regression suite are materialized. The strict lawful frozen-input baseline is neutral `I=1` and equal `M=1` by unique active code; no non-neutral Run1 score was invented.
+- The 2017–2025 YEARLY_RESET replay completed with all executable cap invariants passing, zero cap-shortfall sessions, and 2026 sealed.
+- Code/episode/daily-exposure attribution shows corrected baseline leader-code hold rates of 100.00% (2019), 99.79% (2024), and 100.00% (2025). Identity-level funded rate is invalid as proof that a leader code was not bought.
+- Upstream Select/Entry/Profit/Exit/G/OBS10 findings remain intact. Allocation, Sizing, Add/Reduce, Replacement, capital-routing, leader-conversion, and integrated-NAV findings that used the old executor require replay; residual-capacity causal claims are invalidated.
+- This repair is research evidence, not a Freeze or performance promotion. The prior Job4 finalist remains not Frozen. Job5/Job6 are not authorized.
+
+## Evidence
+
+- `RESULTS/JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_20260926.md`
+- `DATA/derived/job4_target_weight_repair_20260926/`
+- `CODE/research/run_job4_target_weight_portfolio.py`
+- `tests/test_job4_target_weight_portfolio.py`
 
 ## Next Gate
 
-`JOB4TARGETWEIGHT`: reconstruct exact I/M authority, implement/test the full-cohort target-weight engine, replay 2017-2025, redo 2019/2024/2025 leader exposure attribution, classify prior conclusions, and inventory data for the next add/reduce algorithm.
+`JOB4TARGETWEIGHT`: user selects/authorizes the next add/reduce execution-and-turnover objective around the repaired target-weight baseline. Do not tune or Freeze autonomously; do not start Job5/Job6; keep 2026 sealed.

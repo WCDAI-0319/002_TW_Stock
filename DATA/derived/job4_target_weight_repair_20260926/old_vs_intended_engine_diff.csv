@@ -1,0 +1,11 @@
+dimension,old_residual_capacity_engine,intended_target_weight_engine,classification
+target_scope,New-entry cohort only,Complete active unique-code cohort,SEMANTIC_REPAIR
+capital_budget,"Residual max(0 G*NAV-existing gross)",Total G*NAV target less explicit locked exposure,SEMANTIC_REPAIR
+existing_holdings,Retain capital unless cap reduction/exit,Compete on I*M at every observable rebalance,SEMANTIC_REPAIR
+new_candidate_at_full_g,Receives zero residual,Existing targets reduce and candidate is funded,OLD_ENGINE_REGRESSION_PROVED
+overlap,Lot identities may coexist,Aggregate identities to one code before allocation,SEMANTIC_REPAIR
+order,Entry funding after residual calculation,Deterministic reductions before increases,SEMANTIC_REPAIR
+untradable_reduction,Locked until first tradable open,Locked exposure explicit and subtracts executable budget,PRESERVED_AND_EXPLICIT
+accounting,YEARLY_RESET stateful NAV,YEARLY_RESET stateful NAV,PRESERVED
+cost_model,Fractional zero-cost research,Fractional zero-cost research,PRESERVED
+development_seal,No 2026,No 2026,PRESERVED

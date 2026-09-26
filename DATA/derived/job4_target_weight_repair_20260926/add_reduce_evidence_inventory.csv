@@ -1,0 +1,13 @@
+input,status,pit_assessment,current_source_or_interface,next_use
+I times M score delta,AVAILABLE_ENGINE_INTERFACE,PIT_SAFE_IF_SCORE_SOURCE_IS_PIT,Current target-weight engine recomputes score and target delta,Primary objective delta
+ret10 ret20 and trend deterioration,AVAILABLE_RESEARCH_ONLY,PIT_SAFE_DECISION_TIME_PROXY,CODE/research/build_job3_rescue_conviction_v2.py,Conviction change and deterioration interaction
+volatility and trend quality,AVAILABLE_RESEARCH_ONLY,PIT_SAFE_DECISION_TIME_PROXY,CODE/research/build_job3_rescue_conviction_v2.py,Quality-aware no-trade band
+volume acceleration,AVAILABLE_RESEARCH_ONLY,PIT_SAFE_DECISION_TIME_PROXY,CODE/research/build_job3_rescue_conviction_v2.py,Liquidity/confirmation interaction
+revenue confirmation,AVAILABLE_RESEARCH_ONLY,PIT_PROXY_WITH_EXPLICIT_AVAILABILITY_DATE,CODE/research/build_job3_i_revenue_inventory.py,Conviction confirmation
+repeat signal strengthening,AVAILABLE_RESEARCH_ONLY,PIT_SAFE_FROM_PRIOR_SIGNALS,CODE/research/build_job3_ignition_event_ledger.py,Add priority
+current unrealized profit,COMPUTABLE_ENGINE_STATE,PIT_SAFE_AT_OBSERVABLE_PRICE,Current shares cost basis and observable price,Reduction ordering diagnostic
+profit relative to portfolio or cohort,COMPUTABLE_ENGINE_STATE,PIT_SAFE_AT_OBSERVABLE_PRICE,Same-timestamp holdings state,Reduction ordering diagnostic
+holding age,COMPUTABLE_ENGINE_STATE,PIT_SAFE,First executable holding date,Turnover/no-trade band
+distance from target,AVAILABLE_ENGINE_INTERFACE,PIT_SAFE,Current marked exposure minus target notional,Required base delta
+exit or warning state,AVAILABLE_FROZEN_LIFECYCLE,PIT_SAFE_IF_ONLY_CURRENT_STATE,Profit Exit lifecycle interface,Constrained reduction priority
+liquidity or turnover proxy,AVAILABLE_RESEARCH_ONLY,PIT_SAFE_TRAILING_OBSERVATIONS,OBS10 plus trailing market volume,Turnover penalty and constrained fills

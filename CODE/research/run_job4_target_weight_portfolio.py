@@ -1,0 +1,346 @@
+"""Job4 full-cohort target-weight research portfolio engine.
+
+The frozen upstream lifecycle supplies valid code intervals.  At each open, G
+sets total exposure and positive decision-time I*M scores distribute that
+exposure across unique valid codes.  This module is research-only and does not
+alter the historical residual-capacity engine.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from CODE.research.legacy_market_loader import load_nested_yearly_market_csv
+from CODE.research.run_job2_block_g_portfolio_nav import (
+    INITIAL_CAPITAL,
+    _archive_for_year,
+    _assert_trade_timing,
+    _execution_caps,
+    _load_trades,
+    sha256,
+    yearly_reset_trades_for_year,
+)
+
+
+TOLERANCE = 1e-7
+DEFAULT_SOURCE = Path(r"C:\Users\User\Desktop\OPEN_AI\飆股\HISTORY\legacy_sources")
+
+
+def validate_development_dates(dates: pd.Series | pd.DatetimeIndex) -> None:
+    values = pd.to_datetime(dates, errors="raise")
+    if len(values) and values.max() > pd.Timestamp("2025-12-31"):
+        raise ValueError("sealed 2026 input detected")
+
+
+def residual_capacity_funding(*, current_gross: float, nav: float, g_cap: float) -> float:
+    """Diagnostic statement of the historical engine's entry-capacity rule."""
+    return max(0.0, g_cap * nav - current_gross)
+
+
+def compute_code_targets(
+    current: pd.DataFrame,
+    valid_scores: pd.DataFrame,
+    *,
+    nav: float,
+    g_cap: float,
+) -> pd.DataFrame:
+    """Compute deterministic code targets with untradable exposure locked.
+
+    Multiple valid identities for a code collapse to the maximum decision-time
+    score, preventing overlap from multiplying capital.  Under the canonical
+    baseline every score is one, so this is exactly equal-M by unique code.
+    """
+    if not np.isfinite(nav) or nav < 0 or not np.isfinite(g_cap) or not 0 <= g_cap <= 1:
+        raise ValueError("invalid NAV or G cap")
+    required_current = {"code", "current_notional", "tradable"}
+    required_valid = {"code", "score"}
+    if missing := required_current.difference(current.columns):
+        raise ValueError(f"current missing {sorted(missing)}")
+    if missing := required_valid.difference(valid_scores.columns):
+        raise ValueError(f"valid scores missing {sorted(missing)}")
+
+    held = current.copy()
+    held["code"] = held.code.astype(str)
+    held["current_notional"] = pd.to_numeric(held.current_notional, errors="raise")
+    held = held.groupby("code", as_index=False, sort=True).agg(
+        current_notional=("current_notional", "sum"), tradable=("tradable", "all")
+    )
+    scores = valid_scores.copy()
+    scores["code"] = scores.code.astype(str)
+    scores["score"] = pd.to_numeric(scores.score, errors="raise")
+    if (~np.isfinite(scores.score) | scores.score.le(0)).any():
+        raise ValueError("scores must be finite and positive")
+    scores = scores.groupby("code", as_index=False, sort=True).score.max()
+
+    codes = sorted(set(held.code) | set(scores.code))
+    result = pd.DataFrame({"code": pd.Series(codes, dtype=str)})
+    result = result.merge(held, on="code", how="left").merge(scores, on="code", how="left")
+    result["current_notional"] = result.current_notional.fillna(0.0)
+    result["tradable"] = result.tradable.fillna(True).astype(bool)
+    result["valid"] = result.score.notna()
+    result["locked"] = result.current_notional.gt(TOLERANCE) & ~result.tradable
+    locked = float(result.loc[result.locked, "current_notional"].sum())
+    cap_value = g_cap * nav
+    deployable = max(0.0, cap_value - locked)
+    eligible = result.valid & result.tradable
+    score_sum = float(result.loc[eligible, "score"].sum())
+    result["target_notional"] = 0.0
+    result.loc[result.locked, "target_notional"] = result.loc[result.locked, "current_notional"]
+    if score_sum > 0 and deployable > 0:
+        result.loc[eligible, "target_notional"] = deployable * result.loc[eligible, "score"] / score_sum
+    result["delta_notional"] = result.target_notional - result.current_notional
+    result["cap_value"] = cap_value
+    result["cap_shortfall"] = max(0.0, locked - cap_value)
+    return result.sort_values("code").reset_index(drop=True)
+
+
+def replay_year_target_weight(
+    trades: pd.DataFrame,
+    market: pd.DataFrame,
+    execution_caps: dict[pd.Timestamp, float],
+    sessions: pd.DatetimeIndex,
+    *,
+    initial_capital: float = INITIAL_CAPITAL,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int | bool]]:
+    """Replay one calendar year using daily full-cohort code targets at open."""
+    rows = trades.copy()
+    for column in ("signal_date", "entry_date", "exit_date"):
+        rows[column] = pd.to_datetime(rows[column], errors="raise")
+        validate_development_dates(rows[column])
+    rows["code"] = rows.code.astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(4)
+    rows["score"] = pd.to_numeric(rows.get("m_score", 1.0), errors="raise")
+    rows["identity"] = np.arange(len(rows)) if "trade_id" not in rows else rows.trade_id
+    entries = {date: block for date, block in rows.groupby("entry_date", sort=False)}
+    exits = {date: block for date, block in rows.groupby("exit_date", sort=False)}
+
+    prices = market.copy()
+    prices["date"] = pd.to_datetime(prices.date, errors="raise")
+    prices["code"] = prices.code.astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(4)
+    market_days = {date: block.set_index("code") for date, block in prices.groupby("date", sort=True)}
+    active: dict[str, dict[object, float]] = {}
+    shares: dict[str, float] = {}
+    last_mark: dict[str, float] = {}
+    cash = float(initial_capital)
+    nav_rows: list[dict[str, object]] = []
+    event_rows: list[dict[str, object]] = []
+    exposure_rows: list[dict[str, object]] = []
+    increases = decreases = action_count = new_at_cap = 0
+    redistributed = turnover = 0.0
+
+    for date in pd.DatetimeIndex(sessions):
+        for row in exits.get(date, pd.DataFrame()).itertuples(index=False):
+            identities = active.get(row.code)
+            if identities is not None:
+                identities.pop(row.identity, None)
+                if not identities:
+                    active.pop(row.code, None)
+        newly_valid: set[str] = set()
+        for row in entries.get(date, pd.DataFrame()).itertuples(index=False):
+            active.setdefault(row.code, {})[row.identity] = float(row.score)
+            newly_valid.add(row.code)
+
+        day = market_days.get(date, pd.DataFrame(columns=["open", "close"]))
+        opening = day.open if "open" in day else pd.Series(dtype=float)
+        closing = day.close if "close" in day else pd.Series(dtype=float)
+        codes = sorted(set(shares) | set(active))
+        current_rows = []
+        for code in codes:
+            open_price = opening.get(code, np.nan)
+            tradable = bool(np.isfinite(open_price) and open_price > 0)
+            mark = float(open_price) if tradable else last_mark.get(code, np.nan)
+            notional = shares.get(code, 0.0) * mark if np.isfinite(mark) else 0.0
+            current_rows.append((code, notional, tradable))
+        current = pd.DataFrame(current_rows, columns=["code", "current_notional", "tradable"])
+        gross_before = float(current.current_notional.sum()) if not current.empty else 0.0
+        nav_open = cash + gross_before
+        cap = float(execution_caps.get(date, 0.0) or 0.0)
+        valid = pd.DataFrame(
+            [(code, max(identity_scores.values())) for code, identity_scores in active.items()],
+            columns=["code", "score"],
+        )
+        targets = compute_code_targets(current, valid, nav=nav_open, g_cap=cap)
+        prior_at_cap = gross_before >= cap * nav_open - TOLERANCE and cap > 0
+
+        day_decrease = float(-targets.loc[targets.tradable & targets.delta_notional.lt(-TOLERANCE), "delta_notional"].sum())
+        day_new_increase = float(targets.loc[targets.code.isin(newly_valid) & targets.tradable & targets.delta_notional.gt(TOLERANCE), "delta_notional"].sum())
+        redistributed += min(day_decrease, day_new_increase)
+        if prior_at_cap:
+            new_at_cap += int((targets.code.isin(newly_valid) & targets.delta_notional.gt(TOLERANCE)).sum())
+
+        ordered = pd.concat(
+            [targets.loc[targets.delta_notional.lt(-TOLERANCE)].sort_values("code"),
+             targets.loc[targets.delta_notional.gt(TOLERANCE)].sort_values("code")],
+            ignore_index=True,
+        )
+        for target in ordered.itertuples(index=False):
+            if not target.tradable:
+                continue
+            price = float(opening[target.code])
+            delta = float(target.delta_notional)
+            if delta < 0:
+                amount = min(-delta, shares.get(target.code, 0.0) * price)
+                shares[target.code] = max(0.0, shares.get(target.code, 0.0) - amount / price)
+                cash += amount
+                event_type = "TARGET_DECREASE"
+                decreases += 1
+            else:
+                amount = min(delta, cash)
+                if amount <= TOLERANCE:
+                    continue
+                shares[target.code] = shares.get(target.code, 0.0) + amount / price
+                cash -= amount
+                event_type = "TARGET_INCREASE"
+                increases += 1
+            turnover += amount
+            action_count += 1
+            event_rows.append({"date": date, "event_type": event_type, "code": target.code,
+                               "price": price, "notional": amount, "current_before": target.current_notional,
+                               "target_notional": target.target_notional, "score": target.score,
+                               "newly_valid": target.code in newly_valid, "prior_at_g_cap": prior_at_cap})
+            if shares.get(target.code, 0.0) <= TOLERANCE:
+                shares.pop(target.code, None)
+
+        gross_open = 0.0
+        for code, quantity in shares.items():
+            open_price = opening.get(code, np.nan)
+            mark = float(open_price) if np.isfinite(open_price) else last_mark[code]
+            gross_open += quantity * mark
+        gross_close = 0.0
+        for code, quantity in shares.items():
+            close_price = closing.get(code, np.nan)
+            if np.isfinite(close_price) and close_price > 0:
+                last_mark[code] = float(close_price)
+            gross_close += quantity * last_mark[code]
+        nav_close = cash + gross_close
+        locked_exposure = float(current.loc[~current.tradable, "current_notional"].sum()) if not current.empty else 0.0
+        locked_cap_excess = max(0.0, locked_exposure - cap * nav_open)
+        cap_shortfall = max(0.0, gross_open - cap * nav_open - locked_cap_excess)
+        nav_rows.append({"date": date, "g_cap_for_open": cap, "opening_nav": nav_open,
+                         "cash_close": cash, "gross_open": gross_open, "gross_close": gross_close,
+                         "nav_close": nav_close, "mean_g_utilization": 0.0 if cap * nav_open <= TOLERANCE else gross_open / (cap * nav_open),
+                         "locked_exposure_open": locked_exposure, "locked_cap_excess": locked_cap_excess,
+                         "executable_cap_shortfall": cap_shortfall,
+                         "open_cap_invariant": cap_shortfall <= TOLERANCE})
+        for code, quantity in sorted(shares.items()):
+            notional = quantity * last_mark[code]
+            exposure_rows.append({"date": date, "code": code, "notional": notional,
+                                  "portfolio_weight": notional / nav_close if nav_close else 0.0,
+                                  "valid": code in active, "score": max(active.get(code, {None: np.nan}).values())})
+
+    nav = pd.DataFrame(nav_rows)
+    nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
+    events = pd.DataFrame(event_rows)
+    exposure = pd.DataFrame(exposure_rows)
+    stats: dict[str, float | int | bool] = {
+        "starting_capital": initial_capital,
+        "year_end_value": float(nav.nav_close.iloc[-1]),
+        "yearly_return": float(nav.nav_close.iloc[-1] / initial_capital - 1.0),
+        "mdd": float(nav.drawdown.min()),
+        "mean_gross_utilization": float((nav.gross_close / nav.nav_close).mean()),
+        "mean_idle_cash": float((nav.cash_close / nav.nav_close).mean()),
+        "mean_g_cap_utilization": float(nav.mean_g_utilization.mean()),
+        "turnover_notional": turnover,
+        "action_count": action_count,
+        "target_increases": increases,
+        "target_decreases": decreases,
+        "new_code_funded_at_prior_g_cap": new_at_cap,
+        "capital_redistributed_to_new_codes": redistributed,
+        "maximum_cap_shortfall": float(nav.executable_cap_shortfall.max()),
+        "cap_shortfall_sessions": int((nav.executable_cap_shortfall > TOLERANCE).sum()),
+        "maximum_locked_exposure": float(nav.locked_exposure_open.max()),
+        "maximum_locked_cap_excess": float(nav.locked_cap_excess.max()),
+        "locked_exposure_sessions": int((nav.locked_exposure_open > TOLERANCE).sum()),
+        "all_open_cap_invariants_pass": bool(nav.open_cap_invariant.all()),
+    }
+    return nav, events, exposure, stats
+
+
+def run(trades_path: Path, g_ledger_path: Path, source: Path, output_dir: Path) -> None:
+    """Run the strict canonical I=1, M=1 yearly-reset baseline."""
+    trades = _load_trades(trades_path)
+    for column in ("signal_date", "entry_date", "exit_date"):
+        validate_development_dates(trades[column])
+    if not np.allclose(pd.to_numeric(trades.m_score, errors="raise"), 1.0):
+        raise ValueError("strict canonical target-weight baseline requires M=1")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    annual: list[dict[str, object]] = []
+    nav_frames: list[pd.DataFrame] = []
+    event_frames: list[pd.DataFrame] = []
+    exposure_frames: list[pd.DataFrame] = []
+    for year in range(2017, 2026):
+        market = load_nested_yearly_market_csv(_archive_for_year(source, year), year)
+        market["date"] = pd.to_datetime(market.date, errors="raise")
+        sessions = pd.DatetimeIndex(sorted(market.date.unique()))
+        execution_caps, direct_caps = _execution_caps(g_ledger_path, sessions)
+        year_trades = yearly_reset_trades_for_year(trades, year)
+        _assert_trade_timing(year_trades, market, direct_caps)
+        relevant = set(year_trades.code)
+        year_market = market.loc[market.code.astype(str).str.zfill(4).isin(relevant)].copy()
+        nav, events, exposure, stats = replay_year_target_weight(
+            year_trades, year_market, execution_caps, sessions
+        )
+        nav["year"] = year
+        events["year"] = year
+        exposure["year"] = year
+        nav_frames.append(nav)
+        if not events.empty:
+            event_frames.append(events)
+        if not exposure.empty:
+            exposure_frames.append(exposure)
+        annual.append({"year": year, **stats, "frozen_trade_identities_in_year": len(year_trades)})
+    annual_frame = pd.DataFrame(annual)
+    annual_frame.to_csv(output_dir / "yearly_reset_portfolio_profit_sum.csv", index=False)
+    pd.concat(nav_frames, ignore_index=True).to_csv(
+        output_dir / "daily_mark_to_market_nav.csv.gz", index=False, compression="gzip"
+    )
+    pd.concat(event_frames, ignore_index=True).to_csv(
+        output_dir / "target_weight_events.csv.gz", index=False, compression="gzip"
+    )
+    pd.concat(exposure_frames, ignore_index=True).to_csv(
+        output_dir / "daily_code_exposure.csv.gz", index=False, compression="gzip"
+    )
+    manifest = {
+        "basis": "FULL_ACTIVE_CODE_COHORT_TARGET_WEIGHT__YEARLY_RESET__FRACTIONAL_ZERO_COST_RESEARCH_EXECUTION",
+        "status": "RESEARCH_BASELINE_NOT_FROZEN",
+        "uses_2026_outcomes": False,
+        "information_i": "NEUTRAL_1_00",
+        "allocation_m": "EQUAL_SCORE_1_00_BY_UNIQUE_ACTIVE_CODE",
+        "g_outer_cap": "COMPOSITION_027__LIGHT_SWITCH_015",
+        "lifecycle": "FROZEN_OBS10_ENTRY_EXIT_VALIDITY_DATES",
+        "rebalance_execution": "DAILY_OBSERVABLE_OPEN__SELLS_BEFORE_BUYS",
+        "market_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+        "trade_input_sha256": sha256(trades_path),
+        "g_ledger_sha256": sha256(g_ledger_path),
+        "market_archive_sha256": {
+            str(_archive_for_year(source, year).name): sha256(_archive_for_year(source, year))
+            for year in (2017, 2022)
+        },
+        "all_open_cap_invariants_pass": bool(annual_frame.all_open_cap_invariants_pass.all()),
+        "maximum_cap_shortfall": float(annual_frame.maximum_cap_shortfall.max()),
+        "cap_shortfall_sessions": int(annual_frame.cap_shortfall_sessions.sum()),
+        "mean_year_end_value": float(annual_frame.year_end_value.mean()),
+        "profit_sum_ntd": float((annual_frame.year_end_value - INITIAL_CAPITAL).sum()),
+    }
+    (output_dir / "portfolio_nav_result.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trades", type=Path, required=True)
+    parser.add_argument("--g-ledger", type=Path, required=True)
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    run(args.trades, args.g_ledger, args.source, args.output_dir)
+
+
+if __name__ == "__main__":
+    main()
