@@ -192,8 +192,21 @@ def _assert_trade_timing(trades: pd.DataFrame, market: pd.DataFrame, direct_caps
         code: pd.DatetimeIndex(sorted(block.date.unique()))
         for code, block in market.groupby("code", sort=False)
     }
-    for row in trades[["code", "signal_date", "entry_date", "current_cap"]].drop_duplicates().itertuples(index=False):
-        if not is_next_observable_session(observed.get(row.code, pd.DatetimeIndex([])), row.signal_date, row.entry_date):
+    timing_columns = ["code", "signal_date", "entry_date", "current_cap"]
+    if "entry_delay_sessions" in trades:
+        timing_columns.append("entry_delay_sessions")
+    for row in trades[timing_columns].drop_duplicates().itertuples(index=False):
+        schedule = observed.get(row.code, pd.DatetimeIndex([]))
+        delay = int(getattr(row, "entry_delay_sessions", 0))
+        if delay < 0:
+            raise ValueError("negative entry delay")
+        if delay == 0:
+            timing_ok = is_next_observable_session(schedule, row.signal_date, row.entry_date)
+        else:
+            original = schedule.get_indexer([row.signal_date])[0]
+            entry = schedule.get_indexer([row.entry_date])[0]
+            timing_ok = original >= 0 and entry == original + 1 + delay
+        if not timing_ok:
             raise ValueError(f"not-next-observable-open timing: {row.code} {row.signal_date.date()} -> {row.entry_date.date()}")
         if not np.isclose(float(row.current_cap), direct_caps.get(row.signal_date, 0.0)):
             raise ValueError(f"G cap mismatch for frozen signal date {row.signal_date.date()}")
