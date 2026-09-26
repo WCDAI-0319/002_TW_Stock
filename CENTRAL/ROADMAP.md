@@ -94,60 +94,93 @@ Requirements: before/after, ablation/contribution where practical, annual impact
 
 Output `INTEGRATED_BASELINE_V1`, then user gate.
 
-## Job 4 - G-Conditioned Recursive Block Optimization
+## Job 4 - Final Integrated Model Search
 
-### Authorized one-shot execution — 2026-09-25
+Job 4 owns the search for the **ultimate integrated model**. A completed bounded
+research block inside Job 4 does not terminalize the whole Job unless the user
+explicitly accepts a final integrated model or explicitly stops the search.
 
-User authorization is recorded in `CENTRAL/MAINLINE_AUTHORIZATION.json` and the
-sole operative envelope is `CENTRAL/ACTIVE_JOB_CONTRACT.json`. This activation
-supersedes the ordinary per-round user wait only for the bounded one-shot plan at
-`docs/superpowers/plans/2026-09-25-job4-execution-plan.md`: one ROADMAP_JOB lock
-executes FOUNDATION, ROUND1_MODULES, ROUND2_INTERACTIONS, ROUND3_VALIDATION and
-FINAL_PACKAGE continuously. Internal round checkpoints are evidence, not gates.
-Freeze/adoption and Job5/2026 remain explicit user decisions.
+The completed 2026-09-25 `JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925`
+transaction is retained as one negative/diagnostic Job4 research block:
+G-conditioned Select, Allocation, Exit, Re-entry and Add/Reduce did not produce a
+robust replacement for the Job2 frozen baseline. Its terminal report remains immutable
+evidence, but `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT` applies to that bounded block,
+not to the entire ultimate-model search.
 
-Start from selected `INTEGRATED_BASELINE_V1`.
+### Current Job4 search objective
 
-Global G definition is frozen as `GREEN`, `YELLOW`, `ORANGE`, `RED`.
+Start from the canonical frozen incumbent and diagnose where portfolio return leaks
+between:
 
-Job 4 is the later integrated recursive optimization stage across the frozen full stack. It exclusively owns approved G-conditioned cross-module interactions, including Green/Yellow/Orange/Red sensitivity for Select, Entry, Profit, Exit, Crash, Recovery, Allocation, Sizing, and Execution.
+`selection -> entry -> funded capital -> hold/winner participation -> exit -> capital recycle`.
 
-G is conditioning state, not optimization target. Downstream parameters may depend on G for Select, Entry, Profit, Exit, Crash behavior, Recovery, Allocation, Sizing, and Execution.
+Use the formal 0050 yearly comparison as attribution context only where accounting
+basis is comparable. The primary target is a robust integrated architecture, not a
+year-specific repair and not a forced 0050 win.
 
-Risk posture should tighten monotonically `GREEN -> YELLOW -> ORANGE -> RED` unless strong evidence justifies a non-monotonic exception.
+Job4 may:
+1. perform return-leakage attribution and counterfactual diagnostics;
+2. identify evidence-backed bottlenecks;
+3. construct bounded architecture/module interaction repairs;
+4. test GLOBAL, G-conditioned, and cross-module mechanisms where causally justified;
+5. integrate only supported components into a Final Integrated Candidate;
+6. iterate through bounded research waves until either a robust candidate is found or
+   the authorized evidence-backed search paths are exhausted.
 
-Within each round:
+Job4 must not:
+- use calendar-year identity as a live feature;
+- use future returns, MFE/MAE, perfect exits, benchmark leaders or other hindsight in
+  executable rules;
+- create annual special cases;
+- reopen frozen G thresholds/sensors/caps without a new user decision;
+- read 2026 strategy outcomes;
+- perform final module fine-tuning that belongs to Job5.
 
-1. optimize one block at a time with other blocks frozen
-2. freeze block winner
-3. move to next block
-4. full-stack replay
-5. compare Round N vs Round N-1
-6. independent adversarial review for serious finalist
-7. coordinator conclusion
-8. user decision
+A serious Job4 finalist must be evaluated across 2017-2025 with yearly-reset NAV,
+capital utilization, funded leader exposure, holding/recycling behavior, MDD,
+turnover/execution feasibility, PIT/source sanity, robustness to adjacent parameters,
+and controls that were helped or harmed.
 
-State at each gate:
+Job4 ends only at a user gate with one of:
+- a recommended **Final Integrated Model** ready to Freeze and hand to Job5;
+- up to three material trade-off finalists requiring user selection;
+- a documented search-boundary decision if productive authorized paths are exhausted.
 
-`JOB_4_ROUND_N_AWAITING_USER_DECISION`
+## Job 5 - Frozen Final Module Fine-Tuning
 
-Do not auto-stop. Coordinator should recommend stopping when marginal information/value becomes low.
+Job 5 starts **only after the user selects/freezes the Job4 Final Integrated Model**.
 
-When return improves with materially worse MDD, robustness, stability, or execution, label:
+The architecture and major cross-module design are fixed. Job5 performs bounded local
+fine-tuning of the frozen final stack, including where applicable:
 
-`TRADEOFF / NOT_CLEAR_WINNER`
+- Select / ranking thresholds and local transforms
+- Entry confirmation/timing
+- Profit and Exit local parameters
+- Allocation / M
+- Sizing and add/reduce local parameters
+- Crash / Recovery downstream parameters within already approved source/G semantics
+- Portfolio / Execution parameters
 
-## Job 5 - 2026 Sealed Forward Check
+Fine-tuning must use one shared rule across years, bounded neighbourhoods, explicit
+before/after and robustness evidence, and may not redesign the architecture simply
+because a local parameter underperforms.
 
-Use frozen Job 4 final only.
+Job5 ends with a single frozen **Fine-Tuned Final Model** and user gate. 2026 remains
+sealed throughout Job5.
+
+## Job 6 - 2026 Sealed Forward Check
+
+Use the frozen Job5 final only.
 
 Open 2026 once for forward/OOS evaluation:
 
-`2026-01-01` through `2026-09-01`
+`2026-01-01` through the approved sealed cutoff.
 
-Evaluate return, `0050` relative performance, MDD, capital utilization, action count, execution, regime behavior, and failure attribution.
+Evaluate return, `0050` relative performance, MDD, capital utilization, action count,
+execution, regime behavior, and failure attribution.
 
-Do not refit Jobs 1-4 after seeing Job 5 result. If poor, analyze, document, and propose Run 3/future-version hypotheses without retroactively repairing Run Two using 2026.
+Do not refit Jobs 1-5 after seeing Job6 results. If poor, analyze and document future
+Run hypotheses without retroactively repairing the evaluated model using 2026.
 
 ## Job Gate Standard
 
