@@ -1,7 +1,7 @@
 status: RUNNING
 executor_status: INTERRUPTED
 executor_note: detached control-plane state; no response hook proves live execution
-executor_checkpoint: 9685a1e8c451065d15d63f2ede1a0f4a8a0192bd
+executor_checkpoint: 0f4b0e8aebf4b7efa3dfae26bf3561d3e4a7361a
 task_id: JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f14db70bbb9cd806a5265f4c6ef563c2a6d60808
