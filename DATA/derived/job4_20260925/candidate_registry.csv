@@ -1,0 +1,11 @@
+candidate_id,family,definition,comparison,round1_disposition,round2_disposition,validation_disposition
+JOB4_NOOP,baseline,"Frozen OBS10 replay with no conditional change",frozen,retained_control,retained_control,baseline_retained
+JOB4_GCOND_RET20_STRONG,allocation,"GREEN-only ret20 percentile power 2.0",matched_GLOBAL_RET20_STRONG,rejected,rejected,not_validated
+JOB4_GCOND_SELECT75,select,"YELLOW-only signal-time ret20 percentile >= 0.75 eligibility",matched_GLOBAL_SELECT75,rejected,rejected,not_validated
+JOB4_GCOND_EXIT5,lifecycle,"GREEN-only fixed five-observable-session exit extension",matched_GLOBAL_EXIT5,rejected,rejected,not_validated
+JOB4_GCOND_ADD10,add_reduce,"GREEN-only second-confirmation add with shared cash/caps",matched_GLOBAL_ADD10,rejected,rejected,not_validated
+JOB4_REENTRY_CONFIRM_1D,reentry,"One-session confirmation before cap increase",frozen,rejected,rejected,not_validated
+JOB4_REENTRY_CONFIRM_2D,reentry,"Two-session confirmation before cap increase",frozen,rejected,rejected,not_validated
+JOB4_GLOBAL_ENTRY_DELAY1,entry,"All entries delayed by one additional code-observable open",frozen,control_only,control_only,validated_control
+JOB4_GCOND_ENTRY_DELAY1,entry,"YELLOW-only entries delayed by one additional code-observable open",matched_GLOBAL_ENTRY_DELAY1,survivor,rejected_for_robustness,validated_no_adoption
+JOB4_GCOND_ENTRY_DELAY1_YO,entry_neighbour,"YELLOW+ORANGE entries delayed by one additional code-observable open",matched_GLOBAL_ENTRY_DELAY1,rejected,rejected,not_validated

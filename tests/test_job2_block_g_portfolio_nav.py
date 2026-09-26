@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from CODE.research.run_job2_block_g_portfolio_nav import deployment_notionals, execution_cap_with_buffer, is_next_observable_session, is_valid_frozen_exit_price, locked_exposure_at_open, reduce_lots_to_cap, reduce_tradable_lots_to_cap, resolve_exit_execution_price, forced_exit_at_first_tradable_open
+from CODE.research.run_job2_block_g_portfolio_nav import _assert_trade_timing, deployment_notionals, execution_cap_with_buffer, is_next_observable_session, is_valid_frozen_exit_price, locked_exposure_at_open, reduce_lots_to_cap, reduce_tradable_lots_to_cap, resolve_exit_execution_price, forced_exit_at_first_tradable_open
 
 
 class PortfolioNavTests(unittest.TestCase):
@@ -63,6 +63,31 @@ class PortfolioNavTests(unittest.TestCase):
     def test_next_observable_session_is_code_specific_not_global_calendar_specific(self):
         observed = pd.to_datetime(["2018-04-17", "2018-04-19"])
         self.assertTrue(is_next_observable_session(observed, pd.Timestamp("2018-04-17"), pd.Timestamp("2018-04-19")))
+
+    def test_delayed_entry_uses_one_additional_code_observable_open(self):
+        signal = pd.Timestamp("2018-04-17")
+        trades = pd.DataFrame({
+            "code": ["0001"], "signal_date": [signal], "entry_date": [pd.Timestamp("2018-04-23")],
+            "current_cap": [0.8], "entry_delay_sessions": [1],
+        })
+        market = pd.DataFrame({
+            "code": ["0001", "0001", "0001"],
+            "date": pd.to_datetime(["2018-04-17", "2018-04-19", "2018-04-23"]),
+        })
+        _assert_trade_timing(trades, market, {signal: 0.8})
+
+    def test_delayed_entry_rejects_a_non_observable_offset(self):
+        signal = pd.Timestamp("2018-04-17")
+        trades = pd.DataFrame({
+            "code": ["0001"], "signal_date": [signal], "entry_date": [pd.Timestamp("2018-04-19")],
+            "current_cap": [0.8], "entry_delay_sessions": [1],
+        })
+        market = pd.DataFrame({
+            "code": ["0001", "0001", "0001"],
+            "date": pd.to_datetime(["2018-04-17", "2018-04-19", "2018-04-23"]),
+        })
+        with self.assertRaisesRegex(ValueError, "not-next-observable-open timing"):
+            _assert_trade_timing(trades, market, {signal: 0.8})
 
     def test_opening_cap_reduction_never_expands_a_lot_or_exceeds_cap(self):
         lots = pd.DataFrame(

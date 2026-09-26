@@ -1,8 +1,8 @@
 # Current Status
 
-mainline_status: `JOB4_G_CONDITIONED_ONE_SHOT_ACTIVATED__JOB3_TERMINALS_PRESERVED__2026_STRATEGY_SEALED`
+mainline_status: `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED__JOB3_TERMINALS_PRESERVED__2026_STRATEGY_SEALED`
 governance_status: `FUNCTIONAL_MODULE_CUTOVER_ACCEPTED__CURRENT_NAVIGATION__GOV78R_WORKFLOW_SKILL_INTEGRATION_V2_COMPLETE`
-job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__ACTIVATED__READY_PUBLICATION_PENDING`
+job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED`
 
 ## Operative truth
 
@@ -13,7 +13,7 @@ job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__ACTIVATED__READY_PUBLICA
 - Trust20 failed the incremental gate. Diagnostic-selected dealer20 persistence showed exploratory conditional AUC 0.51870, but its combined center improved only 3/8 invested years (mean increment -0.11693 pp versus ret20); weak/strong neighbours also had negative mean increments.
 - All non-ranking modules and the frozen execution engine stayed unchanged. G/cash checks passed; the inherited UNCAPPED_EQUAL_M convention is not a hard 10% initial per-code cap.
 - No tested T86 ranking is adopted. Source reconstruction remains qualified and is not independent PIT-certified strategy evidence.
-- The user authorized one bounded Job4 G-conditioned recursive optimization transaction: foundation, two optimization rounds, validation-only round and final package under one ROADMAP_JOB lock.
+- Job4 is COMPLETE with `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED`: the frozen composition remains current, and no Job4 Candidate is adopted or Frozen.
 - Job4 starts from the Job2 frozen composition; ret20 and T86 remain research controls only. G definitions/caps and all prior frozen/terminal evidence remain unchanged.
 - 2026 remains sealed. Job5, model Freeze/adoption, paid sources and trust-policy relaxation remain user decisions.
 - Project Codex runtime remains configured to GPT-6 Astra with High reasoning.
@@ -21,6 +21,7 @@ job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__ACTIVATED__READY_PUBLICA
 ## Current evidence / authority
 
 - `CENTRAL/ACTIVE_JOB_CONTRACT.json` — active Job4 decision envelope.
+- `RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md` — terminal Job4 decision and trade-offs.
 - `docs/superpowers/plans/2026-09-25-job4-execution-plan.md` — canonical bounded execution plan.
 - `RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md` — terminal comparison, trade-offs and limitations.
 - `DATA/derived/job3_t86_information_value_20260925/terminal_summary.json` — terminal machine evidence; adjacent manifests preserve all local research outputs.
@@ -34,4 +35,4 @@ job_status: `JOB4_G_CONDITIONED_RECURSIVE_OPTIMIZATION__ACTIVATED__READY_PUBLICA
 
 ## Next Gate
 
-`JOB4FINAL`: publish one matching READY pair after activation exact-SHA governance CI, then acquire one ROADMAP_JOB lock and execute FOUNDATION -> ROUND1_MODULES -> ROUND2_INTERACTIONS -> ROUND3_VALIDATION -> FINAL_PACKAGE continuously. No Freeze, Job5 or 2026 outcomes.
+`JOB4FINAL`: `JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED`.  The frozen baseline remains current; a Freeze, Job5, changed source/trust policy, or 2026 outcomes requires a new explicit user decision.

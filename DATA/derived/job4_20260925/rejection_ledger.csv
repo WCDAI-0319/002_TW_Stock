@@ -1,0 +1,11 @@
+family,candidate_id,reason,evidence
+allocation,JOB4_GCOND_RET20_STRONG,"Conditional increment +2.251741pp trails matched global increment +4.136596pp; conditioning premium -1.884855pp.",ROUND1_ALLOCATION_DECISION.md
+select,JOB4_GCOND_SELECT75,"Conditional increment +2.317344pp trails matched global +7.649482pp; conditioning premium -5.332138pp.",ROUND1_SELECT_DECISION.md
+lifecycle,JOB4_GCOND_EXIT5,"Conditional increment +1.035693pp trails matched global +2.157030pp; conditioning premium -1.121337pp.",ROUND1_EXIT_DECISION.md
+add_reduce,JOB4_GCOND_ADD10,"No requested add became an ADD_ENTRY or funded add under shared-cash and cap constraints; NAV effect 0.0pp.",ROUND1_ADD_DECISION.md
+reentry,JOB4_REENTRY_CONFIRM_1D,"Mean annual delta -2.487088pp; harms six invested years.",ROUND1_REENTRY_DECISION.md
+reentry,JOB4_REENTRY_CONFIRM_2D,"Mean annual delta -3.754924pp.",ROUND1_REENTRY_DECISION.md
+entry_neighbour,JOB4_GCOND_ENTRY_DELAY1_YO,"Adjacent YELLOW+ORANGE scope conditioning premium -0.379109pp.",round1_entry_neighbourhood.csv
+entry,JOB4_GCOND_ENTRY_DELAY1,"Only single survivor; 4 positive and 4 negative invested annual effects; matched premium is dominated by 2020 and fails adjacent-scope stability.",validation_yearly.csv
+round2,NO_INTERACTION_FINALIST,"No pair of independently robust Round-1 survivors exists, so four-cell interaction would not satisfy the plan's standalone-evidence rule.",ROUND2_SKIPPED_SINGLE_SURVIVOR.md
+crash_recovery,NOT_RUN,"Exact PIT-qualified new Crash/Recovery permission path unavailable under frozen sources; no proxy substituted.",JOB4_FINAL_DECISION_PACKAGE_20260925.md
