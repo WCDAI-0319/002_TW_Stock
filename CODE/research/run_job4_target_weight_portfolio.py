@@ -100,6 +100,84 @@ def compute_code_targets(
     return result.sort_values("code").reset_index(drop=True)
 
 
+def select_target_orders(
+    targets: pd.DataFrame,
+    *,
+    nav: float,
+    no_trade_band_bps: float = 0.0,
+    action_budget_per_side: int | None = None,
+    priority_mode: str = "EXACT",
+) -> pd.DataFrame:
+    """Select deterministic target deltas under an explicit execution constraint.
+
+    Target weights remain the objective.  A no-trade band may suppress small
+    deviations, and an optional per-side action budget makes execution priority
+    economically meaningful.  Reductions always precede additions.
+    """
+    if not np.isfinite(nav) or nav < 0:
+        raise ValueError("invalid NAV")
+    if not np.isfinite(no_trade_band_bps) or no_trade_band_bps < 0:
+        raise ValueError("no-trade band must be non-negative")
+    if action_budget_per_side is not None and action_budget_per_side < 1:
+        raise ValueError("action budget per side must be positive")
+    allowed = {"EXACT", "LARGEST_ERROR", "CONVICTION", "PROFIT_HARVEST", "DETERIORATION_X_PROFIT", "EVENT"}
+    if priority_mode not in allowed:
+        raise ValueError(f"unsupported priority mode: {priority_mode}")
+    output = targets.copy()
+    for column, default in (
+        ("score_change", 0.0),
+        ("unrealized_return", 0.0),
+        ("repeat_strengthening", False),
+    ):
+        if column not in output:
+            output[column] = default
+    threshold = nav * no_trade_band_bps / 10_000.0
+    output = output.loc[
+        output.tradable.astype(bool) & output.delta_notional.abs().gt(max(TOLERANCE, threshold))
+    ].copy()
+    output["normalized_target_error"] = output.delta_notional.abs() / max(nav, TOLERANCE)
+    reductions = output.loc[output.delta_notional.lt(0)].copy()
+    additions = output.loc[output.delta_notional.gt(0)].copy()
+
+    if priority_mode == "EXACT":
+        reductions = reductions.sort_values("code")
+        additions = additions.sort_values("code")
+    elif priority_mode == "LARGEST_ERROR":
+        reductions = reductions.sort_values(["normalized_target_error", "code"], ascending=[False, True])
+        additions = additions.sort_values(["normalized_target_error", "code"], ascending=[False, True])
+    elif priority_mode == "CONVICTION":
+        reductions = reductions.sort_values(
+            ["score_change", "normalized_target_error", "code"], ascending=[True, False, True]
+        )
+        additions = additions.sort_values(
+            ["score_change", "repeat_strengthening", "normalized_target_error", "code"],
+            ascending=[False, False, False, True],
+        )
+    elif priority_mode == "PROFIT_HARVEST":
+        reductions = reductions.sort_values(
+            ["unrealized_return", "normalized_target_error", "code"], ascending=[False, False, True]
+        )
+        additions = additions.sort_values(["normalized_target_error", "code"], ascending=[False, True])
+    elif priority_mode == "DETERIORATION_X_PROFIT":
+        reductions = reductions.sort_values(
+            ["score_change", "unrealized_return", "normalized_target_error", "code"],
+            ascending=[True, False, False, True],
+        )
+        additions = additions.sort_values(
+            ["score_change", "normalized_target_error", "code"], ascending=[False, False, True]
+        )
+    else:
+        reductions = reductions.sort_values(["normalized_target_error", "code"], ascending=[False, True])
+        additions = additions.sort_values(
+            ["repeat_strengthening", "score_change", "normalized_target_error", "code"],
+            ascending=[False, False, False, True],
+        )
+    if action_budget_per_side is not None:
+        reductions = reductions.head(action_budget_per_side)
+        additions = additions.head(action_budget_per_side)
+    return pd.concat([reductions, additions], ignore_index=True)
+
+
 def replay_year_target_weight(
     trades: pd.DataFrame,
     market: pd.DataFrame,
@@ -107,6 +185,10 @@ def replay_year_target_weight(
     sessions: pd.DatetimeIndex,
     *,
     initial_capital: float = INITIAL_CAPITAL,
+    no_trade_band_bps: float = 0.0,
+    action_budget_per_side: int | None = None,
+    priority_mode: str = "EXACT",
+    transaction_cost_bps: float = 0.0,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int | bool]]:
     """Replay one calendar year using daily full-cohort code targets at open."""
     rows = trades.copy()
@@ -125,13 +207,19 @@ def replay_year_target_weight(
     market_days = {date: block.set_index("code") for date, block in prices.groupby("date", sort=True)}
     active: dict[str, dict[object, float]] = {}
     shares: dict[str, float] = {}
+    average_cost: dict[str, float] = {}
     last_mark: dict[str, float] = {}
+    previous_scores: dict[str, float] = {}
     cash = float(initial_capital)
     nav_rows: list[dict[str, object]] = []
     event_rows: list[dict[str, object]] = []
     exposure_rows: list[dict[str, object]] = []
-    increases = decreases = action_count = new_at_cap = 0
-    redistributed = turnover = 0.0
+    increases = decreases = action_count = new_at_cap = cap_enforcement_actions = 0
+    redistributed = turnover = transaction_cost = 0.0
+    tracking_error_sum = missed_target_sum = 0.0
+    if transaction_cost_bps < 0 or not np.isfinite(transaction_cost_bps):
+        raise ValueError("transaction cost must be finite and non-negative")
+    cost_rate = transaction_cost_bps / 10_000.0
 
     for date in pd.DatetimeIndex(sessions):
         for row in exits.get(date, pd.DataFrame()).itertuples(index=False):
@@ -141,9 +229,14 @@ def replay_year_target_weight(
                 if not identities:
                     active.pop(row.code, None)
         newly_valid: set[str] = set()
+        repeat_strengthening: set[str] = set()
         for row in entries.get(date, pd.DataFrame()).itertuples(index=False):
             active.setdefault(row.code, {})[row.identity] = float(row.score)
             newly_valid.add(row.code)
+            repeat_count = getattr(row, "prior_same_code_state_10_sessions", 0)
+            repeat_flag = getattr(row, "d72_weak_repeat_pressure", False)
+            if (pd.notna(repeat_count) and float(repeat_count) > 0) or bool(repeat_flag):
+                repeat_strengthening.add(row.code)
 
         day = market_days.get(date, pd.DataFrame(columns=["open", "close"]))
         opening = day.open if "open" in day else pd.Series(dtype=float)
@@ -165,7 +258,24 @@ def replay_year_target_weight(
             columns=["code", "score"],
         )
         targets = compute_code_targets(current, valid, nav=nav_open, g_cap=cap)
+        targets["score_change"] = [
+            (float(score) - previous_scores.get(code, 0.0)) if pd.notna(score) else -previous_scores.get(code, 0.0)
+            for code, score in zip(targets.code, targets.score)
+        ]
+        targets["unrealized_return"] = [
+            (float(opening.get(code)) / average_cost[code] - 1.0)
+            if code in average_cost and np.isfinite(opening.get(code, np.nan)) and average_cost[code] > 0
+            else 0.0
+            for code in targets.code
+        ]
+        targets["repeat_strengthening"] = targets.code.isin(repeat_strengthening)
         prior_at_cap = gross_before >= cap * nav_open - TOLERANCE and cap > 0
+        locked_exposure_before = (
+            float(current.loc[~current.tradable, "current_notional"].sum())
+            if not current.empty
+            else 0.0
+        )
+        locked_cap_excess_before = max(0.0, locked_exposure_before - cap * nav_open)
 
         day_decrease = float(-targets.loc[targets.tradable & targets.delta_notional.lt(-TOLERANCE), "delta_notional"].sum())
         day_new_increase = float(targets.loc[targets.code.isin(newly_valid) & targets.tradable & targets.delta_notional.gt(TOLERANCE), "delta_notional"].sum())
@@ -173,38 +283,96 @@ def replay_year_target_weight(
         if prior_at_cap:
             new_at_cap += int((targets.code.isin(newly_valid) & targets.delta_notional.gt(TOLERANCE)).sum())
 
-        ordered = pd.concat(
-            [targets.loc[targets.delta_notional.lt(-TOLERANCE)].sort_values("code"),
-             targets.loc[targets.delta_notional.gt(TOLERANCE)].sort_values("code")],
-            ignore_index=True,
+        ordered = select_target_orders(
+            targets,
+            nav=nav_open,
+            no_trade_band_bps=no_trade_band_bps,
+            action_budget_per_side=action_budget_per_side,
+            priority_mode=priority_mode,
         )
+        ordered["cap_enforcement"] = False
+        required_reduction = max(
+            0.0, gross_before - cap * nav_open - locked_cap_excess_before
+        )
+        selected_reduction = float(
+            -ordered.loc[ordered.delta_notional.lt(0), "delta_notional"].sum()
+        )
+        if selected_reduction + TOLERANCE < required_reduction:
+            selected_pairs = set(
+                zip(ordered.code, np.sign(ordered.delta_notional).astype(int))
+            )
+            extras = targets.loc[
+                targets.tradable.astype(bool)
+                & targets.delta_notional.lt(-TOLERANCE)
+                & ~pd.Series(
+                    [
+                        (code, -1) in selected_pairs
+                        for code in targets.code
+                    ],
+                    index=targets.index,
+                )
+            ].copy()
+            extras = extras.sort_values(
+                ["delta_notional", "code"], ascending=[True, True]
+            )
+            extras["cap_enforcement"] = True
+            accumulated = selected_reduction
+            keep: list[int] = []
+            for extra_index, extra in extras.iterrows():
+                keep.append(extra_index)
+                accumulated += -float(extra.delta_notional)
+                if accumulated + TOLERANCE >= required_reduction:
+                    break
+            if keep:
+                ordered = pd.concat([ordered, extras.loc[keep]], ignore_index=True)
+                ordered = pd.concat(
+                    [
+                        ordered.loc[ordered.delta_notional.lt(0)],
+                        ordered.loc[ordered.delta_notional.gt(0)],
+                    ],
+                    ignore_index=True,
+                )
+        gross_execution = gross_before
         for target in ordered.itertuples(index=False):
-            if not target.tradable:
-                continue
             price = float(opening[target.code])
             delta = float(target.delta_notional)
             if delta < 0:
                 amount = min(-delta, shares.get(target.code, 0.0) * price)
                 shares[target.code] = max(0.0, shares.get(target.code, 0.0) - amount / price)
-                cash += amount
+                fee = amount * cost_rate
+                cash += amount - fee
+                gross_execution -= amount
                 event_type = "TARGET_DECREASE"
                 decreases += 1
             else:
-                amount = min(delta, cash)
+                residual_cap = max(0.0, cap * nav_open - gross_execution)
+                amount = min(delta, cash / (1.0 + cost_rate), residual_cap)
                 if amount <= TOLERANCE:
                     continue
-                shares[target.code] = shares.get(target.code, 0.0) + amount / price
-                cash -= amount
+                prior_quantity = shares.get(target.code, 0.0)
+                added_quantity = amount / price
+                new_quantity = prior_quantity + added_quantity
+                average_cost[target.code] = (
+                    prior_quantity * average_cost.get(target.code, price) + added_quantity * price
+                ) / new_quantity
+                shares[target.code] = new_quantity
+                fee = amount * cost_rate
+                cash -= amount + fee
+                gross_execution += amount
                 event_type = "TARGET_INCREASE"
                 increases += 1
+            transaction_cost += fee
             turnover += amount
             action_count += 1
             event_rows.append({"date": date, "event_type": event_type, "code": target.code,
                                "price": price, "notional": amount, "current_before": target.current_notional,
                                "target_notional": target.target_notional, "score": target.score,
-                               "newly_valid": target.code in newly_valid, "prior_at_g_cap": prior_at_cap})
+                               "newly_valid": target.code in newly_valid, "prior_at_g_cap": prior_at_cap,
+                               "cap_enforcement": bool(target.cap_enforcement)})
+            cap_enforcement_actions += int(bool(target.cap_enforcement))
             if shares.get(target.code, 0.0) <= TOLERANCE:
                 shares.pop(target.code, None)
+                average_cost.pop(target.code, None)
 
         gross_open = 0.0
         for code, quantity in shares.items():
@@ -221,17 +389,29 @@ def replay_year_target_weight(
         locked_exposure = float(current.loc[~current.tradable, "current_notional"].sum()) if not current.empty else 0.0
         locked_cap_excess = max(0.0, locked_exposure - cap * nav_open)
         cap_shortfall = max(0.0, gross_open - cap * nav_open - locked_cap_excess)
+        actual_open = {
+            code: quantity * (float(opening.get(code)) if np.isfinite(opening.get(code, np.nan)) else last_mark[code])
+            for code, quantity in shares.items()
+        }
+        target_error = float(sum(abs(actual_open.get(row.code, 0.0) - row.target_notional) for row in targets.itertuples()))
+        tracking_error = target_error / nav_open if nav_open > TOLERANCE else 0.0
+        tracking_error_sum += tracking_error
+        missed_target_sum += target_error
         nav_rows.append({"date": date, "g_cap_for_open": cap, "opening_nav": nav_open,
                          "cash_close": cash, "gross_open": gross_open, "gross_close": gross_close,
                          "nav_close": nav_close, "mean_g_utilization": 0.0 if cap * nav_open <= TOLERANCE else gross_open / (cap * nav_open),
                          "locked_exposure_open": locked_exposure, "locked_cap_excess": locked_cap_excess,
                          "executable_cap_shortfall": cap_shortfall,
+                         "target_tracking_error": tracking_error,
+                         "missed_target_notional": target_error,
+                         "transaction_cost_cumulative": transaction_cost,
                          "open_cap_invariant": cap_shortfall <= TOLERANCE})
         for code, quantity in sorted(shares.items()):
             notional = quantity * last_mark[code]
             exposure_rows.append({"date": date, "code": code, "notional": notional,
                                   "portfolio_weight": notional / nav_close if nav_close else 0.0,
                                   "valid": code in active, "score": max(active.get(code, {None: np.nan}).values())})
+        previous_scores = {code: max(values.values()) for code, values in active.items()}
 
     nav = pd.DataFrame(nav_rows)
     nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
@@ -247,10 +427,14 @@ def replay_year_target_weight(
         "mean_g_cap_utilization": float(nav.mean_g_utilization.mean()),
         "turnover_notional": turnover,
         "action_count": action_count,
+        "cap_enforcement_actions": cap_enforcement_actions,
         "target_increases": increases,
         "target_decreases": decreases,
         "new_code_funded_at_prior_g_cap": new_at_cap,
         "capital_redistributed_to_new_codes": redistributed,
+        "mean_target_tracking_error": tracking_error_sum / len(nav),
+        "missed_target_notional_sum": missed_target_sum,
+        "transaction_cost_ntd": transaction_cost,
         "maximum_cap_shortfall": float(nav.executable_cap_shortfall.max()),
         "cap_shortfall_sessions": int((nav.executable_cap_shortfall > TOLERANCE).sum()),
         "maximum_locked_exposure": float(nav.locked_exposure_open.max()),
