@@ -1,81 +1,81 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
-  "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+  "contract_id": "JOB4-LEADER-AUTOPSY-PIPELINE-TUNE-20260926",
+  "task_id": "JOB4-LEADER-AUTOPSY-PIPELINE-TUNE-20260926",
   "status": "ACTIVE",
   "mainline_job": "JOB4",
   "approved_by_user_on": "2026-09-26",
-  "phase": "JOB4_FINAL_INTEGRATED_MODEL_SEARCH",
-  "objective": "Find a robust Final Integrated Model by attributing return leakage from selection through capital recycle, then applying bounded evidence-backed architecture repairs. The prior G-conditioned Job4 transaction is retained as one completed research block, not the end of Job4.",
-  "plan": "docs/superpowers/plans/2026-09-26-job4-final-integrated-search.md",
-  "authority_pointers": [
-    "CENTRAL/ROADMAP.md",
-    "CENTRAL/CURRENT_STATUS.md",
-    "CENTRAL/MAINLINE_AUTHORIZATION.json",
-    "MODEL/LATEST_MODEL.md",
-    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
-    "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md",
-    "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
-    "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
-    "RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md"
-  ],
+  "phase": "JOB4_FINAL_MODEL_PRE_FREEZE_LEADER_AUTOPSY_AND_PIPELINE_TUNE",
+  "objective": "Before Freezing the Job4 finalist, trace audited major winners in 2019/2024/2025 identity-by-identity and lot-by-lot through Universe/Signal/Select/Entry/Funding/Sizing/G/Profit/Exit/Recycle, quantify exactly where return is lost, then tune each repairable stage sequentially with year-agnostic decision-time rules and full 2017-2025 ablation.",
+  "starting_candidate": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "ordered_blocks": [
-      "FOUNDATION_ACCOUNTING_PARITY",
-      "RETURN_LEAKAGE_ATTRIBUTION",
-      "BOTTLENECK_RANKING",
-      "TARGETED_ARCHITECTURE_REPAIR_WAVES",
-      "FINALIST_INTEGRATION",
-      "ROBUSTNESS_VALIDATION",
-      "FINAL_PACKAGE"
+      "A_LEADER_COHORT_AND_FUNNEL_RECONCILIATION",
+      "B_SELECT_SIGNAL_ATTRITION",
+      "C_ENTRY_TIMING_ATTRITION",
+      "D_FUNDING_SIZING_DILUTION_AND_BAD_STOCK_DRAG",
+      "E_G_CAP_BINDING_ATTRIBUTION",
+      "F_PROFIT_VS_EXIT_REASON_ATTRIBUTION",
+      "G_RECYCLE_AND_REENTRY_ATTRIBUTION",
+      "H_SEQUENTIAL_STAGE_TUNING",
+      "I_INTEGRATED_REPLAY_AND_ROBUSTNESS",
+      "J_PRE_FREEZE_DECISION_PACKAGE"
     ],
-    "autonomy_rule": "Acquire one ROADMAP_JOB lock and run continuously. A failed mechanism, family, wave or finalist is a checkpoint, not a user-facing stop. Evaluate up to three evidence-backed repair waves before concluding no robust candidate.",
-    "terminal_gate": "JOB4_FINAL_INTEGRATED_SEARCH__AWAITING_USER_FREEZE_OR_DECISION"
+    "autonomy_rule": "Run continuously under one ROADMAP_JOB lock. Complete every attribution stage even if an earlier stage is material. Tune repairable stages one at a time with bounded preregistered variants, then integrate only supported repairs. A failed stage/candidate is not a stop.",
+    "terminal_gate": "JOB4_PRE_FREEZE_PIPELINE_AUDIT_COMPLETE__AWAITING_USER_FREEZE_DECISION"
   },
   "frozen_boundaries": [
-    "Job1 and Job2 freeze/history remain immutable; Job3 and prior Job4 block evidence remain immutable.",
-    "2026 strategy outcomes remain sealed.",
-    "Job5 fine-tuning and sealed forward evaluation are not authorized.",
-    "No year/date identity, future return, winner label, MFE/MAE, perfect exit, benchmark leader hindsight or post-exit future return may enter a live rule.",
-    "No annual special cases.",
-    "G engine definitions, sensors, thresholds, state taxonomy and exposure-cap mapping remain fixed unless separately authorized.",
-    "No leverage, short selling, duplicate full capital, or later proceeds funding earlier events."
+    "Job1/Job2 history and prior Job3/Job4 evidence remain immutable.",
+    "2026 strategy outcomes remain sealed; Job5/Job6 remain unauthorized.",
+    "Leader/future-return/MFE/post-exit-return labels are diagnostic-only and may never enter a live rule.",
+    "No calendar-year special case or target-year activation.",
+    "G definitions/sensors/thresholds/caps remain frozen; G-cap relaxation may be used only as a diagnostic oracle unless separately authorized.",
+    "No leverage, short selling, duplicate full capital, or future proceeds funding earlier events.",
+    "Do not Freeze the starting finalist or any successor automatically."
   ],
-  "foundation_requirements": [
-    "Exactly reproduce the frozen Job2 incumbent before experiments.",
-    "Reconcile strategy and 0050 accounting basis; where formal parity is unavailable, label benchmark comparisons qualified rather than using accounting mismatch as alpha.",
-    "Materialize a non-double-counted return-leakage waterfall across selection, entry, funding, hold/exit, recycle, G/cap and execution layers."
+  "required_attribution": [
+    "For each audited leader identity: universe/signal/select/liquidity state, decision-time rank, entry eligibility and actual entry, pre-entry missed move diagnostic, funded/not funded, initial and peak funded fraction/notional, cash and gross exposure, G state/cap and whether cap actually bound, weaker holdings occupying capital, repeat/add opportunities, lane, Profit trigger/reason, Exit trigger/reason, hold sessions, post-exit continuation diagnostic, recycle destination/delay, realized PnL contribution diagnostic.",
+    "Assign a primary loss stage and optional secondary stages without double counting: NO_SIGNAL_OR_SELECT, ENTRY_TOO_LATE_OR_MISSED, LOW_RANK_OR_UNFUNDED, FUNDED_UNDERSIZED_OR_DILUTED, G_CAP_BOUND, PROFIT_TOO_EARLY, TERMINAL_EXIT_TOO_EARLY, RECYCLE_FAILURE, ADEQUATELY_CAPTURED.",
+    "Use top-decile, top-5-percent and material absolute-contributor audit cohorts where source data permits, plus same-date non-leader controls.",
+    "Report count-weighted, opportunity-weighted and capital/PnL-weighted leakage by stage for 2019/2024/2025 separately."
   ],
-  "allowed_autonomous_decisions": [
-    "Use diagnostic hindsight only for attribution/counterfactual decomposition, never for live rules.",
-    "Rank bottlenecks by repeatability, size, observability, causal plausibility, repairability and control-year damage.",
-    "Select up to three evidence-backed architecture repair families and preregister live rules before candidate NAV.",
-    "Test GLOBAL, conditioned or cross-module repairs when justified; G-conditioning is not mandatory.",
-    "Run up to three bounded repair waves, center plus at most two adjacent variants per continuous family.",
-    "Retain at most two survivors per wave and at most three integrated finalists.",
-    "Correct in-scope implementation/accounting defects with separately versioned replays and focused tests."
+  "bad_stock_drag_requirements": [
+    "Decompose portfolio PnL contribution by decision-time score/rank buckets and diagnostic realized-return buckets.",
+    "Quantify capital/notional occupied by negative/low-contribution holdings while stronger audited leaders were unfunded or undersized.",
+    "Measure whether equal-M/fractional breadth causes dilution: leader notional share, concentration, top-k contribution, bottom-half PnL drag, and cash occupancy.",
+    "Do not call all non-leaders bad stocks; use explicit realized/PnL contribution diagnostics."
   ],
-  "acceptance_rules": [
-    "A finalist must improve broadly across years and not depend on one exceptional year.",
-    "A finalist must survive strongest-year removal and adjacent-parameter sensitivity.",
-    "Improved selection/ranking must demonstrably convert to funded capital and realized NAV.",
-    "Risk/execution deterioration must be explicitly quantified; materially worse trade-offs are not a clear winner.",
-    "2019/2024/2025 are diagnostic target years, not fitting keys; the same rule applies across years.",
-    "Formal 0050 outperformance claims require comparable accounting basis."
+  "g_attribution_requirements": [
+    "Distinguish obeying the G cap from the G cap actually binding.",
+    "Measure signal sessions with leader unfunded/undersized while gross exposure is at/near current G cap, by G state and year.",
+    "Run a diagnostic-only relaxed-cap/no-G-cap counterfactual with all other rules fixed to estimate the maximum G constraint cost; never promote this oracle.",
+    "Separate G-caused idle cash from no-signal, ranking, execution or recycle-caused idle cash."
+  ],
+  "profit_exit_requirements": [
+    "Split lifecycle leakage by lane and exact Profit versus Exit reason; do not treat generic +10 extension as proof that all exits are too early.",
+    "For each reason compute leader count, funded notional, hold duration, post-exit continuation diagnostic and PnL opportunity.",
+    "Tune Profit and terminal Exit separately before any combined lifecycle rule."
+  ],
+  "tuning_rules": [
+    "Tune stages sequentially in causal pipeline order after attribution; one stage at a time with the then-current accepted research stack.",
+    "At most one center plus two adjacent variants per continuous parameter family; no giant grid.",
+    "Every stage has frozen/current control, stage-only ablation and full 2017-2025 YEARLY_RESET NAV.",
+    "A repair survives only if multi-year benefit is not dominated by one year, adjacent variants are stable, and risk/execution trade-offs are explicit.",
+    "After stage-wise tuning, integrate only survivors and rerun full robustness including strongest-year exclusion, target-year exclusion diagnostics, utilization, MDD, turnover, concentration and leader conversion."
   ],
   "reserved_user_decisions": [
-    "Selecting or Freezing the Job4 Final Integrated Model",
-    "Starting Job5 fine-tuning",
-    "Starting the sealed 2026 forward check",
-    "Changing G definitions/caps, source/trust policy, or using paid sources"
+    "Freeze/select the ultimate Job4 Final Integrated Model",
+    "Start Job5 fine-tuning",
+    "Change G definitions/caps",
+    "Open Job6/2026 outcomes"
   ],
   "closure_criteria": [
-    "Produce RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md and DATA/derived/job4_final_integrated_20260926/ with leakage, bottleneck, candidate, rejection, yearly KPI, robustness and verification evidence.",
-    "Conclude exactly one of JOB4_FINAL_MODEL_CANDIDATE__AWAITING_USER_FREEZE, JOB4_FINAL_MODEL_TRADEOFF_CANDIDATES__AWAITING_USER_DECISION, or JOB4_FINAL_SEARCH_BUDGET_EXHAUSTED__NO_ROBUST_CANDIDATE.",
-    "A no-candidate result must state the tested repair families and remaining out-of-scope hypotheses; it is not an exhaustive impossibility claim."
+    "Produce RESULTS/JOB4_LEADER_AUTOPSY_PIPELINE_TUNE_20260926.md and DATA/derived/job4_leader_autopsy_20260926/.",
+    "Provide per-identity/lot funnel tables for 2019/2024/2025, stage leakage matrices, bad-stock dilution analysis, G-binding attribution, Profit-vs-Exit attribution, sequential ablations and final integrated yearly KPI/robustness matrix.",
+    "Conclude exactly one of JOB4_PRE_FREEZE_REVISED_FINALIST__AWAITING_USER_FREEZE, JOB4_PRE_FREEZE_EXISTING_FINALIST_CONFIRMED__AWAITING_USER_FREEZE, or JOB4_PRE_FREEZE_NO_ROBUST_FINALIST__CONTINUE_SEARCH."
   ],
-  "provenance": "User explicitly corrected roadmap semantics and authorized immediate continued Job4 Final Integrated Model Search on 2026-09-26. The prior G-conditioned block remains immutable Job4 evidence but no longer terminalizes the whole Job4 phase."
+  "provenance": "User explicitly requested on 2026-09-26 that 2019/2024/2025 bull-market underperformance be traced through every stage, identifying exactly where major winners are lost and tuning each stage before the ultimate model is Frozen."
 }
