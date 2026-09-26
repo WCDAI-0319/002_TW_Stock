@@ -1,65 +1,71 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-TARGET-WEIGHT-SEMANTIC-REPAIR-20260926",
-  "task_id": "JOB4-TARGET-WEIGHT-SEMANTIC-REPAIR-20260926",
+  "contract_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+  "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
   "status": "ACTIVE",
   "mainline_job": "JOB4",
   "approved_by_user_on": "2026-09-26",
-  "phase": "JOB4_TARGET_WEIGHT_SEMANTIC_AUDIT_AND_REPAIR",
-  "objective": "Restore and validate the user's canonical G×X outer exposure with full-cohort normalized I×M target-weight rebalance semantics before any further leader-autopsy or add/reduce tuning. Replay 2017-2025 with upstream logic fixed, then inventory evidence for a subsequent smarter add/reduce execution algorithm.",
-  "plan": "docs/superpowers/plans/2026-09-26-job4-target-weight-semantic-repair.md",
+  "phase": "JOB4_IM_ADDREDUCE_LIFECYCLE_OPTIMIZATION",
+  "objective": "On the corrected full-cohort target-weight engine, recover/rebuild decision-time I×M scoring, then optimize add/reduce execution and turnover around fixed targets, then optimize winner lifecycle/40BD, and integrate only causally supported layers.",
+  "plan": "docs/superpowers/plans/2026-09-26-job4-im-addreduce-lifecycle.md",
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
     "MODEL/ARCHITECTURE.md",
-    "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
-    "MODEL/modules/Allocation_M/V2/MODULE_VERSION.json",
-    "MODEL/modules/Sizing/V2/MODULE_VERSION.json",
-    "RESULTS/JOB2_BLOCK_E_PIT_SAFE_ALLOCATION_CANDIDATES_20260921.md",
-    "RESULTS/JOB2_BLOCK_F_PIT_SAFE_SIZING_CANDIDATES_20260921.md",
-    "CODE/research/run_job2_block_g_portfolio_nav.py",
-    "docs/superpowers/plans/2026-09-26-job4-target-weight-semantic-repair.md"
+    "RESULTS/JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_20260926.md",
+    "DATA/derived/job4_target_weight_repair_20260926/semantic_ownership_matrix.csv",
+    "DATA/derived/job4_target_weight_repair_20260926/add_reduce_evidence_inventory.csv",
+    "DATA/derived/job4_target_weight_repair_20260926/next_algorithm_interaction_matrix.csv",
+    "CODE/research/run_job4_target_weight_portfolio.py",
+    "docs/superpowers/plans/2026-09-26-job4-im-addreduce-lifecycle.md"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "ordered_blocks": [
-      "SEMANTIC_ARCHAEOLOGY",
-      "TARGET_WEIGHT_ENGINE",
-      "RED_GREEN_TESTS",
-      "2017_2025_REPLAY",
-      "LEADER_EXPOSURE_AUDIT",
-      "PRIOR_CONCLUSION_IMPACT",
-      "NEXT_ALGORITHM_EVIDENCE_INVENTORY",
+      "IM_LINEAGE_RECOVERY",
+      "IM_TARGET_WEIGHT_REPLAY",
+      "ADD_REDUCE_OPTIMIZATION",
+      "WINNER_LIFECYCLE_OPTIMIZATION",
+      "INTERACTION_INTEGRATION",
+      "FINAL_VALIDATION",
       "FINAL_PACKAGE"
     ],
-    "autonomy_rule": "Run continuously. Do not stop after discovering the mismatch, implementing the engine, or one annual replay. Finish the full old-vs-corrected comparison and evidence inventory unless the exact I/M authority is genuinely unrecoverable.",
-    "terminal_gate": "JOB4_TARGET_WEIGHT_REPAIR__AWAITING_ALGORITHM_TUNE"
+    "autonomy_rule": "Run continuously. Freeze the research winner within each layer only for downstream ablation in this task; this is not a formal model Freeze. Candidate/family failure is not a stop.",
+    "terminal_gate": "JOB4_IM_ADDREDUCE_LIFECYCLE__AWAITING_USER_FREEZE_OR_DECISION"
   },
   "frozen_boundaries": [
-    "Job1/Job2 frozen history and prior Job3/Job4 evidence remain immutable historical evidence.",
-    "The prior Job4 finalist is not Frozen and must not be promoted during this task.",
-    "Upstream universe/Select/Entry/Profit/Exit/G rules remain fixed for the clean semantic replay.",
-    "No discretionary add/reduce priority algorithm is tuned in this task.",
-    "No year-specific exceptions, future-return/MFE/perfect-exit live inputs, leverage, Job5/Job6, or 2026 outcomes."
+    "Corrected full-cohort G×NAV and normalized I×M target-weight semantics remain fixed.",
+    "Old residual-capacity executor is historical diagnostic only.",
+    "Universe/Select/Entry and G definitions/caps remain fixed.",
+    "No automatic model Freeze, Job5, Job6, or 2026 outcomes.",
+    "No year/date identity, future return, future winner, MFE/MAE, post-exit return, or benchmark hindsight may enter live rules."
   ],
   "allowed_autonomous_decisions": [
-    "Recover exact intended I/M semantics from existing Run1/Run2 evidence without inventing missing fields.",
-    "Implement a separately versioned full-cohort target-weight research engine and focused tests.",
-    "Use diagnostic hindsight for leader exposure attribution only.",
-    "Classify prior findings as unaffected, needs replay, or invalidated.",
-    "Inventory PIT-safe features and interaction hypotheses for the next add/reduce algorithm task."
+    "Recover prior I/M research lineage from exact repo/history pointers and reject unrecoverable semantics rather than invent them.",
+    "Reopen non-neutral I for research because the user explicitly authorized I×M optimization; adoption still requires the Job4 final user gate.",
+    "Replay ret20/Allocation-034/revenue and other source-valid decision-time score families on the corrected engine.",
+    "Test bounded no-trade/hysteresis, conviction-aware target-delta, observable-profit-state, event-driven repeat/add, and constrained execution-priority algorithms around fixed target weights.",
+    "Test fixed and dynamic winner lifecycle extensions after I×M and Add/Reduce are pinned for task-local ablation.",
+    "Integrate only supported layers and run full 2017-2025 validation."
+  ],
+  "acceptance_rules": [
+    "I owns information/fundamental confirmation; M owns candidate quality/allocation ranking; G remains outer exposure only.",
+    "A mere execution ordering cannot claim alpha when all deltas fully execute at the same price; Add/Reduce benefit must come from a declared turnover/action/liquidity/tracking constraint.",
+    "High unrealized profit alone cannot force reduction when target/conviction remains strong; profit-state rules require matched deterioration/target controls.",
+    "A finalist must improve broadly, survive strongest-year exclusion and adjacent parameters, and quantify turnover/MDD/execution trade-offs.",
+    "2019/2024/2025 are diagnostics, not fitting keys."
   ],
   "reserved_user_decisions": [
-    "Changing the canonical G×I×M portfolio semantics",
-    "Selecting the next add/reduce optimization objective and accepting material turnover/risk trade-offs",
-    "Freezing a Job4 final model",
-    "Starting Job5/Job6 or reading 2026"
+    "Formal Freeze/adoption of the Job4 final model",
+    "Starting Job5 fine-tuning or Job6/2026 evaluation",
+    "Changing G definitions/caps or target-weight semantics",
+    "Adopting a recovered historical I/M formula that lacks exact source/PIT authority"
   ],
   "closure_criteria": [
-    "Produce RESULTS/JOB4_TARGET_WEIGHT_SEMANTIC_REPAIR_20260926.md and DATA/derived/job4_target_weight_repair_20260926/.",
-    "Conclude JOB4_TARGET_WEIGHT_BASELINE_REBUILT__AWAITING_ALGORITHM_TUNE or JOB4_TARGET_WEIGHT_SEMANTICS_BLOCKED__EXACT_MISSING_AUTHORITY.",
-    "Report 2017-2025 old-vs-corrected yearly results and code/episode/daily-exposure leader attribution for 2019/2024/2025."
+    "Produce RESULTS/JOB4_IM_ADDREDUCE_LIFECYCLE_OPTIMIZATION_20260926.md and DATA/derived/job4_im_addreduce_lifecycle_20260926/.",
+    "Conclude JOB4_INTEGRATED_FINAL_CANDIDATE__AWAITING_USER_FREEZE, JOB4_INTEGRATED_TRADEOFF_CANDIDATES__AWAITING_USER_DECISION, or JOB4_IM_ADDREDUCE_LIFECYCLE__NO_ROBUST_IMPROVEMENT.",
+    "Preserve layer-by-layer causal evidence and final 2019/2024/2025 code/episode target-vs-actual exposure funnels."
   ],
-  "provenance": "User clarified canonical portfolio semantics on 2026-09-26: G determines total investable exposure and I×M determines full-portfolio target weights, with excess positions reduced and under-target positions added. User authorized running this corrected baseline first and only afterward improving add/reduce algorithms."
+  "provenance": "User authorized proceeding on 2026-09-26 after the target-weight semantic repair: first restore meaningful I×M weighting, then improve add/reduce algorithms using existing decision-time data, then tune winner lifecycle, while keeping 2026 sealed."
 }
