@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
