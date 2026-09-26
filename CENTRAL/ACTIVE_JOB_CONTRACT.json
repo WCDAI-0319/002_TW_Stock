@@ -1,75 +1,81 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
-  "task_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
-  "status": "COMPLETE",
+  "contract_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+  "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+  "status": "ACTIVE",
   "mainline_job": "JOB4",
-  "approved_by_user_on": "2026-09-25",
-  "phase": "JOB4_ONE_SHOT_G_CONDITIONED_RECURSIVE_OPTIMIZATION",
-  "objective": "Determine whether decision-time conditioning on the frozen G state adds robust incremental portfolio value through two bounded optimization rounds, one validation-only round, and one final decision package. Starting composition is COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT. Ret20 and T86 are research controls only, not adopted starting components.",
-  "plan": "docs/superpowers/plans/2026-09-25-job4-execution-plan.md",
+  "approved_by_user_on": "2026-09-26",
+  "phase": "JOB4_FINAL_INTEGRATED_MODEL_SEARCH",
+  "objective": "Find a robust Final Integrated Model by attributing return leakage from selection through capital recycle, then applying bounded evidence-backed architecture repairs. The prior G-conditioned Job4 transaction is retained as one completed research block, not the end of Job4.",
+  "plan": "docs/superpowers/plans/2026-09-26-job4-final-integrated-search.md",
   "authority_pointers": [
-    "CENTRAL/SPEC.md",
     "CENTRAL/ROADMAP.md",
     "CENTRAL/CURRENT_STATUS.md",
     "CENTRAL/MAINLINE_AUTHORIZATION.json",
-    "MODEL/ARCHITECTURE.md",
     "MODEL/LATEST_MODEL.md",
     "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
-    "MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md",
+    "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md",
+    "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
     "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
-    "DATA/derived/job3_t86_information_value_20260925/terminal_summary.json"
+    "RESULTS/JOB3_REVISION_0050_TOTAL_RETURN_RECONCILIATION_20260921.md"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-    "ordered_blocks": ["FOUNDATION", "ROUND1_MODULES", "ROUND2_INTERACTIONS", "ROUND3_VALIDATION", "FINAL_PACKAGE"],
-    "autonomy_rule": "Acquire one outer RUNNING lock then continue through all ordered blocks. Internal family, candidate and round findings are checkpoints, not user-facing stop points. A failed or blocked path records exact evidence and continues to the next actionable in-envelope path.",
-    "terminal_gate": "JOB4_FINAL_DECISION_PACKAGE__AWAITING_USER_DECISION"
+    "ordered_blocks": [
+      "FOUNDATION_ACCOUNTING_PARITY",
+      "RETURN_LEAKAGE_ATTRIBUTION",
+      "BOTTLENECK_RANKING",
+      "TARGETED_ARCHITECTURE_REPAIR_WAVES",
+      "FINALIST_INTEGRATION",
+      "ROBUSTNESS_VALIDATION",
+      "FINAL_PACKAGE"
+    ],
+    "autonomy_rule": "Acquire one ROADMAP_JOB lock and run continuously. A failed mechanism, family, wave or finalist is a checkpoint, not a user-facing stop. Evaluate up to three evidence-backed repair waves before concluding no robust candidate.",
+    "terminal_gate": "JOB4_FINAL_INTEGRATED_SEARCH__AWAITING_USER_FREEZE_OR_DECISION"
   },
   "frozen_boundaries": [
-    "Job1 and Job2 freeze/history remain immutable; Job3 Rescue and T86 terminal evidence remain immutable.",
-    "Global G engine, sensors, source rules, state thresholds, four-state taxonomy, exposure-cap mapping, COMPOSITION_027, LIGHT_SWITCH_015 and Recovery Wave2 boundary are fixed.",
-    "No calendar-year/date identity, future return, winner label, MFE/MAE, post-exit return, benchmark hindsight or 2026 information may enter a live rule or candidate choice.",
-    "No leverage, short selling, duplicate full capital for overlapping identities, later-day proceeds funding earlier opens, or hidden cap expansion.",
-    "Job5, 2026 strategy outcomes, Freeze, trust-policy relaxation and paid sources remain unauthorized."
+    "Job1 and Job2 freeze/history remain immutable; Job3 and prior Job4 block evidence remain immutable.",
+    "2026 strategy outcomes remain sealed.",
+    "Job5 fine-tuning and sealed forward evaluation are not authorized.",
+    "No year/date identity, future return, winner label, MFE/MAE, perfect exit, benchmark leader hindsight or post-exit future return may enter a live rule.",
+    "No annual special cases.",
+    "G engine definitions, sensors, thresholds, state taxonomy and exposure-cap mapping remain fixed unless separately authorized.",
+    "No leverage, short selling, duplicate full capital, or later proceeds funding earlier events."
   ],
   "foundation_requirements": [
-    "Reconcile exact baseline identities, G ledger, code/version hashes, annual NAV, benchmark convention and local source manifests without globbing superseded artifacts.",
-    "Establish event-order, shared-cash, first-tradable locked-position, YEARLY_RESET eligibility, mark-to-market and initial/add/replacement-cap invariants; a concrete accounting repair is separately versioned and replays comparator and challengers on one basis.",
-    "Perform one scoped architecture review; predeclare outcome-free G-state support threshold and shared-rule fallback before candidate outcomes."
+    "Exactly reproduce the frozen Job2 incumbent before experiments.",
+    "Reconcile strategy and 0050 accounting basis; where formal parity is unavailable, label benchmark comparisons qualified rather than using accounting mismatch as alpha.",
+    "Materialize a non-double-counted return-leakage waterfall across selection, entry, funding, hold/exit, recycle, G/cap and execution layers."
   ],
   "allowed_autonomous_decisions": [
-    "Construct PIT-safe research-only downstream G-conditioned successors for Select/ranking, Entry, Profit/Exit, Allocation/Sizing/Add-Reduce, Crash/Recovery permission and Portfolio/Execution, with paired global/no-op controls.",
-    "Run two bounded optimization rounds: one economical center and at most two adjacent variants per family; retain at most two surviving family candidates and at most three integrated finalists.",
-    "Run stated four-cell causal interactions, one bounded refinement, and validation-only chronological, leave-one-year-out, target-year-exclusion, transition, execution-cost and feasibility checks.",
-    "Create, validate, retain or reject research Candidates and task-owned artifacts; Candidate evidence never changes current model or Freeze.",
-    "Correct in-scope implementation defects with focused RED-to-GREEN tests and replay affected comparisons."
+    "Use diagnostic hindsight only for attribution/counterfactual decomposition, never for live rules.",
+    "Rank bottlenecks by repeatability, size, observability, causal plausibility, repairability and control-year damage.",
+    "Select up to three evidence-backed architecture repair families and preregister live rules before candidate NAV.",
+    "Test GLOBAL, conditioned or cross-module repairs when justified; G-conditioning is not mandatory.",
+    "Run up to three bounded repair waves, center plus at most two adjacent variants per continuous family.",
+    "Retain at most two survivors per wave and at most three integrated finalists.",
+    "Correct in-scope implementation/accounting defects with separately versioned replays and focused tests."
   ],
   "acceptance_rules": [
-    "A candidate is not robust merely by winning target years or one exact parameter. Compare matched global and conditional variants, yearly NAV, risk, concentration, support, execution and complexity.",
-    "Risk permission cannot expand as G deteriorates; RED entry when cap is zero is invalid rather than a candidate.",
-    "Unsupported state-specific estimates use the predeclared shared fallback and cannot win by sparse support.",
-    "Annual positivity and 0050 outperformance are objectives, not fitted constraints; record annual floor failure without year-specific exceptions.",
-    "Formal benchmark claims require dividend/corporate-action/calendar/initial-capital parity; otherwise label comparison qualified or diagnostic."
+    "A finalist must improve broadly across years and not depend on one exceptional year.",
+    "A finalist must survive strongest-year removal and adjacent-parameter sensitivity.",
+    "Improved selection/ranking must demonstrably convert to funded capital and realized NAV.",
+    "Risk/execution deterioration must be explicitly quantified; materially worse trade-offs are not a clear winner.",
+    "2019/2024/2025 are diagnostic target years, not fitting keys; the same rule applies across years.",
+    "Formal 0050 outperformance claims require comparable accounting basis."
   ],
   "reserved_user_decisions": [
-    "Freeze or adoption of any Job4 candidate",
-    "Starting Job5 or reading 2026 strategy outcomes",
-    "Changing G definitions/caps, T86 trust semantics, source policy or using paid sources",
-    "Choosing among material final trade-off candidates"
+    "Selecting or Freezing the Job4 Final Integrated Model",
+    "Starting Job5 fine-tuning",
+    "Starting the sealed 2026 forward check",
+    "Changing G definitions/caps, source/trust policy, or using paid sources"
   ],
-  "user_decisions": {
-    "candidate_lifecycle": {
-      "selection": "UNIFIED_AUTONOMOUS_CANDIDATE_20260919",
-      "scope": "Job4 research Candidates may be created and rejected autonomously; promotion remains a reserved Freeze decision."
-    }
-  },
   "closure_criteria": [
-    "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md and DATA/derived/job4_20260925/ contain baseline manifests, preregistration, candidate registry, yearly/conditional/global/interaction/robustness/execution/PIT/rejection/final-verification evidence.",
-    "One terminal disposition: JOB4_COMPLETE__RECOMMENDED_CANDIDATE__AWAITING_USER_FREEZE, JOB4_COMPLETE__TRADEOFF_CANDIDATES__AWAITING_USER_DECISION, JOB4_COMPLETE__NO_ROBUST_IMPROVEMENT__BASELINE_RETAINED, or JOB4_BLOCKED__ALL_REMAINING_IN_SCOPE_PATHS_REQUIRE_EXTERNAL_EVIDENCE.",
-    "State exactly tested versus untested paths; never call finite budget an exhaustive proof."
+    "Produce RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md and DATA/derived/job4_final_integrated_20260926/ with leakage, bottleneck, candidate, rejection, yearly KPI, robustness and verification evidence.",
+    "Conclude exactly one of JOB4_FINAL_MODEL_CANDIDATE__AWAITING_USER_FREEZE, JOB4_FINAL_MODEL_TRADEOFF_CANDIDATES__AWAITING_USER_DECISION, or JOB4_FINAL_SEARCH_BUDGET_EXHAUSTED__NO_ROBUST_CANDIDATE.",
+    "A no-candidate result must state the tested repair families and remaining out-of-scope hypotheses; it is not an exhaustive impossibility claim."
   ],
-  "provenance": "User explicitly authorized Job4 and one continuous two-round optimization plus validation execution on 2026-09-25 after completed Job3 T86 evidence; user did not authorize Freeze, Job5 or 2026 outcomes."
+  "provenance": "User explicitly corrected roadmap semantics and authorized immediate continued Job4 Final Integrated Model Search on 2026-09-26. The prior G-conditioned block remains immutable Job4 evidence but no longer terminalizes the whole Job4 phase."
 }
