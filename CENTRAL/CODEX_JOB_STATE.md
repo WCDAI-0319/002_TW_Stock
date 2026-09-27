@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: unavoidable conversation handoff after durable quarantine disposition; resume this same Job3 task at FRONT attribution without acquiring a new lock
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 0be58123be3c7adc5550a53bdd3aaa8df3d86822
 task_id: JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927
 input_path: CENTRAL/CODEX_INPUT.md
