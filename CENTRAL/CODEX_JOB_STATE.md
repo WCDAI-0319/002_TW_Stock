@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7aa6f96eb26fa42024a3d596191b2982c92c0d2f
@@ -13,4 +13,10 @@ task_class: architecture_review
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVJOB45
 ingress: DATA/Download/GOV_ROADMAP_JOB45_BENCHMARK_CAPTURE_REPHASE_20260927.md
+skill_route_class: architecture_review
+resolved_skill_chain: global:improve-codebase-architecture
 execution_scope: TASK
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 922e22f662561c6823a3f20475ce66105b94c5d9
+running_input_blob: 7aa6f96eb26fa42024a3d596191b2982c92c0d2f
