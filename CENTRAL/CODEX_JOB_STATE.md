@@ -1,11 +1,11 @@
 status: READY
 task_id: JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 680637d83dfb4f073acf46d6eed7649467209485
+input_hash_or_blob: 7ffed51e4657aea8786bffa1b7f3279d8e8980d5
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 66de87e8f33b60a1da85832773bd9fc511137415
-dispatch_parent_commit: b616a9e72d268ff5b20453f39483da37c864073f
+dispatch_parent_commit: 0a829879e0248cc7a484e84bf8ab1e95ca33f177
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
