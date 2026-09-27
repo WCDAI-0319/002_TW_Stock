@@ -205,13 +205,15 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertIsNone(policy["confidence"].get("universal_threshold"))
         self.assertEqual("metadata_only", policy["confidence"]["semantics"])
 
-    def test_completed_job3_contract_and_authorization_are_not_active(self):
+    def test_pre_ready_governance_activation_preserves_completed_job3(self):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
-        self.assertEqual("COMPLETE", contract["status"])
-        self.assertEqual("JOB3_GENERAL_SOLUTION_DECISION_GATE", contract["phase"])
-        self.assertNotIn("active_task_id", authorization)
+        self.assertEqual("ACTIVE", contract["status"])
+        self.assertEqual("GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927", contract["task_id"])
+        self.assertEqual("JOB3", contract["mainline_job"])
+        self.assertEqual("GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927", authorization["active_task_id"])
+        self.assertFalse(authorization["job4_authorized"])
         self.assertEqual("COMPLETE", authorization["last_completed_task_status"])
 
     def test_terminal_governance_keeps_job35_and_2026_closed(self):

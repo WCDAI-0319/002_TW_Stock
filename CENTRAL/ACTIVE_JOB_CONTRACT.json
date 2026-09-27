@@ -1,68 +1,57 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
-  "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
-  "status": "COMPLETE",
+  "contract_id": "GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927",
+  "task_id": "GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927",
+  "status": "ACTIVE",
   "mainline_job": "JOB3",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-27",
-  "phase": "JOB3_GENERAL_SOLUTION_DECISION_GATE",
-  "objective": "Find one year-agnostic Job3 general solution across FRONT decision-time loser avoidance, MIDDLE I x M concentration and capital routing, and BACK observable deterioration/lifecycle, using the corrected target-weight engine and reuse-first evidence before any minimal new test.",
+  "phase": "GOVERNANCE_ACTIVATION_BEFORE_READY",
+  "objective": "Perform only the user-authorized Job4/Job4.5 roadmap rephase and benchmark-capture governance synchronization after a matching READY dispatch is published. This activation prepares the authority envelope; it does not execute the roadmap rephase, Job4, or Job4.5.",
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
     "MODEL/ARCHITECTURE.md",
-    "DATA/derived/gov_twstock_20260927/job3_three_stage_reuse_matrix.csv",
-    "docs/superpowers/plans/2026-09-27-job3-loser-dilution-three-stage-continuation.md",
-    "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
-    "DATA/derived/job3_general_solution_20260927/final_validation_manifest.json"
+    "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md"
   ],
   "execution_scope": {
     "outer_transaction": "TASK",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "ordered_blocks": [
-      "FRONT_ATTRIBUTION_AND_REUSE",
-      "MIDDLE_ATTRIBUTION_AND_REUSE",
-      "BACK_ATTRIBUTION_AND_REUSE",
-      "MINIMAL_NEW_TESTS_FOR_NAMED_GAPS_ONLY",
-      "MATCHED_FRONT_MIDDLE_BACK_CAUSAL_MATRIX",
-      "ROBUSTNESS_CHRONOLOGY_RISK_COST_PIT_VALIDATION",
-      "JOB3_GENERAL_SOLUTION_DECISION_PACKAGE"
+      "ROADMAP_OWNERSHIP_REPHASE",
+      "BENCHMARK_CAPTURE_BLOCK_REGISTRATION",
+      "AUTHORITY_AND_ARCHITECTURE_SYNCHRONIZATION",
+      "GOVERNANCE_VALIDATION_AND_EXACT_SHA_CI"
     ],
-    "autonomy_rule": "Continue across failed candidates and causal branches without a progress-only stop. Reuse existing compatible evidence first, repair in-scope defects, and proceed until a robust year-agnostic General Solution Candidate or a quantified exhaustive unresolved-path package is durable.",
-    "terminal_gate": "JOB3_GENERAL_SOLUTION_DECISION_GATE"
+    "autonomy_rule": "A matching READY dispatch may execute this governance task only. It must synchronize ownership without reopening completed Job3 research or entering Job4 or Job4.5 execution.",
+    "terminal_gate": "GOVERNANCE_REPHASE_COMPLETE__AWAITING_JOB3FBM"
   },
-  "fixed_baselines": [
-    "Corrected full-cohort target-weight semantics: NAV x G x X total exposure with normalized positive I x M cross-sectional targets.",
-    "CURRENT_G__IM_POWER_STRONG_120 is the MIDDLE_LAYER_BASELINE only.",
-    "One rule across 2017-2025; 2019/2024/2025 are diagnostics and 2022 is a mandatory downside control.",
-    "Existing hash-bound FRONT/MIDDLE/BACK artifacts and code are reused before regeneration."
-  ],
   "frozen_boundaries": [
-    "Preserve Job1 and Job2 frozen history and all prior terminal evidence.",
-    "Do not use calendar-year identity, future return, future winner, MFE/MAE, post-exit continuation, or benchmark hindsight leader as a live input.",
+    "Preserve completed Job3 research, its terminal evidence, and the JOB3FBM substantive user gate.",
+    "Do not execute Job4 or Job4.5 during this governance task.",
+    "Do not Freeze or promote a production model.",
     "Do not read or use 2026 strategy outcomes.",
-    "Do not optimize Add/Reduce, action count, hysteresis, scheduling, or other Job3.5 execution policy.",
-    "Do not start Job4, Job5, or Job6 and do not Freeze or promote a production model."
+    "Do not delete or move quarantine/archive evidence.",
+    "Do not use calendar-year identity as a live feature."
   ],
   "acceptance_rules": [
-    "Run matched cells for FRONT only, MIDDLE only, BACK only, FRONT+MIDDLE, MIDDLE+BACK, FRONT+BACK, and FRONT+MIDDLE+BACK under identical portfolio semantics.",
-    "Quantify annual returns, benchmark excess, 2019/2024/2025 diagnostic closure, 2022 downside, MDD, utilization, concentration, turnover, leader exposure, loser capital-day reduction, marginal effects, and interaction residuals.",
-    "Validate chronology, exact lineage, PIT/source status, cap/no-leverage invariants, strongest-year exclusion, adjacent parameters, and risk/cost sensitivity.",
-    "Recompute only for a missing/unverifiable hash, corrected-engine incompatibility, timing/semantic mismatch, or a genuinely new decision-time field required by a named gap."
+    "Remove Job3.5 as the active substage between Job3 and Job4.",
+    "Register Job4 as pre-execution alpha/exposure architecture integration and robustness, including the mandatory residual benchmark-capture attribution block.",
+    "Register Job4.5 after Job4 as the owner of Add/Reduce, action burden, execution, and cost optimization.",
+    "Keep Job5's Freeze prerequisite tied to the Job4.5 Final Integrated Model and leave Job6's sealed 2026 check unchanged.",
+    "Keep Job4 and Job4.5 unauthorized until a separate user transition."
   ],
   "reserved_user_decisions": [
-    "Crossing from Job3 into Job3.5.",
+    "Crossing from completed Job3 at JOB3FBM into Job4.",
+    "Starting Job4.5 after Job4.",
     "Formal production Freeze/adoption.",
-    "Starting Job4, Job5, or Job6 or opening 2026 outcomes.",
-    "Changing frozen Job1/Job2 history or corrected target-weight semantics."
+    "Opening 2026 outcomes."
   ],
   "closure_criteria": [
-    "Produce a durable Job3 General Solution Candidate or up to three genuine material trade-off Candidates with complete evidence; otherwise produce quantified exhaustive-path proof.",
-    "Publish the matched three-axis causal matrix, validation package, exact lineage, and concise current-state synchronization.",
-    "Stop at the Job3 decision gate without entering Job3.5."
+    "Publish the matching READY pair only through the GPT control plane after this activation main SHA has passed governance CI.",
+    "Stop this activation after exact-SHA governance CI success; do not execute the rephase before READY."
   ],
-  "terminal_evidence": "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
-  "completed_on": "2026-09-27",
-  "provenance": "The Job3 continuation completed under its matching dispatch lock and passed exact-SHA governance CI. This envelope is terminal at JOB3FBM; it does not authorize Job3.5, later Jobs, Freeze, production promotion, or 2026 outcomes."
+  "provenance": "Activated by explicit user authorization from origin/gpt-dispatch:DATA/Download/GOV_ROADMAP_JOB45_ACTIVATION_20260927.md at blob 1d9e6d92fe1221ee467734c8d353c33ca859c628. It replaces the terminal Job3 envelope only as the temporary governance envelope needed before READY publication."
 }
