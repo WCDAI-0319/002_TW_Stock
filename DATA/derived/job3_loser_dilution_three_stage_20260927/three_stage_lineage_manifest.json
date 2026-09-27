@@ -1,0 +1,144 @@
+{
+  "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+  "status": "RESEARCH_ONLY_NOT_FROZEN",
+  "uses_2026_outcomes": false,
+  "data_window": "2017-01-01/2025-12-31",
+  "portfolio_basis": "YEARLY_RESET",
+  "execution": "NEXT_OBSERVABLE_OPEN__CORRECTED_FULL_COHORT_TARGET_WEIGHTS__SAME_CURRENT_G__ZERO_COST_MAIN_MATRIX",
+  "current_g_ledger_sha256": "9cc899571ed4731ab3d1bdf198c1082d57cae11504d32c98ff51f3ac7b9bb8d5",
+  "candidate_trade_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+  "market_archive_sha256": {
+    "2017_2021": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+    "2022_2025": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a"
+  },
+  "benchmark_sha256": "6fc14ce71c8701a7e9de63e7e16f842a89aea7d916dbb4f9fc1f10afe4c19332",
+  "code_pnl_reference_sha256": "be3f73dd7b500e4e3b7ecb66626b304211f753bff77a5affe193fbdda432d6fd",
+  "runner_sha256": "c35083a1a80eedabbe62711926e73d52d65fde3b2367f533a60cc775a87e9e4f",
+  "engine_sha256": "bc7897ba0285c6ecea4c5244fc5879d16c3f10de521774a64dad1b502b549205",
+  "front_rule": "multiply decision-time RADAR tier identity score by 0.50, then normalize same-date full-cohort targets",
+  "front_adjacent_factors": [
+    0.5,
+    0.75
+  ],
+  "middle_rule": "CURRENT_G__IM_POWER_STRONG_120; fixed score power 1.20",
+  "back_rule": {
+    "variant": "D62-F1-D1-CLOSE-DOWN-NEXTOPEN",
+    "scope": "I_REVENUE_UNCONFIRMED_AND_NOT_HIGH_PRECISION",
+    "decision": "entry-session close below entry price; exit at following observable session open",
+    "mfe_mae_or_future_labels_used_as_inputs": false,
+    "eligible_trade_rows": 288236,
+    "applied_exit_rows": 155320,
+    "applied_exit_rows_by_exit_year": {
+      "2018": 9693,
+      "2019": 25284,
+      "2020": 17967,
+      "2021": 15961,
+      "2022": 18013,
+      "2023": 25328,
+      "2024": 23275,
+      "2025": 19799
+    },
+    "i_revenue_flag_crosscheck_disagreements": 0,
+    "annual_eligibility_preserved": true
+  },
+  "common_hindsight_labels": "fixed from unmodified carrier or CURRENT_G_CURRENT_IM code-PnL; diagnostics only",
+  "matrix_cells": [
+    "BASE",
+    "FRONT_ONLY",
+    "MIDDLE_ONLY",
+    "BACK_ONLY",
+    "FRONT_MIDDLE",
+    "MIDDLE_BACK",
+    "FRONT_BACK",
+    "FRONT_MIDDLE_BACK"
+  ],
+  "candidate_state_lineage": {
+    "FRONT_RADAR_050": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_radar_050_input_state.csv.gz",
+      "sha256": "c10d32d693dd40962e126604873fdca2300190b512f883d2e32bc748bfc76708",
+      "rows": 496969,
+      "front_radar_multiplier": 0.5,
+      "middle_im_score_power": 1.0,
+      "back_rule_applied": false
+    },
+    "FRONT_RADAR_075": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_radar_075_input_state.csv.gz",
+      "sha256": "1a9d58a8e6ea8b030df73964aece4988859580c8fc1b5b5429b0ad1c582ea65b",
+      "rows": 496969,
+      "front_radar_multiplier": 0.75,
+      "middle_im_score_power": 1.0,
+      "back_rule_applied": false
+    },
+    "BASE": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/base_input_state.csv.gz",
+      "sha256": "c0e97f3b28555cc4a1574a2173e2f1cf52e73c082a429b6ca6bf3d448e6edb20",
+      "rows": 496969,
+      "front_radar_multiplier": null,
+      "middle_im_score_power": 1.0,
+      "back_rule_applied": false
+    },
+    "FRONT_ONLY": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_only_input_state.csv.gz",
+      "sha256": "ca5ebe41502c5db719f1706069b4e7a4484e298cd5b7c179a7db51916d3caa64",
+      "rows": 496969,
+      "front_radar_multiplier": 0.5,
+      "middle_im_score_power": 1.0,
+      "back_rule_applied": false
+    },
+    "MIDDLE_ONLY": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/middle_only_input_state.csv.gz",
+      "sha256": "e42ab732447b3453ec74316d9fd9e67f825a394f0d6b63d49268958ae16bfbe1",
+      "rows": 496969,
+      "front_radar_multiplier": null,
+      "middle_im_score_power": 1.2,
+      "back_rule_applied": false
+    },
+    "BACK_ONLY": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/back_only_input_state.csv.gz",
+      "sha256": "c9b40be7e4fc22cb3bed4b0dc2d1e40bcb64b389db61ff6bfb285cf7242218d1",
+      "rows": 496969,
+      "front_radar_multiplier": null,
+      "middle_im_score_power": 1.0,
+      "back_rule_applied": true
+    },
+    "FRONT_MIDDLE": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_middle_input_state.csv.gz",
+      "sha256": "4ef0dc41c38c3417b3d32bdcc46f3955923bc5add50b53948a475433d3eea374",
+      "rows": 496969,
+      "front_radar_multiplier": 0.5,
+      "middle_im_score_power": 1.2,
+      "back_rule_applied": false
+    },
+    "MIDDLE_BACK": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/middle_back_input_state.csv.gz",
+      "sha256": "a10fca36ebc0c1c578a9ab95a86e5895789b09f5c5d1e0d4331387fda93e45ca",
+      "rows": 496969,
+      "front_radar_multiplier": null,
+      "middle_im_score_power": 1.2,
+      "back_rule_applied": true
+    },
+    "FRONT_BACK": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_back_input_state.csv.gz",
+      "sha256": "9e14ecb4e77332a650060598c32b040aa9a9196fd765863f30a1cdb059603bca",
+      "rows": 496969,
+      "front_radar_multiplier": 0.5,
+      "middle_im_score_power": 1.0,
+      "back_rule_applied": true
+    },
+    "FRONT_MIDDLE_BACK": {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_middle_back_input_state.csv.gz",
+      "sha256": "1a5aa56232309dc0cfc410237c59a525bf891c1931453e77cb58e9dcac3ecd0e",
+      "rows": 496969,
+      "front_radar_multiplier": 0.5,
+      "middle_im_score_power": 1.2,
+      "back_rule_applied": true
+    }
+  },
+  "main_matrix_all_cap_invariants_pass": true,
+  "main_matrix_max_cap_shortfall": 3.3760443329811096e-09,
+  "main_matrix_max_gross_pnl_reconciliation_abs_ntd": 1.9383151084184647e-08,
+  "2022_is_mandatory_downside_control": true,
+  "strongest_year_excluded_for_sensitivity": 2020,
+  "market_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "formal_claim_status": "PIT_PROXY_RESEARCH_ONLY__NOT_PIT_CERTIFIED"
+}

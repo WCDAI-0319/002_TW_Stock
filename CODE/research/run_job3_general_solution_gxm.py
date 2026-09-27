@@ -316,6 +316,9 @@ def replay_candidate(
     *, candidate_id: str, scored_trades: pd.DataFrame, g: pd.DataFrame,
     g_profile: str, markets: dict[int, pd.DataFrame], source: Path,
     original_g: pd.DataFrame, output_root: Path,
+    diagnostic_labels: pd.DataFrame | None = None,
+    transaction_cost_bps: float = 0.0,
+    capture_exposure: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     candidate_dir = output_root / "replays" / candidate_id
     candidate_dir.mkdir(parents=True, exist_ok=True)
@@ -327,11 +330,16 @@ def replay_candidate(
     cached_metrics = candidate_dir / "yearly_metrics.csv"
     cached_state = candidate_dir / "g_state_attribution.csv"
     cached_pnl = candidate_dir / "code_pnl_attribution.csv.gz"
-    if all(path.exists() for path in (cached_manifest, cached_metrics, cached_state, cached_pnl)):
+    cached_exposure = candidate_dir / "target_exposure_daily.csv.gz"
+    cache_paths = [cached_manifest, cached_metrics, cached_state, cached_pnl]
+    if capture_exposure:
+        cache_paths.append(cached_exposure)
+    if all(path.exists() for path in cache_paths):
         cached = json.loads(cached_manifest.read_text(encoding="utf-8"))
         if (cached.get("candidate_id") == candidate_id
                 and cached.get("g_ledger_sha256") == sha256(g_path)
                 and cached.get("candidate_trade_sha256") == sha256(DEFAULT_TRADES)
+                and float(cached.get("transaction_cost_bps", 0.0)) == float(transaction_cost_bps)
                 and cached.get("all_cap_invariants_pass") is True):
             print(f"REUSE_VALIDATED_REPLAY {candidate_id}", flush=True)
             return (pd.read_csv(cached_metrics), pd.read_csv(cached_state),
@@ -347,7 +355,13 @@ def replay_candidate(
     annual_rows: list[dict[str, Any]] = []
     state_rows: list[dict[str, Any]] = []
     pnl_rows: list[dict[str, Any]] = []
-    labelled = label_leaders(trade_rows)
+    exposure_frames: list[pd.DataFrame] = []
+    if diagnostic_labels is None:
+        labelled = label_leaders(trade_rows)
+    else:
+        labelled = diagnostic_labels.copy()
+        for column in ("signal_date", "entry_date", "exit_date"):
+            labelled[column] = pd.to_datetime(labelled[column], errors="raise")
     original_direct_caps = original_g.assign(decision_date=pd.to_datetime(original_g.decision_date)).set_index("decision_date").current_cap.to_dict()
     for year in range(2017, 2026):
         market = markets[year]
@@ -365,13 +379,19 @@ def replay_candidate(
         relevant = set(year_trades.code.astype(str).str.zfill(4))
         year_market = market.loc[market.code.astype(str).str.zfill(4).isin(relevant)].copy()
         nav, events, exposure, stats = replay_year_target_weight(
-            year_trades, year_market, execution_caps, sessions
+            year_trades, year_market, execution_caps, sessions,
+            transaction_cost_bps=transaction_cost_bps,
         )
         nav["year"] = year
         exposure["year"] = year
         events["year"] = year
         exposure_metrics = _exposure_metrics(exposure)
         leader_metrics = _leader_metrics(labelled, exposure, sessions, year)
+        if capture_exposure and not exposure.empty:
+            captured = exposure.copy()
+            captured["candidate_id"] = candidate_id
+            captured["year"] = year
+            exposure_frames.append(captured)
         state_daily = _state_map(g, sessions)
         nav = nav.merge(state_daily, on="date", how="left", validate="one_to_one")
         nav["daily_nav_change"] = nav.nav_close.diff().fillna(0.0)
@@ -406,6 +426,7 @@ def replay_candidate(
             "reconstructed_code_pnl_sum_ntd": pnl_sum,
             "portfolio_pnl_ntd": float(stats["year_end_value"] - INITIAL_CAPITAL),
             "code_pnl_reconciliation_ntd": pnl_sum - float(stats["year_end_value"] - INITIAL_CAPITAL),
+            "gross_code_pnl_reconciliation_ntd": pnl_sum - float(stats["year_end_value"] - INITIAL_CAPITAL) - float(stats.get("transaction_cost_ntd", 0.0)),
             "g_open_sessions_green": int(state_counts.get("GREEN", 0)),
             "g_open_sessions_yellow": int(state_counts.get("YELLOW", 0)),
             "g_open_sessions_orange": int(state_counts.get("ORANGE", 0)),
@@ -424,11 +445,15 @@ def replay_candidate(
     annual.to_csv(candidate_dir / "yearly_metrics.csv", index=False)
     state.to_csv(candidate_dir / "g_state_attribution.csv", index=False)
     pnl.to_csv(candidate_dir / "code_pnl_attribution.csv.gz", index=False, compression="gzip")
+    if capture_exposure:
+        exposures = pd.concat(exposure_frames, ignore_index=True) if exposure_frames else pd.DataFrame()
+        exposures.to_csv(cached_exposure, index=False, compression="gzip")
     manifest = {
         "candidate_id": candidate_id, "g_profile": g_profile,
         "status": "RESEARCH_ONLY_NOT_FROZEN", "uses_2026_outcomes": False,
         "data_range": "2017-01-01/2025-12-31", "portfolio_basis": "YEARLY_RESET",
-        "execution": "NEXT_OBSERVABLE_OPEN__FULL_COHORT_TARGET_WEIGHTS__ZERO_COST",
+        "execution": "NEXT_OBSERVABLE_OPEN__FULL_COHORT_TARGET_WEIGHTS",
+        "transaction_cost_bps": transaction_cost_bps,
         "all_cap_invariants_pass": bool(annual.all_open_cap_invariants_pass.all()),
         "maximum_cap_shortfall": float(annual.maximum_cap_shortfall.max()),
         "maximum_code_pnl_reconciliation_abs_ntd": float(annual.code_pnl_reconciliation_ntd.abs().max()),
