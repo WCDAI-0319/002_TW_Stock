@@ -8,7 +8,7 @@ target_branch: main
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
-execution_scope: TASK
+execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 
 ## User decision
