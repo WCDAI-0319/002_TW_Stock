@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-TWSTOCK-GOVERNANCE-JEV-DATA-HYGIENE-JOB3-CONTINUATION-20260927
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: b3257ccd0ffec2d0e8182f533bf333d65eb5ddc3
@@ -13,4 +13,10 @@ task_class: architecture_review
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVJEVJOB3
 ingress: DATA/Download/GOV_TWSTOCK_GOVERNANCE_JEV_DATA_HYGIENE_JOB3_CONTINUATION_20260927.md
+skill_route_class: architecture_review
+resolved_skill_chain: global:improve-codebase-architecture
 execution_scope: TASK
+executor_status: INTERRUPTED
+executor_note: detached control-plane state; no response hook proves live execution
+running_main_base: 8eb30b39cbaabe7eae2c4c682741877984d77445
+running_input_blob: b3257ccd0ffec2d0e8182f533bf333d65eb5ddc3
