@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 681453a9acdf6dc58014b1259b024a3601008ef3
@@ -10,9 +10,15 @@ mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
-skill_route_class: research_data
-execution_scope: ROADMAP_JOB
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB3GENERAL
 ingress: DATA/Download/GOV_JOB3_GENERAL_SOLUTION_ACTIVATION_20260927.md
 canonical_plan: docs/superpowers/plans/2026-09-27-job3-general-solution-gxm-concentration.md
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/profit_sum/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+architecture_review_triggers: calendar_age,roadmap_phase
+execution_scope: ROADMAP_JOB
+executor_status: INTERRUPTED
+executor_note: detached control-plane state; no response hook proves live execution
+running_main_base: 727a00aa2fcf1242abd255e121401ef81e2beb7a
+running_input_blob: 681453a9acdf6dc58014b1259b024a3601008ef3
