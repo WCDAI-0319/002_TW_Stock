@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+  "jev_runtime_available": false,
+  "jev_availability_evidence": "No callable Jev/System One tool was exposed; no advisory output is claimed.",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "ebcf3f1cf8273c1b627443b7f654f6baec3dd43a0c8769d7360413d4368c83dd",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "scope": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "running_lock_reused": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "f6ca6c8d84529757ebe69662bee3634871f2aa53a12917db452d71563682e6de",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "paths": [
+          "source_rescue",
+          "G_axis",
+          "attribution",
+          "integration"
+        ],
+        "outer_blocked": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "2c24f25b88fbd13c4bc8a4e7869381fb326389e8c37b80bbe67e06477791d931",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "outer_blocked_claim": false,
+        "actionable_paths_remaining": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "94e0eaadec9504114290e8ca8c2c6332faf3a99d8642d0dcffa81f0123971f37",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "mandatory_champion": "FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+        "bounded_diagnostics": 3
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "24155116a8fcae8d136d09d5967cdf6aee5d8bbe83a26bce9c6cbb3cd1bcefa3",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "maturity": "PRE_EXECUTION_FINALIST_RESEARCH_ONLY",
+        "freeze": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "771754b430e527faca854e59cd92aa7a11f6438423edee9babade0bbd8c72f11",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "pit_certified": false,
+        "sloos_reused": true,
+        "new_sidecars_weighted": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "e902eb4ef691a8d16f405bcb6389e917544ca901e07ec016abafac4340e62d39",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "fmb_cube": "FULL_2^3",
+        "g_fmb": "MATCHED_2x2"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "b555b0050dc5413d278036c1aae1757053932297e15403133165a7639e8152ea",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "delete_or_move": false,
+        "separate_approval_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "4b8ec23f132acd71a89835d8b6b80bc6f02b84c68c6301e34da236dcaddc2350",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "job45_authorized": false,
+        "formal_pit_gap": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "state": "SKIPPED",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "minimized": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+        "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+        "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+        "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+        "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+        "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+        "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+        "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+        "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+        "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+      },
+      "input_fingerprint": "7a62c4335ea3478d035a0437c94a1ca0c45d2a2234f659f4209f55a17ec0171e",
+      "result": null,
+      "confidence_or_uncertainty": "JEV_UNAVAILABLE",
+      "deterministic_facts": {
+        "next_action": "AWAIT_USER_DECISION_FOR_JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "EXACT_AUTHORITY_TESTS_HASHES_PIT_SOURCE_VALIDATION",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "candidate": "FRONT_MIDDLE_BACK_WITH_INCUMBENT_CURRENT_G",
+    "reason": "Only the incumbent is source/PIT-admissible enough for finalist status; bounded G relaxations and no-G remain diagnostics.",
+    "formal_pit_certified": false,
+    "job45_authorized": false,
+    "alpha_effect_evidence_strength": "2018-2025 mean return 25.22 percent and mean 0050 excess 3.60 percentage points; research evidence, no formal confidence claim.",
+    "cross_year_regime_robustness": "YEARLY_RESET evaluated for 2017-2025; large 2019, 2024, and 2025 benchmark deficits persist.",
+    "strongest_year_dependence": "Mean 0050 excess remains 1.18 percentage points excluding 2020.",
+    "interaction_coverage_and_unresolved_interactions": "Exact FRONT/MIDDLE/BACK 2^3 cube plus matched CURRENT/no-G by BASE/FMB 2x2; source-rescued structural gating remains untested because inputs are not admissible.",
+    "parameter_neighborhood_stability": "FRONT 0.50 and adjacent 0.75 retained from Job3; G relax 0.05 and 0.10 improve mean return but worsen downside.",
+    "concentration_utilization_and_structural_side_effects": "FMB mean effective holdings about 331; current-G utilization about 72.66 percent; no-G utilization about 98.93 percent.",
+    "downside_and_mdd_behavior": "Current FMB 2022 return -3.98 percent and worst MDD -23.86 percent; no-G 2022 return -12.83 percent and worst MDD -32.50 percent.",
+    "turnover_cost_and_execution_sensitivity": "FMB mean 0050 excess at 5, 10, and 25 bps is 1.62, -0.33, and -5.98 percentage points; diagnostic only.",
+    "benchmark_dependence": "Residual gaps are 17.42, 32.94, and 30.33 percentage points in 2019, 2024, and 2025.",
+    "hindsight_and_leakage_risk": "Diagnostic years and benchmark returns are not live features; all portfolio inputs end in 2025 and new sidecars are unweighted.",
+    "candidate_uniqueness_vs_alternatives": "Only CURRENT_G is finalist-eligible; relaxations and no-G are transformed-ledger upper bounds without source/PIT candidate identity.",
+    "reproducibility_and_lineage_state": "Runner, input manifests, source hashes, replay outputs, and terminal deliverable hashes are recorded.",
+    "unresolved_material_paths": [
+      "formal PIT/source certification",
+      "full breadth materialization",
+      "HY OAS archive",
+      "CAPE and AAII vintages",
+      "Job4.5 user decision"
+    ]
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": "JOB3_INPUTS_AND_FINRA_AND_SLOOS_PRESENT",
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": "NOT_APPLICABLE_TO_READ_ONLY_REUSE_PACKAGE",
+    "source_provenance_integrity": "HASH_BOUND_WITH_EXPLICIT_DIMENSION_GAPS",
+    "decision_time_availability": "SLOOS uses first-release dates and FINRA uses conservative following-month availability; neither new sidecar changes live G.",
+    "legacy_engine_or_semantic_incompatibility": "Market and benchmark sources remain PIT proxy; new structural series cannot inherit incumbent identities or weights.",
+    "missing_source_bytes_or_coverage": [
+      "full P1.7-P1.14 PIT breadth",
+      "CAPE vintages",
+      "complete AAII free history",
+      "full 2017-2024 P2.1 official archive"
+    ],
+    "gap_impact_classification": {
+      "formal_PIT_certification_missing": "BLOCKING_PROMOTION",
+      "breadth_and_structural_sources_incomplete": "MATERIAL_TO_INTERPRETATION",
+      "benchmark_capture_join_missing": "MATERIAL_TO_INTERPRETATION",
+      "Job3_replay_inputs_present": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_GATE_REVIEW_FOR_JOB4_5",
+    "gpt_coordinator_model_class": "Sol",
+    "gpt_reasoning_level": "high",
+    "codex_execution_profile": "No Job4.5 execution until separately authorized; if authorized use Astra/high for execution-policy causal design and Sol/high for bounded implementation.",
+    "rationale": "The only lawful next step is the reserved Job4.5 user decision.",
+    "context_scope": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md"
+    ],
+    "cold_paths_to_avoid": [
+      "2026 strategy outcomes",
+      "Freeze",
+      "Job5",
+      "Job6",
+      "quarantine/archive deletion"
+    ],
+    "expected_workload": "Human decision now; later workload depends on a separate Job4.5 authority.",
+    "escalation_condition": "User authorizes Job4.5 or changes scope.",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "MODEL_READINESS",
+      "DATA_READINESS",
+      "INTERACTION_REVIEW"
+    ],
+    "supporting_evidence_hashes": {
+      "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "dab20f805db05a26e2e04ce33f834406fea1f67846018b2287fd664eb2a72f53",
+      "DATA/derived/job4_preexecution_integration_20260927/g_semantic_completeness_matrix.csv": "f51c0a0ad7a97d41d8d0d78715daac448d2a8d0bab6622886a677f99d37aa922",
+      "DATA/derived/job4_preexecution_integration_20260927/g_source_pit_rescue_matrix.csv": "15bc555c2524f40a881f98ce62717042f5b991d48634746fa20b965d147a367a",
+      "DATA/derived/job4_preexecution_integration_20260927/benchmark_capture_attribution_matrix.csv": "e53c5b0a6b4253f58de626da2605dcdff281fc4753a5c4ede2d77de28483ef89",
+      "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "b02a99f868ffbc2991e9773b98bb01edf3572c5d295a9e8384082d6d2602326c",
+      "DATA/derived/job4_preexecution_integration_20260927/interaction_ablation_matrix.csv": "cf5992c9b51f92744e7077ceb6481e2871991b9af26c97199be122e172712947",
+      "DATA/derived/job4_preexecution_integration_20260927/yearly_reset_comparison.csv": "92d5867789974a5fdce78b312f796e088da3242456fffa397f3f64fc4ae3abec",
+      "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "5536ac107d2dce8a5e59de59f3a595246764f0db824b780722ed175ca3c633ae",
+      "DATA/derived/job4_preexecution_integration_20260927/finra_margin_debt_sidecar_2017_2025.csv": "f910b66615b04016c30271ae1effbede768148c88232f5170b4f22604e3e2d3d",
+      "DATA/derived/job4_preexecution_integration_20260927/runtime_artifact_manifest.csv": "1fe22b22eab9b107d783416bc9814728066c5da1b89ec917a5c79d5c14c57218",
+      "DATA/derived/job4_preexecution_integration_20260927/rule_audit.csv": "f7b8ab6a21fe0db19d4527d02dbf8f2a39b20c1c661d1df8d6ade61e49f764a6",
+      "DATA/derived/job4_preexecution_integration_20260927/WORKSPACE_HYGIENE.md": "4b739df16e0550371880a8e7214431bbf97aacbbf7ab96ccf3a78a5b0c66d338"
+    },
+    "advisory_only": true
+  }
+}

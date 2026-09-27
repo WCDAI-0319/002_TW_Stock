@@ -3,12 +3,13 @@
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
   "contract_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
   "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
-  "status": "ACTIVE",
+  "status": "COMPLETE",
   "mainline_job": "JOB4",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-27",
-  "phase": "JOB4_G_SEMANTIC_COMPLETENESS_AND_PREEXECUTION_INTEGRATION",
-  "objective": "Execute the complete Job4 pre-execution envelope: G semantic completeness and source rescue, residual benchmark-capture attribution, bounded G/challenger and cross-module interaction research, supported alpha/exposure integration, full robustness, and the terminal pre-execution finalist decision package.",
+  "completed_on": "2026-09-27",
+  "phase": "JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5",
+  "objective": "Completed the full Job4 pre-execution envelope: G semantic completeness/source rescue, residual benchmark-capture attribution, bounded G and cross-module interaction research, supported integration, robustness, and finalist selection.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -16,21 +17,27 @@
     "freeze_status": "NOT_FROZEN",
     "role": "MANDATORY_CHAMPION"
   },
+  "finalist": {
+    "candidate_id": "FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+    "maturity": "PRE_EXECUTION_FINALIST__RESEARCH_ONLY",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "role": "SINGLE_JOB4_PREEXECUTION_FINALIST"
+  },
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
     "CENTRAL/CURRENT_STATUS.md",
     "CENTRAL/MAINLINE_AUTHORIZATION.json",
     "MODEL/ARCHITECTURE.md",
     "CENTRAL/SKILL_ROUTING_POLICY.json",
-    "DATA/DATA_CATALOG.md",
-    "DATA/SOURCE_MANIFEST.md",
-    "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
-    "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+    "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
+    "DATA/derived/job4_preexecution_integration_20260927/terminal_manifest.json",
+    "DATA/derived/job4_preexecution_integration_20260927/exact_lineage_source_manifest.csv"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-    "ordered_blocks": [
+    "completed_blocks": [
       "JOB4_ACTIVATION",
       "G_SEMANTIC_COMPLETENESS_GOVERNANCE",
       "FREE_PUBLIC_SOURCE_RESCUE",
@@ -40,39 +47,29 @@
       "FULL_JOB4_ROBUSTNESS",
       "TERMINAL_PREEXECUTION_FINALIST_PACKAGE"
     ],
-    "autonomy_rule": "Continue every lawful in-envelope path under one RUNNING lock. A failed source or challenger is a traceable path result, not an outer stop while another path remains actionable.",
     "terminal_gate": "JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5"
   },
   "frozen_boundaries": [
-    "Preserve Job1/Job2 frozen evidence and completed Job3 evidence.",
-    "FRONT_MIDDLE_BACK is the mandatory incumbent, not Frozen and not automatically selected.",
-    "Do not execute or authorize Job4.5.",
+    "Preserve Job1/Job2 frozen evidence and completed Job3/Job4 evidence.",
+    "Do not execute or authorize Job4.5 without a separate user transition.",
     "Do not Freeze or promote a production model.",
     "Do not execute Job5 or Job6.",
     "Do not read or use 2026 strategy outcomes.",
     "Do not use year/date identity as a live rule.",
-    "Do not use future return, MFE/MAE, perfect exit, post-exit outcomes, or benchmark hindsight in live logic.",
-    "Do not silently substitute or duplicate G sensors or inherit an incumbent weight without semantic-equivalence certification.",
     "Do not delete or move quarantine/archive evidence without separate authority."
   ],
-  "acceptance_rules": [
-    "Produce canonical G semantic-completeness and source/PIT rescue matrices with explicit operational gaps and deduplication.",
-    "Quantify non-double-counted 2019/2024/2025 residual benchmark capture across G, universe/selection/allocation, concentration, lifecycle, interactions, and diagnostic-only cost.",
-    "Compare the incumbent G with only source/PIT-admissible year-agnostic challengers and preserve false-brake/downside trade-offs.",
-    "Integrate only independently supported Job3 and Job4 components with matched factorial/ablation evidence.",
-    "Complete 2017-2025 YEARLY_RESET, 0050 comparison, exclusion/neighborhood/downside/utilization/concentration/cost/PIT robustness and exact lineage.",
-    "Select one pre-execution finalist or at most three genuinely material trade-off finalists without Freeze."
+  "decision_summary": [
+    "FRONT_MIDDLE_BACK_WITH_CURRENT_G is the single pre-execution finalist.",
+    "RELAX_005, RELAX_010, and NO_G_CAP_UPPER_BOUND are diagnostic bounds only and are not finalist-eligible.",
+    "P2.4 SLOOS first-release coverage was rescued for 2017-2025 without a duplicate sensor or weight change.",
+    "FINRA margin debt is a separately named unweighted structural-vulnerability sidecar.",
+    "Formal PIT/source certification, breadth completeness, HY OAS archive coverage, CAPE/AAII vintages, benchmark deficits, downside, and cost remain explicit risks."
   ],
   "reserved_user_decisions": [
-    "Whether to accept a Job4 pre-execution finalist and authorize Job4.5.",
+    "Whether to accept the Job4 pre-execution finalist and authorize Job4.5.",
     "Formal production Freeze/adoption.",
     "Opening Job5, Job6, or 2026 outcomes."
   ],
-  "closure_criteria": [
-    "All Block 8 deliverables and Jev lifecycle records exist and pass deterministic audits.",
-    "Job4 authority is COMPLETE at JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5.",
-    "Job4.5, Freeze, Job5, Job6, and 2026 remain unauthorized.",
-    "Exact pushed main SHA passes governance CI and the matching dispatch is ACKed COMPLETE."
-  ],
-  "provenance": "Activated as the first canonical work unit after the repaired GOVERNANCE_TRANSITION preflight acquired the SAME READY task's ROADMAP_JOB RUNNING lock at dispatch bb7c1e9bc396d93aa09cf44002cf3f31b152cfb1 and input blob b054361623f37b19ee8bf297284e2c3891366da3."
+  "terminal_evidence": "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
+  "provenance": "Completed under the same ROADMAP_JOB RUNNING lock acquired at dispatch bb7c1e9bc396d93aa09cf44002cf3f31b152cfb1 with input blob b054361623f37b19ee8bf297284e2c3891366da3. Exact pushed-SHA governance CI and matching terminal ACK remain required by the finalizer."
 }
