@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 9f78b7371b145392a16d462c376e7f69b0a4a14b
@@ -20,7 +20,3 @@ skill_route_class: large_feature
 resolved_skill_chain: SKILLS/backup/SKILL.md|SKILLS/data/SKILL.md|SKILLS/research/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md|global:implement|global:tdd|global:code-review
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
-running_main_base: c1a258205ba3d2cdf2f68422992fb98a59ccbd72
-running_input_blob: 9f78b7371b145392a16d462c376e7f69b0a4a14b

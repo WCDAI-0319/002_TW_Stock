@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927
 task_class: large_feature
 target_repo: WCDAI-0319/002_TW_Stock
