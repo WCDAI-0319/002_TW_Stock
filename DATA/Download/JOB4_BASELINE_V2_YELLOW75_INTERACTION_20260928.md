@@ -72,7 +72,7 @@ FALSE_BRAKE_YELLOW75 versus Current G on FMB:
    - pair interaction;
    - whether Yellow75 adds value on top of Baseline V2 or was only useful on FMB.
 
-6. Do not search additional thresholds or module families in this task.
+6. Do not search new thresholds or invent new module families in this task. Existing previously tested candidates may be salvaged under the objective-function correction below.
 
 ## Decision objective and rule
 
@@ -135,6 +135,106 @@ Required active Jev calls:
 Do not wait for Jev to 'intervene'. Codex initiates the calls directly at the decision point.
 
 If the local .env contains no usable credential or authentication still fails, record the exact non-secret failure class and keep JEV_CAPABILITY_BLOCKED. Do not fabricate live Jev output.
+
+
+## Legacy Candidate Salvage Sweep — objective-function correction
+
+The user's primary objective is long-horizon geometric return maximization. Prior research may have rejected candidates under a stricter local/Pareto rule (for example one bad year, a modest MDD deterioration, or failure to beat 0050 in every target year). Those are not automatically invalid under the current objective.
+
+This task MUST perform a reuse-first salvage sweep over existing Job3/Job4 candidate registries, rejection ledgers, decision packages and already materialized replay outputs. Do not broad-rescan the repository and do not recreate old root-cause work.
+
+### Rejection taxonomy
+
+Every previously rejected candidate/path that is directly relevant to the current architecture must be classified into exactly one of:
+
+- REJECTED_INVALID
+  - hindsight/leakage/future-label dependence;
+  - PIT/source/semantic invalidity that makes the rule non-executable;
+  - cap/leverage/accounting/engine invariant failure;
+  - broken chronology or unreconciled engine semantics;
+  - effect disappears under the correct matched control / wrong causal interpretation;
+  - 2026 hindsight;
+  - unrecoverable provenance.
+
+- REJECTED_LOCAL_TRADEOFF
+  - one or more years worsened;
+  - local MDD/downside metric worsened modestly;
+  - failed strict Pareto dominance;
+  - did not beat 0050 in every diagnostic year;
+  - benefit concentrated but still positive after strongest-year exclusion;
+  - risk/return tradeoff was previously outside a stricter objective but remains executable and causally interpretable.
+
+- REJECTED_DOMINATED
+  - valid/executable but clearly inferior to another already tested candidate on the long-horizon objective with no compensating risk/complexity benefit.
+
+- ACTIVE_SALVAGE_CANDIDATE
+  - previously rejected mainly for local tradeoff reasons and still semantically compatible with Baseline V2 / the locked G architecture.
+
+### Canonical governance
+
+Update CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json so durable rejected paths carry this taxonomy. A future objective-function change may reopen REJECTED_LOCAL_TRADEOFF, but must not resurrect REJECTED_INVALID without new evidence that fixes the invalidity.
+
+The conclusion-regression guard must treat these classes as durable knowledge.
+
+### Salvage evaluation
+
+For each ACTIVE_SALVAGE_CANDIDATE:
+1. reuse existing replay/evidence if exact semantics match;
+2. if only compatibility projection to Baseline V2 is missing, run the minimum bounded matched projection;
+3. compute:
+   - long-horizon geometric mean / chained-equivalent annual return;
+   - arithmetic mean annual return;
+   - strongest-year exclusion;
+   - 2019/2024/2025 diagnostic-year effects;
+   - 2022 return/MDD;
+   - worst annual MDD;
+   - utilization;
+   - turnover/cost sensitivity where existing evidence exists;
+   - incremental effect on Baseline V2;
+4. do not require every year to improve;
+5. do not invent new thresholds or new module families;
+6. combine only candidates that are individually executable, semantically compatible and non-redundant.
+
+### Composite salvage
+
+After individual salvage triage, test only the small set of non-dominated survivors in bounded combinations with Baseline V2 and the Current-vs-Yellow75 G choice.
+
+Use staged/factorial ablation to separate:
+- Baseline V2 main effect;
+- salvaged candidate main effect;
+- Yellow75 G effect;
+- interactions.
+
+Do not add historical gains from different engines as if they were additive.
+
+### Active Jev use for salvage
+
+Codex MUST proactively call Jev after deterministic salvage metrics are ready.
+
+Typed choices should include only lawful survivors plus:
+- KEEP_BASELINE_V2
+- NEED_MORE_EVIDENCE
+
+Ask Jev to rank which survivor(s), if any, best fit:
+MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN
+with local trade-offs allowed and structural hard guards preserved.
+
+A Jev recommendation is advisory; deterministic invalidity and user authority override it.
+
+### Salvage outputs
+
+Produce at minimum:
+- legacy_candidate_salvage_registry.csv
+- salvage_candidate_long_horizon_comparison.csv
+- salvage_composite_ablation.csv
+- objective_function_reclassification_summary.json
+
+The terminal report must state how many previously rejected candidates were:
+- kept invalid,
+- reclassified as local-tradeoff,
+- salvaged into active comparison,
+- adopted into Baseline V2,
+- still unresolved.
 
 ## Terminal
 
