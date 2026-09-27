@@ -1,11 +1,11 @@
 status: READY
 task_id: JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: faefbdd9a434944f0eb3ae7171f7b111031415a7
+input_hash_or_blob: f4e660b0bead16eba1cd7d19c656e76e8cabf079
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 0ede9441e987addb12772b32cff188a01ba7f1b6
-dispatch_parent_commit: c10ab0707c53d3bc8d26e52ac2c1a2de75eb7c08
+dispatch_parent_commit: 8a7125a81b3efe1131a0bb165d5df092d99abe89
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
@@ -15,4 +15,4 @@ task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB4BSL2
 ingress: DATA/Download/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md
-execution_scope: TASK
+execution_scope: ROADMAP_JOB
