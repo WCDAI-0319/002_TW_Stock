@@ -42,12 +42,12 @@ try {
 
     & $tool -Action CONTINUE -TaskId $taskId -InputBlob $blob -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
-    Require ($state -match 'executor_status: INTERRUPTED') 'CONTINUE must persist detached state.'
-    Require ($state -match 'detached control-plane state') 'CONTINUE did not document detached state.'
+    Require ($state -match 'executor_status: ACTIVE') 'CONTINUE must resume the same RUNNING task as ACTIVE.'
+    Require ($state -match 'executor_note: executor resumed and continues in the current control flow') 'CONTINUE did not document active execution.'
 
     $missingDetachedReasonRejected = $false
     try { & $tool -Action PENDING -TaskId $taskId -InputBlob $blob -RepoPath $work } catch { $missingDetachedReasonRejected = $true }
-    Require $missingDetachedReasonRejected 'Detached PENDING without an exact reason must fail.'
+    Require $missingDetachedReasonRejected 'PENDING without an exact reason must fail after resume.'
 
     & $tool -Action PENDING -TaskId $taskId -InputBlob $blob -Reason 'detached flow reached a user decision' -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
@@ -55,7 +55,7 @@ try {
 
     & $tool -Action CONTINUE -TaskId $taskId -InputBlob $blob -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
-    Require ($state -match 'executor_status: INTERRUPTED') 'Second CONTINUE must remain detached.'
+    Require ($state -match 'executor_status: ACTIVE') 'CONTINUE from PENDING must resume the same RUNNING task as ACTIVE.'
 
     & $tool -Action INTERRUPT -TaskId $taskId -InputBlob $blob -Reason 'resumable session boundary' -RepoPath $work
     $state = [string](git -C $work show 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
