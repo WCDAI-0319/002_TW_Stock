@@ -3,7 +3,7 @@ task_id: JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927
 task_class: large_feature
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: aa84b3fb05754bef76847ef0c989d7516587f520
+dispatch_base_commit: 39ccb816a23cc05abdca7ba61e6325364e4f203e
 dispatch_parent_commit: 5e4247b798678ac67a1ecf3f34b089fafb876d30
 mainline_job: JOB4
 transition_from_job: JOB3
