@@ -389,6 +389,45 @@ Standalone effects first, then supported interactions, including as applicable:
 
 Use matched GLOBAL controls to separate "good rule everywhere" from "actually G-specific."
 
+
+# Block 7A — Multi-mechanism composite solution hypothesis
+
+The 2019/2024/2025 deficit must NOT be treated as requiring one dominant repair.
+
+Prior evidence already shows multiple individually modest but directionally useful effects:
+- FRONT weak-name down-weighting;
+- MIDDLE concentration / I×M power;
+- BACK observable loser deterioration exit;
+- ret20 prioritization;
+- Allocation-034;
+- revenue-strength weighting;
+- winner-lifecycle extension;
+- bounded G participation changes in some regimes.
+
+The working hypothesis is that the residual deficit is a COMPOSITE FAILURE MODE:
+several mechanisms each leak part of the return, and the realistic solution may require a coordinated year-agnostic stack rather than a single module winner.
+
+Required method:
+1. preserve standalone causal estimates for each supported component;
+2. form only combinations whose standalone evidence is non-trivial and semantically compatible;
+3. use factorial / staged ablation / Shapley or equivalent non-double-counted decomposition to measure:
+   - each main effect;
+   - pairwise interaction;
+   - higher-order interaction where material;
+   - cumulative improvement;
+4. do not reject a component merely because it cannot individually close the full benchmark gap;
+5. reject combinations whose gain comes from one exceptional year, hindsight, unstable parameter coincidence, or unacceptable downside;
+6. explicitly test whether several small, robust improvements jointly produce a materially better 2019/2024/2025 outcome while preserving 2018/2020/2021/2022/2023 controls;
+7. keep the same live rule across years.
+
+The terminal package must answer:
+- how much of the final improvement comes from cumulative standalone effects;
+- how much comes from interaction/synergy;
+- whether remaining benchmark deficit is still structurally meaningful;
+- which components are necessary, redundant, or harmful once combined.
+
+Do NOT restart root-cause discovery merely because no single component solves the full gap.
+
 # Block 8 — Robustness and completion standard
 
 Job4 may only return to PRE-EXECUTION FINALIST status after:
@@ -402,6 +441,7 @@ Job4 may only return to PRE-EXECUTION FINALIST status after:
 - adjacent parameter stability for any selected thresholds;
 - module/interaction ablation;
 - G-conditioned vs GLOBAL matched controls;
+- multi-mechanism composite factorial/ablation with cumulative contribution accounting;
 - leader-capital-routing metrics;
 - MDD/utilization/concentration;
 - cost/turnover diagnostic only;
@@ -426,6 +466,7 @@ Produce:
 - g_conditioned_vs_global_controls.csv
 - leader_capital_routing_comparison.csv
 - interaction_ablation_matrix.csv
+- composite_solution_decomposition.csv
 - yearly_reset_comparison.csv
 - jev_live_validation.json
 - jev_lifecycle_checkpoints.json
