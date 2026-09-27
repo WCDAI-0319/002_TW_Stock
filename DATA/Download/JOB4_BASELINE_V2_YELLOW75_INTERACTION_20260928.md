@@ -209,17 +209,53 @@ Do not add historical gains from different engines as if they were additive.
 
 ### Active Jev use for salvage
 
-Codex MUST proactively call Jev after deterministic salvage metrics are ready.
+Codex MUST proactively call Jev DURING salvage triage, not only at the end.
 
-Typed choices should include only lawful survivors plus:
+Two-stage rule:
+
+STAGE A — deterministic hard-invalid filter
+- leakage / future labels;
+- PIT/source/semantic invalidity;
+- cap/leverage/accounting/chronology failure;
+- unreconciled engine incompatibility;
+- 2026 hindsight;
+- wrong causal claim proven by matched control.
+These are REJECTED_INVALID and are not sent to Jev as candidates to revive.
+
+STAGE B — Jev salvage triage
+For every executable candidate previously rejected mainly for local trade-off reasons, Codex sends a compact typed summary to Jev containing:
+- candidate id / family;
+- prior rejection reason;
+- geometric return and arithmetic mean where available;
+- strongest-year exclusion;
+- 2019/2024/2025 effects;
+- 2022 return/MDD;
+- worst MDD;
+- utilization/turnover/cost sensitivity;
+- matched-control result;
+- compatibility with Baseline V2 and locked G;
+- evidence hash/fingerprint only, not large raw repo payloads.
+
+Typed Jev choices:
+- SALVAGE_HIGH_PRIORITY
+- SALVAGE_SECONDARY
+- KEEP_REJECTED_LOCAL_TRADEOFF
+- NEED_MORE_EVIDENCE
+- REDUNDANT_WITH_ACTIVE_CANDIDATE
+
+Codex then uses Jev ranking to decide the ORDER of bounded projections/interactions to run.
+
+After deterministic projection results exist, Codex calls Jev again for final survivor ranking with choices including:
 - KEEP_BASELINE_V2
+- ADOPT_SALVAGED_CANDIDATE_<id>
+- ADOPT_COMPOSITE_<id>
 - NEED_MORE_EVIDENCE
 
-Ask Jev to rank which survivor(s), if any, best fit:
+Objective:
 MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN
 with local trade-offs allowed and structural hard guards preserved.
 
-A Jev recommendation is advisory; deterministic invalidity and user authority override it.
+Jev is advisory. It ranks lawful research paths; deterministic invalidity, exact replay evidence, governance and user authority always override it.
 
 ### Salvage outputs
 
