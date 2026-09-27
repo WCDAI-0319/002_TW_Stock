@@ -1,29 +1,26 @@
-status: COMPLETE
-task_id: JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927
-task_class: research_data
+status: READY
+task_id: GOV-TWSTOCK-GOVERNANCE-JEV-DATA-HYGIENE-JOB3-CONTINUATION-20260927
+task_class: architecture_review
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 727a00aa2fcf1242abd255e121401ef81e2beb7a
-dispatch_parent_commit: eaa23826ee151b6258b5fa68410477947666ce10
+dispatch_base_commit: 8eb30b39cbaabe7eae2c4c682741877984d77445
+dispatch_parent_commit: 4155192ac80c63ff77e0885a52cadefa8eeae8d9
 mainline_job: JOB3
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
+execution_scope: TASK
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB3GENERAL
-ingress: DATA/Download/GOV_JOB3_GENERAL_SOLUTION_ACTIVATION_20260927.md
-canonical_plan: docs/superpowers/plans/2026-09-27-job3-general-solution-gxm-concentration.md
-use_skills: SKILLS/research/SKILL.md,SKILLS/data/SKILL.md,SKILLS/optimize/SKILL.md,SKILLS/validation/SKILL.md,SKILLS/performance/SKILL.md,SKILLS/profit_sum/SKILL.md,SKILLS/backup/SKILL.md,SKILLS/rule_audit/SKILL.md,SKILLS/workspace-hygiene/SKILL.md
-architecture_review_triggers: calendar_age,roadmap_phase
+terminal_status_sync_token: GOVJEVJOB3
+ingress: DATA/Download/GOV_TWSTOCK_GOVERNANCE_JEV_DATA_HYGIENE_JOB3_CONTINUATION_20260927.md
 
 objective:
-Execute the active Job3 general-solution Contract continuously. Find a year-agnostic G participation × I/M discrimination/concentration × loser-dilution architecture using the corrected full-cohort target-weight engine. Preserve candidate trade-offs and continue through bounded causal branches to terminal validation.
+Execute the complete authorized governance maintenance and Job3 continuation preparation in the declared ingress, using the active mainline Job Contract as the execution envelope. Follow the ingress phase order and its required deliverables; publish the matching next Job3 READY pair only after exact-SHA governance CI succeeds, then stop.
 
 authority:
-The sole active envelope is CENTRAL/ACTIVE_JOB_CONTRACT.json at dispatch_base_commit. Follow the canonical plan above. The governance activation ingress records the accepted dispatch parent provenance; it is not a research result.
+The active local task envelope is CENTRAL/ACTIVE_JOB_CONTRACT.json at dispatch_base_commit. The declared ingress carries the detailed user-authorized scope and completion criteria. The preserved external governance audit is evidence input, not an authority file.
 
 boundaries:
-Keep corrected NAV X -> G×X total exposure -> normalized positive I×M target weights fixed. Do not optimize Add/Reduce actions, action count, no-trade scheduling, turnover, or execution; those belong to Job3.5. Do not use calendar-year live features, future returns/winner labels, MFE/MAE, post-exit outcomes, or benchmark hindsight. Keep 2026 sealed. Do not start Job3.5, Job4, Job5, or Job6. Do not Freeze.
+Preserve Job1 and Job2 frozen history. Do not use 2026 outcomes. Do not run the three-stage Job3 research during this governance TASK. Do not start Job3.5, Job4, Job5, or Job6, and do not Freeze. Preserve unique or ambiguous sibling-quarantine evidence unless an existing explicit cleanup authority and verified restoration permit action.
 
 completion:
-Produce RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md and DATA/derived/job3_general_solution_20260927/. Complete the 2017-2025 YEARLY_RESET general-solution validation and all causal/risk/PIT/source/execution checks in the canonical plan. End only at one of the Contract terminal outcomes and publish the matching terminal state.
+Complete every authorized phase and deliverable in the declared ingress, run the scoped regression and governance validations, push main, and verify PASS for the exact pushed SHA. Then publish the matching READY pair for the three-stage Job3 continuation using that exact main SHA as dispatch_base_commit, and stop before research execution.
