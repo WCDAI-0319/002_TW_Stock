@@ -1,6 +1,6 @@
 # Job3 General Solution — G Participation × I/M Concentration × Loser Dilution
 
-status: PLANNED__AWAITING_USER_GO
+status: ACTIVE__RESEARCH_GATED_ON_GOVERNANCE_CI_AND_READY
 planned_task_id: JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927
 mainline_job: JOB3
 execution_scope: ROADMAP_JOB
