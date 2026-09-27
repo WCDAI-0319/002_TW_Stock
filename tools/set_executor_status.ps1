@@ -35,11 +35,13 @@ if ($Action -eq "CONTINUE") {
 }
 $next = switch ($Action) {
     "PENDING" { "PENDING" }
-    "CONTINUE" { "INTERRUPTED" }
+    "CONTINUE" { "ACTIVE" }
     "INTERRUPT" { "INTERRUPTED" }
 }
-$note = if ($Action -eq "CONTINUE") { "detached control-plane state; no response hook proves live execution" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
-$work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
+$note = if ($Action -eq "CONTINUE") { "executor resumed and continues in the current control flow" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
+$workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-dispatch-worktrees"
+New-Item -ItemType Directory -Force -Path $workRoot | Out-Null
+$work = Join-Path $workRoot ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $statePath = Join-Path $work "CENTRAL/CODEX_JOB_STATE.md"

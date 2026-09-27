@@ -1,0 +1,4 @@
+case_id,input_class,transport,model,typed_schema,result,confidence,threshold,decision,fallback,material_effect,secrets_sent
+JEV-001,synthetic_cleanup_triage,HTTPS_API,jev-1.13.0,Choice,DELETE_AFTER_APPROVAL,0.73,0.75,BELOW_THRESHOLD,DETERMINISTIC_REVIEW_REQUIRED,"Validated live typed contract only; did not change repository disposition",NO
+JEV-002,repository_artifact_triage,NOT_SENT,NOT_APPLICABLE,Choice,NOT_EVALUATED,NOT_AVAILABLE,0.75,DATA_MINIMIZATION_GATE,DETERMINISTIC_MANIFEST_HASH_AND_AUTHORITY_REVIEW,"Repository facts were withheld after outbound-data safety review",NO
+JEV-003,service_unavailable_or_malformed,POLICY_FIXTURE,NOT_APPLICABLE,ConstrainedSchema,FALLBACK,0,0.75,FALLBACK,EXACT_AUTHORITY_TESTS_CI_HASHES_AND_PIT_SOURCE_VALIDATION,"Defines reproducible behavior when advisory output is absent or unusable",NO

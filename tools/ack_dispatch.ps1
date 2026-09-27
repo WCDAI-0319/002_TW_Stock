@@ -14,13 +14,18 @@ function Resolve-PythonExecutable {
     $candidates = @()
     $command = Get-Command python -ErrorAction SilentlyContinue
     if ($command) { $candidates += $command.Source }
+    $bundledPython = Join-Path $env:USERPROFILE ".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+    if (Test-Path -LiteralPath $bundledPython -PathType Leaf) { $candidates += $bundledPython }
     $localPython = Join-Path $env:LOCALAPPDATA "Programs\Python"
     if (Test-Path -LiteralPath $localPython) {
         $candidates += @(Get-ChildItem -LiteralPath $localPython -Recurse -Filter python.exe -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
     }
     foreach ($candidate in @($candidates | Select-Object -Unique)) {
-        & $candidate --version *> $null
-        if ($LASTEXITCODE -eq 0) { return $candidate }
+        try {
+            $global:LASTEXITCODE = 1
+            & $candidate --version *> $null
+            if ($? -and $LASTEXITCODE -eq 0) { return $candidate }
+        } catch { continue }
     }
     throw "foundation integrity requires a working Python executable"
 }
@@ -61,7 +66,9 @@ if (-not $TestMode) {
     $remoteOutput = (& $python $remoteAudit --sha $head --branch main --workflow governance.yml --json 2>&1 | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) { throw "terminal ACK requires an exact successful remote governance workflow: $remoteOutput" }
 }
-$work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
+$workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-dispatch-worktrees"
+New-Item -ItemType Directory -Force -Path $workRoot | Out-Null
+$work = Join-Path $workRoot ([guid]::NewGuid().ToString("N").Substring(0, 8))
 git worktree add --detach $work "origin/$branch" | Out-Null
 try {
     $inputPath = Join-Path $work "CENTRAL/CODEX_INPUT.md"

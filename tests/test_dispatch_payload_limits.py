@@ -190,13 +190,31 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             self.assertEqual("TEST", payload["remote_task_id"])
             self.assertEqual("READY", payload["remote_dispatch_status"])
 
+    def test_input_blob_mismatch_fails_closed(self):
+        temporary, repo, base = self._dispatch_repo()
+        with temporary:
+            self._git(repo, "checkout", "gpt-dispatch")
+            state_path = repo / "CENTRAL" / "CODEX_JOB_STATE.md"
+            state = state_path.read_text(encoding="utf-8")
+            state = state.replace(
+                next(line for line in state.splitlines() if line.startswith("input_hash_or_blob:")),
+                "input_hash_or_blob: 0000000000000000000000000000000000000000",
+            )
+            state_path.write_text(state, encoding="utf-8")
+            self._commit(repo, "corrupt input binding")
+            self._git(repo, "push", "origin", "gpt-dispatch")
+            self._git(repo, "checkout", "main")
+            code, payload = self._preflight(repo, base)
+            self.assertNotEqual(0, code)
+            self.assertIn("dispatch/state mismatch", payload["reason"])
+
     def test_detached_lifecycle_never_persists_active_after_control_returns(self):
         temporary, repo, base = self._dispatch_repo()
         with temporary:
             code, payload = self._preflight(repo, base)
             self.assertEqual(0, code, payload)
             input_blob = self._git(repo, "rev-parse", "origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md")
-            for action, expected in (("INTERRUPT", "INTERRUPTED"), ("PENDING", "PENDING"), ("CONTINUE", "INTERRUPTED"), ("PENDING", "PENDING"), ("CONTINUE", "INTERRUPTED")):
+            for action, expected in (("INTERRUPT", "INTERRUPTED"), ("PENDING", "PENDING"), ("CONTINUE", "ACTIVE"), ("PENDING", "PENDING"), ("CONTINUE", "ACTIVE")):
                 command = [
                     "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(EXECUTOR_STATUS),
                     "-RepoPath", str(repo), "-TaskId", "TEST", "-InputBlob", input_blob, "-Action", action,

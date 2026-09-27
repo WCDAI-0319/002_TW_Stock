@@ -69,27 +69,73 @@ class DispatchRunningLockTests(unittest.TestCase):
         self._git(repo, "checkout", "main")
         return temporary, repo, base
 
-    def _preflight(self, repo: Path, base: str) -> tuple[int, dict]:
+    def _preflight(self, repo: Path, base: str, *, skip_pull: bool = True) -> tuple[int, dict]:
+        command = [
+            "powershell",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            str(PREFLIGHT),
+            "-RepoPath",
+            str(repo),
+        ]
+        if skip_pull:
+            command.append("-SkipPull")
+        command += ["-BeforeHead", base, "-TestMode"]
         result = subprocess.run(
-            [
-                "powershell",
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                str(PREFLIGHT),
-                "-RepoPath",
-                str(repo),
-                "-SkipPull",
-                "-BeforeHead",
-                base,
-                "-TestMode",
-            ],
+            command,
             cwd=repo,
             capture_output=True,
             text=True,
         )
-        return result.returncode, json.loads(result.stdout)
+        payload_line = next(line for line in reversed(result.stdout.splitlines()) if line.strip().startswith("{"))
+        return result.returncode, json.loads(payload_line)
+
+    def _advance_remote_main_and_ready_pair(self, repo: Path, *, authority_job: str, dispatch_job: str) -> str:
+        remote = self._git(repo, "remote", "get-url", "origin")
+        with tempfile.TemporaryDirectory() as update_root:
+            updater = Path(update_root) / "updater"
+            subprocess.run(
+                ["git", "clone", "--branch", "main", remote, str(updater)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self._git(updater, "config", "user.email", "test@example.invalid")
+            self._git(updater, "config", "user.name", "Remote Updater")
+            authorization = updater / "CENTRAL" / "MAINLINE_AUTHORIZATION.json"
+            authorization.write_text(
+                json.dumps({"mainline_job": authority_job, "uses_2026_outcomes": False}), encoding="utf-8"
+            )
+            new_base = self._commit(updater, "advance main authority")
+            self._git(updater, "push", "origin", "main")
+            self._git(updater, "fetch", "origin", "gpt-dispatch")
+            self._git(updater, "checkout", "-B", "gpt-dispatch", "main")
+            self._git(updater, "merge", "--no-ff", "origin/gpt-dispatch", "-m", "align dispatch with advanced main")
+            input_path = updater / "CENTRAL" / "CODEX_INPUT.md"
+            input_text = input_path.read_text(encoding="utf-8")
+            input_text = input_text.replace("mainline_job: JOB1", f"mainline_job: {dispatch_job}")
+            input_text = input_text.replace(
+                next(line for line in input_text.splitlines() if line.startswith("dispatch_base_commit:")),
+                f"dispatch_base_commit: {new_base}",
+            )
+            input_path.write_text(input_text, encoding="utf-8")
+            input_blob = self._git(updater, "hash-object", "CENTRAL/CODEX_INPUT.md")
+            state_path = updater / "CENTRAL" / "CODEX_JOB_STATE.md"
+            state_text = state_path.read_text(encoding="utf-8")
+            state_text = state_text.replace(
+                next(line for line in state_text.splitlines() if line.startswith("dispatch_base_commit:")),
+                f"dispatch_base_commit: {new_base}",
+            )
+            state_text = state_text.replace(
+                next(line for line in state_text.splitlines() if line.startswith("input_hash_or_blob:")),
+                f"input_hash_or_blob: {input_blob}",
+            )
+            state_path.write_text(state_text, encoding="utf-8")
+            self._commit(updater, "refresh ready pair for advanced main")
+            self._git(updater, "push", "origin", "gpt-dispatch")
+            return new_base
 
     def test_ready_without_feasibility_or_payload_limits_becomes_running(self):
         temporary, repo, base = self._repo()
@@ -100,6 +146,7 @@ class DispatchRunningLockTests(unittest.TestCase):
             self._git(repo, "fetch", "origin", "gpt-dispatch")
             state = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
             self.assertIn("status: RUNNING", state)
+            self.assertIn("executor_status: ACTIVE", state)
             self.assertIn("running_main_base: " + base, state)
 
     def test_running_state_rejects_second_preflight_without_rewriting_control_pair(self):
@@ -140,6 +187,39 @@ class DispatchRunningLockTests(unittest.TestCase):
             state = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
             self.assertIn("status: RUNNING", state)
             self.assertIn("execution_scope: ROADMAP_JOB", state)
+
+    def test_ff_only_alignment_reads_authorization_from_the_aligned_head(self):
+        temporary, repo, base = self._repo()
+        with temporary:
+            new_base = self._advance_remote_main_and_ready_pair(
+                repo, authority_job="JOB2", dispatch_job="JOB2"
+            )
+            code, payload = self._preflight(repo, base, skip_pull=False)
+            self.assertEqual(0, code, payload)
+            self.assertEqual(new_base, payload["main_head"])
+            self.assertEqual(base, payload["initial_main_head"])
+
+    def test_changed_authorization_after_ff_only_is_enforced(self):
+        temporary, repo, base = self._repo()
+        with temporary:
+            self._advance_remote_main_and_ready_pair(
+                repo, authority_job="JOB2", dispatch_job="JOB1"
+            )
+            code, payload = self._preflight(repo, base, skip_pull=False)
+            self.assertNotEqual(0, code)
+            self.assertIn("authorization mismatch", payload["reason"])
+
+    def test_true_main_divergence_fails_ff_only(self):
+        temporary, repo, base = self._repo()
+        with temporary:
+            self._advance_remote_main_and_ready_pair(
+                repo, authority_job="JOB1", dispatch_job="JOB1"
+            )
+            (repo / "local-only.txt").write_text("divergent local commit\n", encoding="utf-8")
+            self._commit(repo, "divergent local main")
+            code, payload = self._preflight(repo, base, skip_pull=False)
+            self.assertNotEqual(0, code)
+            self.assertIn("ff-only failed", payload["reason"])
 
     def test_write_scope_accepts_multiple_allowed_control_commits_after_declared_parent(self):
         temporary, repo, base = self._repo()

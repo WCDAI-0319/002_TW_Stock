@@ -18,13 +18,18 @@ function Resolve-PythonExecutable {
     $candidates = @()
     $command = Get-Command python -ErrorAction SilentlyContinue
     if ($command) { $candidates += $command.Source }
+    $bundledPython = Join-Path $env:USERPROFILE ".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+    if (Test-Path -LiteralPath $bundledPython -PathType Leaf) { $candidates += $bundledPython }
     $localPython = Join-Path $env:LOCALAPPDATA "Programs\Python"
     if (Test-Path -LiteralPath $localPython) {
         $candidates += @(Get-ChildItem -LiteralPath $localPython -Recurse -Filter python.exe -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
     }
     foreach ($candidate in @($candidates | Select-Object -Unique)) {
-        & $candidate --version *> $null
-        if ($LASTEXITCODE -eq 0) { return $candidate }
+        try {
+            $global:LASTEXITCODE = 1
+            & $candidate --version *> $null
+            if ($? -and $LASTEXITCODE -eq 0) { return $candidate }
+        } catch { continue }
     }
     throw "architecture-review state requires a working Python executable"
 }

@@ -1,6 +1,7 @@
 import copy
 import json
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -252,6 +253,8 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
         (repo / "CENTRAL" / "ARCHITECTURE_REVIEW_STATE.json").write_text(
             json.dumps(state), encoding="utf-8"
         )
+        (repo / "tools").mkdir()
+        shutil.copy2(ROOT / "tools" / "skill_router.py", repo / "tools" / "skill_router.py")
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text("status: COMPLETE\n", encoding="utf-8")
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text("status: COMPLETE\n", encoding="utf-8")
         self._git(repo, "add", "-A")
@@ -329,6 +332,14 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
             self._git(repo, "fetch", "origin", "gpt-dispatch")
             locked = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
             self.assertIn("architecture_review_triggers: unreviewed_baseline", locked)
+
+    def test_partial_routing_stack_fails_closed(self):
+        temporary, repo, base = self._fixture(ArchitectureReviewTriggerTests._state())
+        with temporary:
+            (repo / "CENTRAL" / "SKILL_ROUTING_POLICY.json").unlink()
+            code, payload = self._preflight(repo, base)
+            self.assertNotEqual(0, code)
+            self.assertIn("required routing file missing", payload["reason"])
 
     def test_roadmap_phase_identity_requires_a_stable_job_heading(self):
         with tempfile.TemporaryDirectory() as root:

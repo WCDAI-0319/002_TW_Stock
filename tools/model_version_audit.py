@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -22,6 +23,37 @@ REQUIRED_VERSION_KEYS = {
     "reference_dependencies", "validation", "architecture_version",
 }
 REQUIRED_VALIDATION_KEYS = {"transaction_id", "reference_completeness", "status"}
+
+
+def _dependency_corrections(repo: Path) -> tuple[dict[tuple[str, str], list[str]], list[str]]:
+    path = repo / "MODEL" / "REFERENCE_DEPENDENCY_CORRECTIONS.json"
+    if not path.exists():
+        return {}, []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        return {}, [f"INVALID_DEPENDENCY_CORRECTIONS:{exc.__class__.__name__}"]
+    corrections: dict[tuple[str, str], list[str]] = {}
+    issues: list[str] = []
+    for row in payload.get("corrections", []):
+        rel = row.get("snapshot_path", "")
+        snapshot = repo / rel
+        if not snapshot.is_file():
+            issues.append(f"CORRECTION_SNAPSHOT_MISSING:{rel}")
+            continue
+        actual_hash = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+        if actual_hash != row.get("snapshot_sha256"):
+            issues.append(f"CORRECTION_SNAPSHOT_HASH_MISMATCH:{rel}")
+            continue
+        if row.get("status") != "ACTIVE_CORRECTION":
+            issues.append(f"CORRECTION_STATUS_INVALID:{rel}")
+            continue
+        key = (row.get("module", ""), row.get("lane", ""))
+        if key in corrections:
+            issues.append(f"DUPLICATE_DEPENDENCY_CORRECTION:{key[0]}:{key[1]}")
+            continue
+        corrections[key] = list(row.get("effective_dependencies", []))
+    return corrections, issues
 
 
 def audit(repo: Path, mode: str) -> list[str]:
@@ -62,6 +94,8 @@ def audit(repo: Path, mode: str) -> list[str]:
     if state == "CUTOVER" and not rows:
         return ["EMPTY_LATEST_COMPOSITION"]
     issues: list[str] = []
+    corrections, correction_issues = _dependency_corrections(repo)
+    issues.extend(correction_issues)
     seen: set[str] = set()
     for module, rel in rows:
         module = module.strip()
@@ -99,10 +133,15 @@ def audit(repo: Path, mode: str) -> list[str]:
         else:
             if set(snapshot["reference_dependencies"]) != set(snapshot["lanes"]):
                 issues.append(f"REFERENCE_DEPENDENCY_LANES_MISMATCH:{module}")
+            effective_dependencies = {
+                lane: corrections.get((module, lane), values)
+                for lane, values in snapshot['reference_dependencies'].items()
+            }
             issues.extend(audit_dependencies(
                 repo / 'DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv',
                 module,
-                snapshot['reference_dependencies'],
+                effective_dependencies,
+                required_lanes,
             ))
         validation = snapshot["validation"]
         if not isinstance(validation, dict) or REQUIRED_VALIDATION_KEYS.difference(validation):

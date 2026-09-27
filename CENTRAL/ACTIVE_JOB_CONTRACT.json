@@ -1,78 +1,66 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "GOV-TWSTOCK-GOVERNANCE-JEV-DATA-HYGIENE-JOB3-CONTINUATION-20260927",
-  "task_id": "GOV-TWSTOCK-GOVERNANCE-JEV-DATA-HYGIENE-JOB3-CONTINUATION-20260927",
+  "contract_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+  "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
   "status": "ACTIVE",
   "mainline_job": "JOB3",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-27",
-  "phase": "GOVERNANCE_MAINTENANCE_AND_JOB3_CONTINUATION_PREPARATION",
-  "objective": "Complete the user-authorized bounded governance maintenance, validate it against exact-SHA governance CI, and prepare a matching READY task for the three-stage Job3 general-solution continuation. The prior G×I/M result remains a middle-layer allocation baseline, not the complete Job3 solution.",
+  "phase": "JOB3_GENERAL_SOLUTION_FRONT_MIDDLE_BACK_CONTINUATION",
+  "objective": "Find one year-agnostic Job3 general solution across FRONT decision-time loser avoidance, MIDDLE I x M concentration and capital routing, and BACK observable deterioration/lifecycle, using the corrected target-weight engine and reuse-first evidence before any minimal new test.",
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
-    "CENTRAL/CURRENT_STATUS.md",
-    "CENTRAL/MAINLINE_AUTHORIZATION.json",
-    "CENTRAL/WORKSPACE_POLICY.md",
-    "CENTRAL/SKILL_ROUTING_POLICY.json",
-    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "MODEL/ARCHITECTURE.md",
+    "DATA/derived/gov_twstock_20260927/job3_three_stage_reuse_matrix.csv",
+    "docs/superpowers/plans/2026-09-27-job3-loser-dilution-three-stage-continuation.md",
     "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
-    "HISTORY/backup/2026-09-27T11-32-39+08-00-gov-twstock-jev-job3-activation/README.md"
+    "DATA/derived/job3_general_solution_20260927/final_validation_manifest.json"
   ],
   "execution_scope": {
     "outer_transaction": "TASK",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "ordered_blocks": [
-      "GOVERNANCE_CONFLICT_RECONCILIATION",
-      "DEPENDENCY_AUDIT_FAIL_CLOSED_REPAIR",
-      "PREFLIGHT_AUTHORITY_ORDERING_REPAIR",
-      "JEV_ADVISORY_INTEGRATION",
-      "GPT6_TOKEN_MINIMIZATION_GOVERNANCE",
-      "WORKSPACE_AND_DATA_HYGIENE_AUDIT",
-      "JOB3_THREE_STAGE_REUSE_MATRIX_AND_PLAN",
-      "TARGETED_VALIDATION_AND_EXACT_SHA_CI",
-      "JOB3_CONTINUATION_READY_PUBLICATION"
+      "FRONT_ATTRIBUTION_AND_REUSE",
+      "MIDDLE_ATTRIBUTION_AND_REUSE",
+      "BACK_ATTRIBUTION_AND_REUSE",
+      "MINIMAL_NEW_TESTS_FOR_NAMED_GAPS_ONLY",
+      "MATCHED_FRONT_MIDDLE_BACK_CAUSAL_MATRIX",
+      "ROBUSTNESS_CHRONOLOGY_RISK_COST_PIT_VALIDATION",
+      "JOB3_GENERAL_SOLUTION_DECISION_PACKAGE"
     ],
-    "autonomy_rule": "Complete all authorized governance phases and validation continuously, then publish the matching READY pair for the authorized three-stage Job3 continuation and stop. Do not begin that research in this TASK.",
-    "terminal_gate": "GOVERNANCE_COMPLETE_AND_JOB3_THREE_STAGE_CONTINUATION_READY"
+    "autonomy_rule": "Continue across failed candidates and causal branches without a progress-only stop. Reuse existing compatible evidence first, repair in-scope defects, and proceed until a robust year-agnostic General Solution Candidate or a quantified exhaustive unresolved-path package is durable.",
+    "terminal_gate": "JOB3_GENERAL_SOLUTION_DECISION_GATE"
   },
-  "frozen_boundaries": [
-    "Job1 and Job2 frozen history and prior Job3 Rescue/Job4 terminal evidence are immutable.",
-    "Do not read or use 2026 strategy outcomes.",
-    "Do not start Job3.5 execution optimization, Job4, Job5, or Job6.",
-    "Do not Freeze or promote a production model.",
-    "Do not execute the next Job3 three-stage research during this governance TASK; only prepare and publish its READY pair.",
-    "Jev is advisory only and cannot own canonical authority, certify PIT/source integrity, delete unique evidence, override deterministic checks, or make live G/I/M truth.",
-    "The prior candidate CURRENT_G__IM_POWER_STRONG_120 is a MIDDLE_LAYER_BASELINE research reference, not the complete Job3 General Solution."
+  "fixed_baselines": [
+    "Corrected full-cohort target-weight semantics: NAV x G x X total exposure with normalized positive I x M cross-sectional targets.",
+    "CURRENT_G__IM_POWER_STRONG_120 is the MIDDLE_LAYER_BASELINE only.",
+    "One rule across 2017-2025; 2019/2024/2025 are diagnostics and 2022 is a mandatory downside control.",
+    "Existing hash-bound FRONT/MIDDLE/BACK artifacts and code are reused before regeneration."
   ],
-  "allowed_autonomous_decisions": [
-    "Repair the enumerated dependency-audit, preflight-authority-ordering, activation/state-semantics, and routing defects with regression coverage.",
-    "Use deterministic fallbacks and bounded escalation for ambiguous or high-risk Jev advisory outputs.",
-    "Inventory and reuse existing FRONT, MIDDLE, and BACK Job3 evidence before any new research; recompute only for missing hashes, incompatible engine semantics, timing mismatch, or genuinely new decision-time inputs.",
-    "Produce the conflict, completeness, quarantine, Jev-validation, and Job3 reuse matrices specified by the authorized task.",
-    "Inspect sibling quarantine directories read-only and make cleanup recommendations; delete no sibling evidence without existing explicit cleanup authority and verified restoration."
+  "frozen_boundaries": [
+    "Preserve Job1 and Job2 frozen history and all prior terminal evidence.",
+    "Do not use calendar-year identity, future return, future winner, MFE/MAE, post-exit continuation, or benchmark hindsight leader as a live input.",
+    "Do not read or use 2026 strategy outcomes.",
+    "Do not optimize Add/Reduce, action count, hysteresis, scheduling, or other Job3.5 execution policy.",
+    "Do not start Job4, Job5, or Job6 and do not Freeze or promote a production model."
   ],
   "acceptance_rules": [
-    "Exact authority, deterministic rules, tests, hashes, PIT validation, and CI outrank Jev advice.",
-    "Keep Job3 as the year-agnostic general-solution phase spanning FRONT loser avoidance, MIDDLE allocation, and BACK observable deterioration/exit.",
-    "Treat CURRENT_G__IM_POWER_STRONG_120 as a middle-layer baseline only.",
-    "Reuse existing research first and retain unknown evidence rather than infer or discard it.",
-    "The prepared next Job3 task uses one year-agnostic rule, keeps 2022 as a downside control, uses 2019/2024/2025 only as diagnostics, and excludes all 2026 outcomes."
+    "Run matched cells for FRONT only, MIDDLE only, BACK only, FRONT+MIDDLE, MIDDLE+BACK, FRONT+BACK, and FRONT+MIDDLE+BACK under identical portfolio semantics.",
+    "Quantify annual returns, benchmark excess, 2019/2024/2025 diagnostic closure, 2022 downside, MDD, utilization, concentration, turnover, leader exposure, loser capital-day reduction, marginal effects, and interaction residuals.",
+    "Validate chronology, exact lineage, PIT/source status, cap/no-leverage invariants, strongest-year exclusion, adjacent parameters, and risk/cost sensitivity.",
+    "Recompute only for a missing/unverifiable hash, corrected-engine incompatibility, timing/semantic mismatch, or a genuinely new decision-time field required by a named gap."
   ],
   "reserved_user_decisions": [
     "Crossing from Job3 into Job3.5.",
     "Formal production Freeze/adoption.",
-    "Starting Job4, Job5, or Job6 / opening 2026 outcomes.",
-    "Changing frozen Job1/Job2 history or the corrected target-weight semantics."
+    "Starting Job4, Job5, or Job6 or opening 2026 outcomes.",
+    "Changing frozen Job1/Job2 history or corrected target-weight semantics."
   ],
   "closure_criteria": [
-    "Produce RESULTS/GOV_TWSTOCK_GOVERNANCE_JEV_DATA_HYGIENE_20260927.md and the seven specified DATA/derived/gov_twstock_20260927/ matrices.",
-    "Repair and regression-test dependency audit, preflight ordering, and activation/state semantics.",
-    "Complete the reuse-first FRONT/MIDDLE/BACK matrix and the three-stage Job3 continuation plan.",
-    "Run scoped governance, ownership, reference, dependency, and required targeted checks.",
-    "Push main and verify governance CI PASS for the exact pushed main SHA.",
-    "Publish a matching READY input/state pair with dispatch_base_commit equal to that exact main SHA, mainline_job JOB3, execution_scope TASK, no 2026 outcomes, and no Job3.5/Job4/Freeze scope.",
-    "Stop immediately after READY publication; the next Job3 research requires a separate do job execution."
+    "Produce a durable Job3 General Solution Candidate or up to three genuine material trade-off Candidates with complete evidence; otherwise produce quantified exhaustive-path proof.",
+    "Publish the matched three-axis causal matrix, validation package, exact lineage, and concise current-state synchronization.",
+    "Stop at the Job3 decision gate without entering Job3.5."
   ],
-  "provenance": "Activated by explicit user authorization on 2026-09-27 from origin/gpt-dispatch task input GOV_TWSTOCK_GOVERNANCE_JEV_DATA_HYGIENE_JOB3_CONTINUATION_20260927.md. The supporting audit was preserved outside the repository at C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock_Governance_Audit_20260927.md with SHA256 4e7a65aab5e2be44d0f0aaff542c2c2664fc8d453f51a8d9c6678f8da5ccace4."
+  "provenance": "Prepared by the completed governance task under explicit user authorization on 2026-09-27; research execution requires the separately published matching READY pair and a later do job."
 }

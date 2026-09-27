@@ -29,5 +29,35 @@
     "review_mode": "review_only",
     "required_result_sections": ["Architecture findings", "Next-job plan"],
     "next_job_plan_policy": "separate_dispatch_with_user_authorization"
+  },
+  "jev_advisory": {
+    "role": "typed_advisory_triage_only",
+    "decision_classes": [
+      "context_relevance",
+      "runtime_model_recommendation",
+      "blocker_root_cause_triage",
+      "lawful_next_action_ranking",
+      "outer_blocked_actionability",
+      "candidate_maturity_duplicate_dominance_tradeoff",
+      "data_governance_and_completeness_risk",
+      "cleanup_disposition",
+      "source_artifact_relevance_and_stale_pointer"
+    ],
+    "confidence_threshold": 0.75,
+    "deterministic_fallback": "exact_authority_tests_ci_hashes_and_pit_source_validation",
+    "escalation": {
+      "mechanical_high_volume": "Luna_when_adequate",
+      "semantic_cross_module_architecture_hard_causal": "Sol",
+      "user_runtime_override": "authoritative"
+    },
+    "prohibited_decisions": [
+      "freeze_or_production_promotion",
+      "roadmap_or_user_gate_change",
+      "pit_or_source_certification",
+      "unique_evidence_deletion",
+      "deterministic_validation_override",
+      "live_g_i_m_investment_truth"
+    ],
+    "evidence_rule": "Record only material routing or triage effects with typed output, confidence, fallback, effective runtime configuration when relevant, and no secrets or unnecessary repository content."
   }
 }

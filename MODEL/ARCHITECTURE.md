@@ -71,11 +71,11 @@ Do not redesign G from zero merely because source certification is incomplete.
 
 Job 1 is a pure core alpha baseline and may not consume G as an active Select/Entry/Profit/Exit input or tune alpha rules by G state. Calendar years remain post-hoc robustness and attribution dimensions only; they may not select live parameters. F1 remains frozen/provisional only as a compatibility interface for future work and may not be retuned in Job 1.
 
-Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Job 4 exclusively owns approved G-conditioned cross-module interaction optimization, including any Select/Entry/Profit/Exit sensitivity to frozen G outputs. No alpha branch may redefine or tune G from alpha outcomes.
+Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Under the current Roadmap, Job 3 may research bounded, year-agnostic downstream G participation and G x I/M/lifecycle interactions as part of the general solution; Job 3.5 owns execution optimization; Job 4 owns final integration and adversarial robustness. No alpha branch may redefine or tune G from alpha outcomes.
 
-#### Job4 approved research interface
+#### Approved downstream G research interface
 
-The active Job4 Contract may create research-only downstream interfaces that
+An active Job 3 or Job 4 Contract may create research-only downstream interfaces that
 consume the most recent decision-time G state. Entry actions use the prior
 observable decision and execute no earlier than the next observable tradable
 open. Held-position lifecycle may respond to later observable G, but cannot
@@ -103,7 +103,7 @@ If recovered latest-generation authority conflicts with this fingerprint, preser
 
 #### Historical Daily Ledger Gate
 
-Before formal Job 2 Market Safety/G use or Job 4 G-conditioned interaction work, materialize a PIT-safe 2017-2025 daily ledger with date, G state/value, P1-P7 risk/state/coverage, StressBreadth, Pressure, pool velocity/acceleration summaries, Orange/Red route flags, Recovery Wave 2, global coverage/confidence, and PIT/source status. Alpha outcomes, trade PnL, MFE/MAE, future labels, branch results, and calendar-year identity are prohibited inputs. Missing source coverage must remain an explicit gap, never a favorable state or zero.
+Before formal Job 2 Market Safety/G use or downstream Job 3/Job 4 G-conditioned interaction work, materialize a PIT-safe 2017-2025 daily ledger with date, G state/value, P1-P7 risk/state/coverage, StressBreadth, Pressure, pool velocity/acceleration summaries, Orange/Red route flags, Recovery Wave 2, global coverage/confidence, and PIT/source status. Alpha outcomes, trade PnL, MFE/MAE, future labels, branch results, and calendar-year identity are prohibited inputs. Missing source coverage must remain an explicit gap, never a favorable state or zero.
 
 `MODEL/TW_G/TW_G_HISTORICAL_DAILY_FOUNDATION_CONTRACT.md` owns the exact approved state-transition, source, PIT, coverage, and replay contract for this gate. It preserves the current `0.70/0.30` PoolRisk aggregation and exact `0.65` Recovery Wave 2 cap; superseded median/max aggregation and variable Recovery Wave 2 ranges remain prohibited.
 

@@ -41,13 +41,20 @@ function Resolve-PythonExecutable {
     $candidates = @()
     $command = Get-Command python -ErrorAction SilentlyContinue
     if ($command) { $candidates += $command.Source }
+    $pyCommand = Get-Command py -ErrorAction SilentlyContinue
+    if ($pyCommand) { $candidates += $pyCommand.Source }
+    $bundledPython = Join-Path $env:USERPROFILE ".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+    if (Test-Path -LiteralPath $bundledPython -PathType Leaf) { $candidates += $bundledPython }
     $localPython = Join-Path $env:LOCALAPPDATA "Programs\Python"
     if (Test-Path -LiteralPath $localPython) {
         $candidates += @(Get-ChildItem -LiteralPath $localPython -Recurse -Filter python.exe -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
     }
     foreach ($candidate in @($candidates | Select-Object -Unique)) {
-        & $candidate --version *> $null
-        if ($LASTEXITCODE -eq 0) { return $candidate }
+        try {
+            $global:LASTEXITCODE = 1
+            & $candidate --version *> $null
+            if ($? -and $LASTEXITCODE -eq 0) { return $candidate }
+        } catch { continue }
     }
     throw "foundation integrity requires a working Python executable"
 }
@@ -76,7 +83,9 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
     $currentInput = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
     $currentState = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
     if ($currentInput -ne $InputBlob -or $currentState -ne $ExpectedStateBlob) { throw "dispatch changed while acquiring RUNNING lock" }
-    $work = Join-Path "C:\cw" ([guid]::NewGuid().ToString("N").Substring(0, 8))
+    $workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-preflight-worktrees"
+    New-Item -ItemType Directory -Force -Path $workRoot | Out-Null
+    $work = Join-Path $workRoot ([guid]::NewGuid().ToString("N").Substring(0, 8))
     git worktree add --detach $work "origin/$DispatchBranch" | Out-Null
     try {
         $statePath = Join-Path $work $StatePath
@@ -85,7 +94,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
         if ($SkillRouteClass) { $routerLines += "skill_route_class: $SkillRouteClass" }
         if ($ResolvedSkillChain) { $routerLines += "resolved_skill_chain: $ResolvedSkillChain" }
         if ($ArchitectureReviewTriggers) { $routerLines += "architecture_review_triggers: $ArchitectureReviewTriggers" }
-        $updated = @("status: RUNNING") + $lines + $routerLines + @("execution_scope: $ExecutionScope", "executor_status: INTERRUPTED", "executor_note: detached control-plane state; no response hook proves live execution", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
+        $updated = @("status: RUNNING") + $lines + $routerLines + @("execution_scope: $ExecutionScope", "executor_status: ACTIVE", "executor_note: RUNNING lock acquired; executor continues in the current control flow", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
         [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
         git -C $work add $StatePath
         git -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
@@ -114,7 +123,6 @@ $inbox = Get-Metadata $runtimeInbox
 $state = Get-Metadata $runtimeState
 $script:remoteTaskId = $state.task_id
 $script:remoteDispatchStatus = $state.status
-$authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 $script:dispatchBase = $state.dispatch_base_commit
 
 $dirty = @(git status --porcelain --untracked-files=all | Where-Object {
@@ -129,6 +137,11 @@ $blockingDirty = @($dirty | Where-Object {
 if ($blockingDirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $blockingDirty }
 if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
 $afterHead = (git rev-parse HEAD).Trim()
+try {
+    $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
+} catch {
+    Stop-Preflight "mainline authorization cannot be read from aligned main HEAD: $($_.Exception.Message)" $ChangedPaths
+}
 
 if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
@@ -161,7 +174,7 @@ if ((Test-Path -LiteralPath $dispatchCompliance -PathType Leaf) -and (Test-Path 
     if ($LASTEXITCODE -ne 0) { Stop-Preflight "dispatch repeats canonical authority content; use an exact authority pointer instead" $ChangedPaths }
 }
 
-$skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
+$skillRouter = Join-Path $RepoPath 'tools/skill_router.py'
 $skillRoutingPolicy = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $RepoPath 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
 $roadmapPath = Join-Path $RepoPath 'CENTRAL/ROADMAP.md'
@@ -174,7 +187,12 @@ if (Test-Path -LiteralPath $activeJobContract -PathType Leaf) {
         if ($contract.status -ne 'ACTIVE' -or $contract.mainline_job -ne $inbox.mainline_job) { Stop-Preflight 'active Job Contract does not match dispatch mainline_job' $ChangedPaths }
     } catch { Stop-Preflight "active Job Contract failed closed: $($_.Exception.Message)" $ChangedPaths }
 }
-if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
+if ((Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -or (Test-Path -LiteralPath $skillRouter -PathType Leaf) -or (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
+    foreach ($requiredRoutingPath in @($skillRouter, $skillRoutingPolicy, $architectureReviewState)) {
+        if (-not (Test-Path -LiteralPath $requiredRoutingPath -PathType Leaf)) {
+            Stop-Preflight "skill routing failed closed: required routing file missing: $requiredRoutingPath" $ChangedPaths
+        }
+    }
     if (-not (Test-Path -LiteralPath $roadmapPath -PathType Leaf)) { Stop-Preflight "skill routing failed closed: ROADMAP phase authority missing" $ChangedPaths }
     try {
         $python = Resolve-PythonExecutable
@@ -207,4 +225,4 @@ git fetch origin $DispatchBranch
 $runningHead = (git rev-parse "origin/$DispatchBranch").Trim()
 $hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "DISPATCH_PLUS_INGRESS" } else { "DISPATCH_ONLY" }
-[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress
+[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress

@@ -56,7 +56,7 @@ Use Job 0 inheritance:
 
 Job 1 owns only the pure core baseline: `Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`. It must not optimize, select, or tune alpha rules as a function of G. Calendar-year partitions are robustness/attribution only and may not select live parameters.
 
-F1 remains frozen and provisional solely as a future Job 2/Job 4 compatibility interface. It is not an active Job 1 alpha input and may not be retuned here. Monster50, Rapid20, and future alpha branches remain independently governed. Formal G/Market Safety, Crash, Recovery, allocation, sizing, exposure, and NAV begin in Job 2; G-conditioned alpha-rule interaction and Green/Yellow/Orange/Red sensitivity belong exclusively to Job 4.
+F1 remains frozen and provisional solely as a future downstream compatibility interface. It is not an active Job 1 alpha input and may not be retuned here. Monster50, Rapid20, and future alpha branches remain independently governed. Formal G/Market Safety, Crash, Recovery, allocation, sizing, exposure, and NAV begin in Job 2. The current Roadmap assigns bounded, year-agnostic downstream G participation and G x I/M/lifecycle research to Job 3, with final integration and adversarial robustness in Job 4; no downstream research may redefine or tune G from alpha outcomes.
 
 No portfolio compounding, allocation, GIM optimization, or NAV optimization in Job 1.
 
@@ -74,7 +74,7 @@ Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for cert
 
 `Market Safety / G -> causal stacking / cross-lane confirmation -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
 
-Job 2 owns causal stacking/confirmation, portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Frozen Job1 identities may support causal stacking only; no base selector or exit retune is permitted. Job 1 has no G-conditioned alpha-rule permission; G-conditioned interaction remains Job4 ownership.
+Job 2 owns causal stacking/confirmation, portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Frozen Job1 identities may support causal stacking only; no base selector or exit retune is permitted. Job 1 has no G-conditioned alpha-rule permission. Under the current rephase, Job 3 owns bounded downstream G participation and interaction research for the general solution, Job 3.5 owns execution optimization, and Job 4 owns final integration and robustness; none may redefine frozen G.
 
 Current entry state is `JOB2_G_GATE_BLOCKED`; only Block A may proceed after an explicit task authorization. Blocks B-G cannot start merely because a deterministic research ledger exists.
 

@@ -1,0 +1,11 @@
+module,latest_snapshot,definition_complete,reference_complete,bytes_present,rebuildable,replay_verified,pit_certified,reason
+Select,MODEL/modules/Select/V2/MODULE_VERSION.json,YES,YES,PARTIAL,YES,YES,NO,"V2 complete and dependency declaration valid; frozen research remains PIT_PROXY_RESEARCH_ONLY"
+Entry,MODEL/modules/Entry/V2/MODULE_VERSION.json,YES,YES,PARTIAL,YES,YES,NO,"V2 complete and dependency declaration valid; frozen research remains PIT_PROXY_RESEARCH_ONLY"
+Profit,MODEL/modules/Profit/V2/MODULE_VERSION.json,YES,YES,PARTIAL,YES,YES,NO,"V2 complete and dependency declaration valid; market/accounting source certification remains incomplete"
+Exit,MODEL/modules/Exit/V2/MODULE_VERSION.json,YES,YES,PARTIAL,YES,YES,NO,"V2 complete and dependency declaration valid; market/accounting source certification remains incomplete"
+G / Market Safety,MODEL/modules/G_Market_Safety/V2/MODULE_VERSION.json,YES,YES,PARTIAL,YES,YES,NO,"Current sensor dependency set is explicit; source integrity remains mixed and not globally PIT certified"
+Crash,MODEL/modules/Crash/V2/MODULE_VERSION.json,YES,YES,YES,YES,YES,NO,"Exact-snapshot correction declares CRASH_D5_RAW and CRASH_D7_STAGE; overall frozen package remains PIT proxy"
+Recovery,MODEL/modules/Recovery/V2/MODULE_VERSION.json,YES,YES,YES,YES,YES,NO,"Exact-snapshot correction declares RECOVERY_D7_STATE; overall frozen package remains PIT proxy"
+Allocation / M,MODEL/modules/Allocation_M/V2/MODULE_VERSION.json,YES,YES,YES,YES,YES,NO,"No external reference dependency required by manifest; research package is not a PIT-certified live release"
+Sizing,MODEL/modules/Sizing/V2/MODULE_VERSION.json,YES,YES,YES,YES,YES,NO,"No external reference dependency required by manifest; research package is not a PIT-certified live release"
+Portfolio / Execution,MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json,YES,YES,PARTIAL,YES,YES,NO,"Exact-snapshot correction declares trading-calendar and accounting dependencies; formal bytes/source certification remains incomplete"
