@@ -205,28 +205,34 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertIsNone(policy["confidence"].get("universal_threshold"))
         self.assertEqual("metadata_only", policy["confidence"]["semantics"])
 
-    def test_completed_roadmap_rephase_preserves_completed_job3(self):
+    def test_job4_transition_preserves_completed_job3_incumbent(self):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
-        self.assertEqual("COMPLETE", contract["status"])
-        self.assertEqual("GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927", contract["task_id"])
-        self.assertEqual("JOB3", contract["mainline_job"])
-        self.assertNotIn("active_task_id", authorization)
-        self.assertFalse(authorization["job4_authorized"])
+        self.assertIn(contract["status"], {"ACTIVE", "COMPLETE"})
+        self.assertEqual("JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927", contract["task_id"])
+        self.assertEqual("JOB4", contract["mainline_job"])
+        self.assertEqual("FRONT_MIDDLE_BACK", contract["incumbent"]["candidate_id"])
+        self.assertEqual("NOT_FROZEN", contract["incumbent"]["freeze_status"])
+        self.assertTrue(authorization["job4_authorized"])
         self.assertFalse(authorization["job4_5_authorized"])
-        self.assertEqual("COMPLETE", authorization["last_completed_task_status"])
+        if contract["status"] == "ACTIVE":
+            self.assertEqual(contract["task_id"], authorization["active_task_id"])
+        else:
+            self.assertNotIn("active_task_id", authorization)
+            self.assertEqual(contract["task_id"], authorization["last_completed_task_id"])
 
-    def test_terminal_governance_keeps_job4_job45_and_2026_closed(self):
+    def test_job4_keeps_job45_freeze_and_2026_closed(self):
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
         self.assertNotIn("job3_5_authorized", authorization)
-        self.assertFalse(authorization["job4_authorized"])
+        self.assertTrue(authorization["job4_authorized"])
         self.assertFalse(authorization["job4_5_authorized"])
+        self.assertFalse(authorization["freeze_authorized"])
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
-        self.assertIn("JOB3FBM", current.split("## Next Gate", 1)[1])
-        self.assertIn("No Job4 or Job4.5 READY was published", current)
+        self.assertIn("JOB4PGS", current.split("## Next Gate", 1)[1])
+        self.assertIn("JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5", current)
 
     def test_fingerprint_is_stable_under_object_key_order(self):
         first = fingerprint_input("TASK_START_CONTEXT", {"b": 2, "a": 1}, {"x": "7" * 64})
