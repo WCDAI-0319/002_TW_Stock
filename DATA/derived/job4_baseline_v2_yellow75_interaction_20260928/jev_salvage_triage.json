@@ -1,0 +1,630 @@
+{
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "stage": "AFTER_DETERMINISTIC_INVALID_FILTER_BEFORE_PROJECTION",
+  "status": "LIVE_TYPED_RESPONSE",
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "calls": [
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "SELECT075__GLOBAL",
+        "family": "ALTERNATIVE_SELECTOR_AND_CEILING",
+        "prior_rejection_reason": "Higher geometric return on FMB, weaker 2022 downside; already measured as an alternative.",
+        "long_horizon_geometric_return": 0.2722542979532882,
+        "arithmetic_mean_return": 0.288763052298678,
+        "geometric_ex_largest_increment_year": 0.2529231746349655,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.192430416875535,
+        "return2024": 0.2116817864208207,
+        "return2025": 0.1123790460013485,
+        "return2022": -0.0651298343798988,
+        "mdd2022": -0.1301857936213506,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7264829541073313,
+        "mean_turnover_notional": 37553154.80468451,
+        "mean_0050_excess": 0.0725293870483464,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "ALTERNATIVE_SELECTOR_AND_CEILING",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:11.871793+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+        "probabilities": {
+          "SALVAGE_SECONDARY": 0.1,
+          "NEED_MORE_EVIDENCE": 0.01,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.77,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.07,
+          "SALVAGE_HIGH_PRIORITY": 0.05
+        },
+        "ranked_choices": [
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "SALVAGE_SECONDARY",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "SALVAGE_HIGH_PRIORITY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence": 0.72,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 297.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "SELECT075__GLOBAL"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "ROBUST_SELECT070_NOCAP",
+        "family": "ALTERNATIVE_CEILING_REMOVAL",
+        "prior_rejection_reason": "Higher geometric return on the same Select070 carrier, worse downside; existing exact replay.",
+        "long_horizon_geometric_return": 0.2686071747124978,
+        "arithmetic_mean_return": 0.2848133745869473,
+        "geometric_ex_largest_increment_year": 0.2487830829408261,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1964528685822675,
+        "return2024": 0.198820699301822,
+        "return2025": 0.1039443782796858,
+        "return2022": -0.0564647470062407,
+        "mdd2022": -0.1209740240261917,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7264932436933769,
+        "mean_turnover_notional": 37456513.552758485,
+        "mean_0050_excess": 0.0685797093366157,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "ALTERNATIVE_CEILING_REMOVAL",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:12.181892+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+        "probabilities": {
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.78,
+          "NEED_MORE_EVIDENCE": 0.01,
+          "SALVAGE_HIGH_PRIORITY": 0.03,
+          "SALVAGE_SECONDARY": 0.06,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.12
+        },
+        "ranked_choices": [
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "SALVAGE_SECONDARY",
+          "SALVAGE_HIGH_PRIORITY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence": 0.72,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 297.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "ROBUST_SELECT070_NOCAP"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "COMPOSITE_SELECT_110",
+        "family": "ALTERNATIVE_SELECTOR",
+        "prior_rejection_reason": "Tested Select075 with conditional ceiling; positive geometric return but threshold-neighbor limit.",
+        "long_horizon_geometric_return": 0.2662400860688957,
+        "arithmetic_mean_return": 0.2798167148700569,
+        "geometric_ex_largest_increment_year": 0.2536113992894336,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1922868320123876,
+        "return2024": 0.2081535464388841,
+        "return2025": 0.1335721960600104,
+        "return2022": -0.0310622977923141,
+        "mdd2022": -0.1095996176929738,
+        "worst_annual_mdd": -0.2234761516628141,
+        "mean_utilization": 0.6883573375758536,
+        "mean_turnover_notional": 35737239.51613391,
+        "mean_0050_excess": 0.0635830496197253,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "ALTERNATIVE_SELECTOR",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:12.480906+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SALVAGE_HIGH_PRIORITY",
+        "probabilities": {
+          "SALVAGE_SECONDARY": 0.3,
+          "NEED_MORE_EVIDENCE": 0.15,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.14,
+          "SALVAGE_HIGH_PRIORITY": 0.34,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.07
+        },
+        "ranked_choices": [
+          "SALVAGE_HIGH_PRIORITY",
+          "SALVAGE_SECONDARY",
+          "NEED_MORE_EVIDENCE",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "KEEP_REJECTED_LOCAL_TRADEOFF"
+        ]
+      },
+      "confidence": 0.18,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 266.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "COMPOSITE_SELECT_110"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "ROBUST_SELECT110_CAP0125",
+        "family": "ALTERNATIVE_SELECTOR_AND_CEILING",
+        "prior_rejection_reason": "Tested Select075 ceiling neighbor with geometric benefit and local downside cost.",
+        "long_horizon_geometric_return": 0.2664431994991723,
+        "arithmetic_mean_return": 0.2807664437698903,
+        "geometric_ex_largest_increment_year": 0.2534164176200588,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1919871563826345,
+        "return2024": 0.2056845039158477,
+        "return2025": 0.1347017317178631,
+        "return2022": -0.0426314268530383,
+        "mdd2022": -0.1201305760697297,
+        "worst_annual_mdd": -0.2234761516628132,
+        "mean_utilization": 0.6969376100848002,
+        "mean_turnover_notional": 35773536.69261134,
+        "mean_0050_excess": 0.0645327785195586,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "ALTERNATIVE_SELECTOR_AND_CEILING",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:12.742646+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SALVAGE_HIGH_PRIORITY",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.08,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.18,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.06,
+          "SALVAGE_HIGH_PRIORITY": 0.38,
+          "SALVAGE_SECONDARY": 0.3
+        },
+        "ranked_choices": [
+          "SALVAGE_HIGH_PRIORITY",
+          "SALVAGE_SECONDARY",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "NEED_MORE_EVIDENCE",
+          "KEEP_REJECTED_LOCAL_TRADEOFF"
+        ]
+      },
+      "confidence": 0.23,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 265.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "ROBUST_SELECT110_CAP0125"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "ROBUST_FMB_MIDDLE130",
+        "family": "COMPATIBLE_MIDDLE_SCORE",
+        "prior_rejection_reason": "Positive prior mean and strongest-year-excluded effect; M1.3 is previously tested.",
+        "long_horizon_geometric_return": 0.2425795150204573,
+        "arithmetic_mean_return": 0.255507637683581,
+        "geometric_ex_largest_increment_year": 0.225793417717958,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1884402973863617,
+        "return2024": 0.1659736731346766,
+        "return2025": 0.0806054023014308,
+        "return2022": -0.0406514312742177,
+        "mdd2022": -0.1007107684809126,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7265482812522437,
+        "mean_turnover_notional": 35831511.382797614,
+        "mean_0050_excess": 0.0392739724332494,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "COMPATIBLE_MIDDLE_SCORE",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:13.000939+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SALVAGE_SECONDARY",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.06,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.3,
+          "SALVAGE_HIGH_PRIORITY": 0.04,
+          "SALVAGE_SECONDARY": 0.38,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.22
+        },
+        "ranked_choices": [
+          "SALVAGE_SECONDARY",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "NEED_MORE_EVIDENCE",
+          "SALVAGE_HIGH_PRIORITY"
+        ]
+      },
+      "confidence": 0.23,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 282.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "ROBUST_FMB_MIDDLE130"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "RET20_TILT150__GLOBAL",
+        "family": "COMPATIBLE_SCORE_TILT",
+        "prior_rejection_reason": "Positive prior mean and strongest-year-excluded effect; ret20 tilt is previously tested.",
+        "long_horizon_geometric_return": 0.2425637660063719,
+        "arithmetic_mean_return": 0.2555585584238151,
+        "geometric_ex_largest_increment_year": 0.2260988049948441,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1881221432030033,
+        "return2024": 0.167432175869892,
+        "return2025": 0.0826997100102258,
+        "return2022": -0.0429076533237262,
+        "mdd2022": -0.1032185648359947,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7265429141587094,
+        "mean_turnover_notional": 35762646.30700784,
+        "mean_0050_excess": 0.0393248931734835,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "COMPATIBLE_SCORE_TILT",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:13.279876+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SALVAGE_SECONDARY",
+        "probabilities": {
+          "SALVAGE_HIGH_PRIORITY": 0.06,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.32,
+          "SALVAGE_SECONDARY": 0.37,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.12,
+          "NEED_MORE_EVIDENCE": 0.13
+        },
+        "ranked_choices": [
+          "SALVAGE_SECONDARY",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "NEED_MORE_EVIDENCE",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "SALVAGE_HIGH_PRIORITY"
+        ]
+      },
+      "confidence": 0.21,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 265.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "RET20_TILT150__GLOBAL"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "RET20_TILT150__GREEN",
+        "family": "COMPATIBLE_SCORE_TILT",
+        "prior_rejection_reason": "Prior GREEN-only tilt has modest mean premium over GLOBAL and local tradeoffs.",
+        "long_horizon_geometric_return": 0.2431647460316583,
+        "arithmetic_mean_return": 0.2560927698788546,
+        "geometric_ex_largest_increment_year": 0.2267884589691507,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1877093127267559,
+        "return2024": 0.1687342176730295,
+        "return2025": 0.0843836093154395,
+        "return2022": -0.0413546898400946,
+        "mdd2022": -0.1012651292211158,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7265499312105445,
+        "mean_turnover_notional": 35727735.29932507,
+        "mean_0050_excess": 0.0398591046285229,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "COMPATIBLE_SCORE_TILT",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:13.558394+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SALVAGE_SECONDARY",
+        "probabilities": {
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.28,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.14,
+          "SALVAGE_SECONDARY": 0.4,
+          "NEED_MORE_EVIDENCE": 0.12,
+          "SALVAGE_HIGH_PRIORITY": 0.06
+        },
+        "ranked_choices": [
+          "SALVAGE_SECONDARY",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "NEED_MORE_EVIDENCE",
+          "SALVAGE_HIGH_PRIORITY"
+        ]
+      },
+      "confidence": 0.25,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 235.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "RET20_TILT150__GREEN"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "ENTRY_DELAY1__YELLOW",
+        "family": "COMPATIBLE_ENTRY_DELAY",
+        "prior_rejection_reason": "Prior small mean gain disappears after largest-gain exclusion; preserve executable definition.",
+        "long_horizon_geometric_return": 0.2403013163547512,
+        "arithmetic_mean_return": 0.2532230863100871,
+        "geometric_ex_largest_increment_year": 0.2212931965954024,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1895151006837554,
+        "return2024": 0.1545364305522727,
+        "return2025": 0.0798620180052664,
+        "return2022": -0.0422317377425743,
+        "mdd2022": -0.1013546309907739,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7257300312696434,
+        "mean_turnover_notional": 35471175.59084325,
+        "mean_0050_excess": 0.0369894210597554,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "COMPATIBLE_ENTRY_DELAY",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:13.785035+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SALVAGE_SECONDARY",
+        "probabilities": {
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.16,
+          "SALVAGE_SECONDARY": 0.4,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.36,
+          "SALVAGE_HIGH_PRIORITY": 0.03,
+          "NEED_MORE_EVIDENCE": 0.05
+        },
+        "ranked_choices": [
+          "SALVAGE_SECONDARY",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "NEED_MORE_EVIDENCE",
+          "SALVAGE_HIGH_PRIORITY"
+        ]
+      },
+      "confidence": 0.23,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 265.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "ENTRY_DELAY1__YELLOW"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "deterministic_facts": {
+        "candidate_id": "ROBUST_SELECT070_CAP0125",
+        "family": "ALTERNATIVE_CEILING",
+        "prior_rejection_reason": "Already measured ceiling neighbor has small lower geometric return than Baseline V2; retain downside tradeoff.",
+        "long_horizon_geometric_return": 0.2626884688163431,
+        "arithmetic_mean_return": 0.2770684116143701,
+        "geometric_ex_largest_increment_year": 0.2545380210672796,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.1950028935600469,
+        "return2024": 0.1948600806990963,
+        "return2025": 0.1230244201541894,
+        "return2022": -0.0398114898616051,
+        "mdd2022": -0.11504995766888,
+        "worst_annual_mdd": -0.2207424428319524,
+        "mean_utilization": 0.7006582120865765,
+        "mean_turnover_notional": 35823725.84916949,
+        "mean_0050_excess": 0.0608347463640385,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "ALTERNATIVE_CEILING",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:24:14.058719+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "KEEP_REJECTED_LOCAL_TRADEOFF",
+        "probabilities": {
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.36,
+          "SALVAGE_SECONDARY": 0.08,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.53,
+          "NEED_MORE_EVIDENCE": 0.02,
+          "SALVAGE_HIGH_PRIORITY": 0.01
+        },
+        "ranked_choices": [
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "SALVAGE_SECONDARY",
+          "NEED_MORE_EVIDENCE",
+          "SALVAGE_HIGH_PRIORITY"
+        ]
+      },
+      "confidence": 0.4,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 282.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "candidate_id": "ROBUST_SELECT070_CAP0125"
+    }
+  ],
+  "projection_order": [
+    "RET20_TILT150__GLOBAL",
+    "RET20_TILT150__GREEN",
+    "ROBUST_FMB_MIDDLE130"
+  ],
+  "deterministic_authority": "Only Stage-A-lawful candidates sent; Jev ranking orders all required projections and cannot revive invalid paths."
+}

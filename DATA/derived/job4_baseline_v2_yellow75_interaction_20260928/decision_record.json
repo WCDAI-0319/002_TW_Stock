@@ -1,0 +1,48 @@
+{
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "status": "COMPLETE_RESEARCH_DECISION_PACKAGE",
+  "terminal_gate": "JOB4_BASELINE_V2_YELLOW75_SALVAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
+  "primary_objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN",
+  "annual_vector_definition": "exp(mean(log(1+yearly_return_2018_to_2025)))-1; YEARLY_RESET diagnostic, not continuous funded NAV",
+  "canonical_research_baseline": "ROBUST_SELECT110_SEL070_WITH_CURRENT_G",
+  "canonical_baseline_maturity": "PRE_EXECUTION_RESEARCH_BASELINE/PIT_PROXY_RESEARCH_ONLY/NOT_FROZEN",
+  "prior_incumbent_evidence": "FRONT_MIDDLE_BACK",
+  "preferred_g_research_variant": "BASELINE_V2_YELLOW75",
+  "preferred_g_is_not_canonical_baseline": true,
+  "salvage_composite_is_user_gate_alternative_not_auto_adopted": true,
+  "measured_facts": {
+    "fmb_current_geo": 0.2395236532369521,
+    "fmb_yellow75_geo": 0.2473157653530878,
+    "baseline_v2_current_geo": 0.2628294853881737,
+    "baseline_v2_yellow75_geo": 0.2720147425404438,
+    "yellow75_increment_geo": 0.009185257152270088,
+    "yellow75_increment_geo_ex_strongest": 0.0035956756050863903,
+    "yellow75_2022_return_delta": -0.006376830266047802,
+    "yellow75_2022_mdd_delta": -0.0058784168812195114,
+    "best_measured_cube_cell": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+    "best_measured_cube_geo": 0.2787951489129656,
+    "best_measured_cube_geo_increment_vs_baseline_v2": 0.015965663524791895
+  },
+  "eligible_individuals": [
+    "RET20_TILT150__GREEN",
+    "ROBUST_SELECT110_CAP0125",
+    "COMPOSITE_SELECT_110",
+    "ROBUST_FMB_MIDDLE130",
+    "RET20_TILT150__GLOBAL"
+  ],
+  "governance": {
+    "job4_5_authorized": false,
+    "freeze_authorized": false,
+    "production_promotion_authorized": false,
+    "uses_2026_outcomes": false,
+    "quarantine_archive_deletion_authorized": false
+  },
+  "evidence": [
+    "yellow75_baseline_v2_interaction_annual.csv",
+    "yellow75_baseline_v2_interaction_summary.csv",
+    "salvage_candidate_long_horizon_comparison.csv",
+    "salvage_composite_ablation.csv",
+    "salvage_composite_cell_summary.csv",
+    "jev_survivor_ranking.json"
+  ]
+}

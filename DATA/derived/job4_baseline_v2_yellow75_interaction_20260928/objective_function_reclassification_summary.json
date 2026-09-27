@@ -1,0 +1,41 @@
+{
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "status": "STAGE_A_DETERMINISTIC_FILTER_COMPLETE",
+  "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN",
+  "count_basis": "Distinct durable rejected claim, prior rejection-ledger row, or measured non-adopted candidate; overlapping historical claims are counted as separate records and never described as unique strategies.",
+  "prior_rejected_paths": 14,
+  "old_engine_rejection_ledger_rows": 10,
+  "measured_non_adopted_candidates": 14,
+  "kept_invalid": 19,
+  "rejected_dominated": 9,
+  "reclassified_local_tradeoff": 10,
+  "salvaged_into_active_comparison": 7,
+  "adopted_into_baseline_v2": 0,
+  "still_unresolved": 0,
+  "projection_required": [
+    "ROBUST_FMB_MIDDLE130",
+    "RET20_TILT150__GLOBAL",
+    "RET20_TILT150__GREEN"
+  ],
+  "rejected_path_taxonomy": {
+    "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS": "REJECTED_INVALID",
+    "FMB_ELIMINATES_ALL_BENCHMARK_GAPS": "REJECTED_INVALID",
+    "FMB_IS_PRODUCTION_READY": "REJECTED_INVALID",
+    "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB": "REJECTED_INVALID",
+    "GREEN_RET20_POWER2": "REJECTED_INVALID",
+    "YELLOW_SELECT_RET20_075": "REJECTED_INVALID",
+    "GREEN_LIFECYCLE_PLUS5": "REJECTED_INVALID",
+    "YELLOW_ENTRY_DELAY1_ROBUST_WIN": "REJECTED_INVALID",
+    "NO_G_AS_ROBUST_SAFE_WINNER": "REJECTED_INVALID",
+    "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE": "REJECTED_INVALID",
+    "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED": "REJECTED_INVALID",
+    "FORMAL_0050_REFERENCE_UNAVAILABLE": "REJECTED_INVALID",
+    "SELECT080_AS_ROBUST_NEIGHBOR": "REJECTED_DOMINATED",
+    "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS": "REJECTED_INVALID"
+  },
+  "source_hashes": {
+    "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json": "1f62484702a49db1223ff55a05dfed47e74dce99605d1023ad427ee9076efa9d",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/yearly_reset_comparison.csv": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e",
+    "DATA/derived/job4_20260925/rejection_ledger.csv": "b849069f02e3393bbc5e4b89f8d1eff27c4b68579397918e1327644707cb77fa"
+  }
+}

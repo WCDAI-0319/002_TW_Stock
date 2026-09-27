@@ -18,6 +18,7 @@ REQUIRED = {'question_id','scope','canonical_conclusion','status','evidence_poin
             'evidence_hashes','established_by_tasks','supersedes','still_unknown',
             'rejected_repairs','tested_paths','path_dispositions','allowed_reopen_conditions','last_verified_main_sha'}
 CONDITIONS={'NEW_CONTRARY_EVIDENCE','ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION'}
+REJECTION_CLASSES={'REJECTED_INVALID','REJECTED_LOCAL_TRADEOFF','REJECTED_DOMINATED','ACTIVE_SALVAGE_CANDIDATE'}
 PROTECTED=('status','canonical_conclusion','rejected_repairs','scope','allowed_reopen_conditions',
            'tested_paths','path_dispositions','evidence_pointers','evidence_hashes','established_by_tasks')
 
@@ -100,6 +101,11 @@ def audit(registry, root, *, previous=None, manifest=None, contract=None):
             errors.append('INVALID_REOPEN_CONDITIONS:'+qid)
         if not set(q['rejected_repairs']).issubset(q['tested_paths']):
             errors.append('REJECTED_PATH_NOT_REGISTERED:'+qid)
+        taxonomy=q.get('rejection_taxonomy')
+        if taxonomy is not None:
+            if (not isinstance(taxonomy,dict) or set(taxonomy)!=set(q['rejected_repairs'])
+                or any(value not in REJECTION_CLASSES for value in taxonomy.values())):
+                errors.append('INVALID_REJECTION_TAXONOMY:'+qid)
         if set(q['path_dispositions'])!=set(q['tested_paths']) or any(v not in {'TESTED_SUPPORTED','TESTED_MIXED','REJECTED'} for v in q['path_dispositions'].values()):
             errors.append('INVALID_PATH_HISTORY:'+qid)
         if not re.fullmatch('[a-f0-9]{40}',q['last_verified_main_sha']):
@@ -109,6 +115,10 @@ def audit(registry, root, *, previous=None, manifest=None, contract=None):
         qid=old['question_id']; new=by_id.get(qid)
         if new is None:
             errors.append('DELETED_DURABLE_QUESTION:'+qid); continue
+        old_taxonomy=old.get('rejection_taxonomy',{})
+        new_taxonomy=new.get('rejection_taxonomy',{})
+        if any(new_taxonomy.get(path)!=classification for path,classification in old_taxonomy.items()):
+            errors.append('REJECTION_TAXONOMY_REGRESSION:'+qid)
         changed=any(new.get(k)!=old.get(k) for k in PROTECTED)
         if changed and not allowed_revision(new,old,root):
             errors.append('UNSUPPORTED_CONCLUSION_CHANGE:'+qid)

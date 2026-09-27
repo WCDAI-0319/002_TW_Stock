@@ -14,6 +14,7 @@
       "rejected_repairs": [
         "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS"
       ],
+      "rejection_taxonomy": {"WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS":"REJECTED_INVALID"},
       "still_unknown": [
         "Best decision-time capital routing and rejected-universe contribution."
       ],
@@ -52,6 +53,7 @@
         "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
         "FMB_IS_PRODUCTION_READY"
       ],
+      "rejection_taxonomy": {"FMB_ELIMINATES_ALL_BENCHMARK_GAPS":"REJECTED_INVALID", "FMB_IS_PRODUCTION_READY":"REJECTED_INVALID"},
       "still_unknown": [
         "Additional compatible gains and conditioning premium."
       ],
@@ -90,6 +92,7 @@
       "rejected_repairs": [
         "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB"
       ],
+      "rejection_taxonomy": {"ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB":"REJECTED_INVALID"},
       "still_unknown": [
         "Residual routing beyond the corrected-engine joint ablation now recorded in the corrective task's interaction matrix; old gains still cannot be added twice."
       ],
@@ -132,6 +135,7 @@
         "GREEN_LIFECYCLE_PLUS5",
         "YELLOW_ENTRY_DELAY1_ROBUST_WIN"
       ],
+      "rejection_taxonomy": {"GREEN_RET20_POWER2":"REJECTED_INVALID", "YELLOW_SELECT_RET20_075":"REJECTED_INVALID", "GREEN_LIFECYCLE_PLUS5":"REJECTED_INVALID", "YELLOW_ENTRY_DELAY1_ROBUST_WIN":"REJECTED_INVALID"},
       "still_unknown": [
         "Generalization beyond the explicitly measured corrected-carrier module and interaction controls; prior rejected paths remain rejected in their original scope."
       ],
@@ -170,6 +174,7 @@
       "rejected_repairs": [
         "NO_G_AS_ROBUST_SAFE_WINNER"
       ],
+      "rejection_taxonomy": {"NO_G_AS_ROBUST_SAFE_WINNER":"REJECTED_INVALID"},
       "still_unknown": [
         "New source/PIT-admissible evidence beyond the completed corrective CURRENT/early-risk/false-brake closure; locked research baseline is not production Freeze."
       ],
@@ -210,6 +215,7 @@
         "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
         "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED"
       ],
+      "rejection_taxonomy": {"SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE":"REJECTED_INVALID", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED":"REJECTED_INVALID"},
       "still_unknown": [
         "Earlier first-release history and missing source chains."
       ],
@@ -248,6 +254,7 @@
       "rejected_repairs": [
         "FORMAL_0050_REFERENCE_UNAVAILABLE"
       ],
+      "rejection_taxonomy": {"FORMAL_0050_REFERENCE_UNAVAILABLE":"REJECTED_INVALID"},
       "still_unknown": [
         "Formal source certification."
       ],
@@ -272,6 +279,38 @@
         "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
       ],
       "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "scope": ["JOB4", "JOB4_5"],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted corrected-carrier ROBUST_SELECT110_SEL070 with Current G as research Baseline V2; FMB remains prior incumbent evidence. Matched 2018-2025 YEARLY_RESET 2x2 gives Baseline V2 plus Yellow75 +0.9185 pp geometric annual equivalent versus Current G, with a 2022 return/MDD tradeoff and no material worst-annual-MDD shift. Yellow75 is the preferred G research variant, not silently merged into the canonical baseline. Reuse-first salvage found a bounded GREEN Ret20 tilt plus Middle1.3 plus Yellow75 composite at 27.8795% geometric versus 26.2829% for Baseline V2, with positive strongest-gain-year exclusion, but it remains a research alternative awaiting user decision. Broad G-conditioned full-strategy specialization remains unsupported; localized G-conditioned sizing/risk effects can add value. No production, Freeze or Job4.5 authority follows.",
+      "evidence_pointers": [
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/yellow75_baseline_v2_interaction_summary.csv",
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_candidate_long_horizon_comparison.csv",
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/objective_function_reclassification_summary.json"
+      ],
+      "evidence_hashes": {
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/yellow75_baseline_v2_interaction_summary.csv": "883c2515f7df6a87715692b6c6937313cc09f71ca026c188694aff747ca9e8e5",
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_candidate_long_horizon_comparison.csv": "37d2c29966eb8b8dcc9dca19e73cf15c7bcee4b368410f7448e86f0a1a63a2c6",
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv": "96127adc8c49d5b0a8ea854536aa0ffb2e747241f1399d6a8ea427fb96840006",
+        "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/objective_function_reclassification_summary.json": "a6d6b0f26615127db261275ac2977a3fcc2ded1b196abe7065dc0b229305944e"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": ["JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928"],
+      "supersedes": [],
+      "still_unknown": ["Formal PIT/source certification, realistic execution friction, independent out-of-sample durability, and separately authorized Job4.5 decision."],
+      "tested_paths": ["BASELINE_V2_CURRENT_G_USER_ADOPTION", "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT", "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE"],
+      "path_dispositions": {
+        "BASELINE_V2_CURRENT_G_USER_ADOPTION": "TESTED_SUPPORTED",
+        "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT": "TESTED_SUPPORTED",
+        "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE": "TESTED_MIXED"
+      },
+      "rejected_repairs": [],
+      "rejection_taxonomy": {},
+      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "last_verified_main_sha": "0ede9441e987addb12772b32cff188a01ba7f1b6"
     }
     ,{
       "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
@@ -297,6 +336,7 @@
       "tested_paths": ["SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU", "SELECT080_AS_ROBUST_NEIGHBOR", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"],
       "path_dispositions": {"SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU":"TESTED_MIXED", "SELECT080_AS_ROBUST_NEIGHBOR":"REJECTED", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS":"REJECTED"},
       "rejected_repairs": ["SELECT080_AS_ROBUST_NEIGHBOR", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"],
+      "rejection_taxonomy": {"SELECT080_AS_ROBUST_NEIGHBOR":"REJECTED_DOMINATED", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS":"REJECTED_INVALID"},
       "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
       "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
     }

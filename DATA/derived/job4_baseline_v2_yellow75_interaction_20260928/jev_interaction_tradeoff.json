@@ -1,0 +1,139 @@
+{
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "stage": "POST_2X2_TRADEOFF",
+  "status": "LIVE_TYPED_RESPONSE",
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "calls": [
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "44ab2520152fb860644f81de416fa9f3635e7fd92b711c8ccb92a668f937fa03",
+      "input_scope": {
+        "question": "Which of the two named Baseline V2 G variants best serves long-horizon geometric return with local tradeoffs allowed and structural guards retained?",
+        "choices": {
+          "BASELINE_V2_CURRENT_G": "Retain the selected strategy with the existing Current G variant.",
+          "BASELINE_V2_YELLOW75": "Prefer the selected strategy with user-accepted Yellow75 G if the geometric benefit and risk regime justify it."
+        }
+      },
+      "deterministic_facts": {
+        "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN; local annual/MDD tradeoffs allowed",
+        "fixed_years": "2018-2025 YEARLY_RESET",
+        "baseline_v2_current_geo": 0.2628294853881737,
+        "baseline_v2_yellow75_geo": 0.2720147425404438,
+        "baseline_v2_current_arith": 0.2766569374583262,
+        "baseline_v2_yellow75_arith": 0.2882479889674335,
+        "g_effect_on_fmb_geo": 0.007792112116135702,
+        "g_effect_on_baseline_v2_geo": 0.009185257152270088,
+        "g_effect_on_baseline_v2_mean": 0.011591051509107317,
+        "pair_mean_interaction": 0.0025319394622784347,
+        "current_2022_return": -0.0316734237517865,
+        "yellow75_2022_return": -0.0380502540178343,
+        "current_2022_mdd": -0.1073578792498023,
+        "yellow75_2022_mdd": -0.1132362961310218,
+        "current_worst_mdd": -0.2207424428319534,
+        "yellow75_worst_mdd": -0.2207444548081903,
+        "current_utilization": 0.6939258753780846,
+        "yellow75_utilization": 0.701590124262922,
+        "current_turnover": 35677409.376604885,
+        "yellow75_turnover": 36026890.09068295,
+        "current_geo_ex_strongest": 0.2205321624560324,
+        "yellow75_geo_ex_strongest": 0.2241278380611188,
+        "both_cap_invariants_pass": true
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:50:21.462415+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "BASELINE_V2_YELLOW75",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.0,
+          "BASELINE_V2_CURRENT_G": 0.01,
+          "BASELINE_V2_YELLOW75": 0.99
+        },
+        "ranked_choices": [
+          "BASELINE_V2_YELLOW75",
+          "BASELINE_V2_CURRENT_G",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence": 0.98,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 406.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "44ab2520152fb860644f81de416fa9f3635e7fd92b711c8ccb92a668f937fa03",
+      "input_scope": {
+        "question": "Does Yellow75 create a material qualitative downside-regime shift for Baseline V2, given the fixed annual and MDD facts?",
+        "choices": {
+          "SAME_QUALITATIVE_DOWNSIDE_REGIME": "Downside differences are bounded tradeoffs within the same historical risk regime.",
+          "MATERIAL_STRUCTURAL_DOWNSIDE_SHIFT": "Downside shape indicates a qualitatively different, materially worse historical risk regime."
+        }
+      },
+      "deterministic_facts": {
+        "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN; local annual/MDD tradeoffs allowed",
+        "fixed_years": "2018-2025 YEARLY_RESET",
+        "baseline_v2_current_geo": 0.2628294853881737,
+        "baseline_v2_yellow75_geo": 0.2720147425404438,
+        "baseline_v2_current_arith": 0.2766569374583262,
+        "baseline_v2_yellow75_arith": 0.2882479889674335,
+        "g_effect_on_fmb_geo": 0.007792112116135702,
+        "g_effect_on_baseline_v2_geo": 0.009185257152270088,
+        "g_effect_on_baseline_v2_mean": 0.011591051509107317,
+        "pair_mean_interaction": 0.0025319394622784347,
+        "current_2022_return": -0.0316734237517865,
+        "yellow75_2022_return": -0.0380502540178343,
+        "current_2022_mdd": -0.1073578792498023,
+        "yellow75_2022_mdd": -0.1132362961310218,
+        "current_worst_mdd": -0.2207424428319534,
+        "yellow75_worst_mdd": -0.2207444548081903,
+        "current_utilization": 0.6939258753780846,
+        "yellow75_utilization": 0.701590124262922,
+        "current_turnover": 35677409.376604885,
+        "yellow75_turnover": 36026890.09068295,
+        "current_geo_ex_strongest": 0.2205321624560324,
+        "yellow75_geo_ex_strongest": 0.2241278380611188,
+        "both_cap_invariants_pass": true
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:50:21.875887+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "SAME_QUALITATIVE_DOWNSIDE_REGIME",
+        "probabilities": {
+          "SAME_QUALITATIVE_DOWNSIDE_REGIME": 1.0,
+          "MATERIAL_STRUCTURAL_DOWNSIDE_SHIFT": 0.0,
+          "NEED_MORE_EVIDENCE": 0.0
+        },
+        "ranked_choices": [
+          "SAME_QUALITATIVE_DOWNSIDE_REGIME",
+          "MATERIAL_STRUCTURAL_DOWNSIDE_SHIFT",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence": 0.99,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 313.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    }
+  ],
+  "deterministic_authority": "Exact replay and hard guards override advisory choices."
+}

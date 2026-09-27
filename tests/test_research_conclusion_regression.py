@@ -29,6 +29,18 @@ class ResearchConclusionTests(unittest.TestCase):
             current['questions'][0]['status']='OPEN'
             self.assertIn('UNSUPPORTED_CONCLUSION_CHANGE:CAPTURE', audit(current, root, previous=previous))
 
+    def test_rejection_taxonomy_addition_is_durable_without_relabeling_prior_claim(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); previous=self.fixture(root); current=copy.deepcopy(previous)
+            current['questions'][0]['rejection_taxonomy']={'YELLOW_DELAY':'REJECTED_LOCAL_TRADEOFF'}
+            self.assertEqual([],audit(current,root,previous=previous))
+            bad=copy.deepcopy(current);del bad['questions'][0]['rejection_taxonomy']
+            self.assertIn('REJECTION_TAXONOMY_REGRESSION:CAPTURE',audit(bad,root,previous=current))
+            bad=copy.deepcopy(current);bad['questions'][0]['rejection_taxonomy']['YELLOW_DELAY']='REJECTED_INVALID'
+            self.assertIn('REJECTION_TAXONOMY_REGRESSION:CAPTURE',audit(bad,root,previous=current))
+            bad=copy.deepcopy(current);bad['questions'][0]['rejection_taxonomy']['YELLOW_DELAY']='UNKNOWN'
+            self.assertIn('INVALID_REJECTION_TAXONOMY:CAPTURE',audit(bad,root,previous=current))
+
     def test_terminal_must_inherit_applicable_fact_and_not_resurrect_rejected_path(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); registry=self.fixture(root)

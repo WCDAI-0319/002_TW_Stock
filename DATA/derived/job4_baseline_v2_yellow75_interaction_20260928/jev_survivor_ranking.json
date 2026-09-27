@@ -1,0 +1,251 @@
+{
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "stage": "AFTER_EXACT_PROJECTIONS_AND_FACTORIAL_ABLATION",
+  "status": "LIVE_TYPED_RESPONSE",
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "calls": [
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "model_requested": "jev-1.13.0",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "evidence_sha256": "096867a30aef6295257fe46260ffd363223b8687ca91e46e68f2e407b4077194",
+      "input_scope": {
+        "question": "Rank only the named executable research choices under long-horizon geometric return, checking strongest-year exclusion, structural downside and same-engine factorial evidence. A choice is advice for the user gate, not authority to replace the adopted baseline.",
+        "choices": {
+          "KEEP_BASELINE_V2": "Keep the user-adopted Baseline V2 as the research choice; retain tested alternatives as evidence.",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GREEN": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_SELECT110_CAP0125": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_COMPOSITE_SELECT_110": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_FMB_MIDDLE130": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GLOBAL": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130": "Prefer the exactly ablated two-factor composite for later user consideration.",
+          "NEED_MORE_EVIDENCE": "The measured differences do not support a sufficiently clear research ranking."
+        }
+      },
+      "deterministic_facts": {
+        "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN; local tradeoffs allowed",
+        "fixed_years": "2018-2025 YEARLY_RESET",
+        "baseline_v2_current": {
+          "cell": "C",
+          "candidate_id": "BASELINE_V2_CURRENT_G",
+          "annual_vector_basis": "2018-2025 invested-year YEARLY_RESET, eight equal-weight observations",
+          "arithmetic_mean_return": 0.2766569374583262,
+          "geometric_mean_return": 0.2628294853881737,
+          "geometric_definition": "exp(mean(log(1+annual_return_2018_to_2025)))-1",
+          "mean_0050_excess": 0.0604232722079945,
+          "return2022": -0.0316734237517865,
+          "mdd2022": -0.1073578792498023,
+          "worst_annual_mdd": -0.2207424428319534,
+          "mean_utilization": 0.6939258753780846,
+          "mean_idle_cash": 0.3060741246219153,
+          "mean_leader_capital_day_share": 0.3632765965432436,
+          "mean_effective_holdings": 163.05127777313402,
+          "mean_turnover_notional": 35677409.376604885,
+          "strongest_year": 2020,
+          "geometric_ex_strongest_year": 0.2205321624560324,
+          "all_cap_invariants_pass": true
+        },
+        "baseline_v2_yellow75": {
+          "cell": "D",
+          "candidate_id": "BASELINE_V2_YELLOW75_G",
+          "annual_vector_basis": "2018-2025 invested-year YEARLY_RESET, eight equal-weight observations",
+          "arithmetic_mean_return": 0.2882479889674335,
+          "geometric_mean_return": 0.2720147425404438,
+          "geometric_definition": "exp(mean(log(1+annual_return_2018_to_2025)))-1",
+          "mean_0050_excess": 0.0720143237171019,
+          "return2022": -0.0380502540178343,
+          "mdd2022": -0.1132362961310218,
+          "worst_annual_mdd": -0.2207444548081903,
+          "mean_utilization": 0.701590124262922,
+          "mean_idle_cash": 0.298409875737078,
+          "mean_leader_capital_day_share": 0.3630959620225928,
+          "mean_effective_holdings": 162.98962191133984,
+          "mean_turnover_notional": 36026890.09068295,
+          "strongest_year": 2020,
+          "geometric_ex_strongest_year": 0.2241278380611188,
+          "all_cap_invariants_pass": true
+        },
+        "lawful_individuals": [
+          {
+            "legacy_candidate_id": "RET20_TILT150__GREEN",
+            "geometric_return": 0.2668237841854995,
+            "geometric_increment": 0.0039942987973258,
+            "geometric_increment_ex_largest_gain_year": 0.0028399687074864,
+            "return2022": -0.0303331593996134,
+            "mdd2022": -0.1061223700290106,
+            "worst_annual_mdd": -0.2204737923208594,
+            "mean_utilization": 0.6935433242240805,
+            "mean_turnover_notional": 35642913.12810592
+          },
+          {
+            "legacy_candidate_id": "ROBUST_SELECT110_CAP0125",
+            "geometric_return": 0.2664431994991723,
+            "geometric_increment": 0.0036137141109986,
+            "geometric_increment_ex_largest_gain_year": 0.0009613018594694,
+            "return2022": -0.0426314268530383,
+            "mdd2022": -0.1201305760697297,
+            "worst_annual_mdd": -0.2234761516628132,
+            "mean_utilization": 0.6969376100848002,
+            "mean_turnover_notional": 35773536.69261134
+          },
+          {
+            "legacy_candidate_id": "COMPOSITE_SELECT_110",
+            "geometric_return": 0.2662400860688957,
+            "geometric_increment": 0.003410600680722,
+            "geometric_increment_ex_largest_gain_year": 0.0011562835288442,
+            "return2022": -0.0310622977923141,
+            "mdd2022": -0.1095996176929738,
+            "worst_annual_mdd": -0.2234761516628141,
+            "mean_utilization": 0.6883573375758536,
+            "mean_turnover_notional": 35737239.51613391
+          },
+          {
+            "legacy_candidate_id": "ROBUST_FMB_MIDDLE130",
+            "geometric_return": 0.2654477919726569,
+            "geometric_increment": 0.0026183065844832,
+            "geometric_increment_ex_largest_gain_year": 0.002407036715855,
+            "return2022": -0.0299424040289576,
+            "mdd2022": -0.1061992894234685,
+            "worst_annual_mdd": -0.221366127384577,
+            "mean_utilization": 0.6921988885894887,
+            "mean_turnover_notional": 35655383.10454984
+          },
+          {
+            "legacy_candidate_id": "RET20_TILT150__GLOBAL",
+            "geometric_return": 0.263210187642345,
+            "geometric_increment": 0.0003807022541713,
+            "geometric_increment_ex_largest_gain_year": 3.026429153979437e-05,
+            "return2022": -0.0308973307826488,
+            "mdd2022": -0.1072878717060967,
+            "worst_annual_mdd": -0.2210182880800647,
+            "mean_utilization": 0.6936688045391164,
+            "mean_turnover_notional": 35618732.31576326
+          }
+        ],
+        "matched_cube": [
+          {
+            "mask": "000",
+            "candidate_id": "ROBUST_SELECT110_SEL070",
+            "geometric_return": 0.2628294853881737,
+            "arithmetic_mean_return": 0.2766569374583262,
+            "return2022": -0.0316734237517865,
+            "mdd2022": -0.1073578792498023,
+            "worst_mdd": -0.2207424428319534,
+            "annual_sha256": "b6615a6f0a9af13e5727fe9e1379efd245d7049b51d49ebfb5ea8d49aac51265"
+          },
+          {
+            "mask": "001",
+            "candidate_id": "BASELINE_V2_YELLOW75_G",
+            "geometric_return": 0.2720147425404438,
+            "arithmetic_mean_return": 0.2882479889674335,
+            "return2022": -0.0380502540178343,
+            "mdd2022": -0.1132362961310218,
+            "worst_mdd": -0.2207444548081903,
+            "annual_sha256": "74934459816857ab8a0e63fa3da231160c8182e1d076c6dfd380c07ad6475753"
+          },
+          {
+            "mask": "010",
+            "candidate_id": "SALVAGE_MIDDLE130_CURRENT_G",
+            "geometric_return": 0.2654477919726569,
+            "arithmetic_mean_return": 0.2792711814748153,
+            "return2022": -0.0299424040289576,
+            "mdd2022": -0.1061992894234685,
+            "worst_mdd": -0.221366127384577,
+            "annual_sha256": "e6e92337711f65f5d961d092102c4254825f9ad98b82cb8c191e51aa5b0550a6"
+          },
+          {
+            "mask": "011",
+            "candidate_id": "SALVAGE_MIDDLE130_YELLOW75_G",
+            "geometric_return": 0.2747219573072322,
+            "arithmetic_mean_return": 0.291025943064861,
+            "return2022": -0.0368287453209944,
+            "mdd2022": -0.1125442907570598,
+            "worst_mdd": -0.2213679831710122,
+            "annual_sha256": "6479a5526e526d6101a4ecca5773722c1c12bb0a80c1fd7b0109a162e466536e"
+          },
+          {
+            "mask": "100",
+            "candidate_id": "SALVAGE_RET20_GREEN_CURRENT_G",
+            "geometric_return": 0.2668237841854995,
+            "arithmetic_mean_return": 0.2807209889904802,
+            "return2022": -0.0303331593996134,
+            "mdd2022": -0.1061223700290106,
+            "worst_mdd": -0.2204737923208594,
+            "annual_sha256": "c16a1fa73ca8d510edef15ebc1b840319cb0220894748d3689a0af6e039c2d25"
+          },
+          {
+            "mask": "101",
+            "candidate_id": "SALVAGE_RET20_GREEN_YELLOW75_G",
+            "geometric_return": 0.2760453656610571,
+            "arithmetic_mean_return": 0.2924548232943624,
+            "return2022": -0.0373948510823385,
+            "mdd2022": -0.1126321195230052,
+            "worst_mdd": -0.2203220133042693,
+            "annual_sha256": "a3f2393d4b1608099d2b5d4349a1c160b81e99cac9e3074300807e0c2ad5ca2a"
+          },
+          {
+            "mask": "110",
+            "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+            "geometric_return": 0.2694908229431644,
+            "arithmetic_mean_return": 0.2833764850240129,
+            "return2022": -0.0285698798645998,
+            "mdd2022": -0.1049346603143515,
+            "worst_mdd": -0.2210771469011149,
+            "annual_sha256": "5aae666ae01166979e4d98fe69c7c416450281adc25ae44479ca9d2e0ea03571"
+          },
+          {
+            "mask": "111",
+            "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "geometric_return": 0.2787951489129656,
+            "arithmetic_mean_return": 0.2952671335085755,
+            "return2022": -0.0361345932104213,
+            "mdd2022": -0.111904706414586,
+            "worst_mdd": -0.2209209818704409,
+            "annual_sha256": "74649ece4ec9c9bc7972b7baf3a774b77cbd75eb538d1ea02b73d6343334adb2"
+          }
+        ],
+        "user_authority": "Baseline V2 adoption is already fixed; Jev cannot change it or authorize Job4.5/Freeze."
+      },
+      "advisory_only": true,
+      "called_at_utc": "2026-09-27T23:50:22.789767+00:00",
+      "status": "LIVE_TYPED_RESPONSE",
+      "result": {
+        "choice": "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130",
+        "probabilities": {
+          "ADOPT_SALVAGED_CANDIDATE_COMPOSITE_SELECT_110": 0.0,
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GREEN": 0.13,
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_FMB_MIDDLE130": 0.01,
+          "KEEP_BASELINE_V2": 0.22,
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_SELECT110_CAP0125": 0.0,
+          "NEED_MORE_EVIDENCE": 0.08,
+          "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130": 0.55,
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GLOBAL": 0.0
+        },
+        "ranked_choices": [
+          "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130",
+          "KEEP_BASELINE_V2",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GREEN",
+          "NEED_MORE_EVIDENCE",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_FMB_MIDDLE130",
+          "ADOPT_SALVAGED_CANDIDATE_COMPOSITE_SELECT_110",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_SELECT110_CAP0125",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GLOBAL"
+        ]
+      },
+      "confidence": 0.49,
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 375.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    }
+  ],
+  "deterministic_authority": "Exact replay, user-adopted canonical baseline, and hard guards override Jev."
+}

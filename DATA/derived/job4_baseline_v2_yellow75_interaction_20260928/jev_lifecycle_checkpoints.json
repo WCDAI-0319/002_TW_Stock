@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "TASK_START_CONTEXT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d450aa8f3d775f60a0429f0943dbf51c33ffdba789def7aa7eb0377888fd0709"
+      },
+      "input_fingerprint": "d450aa8f3d775f60a0429f0943dbf51c33ffdba789def7aa7eb0377888fd0709",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "MULTI_PATH_NEXT_ACTION"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "380b0b964d8ff11d086995caee3d97b00668140f557d0d4ab99344a194a09375"
+      },
+      "input_fingerprint": "380b0b964d8ff11d086995caee3d97b00668140f557d0d4ab99344a194a09375",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "BLOCKED_PRECHECK"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7807620937762f40ea573270604422a065a729df6af215f61a7d919455b85a9d"
+      },
+      "input_fingerprint": "7807620937762f40ea573270604422a065a729df6af215f61a7d919455b85a9d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "Classify this lawful legacy candidate for bounded salvage. Local underperformance alone is not invalid; favor durable long-horizon geometric gain, inspect downside, concentration and matched controls.",
+        "choices": {
+          "SALVAGE_HIGH_PRIORITY": "Lawful and promising for early bounded Baseline V2 projection under geometric-return objective.",
+          "SALVAGE_SECONDARY": "Lawful but project after higher-priority candidates.",
+          "KEEP_REJECTED_LOCAL_TRADEOFF": "Executable but currently lacks enough objective benefit to project.",
+          "NEED_MORE_EVIDENCE": "Existing facts cannot rank this lawful candidate well.",
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": "Its effect is largely subsumed by another named active option."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "811b5da63f045010b1c026d4cc372d386a533e473d5fd52eee90ec1a74c1bede"
+      },
+      "input_fingerprint": "811b5da63f045010b1c026d4cc372d386a533e473d5fd52eee90ec1a74c1bede",
+      "result": {
+        "choice": "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+        "probabilities": {
+          "SALVAGE_SECONDARY": 0.1,
+          "NEED_MORE_EVIDENCE": 0.01,
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE": 0.77,
+          "KEEP_REJECTED_LOCAL_TRADEOFF": 0.07,
+          "SALVAGE_HIGH_PRIORITY": 0.05
+        },
+        "ranked_choices": [
+          "REDUNDANT_WITH_ACTIVE_CANDIDATE",
+          "SALVAGE_SECONDARY",
+          "KEEP_REJECTED_LOCAL_TRADEOFF",
+          "SALVAGE_HIGH_PRIORITY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.72,
+      "deterministic_facts": {
+        "candidate_id": "SELECT075__GLOBAL",
+        "family": "ALTERNATIVE_SELECTOR_AND_CEILING",
+        "prior_rejection_reason": "Higher geometric return on FMB, weaker 2022 downside; already measured as an alternative.",
+        "long_horizon_geometric_return": 0.2722542979532882,
+        "arithmetic_mean_return": 0.288763052298678,
+        "geometric_ex_largest_increment_year": 0.2529231746349655,
+        "baseline_v2_geo": 0.2628294853881737,
+        "return2019": 0.192430416875535,
+        "return2024": 0.2116817864208207,
+        "return2025": 0.1123790460013485,
+        "return2022": -0.0651298343798988,
+        "mdd2022": -0.1301857936213506,
+        "worst_annual_mdd": -0.2386362264424296,
+        "mean_utilization": 0.7264829541073313,
+        "mean_turnover_notional": 37553154.80468451,
+        "mean_0050_excess": 0.0725293870483464,
+        "matched_control": "Existing corrected-carrier YEARLY_RESET replay; new Baseline V2 interaction not yet projected if compatible add-on.",
+        "baseline_v2_compatibility": "ALTERNATIVE_SELECTOR_AND_CEILING",
+        "locked_g": "Current G; Yellow75 is separately measured in exact 2x2",
+        "source_sha256": "e6e6810b529500857e605bb146c60f749cbd37af645ea119da76e72d1028d35e"
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": true,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 297.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "source_recorded_at_utc": "2026-09-27T23:24:11.871793+00:00"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "MODEL_READINESS"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "fd50a6a396c20c45bdfe0f7e5b51d946f74658ba4f1e389f5e017db1c17af702"
+      },
+      "input_fingerprint": "fd50a6a396c20c45bdfe0f7e5b51d946f74658ba4f1e389f5e017db1c17af702",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "DATA_READINESS"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c044b81616480973e1c9fb19d0467c004fdfdf8bb867bde3d462c287d4f79364"
+      },
+      "input_fingerprint": "c044b81616480973e1c9fb19d0467c004fdfdf8bb867bde3d462c287d4f79364",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "Which of the two named Baseline V2 G variants best serves long-horizon geometric return with local tradeoffs allowed and structural guards retained?",
+        "choices": {
+          "BASELINE_V2_CURRENT_G": "Retain the selected strategy with the existing Current G variant.",
+          "BASELINE_V2_YELLOW75": "Prefer the selected strategy with user-accepted Yellow75 G if the geometric benefit and risk regime justify it."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "827fbcff08c7cc9a3d95ef475421d9f57b683a91bef21c3b1431f94778b33da9"
+      },
+      "input_fingerprint": "827fbcff08c7cc9a3d95ef475421d9f57b683a91bef21c3b1431f94778b33da9",
+      "result": {
+        "choice": "BASELINE_V2_YELLOW75",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.0,
+          "BASELINE_V2_CURRENT_G": 0.01,
+          "BASELINE_V2_YELLOW75": 0.99
+        },
+        "ranked_choices": [
+          "BASELINE_V2_YELLOW75",
+          "BASELINE_V2_CURRENT_G",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.98,
+      "deterministic_facts": {
+        "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN; local annual/MDD tradeoffs allowed",
+        "fixed_years": "2018-2025 YEARLY_RESET",
+        "baseline_v2_current_geo": 0.2628294853881737,
+        "baseline_v2_yellow75_geo": 0.2720147425404438,
+        "baseline_v2_current_arith": 0.2766569374583262,
+        "baseline_v2_yellow75_arith": 0.2882479889674335,
+        "g_effect_on_fmb_geo": 0.007792112116135702,
+        "g_effect_on_baseline_v2_geo": 0.009185257152270088,
+        "g_effect_on_baseline_v2_mean": 0.011591051509107317,
+        "pair_mean_interaction": 0.0025319394622784347,
+        "current_2022_return": -0.0316734237517865,
+        "yellow75_2022_return": -0.0380502540178343,
+        "current_2022_mdd": -0.1073578792498023,
+        "yellow75_2022_mdd": -0.1132362961310218,
+        "current_worst_mdd": -0.2207424428319534,
+        "yellow75_worst_mdd": -0.2207444548081903,
+        "current_utilization": 0.6939258753780846,
+        "yellow75_utilization": 0.701590124262922,
+        "current_turnover": 35677409.376604885,
+        "yellow75_turnover": 36026890.09068295,
+        "current_geo_ex_strongest": 0.2205321624560324,
+        "yellow75_geo_ex_strongest": 0.2241278380611188,
+        "both_cap_invariants_pass": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 406.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "source_recorded_at_utc": "2026-09-27T23:50:21.462415+00:00"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "CLEANUP_QUARANTINE_TRIAGE"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9e1f2849a653c0a9b52044c8ab5ac4645b41c7b8fc91cefdedb3e92a447451d3"
+      },
+      "input_fingerprint": "9e1f2849a653c0a9b52044c8ab5ac4645b41c7b8fc91cefdedb3e92a447451d3",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "Rank only the named executable research choices under long-horizon geometric return, checking strongest-year exclusion, structural downside and same-engine factorial evidence. A choice is advice for the user gate, not authority to replace the adopted baseline.",
+        "choices": {
+          "KEEP_BASELINE_V2": "Keep the user-adopted Baseline V2 as the research choice; retain tested alternatives as evidence.",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GREEN": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_SELECT110_CAP0125": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_COMPOSITE_SELECT_110": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_FMB_MIDDLE130": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GLOBAL": "Prefer this individually measured, lawful salvage candidate for later user consideration.",
+          "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130": "Prefer the exactly ablated two-factor composite for later user consideration.",
+          "NEED_MORE_EVIDENCE": "The measured differences do not support a sufficiently clear research ranking."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "02beac283a406f269abea5dd63ea541e84224d9cb8028af1a1d4151c9d0657ec"
+      },
+      "input_fingerprint": "02beac283a406f269abea5dd63ea541e84224d9cb8028af1a1d4151c9d0657ec",
+      "result": {
+        "choice": "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130",
+        "probabilities": {
+          "ADOPT_SALVAGED_CANDIDATE_COMPOSITE_SELECT_110": 0.0,
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GREEN": 0.13,
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_FMB_MIDDLE130": 0.01,
+          "KEEP_BASELINE_V2": 0.22,
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_SELECT110_CAP0125": 0.0,
+          "NEED_MORE_EVIDENCE": 0.08,
+          "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130": 0.55,
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GLOBAL": 0.0
+        },
+        "ranked_choices": [
+          "ADOPT_COMPOSITE_RET20_GREEN_MIDDLE130",
+          "KEEP_BASELINE_V2",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GREEN",
+          "NEED_MORE_EVIDENCE",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_FMB_MIDDLE130",
+          "ADOPT_SALVAGED_CANDIDATE_COMPOSITE_SELECT_110",
+          "ADOPT_SALVAGED_CANDIDATE_ROBUST_SELECT110_CAP0125",
+          "ADOPT_SALVAGED_CANDIDATE_RET20_TILT150__GLOBAL"
+        ]
+      },
+      "confidence_or_uncertainty": 0.49,
+      "deterministic_facts": {
+        "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN; local tradeoffs allowed",
+        "fixed_years": "2018-2025 YEARLY_RESET",
+        "baseline_v2_current": {
+          "cell": "C",
+          "candidate_id": "BASELINE_V2_CURRENT_G",
+          "annual_vector_basis": "2018-2025 invested-year YEARLY_RESET, eight equal-weight observations",
+          "arithmetic_mean_return": 0.2766569374583262,
+          "geometric_mean_return": 0.2628294853881737,
+          "geometric_definition": "exp(mean(log(1+annual_return_2018_to_2025)))-1",
+          "mean_0050_excess": 0.0604232722079945,
+          "return2022": -0.0316734237517865,
+          "mdd2022": -0.1073578792498023,
+          "worst_annual_mdd": -0.2207424428319534,
+          "mean_utilization": 0.6939258753780846,
+          "mean_idle_cash": 0.3060741246219153,
+          "mean_leader_capital_day_share": 0.3632765965432436,
+          "mean_effective_holdings": 163.05127777313402,
+          "mean_turnover_notional": 35677409.376604885,
+          "strongest_year": 2020,
+          "geometric_ex_strongest_year": 0.2205321624560324,
+          "all_cap_invariants_pass": true
+        },
+        "baseline_v2_yellow75": {
+          "cell": "D",
+          "candidate_id": "BASELINE_V2_YELLOW75_G",
+          "annual_vector_basis": "2018-2025 invested-year YEARLY_RESET, eight equal-weight observations",
+          "arithmetic_mean_return": 0.2882479889674335,
+          "geometric_mean_return": 0.2720147425404438,
+          "geometric_definition": "exp(mean(log(1+annual_return_2018_to_2025)))-1",
+          "mean_0050_excess": 0.0720143237171019,
+          "return2022": -0.0380502540178343,
+          "mdd2022": -0.1132362961310218,
+          "worst_annual_mdd": -0.2207444548081903,
+          "mean_utilization": 0.701590124262922,
+          "mean_idle_cash": 0.298409875737078,
+          "mean_leader_capital_day_share": 0.3630959620225928,
+          "mean_effective_holdings": 162.98962191133984,
+          "mean_turnover_notional": 36026890.09068295,
+          "strongest_year": 2020,
+          "geometric_ex_strongest_year": 0.2241278380611188,
+          "all_cap_invariants_pass": true
+        },
+        "lawful_individuals": [
+          {
+            "legacy_candidate_id": "RET20_TILT150__GREEN",
+            "geometric_return": 0.2668237841854995,
+            "geometric_increment": 0.0039942987973258,
+            "geometric_increment_ex_largest_gain_year": 0.0028399687074864,
+            "return2022": -0.0303331593996134,
+            "mdd2022": -0.1061223700290106,
+            "worst_annual_mdd": -0.2204737923208594,
+            "mean_utilization": 0.6935433242240805,
+            "mean_turnover_notional": 35642913.12810592
+          },
+          {
+            "legacy_candidate_id": "ROBUST_SELECT110_CAP0125",
+            "geometric_return": 0.2664431994991723,
+            "geometric_increment": 0.0036137141109986,
+            "geometric_increment_ex_largest_gain_year": 0.0009613018594694,
+            "return2022": -0.0426314268530383,
+            "mdd2022": -0.1201305760697297,
+            "worst_annual_mdd": -0.2234761516628132,
+            "mean_utilization": 0.6969376100848002,
+            "mean_turnover_notional": 35773536.69261134
+          },
+          {
+            "legacy_candidate_id": "COMPOSITE_SELECT_110",
+            "geometric_return": 0.2662400860688957,
+            "geometric_increment": 0.003410600680722,
+            "geometric_increment_ex_largest_gain_year": 0.0011562835288442,
+            "return2022": -0.0310622977923141,
+            "mdd2022": -0.1095996176929738,
+            "worst_annual_mdd": -0.2234761516628141,
+            "mean_utilization": 0.6883573375758536,
+            "mean_turnover_notional": 35737239.51613391
+          },
+          {
+            "legacy_candidate_id": "ROBUST_FMB_MIDDLE130",
+            "geometric_return": 0.2654477919726569,
+            "geometric_increment": 0.0026183065844832,
+            "geometric_increment_ex_largest_gain_year": 0.002407036715855,
+            "return2022": -0.0299424040289576,
+            "mdd2022": -0.1061992894234685,
+            "worst_annual_mdd": -0.221366127384577,
+            "mean_utilization": 0.6921988885894887,
+            "mean_turnover_notional": 35655383.10454984
+          },
+          {
+            "legacy_candidate_id": "RET20_TILT150__GLOBAL",
+            "geometric_return": 0.263210187642345,
+            "geometric_increment": 0.0003807022541713,
+            "geometric_increment_ex_largest_gain_year": 3.026429153979437e-05,
+            "return2022": -0.0308973307826488,
+            "mdd2022": -0.1072878717060967,
+            "worst_annual_mdd": -0.2210182880800647,
+            "mean_utilization": 0.6936688045391164,
+            "mean_turnover_notional": 35618732.31576326
+          }
+        ],
+        "matched_cube": [
+          {
+            "mask": "000",
+            "candidate_id": "ROBUST_SELECT110_SEL070",
+            "geometric_return": 0.2628294853881737,
+            "arithmetic_mean_return": 0.2766569374583262,
+            "return2022": -0.0316734237517865,
+            "mdd2022": -0.1073578792498023,
+            "worst_mdd": -0.2207424428319534,
+            "annual_sha256": "b6615a6f0a9af13e5727fe9e1379efd245d7049b51d49ebfb5ea8d49aac51265"
+          },
+          {
+            "mask": "001",
+            "candidate_id": "BASELINE_V2_YELLOW75_G",
+            "geometric_return": 0.2720147425404438,
+            "arithmetic_mean_return": 0.2882479889674335,
+            "return2022": -0.0380502540178343,
+            "mdd2022": -0.1132362961310218,
+            "worst_mdd": -0.2207444548081903,
+            "annual_sha256": "74934459816857ab8a0e63fa3da231160c8182e1d076c6dfd380c07ad6475753"
+          },
+          {
+            "mask": "010",
+            "candidate_id": "SALVAGE_MIDDLE130_CURRENT_G",
+            "geometric_return": 0.2654477919726569,
+            "arithmetic_mean_return": 0.2792711814748153,
+            "return2022": -0.0299424040289576,
+            "mdd2022": -0.1061992894234685,
+            "worst_mdd": -0.221366127384577,
+            "annual_sha256": "e6e92337711f65f5d961d092102c4254825f9ad98b82cb8c191e51aa5b0550a6"
+          },
+          {
+            "mask": "011",
+            "candidate_id": "SALVAGE_MIDDLE130_YELLOW75_G",
+            "geometric_return": 0.2747219573072322,
+            "arithmetic_mean_return": 0.291025943064861,
+            "return2022": -0.0368287453209944,
+            "mdd2022": -0.1125442907570598,
+            "worst_mdd": -0.2213679831710122,
+            "annual_sha256": "6479a5526e526d6101a4ecca5773722c1c12bb0a80c1fd7b0109a162e466536e"
+          },
+          {
+            "mask": "100",
+            "candidate_id": "SALVAGE_RET20_GREEN_CURRENT_G",
+            "geometric_return": 0.2668237841854995,
+            "arithmetic_mean_return": 0.2807209889904802,
+            "return2022": -0.0303331593996134,
+            "mdd2022": -0.1061223700290106,
+            "worst_mdd": -0.2204737923208594,
+            "annual_sha256": "c16a1fa73ca8d510edef15ebc1b840319cb0220894748d3689a0af6e039c2d25"
+          },
+          {
+            "mask": "101",
+            "candidate_id": "SALVAGE_RET20_GREEN_YELLOW75_G",
+            "geometric_return": 0.2760453656610571,
+            "arithmetic_mean_return": 0.2924548232943624,
+            "return2022": -0.0373948510823385,
+            "mdd2022": -0.1126321195230052,
+            "worst_mdd": -0.2203220133042693,
+            "annual_sha256": "a3f2393d4b1608099d2b5d4349a1c160b81e99cac9e3074300807e0c2ad5ca2a"
+          },
+          {
+            "mask": "110",
+            "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+            "geometric_return": 0.2694908229431644,
+            "arithmetic_mean_return": 0.2833764850240129,
+            "return2022": -0.0285698798645998,
+            "mdd2022": -0.1049346603143515,
+            "worst_mdd": -0.2210771469011149,
+            "annual_sha256": "5aae666ae01166979e4d98fe69c7c416450281adc25ae44479ca9d2e0ea03571"
+          },
+          {
+            "mask": "111",
+            "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "geometric_return": 0.2787951489129656,
+            "arithmetic_mean_return": 0.2952671335085755,
+            "return2022": -0.0361345932104213,
+            "mdd2022": -0.111904706414586,
+            "worst_mdd": -0.2209209818704409,
+            "annual_sha256": "74649ece4ec9c9bc7972b7baf3a774b77cbd75eb538d1ea02b73d6343334adb2"
+          }
+        ],
+        "user_authority": "Baseline V2 adoption is already fixed; Jev cannot change it or authorize Job4.5/Freeze."
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 375.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      },
+      "source_recorded_at_utc": "2026-09-27T23:50:22.789767+00:00"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "boundary": "NEXT_RUNTIME_RECOMMENDATION"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "05ae2df095ab419cb38dc10f8028509428f6109feba07fd28642252844988ab1"
+      },
+      "input_fingerprint": "05ae2df095ab419cb38dc10f8028509428f6109feba07fd28642252844988ab1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "Matched Baseline V2 2x2 and seven lawful salvage comparisons; Yellow75 +0.9185 pp geometric vs Current G. Historical adaptive candidate selection, not independent validation.",
+    "cross_year_regime_robustness": "2018-2025 YEARLY_RESET; Yellow75 2022 return/MDD worsen, strongest-year-excluded geometric increment stays positive.",
+    "strongest_year_dependence": "Current-G Baseline V2 inherited Select070 increment vs FMB remains +1.4142 pp with 2020 excluded. In this task Yellow75 adds +0.3596 pp geometric vs Baseline V2 after excluding strongest-return 2020; the full GREEN Ret20 plus Middle1.3 plus Yellow75 cube endpoint adds +1.0611 pp vs Baseline V2 after excluding its largest incremental year 2020.",
+    "interaction_coverage_and_unresolved_interactions": "Exact 2x2 and bounded same-engine salvage factorial cube; no exhaustive new-family search or Job4.5 execution claim.",
+    "parameter_neighborhood_stability": "Inherited corrected Select .65/.70/.75 plateau and .80 reversal remain a bounded local neighborhood, not new tuning. This task reuses the fixed .70 Baseline V2 and already tested Ret20/Middle1.3 definitions; no new threshold sweep.",
+    "concentration_utilization_and_structural_side_effects": "Inherited Current-G Baseline V2 has about 163 mean effective holdings versus FMB 331 and leader capital-day share 36.33% versus 26.47%. Current-task matched Yellow75 mean utilization is 70.1590% versus Baseline V2 Current G 69.3926%; composite concentration and actionability are research diagnostics, not certified execution.",
+    "downside_and_mdd_behavior": "Current task: Baseline V2 Yellow75 2022 return/MDD -3.8050%/-11.3236% versus Current G -3.1673%/-10.7358%; worst annual MDD about -22.0744% versus -22.0742%. Full salvage composite Yellow75 2022 return/MDD -3.6135%/-11.1905%, worst annual MDD -22.0921%. Inherited Baseline V2-vs-FMB tradeoff remains distinct.",
+    "turnover_cost_and_execution_sensitivity": "Current matched 2x2 turnover is recorded per year. Inherited exact selected-baseline 5/10/25-bps sensitivity is diagnostic only; no fresh calibrated-cost or action-budget replay for the new Yellow75/salvage composite. Execution viability unproven.",
+    "benchmark_dependence": "Fixed0050 total-return yearly-reset research reference. It is available and reproducible but not fully PIT-certified; primary diagnostic deficits remain large.",
+    "hindsight_and_leakage_risk": "One year-agnostic live rule; fixed hindsight leader labels and forward drawdown tags audit only. No2026 outcomes. Historical adaptive candidate selection and proxy-source risks remain.",
+    "candidate_uniqueness_vs_alternatives": "User-adopted Current-G Baseline V2 retained; Yellow75 preferred G research variant and salvage alternatives remain separately identified.",
+    "reproducibility_and_lineage_state": "Current task pins inherited C scored/G/source hashes, exact A/B no-op, full A/B/D replays, seven salvage comparisons, eight matched composite cells and 56 annual effects. External/ignored source restore and clean-clone reproduction are not claimed.",
+    "unresolved_material_paths": "Formal PIT/source certification, clean-clone external restore, realistic execution friction, independent out-of-sample confirmation and separate user Job4.5 decision."
+  },
+  "data_readiness": {
+    "definition_complete": "Active research transformations defined; conceptual/inactive G sensor slots remain explicitly incomplete.",
+    "reference_complete": "All inherited C/G pins and new annual/cube evidence have local exact hashes; transient ingress is not terminal authority.",
+    "bytes_present": "Used local carrier,2017-2025 archives, benchmark and G inputs verified; missing source families remain missing.",
+    "rebuildable": "Local pinned-input reconstruction verified. External/ignored historical inputs prevent claiming self-contained clean-clone reconstruction.",
+    "replay_verified": "Matched A/B/D full replay, inherited C frame/source hashes, all eight annual vectors, cap checks and factorial identities verified.",
+    "pit_certified": false,
+    "restore_tested": "Scoped source/frame reconstruction and no-op tested; no full external-archive restore test.",
+    "source_provenance_integrity": "69 G slots classified:36 materialized,23 acquisition-pending,10 semantic fail-closed. Official source presence is not PIT proof.",
+    "decision_time_availability": "Signal/trigger-close to next observable open; BACK conditioned on actual entry-close through suspensions. SLOOS strict-next-session clock preserved; earlier same-session panel rejected.",
+    "legacy_engine_or_semantic_incompatibility": "Old-engine ledger classified separately; only existing corrected-carrier outputs reused or exact Baseline V2 projections run. Cross-engine gains not added.",
+    "missing_source_bytes_or_coverage": "Earlier SLOOS initial releases, older HY-OAS archive, full PIT breadth/mcap, CAPE/AAII vintages, FINRA release timing and inactive structural semantics remain unavailable or inadmissible.",
+    "gap_impact_classification": {
+      "market_and_benchmark_proxy_PIT": "BLOCKING_PROMOTION",
+      "full_PIT_breadth_and_older_HY": "MATERIAL_TO_INTERPRETATION",
+      "SLOOS_pre2017_warmup_history": "MATERIAL_TO_INTERPRETATION",
+      "CAPE_AAII_vintages_and_FINRA_release_clock": "MATERIAL_TO_INTERPRETATION",
+      "inactive_or_semantically_broken_G_slots": "MATERIAL_TO_INTERPRETATION",
+      "unavailable_clean_clone_external_restore": "BLOCKING_PROMOTION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_GATE_ONLY; no Job4.5 READY or automatic execution",
+    "gpt_coordinator_model_class": "GPT-6 Sol for a compact user-gate decision review; advisory only",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "If Job4.5 is separately authorized, GPT-6 Astra/High for the semantic execution task; smaller models only for bounded mechanical checks.",
+    "rationale": "The bounded Job4 interaction/salvage is complete, but promotion/PIT and Job4.5 are reserved user decisions.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "RESULTS/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md",
+      "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/terminal_manifest.json"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "unrelated RESULTS and HISTORY",
+      "2026 strategy outcomes",
+      "raw archives unless a cited reproducibility gate needs them"
+    ],
+    "expected_workload": "Compact decision-package review first; historical execution replay only after separate authority. No broad recovery or repeated root-cause discovery.",
+    "escalation_condition": "New task scope, source/PIT semantics, altered locked G, unsupported conclusion reversal, or a reserved user decision.",
+    "jev_start_and_decision_classes": "Live typed interaction, salvage triage and final survivor ranking recorded; next task should invoke Jev only at material lawful choices, never as authority.",
+    "supporting_evidence_hashes": "terminal_manifest semantic_review and exact_lineage_source_manifest.csv",
+    "configuration_source": "USER_AUTHORIZED_INGRESS_RUNTIME_PREFERENCE; advisory only, user runtime override wins",
+    "advisory_only": true
+  },
+  "live_call_evidence": {
+    "jev_interaction_tradeoff.json": "bc4274546384616bb851262a01b6afe92359535e625699f8b1da584d9851a373",
+    "jev_salvage_triage.json": "5d216a75cb75915be722e66f627fb69f38e626f543d1e43d403f42d5c23707f3",
+    "jev_survivor_ranking.json": "b511d800b0afd1d1f697616dbde447101eb62729e46de3d664aff67b6201ed00"
+  },
+  "authority": "Typed Jev advice informs lawful ranking; deterministic evidence and user gate control all adoption."
+}

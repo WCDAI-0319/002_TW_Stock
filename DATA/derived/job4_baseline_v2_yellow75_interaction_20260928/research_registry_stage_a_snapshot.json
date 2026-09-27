@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "owner": "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+  "questions": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "tested_paths": ["WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS", "FULL_COHORT_LEADER_CAPTURE", "IM_POWER_120"],
+      "path_dispositions": {"WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS":"REJECTED", "FULL_COHORT_LEADER_CAPTURE":"TESTED_SUPPORTED", "IM_POWER_120":"TESTED_SUPPORTED"},
+      "canonical_conclusion": "Within the corrected full-cohort carrier, wholesale leader absence is not the primary unresolved mechanism. Signaled leader funded coverage is substantial (532/532, 486/486, 430/430 codes); capital dilution/routing and lifecycle remain material. This does not prove full rejected-universe coverage.",
+      "evidence_pointers": [
+        "DATA/derived/job3_general_solution_20260927/current_reference/leader_code_exposure_summary.csv",
+        "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md"
+      ],
+      "rejected_repairs": [
+        "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS"
+      ],
+      "rejection_taxonomy": {"WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS":"REJECTED_INVALID"},
+      "still_unknown": [
+        "Best decision-time capital routing and rejected-universe contribution."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "DATA/derived/job3_general_solution_20260927/current_reference/leader_code_exposure_summary.csv": "3576a0f2dd69fa22a0a062d70879d2803849d9b0df0f8b3621693c36736ec5c9",
+        "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md": "462ad18b2d76cc8cda76a8ea9dc955c5a980ee8c9514cf7c932a2c2578574caa"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "tested_paths": ["FMB_ELIMINATES_ALL_BENCHMARK_GAPS", "FMB_IS_PRODUCTION_READY", "MATCHED_FMB_SEVEN_CELL"],
+      "path_dispositions": {"FMB_ELIMINATES_ALL_BENCHMARK_GAPS":"REJECTED", "FMB_IS_PRODUCTION_READY":"REJECTED", "MATCHED_FMB_SEVEN_CELL":"TESTED_SUPPORTED"},
+      "canonical_conclusion": "Matched FMB raises invested-year mean return 21.91% to 25.22%, reduces effective holdings 503 to 331 and diagnostic loser capital-days by 3.79%; effects are mostly additive. Benchmark gaps remain; 2022 worsens and 10/25-bps mean excess is negative.",
+      "evidence_pointers": [
+        "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+        "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv"
+      ],
+      "rejected_repairs": [
+        "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
+        "FMB_IS_PRODUCTION_READY"
+      ],
+      "rejection_taxonomy": {"FMB_ELIMINATES_ALL_BENCHMARK_GAPS":"REJECTED_INVALID", "FMB_IS_PRODUCTION_READY":"REJECTED_INVALID"},
+      "still_unknown": [
+        "Additional compatible gains and conditioning premium."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md": "65f35d6bdad15e9b0cdd86fe3e4179146be16e9c6f177a468cfbb5a28395b61d",
+        "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv": "f6fc9c9a61b70f6dda655455e4b1b51f93e6dfeef9b98f4727563c144fcb4af5"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "tested_paths": ["ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB", "RET20_X_ALLOCATION034_X_REVENUE", "FIXED_WINNER_EXTENSION_10"],
+      "path_dispositions": {"ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB":"REJECTED", "RET20_X_ALLOCATION034_X_REVENUE":"TESTED_SUPPORTED", "FIXED_WINNER_EXTENSION_10":"TESTED_SUPPORTED"},
+      "canonical_conclusion": "Prior ret20 x Allocation-034 x revenue-strength plus fixed winner extension improves older-engine mean return by 7.8777 pp (7/8 invested years). Corrected carrier already contains ret20/034/revenue and Dynamic Trend20; old gains cannot be added again or transferred without matched reconciliation.",
+      "evidence_pointers": [
+        "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md",
+        "CODE/research/run_job4_im_addreduce_lifecycle.py",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replay_wrapper_before_injection.py"
+      ],
+      "rejected_repairs": [
+        "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB"
+      ],
+      "rejection_taxonomy": {"ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB":"REJECTED_INVALID"},
+      "still_unknown": [
+        "Residual routing beyond the corrected-engine joint ablation now recorded in the corrective task's interaction matrix; old gains still cannot be added twice."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md": "f2c920ac730a4810301cce687cad0fbb2d7b7ac4353fb448a37361e7d561d129",
+        "CODE/research/run_job4_im_addreduce_lifecycle.py": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replay_wrapper_before_injection.py": "3d23b6f84117bbe0df463d2fbde9a40cefadee9f27796858a2047dee6b5efecb"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "tested_paths": ["GREEN_RET20_POWER2", "YELLOW_SELECT_RET20_075", "GREEN_LIFECYCLE_PLUS5", "YELLOW_ENTRY_DELAY1_ROBUST_WIN"],
+      "path_dispositions": {"GREEN_RET20_POWER2":"REJECTED", "YELLOW_SELECT_RET20_075":"REJECTED", "GREEN_LIFECYCLE_PLUS5":"REJECTED", "YELLOW_ENTRY_DELAY1_ROBUST_WIN":"REJECTED"},
+      "canonical_conclusion": "Prior conditioned Allocation, Select and lifecycle gains are inferior to matched GLOBAL versions; Yellow Entry delay has positive mean premium but fails year and neighboring-state robustness. These are scope-specific tested falsifications. Profit-specific matched study was open in that original experiment, not an assertion about later corrective work.",
+      "evidence_pointers": [
+        "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md",
+        "DATA/derived/job4_20260925/allocation_causal_decomposition.csv",
+        "DATA/derived/job4_20260925/round1_entry_causal.csv"
+      ],
+      "rejected_repairs": [
+        "GREEN_RET20_POWER2",
+        "YELLOW_SELECT_RET20_075",
+        "GREEN_LIFECYCLE_PLUS5",
+        "YELLOW_ENTRY_DELAY1_ROBUST_WIN"
+      ],
+      "rejection_taxonomy": {"GREEN_RET20_POWER2":"REJECTED_INVALID", "YELLOW_SELECT_RET20_075":"REJECTED_INVALID", "GREEN_LIFECYCLE_PLUS5":"REJECTED_INVALID", "YELLOW_ENTRY_DELAY1_ROBUST_WIN":"REJECTED_INVALID"},
+      "still_unknown": [
+        "Generalization beyond the explicitly measured corrected-carrier module and interaction controls; prior rejected paths remain rejected in their original scope."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md": "dd2c141c2e7184f5b8836643d763285501a891f06a06b0155531f90436fb34df",
+        "DATA/derived/job4_20260925/allocation_causal_decomposition.csv": "ee4d48f523079a24c9c25082d95db5af86113a1639d10f73687663cec671a7bf",
+        "DATA/derived/job4_20260925/round1_entry_causal.csv": "e627891b19e730a3df61eaa442d4f84dc254dccdaab08a98f25d3e64248650ce"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "tested_paths": ["NO_G_AS_ROBUST_SAFE_WINNER", "RELAX_005", "RELAX_010"],
+      "path_dispositions": {"NO_G_AS_ROBUST_SAFE_WINNER":"REJECTED", "RELAX_005":"TESTED_MIXED", "RELAX_010":"TESTED_MIXED"},
+      "canonical_conclusion": "Relaxation/no-G diagnostic transforms improve mean return but worsen downside. Matched FMB no-G has about -12.83% in 2022 and -32.50% worst annual MDD. Transforms are not source-rescued G challengers; Current G is not presumed final or complete.",
+      "evidence_pointers": [
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv",
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md"
+      ],
+      "rejected_repairs": [
+        "NO_G_AS_ROBUST_SAFE_WINNER"
+      ],
+      "rejection_taxonomy": {"NO_G_AS_ROBUST_SAFE_WINNER":"REJECTED_INVALID"},
+      "still_unknown": [
+        "New source/PIT-admissible evidence beyond the completed corrective CURRENT/early-risk/false-brake closure; locked research baseline is not production Freeze."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv": "db5db9642253b2c0b1da026200e40f642dbb226a81b0ff0250721c5820ad56be",
+        "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md": "673a56a3b48c578c1b6c9eb62a1224534aa8e19854d09d08413c68d62904b9c2"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "tested_paths": ["SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED", "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION"],
+      "path_dispositions": {"SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE":"REJECTED", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED":"REJECTED", "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION":"TESTED_SUPPORTED"},
+      "canonical_conclusion": "Official source presence differs from valid risk coverage. Incumbent SLOOS already uses the initial-release archives; 36 raw releases yield 21 valid risks after warmup from 2020-11-10. Later same-or-later panel is not an earlier-coverage rescue and cannot replace strictly-next-session timing. Breadth, older HY, CAPE/AAII vintages and FINRA timing remain gaps.",
+      "evidence_pointers": [
+        "CODE/tw_g/sources.py",
+        "CODE/tw_g/run_historical_foundation.py",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv",
+        "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv"
+      ],
+      "rejected_repairs": [
+        "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
+        "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED"
+      ],
+      "rejection_taxonomy": {"SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE":"REJECTED_INVALID", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED":"REJECTED_INVALID"},
+      "still_unknown": [
+        "Earlier first-release history and missing source chains."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "CODE/tw_g/sources.py": "0e9aa802c60b414d3cbc0c3f346208b65daae563598673a05b6b7b42e405bb36",
+        "CODE/tw_g/run_historical_foundation.py": "808ca93abaf8462e71b4976b2e0cabe67adf2e20dd46177c23b91ea9e66408d2",
+        "DATA/derived/job4_preexecution_integration_20260927/p2_4_sloos_initial_release_rescue_2017_2025.csv": "c494556629b4a80b6d9bf34a17cf9d23d074d0e8ccdb42ad704603f268515f03",
+        "MODEL/TW_G/TW_G3_SENSOR_INTEGRITY_MANIFEST.csv": "78b0badacde67020c02ff2467f1c47a03e4a94475facc6349282a5449805e8ad"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "tested_paths": ["FORMAL_0050_REFERENCE_UNAVAILABLE", "FORMAL_0050_YEARLY_RESET_REFERENCE"],
+      "path_dispositions": {"FORMAL_0050_REFERENCE_UNAVAILABLE":"REJECTED", "FORMAL_0050_YEARLY_RESET_REFERENCE":"TESTED_SUPPORTED"},
+      "canonical_conclusion": "A reproducible 2017-2025 yearly-reset 0050 total-return research comparison exists; the blanket unavailable claim was superseded. Source/proxy limitations remain; availability is not PIT certification.",
+      "evidence_pointers": [
+        "RESULTS/JOB3_CORRECTIVE_FINAL_DECISION_PACKAGE_20260923.md",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_yearly_reset_2017_2025.csv"
+      ],
+      "rejected_repairs": [
+        "FORMAL_0050_REFERENCE_UNAVAILABLE"
+      ],
+      "rejection_taxonomy": {"FORMAL_0050_REFERENCE_UNAVAILABLE":"REJECTED_INVALID"},
+      "still_unknown": [
+        "Formal source certification."
+      ],
+      "scope": [
+        "JOB3",
+        "JOB4",
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "evidence_hashes": {
+        "RESULTS/JOB3_CORRECTIVE_FINAL_DECISION_PACKAGE_20260923.md": "d0b44c927a36949787ea8a6d5c20ff23e30ab4ea7f4f9b94f898b1e0995a37f4",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_yearly_reset_2017_2025.csv": "4715df20be5302fb965b9a6258c5b2a5c69b4fb689e82c8d16f9a83b58bf8a1d"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": [
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
+      "establishment_provenance": "Originally established in RESULTS/JOB3_CORRECTIVE_FINAL_DECISION_PACKAGE_20260923.md; verified and registered by this corrective. The original report does not declare a full task identifier; none is invented.",
+      "supersedes": [],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    }
+    ,{
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "scope": ["JOB4", "JOB4_5"],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the corrected carrier with fixed Current G and FMB, GLOBAL ret20 Select .70 plus a 1% tradable-target ceiling only in YELLOW/ORANGE raises 2018-2025 mean return by 2.4468 pp. The .65/.70/.75 neighborhood is positive, but .80 reverses negative. 2022 return improves while MDD worsens; large 2019/2024/2025 benchmark deficits remain. This is a bounded historical research tradeoff, not CLEAR_ROBUST_WIN or production readiness.",
+      "evidence_pointers": [
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL065/yearly_metrics.csv",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL070/yearly_metrics.csv",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/COMPOSITE_SELECT_110/yearly_metrics.csv",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL080/yearly_metrics.csv"
+      ],
+      "evidence_hashes": {
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL065/yearly_metrics.csv": "c5ce3dda9dfabfb9cc328e9d199d22493b70ba091d6fed377a5e39597a175f19",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL070/yearly_metrics.csv": "7cba8b46305ba8303254cfd6ab7b54db1af8060b672e01c9a0b3c0f0be095289",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/COMPOSITE_SELECT_110/yearly_metrics.csv": "ffa1e21ac63302d3cbd4024ec06aca5078451d962a4a7046dac9297dcb05ea92",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL080/yearly_metrics.csv": "0ea35399ab4d740be6bc6b153bcc4c7469bc525e8ee3ba2d0fd484a06ee35812"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": ["JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"],
+      "supersedes": [],
+      "still_unknown": ["Out-of-sample durability, actual deployable friction, and remaining benchmark gap; 2026 stays sealed."],
+      "tested_paths": ["SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU", "SELECT080_AS_ROBUST_NEIGHBOR", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"],
+      "path_dispositions": {"SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU":"TESTED_MIXED", "SELECT080_AS_ROBUST_NEIGHBOR":"REJECTED", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS":"REJECTED"},
+      "rejected_repairs": ["SELECT080_AS_ROBUST_NEIGHBOR", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"],
+      "rejection_taxonomy": {"SELECT080_AS_ROBUST_NEIGHBOR":"REJECTED_DOMINATED", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS":"REJECTED_INVALID"},
+      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
+    }
+  ]
+}

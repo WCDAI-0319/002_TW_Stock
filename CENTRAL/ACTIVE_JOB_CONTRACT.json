@@ -1,27 +1,38 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
-  "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+  "contract_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+  "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
   "status": "COMPLETE",
   "mainline_job": "JOB4",
   "uses_2026_outcomes": false,
-  "approved_by_user_on": "2026-09-27",
-  "completed_on": "2026-09-27",
-  "phase": "JOB4_CORRECTIVE_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5",
-  "objective": "Execute the authorized corrective: durable knowledge non-regression, live Jev, G closure before downstream tuning, prior-evidence reconciliation, matched G-conditioned module studies, composite capital-routing factorial and robustness.",
+  "approved_by_user_on": "2026-09-28",
+  "completed_on": "2026-09-28",
+  "phase": "JOB4_BASELINE_V2_YELLOW75_SALVAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
+  "objective": "Adopt the corrected Select070 conditional-sizing strategy as Job4 research Baseline V2; measure the Current/Yellow75 by FMB/BaselineV2 interaction and reuse-first lawful legacy salvage under a long-horizon geometric-return objective with proactive Jev advice.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN",
-    "role": "MANDATORY_CHAMPION"
+    "role": "PRIOR_INCUMBENT_CHAMPION_EVIDENCE"
+  },
+  "research_baseline": {
+    "candidate_id": "ROBUST_SELECT110_SEL070",
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V2",
+    "g_variant": "CURRENT_REBUILT",
+    "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "source_decision": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+    "adoption_authority": "DATA/Download/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md on origin/gpt-dispatch; transport consumed at terminal ACK"
   },
   "finalist": {
+    "candidate_id": "ROBUST_SELECT110_SEL070",
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V2",
     "decision_record": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
-    "preserved_incumbent": "FRONT_MIDDLE_BACK",
-    "additional_research_tradeoff": "ROBUST_SELECT110_SEL070",
-    "replacement_decision": "NO_AUTOMATIC_INCUMBENT_REPLACEMENT",
+    "prior_incumbent_evidence": "FRONT_MIDDLE_BACK",
+    "replacement_decision": "USER_AUTHORIZED_RESEARCH_BASELINE_V2_ADOPTION",
     "maturity": "PRE_EXECUTION_RESEARCH_FINALIST",
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN"
@@ -34,22 +45,23 @@
     "CENTRAL/SKILL_ROUTING_POLICY.json",
     "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
     "DATA/derived/job4_preexecution_integration_20260927/terminal_manifest.json",
-    "DATA/derived/job4_preexecution_integration_20260927/exact_lineage_source_manifest.csv"
+    "DATA/derived/job4_preexecution_integration_20260927/exact_lineage_source_manifest.csv",
+    "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "required_blocks": [
-      "KNOWLEDGE_NON_REGRESSION",
-      "JEV_LIVE_VALIDATION",
-      "G_BASELINE_CLOSURE",
-      "PRIOR_EVIDENCE_BATON",
-      "G_CONDITIONED_MODULES",
-      "COMPOSITE_FACTORIAL",
-      "LEADER_CAPITAL_ROUTING",
-      "ROBUSTNESS_AND_TERMINAL"
+      "BASELINE_V2_RESEARCH_ADOPTION",
+      "CURRENT_YELLOW75_X_FMB_BASELINE_V2_2X2",
+      "GEOMETRIC_OBJECTIVE_AND_REJECTION_TAXONOMY",
+      "JEV_INTERACTION_AND_PREPROJECTION_TRIAGE",
+      "REUSE_FIRST_SALVAGE_PROJECTIONS",
+      "BOUNDED_COMPOSITE_ABLATION",
+      "JEV_SURVIVOR_RANKING_AND_TERMINAL"
     ],
-    "terminal_gate": "JOB4_CORRECTIVE_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5"
+    "terminal_gate": "JOB4_BASELINE_V2_YELLOW75_SALVAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
   },
   "frozen_boundaries": [
     "Preserve Job1/Job2 frozen evidence and completed Job3/Job4 evidence.",
@@ -61,24 +73,24 @@
     "Do not delete or move quarantine/archive evidence without separate authority."
   ],
   "decision_summary": [
-    "Completed G-first baseline closure, all seven matched G-conditioned module families plus routing, four three-factor cubes and the selected two-factor cube, and bounded robustness: 60 complete series / 540 annual rows.",
-    "Retain FMB with current G; Select070 plus YELLOW/ORANGE 1% tradable-target ceiling is a research tradeoff, not an automatic replacement or CLEAR_ROBUST_WIN. Mean return gain 2.4468 pp, but 2022 MDD worsens and benchmark deficits persist.",
-    "JEV_CAPABILITY_BLOCKED: environment credentials unavailable; real adapter and lifecycle/readiness integration verified with honest deterministic fallback, not live-service certification.",
-    "Two independent exact-hash semantic reviews PASS. Historical source/PIT, adaptive-selection, realistic-friction and external-restore limitations remain explicit. No Job4.5 READY or execution, Freeze or production authorization."
+    "The user adopted ROBUST_SELECT110_SEL070 as canonical Job4 research Baseline V2 with Current G; FMB remains prior incumbent evidence.",
+    "The exact corrected-carrier 2x2 shows Yellow75 raises Baseline V2 geometric return from 26.2829% to 27.2015% on the fixed 2018-2025 YEARLY_RESET vector, with a measured 2022 return/MDD deterioration; Yellow75 is the preferred G research variant, not silently merged into the canonical Current-G baseline.",
+    "The bounded reuse-first salvage sweep reclassified old local tradeoffs without reviving invalid claims. An eight-cell matched cube found GREEN Ret20 tilt plus Middle1.3 plus Yellow75 at 27.8795% geometric, a research alternative awaiting user decision rather than automatic baseline adoption.",
+    "Jev was invoked live for interaction tradeoff, lawful salvage triage and final survivor ranking. Its typed advice is non-authoritative. Model/data readiness remain research-only with formal PIT, execution and out-of-sample limits."
   ],
   "reserved_user_decisions": [
     "Whether to accept the Job4 pre-execution finalist and authorize Job4.5.",
     "Formal production Freeze/adoption.",
     "Opening Job5, Job6, or 2026 outcomes."
   ],
-  "terminal_evidence": "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md",
-  "provenance": "Same READY rebound after exact bootstrap CI 36323721011 at c1a258205ba3d2cdf2f68422992fb98a59ccbd72; RUNNING c0ddadd09a11d3eabe363287b273933fc4ec077a; input blob 9f78b7371b145392a16d462c376e7f69b0a4a14b.",
+  "terminal_evidence": "RESULTS/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md",
+  "provenance": "USER_AUTHORIZED_REOPEN READY at main 0ede9441e987addb12772b32cff188a01ba7f1b6; RUNNING 2567e656662629efd8dc976d9c1f0df08cbe2725; input blob f4e660b0bead16eba1cd7d19c656e76e8cabf079.",
   "prior_terminal": {
-    "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
-    "status": "SUPERSEDED_BY_USER_AUTHORIZED_CORRECTIVE_REOPEN",
-    "evidence": "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md"
+    "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+    "status": "COMPLETE_RESEARCH_EVIDENCE_PRESERVED",
+    "evidence": "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md"
   },
   "research_knowledge_required": true,
-  "terminal_status_sync_token": "JOB4CJEV",
-  "terminal_manifest": "DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json"
+  "terminal_status_sync_token": "JOB4BSL2",
+  "terminal_manifest": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/terminal_manifest.json"
 }
