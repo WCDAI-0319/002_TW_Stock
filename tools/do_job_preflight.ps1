@@ -143,6 +143,20 @@ try {
     Stop-Preflight "mainline authorization cannot be read from aligned main HEAD: $($_.Exception.Message)" $ChangedPaths
 }
 
+function Get-AuthorizationMetadata([string]$Path) {
+    $result = @{}
+    $metadataStarted = $false
+    foreach ($line in Get-Content -LiteralPath $Path -Encoding UTF8) {
+        if ($line -match '^\s*([A-Za-z0-9_]+)\s*:\s*(.*?)\s*$') {
+            $metadataStarted = $true
+            $result[$matches[1]] = $matches[2].Trim()
+            continue
+        }
+        if ($metadataStarted -and $line -match '^\s*#') { break }
+    }
+    $result
+}
+
 function Convert-ToBooleanOrStop([string]$Value, [string]$FieldName, [string[]]$Paths = @()) {
     try { return [bool]::Parse($Value) } catch { Stop-Preflight "$FieldName must be true or false" $Paths }
 }
@@ -203,7 +217,7 @@ $ingressMetadata = @{}
 if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
     $runtimeIngress = Join-Path $runtimeRoot $ingressPath
     if ((Copy-RemoteText $ingressPath $runtimeIngress) -ne 0) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
-    $ingressMetadata = Get-Metadata $runtimeIngress
+    $ingressMetadata = Get-AuthorizationMetadata $runtimeIngress
 }
 
 if ($isGovernanceTransition) {

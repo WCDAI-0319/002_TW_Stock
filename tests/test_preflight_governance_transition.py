@@ -83,6 +83,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
         ingress_path = Path("DATA/Download/TRANSITION.md")
         (repo / ingress_path).parent.mkdir(parents=True)
         ingress = (
+            "# Job transition authorization\n\n"
             f"status: {ingress_status}\n"
             f"task_id: {ingress_task_id}\n"
             f"authority_mode: {mode}\n"
@@ -91,7 +92,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
             f"mainline_job: {dispatch_job}\n"
             "execution_scope: ROADMAP_JOB\n"
             f"uses_2026_outcomes: {str(uses_2026).lower()}\n"
-            "\n# Authorized transition\n"
+            "\n## Authorized transition details\n"
         )
         (repo / ingress_path).write_text(ingress, encoding="utf-8")
         declared_base = "0" * 40 if stale_base else base
