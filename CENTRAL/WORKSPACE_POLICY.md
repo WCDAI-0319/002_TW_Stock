@@ -78,6 +78,8 @@ Bootstrap must complete governance skeleton, Mission migration, Initial Files cl
 
 ## Default Local Tool Architecture
 
+- `GOVERNANCE_REOPEN` is the first-class same-Job corrective path from a terminal COMPLETE/BLOCKED/FAILED Contract. It requires a task-bound `USER_AUTHORIZED_REOPEN` ingress, identical `reopen_job` metadata in the READY pair, matching current Contract/MAINLINE_AUTHORIZATION/dispatch Job, no conflicting active task, false and matching 2026 state, canonical Contract reference, ROADMAP_JOB scope, and an exact main base. Preflight acquires RUNNING before any canonical Job reactivation. The prior terminal evidence remains preserved; only its authorized conclusion/scope may be superseded. Reopen never authorizes Job4.5, Job5/6, Freeze, production promotion, or unique-evidence deletion. Future corrective reopens use normal preflight without a separate activation workaround. ACTIVE_JOB and cross-Job GOVERNANCE_TRANSITION remain distinct fail-closed paths.
+
 - `gpt-dispatch` authoritatively owns only `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, `DATA/Download/**`, and `TEMPORARY/**`; inherited repository files on that branch are a non-authoritative snapshot. Main never merges dispatch transactions.
 - `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
 - Feasibility is available for dispatches that need it, but is not mandatory for every READY transaction. When declared as a `FEASIBLE` reference, it must validate against the task and starting main commit; a declared required feasibility proof may not be deferred to execution.

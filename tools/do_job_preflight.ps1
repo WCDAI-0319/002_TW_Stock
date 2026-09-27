@@ -199,6 +199,10 @@ if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead
 $dispatchUses2026 = Convert-ToBooleanOrStop $inbox.uses_2026_outcomes 'uses_2026_outcomes' $ChangedPaths
 $authorityMode = if ([string]::IsNullOrWhiteSpace($inbox.authority_mode)) { 'ACTIVE_JOB' } else { $inbox.authority_mode.ToUpperInvariant() }
 $isGovernanceTransition = $authorityMode -eq 'GOVERNANCE_TRANSITION'
+$isGovernanceReopen = $authorityMode -eq 'GOVERNANCE_REOPEN'
+if ($authorityMode -notin @('ACTIVE_JOB', 'GOVERNANCE_TRANSITION', 'GOVERNANCE_REOPEN')) {
+    Stop-Preflight 'unsupported authority_mode' $ChangedPaths
+}
 $roadmapPath = Join-Path $RepoPath 'CENTRAL/ROADMAP.md'
 $activeJobContract = Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
 $contract = $null
@@ -220,7 +224,52 @@ if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
     $ingressMetadata = Get-AuthorizationMetadata $runtimeIngress
 }
 
-if ($isGovernanceTransition) {
+if ($isGovernanceReopen) {
+    foreach ($field in @('authority_mode', 'reopen_job', 'mainline_job', 'ingress', 'job_contract', 'execution_scope', 'uses_2026_outcomes', 'dispatch_base_commit')) {
+        if ($state[$field] -ne $inbox[$field]) {
+            Stop-Preflight "GOVERNANCE_REOPEN metadata is not bound identically to the READY pair: $field" $ChangedPaths
+        }
+    }
+    if ($executionScope -ne 'ROADMAP_JOB' -or $inbox.job_contract -ne 'CENTRAL/ACTIVE_JOB_CONTRACT.json') {
+        Stop-Preflight 'GOVERNANCE_REOPEN requires ROADMAP_JOB and the canonical terminal Job Contract' $ChangedPaths
+    }
+    if ([string]::IsNullOrWhiteSpace($ingressPath) -or
+        $ingressMetadata.status -ne 'USER_AUTHORIZED_REOPEN' -or
+        $ingressMetadata.task_id -ne $inbox.task_id -or
+        $ingressMetadata.authority_mode -ne 'GOVERNANCE_REOPEN' -or
+        $ingressMetadata.reopen_job -ne $inbox.reopen_job -or
+        $ingressMetadata.mainline_job -ne $inbox.mainline_job -or
+        $ingressMetadata.execution_scope -ne 'ROADMAP_JOB' -or
+        (Convert-ToBooleanOrStop $ingressMetadata.uses_2026_outcomes 'ingress uses_2026_outcomes' $ChangedPaths) -ne $dispatchUses2026) {
+        Stop-Preflight 'GOVERNANCE_REOPEN user authorization ingress is missing, incorrect, or not task-bound' $ChangedPaths
+    }
+    if ($contract.status -notin @('COMPLETE', 'BLOCKED', 'FAILED')) {
+        Stop-Preflight 'GOVERNANCE_REOPEN requires a terminal, non-ACTIVE Job Contract' $ChangedPaths
+    }
+    if (-not [string]::IsNullOrWhiteSpace([string]$authorization.active_task_id)) {
+        Stop-Preflight 'GOVERNANCE_REOPEN found a conflicting active task' $ChangedPaths
+    }
+    $reopenJob = Convert-ToCanonicalJobId $inbox.reopen_job
+    if (-not $reopenJob -or $reopenJob -ne (Convert-ToCanonicalJobId $contract.mainline_job) -or
+        $reopenJob -ne (Convert-ToCanonicalJobId $authorization.mainline_job) -or
+        $reopenJob -ne (Convert-ToCanonicalJobId $inbox.mainline_job)) {
+        Stop-Preflight 'GOVERNANCE_REOPEN reopen_job must match current authorization, terminal Contract, and dispatch' $ChangedPaths
+    }
+    if ($authorization.uses_2026_outcomes -isnot [bool] -or $contract.uses_2026_outcomes -isnot [bool]) {
+        Stop-Preflight 'GOVERNANCE_REOPEN requires explicit JSON boolean false for canonical 2026 authority' $ChangedPaths
+    }
+    if ($dispatchUses2026 -or $dispatchUses2026 -ne [bool]$authorization.uses_2026_outcomes -or
+        $dispatchUses2026 -ne [bool]$contract.uses_2026_outcomes) {
+        Stop-Preflight 'GOVERNANCE_REOPEN 2026 authorization mismatch' $ChangedPaths
+    }
+    foreach ($metadata in @($inbox, $state, $ingressMetadata)) {
+        foreach ($field in @('freeze_authorized', 'production_promotion_authorized', 'quarantine_archive_deletion_authorized', 'job4_5_authorized', 'job5_authorized', 'job6_authorized')) {
+            if (-not [string]::IsNullOrWhiteSpace([string]$metadata[$field]) -and (Convert-ToBooleanOrStop $metadata[$field] $field $ChangedPaths)) {
+                Stop-Preflight "GOVERNANCE_REOPEN cannot grant prohibited authority: $field" $ChangedPaths
+            }
+        }
+    }
+} elseif ($isGovernanceTransition) {
     if ($state.authority_mode -ne $inbox.authority_mode -or
         $state.transition_from_job -ne $inbox.transition_from_job -or
         $state.transition_to_job -ne $inbox.transition_to_job -or
@@ -298,7 +347,7 @@ $skillRouter = Join-Path $RepoPath 'tools/skill_router.py'
 $skillRoutingPolicy = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $RepoPath 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
 $routerPayload = $null
-if (-not $isGovernanceTransition) {
+if (-not $isGovernanceTransition -and -not $isGovernanceReopen) {
     if ($inbox.job_contract -ne 'CENTRAL/ACTIVE_JOB_CONTRACT.json') { Stop-Preflight 'dispatch must inherit the active Job Contract by exact reference' $ChangedPaths }
     if ($contract.status -ne 'ACTIVE' -or $contract.mainline_job -ne $inbox.mainline_job) { Stop-Preflight 'active Job Contract does not match dispatch mainline_job' $ChangedPaths }
 }

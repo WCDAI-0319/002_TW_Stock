@@ -37,6 +37,9 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
         uses_2026: bool = False,
         prohibited_field: str | None = None,
         stale_base: bool = False,
+        reopen_job: str = "JOB4",
+        authority_2026: object = False,
+        input_stale_base: bool = False,
     ) -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
         temporary = tempfile.TemporaryDirectory()
         repo = Path(temporary.name)
@@ -46,7 +49,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
         (repo / "CENTRAL").mkdir()
         authorization = {
             "mainline_job": authorization_job,
-            "uses_2026_outcomes": False,
+            "uses_2026_outcomes": authority_2026,
             "freeze_authorized": False,
             "production_promotion_authorized": False,
             "quarantine_archive_deletion_authorized": False,
@@ -63,7 +66,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
                     "task_id": "PRIOR",
                     "status": contract_status,
                     "mainline_job": contract_job,
-                    "uses_2026_outcomes": False,
+                    "uses_2026_outcomes": authority_2026,
                 }
             ),
             encoding="utf-8",
@@ -90,6 +93,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
             f"transition_from_job: {transition_from}\n"
             f"transition_to_job: {transition_to}\n"
             f"mainline_job: {dispatch_job}\n"
+            f"reopen_job: {reopen_job}\n"
             "execution_scope: ROADMAP_JOB\n"
             f"uses_2026_outcomes: {str(uses_2026).lower()}\n"
             "\n## Authorized transition details\n"
@@ -101,8 +105,9 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
             "task_id: TRANSITION-TEST",
             "target_repo: test/repo",
             "target_branch: main",
-            f"dispatch_base_commit: {declared_base}",
+            f"dispatch_base_commit: {'0' * 40 if input_stale_base else declared_base}",
             f"mainline_job: {dispatch_job}",
+            f"reopen_job: {reopen_job}",
             f"uses_2026_outcomes: {str(uses_2026).lower()}",
             "execution_scope: ROADMAP_JOB",
             "job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json",
@@ -129,6 +134,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
             f"dispatch_base_commit: {declared_base}",
             f"dispatch_parent_commit: {base}",
             f"mainline_job: {dispatch_job}",
+            f"reopen_job: {reopen_job}",
             f"uses_2026_outcomes: {str(uses_2026).lower()}",
             "execution_scope: ROADMAP_JOB",
             "job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json",
