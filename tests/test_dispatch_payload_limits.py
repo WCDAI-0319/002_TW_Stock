@@ -33,6 +33,10 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         self._git(repo, "config", "user.name", "Payload Test")
         (repo / "CENTRAL").mkdir()
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text('{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8")
+        (repo / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").write_text(
+            '{"task_id":"TEST","status":"ACTIVE","mainline_job":"JOB1","uses_2026_outcomes":false}',
+            encoding="utf-8",
+        )
         (repo / "DATA").mkdir(exist_ok=True)
         if with_ingress:
             (repo / "DATA" / "Download" / "ONE").mkdir(parents=True)
@@ -59,6 +63,7 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         input_text = (
             "status: READY\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
             f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\n"
+            "job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\n"
             + ("ingress: DATA/Download/ONE/HANDOFF.md\n" if with_ingress else "")
             + "feasibility_status: FEASIBLE\nfeasibility_ref: TEMPORARY/proof.md\n"
             + (f"use_skills: {use_skills}\n" if use_skills else "")

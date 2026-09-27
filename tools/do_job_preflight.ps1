@@ -143,10 +143,36 @@ try {
     Stop-Preflight "mainline authorization cannot be read from aligned main HEAD: $($_.Exception.Message)" $ChangedPaths
 }
 
+function Convert-ToBooleanOrStop([string]$Value, [string]$FieldName, [string[]]$Paths = @()) {
+    try { return [bool]::Parse($Value) } catch { Stop-Preflight "$FieldName must be true or false" $Paths }
+}
+
+function Convert-ToCanonicalJobId([string]$JobId) {
+    if ([string]::IsNullOrWhiteSpace($JobId)) { return '' }
+    return (($JobId.Trim().ToUpperInvariant() -replace '\.', '_') -replace '-', '_')
+}
+
+function Test-RoadmapNextPhase([string]$RoadmapFile, [string]$FromJob, [string]$ToJob) {
+    if (-not (Test-Path -LiteralPath $RoadmapFile -PathType Leaf)) { return $false }
+    $jobs = @(
+        Get-Content -LiteralPath $RoadmapFile |
+            ForEach-Object {
+                if ($_ -match '^##\s+Job\s+([0-9]+(?:\.[0-9]+)?)\s+-') {
+                    Convert-ToCanonicalJobId ("JOB" + $matches[1])
+                }
+            } |
+            Where-Object { $_ }
+    )
+    $from = Convert-ToCanonicalJobId $FromJob
+    $to = Convert-ToCanonicalJobId $ToJob
+    $fromIndex = [Array]::IndexOf([object[]]$jobs, $from)
+    $toIndex = [Array]::IndexOf([object[]]$jobs, $to)
+    return ($fromIndex -ge 0 -and $toIndex -eq ($fromIndex + 1))
+}
+
 if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $remoteInboxBlob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
-if ($inbox.mainline_job -ne $authorization.mainline_job -or [bool]::Parse($inbox.uses_2026_outcomes) -ne $authorization.uses_2026_outcomes) { Stop-Preflight "dispatch job or 2026 authorization mismatch" $ChangedPaths }
 $executionScope = if ([string]::IsNullOrWhiteSpace($inbox.execution_scope)) { 'TASK' } else { $inbox.execution_scope.ToUpperInvariant() }
 if ($executionScope -notin @('TASK', 'ROADMAP_JOB')) { Stop-Preflight "unsupported execution_scope: $executionScope" $ChangedPaths }
 if (Test-Path $knownBlockersPath) {
@@ -156,6 +182,86 @@ if (Test-Path $knownBlockersPath) {
 
 $dispatchBase = $state.dispatch_base_commit
 if ([string]::IsNullOrWhiteSpace($dispatchBase) -or $dispatchBase -ne $afterHead) { Stop-Preflight "dispatch_base_commit must match main HEAD at task start" $ChangedPaths }
+$dispatchUses2026 = Convert-ToBooleanOrStop $inbox.uses_2026_outcomes 'uses_2026_outcomes' $ChangedPaths
+$authorityMode = if ([string]::IsNullOrWhiteSpace($inbox.authority_mode)) { 'ACTIVE_JOB' } else { $inbox.authority_mode.ToUpperInvariant() }
+$isGovernanceTransition = $authorityMode -eq 'GOVERNANCE_TRANSITION'
+$roadmapPath = Join-Path $RepoPath 'CENTRAL/ROADMAP.md'
+$activeJobContract = Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+$contract = $null
+if (-not (Test-Path -LiteralPath $activeJobContract -PathType Leaf)) {
+    Stop-Preflight 'active Job Contract authority is missing' $ChangedPaths
+}
+try {
+    $contract = Get-Content -LiteralPath $activeJobContract -Raw | ConvertFrom-Json
+} catch {
+    Stop-Preflight "active Job Contract failed closed: $($_.Exception.Message)" $ChangedPaths
+}
+
+$ingressPath = $inbox.ingress
+$runtimeIngress = $null
+$ingressMetadata = @{}
+if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
+    $runtimeIngress = Join-Path $runtimeRoot $ingressPath
+    if ((Copy-RemoteText $ingressPath $runtimeIngress) -ne 0) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
+    $ingressMetadata = Get-Metadata $runtimeIngress
+}
+
+if ($isGovernanceTransition) {
+    if ($state.authority_mode -ne $inbox.authority_mode -or
+        $state.transition_from_job -ne $inbox.transition_from_job -or
+        $state.transition_to_job -ne $inbox.transition_to_job -or
+        $state.mainline_job -ne $inbox.mainline_job -or
+        $state.ingress -ne $inbox.ingress) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION metadata is not bound identically to the READY pair' $ChangedPaths
+    }
+    if ($executionScope -ne 'ROADMAP_JOB') {
+        Stop-Preflight 'GOVERNANCE_TRANSITION requires ROADMAP_JOB execution_scope' $ChangedPaths
+    }
+    if ([string]::IsNullOrWhiteSpace($ingressPath) -or
+        $ingressMetadata.status -ne 'USER_AUTHORIZED_TRANSITION' -or
+        $ingressMetadata.task_id -ne $inbox.task_id -or
+        $ingressMetadata.authority_mode -ne 'GOVERNANCE_TRANSITION' -or
+        $ingressMetadata.transition_from_job -ne $inbox.transition_from_job -or
+        $ingressMetadata.transition_to_job -ne $inbox.transition_to_job -or
+        $ingressMetadata.mainline_job -ne $inbox.mainline_job -or
+        $ingressMetadata.execution_scope -ne 'ROADMAP_JOB' -or
+        (Convert-ToBooleanOrStop $ingressMetadata.uses_2026_outcomes 'ingress uses_2026_outcomes' $ChangedPaths) -ne $dispatchUses2026) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION user authorization ingress is missing, incorrect, or not task-bound' $ChangedPaths
+    }
+    if ($inbox.job_contract -ne 'CENTRAL/ACTIVE_JOB_CONTRACT.json') {
+        Stop-Preflight 'GOVERNANCE_TRANSITION must reference the canonical terminal Job Contract' $ChangedPaths
+    }
+    if ($contract.status -eq 'ACTIVE' -or $contract.status -notin @('COMPLETE', 'BLOCKED', 'FAILED')) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION requires a terminal, non-ACTIVE Job Contract' $ChangedPaths
+    }
+    if (-not [string]::IsNullOrWhiteSpace([string]$authorization.active_task_id)) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION found a conflicting active task' $ChangedPaths
+    }
+    $fromJob = Convert-ToCanonicalJobId $inbox.transition_from_job
+    $toJob = Convert-ToCanonicalJobId $inbox.transition_to_job
+    if (-not $fromJob -or $fromJob -ne (Convert-ToCanonicalJobId $authorization.mainline_job) -or $fromJob -ne (Convert-ToCanonicalJobId $contract.mainline_job)) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION transition_from_job does not match current authorization and terminal Contract' $ChangedPaths
+    }
+    if (-not $toJob -or $toJob -ne (Convert-ToCanonicalJobId $inbox.mainline_job)) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION transition_to_job does not match dispatch mainline_job' $ChangedPaths
+    }
+    if (-not (Test-RoadmapNextPhase $roadmapPath $fromJob $toJob)) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION transition_to_job is not the Roadmap-legal next phase' $ChangedPaths
+    }
+    if ($dispatchUses2026 -ne [bool]$authorization.uses_2026_outcomes -or
+        $dispatchUses2026 -ne [bool]$contract.uses_2026_outcomes) {
+        Stop-Preflight 'GOVERNANCE_TRANSITION 2026 authorization mismatch' $ChangedPaths
+    }
+    foreach ($field in @('freeze_authorized', 'production_promotion_authorized', 'quarantine_archive_deletion_authorized')) {
+        if (-not [string]::IsNullOrWhiteSpace([string]$inbox[$field]) -and (Convert-ToBooleanOrStop $inbox[$field] $field $ChangedPaths)) {
+            Stop-Preflight "GOVERNANCE_TRANSITION cannot grant prohibited authority: $field" $ChangedPaths
+        }
+    }
+} else {
+    if ($inbox.mainline_job -ne $authorization.mainline_job -or $dispatchUses2026 -ne [bool]$authorization.uses_2026_outcomes) {
+        Stop-Preflight 'dispatch job or 2026 authorization mismatch' $ChangedPaths
+    }
+}
 $feasibilityRef = $inbox.feasibility_ref
 if (-not [string]::IsNullOrWhiteSpace($feasibilityRef)) {
     $runtimeFeasibility = Join-Path $runtimeRoot "FEASIBILITY.md"
@@ -177,15 +283,10 @@ if ((Test-Path -LiteralPath $dispatchCompliance -PathType Leaf) -and (Test-Path 
 $skillRouter = Join-Path $RepoPath 'tools/skill_router.py'
 $skillRoutingPolicy = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $RepoPath 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
-$roadmapPath = Join-Path $RepoPath 'CENTRAL/ROADMAP.md'
-$activeJobContract = Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
 $routerPayload = $null
-if (Test-Path -LiteralPath $activeJobContract -PathType Leaf) {
+if (-not $isGovernanceTransition) {
     if ($inbox.job_contract -ne 'CENTRAL/ACTIVE_JOB_CONTRACT.json') { Stop-Preflight 'dispatch must inherit the active Job Contract by exact reference' $ChangedPaths }
-    try {
-        $contract = Get-Content -LiteralPath $activeJobContract -Raw | ConvertFrom-Json
-        if ($contract.status -ne 'ACTIVE' -or $contract.mainline_job -ne $inbox.mainline_job) { Stop-Preflight 'active Job Contract does not match dispatch mainline_job' $ChangedPaths }
-    } catch { Stop-Preflight "active Job Contract failed closed: $($_.Exception.Message)" $ChangedPaths }
+    if ($contract.status -ne 'ACTIVE' -or $contract.mainline_job -ne $inbox.mainline_job) { Stop-Preflight 'active Job Contract does not match dispatch mainline_job' $ChangedPaths }
 }
 if ((Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -or (Test-Path -LiteralPath $skillRouter -PathType Leaf) -or (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
     foreach ($requiredRoutingPath in @($skillRouter, $skillRoutingPolicy, $architectureReviewState)) {
@@ -204,11 +305,6 @@ if ((Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -or (Test-Path -
     }
 }
 
-$ingressPath = $inbox.ingress
-if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
-    $runtimeIngress = Join-Path $runtimeRoot $ingressPath
-    if ((Copy-RemoteText $ingressPath $runtimeIngress) -ne 0) { Stop-Preflight "declared ingress handoff is missing" $ChangedPaths }
-}
 $scopeGuard = Join-Path $PSScriptRoot "gpt_dispatch_write_scope.ps1"
 $scopeResult = & $scopeGuard -RepoPath $RepoPath -BaseCommit $dispatchBase -DispatchParentCommit $state.dispatch_parent_commit -Head $dispatchHead
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "GPT dispatch write-scope guard failed: $scopeResult" $ChangedPaths }

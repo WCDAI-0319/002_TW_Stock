@@ -32,6 +32,10 @@ class DispatchRunningLockTests(unittest.TestCase):
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text(
             '{"mainline_job":"JOB1","uses_2026_outcomes":false}', encoding="utf-8"
         )
+        (repo / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").write_text(
+            '{"task_id":"RUNNING-LOCK-TEST","status":"ACTIVE","mainline_job":"JOB1","uses_2026_outcomes":false}',
+            encoding="utf-8",
+        )
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text("status: COMPLETE\n", encoding="utf-8")
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text("status: COMPLETE\n", encoding="utf-8")
         base = self._commit(repo, "base")
@@ -49,6 +53,7 @@ class DispatchRunningLockTests(unittest.TestCase):
             f"dispatch_base_commit: {base}\n"
             "mainline_job: JOB1\n"
             "uses_2026_outcomes: false\n"
+            "job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\n"
             f"execution_scope: {execution_scope}\n"
             "ingress: DATA/Download/lock/HANDOFF.md\n"
             + ("x" * 6000)
@@ -107,6 +112,18 @@ class DispatchRunningLockTests(unittest.TestCase):
             authorization = updater / "CENTRAL" / "MAINLINE_AUTHORIZATION.json"
             authorization.write_text(
                 json.dumps({"mainline_job": authority_job, "uses_2026_outcomes": False}), encoding="utf-8"
+            )
+            contract = updater / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json"
+            contract.write_text(
+                json.dumps(
+                    {
+                        "task_id": "RUNNING-LOCK-TEST",
+                        "status": "ACTIVE",
+                        "mainline_job": authority_job,
+                        "uses_2026_outcomes": False,
+                    }
+                ),
+                encoding="utf-8",
             )
             new_base = self._commit(updater, "advance main authority")
             self._git(updater, "push", "origin", "main")
