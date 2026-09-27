@@ -13,6 +13,15 @@ terminal_status_sync_required: true
 terminal_status_sync_token: GOVJEVOPS
 ingress: DATA/Download/GOV_JOB3_TERMINAL_JEV_OPERATIONALIZATION_20260927.md
 
+runtime_recommendation:
+gpt_coordinator_model_class: Sol
+gpt_reasoning_level: high
+codex_execution_profile: Sol/high for governance semantics and cross-file authority reconciliation
+mechanical_downgrade_allowed: Luna for deterministic scans, hash checks, fixtures, and repetitive regression only
+jev_checkpoints: TASK_START_CONTEXT, MULTI_PATH_NEXT_ACTION, BLOCKED_PRECHECK, MODEL_READINESS, DATA_READINESS, INTERACTION_REVIEW, TERMINAL_UNRESOLVED_RISK, NEXT_RUNTIME_RECOMMENDATION
+escalation_condition: any authority conflict, semantic ambiguity, cross-module interaction, unexpected test failure, or destructive/high-risk disposition
+rationale: this task changes governance semantics, terminal authority, Jev lifecycle policy, readiness schemas, and legal finalize behavior; it is not a purely mechanical patch
+
 objective:
 Execute the already user-authorized Job3 terminal-authority repair and Jev operationalization governance task. First establish legal RUNNING ownership, then preserve and reuse the existing local implementation if its hashes and semantics still match the authorized ingress. Do not restart completed analysis or implementation merely to obtain the lock.
 
