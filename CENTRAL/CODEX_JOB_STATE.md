@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 9be10d56cf272d3625608002d8f274400db9c284
@@ -12,4 +12,10 @@ uses_2026_outcomes: false
 task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB3FBM
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md
 execution_scope: TASK
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: fd74b59995cf02f3ee5b3ae850e688d6f81327ae
+running_input_blob: 9be10d56cf272d3625608002d8f274400db9c284
