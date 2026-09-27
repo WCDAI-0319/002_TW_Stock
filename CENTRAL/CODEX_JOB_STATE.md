@@ -1,10 +1,10 @@
 status: READY
 task_id: JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 306d099c044994c4cfcd97cd0708e05eb4c6fa78
+input_hash_or_blob: b054361623f37b19ee8bf297284e2c3891366da3
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 39ccb816a23cc05abdca7ba61e6325364e4f203e
+dispatch_base_commit: 00d9b6c0e5a7f06f4948cfcfcc6877fe01808507
 dispatch_parent_commit: 5e4247b798678ac67a1ecf3f34b089fafb876d30
 mainline_job: JOB4
 transition_from_job: JOB3
