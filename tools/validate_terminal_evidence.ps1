@@ -23,4 +23,38 @@ if ($TerminalStatusSyncToken) {
     }
 }
 
+$runtimeInput = Join-Path $RepoPath 'tools/.runtime/codex/CODEX_INPUT.md'
+$routingPolicyPath = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
+if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -LiteralPath $routingPolicyPath -PathType Leaf)) {
+    $metadata = Get-Content -LiteralPath $runtimeInput
+    $taskClassRows = @($metadata | Select-String '^task_class:\s*(.+)$')
+    if ($taskClassRows.Count -gt 1) { throw 'NOT_TERMINAL:jev_task_class_ambiguous' }
+    if ($taskClassRows.Count -eq 1) {
+        $taskClass = $taskClassRows[0].Matches[0].Groups[1].Value.Trim()
+        $routingPolicy = Get-Content -LiteralPath $routingPolicyPath -Raw | ConvertFrom-Json
+        $requiredClasses = @($routingPolicy.jev_advisory.required_for_terminal_task_classes)
+        if ($taskClass -in $requiredClasses) {
+            $manifestRows = @($text -split "`r?`n" | Select-String '^jev_checkpoint_manifest:\s*(.+)$')
+            if ($manifestRows.Count -ne 1) { throw 'NOT_TERMINAL:jev_checkpoint_manifest_missing' }
+            $manifestRelative = $manifestRows[0].Matches[0].Groups[1].Value.Trim()
+            if ([System.IO.Path]::IsPathRooted($manifestRelative)) { throw 'NOT_TERMINAL:jev_checkpoint_manifest_outside_repo' }
+            $manifestCandidate = Join-Path $RepoPath $manifestRelative
+            if (-not (Test-Path -LiteralPath $manifestCandidate -PathType Leaf)) { throw 'NOT_TERMINAL:jev_checkpoint_manifest_missing' }
+            $resolvedManifest = (Resolve-Path -LiteralPath $manifestCandidate).Path
+            $rootPrefix = $RepoPath.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+            if (-not $resolvedManifest.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+                throw 'NOT_TERMINAL:jev_checkpoint_manifest_outside_repo'
+            }
+            $python = (Get-Command python -ErrorAction SilentlyContinue).Source
+            if (-not $python) {
+                $bundled = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+                if (Test-Path -LiteralPath $bundled -PathType Leaf) { $python = $bundled }
+            }
+            if (-not $python) { throw 'NOT_TERMINAL:jev_checkpoint_python_unavailable' }
+            $auditOutput = & $python (Join-Path $RepoPath 'tools/jev_checkpoints.py') --validate-policy $routingPolicyPath --audit-manifest $resolvedManifest 2>&1 | Out-String
+            if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:jev_checkpoint_audit_failed:$($auditOutput.Trim())" }
+        }
+    }
+}
+
 'PASS'

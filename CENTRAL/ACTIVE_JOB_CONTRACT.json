@@ -3,11 +3,11 @@
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
   "contract_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
   "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
-  "status": "ACTIVE",
+  "status": "COMPLETE",
   "mainline_job": "JOB3",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-27",
-  "phase": "JOB3_GENERAL_SOLUTION_FRONT_MIDDLE_BACK_CONTINUATION",
+  "phase": "JOB3_GENERAL_SOLUTION_DECISION_GATE",
   "objective": "Find one year-agnostic Job3 general solution across FRONT decision-time loser avoidance, MIDDLE I x M concentration and capital routing, and BACK observable deterioration/lifecycle, using the corrected target-weight engine and reuse-first evidence before any minimal new test.",
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
@@ -62,5 +62,7 @@
     "Publish the matched three-axis causal matrix, validation package, exact lineage, and concise current-state synchronization.",
     "Stop at the Job3 decision gate without entering Job3.5."
   ],
-  "provenance": "Prepared by the completed governance task under explicit user authorization on 2026-09-27; research execution requires the separately published matching READY pair and a later do job."
+  "terminal_evidence": "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+  "completed_on": "2026-09-27",
+  "provenance": "The Job3 continuation completed under its matching dispatch lock and passed exact-SHA governance CI. This envelope is terminal at JOB3FBM; it does not authorize Job3.5, later Jobs, Freeze, production promotion, or 2026 outcomes."
 }

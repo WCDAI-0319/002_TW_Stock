@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-JOB3-TERMINAL-JEV-OPERATIONALIZATION-20260927",
+  "plausible_next_step": true,
+  "jev_runtime_available": false,
+  "jev_availability_evidence": "No callable Jev/System One tool was exposed in the execution tool set; no Jev outputs are claimed.",
+  "checkpoints": [
+    {"checkpoint":"TASK_START_CONTEXT","decision_class":"context_relevance","risk_level":"LOW","state":"SKIPPED","jev_invoked":false,"input_scope":{"paths":["README.md","CENTRAL/CURRENT_STATUS.md","origin/gpt-dispatch ingress"]},"input_evidence_hashes_or_compact_fingerprint":{"README.md":"0f0379a56e1a133dd171293ded6437030859f0311f76656dc4cfc01fd311c2a1"},"input_fingerprint":"3fdef7f36596cfbea20310b4f1b89c19521be4fb4242ff459e83459ff7d88189","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"main":"de36208f9b421aed275785c9d10643cea237bcb1","worktree_clean":true,"jev_adapter_available":false},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"jev_unavailable"},
+    {"checkpoint":"MULTI_PATH_NEXT_ACTION","decision_class":"lawful_next_action_ranking","risk_level":"LOW","state":"SKIPPED","jev_invoked":false,"input_scope":{"scope":"authorized governance transition"},"input_evidence_hashes_or_compact_fingerprint":{"origin/gpt-dispatch:DATA/Download/GOV_JOB3_TERMINAL_JEV_OPERATIONALIZATION_20260927.md":"faabbcf2099d8cae4667780e479819f92a804b7cc1bdc0b69f0e699e118894f3"},"input_fingerprint":"e015303c61777e2d887d68a5ab5fc9633af4d77d0c27d50f8e2006d02aeb8062","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"scope":"governance-only","lawful_path_count":1},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"jev_unavailable"},
+    {"checkpoint":"BLOCKED_PRECHECK","decision_class":"blocker_root_cause_triage","risk_level":"MEDIUM","state":"SKIPPED","jev_invoked":false,"input_scope":{"outer_blocker":false},"input_evidence_hashes_or_compact_fingerprint":{"sha256":"b0c884395efc2e9df43a73eeb05b8ec3b61e79e777d9a8a56592f76cc89f73a8"},"input_fingerprint":"b0c884395efc2e9df43a73eeb05b8ec3b61e79e777d9a8a56592f76cc89f73a8","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"outer_blocked_claim":false},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"irrelevant_to_task"},
+    {"checkpoint":"CANDIDATE_TRIAGE","decision_class":"candidate_maturity_duplicate_dominance_tradeoff","risk_level":"MEDIUM","state":"SKIPPED","jev_invoked":false,"input_scope":{"governance_candidates":[]},"input_evidence_hashes_or_compact_fingerprint":{"sha256":"e0fb6d6e9300f15130f4adc7900be774bb49a99e6c1f225bdc49780e7855c62e"},"input_fingerprint":"e0fb6d6e9300f15130f4adc7900be774bb49a99e6c1f225bdc49780e7855c62e","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"material_competing_candidates":0},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"no_meaningful_decision"},
+    {"checkpoint":"MODEL_READINESS","decision_class":"model_maturity_and_readiness","risk_level":"MEDIUM","state":"SKIPPED","jev_invoked":false,"input_scope":{"candidate":"FRONT_MIDDLE_BACK","evidence":"RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md"},"input_evidence_hashes_or_compact_fingerprint":{"RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md":"65f35d6bdad15e9b0cdd86fe3e4179146be16e9c6f177a468cfbb5a28395b61d"},"input_fingerprint":"18503ef3cf89f3b2bfa3dcc9f5f8712a1dca2a2971820b0574b6caa1180f624e","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"maturity":"RESEARCH_CANDIDATE","pit_status":"PIT_PROXY_RESEARCH_ONLY"},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"jev_unavailable"},
+    {"checkpoint":"DATA_READINESS","decision_class":"data_governance_and_completeness_risk","risk_level":"MEDIUM","state":"SKIPPED","jev_invoked":false,"input_scope":{"lineage":"DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"},"input_evidence_hashes_or_compact_fingerprint":{"DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json":"0a4d1eaebc9e422166ce9590d7d4fe3a8aff6d2133bed0d110379d244466c9f1"},"input_fingerprint":"368d3dacbd1ba773a84333956f48980cde2de803d0784cbe153f97034d0f8d4f","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"pit_certified":false,"replay_verified":true},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"jev_unavailable"},
+    {"checkpoint":"INTERACTION_REVIEW","decision_class":"interaction_coverage_review","risk_level":"MEDIUM","state":"SKIPPED","jev_invoked":false,"input_scope":{"scope":"governance policy implementation"},"input_evidence_hashes_or_compact_fingerprint":{"sha256":"5601d522dfa73a6c725794149a708777181fb079dff20e6eb21cfd45206fcd89"},"input_fingerprint":"5601d522dfa73a6c725794149a708777181fb079dff20e6eb21cfd45206fcd89","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"new_portfolio_interaction_cells":false},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"irrelevant_to_task"},
+    {"checkpoint":"CLEANUP_QUARANTINE_TRIAGE","decision_class":"cleanup_disposition","risk_level":"HIGH","state":"SKIPPED","jev_invoked":false,"input_scope":{"scope":"existing quarantines"},"input_evidence_hashes_or_compact_fingerprint":{"sha256":"04ee86fc5c1e406a8a6bb33807226005fd81fc8af93f8199575d99b435e349fa"},"input_fingerprint":"04ee86fc5c1e406a8a6bb33807226005fd81fc8af93f8199575d99b435e349fa","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"approval_required":true,"delete_or_move":false},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"deterministic_unique_answer"},
+    {"checkpoint":"TERMINAL_UNRESOLVED_RISK","decision_class":"terminal_maturity_and_unresolved_risk","risk_level":"MEDIUM","state":"SKIPPED","jev_invoked":false,"input_scope":{"scope":"governance closure"},"input_evidence_hashes_or_compact_fingerprint":{"sha256":"aa4f69142377789c6df153aa56432fde33d7831f707a546e60fe4b6721e0bff5"},"input_fingerprint":"aa4f69142377789c6df153aa56432fde33d7831f707a546e60fe4b6721e0bff5","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"jev_connector":"unavailable","job35_authorized":false},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"jev_unavailable"},
+    {"checkpoint":"NEXT_RUNTIME_RECOMMENDATION","decision_class":"runtime_model_recommendation","risk_level":"LOW","state":"SKIPPED","jev_invoked":false,"input_scope":{"next_gate":"JOB3FBM"},"input_evidence_hashes_or_compact_fingerprint":{"RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md":"65f35d6bdad15e9b0cdd86fe3e4179146be16e9c6f177a468cfbb5a28395b61d"},"input_fingerprint":"d68831645bca850e4757ef28ac0534bc535bc042f97c6aadb7bd990b3a51107","result":null,"confidence_or_uncertainty":null,"deterministic_facts":{"next_action":"await_user_decision","job35_authorized":false},"advisory_effect":"NONE","override_or_fallback":"DETERMINISTIC_FALLBACK","material_effect":false,"skip_reason":"jev_unavailable"}
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "2018-2025 mean return 25.22%; mean 0050 excess +3.60 percentage points; mean excess excluding 2020 +1.18 pp; no formal statistical confidence claim.",
+    "cross_year_regime_robustness": "Eight annual cohorts evaluated; benchmark deficits remain large in 2019, 2024, and 2025.",
+    "strongest_year_dependence": "Mean 0050 excess remains +1.18 pp excluding 2020.",
+    "interaction_coverage_and_unresolved_interactions": "BASE plus all seven FRONT/MIDDLE/BACK cells matched; additive uplift beyond main effects about +0.13 pp; no major triple synergy.",
+    "parameter_neighborhood_stability": "FRONT factor 0.50 outperformed adjacent 0.75 on mean and ex-2020 excess; 0.75 had a modestly better 2022 return; one adjacent value is not a broad neighborhood proof.",
+    "concentration_utilization_and_structural_side_effects": "Mean effective holdings declined from 503 to 331; average gross utilization was effectively unchanged; turnover notional rose 7.8%.",
+    "downside_and_mdd_behavior": "2022 return -3.98% versus baseline -3.49%; 2022 MDD -9.98% versus -9.64%; worst full-period MDD unchanged at -23.86%.",
+    "turnover_cost_and_execution_sensitivity": "At modeled 10/25 bps, FMB mean excess is -0.33/-5.98 pp; both are 2.99/2.54 pp better than matched baseline but below 0050 in absolute mean return.",
+    "benchmark_dependence": "Residual large benchmark gaps persist in 2019/2024/2025; absolute outperformance is cost-sensitive.",
+    "hindsight_and_leakage_risk": "Future labels are attribution-only; market and benchmark source packages remain PIT_PROXY_RESEARCH_ONLY.",
+    "candidate_uniqueness_vs_alternatives": "FMB is the highest mean/ex-2020 excess of the matched factorial cells; alternatives remain traceable in the seven-cell evidence.",
+    "reproducibility_and_lineage_state": "Runner, engine, carrier, G ledger, market archives, benchmark, candidate states, and replay hashes are recorded in the three-stage lineage manifest.",
+    "unresolved_material_paths": ["formal PIT/source certification", "actual execution-cost evidence", "2022 downside trade-off", "2019/2024/2025 benchmark deficits", "separate user decision at JOB3FBM"]
+  },
+  "data_readiness": {
+    "definition_complete": "COMPLETE_FOR_RESEARCH_RULES",
+    "reference_complete": "HASH_BOUND_FOR_REUSED_INPUTS",
+    "bytes_present": "AVAILABLE_LEGACY_ARCHIVES",
+    "rebuildable": "RUNNER_AND_LINEAGE_PRESENT",
+    "replay_verified": "YES_CAP_INVARIANTS_PASS",
+    "pit_certified": false,
+    "restore_tested": "NOT_TESTED_FOR_THIS_RESEARCH_PACKAGE",
+    "source_provenance_integrity": "INPUT_HASHES_MATCHED; SOURCE STATUS REMAINS PIT_PROXY_RESEARCH_ONLY",
+    "decision_time_availability": "FRONT/MIDDLE/BACK live rules use decision-time fields; hindsight labels are diagnostic only",
+    "legacy_engine_or_semantic_incompatibility": "Legacy source proxies remain uncertified; corrected target-weight replay semantics were used.",
+    "missing_source_bytes_or_coverage": "No formal PIT-certified market/benchmark source bundle; no 2026 outcomes are in scope.",
+    "gap_impact_classification": {
+      "formal_PIT_certification_missing": "BLOCKING_PROMOTION",
+      "actual_execution_costs_unobserved": "MATERIAL_TO_INTERPRETATION",
+      "2019_2024_2025_benchmark_deficits": "MATERIAL_TO_INTERPRETATION",
+      "restore_test_not_applicable_to_current_replay": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_GATE_REVIEW_OF_JOB3_CANDIDATE",
+    "gpt_coordinator_model_class": "Sol",
+    "gpt_reasoning_level": "high",
+    "codex_execution_profile": "No execution until a separate user-authorized task exists; if authorized, use Sol/high for cross-module governance/causal decisions and Luna only for mechanical high-volume checks when adequate.",
+    "rationale": "The immediate next action is the reserved JOB3FBM user decision; no Job3.5 or later READY is authorized by this transition.",
+    "context_scope": ["CENTRAL/CURRENT_STATUS.md", "CENTRAL/ACTIVE_JOB_CONTRACT.json", "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md", "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"],
+    "cold_paths_to_avoid": ["2026 outcome data", "Job4/5/6 evidence", "unrelated HISTORY/backup content", "quarantine/archive payloads unless separately authorized"],
+    "expected_workload": "Human decision review now; any later execution scope is unknown until authorized.",
+    "escalation_condition": "User authorizes a new bounded task or changes the research scope; revisit runtime recommendation if scope changes.",
+    "jev_start_and_decision_classes": ["TASK_START_CONTEXT", "MODEL_READINESS", "DATA_READINESS", "TERMINAL_UNRESOLVED_RISK", "NEXT_RUNTIME_RECOMMENDATION"],
+    "supporting_evidence_hashes": {
+      "job3_result_sha256": "65f35d6bdad15e9b0cdd86fe3e4179146be16e9c6f177a468cfbb5a28395b61d",
+      "job3_lineage_manifest_sha256": "0a4d1eaebc9e422166ce9590d7d4fe3a8aff6d2133bed0d110379d244466c9f1"
+    },
+    "advisory_only": true
+  }
+}

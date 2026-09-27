@@ -179,7 +179,7 @@ All presently authorized paths are either exhausted or need unavailable external
         policy = (ROOT / "CENTRAL" / "WORKSPACE_POLICY.md").read_text(encoding="utf-8")
 
         self.assertEqual("CENTRAL/ACTIVE_JOB_CONTRACT.json", contract["execution_scope"]["controller_authority"])
-        self.assertIn("ROADMAP_JOB", contract["execution_scope"]["outer_transaction"])
+        self.assertEqual("TASK", contract["execution_scope"]["outer_transaction"])
         self.assertIn("Internal `COMPLETE` and `BLOCKED_PATH`", policy)
         self.assertIn("No daemon, watcher, background service", policy)
 

@@ -1,0 +1,334 @@
+"""Typed Jev checkpoint orchestration, deterministic fallback, and evidence audit."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+from pathlib import Path
+from typing import Any, Callable, Mapping
+
+
+ADVISER = Callable[[dict[str, Any]], Mapping[str, Any]]
+
+CHECKPOINTS: dict[str, dict[str, str]] = {
+    "TASK_START_CONTEXT": {"decision_class": "context_relevance", "risk_level": "LOW"},
+    "MULTI_PATH_NEXT_ACTION": {"decision_class": "lawful_next_action_ranking", "risk_level": "LOW"},
+    "BLOCKED_PRECHECK": {"decision_class": "blocker_root_cause_triage", "risk_level": "MEDIUM"},
+    "CANDIDATE_TRIAGE": {"decision_class": "candidate_maturity_duplicate_dominance_tradeoff", "risk_level": "MEDIUM"},
+    "MODEL_READINESS": {"decision_class": "model_maturity_and_readiness", "risk_level": "MEDIUM"},
+    "DATA_READINESS": {"decision_class": "data_governance_and_completeness_risk", "risk_level": "MEDIUM"},
+    "INTERACTION_REVIEW": {"decision_class": "interaction_coverage_review", "risk_level": "MEDIUM"},
+    "CLEANUP_QUARANTINE_TRIAGE": {"decision_class": "cleanup_disposition", "risk_level": "HIGH"},
+    "TERMINAL_UNRESOLVED_RISK": {"decision_class": "terminal_maturity_and_unresolved_risk", "risk_level": "MEDIUM"},
+    "NEXT_RUNTIME_RECOMMENDATION": {"decision_class": "runtime_model_recommendation", "risk_level": "LOW"},
+}
+
+MODEL_READINESS_FIELDS = (
+    "maturity",
+    "alpha_effect_evidence_strength",
+    "cross_year_regime_robustness",
+    "strongest_year_dependence",
+    "interaction_coverage_and_unresolved_interactions",
+    "parameter_neighborhood_stability",
+    "concentration_utilization_and_structural_side_effects",
+    "downside_and_mdd_behavior",
+    "turnover_cost_and_execution_sensitivity",
+    "benchmark_dependence",
+    "hindsight_and_leakage_risk",
+    "candidate_uniqueness_vs_alternatives",
+    "reproducibility_and_lineage_state",
+    "unresolved_material_paths",
+)
+
+DATA_READINESS_FIELDS = (
+    "definition_complete",
+    "reference_complete",
+    "bytes_present",
+    "rebuildable",
+    "replay_verified",
+    "pit_certified",
+    "restore_tested",
+    "source_provenance_integrity",
+    "decision_time_availability",
+    "legacy_engine_or_semantic_incompatibility",
+    "missing_source_bytes_or_coverage",
+    "gap_impact_classification",
+)
+
+NEXT_RUNTIME_FIELDS = (
+    "next_task_type",
+    "gpt_coordinator_model_class",
+    "gpt_reasoning_level",
+    "codex_execution_profile",
+    "rationale",
+    "context_scope",
+    "cold_paths_to_avoid",
+    "expected_workload",
+    "escalation_condition",
+    "jev_start_and_decision_classes",
+    "supporting_evidence_hashes",
+    "advisory_only",
+)
+
+_SKIP_REASONS = {
+    "deterministic_unique_answer",
+    "no_meaningful_decision",
+    "cached_result_reused",
+    "data_minimization_forbids_input",
+    "jev_unavailable",
+    "malformed_output",
+    "irrelevant_to_task",
+}
+_MATURITIES = {
+    "EXPLORATORY",
+    "RESEARCH_CANDIDATE",
+    "GENERAL_SOLUTION_CANDIDATE",
+    "INTEGRATION_READY",
+    "PROMOTION_BLOCKED",
+}
+
+
+class CheckpointError(ValueError):
+    """Raised when checkpoint inputs or terminal evidence violate the contract."""
+
+
+def _canonical(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def fingerprint_input(
+    checkpoint: str, input_scope: Any, evidence_hashes: Mapping[str, str],
+    deterministic_facts: Mapping[str, Any] | None = None,
+) -> str:
+    if checkpoint not in CHECKPOINTS:
+        raise CheckpointError(f"unknown checkpoint: {checkpoint}")
+    for path, digest in evidence_hashes.items():
+        if not isinstance(path, str) or not isinstance(digest, str) or len(digest) != 64:
+            raise CheckpointError("evidence fingerprints must be path-to-SHA256 mappings")
+        try:
+            int(digest, 16)
+        except ValueError as error:
+            raise CheckpointError("evidence fingerprints must be path-to-SHA256 mappings") from error
+    payload = {
+        "checkpoint": checkpoint,
+        "decision_class": CHECKPOINTS[checkpoint]["decision_class"],
+        "input_scope": input_scope,
+        "evidence_hashes": dict(evidence_hashes),
+        "deterministic_facts": dict(deterministic_facts or {}),
+    }
+    return hashlib.sha256(_canonical(payload)).hexdigest()
+
+
+def evaluate_checkpoint(
+    *,
+    checkpoint: str,
+    input_scope: Any,
+    evidence_hashes: Mapping[str, str],
+    deterministic_facts: Mapping[str, Any],
+    adviser: ADVISER | None = None,
+    cache: dict[str, dict[str, Any]] | None = None,
+    skip_reason: str | None = None,
+    deterministic_conflict: bool = False,
+) -> dict[str, Any]:
+    """Invoke the injected Jev adapter once, reuse exact-fingerprint cache, or record skip."""
+    if checkpoint not in CHECKPOINTS:
+        raise CheckpointError(f"unknown checkpoint: {checkpoint}")
+    if skip_reason and skip_reason not in _SKIP_REASONS:
+        raise CheckpointError(f"invalid skip reason: {skip_reason}")
+    spec = CHECKPOINTS[checkpoint]
+    fingerprint = fingerprint_input(checkpoint, input_scope, evidence_hashes, deterministic_facts)
+    record: dict[str, Any] = {
+        "checkpoint": checkpoint,
+        "decision_class": spec["decision_class"],
+        "risk_level": spec["risk_level"],
+        "jev_invoked": False,
+        "input_scope": input_scope,
+        "input_evidence_hashes_or_compact_fingerprint": {"sha256": fingerprint},
+        "input_fingerprint": fingerprint,
+        "result": None,
+        "confidence_or_uncertainty": None,
+        "deterministic_facts": dict(deterministic_facts),
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": False,
+        "skip_reason": None,
+    }
+    if skip_reason:
+        if skip_reason == "cached_result_reused":
+            raise CheckpointError("cache reuse must be resolved from the cache, not declared as a skip")
+        record.update({"state": "SKIPPED", "skip_reason": skip_reason})
+        return record
+
+    key = f"{spec['decision_class']}:{fingerprint}"
+    if cache is not None and key in cache:
+        record.update(copy.deepcopy(cache[key]))
+        record["state"] = "REUSED"
+        record["jev_invoked"] = False
+        record["skip_reason"] = "cached_result_reused"
+        record["override_or_fallback"] = "CACHED_ADVISORY_REUSED"
+        return record
+
+    if adviser is None:
+        record.update({"state": "SKIPPED", "skip_reason": "jev_unavailable"})
+        return record
+
+    payload = {
+        "checkpoint": checkpoint,
+        "decision_class": spec["decision_class"],
+        "risk_level": spec["risk_level"],
+        "input_scope": input_scope,
+        "input_fingerprint": fingerprint,
+        "deterministic_facts": dict(deterministic_facts),
+    }
+    try:
+        response = adviser(payload)
+        if not isinstance(response, Mapping) or not response.get("result"):
+            raise ValueError("advisory result is missing")
+        confidence = response.get("confidence", response.get("uncertainty"))
+        if confidence is not None:
+            if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not math.isfinite(confidence):
+                raise ValueError("confidence/uncertainty must be a finite number when present")
+            if not 0 <= float(confidence) <= 1:
+                raise ValueError("confidence/uncertainty must be between zero and one")
+    except Exception:
+        record.update({"state": "SKIPPED", "skip_reason": "malformed_output"})
+        return record
+
+    forbidden_fields = sorted(str(name) for name in response if str(name).startswith("authorizes_") or str(name) in {"authorize", "authority_override"})
+    record.update(
+        {
+            "state": "INVOKED",
+            "jev_invoked": True,
+            "result": response["result"],
+            "confidence_or_uncertainty": confidence,
+            "advisory_effect": (
+                "FLAG_OR_TRIAGE_ONLY"
+                if spec["risk_level"] == "HIGH"
+                else "ADVISORY_RETAINED_NONAUTHORITATIVE"
+                if deterministic_conflict or forbidden_fields
+                else {
+                    "LOW": "ADVISORY_MAY_INFORM_ROUTING",
+                    "MEDIUM": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+                }[spec["risk_level"]]
+            ),
+            "override_or_fallback": (
+                "DETERMINISTIC_WINS" if deterministic_conflict or forbidden_fields else "ADVISORY_RETAINED_NONAUTHORITATIVE"
+            ),
+            "material_effect": bool(response.get("material_effect", False)) and not (deterministic_conflict or forbidden_fields),
+        }
+    )
+    if forbidden_fields:
+        record["deterministic_facts"] = {**dict(deterministic_facts), "rejected_advisory_fields": forbidden_fields}
+    if cache is not None:
+        cached_record = copy.deepcopy(record)
+        cached_record.pop("state", None)
+        cached_record["jev_invoked"] = True
+        cache[key] = cached_record
+    return record
+
+
+def load_jev_policy(path: Path) -> dict[str, Any]:
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    jev = policy.get("jev_advisory", {})
+    confidence = jev.get("confidence", {})
+    if confidence.get("semantics") != "metadata_only" or confidence.get("universal_threshold") is not None:
+        raise CheckpointError("confidence must be metadata-only without a universal threshold")
+    configured = jev.get("checkpoints", {})
+    if set(configured) != set(CHECKPOINTS):
+        raise CheckpointError("policy checkpoint coverage does not match lifecycle contract")
+    for name, spec in CHECKPOINTS.items():
+        if configured[name].get("decision_class") != spec["decision_class"] or configured[name].get("risk_level") != spec["risk_level"]:
+            raise CheckpointError(f"policy checkpoint contract mismatch: {name}")
+    return jev
+
+
+def audit_manifest(manifest: Mapping[str, Any]) -> None:
+    if manifest.get("schema_version") != 1 or not manifest.get("task_id"):
+        raise CheckpointError("manifest schema_version and task_id are required")
+    records = manifest.get("checkpoints")
+    if not isinstance(records, list):
+        raise CheckpointError("checkpoints must be a list")
+    by_name = {record.get("checkpoint"): record for record in records if isinstance(record, Mapping)}
+    if len(by_name) != len(records) or set(by_name) != set(CHECKPOINTS):
+        raise CheckpointError("checkpoint coverage must include each lifecycle checkpoint exactly once")
+    required_record_fields = {
+        "decision_class", "risk_level", "state", "jev_invoked", "input_scope",
+        "input_evidence_hashes_or_compact_fingerprint",
+        "input_fingerprint", "result", "confidence_or_uncertainty", "deterministic_facts",
+        "advisory_effect", "override_or_fallback", "material_effect",
+    }
+    for name, record in by_name.items():
+        missing = required_record_fields - set(record)
+        if missing:
+            raise CheckpointError(f"{name} missing record fields: {', '.join(sorted(missing))}")
+        if record["decision_class"] != CHECKPOINTS[name]["decision_class"] or record["risk_level"] != CHECKPOINTS[name]["risk_level"]:
+            raise CheckpointError(f"{name} decision class or risk level mismatch")
+        if record["state"] in {"SKIPPED", "REUSED"}:
+            if not record.get("skip_reason"):
+                raise CheckpointError(f"{name} skip/reuse requires skip_reason")
+            if record["state"] == "SKIPPED" and record["jev_invoked"]:
+                raise CheckpointError(f"{name} cannot be skipped and invoked")
+        elif record["state"] == "INVOKED":
+            if not record["jev_invoked"] or not record.get("result"):
+                raise CheckpointError(f"{name} invoked state requires a Jev result")
+            if record.get("skip_reason") is not None:
+                raise CheckpointError(f"{name} invoked state cannot also be skipped")
+            if record["risk_level"] == "HIGH" and record["advisory_effect"] not in {"FLAG_OR_TRIAGE_ONLY", "ADVISORY_RETAINED_NONAUTHORITATIVE"}:
+                raise CheckpointError(f"{name} high-risk advice cannot have authority effect")
+        else:
+            raise CheckpointError(f"{name} has an unknown checkpoint state")
+
+    model = manifest.get("model_readiness")
+    if not isinstance(model, Mapping):
+        raise CheckpointError("model_readiness record is required")
+    missing_model = set(MODEL_READINESS_FIELDS) - set(model)
+    if missing_model:
+        raise CheckpointError("model_readiness missing fields: " + ", ".join(sorted(missing_model)))
+    if model.get("maturity") not in _MATURITIES | {"UNKNOWN"}:
+        raise CheckpointError("model_readiness maturity is invalid")
+
+    data = manifest.get("data_readiness")
+    if not isinstance(data, Mapping):
+        raise CheckpointError("data_readiness record is required")
+    missing_data = set(DATA_READINESS_FIELDS) - set(data)
+    if missing_data:
+        raise CheckpointError("data_readiness missing fields: " + ", ".join(sorted(missing_data)))
+    impacts = data.get("gap_impact_classification")
+    if not isinstance(impacts, Mapping):
+        raise CheckpointError("data_readiness gap_impact_classification must map each gap independently")
+    valid_impacts = {"HARMLESS_FOR_CURRENT_RESEARCH", "MATERIAL_TO_INTERPRETATION", "BLOCKING_PROMOTION", "UNKNOWN"}
+    if any(value not in valid_impacts for value in impacts.values()):
+        raise CheckpointError("data_readiness contains an invalid gap impact classification")
+
+    if manifest.get("plausible_next_step"):
+        recommendation = manifest.get("next_runtime_recommendation")
+        if not isinstance(recommendation, Mapping):
+            raise CheckpointError("next_runtime_recommendation is required when a next step is plausible")
+        missing_runtime = set(NEXT_RUNTIME_FIELDS) - set(recommendation)
+        if missing_runtime:
+            raise CheckpointError("next_runtime_recommendation missing fields: " + ", ".join(sorted(missing_runtime)))
+        if recommendation.get("advisory_only") is not True:
+            raise CheckpointError("next_runtime_recommendation must remain advisory")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit-manifest", type=Path)
+    parser.add_argument("--validate-policy", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.validate_policy:
+            load_jev_policy(args.validate_policy)
+        if args.audit_manifest:
+            audit_manifest(json.loads(args.audit_manifest.read_text(encoding="utf-8")))
+    except (OSError, json.JSONDecodeError, CheckpointError) as error:
+        parser.error(str(error))
+    print("PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

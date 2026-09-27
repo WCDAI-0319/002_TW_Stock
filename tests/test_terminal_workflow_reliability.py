@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from tools.remote_governance_verification import resolve_auth_token
+from tests.test_jev_checkpoints import complete_manifest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +71,48 @@ class TerminalWorkflowReliabilityTests(unittest.TestCase):
             result = self._validate(repo, evidence)
 
             self.assertEqual(0, result.returncode, result.stderr)
+            self.assertIn("PASS", result.stdout)
+
+    def test_routed_terminal_task_requires_audited_jev_checkpoint_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            (repo / "tools" / ".runtime" / "codex").mkdir(parents=True)
+            (repo / "CENTRAL").mkdir()
+            (repo / "RESULTS").mkdir()
+            shutil.copy2(ROOT / "tools" / "jev_checkpoints.py", repo / "tools" / "jev_checkpoints.py")
+            shutil.copy2(ROOT / "CENTRAL" / "SKILL_ROUTING_POLICY.json", repo / "CENTRAL" / "SKILL_ROUTING_POLICY.json")
+            (repo / "tools" / ".runtime" / "codex" / "CODEX_INPUT.md").write_text(
+                f"task_id: {TASK_ID}\ntask_class: research_data\n", encoding="utf-8"
+            )
+            evidence = repo / "RESULTS" / "evidence.md"
+            evidence.write_text(f"Task: {TASK_ID}\nStatus: COMPLETE\n", encoding="utf-8")
+
+            result = self._validate(repo, evidence)
+
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("NOT_TERMINAL:jev_checkpoint_manifest_missing", result.stderr + result.stdout)
+
+    def test_valid_jev_manifest_passes_terminal_evidence_audit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            (repo / "tools" / ".runtime" / "codex").mkdir(parents=True)
+            (repo / "CENTRAL").mkdir()
+            (repo / "RESULTS").mkdir()
+            shutil.copy2(ROOT / "tools" / "jev_checkpoints.py", repo / "tools" / "jev_checkpoints.py")
+            shutil.copy2(ROOT / "CENTRAL" / "SKILL_ROUTING_POLICY.json", repo / "CENTRAL" / "SKILL_ROUTING_POLICY.json")
+            (repo / "tools" / ".runtime" / "codex" / "CODEX_INPUT.md").write_text(
+                f"task_id: {TASK_ID}\ntask_class: research_data\n", encoding="utf-8"
+            )
+            (repo / "RESULTS" / "checkpoints.json").write_text(json.dumps(complete_manifest()), encoding="utf-8")
+            evidence = repo / "RESULTS" / "evidence.md"
+            evidence.write_text(
+                f"Task: {TASK_ID}\nStatus: COMPLETE\njev_checkpoint_manifest: RESULTS/checkpoints.json\n",
+                encoding="utf-8",
+            )
+
+            result = self._validate(repo, evidence)
+
+            self.assertEqual(0, result.returncode, result.stderr + result.stdout)
             self.assertIn("PASS", result.stdout)
 
     def test_terminal_status_token_passes_when_status_validator_passes(self):

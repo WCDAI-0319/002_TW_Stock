@@ -39,11 +39,51 @@
       "lawful_next_action_ranking",
       "outer_blocked_actionability",
       "candidate_maturity_duplicate_dominance_tradeoff",
+      "model_maturity_and_readiness",
       "data_governance_and_completeness_risk",
+      "interaction_coverage_review",
       "cleanup_disposition",
+      "terminal_maturity_and_unresolved_risk",
       "source_artifact_relevance_and_stale_pointer"
     ],
-    "confidence_threshold": 0.75,
+    "confidence": {
+      "semantics": "metadata_only",
+      "universal_threshold": null,
+      "use": "Present uncertainty, optional escalation, and corroboration needs; never a binary permission gate."
+    },
+    "risk_effects": {
+      "LOW": "May directly inform context/read priority, runtime/model/reasoning suggestions, and next-step ordering.",
+      "MEDIUM": "May influence which lawful blocker, candidate, readiness, data-gap, or interaction path is tested next; verify against evidence and results.",
+      "HIGH": "Flag or triage only. Never authorize cleanup/deletion, PIT/source certification, Freeze/promotion, roadmap/job transition, or destructive writes."
+    },
+    "checkpoints": {
+      "TASK_START_CONTEXT": {"decision_class": "context_relevance", "risk_level": "LOW", "trigger": "Every task start; identify relevant pointers, cold paths, and initial runtime profile."},
+      "MULTI_PATH_NEXT_ACTION": {"decision_class": "lawful_next_action_ranking", "risk_level": "LOW", "trigger": "At least two lawful in-envelope next paths exist."},
+      "BLOCKED_PRECHECK": {"decision_class": "blocker_root_cause_triage", "risk_level": "MEDIUM", "trigger": "Before an outer BLOCKED/INTERRUPTED claim for a research or governance problem."},
+      "CANDIDATE_TRIAGE": {"decision_class": "candidate_maturity_duplicate_dominance_tradeoff", "risk_level": "MEDIUM", "trigger": "Multiple material candidates exist; especially three or more."},
+      "MODEL_READINESS": {"decision_class": "model_maturity_and_readiness", "risk_level": "MEDIUM", "trigger": "Model/candidate materially forms, finalist selection is approached, or a Job decision gate is reached."},
+      "DATA_READINESS": {"decision_class": "data_governance_and_completeness_risk", "risk_level": "MEDIUM", "trigger": "Model readiness is reviewed or source/reference/replay/PIT completeness can affect interpretation."},
+      "INTERACTION_REVIEW": {"decision_class": "interaction_coverage_review", "risk_level": "MEDIUM", "trigger": "Two or more modules/rules jointly affect outcomes."},
+      "CLEANUP_QUARANTINE_TRIAGE": {"decision_class": "cleanup_disposition", "risk_level": "HIGH", "trigger": "Quarantine, cleanup, restore, duplicate, or evidence disposition is considered."},
+      "TERMINAL_UNRESOLVED_RISK": {"decision_class": "terminal_maturity_and_unresolved_risk", "risk_level": "MEDIUM", "trigger": "Before the terminal evidence package."},
+      "NEXT_RUNTIME_RECOMMENDATION": {"decision_class": "runtime_model_recommendation", "risk_level": "LOW", "trigger": "Every terminal task with a plausible next task/decision."}
+    },
+    "skip_reasons": ["deterministic_unique_answer", "no_meaningful_decision", "cached_result_reused", "data_minimization_forbids_input", "jev_unavailable", "malformed_output", "irrelevant_to_task"],
+    "required_for_terminal_task_classes": ["bug", "code_workflow", "architecture_decision", "large_feature", "research_data", "documentation", "architecture_review"],
+    "checkpoint_evidence": {
+      "owner": "tools/jev_checkpoints.py",
+      "per_checkpoint_fields": ["checkpoint", "decision_class", "risk_level", "jev_invoked", "input_scope", "input_evidence_hashes_or_compact_fingerprint", "result", "confidence_or_uncertainty", "deterministic_facts", "advisory_effect", "override_or_fallback", "material_effect", "skip_reason", "effective_runtime_model_and_reasoning_when_relevant"],
+      "cache_key": "SHA256(canonical_json(checkpoint, decision_class, minimized_input_scope, evidence_hashes))",
+      "cache_reuse": "Reuse only for materially identical decision_class and input/evidence fingerprint; changed evidence invalidates it.",
+      "secrets_and_payloads": "Never include secrets/API keys; send compact facts/hashes instead of raw large repository content."
+    },
+    "readiness_schema": {
+      "model_maturity_values": ["EXPLORATORY", "RESEARCH_CANDIDATE", "GENERAL_SOLUTION_CANDIDATE", "INTEGRATION_READY", "PROMOTION_BLOCKED"],
+      "model_fields": ["alpha_effect_evidence_strength", "cross_year_regime_robustness", "strongest_year_dependence", "interaction_coverage_and_unresolved_interactions", "parameter_neighborhood_stability", "concentration_utilization_and_structural_side_effects", "downside_and_mdd_behavior", "turnover_cost_and_execution_sensitivity", "benchmark_dependence", "hindsight_and_leakage_risk", "candidate_uniqueness_vs_alternatives", "reproducibility_and_lineage_state", "unresolved_material_paths"],
+      "data_fields": ["definition_complete", "reference_complete", "bytes_present", "rebuildable", "replay_verified", "pit_certified", "restore_tested", "source_provenance_integrity", "decision_time_availability", "legacy_engine_or_semantic_incompatibility", "missing_source_bytes_or_coverage", "gap_impact_classification"],
+      "rule": "Keep each dimension independently represented; advisory status never overwrites deterministic facts."
+    },
+    "next_runtime_recommendation_fields": ["next_task_type", "gpt_coordinator_model_class", "gpt_reasoning_level", "codex_execution_profile", "rationale", "context_scope", "cold_paths_to_avoid", "expected_workload", "escalation_condition", "jev_start_and_decision_classes", "supporting_evidence_hashes", "advisory_only"],
     "deterministic_fallback": "exact_authority_tests_ci_hashes_and_pit_source_validation",
     "escalation": {
       "mechanical_high_volume": "Luna_when_adequate",
@@ -58,6 +98,6 @@
       "deterministic_validation_override",
       "live_g_i_m_investment_truth"
     ],
-    "evidence_rule": "Record only material routing or triage effects with typed output, confidence, fallback, effective runtime configuration when relevant, and no secrets or unnecessary repository content."
+    "evidence_rule": "Every eligible lifecycle checkpoint is invoked or records an explicit valid skip; terminal validation audits coverage, readiness dimensions, and next-runtime recommendation. Record typed output, uncertainty, deterministic facts, fallback/override, material effect, effective runtime profile when relevant, and no secrets or unnecessary repository content."
   }
 }
