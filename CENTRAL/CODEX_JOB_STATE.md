@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f4e660b0bead16eba1cd7d19c656e76e8cabf079
@@ -15,4 +15,11 @@ task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB4BSL2
 ingress: DATA/Download/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 0ede9441e987addb12772b32cff188a01ba7f1b6
+running_input_blob: f4e660b0bead16eba1cd7d19c656e76e8cabf079
