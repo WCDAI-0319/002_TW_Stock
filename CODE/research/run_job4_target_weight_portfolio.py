@@ -189,6 +189,7 @@ def replay_year_target_weight(
     action_budget_per_side: int | None = None,
     priority_mode: str = "EXACT",
     transaction_cost_bps: float = 0.0,
+    per_code_ceiling_by_date: dict[pd.Timestamp, float] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int | bool]]:
     """Replay one calendar year using daily full-cohort code targets at open."""
     rows = trades.copy()
@@ -258,6 +259,15 @@ def replay_year_target_weight(
             columns=["code", "score"],
         )
         targets = compute_code_targets(current, valid, nav=nav_open, g_cap=cap)
+        # Research sizing policy only: no action budget or execution optimization.
+        # Locked/untradable holdings cannot be sold; clipping retains excess cash.
+        if per_code_ceiling_by_date is not None:
+            ceiling = float(per_code_ceiling_by_date.get(date, 1.0))
+            if not np.isfinite(ceiling) or not 0 < ceiling <= 1:
+                raise ValueError("per-code sizing ceiling must be in (0, 1]")
+            movable = targets.tradable & ~targets.locked
+            targets.loc[movable, "target_notional"] = targets.loc[movable, "target_notional"].clip(upper=nav_open * ceiling)
+            targets["delta_notional"] = targets.target_notional - targets.current_notional
         targets["score_change"] = [
             (float(score) - previous_scores.get(code, 0.0)) if pd.notna(score) else -previous_scores.get(code, 0.0)
             for code, score in zip(targets.code, targets.score)

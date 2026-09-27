@@ -1,0 +1,46 @@
+{
+  "checkpoint": "DATA_READINESS",
+  "decision_class": "data_governance_and_completeness_risk",
+  "risk_level": "MEDIUM",
+  "jev_invoked": false,
+  "input_scope": {
+    "choices": {
+      "BLOCKING_PROMOTION": "Proxy/source gaps block production",
+      "MATERIAL_TO_INTERPRETATION": "Preserve scope limitations"
+    }
+  },
+  "input_evidence_hashes_or_compact_fingerprint": {
+    "sha256": "8ed46e539e710f221433cb059d32e487e72e447d1517f1cda39a7ee7cf061285"
+  },
+  "input_fingerprint": "8ed46e539e710f221433cb059d32e487e72e447d1517f1cda39a7ee7cf061285",
+  "result": null,
+  "confidence_or_uncertainty": null,
+  "deterministic_facts": {
+    "definition_complete": "Active research transformations defined; conceptual/inactive G sensor slots remain explicitly incomplete.",
+    "reference_complete": "Exact research pointers and hashes present; no transient ingress dependency.",
+    "bytes_present": "Used local carrier,2017-2025 archives, benchmark and G inputs verified; missing source families remain missing.",
+    "rebuildable": "Local pinned-input reconstruction verified. External/ignored historical inputs prevent claiming self-contained clean-clone reconstruction.",
+    "replay_verified": "Matched annual cohort/caps/PnL and FMB no-op checks;18 legacy scored/G/label frame matches.",
+    "pit_certified": false,
+    "restore_tested": "Scoped source/frame reconstruction and no-op tested; no full external-archive restore test.",
+    "source_provenance_integrity": "69 G slots classified:36 materialized,23 acquisition-pending,10 semantic fail-closed. Official source presence is not PIT proof.",
+    "decision_time_availability": "Signal/trigger-close to next observable open; BACK conditioned on actual entry-close through suspensions. SLOOS strict-next-session clock preserved; earlier same-session panel rejected.",
+    "legacy_engine_or_semantic_incompatibility": "Old engine comparisons are inherited only after exact no-op/frame reconciliation. BACK predecessor-day partial excluded and preserved; replacement measured. Old-engine gains are not added twice.",
+    "missing_source_bytes_or_coverage": "Earlier SLOOS initial releases, older HY-OAS archive, full PIT breadth/mcap, CAPE/AAII vintages, FINRA release timing and inactive structural semantics remain unavailable or inadmissible.",
+    "gap_impact_classification": {
+      "market_and_benchmark_proxy_PIT": "BLOCKING_PROMOTION",
+      "full_PIT_breadth_and_older_HY": "MATERIAL_TO_INTERPRETATION",
+      "SLOOS_pre2017_warmup_history": "MATERIAL_TO_INTERPRETATION",
+      "CAPE_AAII_vintages_and_FINRA_release_clock": "MATERIAL_TO_INTERPRETATION",
+      "inactive_or_semantically_broken_G_slots": "MATERIAL_TO_INTERPRETATION",
+      "unavailable_clean_clone_external_restore": "BLOCKING_PROMOTION"
+    }
+  },
+  "advisory_effect": "NONE",
+  "override_or_fallback": "DETERMINISTIC_FALLBACK",
+  "material_effect": false,
+  "skip_reason": "jev_unavailable",
+  "state": "SKIPPED",
+  "failure_class": "CREDENTIALS_UNAVAILABLE",
+  "recorded_at_utc": "2026-09-27T15:43:00.211869+00:00"
+}

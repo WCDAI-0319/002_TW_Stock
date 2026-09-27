@@ -1,0 +1,31 @@
+{
+  "checkpoint": "MULTI_PATH_NEXT_ACTION",
+  "decision_class": "lawful_next_action_ranking",
+  "risk_level": "LOW",
+  "jev_invoked": false,
+  "input_scope": {
+    "choices": {
+      "PROFIT_AND_ENTRY": "Close the missing profit family with matched controls",
+      "CAPITAL_ROUTING": "Reconcile existing routing on corrected carrier",
+      "LIFECYCLE": "Compare existing fixed and dynamic winner regimes"
+    }
+  },
+  "input_evidence_hashes_or_compact_fingerprint": {
+    "sha256": "d79e0e7cf4c192dda2150c9582158154603a2b8984481c8c792d8d1fd7e88950"
+  },
+  "input_fingerprint": "d79e0e7cf4c192dda2150c9582158154603a2b8984481c8c792d8d1fd7e88950",
+  "result": null,
+  "confidence_or_uncertainty": null,
+  "deterministic_facts": {
+    "g_baseline_locked": true,
+    "prior_conclusions_inherited": true,
+    "future_outcomes_sealed": true
+  },
+  "advisory_effect": "NONE",
+  "override_or_fallback": "DETERMINISTIC_FALLBACK",
+  "material_effect": false,
+  "skip_reason": "jev_unavailable",
+  "state": "SKIPPED",
+  "failure_class": "CREDENTIALS_UNAVAILABLE",
+  "recorded_at_utc": "2026-09-27T14:31:55.030294+00:00"
+}

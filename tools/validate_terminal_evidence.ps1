@@ -57,4 +57,11 @@ if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -Liter
     }
 }
 
+$knowledgeRegistry = Join-Path $RepoPath 'CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'
+if (Test-Path -LiteralPath $knowledgeRegistry -PathType Leaf) {
+    $knowledgePython = (Get-Command python -ErrorAction Stop).Source
+    $knowledgeOutput = & $knowledgePython (Join-Path $RepoPath 'tools/research_conclusion_regression_audit.py') --repo $RepoPath 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:research_conclusion_regression:$($knowledgeOutput.Trim())" }
+}
+
 'PASS'

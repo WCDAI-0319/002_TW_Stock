@@ -1,0 +1,68 @@
+{
+  "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+  "decision_kind": "BOUNDED_RESEARCH_TRADEOFF_PACKAGE_NOT_PRODUCTION_SELECTION",
+  "finalists": [
+    {"candidate_id":"FRONT_MIDDLE_BACK", "display_id":"FRONT_MIDDLE_BACK_WITH_CURRENT_G", "role":"PRESERVED_INCUMBENT", "maturity":"PRE_EXECUTION_RESEARCH_FINALIST", "freeze_status":"NOT_FROZEN", "pit_status":"PIT_PROXY_RESEARCH_ONLY"},
+    {"candidate_id":"ROBUST_SELECT110_SEL070", "display_id":"SELECT070_WITH_YELLOW_ORANGE_1PCT_TARGET_CEILING_AND_CURRENT_G", "role":"CONDITIONAL_SIZING_RESEARCH_TRADEOFF", "maturity":"PRE_EXECUTION_RESEARCH_FINALIST", "freeze_status":"NOT_FROZEN", "pit_status":"PIT_PROXY_RESEARCH_ONLY", "definition":"FMB with GLOBAL signal-time ret20 percentile >=0.70; retain Dynamic Trend20 and BACK; apply 1% NAV per-code tradable target ceiling only when preceding known G is YELLOW or ORANGE; excess stays cash; untradable holdings exempt; mark-to-market drift is not a target violation."}
+  ],
+  "replacement_decision": "NO_AUTOMATIC_INCUMBENT_REPLACEMENT: 2022 MDD tradeoff, local threshold boundary, costs and source/PIT limits prevent CLEAR_ROBUST_WIN or production claim.",
+  "required_robustness_cells": [
+    "ROBUST_SELECT110_SEL065","ROBUST_SELECT110_SEL070","ROBUST_SELECT110_SEL080",
+    "ROBUST_SELECT110_GLOBAL","ROBUST_SELECT110_CAP0075","ROBUST_SELECT110_CAP0125",
+    "ROBUST_SELECT110_COST5","ROBUST_SELECT110_COST10","ROBUST_SELECT110_COST25",
+    "ROBUST_SELECT070_NOCAP","ROBUST_SELECT070_GLOBAL","ROBUST_SELECT070_CAP0075","ROBUST_SELECT070_CAP0125",
+    "ROBUST_SELECT070_COST5","ROBUST_SELECT070_COST10","ROBUST_SELECT070_COST25"
+  ],
+  "model_readiness": {
+    "maturity":"RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength":"Matched corrected-carrier historical effect: Select070 conditional ceiling +2.4468 pp mean vs FMB,7/8 invested years. Adaptive bounded research, not untouched out-of-sample statistical confirmation.",
+    "cross_year_regime_robustness":"2017-2025 YEARLY_RESET;2017 empty retained. 2019/2024/2025 improve but remain materially below 0050. 2022 return improves; MDD worsens.",
+    "strongest_year_dependence":"Largest incremental gain and strongest return year2020 excluded: +1.4142 pp vs FMB. Diagnostic years excluded: +2.1536 pp.",
+    "interaction_coverage_and_unresolved_interactions":"Four complete 3factor cubes and one selected 2factor cube; seven mandatory G-conditioned module families plus leader routing. Selected endpoint has its own non-double-counted main/pair/Shapley accounting. No global exhaustive-search claim.",
+    "parameter_neighborhood_stability":"Select .65/.70/.75 positive; .80 negative boundary preserved. Plateau midpoint .70, not highest-return .75, retained as tradeoff. Exact .0075/.0125 ceiling controls and integrated FMB front/middle neighbors recorded.",
+    "concentration_utilization_and_structural_side_effects":"Selected mean effective holdings about163 vs331; leader capital-day share36.33% vs26.47%; lower utilization and reduced leader-code capture are explicit. Ceiling constrains tradable targets, not locked positions or subsequent price drift.",
+    "downside_and_mdd_behavior":"2022 return improves from -3.9776% to -3.1673%, but2022 MDD worsens from -9.9785% to -10.7358%. Worst annual MDD improves from -23.8636% to -22.0742%. Not an unqualified dominance claim.",
+    "turnover_cost_and_execution_sensitivity":"Mean notional turnover approximately unchanged (-0.15%). Exact matched5/10/25bps sensitivity is diagnostic only; neither friction calibration nor action-budget optimization was performed. Execution viability remains unproven.",
+    "benchmark_dependence":"Fixed0050 total-return yearly-reset research reference. It is available and reproducible but not fully PIT-certified; primary diagnostic deficits remain large.",
+    "hindsight_and_leakage_risk":"One year-agnostic live rule; fixed hindsight leader labels and forward drawdown tags audit only. No2026 outcomes. Historical adaptive candidate selection and proxy-source risks remain.",
+    "candidate_uniqueness_vs_alternatives":"Incumbent retained; Select070+conditional ceiling is a distinct return/risk tradeoff. Select075 edge, fixed-lifecycle composites and ret20-tilt composites remain traceable alternatives, not silently erased or relabeled untested.",
+    "reproducibility_and_lineage_state":"G-first research lock, exact FMB no-op,18 legacy input-frame reconstructions, current input fingerprints, preserved original engines, required-cell verification and reviewed snapshot hashes. Clean-clone external-data restore not claimed.",
+    "unresolved_material_paths":"Production PIT/source certification, out-of-sample confirmation, realistic friction and separately authorized Job4.5 action burden. Bounded Job4 study complete only after required-cell verification and independent terminal review; no broader impossibility proof."
+  },
+  "data_readiness": {
+    "definition_complete":"Active research transformations defined; conceptual/inactive G sensor slots remain explicitly incomplete.",
+    "reference_complete":"Exact research pointers and hashes present; no transient ingress dependency.",
+    "bytes_present":"Used local carrier,2017-2025 archives, benchmark and G inputs verified; missing source families remain missing.",
+    "rebuildable":"Local pinned-input reconstruction verified. External/ignored historical inputs prevent claiming self-contained clean-clone reconstruction.",
+    "replay_verified":"Matched annual cohort/caps/PnL and FMB no-op checks;18 legacy scored/G/label frame matches.",
+    "pit_certified":false,
+    "restore_tested":"Scoped source/frame reconstruction and no-op tested; no full external-archive restore test.",
+    "source_provenance_integrity":"69 G slots classified:36 materialized,23 acquisition-pending,10 semantic fail-closed. Official source presence is not PIT proof.",
+    "decision_time_availability":"Signal/trigger-close to next observable open; BACK conditioned on actual entry-close through suspensions. SLOOS strict-next-session clock preserved; earlier same-session panel rejected.",
+    "legacy_engine_or_semantic_incompatibility":"Old engine comparisons are inherited only after exact no-op/frame reconciliation. BACK predecessor-day partial excluded and preserved; replacement measured. Old-engine gains are not added twice.",
+    "missing_source_bytes_or_coverage":"Earlier SLOOS initial releases, older HY-OAS archive, full PIT breadth/mcap, CAPE/AAII vintages, FINRA release timing and inactive structural semantics remain unavailable or inadmissible.",
+    "gap_impact_classification": {
+      "market_and_benchmark_proxy_PIT":"BLOCKING_PROMOTION",
+      "full_PIT_breadth_and_older_HY":"MATERIAL_TO_INTERPRETATION",
+      "SLOOS_pre2017_warmup_history":"MATERIAL_TO_INTERPRETATION",
+      "CAPE_AAII_vintages_and_FINRA_release_clock":"MATERIAL_TO_INTERPRETATION",
+      "inactive_or_semantically_broken_G_slots":"MATERIAL_TO_INTERPRETATION",
+      "unavailable_clean_clone_external_restore":"BLOCKING_PROMOTION"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type":"USER_GATE_AND_COORDINATOR_REVIEW; no READY publication or automatic Job4.5 execution",
+    "gpt_coordinator_model_class":"GPT-5.6 Sol, following the authorized ingress preference",
+    "gpt_reasoning_level":"High",
+    "codex_execution_profile":"GPT-6 Astra/High for any separately authorized semantic execution task; Luna only for bounded mechanical work if adequate. Effective current model/reasoning was not introspected.",
+    "rationale":"Two explicit research tradeoffs, source limits, cost sensitivity and preserved historical findings require semantic review before the user decides whether to authorize Job4.5.",
+    "context_scope":["README.md","CENTRAL/CURRENT_STATUS.md","CENTRAL/ACTIVE_JOB_CONTRACT.json","CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json","RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md","DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json"],
+    "cold_paths_to_avoid":["DATA/Initials/","unrelated RESULTS and HISTORY","2026 strategy outcomes","raw archives unless a cited reproducibility gate needs them"],
+    "expected_workload":"Compact decision-package review first; historical execution replay only after separate authority. No broad recovery or repeated root-cause discovery.",
+    "escalation_condition":"New task scope, source/PIT semantics, altered locked G, unsupported conclusion reversal, or a reserved user decision.",
+    "jev_start_and_decision_classes":"Retry synthetic then minimized context only when an environment credential is lawfully available; use readiness/risk/runtime triage at meaningful checkpoints, deterministic fallback otherwise.",
+    "supporting_evidence_hashes":"terminal_manifest semantic_review and exact_lineage_source_manifest.csv",
+    "configuration_source":"USER_AUTHORIZED_INGRESS_RUNTIME_PREFERENCE; advisory only, user runtime override wins",
+    "advisory_only":true
+  }
+}

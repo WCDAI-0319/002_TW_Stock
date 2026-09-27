@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
-  "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+  "contract_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+  "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
   "status": "COMPLETE",
   "mainline_job": "JOB4",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-27",
   "completed_on": "2026-09-27",
-  "phase": "JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5",
-  "objective": "Completed the full Job4 pre-execution envelope: G semantic completeness/source rescue, residual benchmark-capture attribution, bounded G and cross-module interaction research, supported integration, robustness, and finalist selection.",
+  "phase": "JOB4_CORRECTIVE_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5",
+  "objective": "Execute the authorized corrective: durable knowledge non-regression, live Jev, G closure before downstream tuning, prior-evidence reconciliation, matched G-conditioned module studies, composite capital-routing factorial and robustness.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -18,11 +18,13 @@
     "role": "MANDATORY_CHAMPION"
   },
   "finalist": {
-    "candidate_id": "FRONT_MIDDLE_BACK_WITH_CURRENT_G",
-    "maturity": "PRE_EXECUTION_FINALIST__RESEARCH_ONLY",
+    "decision_record": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+    "preserved_incumbent": "FRONT_MIDDLE_BACK",
+    "additional_research_tradeoff": "ROBUST_SELECT110_SEL070",
+    "replacement_decision": "NO_AUTOMATIC_INCUMBENT_REPLACEMENT",
+    "maturity": "PRE_EXECUTION_RESEARCH_FINALIST",
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
-    "freeze_status": "NOT_FROZEN",
-    "role": "SINGLE_JOB4_PREEXECUTION_FINALIST"
+    "freeze_status": "NOT_FROZEN"
   },
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
@@ -37,17 +39,17 @@
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-    "completed_blocks": [
-      "JOB4_ACTIVATION",
-      "G_SEMANTIC_COMPLETENESS_GOVERNANCE",
-      "FREE_PUBLIC_SOURCE_RESCUE",
-      "BENCHMARK_CAPTURE_ROOT_CAUSE",
-      "G_INCUMBENT_VS_CHALLENGERS",
-      "ALPHA_EXPOSURE_INTEGRATION",
-      "FULL_JOB4_ROBUSTNESS",
-      "TERMINAL_PREEXECUTION_FINALIST_PACKAGE"
+    "required_blocks": [
+      "KNOWLEDGE_NON_REGRESSION",
+      "JEV_LIVE_VALIDATION",
+      "G_BASELINE_CLOSURE",
+      "PRIOR_EVIDENCE_BATON",
+      "G_CONDITIONED_MODULES",
+      "COMPOSITE_FACTORIAL",
+      "LEADER_CAPITAL_ROUTING",
+      "ROBUSTNESS_AND_TERMINAL"
     ],
-    "terminal_gate": "JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5"
+    "terminal_gate": "JOB4_CORRECTIVE_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5"
   },
   "frozen_boundaries": [
     "Preserve Job1/Job2 frozen evidence and completed Job3/Job4 evidence.",
@@ -59,17 +61,24 @@
     "Do not delete or move quarantine/archive evidence without separate authority."
   ],
   "decision_summary": [
-    "FRONT_MIDDLE_BACK_WITH_CURRENT_G is the single pre-execution finalist.",
-    "RELAX_005, RELAX_010, and NO_G_CAP_UPPER_BOUND are diagnostic bounds only and are not finalist-eligible.",
-    "P2.4 SLOOS first-release coverage was rescued for 2017-2025 without a duplicate sensor or weight change.",
-    "FINRA margin debt is a separately named unweighted structural-vulnerability sidecar.",
-    "Formal PIT/source certification, breadth completeness, HY OAS archive coverage, CAPE/AAII vintages, benchmark deficits, downside, and cost remain explicit risks."
+    "Completed G-first baseline closure, all seven matched G-conditioned module families plus routing, four three-factor cubes and the selected two-factor cube, and bounded robustness: 60 complete series / 540 annual rows.",
+    "Retain FMB with current G; Select070 plus YELLOW/ORANGE 1% tradable-target ceiling is a research tradeoff, not an automatic replacement or CLEAR_ROBUST_WIN. Mean return gain 2.4468 pp, but 2022 MDD worsens and benchmark deficits persist.",
+    "JEV_CAPABILITY_BLOCKED: environment credentials unavailable; real adapter and lifecycle/readiness integration verified with honest deterministic fallback, not live-service certification.",
+    "Two independent exact-hash semantic reviews PASS. Historical source/PIT, adaptive-selection, realistic-friction and external-restore limitations remain explicit. No Job4.5 READY or execution, Freeze or production authorization."
   ],
   "reserved_user_decisions": [
     "Whether to accept the Job4 pre-execution finalist and authorize Job4.5.",
     "Formal production Freeze/adoption.",
     "Opening Job5, Job6, or 2026 outcomes."
   ],
-  "terminal_evidence": "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
-  "provenance": "Completed under the same ROADMAP_JOB RUNNING lock acquired at dispatch bb7c1e9bc396d93aa09cf44002cf3f31b152cfb1 with input blob b054361623f37b19ee8bf297284e2c3891366da3. Exact pushed-SHA governance CI and matching terminal ACK remain required by the finalizer."
+  "terminal_evidence": "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md",
+  "provenance": "Same READY rebound after exact bootstrap CI 36323721011 at c1a258205ba3d2cdf2f68422992fb98a59ccbd72; RUNNING c0ddadd09a11d3eabe363287b273933fc4ec077a; input blob 9f78b7371b145392a16d462c376e7f69b0a4a14b.",
+  "prior_terminal": {
+    "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+    "status": "SUPERSEDED_BY_USER_AUTHORIZED_CORRECTIVE_REOPEN",
+    "evidence": "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md"
+  },
+  "research_knowledge_required": true,
+  "terminal_status_sync_token": "JOB4CJEV",
+  "terminal_manifest": "DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json"
 }

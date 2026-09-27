@@ -172,7 +172,14 @@ def evaluate_checkpoint(
         return record
 
     if adviser is None:
+        try:
+            from tools.jev_adapter import resolve_adviser
+        except ModuleNotFoundError:
+            from jev_adapter import resolve_adviser
+        adviser = resolve_adviser()
+    if adviser is None:
         record.update({"state": "SKIPPED", "skip_reason": "jev_unavailable"})
+        record['failure_class'] = 'CREDENTIALS_UNAVAILABLE'
         return record
 
     payload = {
@@ -193,7 +200,11 @@ def evaluate_checkpoint(
                 raise ValueError("confidence/uncertainty must be a finite number when present")
             if not 0 <= float(confidence) <= 1:
                 raise ValueError("confidence/uncertainty must be between zero and one")
-    except Exception:
+    except Exception as error:
+        if type(error).__name__ == 'JevUnavailable':
+            record.update({'state':'SKIPPED','skip_reason':'jev_unavailable',
+                           'failure_class':str(error) if str(error) in {'CREDENTIALS_UNAVAILABLE','SERVICE_UNAVAILABLE','HTTP_401','HTTP_403','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504'} else 'SERVICE_FAILURE'})
+            return record
         record.update({"state": "SKIPPED", "skip_reason": "malformed_output"})
         return record
 
@@ -222,6 +233,8 @@ def evaluate_checkpoint(
     )
     if forbidden_fields:
         record["deterministic_facts"] = {**dict(deterministic_facts), "rejected_advisory_fields": forbidden_fields}
+    if isinstance(response.get('service_metadata'), Mapping):
+        record['service_metadata'] = dict(response['service_metadata'])
     if cache is not None:
         cached_record = copy.deepcopy(record)
         cached_record.pop("state", None)

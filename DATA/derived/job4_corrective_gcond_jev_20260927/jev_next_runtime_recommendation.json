@@ -1,0 +1,52 @@
+{
+  "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+  "decision_class": "runtime_model_recommendation",
+  "risk_level": "LOW",
+  "jev_invoked": false,
+  "input_scope": {
+    "choices": {
+      "COORDINATOR_REVIEW": "Coordinator reviews tradeoffs; no execution authorization",
+      "EXECUTOR_ONLY_AFTER_USER_TRANSITION": "Separate user gate required"
+    }
+  },
+  "input_evidence_hashes_or_compact_fingerprint": {
+    "sha256": "dba8b8843ab0d87d633551555e030caf22c7e293adda8bf99c0d0d628aaec56c"
+  },
+  "input_fingerprint": "dba8b8843ab0d87d633551555e030caf22c7e293adda8bf99c0d0d628aaec56c",
+  "result": null,
+  "confidence_or_uncertainty": null,
+  "deterministic_facts": {
+    "next_task_type": "USER_GATE_AND_COORDINATOR_REVIEW; no READY publication or automatic Job4.5 execution",
+    "gpt_coordinator_model_class": "GPT-5.6 Sol, following the authorized ingress preference",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "GPT-6 Astra/High for any separately authorized semantic execution task; Luna only for bounded mechanical work if adequate. Effective current model/reasoning was not introspected.",
+    "rationale": "Two explicit research tradeoffs, source limits, cost sensitivity and preserved historical findings require semantic review before the user decides whether to authorize Job4.5.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md",
+      "DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "unrelated RESULTS and HISTORY",
+      "2026 strategy outcomes",
+      "raw archives unless a cited reproducibility gate needs them"
+    ],
+    "expected_workload": "Compact decision-package review first; historical execution replay only after separate authority. No broad recovery or repeated root-cause discovery.",
+    "escalation_condition": "New task scope, source/PIT semantics, altered locked G, unsupported conclusion reversal, or a reserved user decision.",
+    "jev_start_and_decision_classes": "Retry synthetic then minimized context only when an environment credential is lawfully available; use readiness/risk/runtime triage at meaningful checkpoints, deterministic fallback otherwise.",
+    "supporting_evidence_hashes": "terminal_manifest semantic_review and exact_lineage_source_manifest.csv",
+    "configuration_source": "USER_AUTHORIZED_INGRESS_RUNTIME_PREFERENCE; advisory only, user runtime override wins",
+    "advisory_only": true
+  },
+  "advisory_effect": "NONE",
+  "override_or_fallback": "DETERMINISTIC_FALLBACK",
+  "material_effect": false,
+  "skip_reason": "jev_unavailable",
+  "state": "SKIPPED",
+  "failure_class": "CREDENTIALS_UNAVAILABLE",
+  "recorded_at_utc": "2026-09-27T15:43:00.215114+00:00"
+}

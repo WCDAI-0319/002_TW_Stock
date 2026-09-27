@@ -209,8 +209,8 @@ class JevCheckpointTests(unittest.TestCase):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
-        self.assertIn(contract["status"], {"ACTIVE", "COMPLETE"})
-        self.assertEqual("JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927", contract["task_id"])
+        self.assertIn(contract["status"], {"ACTIVE", "COMPLETE", "BLOCKED", "FAILED"})
+        self.assertEqual(contract["task_id"], contract["contract_id"])
         self.assertEqual("JOB4", contract["mainline_job"])
         self.assertEqual("FRONT_MIDDLE_BACK", contract["incumbent"]["candidate_id"])
         self.assertEqual("NOT_FROZEN", contract["incumbent"]["freeze_status"])
@@ -231,8 +231,11 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertFalse(authorization["freeze_authorized"])
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
-        self.assertIn("JOB4PGS", current.split("## Next Gate", 1)[1])
-        self.assertIn("JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5", current)
+        contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
+        self.assertIn(contract["terminal_status_sync_token"], current.split("## Next Gate", 1)[1])
+        self.assertIn(contract["task_id"], current)
+        if contract["status"] == "COMPLETE":
+            self.assertIn(contract["phase"], current)
 
     def test_fingerprint_is_stable_under_object_key_order(self):
         first = fingerprint_input("TASK_START_CONTEXT", {"b": 2, "a": 1}, {"x": "7" * 64})

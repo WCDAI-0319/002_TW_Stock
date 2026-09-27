@@ -23,6 +23,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/ROADMAP.md` owns the approved mainline sequence.
 - `CENTRAL/CURRENT_STATUS.md` owns current mainline state and blockers.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
+- `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json` owns durable research conclusions, exact evidence and allowed conditions for reopening them; task batons inherit applicable conclusions.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
 - `CENTRAL/SKILL_ROUTING_POLICY.json` owns deterministic generic-skill routing; `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` owns its deferred review cadence; `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns the one active pointer-based Job Decision Envelope.
 - `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.

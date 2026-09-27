@@ -319,6 +319,7 @@ def replay_candidate(
     diagnostic_labels: pd.DataFrame | None = None,
     transaction_cost_bps: float = 0.0,
     capture_exposure: bool = False,
+    replay_function=None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     candidate_dir = output_root / "replays" / candidate_id
     candidate_dir.mkdir(parents=True, exist_ok=True)
@@ -334,7 +335,9 @@ def replay_candidate(
     cache_paths = [cached_manifest, cached_metrics, cached_state, cached_pnl]
     if capture_exposure:
         cache_paths.append(cached_exposure)
-    if all(path.exists() for path in cache_paths):
+    # A policy/diagnostic injector has additional inputs unknown to this legacy
+    # cache. Its caller must own explicit fingerprints; never silently reuse here.
+    if replay_function is None and all(path.exists() for path in cache_paths):
         cached = json.loads(cached_manifest.read_text(encoding="utf-8"))
         if (cached.get("candidate_id") == candidate_id
                 and cached.get("g_ledger_sha256") == sha256(g_path)
@@ -378,7 +381,7 @@ def replay_candidate(
             raise ValueError("candidate G cap application mismatch")
         relevant = set(year_trades.code.astype(str).str.zfill(4))
         year_market = market.loc[market.code.astype(str).str.zfill(4).isin(relevant)].copy()
-        nav, events, exposure, stats = replay_year_target_weight(
+        nav, events, exposure, stats = (replay_function or replay_year_target_weight)(
             year_trades, year_market, execution_caps, sessions,
             transaction_cost_bps=transaction_cost_bps,
         )

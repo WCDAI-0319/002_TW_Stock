@@ -1,18 +1,20 @@
 # Current Status
 
-mainline_status: `JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5`
-governance_status: `GOVERNANCE_TRANSITION_REPAIRED__JOB4_COMPLETE`
-job_status: `JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927__COMPLETE`
+mainline_status: `JOB4_CORRECTIVE_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5`
+governance_status: `GOVERNANCE_REOPEN_REPAIRED__KNOWLEDGE_NON_REGRESSION_ENFORCED`
+job_status: `JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927__COMPLETE`
+terminal_status_sync_token: `JOB4CJEV`
 
-## Operative truth
+The corrective Job4 research package is complete: G-first locked baseline, seven matched G-conditioned module families plus routing, four three-factor cubes and one selected two-factor cube, leader-capital attribution and bounded robustness (60 complete series / 540 annual rows). Two independent exact-hash semantic reviews passed. Prior Job3/JOB3FBM and Job4 evidence are preserved; only the prior Job4 verdict is superseded.
 
-- Job4 is complete. `FRONT_MIDDLE_BACK_WITH_CURRENT_G` is the single `PRE_EXECUTION_FINALIST__RESEARCH_ONLY`; it remains `PIT_PROXY_RESEARCH_ONLY / NOT_FROZEN`.
-- The exact Job3 FRONT/MIDDLE/BACK 2^3 cube and a matched CURRENT/no-G by BASE/FMB 2x2 establish the integration evidence. G relaxations improve mean return but worsen downside; no-G falls to about -12.83% in 2022 with about -32.50% worst MDD and is diagnostic only.
-- The 2019/2024/2025 benchmark gaps are exactly bridged across an unresolved universe/selector/target-allocation remainder, outer G participation, and non-double-counted FRONT/MIDDLE/BACK Shapley contributions. The unavailable portfolio-level universe-to-target join remains explicitly unknown.
-- P2.4 SLOOS now has a reused 2017-2025 first-release rescue panel without a duplicate sensor or weight change. FINRA margin debt is an unweighted structural-vulnerability sidecar. Full Taiwan breadth, older P2.1 archive, CAPE vintages, and complete AAII history remain source/PIT gaps.
-- Formal PIT/source certification, 2022 downside, cost sensitivity, and large residual benchmark deficits prevent production or Freeze claims. Jev was unavailable, so all lifecycle checkpoints use audited deterministic fallbacks.
-- Job4.5, Freeze, production promotion, Job5, Job6, quarantine/archive deletion, and 2026 outcomes remain unauthorized.
+Retain FRONT_MIDDLE_BACK with current G as incumbent. The additional Select070 plus YELLOW/ORANGE 1% per-code tradable-target ceiling is a research tradeoff, not an automatic replacement or CLEAR_ROBUST_WIN: mean return improves 2.4468 pp over FMB, while 2022 MDD worsens. Benchmark deficits, adaptive historical selection, source/PIT limits, cost sensitivity and external-restore limitations remain explicit. Both options remain PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN.
+
+Jev status: `JEV_CAPABILITY_BLOCKED` (environment credentials unavailable). Real adapter, lifecycle checkpoints, separate model/data readiness and next-runtime recommendation are recorded with honest deterministic fallback; live-service integration success is not claimed.
+
+Evidence: `RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md`; exact lineage and decision pointers: `DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json`. Durable inherited conclusions: `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`. Dispatch owns remote publication/ACK state; local COMPLETE evidence alone does not imply terminal sync.
+
+Job4.5, Freeze, production promotion, Job5/6, quarantine/archive deletion and 2026 strategy outcomes remain unauthorized. No downstream READY is published.
 
 ## Next Gate
 
-`JOB4PGS` is terminally synchronized as `JOB4_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5`. A separate explicit user transition and matching READY pair are required before Job4.5 may begin.
+JOB4CJEV: stop at `JOB4_CORRECTIVE_PREEXECUTION_FINALIST__AWAITING_USER_DECISION_FOR_JOB4_5`. User/coordinator reviews the two research options and residual risks; any Job4.5 transition requires separate explicit authority. No automatic execution or Freeze.

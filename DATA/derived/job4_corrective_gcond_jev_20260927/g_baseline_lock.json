@@ -1,0 +1,197 @@
+{
+  "status": "JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY",
+  "selected": "CURRENT_REBUILT",
+  "initial_lock_recorded_at_utc": "2026-09-27T14:30:01.936241+00:00",
+  "metadata_revision": "Explicit proxy/equivalent/redesign distinction and portable LF hashes; G states, caps and selection unchanged.",
+  "production_freeze": false,
+  "engine_identity": "COMPOSITION_027__LIGHT_SWITCH_015",
+  "sensor_set": "g_69_sensor_closure.csv; 36 materialized, 23 acquisition-pending, 10 semantic fail-closed; coverage is time-varying",
+  "new_sidecars_admitted": [],
+  "sensor_weights": {
+    "P1.1": 0.23148933733012875,
+    "P1.16": 0.9250129859594629,
+    "P1.2": 2.4445824791336537,
+    "P1.3": 1.4239538389045785,
+    "P1.4": 5.6748417321167235,
+    "P1.5": 2.6706492535307236,
+    "P1.6": 0.6294703730247299,
+    "P2.1": 4.381060524388335,
+    "P2.2": 1.010198195814349,
+    "P2.3": 2.872994534718189,
+    "P2.4": 0.24651930614920006,
+    "P2.5": 1.323818719285768,
+    "P2.6": 2.7873585297767076,
+    "P2.7": 2.3780501898674498,
+    "P3.1": 0.8718263264177787,
+    "P3.10": 4.323556827610817,
+    "P3.2": 0.9113417559449093,
+    "P3.3": 1.6871197185039217,
+    "P3.4": 3.6681734597198425,
+    "P3.5": 0.13301205450934,
+    "P3.6": 2.3849582485969276,
+    "P3.7": 2.0200116086964623,
+    "P4.1": 0.8107695979465321,
+    "P4.2": 0.8072712007862671,
+    "P4.3": 2.150858193326086,
+    "P4.4a": 0.0011174942880239004,
+    "P4.5": 3.9485581175490956,
+    "P4.6": 0.9994870200218274,
+    "P4.7": 0.21880475095271545,
+    "P4.8": 2.163133625129451,
+    "P5.1": 4.8,
+    "P6.2": 0.43903547844974183,
+    "P6.4": 1.5778310510415061,
+    "P6.5": 1.9712556447380742,
+    "P6.7": 0.011877825770677707,
+    "P7.5": 3.2
+  },
+  "pool_budgets": {
+    "P1": 23.07981204135134,
+    "P2": 19.0452292749459,
+    "P3": 21.573800084217844,
+    "P4": 14.775230999207723,
+    "P5": 6.75597670615463,
+    "P6": 8.416684942759677,
+    "P7": 6.353265951362891
+  },
+  "controls": {
+    "yellow_stress_breadth": 0.5,
+    "yellow_velocity": 70.0,
+    "orange_stress_breadth": 1.5,
+    "orange_min_non_p7_pools": 2.0,
+    "orange_velocity": 95.0,
+    "orange_min_velocity_pools": 2.0,
+    "orange_extreme_percentile": 98.5,
+    "orange_secondary_percentile": 95.0,
+    "orange_secondary_count": 3.0,
+    "pressure_decay": 0.9,
+    "pressure_increment": 4.0,
+    "pressure_stress_floor": 1.0,
+    "pressure_red": 25.0,
+    "red_velocity": 95.0,
+    "fast_red_min_pools": 2.0,
+    "fast_red_min_accelerations": 2.0,
+    "extreme_red_velocity": 99.0,
+    "extreme_red_min_pools": 2.0,
+    "catastrophic_percentile": 99.5,
+    "catastrophic_sensor_count": 2.0,
+    "single_pool_percentile": 95.0,
+    "single_pool_sensor_count": 2.0,
+    "single_pool_velocity": 99.0,
+    "single_pool_confirmation_observations": 2.0,
+    "p1_acceleration_velocity": 85.0,
+    "p1_acceleration_ratio": 1.25,
+    "p1_p3_window_min": 1.0,
+    "p1_p3_window_max": 5.0,
+    "p1_p3_deterioration": 20.0,
+    "p1_p3_velocity": 85.0,
+    "p1_p3_strong_velocity": 95.0
+  },
+  "aggregation": "0.70 weighted mean + 0.30 weighted top-two tail",
+  "states_and_caps": {
+    "GREEN": 1.0,
+    "YELLOW": 0.8,
+    "ORANGE": 0.5,
+    "RED": 0.0,
+    "NA": 0.0
+  },
+  "recovery": "wave2 caps at 0.65 only when not RED; marker is separate from g_state, not a new state; no redesign",
+  "recovery_wave2_sessions": 0,
+  "source_status": "PIT_PROXY_RESEARCH_ONLY; input-specific certification and semantic gaps retained",
+  "unresolved_gaps": [
+    "pre-2017 SLOOS initial-release history for warmup",
+    "HY OAS older archive",
+    "dated full-universe breadth/mcap",
+    "CAPE historical bytes/vintage",
+    "AAII full history/PIT",
+    "FINRA actual historical release timing",
+    "broken structural slot semantics"
+  ],
+  "source_attempts": "source_acquisition_attempts.json; no new admissible bytes; missing data not zero risk",
+  "sloos_correction": "Already in incumbent. 36 releases -> 21 valid post-warmup; strictly-next Taiwan session. New rescue panel has 20/21 earlier dates; not promoted.",
+  "prior_g_conditioned_compatibility": "Exact G state/cap no-op; downstream accounting changed previously, so matched corrected-carrier transfer studies are still required.",
+  "rejected_challengers": {
+    "G_CLOSURE__EARLY_RISK_ORANGE90": {
+      "not_uniformly_better_dimensions": [
+        "mean_return",
+        "excess_ex2020"
+      ],
+      "decision": "KEEP_CURRENT_RESEARCH_BASELINE; challenger tradeoff preserved"
+    },
+    "G_CLOSURE__FALSE_BRAKE_YELLOW75": {
+      "not_uniformly_better_dimensions": [
+        "return2022",
+        "mdd2022"
+      ],
+      "decision": "KEEP_CURRENT_RESEARCH_BASELINE; challenger tradeoff preserved"
+    }
+  },
+  "decision_rule": "Keep incumbent unless challenger improves return/robustness without deterioration in downside controls; do not hide tradeoffs.",
+  "lineage": [
+    {
+      "path": "CODE/tw_g/engine.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "45b5d301528f33050984d88d93c680cd7b42df885133980b73e58f7f96e7c245"
+    },
+    {
+      "path": "CODE/tw_g/materialize.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "808eaa14a6ccfa396dc097d94510dd54dc56d5ff6d67897f5f19bdbd9de59791"
+    },
+    {
+      "path": "DATA/derived/job2_g_gate/job2_full_composition_20260919/G_COMPOSITION_STAGE_LOCK.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "10a2615205b628240d398ff8ab25fc1ebf04c0005a04a8b9b6a102f7108e693d"
+    },
+    {
+      "path": "DATA/derived/job2_g_gate/job2_light_switch_20260919/light_switch_candidate_controls.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "20f42f048f157b2b856cc57c4b0660878bc419440bc0dc816adda95357c5f745"
+    },
+    {
+      "path": "DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay/sensor_source_certification_matrix.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "cb44868d07672c734267cb889825efe3e35cd73fd77b1d958c2f158d61b380b8"
+    },
+    {
+      "path": "DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay/sensor_risk_observations.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6c5eb1a8eac59f994d03504de677f18920ab85047339bec5035f41fa9efdf60c"
+    },
+    {
+      "path": "DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay/source_manifest.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5f50569ffd0c4040a71071c0f13a496fe4cf8d62295e6e4f7b162303a1d57b98"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/CURRENT_REBUILT/daily_g_ledger.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "307f72cd6755852535b25ea68f38d1dfe43f96783c292cc68413179bf87cf0e0"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_engine_reproduction.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d8155ab0bf7e86e0d8aa900a4d507308d8ad3cde815f0739b40c0752a101db87"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure_portfolio_annual.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6481408547943d91266d1f6f03d045c210de660495f73bde48ccfec208db0377"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure_portfolio_summary.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "2e0aab81a1a24f149a647730ed4c871d7412dc59c9a1aaa8970a6b151cd612bc"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_early_risk_false_brake_diagnostics.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6eef8b397aba2d75472312fe9620256369f8c86fc494b586bfe41b1aabab7e24"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_69_sensor_closure.csv",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3e94d5408202bcf38f336488fd92da5f148bfa9271a91fb735dfc1632f6ac59a"
+    }
+  ]
+}

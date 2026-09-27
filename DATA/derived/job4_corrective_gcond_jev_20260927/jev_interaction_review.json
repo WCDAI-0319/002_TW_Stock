@@ -1,0 +1,30 @@
+{
+  "checkpoint": "INTERACTION_REVIEW",
+  "decision_class": "interaction_coverage_review",
+  "risk_level": "MEDIUM",
+  "jev_invoked": false,
+  "input_scope": {
+    "choices": {
+      "FACTORIAL_ROUTING": "Separate ret20, tier allocation and revenue main effects and synergy",
+      "LIFECYCLE_ROUTING": "Test surviving lifecycle and capital routing jointly"
+    }
+  },
+  "input_evidence_hashes_or_compact_fingerprint": {
+    "sha256": "ff5f931cf70b461587abcbe986175334ec64e2a8cc3ed20aa3c4a08792f085b8"
+  },
+  "input_fingerprint": "ff5f931cf70b461587abcbe986175334ec64e2a8cc3ed20aa3c4a08792f085b8",
+  "result": null,
+  "confidence_or_uncertainty": null,
+  "deterministic_facts": {
+    "single_removal_ablations_complete": true,
+    "fmb_eight_cell_inherited": true,
+    "g_baseline_locked": true
+  },
+  "advisory_effect": "NONE",
+  "override_or_fallback": "DETERMINISTIC_FALLBACK",
+  "material_effect": false,
+  "skip_reason": "jev_unavailable",
+  "state": "SKIPPED",
+  "failure_class": "CREDENTIALS_UNAVAILABLE",
+  "recorded_at_utc": "2026-09-27T15:04:55.768395+00:00"
+}

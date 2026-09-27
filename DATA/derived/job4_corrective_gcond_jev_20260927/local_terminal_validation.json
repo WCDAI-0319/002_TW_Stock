@@ -1,0 +1,14 @@
+{
+  "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+  "validated_on": "2026-09-27",
+  "scope": "Local terminal package before main commit; remote exact-SHA CI and dispatch ACK are separate gates.",
+  "research_conclusion_regression_audit": {"status": "PASS", "violations": [], "base_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"},
+  "terminal_evidence_validation": {"status": "PASS", "token": "JOB4CJEV"},
+  "unit_and_regression_tests": {"status": "PASS", "tests_run": 144, "seconds": 140.066, "suite": "All unittest modules declared by .github/workflows/governance.yml"},
+  "repository_ownership_audit": {"status": "PASS", "violations": []},
+  "model_version_governance": "CUTOVER",
+  "model_version_cutover": "CUTOVER",
+  "model_reference_candidate": "PASS",
+  "secret_pattern_scan": "No matching private-key, OpenAI-key or GitHub-token patterns in current corrective outputs and new task research/adapter source files; credential values were not read.",
+  "remote_publication": "NOT_ASSERTED_BY_LOCAL_VALIDATION"
+}

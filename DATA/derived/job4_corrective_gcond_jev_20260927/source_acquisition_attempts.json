@@ -1,0 +1,31 @@
+[
+  {
+    "source": "DRTSCILM",
+    "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=DRTSCILM",
+    "requested_historical_end": "2025-12-31",
+    "status": "UNAVAILABLE",
+    "failure_class": "RemoteDisconnected"
+  },
+  {
+    "source": "DRTSCIS",
+    "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=DRTSCIS",
+    "requested_historical_end": "2025-12-31",
+    "status": "UNAVAILABLE",
+    "failure_class": "TimeoutError"
+  },
+  {
+    "source": "AAII",
+    "url": "https://www.aaii.com/files/surveys/sentiment.xls",
+    "requested_historical_end": "2025-12-31",
+    "status": "UNAVAILABLE",
+    "failure_class": "HTTPError",
+    "http_status": 403
+  },
+  {
+    "source": "CAPE",
+    "url": "https://www.econ.yale.edu/~shiller/data/ie_data.xls",
+    "requested_historical_end": "2025-12-31",
+    "status": "UNAVAILABLE",
+    "failure_class": "URLError"
+  }
+]

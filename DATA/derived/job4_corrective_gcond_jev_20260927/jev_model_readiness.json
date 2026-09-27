@@ -1,0 +1,41 @@
+{
+  "checkpoint": "MODEL_READINESS",
+  "decision_class": "model_maturity_and_readiness",
+  "risk_level": "MEDIUM",
+  "jev_invoked": false,
+  "input_scope": {
+    "choices": {
+      "RESEARCH_CANDIDATE": "Research evidence with unresolved promotion limits",
+      "PROMOTION_BLOCKED": "Do not promote"
+    }
+  },
+  "input_evidence_hashes_or_compact_fingerprint": {
+    "sha256": "3d4b4ce20a4497801b933d8509a6370d1c636c335f41a2d6c94fbd63f31d35fd"
+  },
+  "input_fingerprint": "3d4b4ce20a4497801b933d8509a6370d1c636c335f41a2d6c94fbd63f31d35fd",
+  "result": null,
+  "confidence_or_uncertainty": null,
+  "deterministic_facts": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "Matched corrected-carrier historical effect: Select070 conditional ceiling +2.4468 pp mean vs FMB,7/8 invested years. Adaptive bounded research, not untouched out-of-sample statistical confirmation.",
+    "cross_year_regime_robustness": "2017-2025 YEARLY_RESET;2017 empty retained. 2019/2024/2025 improve but remain materially below 0050. 2022 return improves; MDD worsens.",
+    "strongest_year_dependence": "Largest incremental gain and strongest return year2020 excluded: +1.4142 pp vs FMB. Diagnostic years excluded: +2.1536 pp.",
+    "interaction_coverage_and_unresolved_interactions": "Four complete 3factor cubes and one selected 2factor cube; seven mandatory G-conditioned module families plus leader routing. Selected endpoint has its own non-double-counted main/pair/Shapley accounting. No global exhaustive-search claim.",
+    "parameter_neighborhood_stability": "Select .65/.70/.75 positive; .80 negative boundary preserved. Plateau midpoint .70, not highest-return .75, retained as tradeoff. Exact .0075/.0125 ceiling controls and integrated FMB front/middle neighbors recorded.",
+    "concentration_utilization_and_structural_side_effects": "Selected mean effective holdings about163 vs331; leader capital-day share36.33% vs26.47%; lower utilization and reduced leader-code capture are explicit. Ceiling constrains tradable targets, not locked positions or subsequent price drift.",
+    "downside_and_mdd_behavior": "2022 return improves from -3.9776% to -3.1673%, but2022 MDD worsens from -9.9785% to -10.7358%. Worst annual MDD improves from -23.8636% to -22.0742%. Not an unqualified dominance claim.",
+    "turnover_cost_and_execution_sensitivity": "Mean notional turnover approximately unchanged (-0.15%). Exact matched5/10/25bps sensitivity is diagnostic only; neither friction calibration nor action-budget optimization was performed. Execution viability remains unproven.",
+    "benchmark_dependence": "Fixed0050 total-return yearly-reset research reference. It is available and reproducible but not fully PIT-certified; primary diagnostic deficits remain large.",
+    "hindsight_and_leakage_risk": "One year-agnostic live rule; fixed hindsight leader labels and forward drawdown tags audit only. No2026 outcomes. Historical adaptive candidate selection and proxy-source risks remain.",
+    "candidate_uniqueness_vs_alternatives": "Incumbent retained; Select070+conditional ceiling is a distinct return/risk tradeoff. Select075 edge, fixed-lifecycle composites and ret20-tilt composites remain traceable alternatives, not silently erased or relabeled untested.",
+    "reproducibility_and_lineage_state": "G-first research lock, exact FMB no-op,18 legacy input-frame reconstructions, current input fingerprints, preserved original engines, required-cell verification and reviewed snapshot hashes. Clean-clone external-data restore not claimed.",
+    "unresolved_material_paths": "Production PIT/source certification, out-of-sample confirmation, realistic friction and separately authorized Job4.5 action burden. Bounded Job4 study complete only after required-cell verification and independent terminal review; no broader impossibility proof."
+  },
+  "advisory_effect": "NONE",
+  "override_or_fallback": "DETERMINISTIC_FALLBACK",
+  "material_effect": false,
+  "skip_reason": "jev_unavailable",
+  "state": "SKIPPED",
+  "failure_class": "CREDENTIALS_UNAVAILABLE",
+  "recorded_at_utc": "2026-09-27T15:43:00.210877+00:00"
+}
