@@ -17,10 +17,12 @@ bootstrap_preflight_reopen_required: true
 The user explicitly rejects the prior Job4 terminal as premature and authorizes a bounded corrective reopen of Job4.
 
 The corrective MUST:
-1. restore the original Job4 role of G-conditioned specialization across downstream modules, including Select, Entry, Profit, Exit, Allocation/M, Sizing and lifecycle behavior where decision-time evidence supports state-specific rules;
-2. reuse the already completed 2019/2024/2025 diagnosis/countermeasure/result evidence instead of repeating root-cause discovery or relabeling known findings as unknown;
-3. make Jev actually callable in the local/Codex workflow and use it at applicable decision checkpoints;
-4. finish Job4 only after the unresolved leader-capital-routing / weak-name-dilution problem and G-conditioned module interactions receive a serious reuse-first corrective search and robustness review.
+1. permanently govern durable research conclusions so established evidence cannot silently regress from KNOWN/SUPPORTED to UNKNOWN;
+2. resolve and lock a research-only Job4 G baseline BEFORE any new G-conditioned downstream module tuning;
+3. restore the original Job4 role of G-conditioned specialization across downstream modules, including Select, Entry, Profit, Exit, Allocation/M, Sizing and lifecycle behavior where decision-time evidence supports state-specific rules;
+4. reuse the already completed 2019/2024/2025 diagnosis/countermeasure/result evidence instead of repeating root-cause discovery or relabeling known findings as unknown;
+5. make Jev actually callable in the local/Codex workflow and use it at applicable decision checkpoints;
+6. finish Job4 only after the unresolved leader-capital-routing / weak-name-dilution problem and G-conditioned module interactions receive a serious reuse-first corrective search and robustness review.
 
 Job4.5 remains unauthorized. No Freeze, Job5, Job6, or 2026 outcome access.
 
@@ -89,6 +91,110 @@ After repaired preflight:
 - preserve all prior evidence;
 - Job4.5 remains unauthorized;
 - 2026 sealed.
+
+
+# Block 1A — Research knowledge non-regression governance
+
+The repeated rediscovery of already established research conclusions is a governance defect and MUST be repaired in this task before new model research proceeds.
+
+Create a canonical owner:
+
+CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json
+
+Purpose:
+- record durable research questions whose current conclusion is established strongly enough that future work must inherit it;
+- separate KNOWN/SUPPORTED/FALSIFIED facts from STILL_UNKNOWN;
+- bind each conclusion to exact evidence pointers/hashes;
+- define the only conditions under which a conclusion may be reopened, weakened, superseded, or marked unknown.
+
+Minimum schema per question:
+- question_id;
+- scope/module;
+- canonical_conclusion;
+- status: KNOWN | SUPPORTED | FALSIFIED | OPEN;
+- evidence_pointers;
+- evidence_hashes where practical;
+- established_by_tasks;
+- supersedes;
+- still_unknown;
+- falsified_paths / rejected_repairs;
+- allowed_reopen_conditions;
+- last_verified_main_sha.
+
+Seed at minimum:
+BENCHMARK_GAP_2019_2024_2025
+with the evidence-backed conclusion that wholesale leader absence is not the primary unresolved mechanism; leader/strong-name capture is substantial while capital concentration/routing, weak-name dilution and winner lifecycle remain material, with prior countermeasures/results preserved.
+
+Also seed durable conclusions for:
+- FRONT/MIDDLE/BACK effects and limits;
+- ret20 + Allocation-034 + revenue-strength leader-capital-routing evidence;
+- prior G-conditioned module experiments and their matched GLOBAL falsifications/survivors;
+- current G relax/no-G downside trade-off;
+- source/PIT facts that are independently durable enough to prevent rediscovery.
+
+Implement a deterministic audit tool, e.g.:
+tools/research_conclusion_regression_audit.py
+
+Terminal/governance CI must fail closed when a new terminal package:
+- changes KNOWN/SUPPORTED to UNKNOWN/OPEN without an allowed reopen condition and new contrary evidence;
+- resurrects a FALSIFIED path as untested/current without explicit new evidence;
+- claims a previously tested repair was never tested;
+- omits a directly applicable canonical conclusion from a research task's inherited evidence baton;
+- contradicts a canonical conclusion without naming the evidence that supersedes it.
+
+This registry is not a dumping ground for every experiment. Only durable conclusions that materially constrain future research belong here.
+CURRENT_STATUS stays concise and points to this registry instead of duplicating its contents.
+
+# Block 1B — G must be resolved before G-conditioned module tuning
+
+G is NOT yet assumed final.
+
+Before any new G-conditioned Select/Entry/Profit/Exit/Allocation/Sizing/lifecycle tuning, complete a dedicated G closure gate.
+
+The gate order is mandatory:
+
+1. verify current G exact engine/state/cap semantics and all current 69-sensor architecture;
+2. inherit the Job4 G semantic-completeness matrix and source-rescue results;
+3. finish all lawful high-value G source/PIT rescue paths within this contract, including already identified SLOOS rescue and the remaining breadth/HY-OAS/CAPE/AAII/structural-vulnerability gaps where actionable;
+4. distinguish:
+   - exact incumbent sensor;
+   - semantic-equivalent source repair;
+   - new sidecar/challenger;
+   - inactive conceptual slot;
+   - unresolved source/PIT gap;
+5. evaluate CURRENT_G against only lawful, source/PIT-admissible G challengers and structural-vulnerability/fast-risk interaction formulations;
+6. explicitly measure both:
+   - EARLY_RISK_DETECTION;
+   - FALSE_BRAKE_REDUCTION;
+7. preserve 2022 downside, MDD, RED zero-cap, Recovery, and cross-year robustness;
+8. select one research-only Job4 G baseline or <=3 genuine G trade-off finalists.
+
+The selected G state must then be recorded as:
+
+JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY
+
+This is NOT production Freeze.
+
+The G baseline lock must pin:
+- exact G engine identity;
+- exact sensor/sidecar set;
+- weights/aggregation semantics;
+- state taxonomy;
+- G caps;
+- Recovery interaction;
+- source/PIT status by contributing input;
+- unresolved data gaps;
+- exact lineage/hashes;
+- reasons rejected G challengers failed.
+
+If no lawful challenger robustly beats Current G, CURRENT_G may become JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY, but only after this closure gate proves it.
+
+Hard sequencing rule:
+NO new G-conditioned downstream module tuning may begin until JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY exists.
+
+Existing historical G-conditioned experiments may be READ/REUSED before the lock for evidence synthesis, but may not be treated as directly transferable to a changed G baseline without semantic/state reconciliation.
+
+If the selected G baseline changes state definitions, sensor timing, or cap semantics materially, prior G-conditioned module evidence must be compatibility-audited before reuse.
 
 # Block 2 — Make Jev actually live
 
@@ -190,7 +296,9 @@ Remaining uncertainty is the best decision-time capital-routing / module-conditi
 
 # Block 4 — Restore full Job4 G-conditioned module scope
 
-Job4 may specialize downstream model behavior by G state, while outer G cap and safety constraints remain authoritative.
+ENTRY CONDITION: JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY must already exist with exact lineage and compatibility status.
+
+Job4 may specialize downstream model behavior by the selected locked Job4 G research baseline state, while outer G cap and safety constraints remain authoritative.
 
 Eligible module families:
 - Select
@@ -284,6 +392,8 @@ Use matched GLOBAL controls to separate "good rule everywhere" from "actually G-
 # Block 8 — Robustness and completion standard
 
 Job4 may only return to PRE-EXECUTION FINALIST status after:
+- research knowledge registry + conclusion-regression audit PASS;
+- JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY exists and its G closure package is complete;
 - 2017-2025 YEARLY_RESET;
 - exact 0050 yearly comparison;
 - 2022 downside/control;
@@ -307,6 +417,9 @@ Job4.5 remains execution/action-burden optimization and is not entered.
 
 Produce:
 - RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md
+- CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json
+- G baseline closure result/manifest identifying JOB4_G_BASELINE_LOCKED_RESEARCH_ONLY
+- research_conclusion_regression_audit result
 - machine terminal manifest
 - prior_evidence_causal_baton.csv
 - g_conditioned_module_matrix.csv
