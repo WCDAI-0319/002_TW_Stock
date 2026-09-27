@@ -71,7 +71,7 @@ Do not redesign G from zero merely because source certification is incomplete.
 
 Job 1 is a pure core alpha baseline and may not consume G as an active Select/Entry/Profit/Exit input or tune alpha rules by G state. Calendar years remain post-hoc robustness and attribution dimensions only; they may not select live parameters. F1 remains frozen/provisional only as a compatibility interface for future work and may not be retuned in Job 1.
 
-Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Under the current Roadmap, Job 3 may research bounded, year-agnostic downstream G participation and G x I/M/lifecycle interactions as part of the general solution; Job 3.5 owns execution optimization; Job 4 owns final integration and adversarial robustness. No alpha branch may redefine or tune G from alpha outcomes.
+Job 2 owns formal Market Safety/G, Crash, Recovery, capital allocation, sizing, portfolio exposure implementation, add/reduce logic, cross-branch capital allocation, NAV, and compounding. Under the current Roadmap, completed Job 3 supplies the year-agnostic general solution; Job 4 owns pre-execution alpha/exposure integration, residual benchmark-capture attribution, and adversarial robustness; Job 4.5 owns execution optimization, Add/Reduce, action burden, and cost policy. No alpha branch may redefine or tune G from alpha outcomes.
 
 #### Approved downstream G research interface
 

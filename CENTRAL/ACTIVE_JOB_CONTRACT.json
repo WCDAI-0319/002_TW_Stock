@@ -3,17 +3,20 @@
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
   "contract_id": "GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927",
   "task_id": "GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927",
-  "status": "ACTIVE",
+  "status": "COMPLETE",
   "mainline_job": "JOB3",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-27",
-  "phase": "GOVERNANCE_ACTIVATION_BEFORE_READY",
-  "objective": "Perform only the user-authorized Job4/Job4.5 roadmap rephase and benchmark-capture governance synchronization after a matching READY dispatch is published. This activation prepares the authority envelope; it does not execute the roadmap rephase, Job4, or Job4.5.",
+  "completed_on": "2026-09-27",
+  "phase": "ROADMAP_REPHASE_COMPLETE__AWAITING_JOB3FBM",
+  "objective": "Completed the authorized Job4/Job4.5 roadmap rephase and residual benchmark-capture governance synchronization without reopening Job3 research or authorizing later execution.",
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
     "CENTRAL/CURRENT_STATUS.md",
     "CENTRAL/MAINLINE_AUTHORIZATION.json",
     "MODEL/ARCHITECTURE.md",
+    "RESULTS/GOV_ROADMAP_JOB45_BENCHMARK_CAPTURE_REPHASE_20260927.md",
+    "RESULTS/GOV_ROADMAP_JOB45_BENCHMARK_CAPTURE_REPHASE_20260927.json",
     "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md"
   ],
   "execution_scope": {
@@ -25,8 +28,8 @@
       "AUTHORITY_AND_ARCHITECTURE_SYNCHRONIZATION",
       "GOVERNANCE_VALIDATION_AND_EXACT_SHA_CI"
     ],
-    "autonomy_rule": "A matching READY dispatch may execute this governance task only. It must synchronize ownership without reopening completed Job3 research or entering Job4 or Job4.5 execution.",
-    "terminal_gate": "GOVERNANCE_REPHASE_COMPLETE__AWAITING_JOB3FBM"
+    "autonomy_rule": "This completed governance task synchronized ownership only; it did not reopen completed Job3 research or enter Job4 or Job4.5 execution.",
+    "terminal_gate": "JOB3FBM"
   },
   "frozen_boundaries": [
     "Preserve completed Job3 research, its terminal evidence, and the JOB3FBM substantive user gate.",
@@ -37,11 +40,11 @@
     "Do not use calendar-year identity as a live feature."
   ],
   "acceptance_rules": [
-    "Remove Job3.5 as the active substage between Job3 and Job4.",
-    "Register Job4 as pre-execution alpha/exposure architecture integration and robustness, including the mandatory residual benchmark-capture attribution block.",
-    "Register Job4.5 after Job4 as the owner of Add/Reduce, action burden, execution, and cost optimization.",
-    "Keep Job5's Freeze prerequisite tied to the Job4.5 Final Integrated Model and leave Job6's sealed 2026 check unchanged.",
-    "Keep Job4 and Job4.5 unauthorized until a separate user transition."
+    "The prior intermediate execution stage is removed from active Roadmap progression.",
+    "Job4 is registered as pre-execution alpha/exposure architecture integration and robustness, including the mandatory residual benchmark-capture attribution block.",
+    "Job4.5 follows Job4 and owns Add/Reduce, action burden, execution, and cost optimization.",
+    "Job5's Freeze prerequisite is tied to the Job4.5 Final Integrated Model and Job6's sealed 2026 check is unchanged.",
+    "Job4 and Job4.5 remain unauthorized until a separate user transition."
   ],
   "reserved_user_decisions": [
     "Crossing from completed Job3 at JOB3FBM into Job4.",
@@ -50,8 +53,10 @@
     "Opening 2026 outcomes."
   ],
   "closure_criteria": [
-    "Publish the matching READY pair only through the GPT control plane after this activation main SHA has passed governance CI.",
-    "Stop this activation after exact-SHA governance CI success; do not execute the rephase before READY."
+    "Roadmap, architecture, authorization, current status, regression tests, and terminal evidence agree on Job4 then Job4.5 ownership.",
+    "The exact pushed main SHA passes governance CI.",
+    "The matching dispatch is acknowledged COMPLETE without publishing a Job4 READY pair."
   ],
-  "provenance": "Activated by explicit user authorization from origin/gpt-dispatch:DATA/Download/GOV_ROADMAP_JOB45_ACTIVATION_20260927.md at blob 1d9e6d92fe1221ee467734c8d353c33ca859c628. It replaces the terminal Job3 envelope only as the temporary governance envelope needed before READY publication."
+  "terminal_evidence": "RESULTS/GOV_ROADMAP_JOB45_BENCHMARK_CAPTURE_REPHASE_20260927.md",
+  "provenance": "Completed under the matching RUNNING dispatch derived from origin/gpt-dispatch ingress blob 7aa6f96eb26fa42024a3d596191b2982c92c0d2f. Exact pushed-SHA CI and terminal dispatch synchronization are required by the finalizer."
 }

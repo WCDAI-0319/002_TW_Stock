@@ -205,26 +205,28 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertIsNone(policy["confidence"].get("universal_threshold"))
         self.assertEqual("metadata_only", policy["confidence"]["semantics"])
 
-    def test_pre_ready_governance_activation_preserves_completed_job3(self):
+    def test_completed_roadmap_rephase_preserves_completed_job3(self):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
-        self.assertEqual("ACTIVE", contract["status"])
+        self.assertEqual("COMPLETE", contract["status"])
         self.assertEqual("GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927", contract["task_id"])
         self.assertEqual("JOB3", contract["mainline_job"])
-        self.assertEqual("GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927", authorization["active_task_id"])
+        self.assertNotIn("active_task_id", authorization)
         self.assertFalse(authorization["job4_authorized"])
+        self.assertFalse(authorization["job4_5_authorized"])
         self.assertEqual("COMPLETE", authorization["last_completed_task_status"])
 
-    def test_terminal_governance_keeps_job35_and_2026_closed(self):
+    def test_terminal_governance_keeps_job4_job45_and_2026_closed(self):
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
-        self.assertFalse(authorization["job3_5_authorized"])
+        self.assertNotIn("job3_5_authorized", authorization)
         self.assertFalse(authorization["job4_authorized"])
+        self.assertFalse(authorization["job4_5_authorized"])
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
         self.assertIn("JOB3FBM", current.split("## Next Gate", 1)[1])
-        self.assertIn("No Job3.5 READY was created", current)
+        self.assertIn("No Job4 or Job4.5 READY was published", current)
 
     def test_fingerprint_is_stable_under_object_key_order(self):
         first = fingerprint_input("TASK_START_CONTEXT", {"b": 2, "a": 1}, {"x": "7" * 64})

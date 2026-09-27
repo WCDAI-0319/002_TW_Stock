@@ -32,6 +32,25 @@ class PostCutoverNavigationTests(unittest.TestCase):
         self.assertNotIn('EXACT_REMOTE_CI_PENDING', status)
         self.assertNotIn('terminal acknowledgement', status)
 
+    def test_roadmap_orders_job4_before_job45_and_removes_job35(self):
+        roadmap = (ROOT / 'CENTRAL' / 'ROADMAP.md').read_text(encoding='utf-8')
+
+        job4 = roadmap.index('## Job 4 -')
+        job45 = roadmap.index('## Job 4.5 -')
+        job5 = roadmap.index('## Job 5 -')
+        self.assertLess(job4, job45)
+        self.assertLess(job45, job5)
+        self.assertNotIn('## Job 3.5 -', roadmap)
+        self.assertIn('Mandatory residual benchmark-capture root-cause block', roadmap[job4:job45])
+        self.assertIn('hysteresis', roadmap[job45:job5])
+        self.assertIn('Job 4.5 Final Integrated Model', roadmap[job5:])
+
+    def test_architecture_assigns_execution_optimization_to_job45(self):
+        architecture = (ROOT / 'MODEL' / 'ARCHITECTURE.md').read_text(encoding='utf-8')
+
+        self.assertIn('Job 4.5 owns execution optimization', architecture)
+        self.assertNotIn('Job 3.5 owns execution optimization', architecture)
+
 
 if __name__ == '__main__':
     unittest.main()

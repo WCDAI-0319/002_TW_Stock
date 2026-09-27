@@ -4,7 +4,7 @@ Status: ACTIVE
 
 ## Mainline Rule
 
-Run Two mainline consists of Jobs 0–6. Job 3.5 is a bounded substage between Job 3 and Job 4. No parallel core-model jobs are allowed unless explicitly approved.
+Run Two mainline consists of Jobs 0–6. Job 4.5 is a bounded substage between Job 4 and Job 5. No parallel core-model jobs are allowed unless explicitly approved.
 
 Every cross-job transition requires a coordinator/review package and explicit user decision. The coordinator may recommend but may not substitute for user approval.
 
@@ -74,7 +74,7 @@ Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for cert
 
 `Market Safety / G -> causal stacking / cross-lane confirmation -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
 
-Job 2 owns causal stacking/confirmation, portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Frozen Job1 identities may support causal stacking only; no base selector or exit retune is permitted. Job 1 has no G-conditioned alpha-rule permission. Under the current rephase, Job 3 owns bounded downstream G participation and interaction research for the general solution, Job 3.5 owns execution optimization, and Job 4 owns final integration and robustness; none may redefine frozen G.
+Job 2 owns causal stacking/confirmation, portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Frozen Job1 identities may support causal stacking only; no base selector or exit retune is permitted. Job 1 has no G-conditioned alpha-rule permission. Under the current rephase, completed Job 3 owns bounded downstream G participation and interaction research for the general solution; Job 4 owns pre-execution alpha/exposure integration, residual benchmark-capture attribution, and robustness; Job 4.5 owns execution and Add/Reduce optimization. None may redefine frozen G.
 
 Current entry state is `JOB2_G_GATE_BLOCKED`; only Block A may proceed after an explicit task authorization. Blocks B-G cannot start merely because a deterministic research ledger exists.
 
@@ -147,7 +147,7 @@ MDD, utilization, concentration, turnover diagnostics, and PIT/source audit.
 
 ### Job 3 exclusions
 
-- No Add/Reduce action-count optimization or no-trade scheduling. That belongs to Job 3.5.
+- No Add/Reduce action-count optimization or no-trade scheduling. That belongs to Job 4.5.
 - No annual special case or calendar-year feature.
 - No future winner labels, future returns, MFE/MAE, perfect exits, or benchmark hindsight
   in executable rules.
@@ -161,87 +161,89 @@ candidates) with exact attribution showing how G, I/M concentration, loser dilut
 lifecycle contribute. This is not yet the final production model and is not a Job 5
 fine-tune.
 
-End with user gate before Job 3.5.
+End with user gate before Job 4.
 
-## Job 3.5 - Add/Reduce, Action Burden, and Execution Optimization
+## Job 4 - Final Alpha/Exposure Architecture Integration and Robustness
 
-Job 3.5 starts from the user-selected Job 3 general solution with its target-weight
-objective fixed.
+Job 4 starts from the user-accepted Job 3 general-solution candidate. It owns the
+final architecture-level integration of alpha, G participation, cross-sectional
+exposure, concentration, and lifecycle before execution-policy optimization.
 
-Its first purpose is practical: **reduce the number of actions and unnecessary turnover
-without materially sacrificing the Job 3 target portfolio**.
+Job 4 does not own Add/Reduce policy, hysteresis/no-trade bands, batching or
+scheduling, action budgets, minimum target-delta or minimum-notional triggers,
+turnover-penalty execution policy, or liquidity-aware execution priority. Those
+families belong to Job 4.5.
 
-Its second, separately identified research question is whether a bounded temporary
-departure from exact target weights can improve return using decision-time evidence.
+### Mandatory residual benchmark-capture root-cause block
+
+Before Job 4 may choose a pre-execution finalist, it must explain the residual
+benchmark-capture deficits using matched, decision-time, year-agnostic evidence. The
+required diagnostic anchors are:
+
+- 2019: BASE 17.63% -> FMB 18.71% (+1.08 pp), 0050 36.13%, residual -17.42 pp;
+- 2024: BASE 15.31% -> FMB 16.34% (+1.03 pp), 0050 49.28%, residual -32.94 pp;
+- 2025: BASE 5.72% -> FMB 7.72% (+2.00 pp), 0050 38.05%, residual -30.33 pp;
+- gross utilization is 76.3%, 76.5%, and 81.1% respectively while the G cap is near
+  the allowed level.
+
+The block must decompose and quantify:
+
+1. outer G participation and actual utilization;
+2. selection/benchmark capture, separating universe miss, selector miss, and
+   target-allocation miss;
+3. concentration and capital routing;
+4. lifecycle participation;
+5. interactions: G × selection, G × concentration, selection × concentration,
+   concentration × lifecycle, and G × concentration × lifecycle;
+6. cost/execution sensitivity as a diagnostic only, without optimizing execution.
+
+The named years are diagnostic cohorts, never fitting keys, live features, or
+year-specific branches. Missing portfolio-level joins remain explicit unknowns rather
+than inferred causal stages.
+
+Job 4 then performs complete 2017–2025 YEARLY_RESET replay, module and interaction
+ablation, strongest-year and target-year exclusion diagnostics, adjacent-parameter
+stability, MDD, G utilization, concentration, leader exposure, turnover/cost
+diagnostics, PIT/source audit, exact lineage, and independent/adversarial review where
+available.
+
+Job 4 ends with one recommended **PRE-EXECUTION FINALIST** / alpha-exposure
+architecture candidate, or up to three material trade-off candidates requiring user
+choice. It does not produce a Final Integrated Model, Freeze candidate, or production
+promotion. A bounded failed block does not retroactively alter completed Job 3
+evidence.
+
+## Job 4.5 - Add/Reduce, Action Burden, Execution and Cost Optimization
+
+Job 4.5 starts only after Job 4 selects its pre-execution alpha/exposure architecture.
+That architecture remains fixed unless an implementation defect is proven.
 
 ### Track A — execution efficiency
 
-Build a Pareto frontier across:
-- annual return / tracking error to Job 3 target;
-- action count;
-- turnover;
-- estimated costs/slippage;
-- liquidity feasibility;
-- operational burden.
-
-Permitted families include:
-- no-trade / hysteresis bands;
-- minimum notional / minimum target-delta triggers;
-- batching and scheduled rebalance;
-- action budgets;
-- turnover penalties;
-- liquidity-aware execution priority.
+Build a Pareto frontier across annual return, tracking error to the Job 4 target,
+action count, turnover, estimated costs/slippage, liquidity feasibility, and
+operational burden. Permitted families include no-trade/hysteresis bands, minimum
+notional and minimum target-delta triggers, batching and scheduled rebalance, action
+budgets, turnover penalties, and liquidity-aware execution priority.
 
 ### Track B — opportunistic Add/Reduce
 
-Test only as a labeled alpha/execution overlay, not a silent rewrite of target weights:
-- target delta × conviction strengthening/deterioration;
-- target delta × trend deterioration;
-- target delta × current observable profit state;
-- repeat-signal strengthening;
-- holding age / warning state;
-- constrained sell/add priority.
+Test only as a labeled alpha/execution overlay, never as a silent rewrite of target
+weights. Permitted decision-time inputs include target delta × conviction or trend
+change, current observable profit state, repeat-signal strength, holding age/warning
+state, and constrained sell/add priority. High unrealized profit alone is not a forced
+sell rule; future return, MFE/MAE, and post-exit outcomes remain diagnostic only.
 
-High unrealized profit by itself is never a forced sell rule. Future return,
-future MFE/MAE and post-exit outcomes remain diagnostic only.
+Every Track B candidate must be compared with exact-target execution, a matched
+efficiency-only control, and its realized reduction in action count/turnover.
 
-Every Track B candidate must be compared with:
-1. exact-target execution;
-2. a matched efficiency-only control;
-3. its realized reduction in action count/turnover.
-
-Job 3.5 ends with a selected execution/rebalance policy or a Pareto trade-off set.
-It does not redesign G, Select, I/M, or the major lifecycle architecture.
-
-## Job 4 - Final Integration, Robustness, and Freeze Candidate
-
-Job 4 integrates:
-- the user-selected Job 3 GENERAL_SOLUTION;
-- the selected Job 3.5 execution/Add-Reduce policy.
-
-No broad alpha-family search begins here unless a prior component is invalidated by an
-implementation defect. Job 4 is the final integration and adversarial validation stage.
-
-Required:
-- complete 2017–2025 YEARLY_RESET replay;
-- module and interaction ablation;
-- strongest-year and target-year exclusion diagnostics;
-- adjacent-parameter stability;
-- MDD, G utilization, concentration, leader exposure, turnover, action burden,
-  execution/cost sensitivity and PIT/source status;
-- exact lineage and independent/adversarial review where available.
-
-Job 4 ends with:
-- one recommended **Final Integrated Model** ready for explicit user Freeze; or
-- up to three material trade-off finalists requiring user choice; or
-- a documented return to Job 3 if the integrated architecture itself is falsified.
-
-A bounded failed research block inside Job 4 never retroactively changes completed
-Job 3/3.5 evidence.
+Job 4.5 ends with a selected execution/rebalance/Add-Reduce policy or a Pareto finalist
+set, and then one **Final Integrated Model** ready for explicit user Freeze. It does not
+redesign G, Select, I/M, or the major lifecycle architecture.
 
 ## Job 5 - Frozen Final Module Fine-Tuning
 
-Job 5 starts only after the user selects/freezes the Job 4 Final Integrated Model.
+Job 5 starts only after the user selects/freezes the Job 4.5 Final Integrated Model.
 
 The major architecture, G/I/M ownership, target-weight semantics and execution policy
 are fixed. Job 5 performs bounded local parameter fine-tuning of existing modules,
