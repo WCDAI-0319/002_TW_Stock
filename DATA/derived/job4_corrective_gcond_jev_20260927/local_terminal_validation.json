@@ -1,10 +1,18 @@
 {
   "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
-  "validated_on": "2026-09-27",
+  "validated_on": "2026-09-28",
   "scope": "Local terminal package before main commit; remote exact-SHA CI and dispatch ACK are separate gates.",
-  "research_conclusion_regression_audit": {"status": "PASS", "violations": [], "base_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"},
+  "research_conclusion_regression_audit": {"status": "PASS", "violations": [], "base_main_sha": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3"},
   "terminal_evidence_validation": {"status": "PASS", "token": "JOB4CJEV"},
-  "unit_and_regression_tests": {"status": "PASS", "tests_run": 144, "seconds": 140.066, "suite": "All unittest modules declared by .github/workflows/governance.yml"},
+  "unit_and_regression_tests": {"status": "PASS", "tests_run": 144, "seconds": 138.593, "suite": "All unittest modules declared by .github/workflows/governance.yml, rerun after COMPLETE authority transition and correction"},
+  "prior_remote_failure_and_repair": {
+    "run_id": 36331157179,
+    "main_sha": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+    "failure": "Completed authorization incorrectly retained active_task_id and active_task_status; existing transition regression test failed remotely and was reproduced locally.",
+    "repair": "Removed only the two stale active-task fields; retained matching last_completed_task_id/status and all downstream prohibitions. Full suite rerun after repair.",
+    "focused_independent_review": {"reviewer": "/root/reopen_standards_review", "status": "PASS", "unresolved_findings": [], "research_bindings": "All four original report, registry, verification and decision hashes recomputed unchanged; original final research review remains applicable."},
+    "initial_local_run_limitation": "The earlier full local run began before terminal authority edits and therefore did not catch the later stale-field transition; it is superseded by this post-transition full rerun."
+  },
   "repository_ownership_audit": {"status": "PASS", "violations": []},
   "model_version_governance": "CUTOVER",
   "model_version_cutover": "CUTOVER",
