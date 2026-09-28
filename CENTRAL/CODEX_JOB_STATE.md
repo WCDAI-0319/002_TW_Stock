@@ -1,11 +1,11 @@
 status: READY
 task_id: JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 735fdde7b99ba1fd9a5931dce7829922ef4950d0
+input_hash_or_blob: fa50fb9734d2004643eaf79e2f5d3cd5173f8d59
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 88bcfc5ea740a47278e085af72e1b00a29ea1397
-dispatch_parent_commit: dbc81a274ecd359c84c0bf5926ee3e39fff18d53
+dispatch_parent_commit: 2f10b1b2a0b83c6ecc5c8d6d8f8d3408d63e159b
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
