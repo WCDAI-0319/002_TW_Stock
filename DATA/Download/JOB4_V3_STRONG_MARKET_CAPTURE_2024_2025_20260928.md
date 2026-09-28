@@ -86,9 +86,16 @@ The bounded candidate set is limited to existing definitions and exact compatibl
 
 Required priority:
 1. project the existing 1.25% ceiling semantics onto V3 if compatible;
-2. project the existing COMPOSITE_SELECT_110 semantics onto V3 only after overlap removal;
-3. test any existing nonduplicative lifecycle/concentration action already supported by the knowledge registry and same corrected engine;
-4. no new threshold grid.
+2. treat Sizing as an explicit first-class hypothesis, not merely as CAP0125. Reuse existing SIZING001 / Job2-Job4 sizing evidence and prove exact semantics before projection;
+3. project the existing COMPOSITE_SELECT_110 semantics onto V3 only after overlap removal;
+4. test any existing nonduplicative lifecycle/concentration action already supported by the knowledge registry and same corrected engine;
+5. no new threshold grid.
+
+Sizing rule:
+- global SIZING001 is known to be poor on the full period and must NOT be adopted globally;
+- its prior matched annual effects were positive in both 2024 and 2025, so a year-agnostic STRONG_STATE_ONLY sizing application is explicitly authorized for bounded testing;
+- no new sizing coefficient grid is authorized;
+- if existing sizing semantics overlap CAP0125 or Allocation/Middle1.3, separate the overlap before replay and report the independent incremental action.
 
 Do NOT retest GREEN Ret20 tilt or Middle1.3 as if they were new; they are already in V3.
 
@@ -120,6 +127,7 @@ Codex MUST proactively call live Jev after the semantic map and state summaries 
 
 Ask Jev to rank the lawful hypotheses for 2024/2025 under-capture:
 - CAP_CEILING_TOO_TIGHT;
+- POSITION_SIZING_TOO_CONSERVATIVE;
 - SELECTOR_CONCENTRATION_TOO_WEAK;
 - WINNER_LIFECYCLE_TOO_SHORT;
 - QUALITY_WEIGHT_TOO_FLAT;
@@ -144,10 +152,10 @@ At minimum, if compatible:
 A. V3_GLOBAL
 B. V3_CAP0125_GLOBAL
 C. V3_CAP0125_STRONG_STATE
-D. V3_COMPOSITE110_COMPATIBLE_GLOBAL
-E. V3_COMPOSITE110_COMPATIBLE_STRONG_STATE
+D. V3_SIZING001_STRONG_STATE
+E. one highest-ranked nonduplicative selector/lifecycle/quality candidate
 
-If lifecycle or quality-weight candidate is already exact/compatible and ranked ahead by Jev, it may replace one of D/E, but total candidate count must remain bounded.
+If CAP0125 and SIZING001 are semantically redundant after the overlap audit, keep only the independent one and use the freed slot for the next Jev-ranked lawful candidate. Total candidate count must remain bounded.
 
 All candidates use the exact same corrected engine and YEARLY_RESET semantics.
 
