@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: fa50fb9734d2004643eaf79e2f5d3cd5173f8d59
@@ -15,4 +15,11 @@ task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB4SMC2425
 ingress: DATA/Download/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 88bcfc5ea740a47278e085af72e1b00a29ea1397
+running_input_blob: fa50fb9734d2004643eaf79e2f5d3cd5173f8d59
