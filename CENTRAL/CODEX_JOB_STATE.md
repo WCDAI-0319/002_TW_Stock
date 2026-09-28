@@ -1,4 +1,4 @@
-status: RUNNING
+status: BLOCKED
 task_id: JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: e8dd21b75bec556c5591d97ac9e4bea2444bc87a
@@ -20,7 +20,3 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
-running_main_base: 93789176c822dbf379ed56340c9c3a4aadcb54b0
-running_input_blob: e8dd21b75bec556c5591d97ac9e4bea2444bc87a
