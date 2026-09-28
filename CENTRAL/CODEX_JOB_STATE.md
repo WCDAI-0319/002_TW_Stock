@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 1642cfbe0196f31e4d07412df3d963740488d98f
@@ -15,4 +15,11 @@ task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB4AUTOBL
 ingress: DATA/Download/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 5d76266016657438d1bd6a3237c528093478a99b
+running_input_blob: 1642cfbe0196f31e4d07412df3d963740488d98f
