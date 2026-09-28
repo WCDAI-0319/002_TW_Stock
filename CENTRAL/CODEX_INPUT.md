@@ -1,30 +1,31 @@
-status: COMPLETE
-task_id: JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929
+status: READY
+task_id: JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-20260929
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 5d76266016657438d1bd6a3237c528093478a99b
-dispatch_parent_commit: f6c17f700af57f8176c15749cd6908d27fce0f99
-mainline_job: JOB4
-reopen_job: JOB4
-authority_mode: GOVERNANCE_REOPEN
+dispatch_base_commit: e0cf75bb9cb6ec6b84a710910f8325578e2ed5d3
+dispatch_parent_commit: 9b9160d
+mainline_job: JOB4_5
+transition_from_job: JOB4
+transition_to_job: JOB4_5
+authority_mode: GOVERNANCE_TRANSITION
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB4AUTOBL
-ingress: DATA/Download/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md
-use_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
-required_skills: SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md
+terminal_status_sync_token: JOB45EXEC
+ingress: DATA/Download/JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-20260929.md
+use_skills: SKILLS/backup/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
+required_skills: SKILLS/backup/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/validation/SKILL.md
 
 authority:
-User's 2026-09-29 explicit autonomy-envelope correction authorizes same-Job research baseline adoption after deterministic guards and terminal Jev, and authorizes a subsequent separate Job4.5 transition. This dispatch is Job4-only; it cannot enter Job4.5.
+The user's 2026-09-29 instruction authorizes Job4.5 entry after lawful Job4 research-baseline adoption. Job4 V4 is terminal with exact-SHA CI and ACK.
 
 delta:
-Correct the terminal registry/evidence SHA inconsistency with an auditable erratum preserving the independent review's original bytes. Reconcile exact source and current registry content, terminal manifest, and non-regression. Recheck lawful candidate guards and the terminal Jev candidate ranking. If the latest lawful candidate satisfies the authorized research-only conditions, adopt it as the next Job4 research baseline and pre-execution finalist, preserving V3 and Select075 as prior evidence. Do not rerun closed mechanism research.
+Pin JOB4_RESEARCH_BASELINE_V4 as fixed pre-execution alpha/exposure architecture. Execute Roadmap Job4.5 Track A execution efficiency and Track B opportunistic Add/Reduce with exact-target and matched efficiency-only controls. Use decision-time inputs, bounded 2017-2025 YEARLY_RESET replays, and reconcile actions, turnover, costs, liquidity, NAV, G/RED/no-leverage/accounting, and robustness. Preserve closed research.
 
 boundaries:
-No Freeze, production, Job4.5 execution, Job5/6, 2026 outcomes, source or hard-guard change, parameter search, deletion of unique evidence, or rewrite of prior independent reviewer testimony. Keep PIT_PROXY_RESEARCH_ONLY and execution/cost/OOS limitations explicit.
+No alpha/G/Select/I/M/lifecycle redesign absent proven implementation defect. No Freeze, production, Job5/6, 2026 outcomes, new external source or credential without user authority, irreversible deletion, hard-guard change, or live calendar-year rule.
 
 completion:
-Publish a bounded Job4 terminal correction/adoption record, aligned registry/manifest/status/contract/authorization, deterministic audits and exact-SHA governance CI, then terminal ACK. The separately authorized Job4.5 transition requires its own subsequent governance transaction.
+Complete the Roadmap Job4.5 envelope through an execution-policy research finalist and Final Integrated Model ready for a separate Freeze gate, with terminal evidence, audits, exact-SHA CI and ACK; or an evidence-backed outer-Job BLOCKED package only if no productive in-envelope path remains.
