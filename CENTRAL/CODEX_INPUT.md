@@ -1,10 +1,11 @@
 status: READY
 task_id: JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929
 task_class: code_workflow
+skill_route_override: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: e0cf75bb9cb6ec6b84a710910f8325578e2ed5d3
-dispatch_parent_commit: 6b41313403530a4b89523ad84909e3dd4e50c666
+dispatch_parent_commit: 183d2c69700397a94979553ceed6ce53d5ac6157
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
