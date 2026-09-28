@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
