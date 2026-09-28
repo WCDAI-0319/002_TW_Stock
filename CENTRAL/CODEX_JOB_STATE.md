@@ -1,11 +1,11 @@
 status: READY
-task_id: JOB4-V3-DILUTION-COMPRESSION-2024-2025-20260928
+task_id: JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 1a9277b69f20601a5c9c8c7c085862903da5f844
+input_hash_or_blob: 4f5b26536ccd97ad2f7ad3dfd597a821d1659555
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 9c56ab037d95765d99897c74b69ef6f5d0f99555
-dispatch_parent_commit: 431d5ce35efb059ea2b78d6ced9f7a01b55b6788
+dispatch_parent_commit: 00073ddcf6bdce367eb9db509e6f16f528318f1f
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
@@ -13,6 +13,6 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB4DIL2425
-ingress: DATA/Download/JOB4_V3_DILUTION_COMPRESSION_2024_2025_20260928.md
+terminal_status_sync_token: JOB4CAPPRI
+ingress: DATA/Download/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md
 execution_scope: ROADMAP_JOB
