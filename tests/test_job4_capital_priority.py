@@ -1,12 +1,10 @@
 """Exact-score semantics for the bounded Job4 capital-priority closure."""
 import unittest
 import json
-import hashlib
-import marshal
 
 import pandas as pd
 
-from CODE.research.run_job4_capital_priority import priority_scores, replay_one, _active_metadata, downside_regime_guard
+from CODE.research.run_job4_capital_priority import priority_scores, replay_one, function_source_sha, _active_metadata, downside_regime_guard
 from CODE.research.run_job4_capital_priority import ROOT, BASE_PATH, SELECT_PATH
 
 
@@ -85,8 +83,8 @@ class CapitalPriorityTests(unittest.TestCase):
         self.assertTrue(comparison.max_target_cap_error_ntd.le(1e-4).all())
         for name in expected - {"V3_GLOBAL", "V3_SELECT075_REPLACEMENT"}:
             pin = json.loads((ROOT / "replays" / name / "candidate_input_fingerprint.json").read_text())
-            self.assertEqual(pin["priority_logic_sha256"], hashlib.sha256(marshal.dumps(priority_scores.__code__)).hexdigest())
-            self.assertEqual(pin["replay_callback_logic_sha256"], hashlib.sha256(marshal.dumps(replay_one.__code__)).hexdigest())
+            self.assertEqual(pin["priority_logic_sha256"], function_source_sha(priority_scores))
+            self.assertEqual(pin["replay_callback_logic_sha256"], function_source_sha(replay_one))
         for name, inherited in (("V3_GLOBAL", BASE_PATH), ("V3_SELECT075_REPLACEMENT", SELECT_PATH)):
             measured = pd.read_csv(ROOT / "replays" / name / "yearly_metrics.csv")
             prior = pd.read_csv(inherited / "yearly_metrics.csv")

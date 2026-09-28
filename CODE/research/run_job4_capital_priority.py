@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
-import marshal
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,6 +32,12 @@ SELECT_PATH = SELECTROOT / "replays/V3_SELECT075_REPLACEMENT"
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def function_source_sha(function) -> str:
+    """Bind exact function source without Python bytecode or checkout paths."""
+    source = inspect.getsource(function).replace("\r\n", "\n")
+    return hashlib.sha256(source.encode("utf-8")).hexdigest()
 
 
 def priority_scores(rows: pd.DataFrame, *, tier_mode: str | None, repeat_schedule: str | None) -> pd.DataFrame:
@@ -216,8 +222,8 @@ def replay_one(name: str, rows: pd.DataFrame, yellow: pd.DataFrame, original: pd
               "labels_frame_sha256": inherited.frame_hash(labels),
               "engine_sha256": sha(Path("CODE/research/run_job4_target_weight_portfolio.py")),
               "gxm_wrapper_sha256": sha(Path(gxm.__file__)),
-              "priority_logic_sha256": hashlib.sha256(marshal.dumps(priority_scores.__code__)).hexdigest(),
-              "replay_callback_logic_sha256": hashlib.sha256(marshal.dumps(replay_one.__code__)).hexdigest(),
+              "priority_logic_sha256": function_source_sha(priority_scores),
+              "replay_callback_logic_sha256": function_source_sha(replay_one),
               "event_metadata_sha256": sha(ROOT / "signal_time_ignition_metadata_pit.csv.gz"),
               "yellow_orange_per_code_ceiling": .01,
               "execution": "EXACT_TARGET_SHARED_CASH_YEARLY_RESET_NEXT_OPEN_NO_LEVERAGE",
