@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
-  "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+  "contract_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+  "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
   "status": "COMPLETE",
   "mainline_job": "JOB4",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-28",
   "completed_on": "2026-09-28",
-  "phase": "JOB4_V3_STRONG_MARKET_CAPTURE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
-  "objective": "Keep the exact Job4 research Baseline V3 canonical and test only bounded, nonduplicative decision-time strong-market CAP, Sizing and selected alpha actions for common 2024/2025 0050 under-capture; 2019 is a non-target holdout.",
+  "phase": "JOB4_V3_CAPITAL_PRIORITY_COVERAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
+  "objective": "Preserve completed Job3/Job4 paths; close exact coverage and test only genuinely missing native-tier/I and I-confirmed repeat relative target-priority mechanisms on the corrected V3 carrier, with 2019 non-target holdout.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -45,6 +45,14 @@
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN"
   },
+  "provisional_research_challenger": {
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
+    "maturity": "RESEARCH_CANDIDATE_NOT_ADOPTED",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "decision_record": "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md"
+  },
   "authority_pointers": [
     "CENTRAL/ROADMAP.md",
     "CENTRAL/CURRENT_STATUS.md",
@@ -59,22 +67,25 @@
     "RESULTS/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md",
     "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/terminal_manifest.json",
     "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md",
-    "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/terminal_manifest.json"
+    "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/terminal_manifest.json",
+    "RESULTS/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md",
+    "DATA/derived/job4_v3_strong_market_capture_20260928/terminal_manifest.json",
+    "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md",
+    "DATA/derived/job4_v3_capital_priority_coverage_20260928/terminal_manifest.json"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "required_blocks": [
-      "EXACT_V3_COMPONENT_OVERLAP_MAP",
-      "REUSE_FIRST_STRONG_MARKET_CANDIDATES",
-      "DECISION_TIME_STRONG_STATE_SIGNATURE",
-      "LIVE_JEV_HYPOTHESIS_RANKING",
-      "BOUNDED_MATCHED_ALPHA_REPLAYS",
-      "2024_2025_HOLDOUT_AND_LOYO_ROBUSTNESS",
-      "LIVE_JEV_FINAL_SURVIVOR_RANKING",
+      "EXACT_MECHANISM_COVERAGE_MATRIX",
+      "LIVE_JEV_COVERAGE_RANKING",
+      "BOUNDED_TIER_REPEAT_TARGET_PRIORITY_REPLAYS",
+      "MATCHED_FOUR_CELL_INTERACTION",
+      "2024_2025_2019_HOLDOUT_AND_LOYO_ROBUSTNESS",
+      "KNOWLEDGE_NON_REGRESSION",
       "TERMINAL_REVIEW_AND_EXACT_SHA_CI"
     ],
-    "terminal_gate": "JOB4_V3_STRONG_MARKET_CAPTURE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
+    "terminal_gate": "JOB4_V3_CAPITAL_PRIORITY_COVERAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
   },
   "frozen_boundaries": [
     "Preserve Job1/Job2 frozen evidence and completed Job3/Job4 evidence.",
@@ -87,23 +98,23 @@
   ],
   "decision_summary": [
     "Canonical Job4 research Baseline V3 remains SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G, PRE_EXECUTION_RESEARCH_BASELINE, PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN.",
-    "The user reopened Job4 to address common 2024/2025 under-capture first using a bounded year-agnostic strong-state CAP/Sizing/selector/lifecycle analysis; 2019 is a non-target holdout and beta sleeve is not reopened.",
-    "Exact matched replay found V3_SELECT075_REPLACEMENT to improve both 2024 and 2025 and 2018-2025 geometry with modest downside and 2019 holdout tradeoffs; it is a provisional research variant, not a canonical V3 replacement. Strong-state CAP/Sizing did not close both target-year gaps.",
-    "No Job4.5 READY, Freeze, production, Job5/6, 2026 outcomes, broad threshold grid or invalid old-engine gain summation is authorized."
+    "The user corrected the coverage scope: FRONT/MIDDLE/BACK/FMB, generic Select/Allocation/Sizing/Add-Reduce/lifecycle/G, residual beta and prior V3 strong-market paths stay closed; no user-imposed 1% single-stock hard rule exists.",
+    "Exact signal-close-corrected replay found I_X_TIER and diminishing repeat priority to improve both 2024 and 2025 versus provisional Select075; their bounded combination reaches 29.4872% 2018-2025 geometry, but has a modest worse 2021 worst MDD and remains an unadopted research challenger. Entry-order exploratory repeat cells are superseded, not used for the decision.",
+    "No Job4.5 READY, Freeze, production, Job5/6, 2026 outcomes, new parameter grid or invalid old-engine gain summation is authorized."
   ],
   "reserved_user_decisions": [
     "Whether to accept the Job4 pre-execution finalist and authorize Job4.5.",
     "Formal production Freeze/adoption.",
     "Opening Job5, Job6, or 2026 outcomes."
   ],
-  "terminal_evidence": "RESULTS/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md",
-  "provenance": "USER_AUTHORIZED_REOPEN READY at main 88bcfc5ea740a47278e085af72e1b00a29ea1397; RUNNING 03aa515c9cc0bd88a8230a93787f88f3b4623f2a; input blob fa50fb9734d2004643eaf79e2f5d3cd5173f8d59.",
+  "terminal_evidence": "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md",
+  "provenance": "USER_AUTHORIZED_REOPEN READY at main 9c56ab037d95765d99897c74b69ef6f5d0f99555; RUNNING 2d679e2adb41712b341baaa119532a877a8969b2; input blob 4f5b26536ccd97ad2f7ad3dfd597a821d1659555.",
   "prior_terminal": {
-    "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+    "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
     "status": "COMPLETE_RESEARCH_EVIDENCE_PRESERVED",
-    "evidence": "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md"
+    "evidence": "RESULTS/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md"
   },
   "research_knowledge_required": true,
-  "terminal_status_sync_token": "JOB4SMC2425",
-  "terminal_manifest": "DATA/derived/job4_v3_strong_market_capture_20260928/terminal_manifest.json"
+  "terminal_status_sync_token": "JOB4CAPPRI",
+  "terminal_manifest": "DATA/derived/job4_v3_capital_priority_coverage_20260928/terminal_manifest.json"
 }

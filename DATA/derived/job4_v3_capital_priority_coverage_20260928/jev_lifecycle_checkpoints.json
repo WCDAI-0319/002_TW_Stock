@@ -1,0 +1,972 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "boundary": "TASK_START_CONTEXT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "218b86280b6fb7c9021ef53026a06ed754ead40f8f13aa5b89d83685795d3666"
+      },
+      "input_fingerprint": "218b86280b6fb7c9021ef53026a06ed754ead40f8f13aa5b89d83685795d3666",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_coverage_jev_path": "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\jev_mechanism_coverage_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "boundary": "MULTI_PATH_NEXT_ACTION"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8459748482a5c340f34281cbb6c6292bfa2fc7561b6c8c06f1ab8940e03e51fc"
+      },
+      "input_fingerprint": "8459748482a5c340f34281cbb6c6292bfa2fc7561b6c8c06f1ab8940e03e51fc",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_coverage_jev_path": "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\jev_mechanism_coverage_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "boundary": "BLOCKED_PRECHECK"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "38d290d594ed3abdee043513118957db119da31f2a47007271b6e7269fb0467a"
+      },
+      "input_fingerprint": "38d290d594ed3abdee043513118957db119da31f2a47007271b6e7269fb0467a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_coverage_jev_path": "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\jev_mechanism_coverage_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "question": "Which measured lawful priority candidate merits user review?",
+        "choices": {
+          "TIER_I_ONLY_SIGNAL_PIT": "Measured strict research survivor only; no automatic adoption.",
+          "TIER_I_X_TIER_SIGNAL_PIT": "Measured strict research survivor only; no automatic adoption.",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT": "Measured strict research survivor only; no automatic adoption.",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT": "Measured strict research survivor only; no automatic adoption.",
+          "KEEP_CURRENT_REFERENCE": "No strict survivor; retain V3 and provisional Select075 roles.",
+          "NEED_MORE_EVIDENCE": "Abstain on causal or source maturity."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "130b2c63c72c4431c92cb6cd3ec57f5db405f5f32cf511c48dbb2829c14dffc6"
+      },
+      "input_fingerprint": "130b2c63c72c4431c92cb6cd3ec57f5db405f5f32cf511c48dbb2829c14dffc6",
+      "result": {
+        "choice": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+        "probabilities": {
+          "KEEP_CURRENT_REFERENCE": 0.03,
+          "TIER_I_ONLY_SIGNAL_PIT": 0.03,
+          "TIER_I_X_TIER_SIGNAL_PIT": 0.02,
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT": 0.8,
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT": 0.03,
+          "NEED_MORE_EVIDENCE": 0.09
+        },
+        "ranked_choices": [
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "NEED_MORE_EVIDENCE",
+          "KEEP_CURRENT_REFERENCE",
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT"
+        ]
+      },
+      "confidence_or_uncertainty": 0.75,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "closed_mechanisms_not_reopened": true,
+        "current_reference": "V3_SELECT075_REPLACEMENT",
+        "strict_survivors": [
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+        ],
+        "all_candidate_metrics": [
+          {
+            "candidate_id": "V3_GLOBAL",
+            "geometric_2018_2025": 0.2787951489129656,
+            "delta_2024_vs_select075_pp": -1.4197755973980293,
+            "delta_2025_vs_select075_pp": -1.1185899846183096,
+            "mdd_2022": -0.111904706414586,
+            "loyo_matched_delta_min_pp": -0.5993900754784565,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "V3_SELECT075_REPLACEMENT",
+            "geometric_2018_2025": 0.2833037502645211,
+            "delta_2024_vs_select075_pp": 0.0,
+            "delta_2025_vs_select075_pp": 0.0,
+            "mdd_2022": -0.1152508783551867,
+            "loyo_matched_delta_min_pp": 0.0,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2926162641426331,
+            "delta_2024_vs_select075_pp": 1.785394899574702,
+            "delta_2025_vs_select075_pp": 0.6536246238938892,
+            "mdd_2022": -0.1128917221973905,
+            "loyo_matched_delta_min_pp": 0.8021462961216752,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2851460044565661,
+            "delta_2024_vs_select075_pp": -0.048989809915359,
+            "delta_2025_vs_select075_pp": 0.4946698309225894,
+            "mdd_2022": -0.1141683519373942,
+            "loyo_matched_delta_min_pp": 0.1344676798241462,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER_SIGNAL_PIT",
+            "geometric_2018_2025": 0.294076075471137,
+            "delta_2024_vs_select075_pp": 1.7299037344840509,
+            "delta_2025_vs_select075_pp": 1.1805214194174214,
+            "mdd_2022": -0.1118566302702221,
+            "loyo_matched_delta_min_pp": 0.9753272784209066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2833695220076614,
+            "delta_2024_vs_select075_pp": -0.0529358369230681,
+            "delta_2025_vs_select075_pp": 0.0404065155768795,
+            "mdd_2022": -0.1152395903602194,
+            "loyo_matched_delta_min_pp": 0.0010499388186369,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2857842028178882,
+            "delta_2024_vs_select075_pp": 0.7836320824581605,
+            "delta_2025_vs_select075_pp": 0.4308960563331687,
+            "mdd_2022": -0.1141602859819377,
+            "loyo_matched_delta_min_pp": 0.1670207673710066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "mdd_2022": -0.110722484787838,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "survives_strict": true
+          }
+        ],
+        "no_job4_5_authority": true,
+        "no_2026": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 344.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "question": "What is the model's bounded research maturity?",
+        "choices": {
+          "RESEARCH_ONLY": "Historical exact target-weight replay, not production.",
+          "NEED_MORE_EVIDENCE": "Additional validation required."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a921189a7d507a1f0243b8ced385c9c56922172f11922144f282a248416a8177"
+      },
+      "input_fingerprint": "a921189a7d507a1f0243b8ced385c9c56922172f11922144f282a248416a8177",
+      "result": {
+        "choice": "RESEARCH_ONLY",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.33,
+          "RESEARCH_ONLY": 0.67
+        },
+        "ranked_choices": [
+          "RESEARCH_ONLY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.34,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "closed_mechanisms_not_reopened": true,
+        "current_reference": "V3_SELECT075_REPLACEMENT",
+        "strict_survivors": [
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+        ],
+        "all_candidate_metrics": [
+          {
+            "candidate_id": "V3_GLOBAL",
+            "geometric_2018_2025": 0.2787951489129656,
+            "delta_2024_vs_select075_pp": -1.4197755973980293,
+            "delta_2025_vs_select075_pp": -1.1185899846183096,
+            "mdd_2022": -0.111904706414586,
+            "loyo_matched_delta_min_pp": -0.5993900754784565,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "V3_SELECT075_REPLACEMENT",
+            "geometric_2018_2025": 0.2833037502645211,
+            "delta_2024_vs_select075_pp": 0.0,
+            "delta_2025_vs_select075_pp": 0.0,
+            "mdd_2022": -0.1152508783551867,
+            "loyo_matched_delta_min_pp": 0.0,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2926162641426331,
+            "delta_2024_vs_select075_pp": 1.785394899574702,
+            "delta_2025_vs_select075_pp": 0.6536246238938892,
+            "mdd_2022": -0.1128917221973905,
+            "loyo_matched_delta_min_pp": 0.8021462961216752,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2851460044565661,
+            "delta_2024_vs_select075_pp": -0.048989809915359,
+            "delta_2025_vs_select075_pp": 0.4946698309225894,
+            "mdd_2022": -0.1141683519373942,
+            "loyo_matched_delta_min_pp": 0.1344676798241462,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER_SIGNAL_PIT",
+            "geometric_2018_2025": 0.294076075471137,
+            "delta_2024_vs_select075_pp": 1.7299037344840509,
+            "delta_2025_vs_select075_pp": 1.1805214194174214,
+            "mdd_2022": -0.1118566302702221,
+            "loyo_matched_delta_min_pp": 0.9753272784209066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2833695220076614,
+            "delta_2024_vs_select075_pp": -0.0529358369230681,
+            "delta_2025_vs_select075_pp": 0.0404065155768795,
+            "mdd_2022": -0.1152395903602194,
+            "loyo_matched_delta_min_pp": 0.0010499388186369,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2857842028178882,
+            "delta_2024_vs_select075_pp": 0.7836320824581605,
+            "delta_2025_vs_select075_pp": 0.4308960563331687,
+            "mdd_2022": -0.1141602859819377,
+            "loyo_matched_delta_min_pp": 0.1670207673710066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "mdd_2022": -0.110722484787838,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "survives_strict": true
+          }
+        ],
+        "no_job4_5_authority": true,
+        "no_2026": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 281.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "question": "Which source limitation matters most?",
+        "choices": {
+          "PIT_PROXY": "Revenue and trade carrier remain PIT proxy research.",
+          "ZERO_COST": "Transaction and execution friction not certified.",
+          "NEED_MORE_EVIDENCE": "Cannot rank the limitations."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5637cc9b815be3ba084d8b266ca804bb235b3748d0848dae5746ac982579f74d"
+      },
+      "input_fingerprint": "5637cc9b815be3ba084d8b266ca804bb235b3748d0848dae5746ac982579f74d",
+      "result": {
+        "choice": "PIT_PROXY",
+        "probabilities": {
+          "ZERO_COST": 0.1,
+          "NEED_MORE_EVIDENCE": 0.16,
+          "PIT_PROXY": 0.74
+        },
+        "ranked_choices": [
+          "PIT_PROXY",
+          "NEED_MORE_EVIDENCE",
+          "ZERO_COST"
+        ]
+      },
+      "confidence_or_uncertainty": 0.61,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "closed_mechanisms_not_reopened": true,
+        "current_reference": "V3_SELECT075_REPLACEMENT",
+        "strict_survivors": [
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+        ],
+        "all_candidate_metrics": [
+          {
+            "candidate_id": "V3_GLOBAL",
+            "geometric_2018_2025": 0.2787951489129656,
+            "delta_2024_vs_select075_pp": -1.4197755973980293,
+            "delta_2025_vs_select075_pp": -1.1185899846183096,
+            "mdd_2022": -0.111904706414586,
+            "loyo_matched_delta_min_pp": -0.5993900754784565,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "V3_SELECT075_REPLACEMENT",
+            "geometric_2018_2025": 0.2833037502645211,
+            "delta_2024_vs_select075_pp": 0.0,
+            "delta_2025_vs_select075_pp": 0.0,
+            "mdd_2022": -0.1152508783551867,
+            "loyo_matched_delta_min_pp": 0.0,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2926162641426331,
+            "delta_2024_vs_select075_pp": 1.785394899574702,
+            "delta_2025_vs_select075_pp": 0.6536246238938892,
+            "mdd_2022": -0.1128917221973905,
+            "loyo_matched_delta_min_pp": 0.8021462961216752,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2851460044565661,
+            "delta_2024_vs_select075_pp": -0.048989809915359,
+            "delta_2025_vs_select075_pp": 0.4946698309225894,
+            "mdd_2022": -0.1141683519373942,
+            "loyo_matched_delta_min_pp": 0.1344676798241462,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER_SIGNAL_PIT",
+            "geometric_2018_2025": 0.294076075471137,
+            "delta_2024_vs_select075_pp": 1.7299037344840509,
+            "delta_2025_vs_select075_pp": 1.1805214194174214,
+            "mdd_2022": -0.1118566302702221,
+            "loyo_matched_delta_min_pp": 0.9753272784209066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2833695220076614,
+            "delta_2024_vs_select075_pp": -0.0529358369230681,
+            "delta_2025_vs_select075_pp": 0.0404065155768795,
+            "mdd_2022": -0.1152395903602194,
+            "loyo_matched_delta_min_pp": 0.0010499388186369,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2857842028178882,
+            "delta_2024_vs_select075_pp": 0.7836320824581605,
+            "delta_2025_vs_select075_pp": 0.4308960563331687,
+            "mdd_2022": -0.1141602859819377,
+            "loyo_matched_delta_min_pp": 0.1670207673710066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "mdd_2022": -0.110722484787838,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "survives_strict": true
+          }
+        ],
+        "no_job4_5_authority": true,
+        "no_2026": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 282.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "question": "How should the measured tier and repeat interaction be interpreted?",
+        "choices": {
+          "MATCHED_FOUR_CELL": "Use exact Select075/tier/repeat/combined four-cell differences only.",
+          "NONADDITIVE_OR_MIXED": "Do not sum standalone gains when interactions differ by year.",
+          "NEED_MORE_EVIDENCE": "Abstain."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3b1401fb5068b4a1a7086e6e68ffdeec5cc7b310b23141d0dcab9d8c4cd7aad1"
+      },
+      "input_fingerprint": "3b1401fb5068b4a1a7086e6e68ffdeec5cc7b310b23141d0dcab9d8c4cd7aad1",
+      "result": {
+        "choice": "NONADDITIVE_OR_MIXED",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.06,
+          "MATCHED_FOUR_CELL": 0.37,
+          "NONADDITIVE_OR_MIXED": 0.57
+        },
+        "ranked_choices": [
+          "NONADDITIVE_OR_MIXED",
+          "MATCHED_FOUR_CELL",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.36,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "closed_mechanisms_not_reopened": true,
+        "current_reference": "V3_SELECT075_REPLACEMENT",
+        "strict_survivors": [
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+        ],
+        "all_candidate_metrics": [
+          {
+            "candidate_id": "V3_GLOBAL",
+            "geometric_2018_2025": 0.2787951489129656,
+            "delta_2024_vs_select075_pp": -1.4197755973980293,
+            "delta_2025_vs_select075_pp": -1.1185899846183096,
+            "mdd_2022": -0.111904706414586,
+            "loyo_matched_delta_min_pp": -0.5993900754784565,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "V3_SELECT075_REPLACEMENT",
+            "geometric_2018_2025": 0.2833037502645211,
+            "delta_2024_vs_select075_pp": 0.0,
+            "delta_2025_vs_select075_pp": 0.0,
+            "mdd_2022": -0.1152508783551867,
+            "loyo_matched_delta_min_pp": 0.0,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2926162641426331,
+            "delta_2024_vs_select075_pp": 1.785394899574702,
+            "delta_2025_vs_select075_pp": 0.6536246238938892,
+            "mdd_2022": -0.1128917221973905,
+            "loyo_matched_delta_min_pp": 0.8021462961216752,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2851460044565661,
+            "delta_2024_vs_select075_pp": -0.048989809915359,
+            "delta_2025_vs_select075_pp": 0.4946698309225894,
+            "mdd_2022": -0.1141683519373942,
+            "loyo_matched_delta_min_pp": 0.1344676798241462,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER_SIGNAL_PIT",
+            "geometric_2018_2025": 0.294076075471137,
+            "delta_2024_vs_select075_pp": 1.7299037344840509,
+            "delta_2025_vs_select075_pp": 1.1805214194174214,
+            "mdd_2022": -0.1118566302702221,
+            "loyo_matched_delta_min_pp": 0.9753272784209066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2833695220076614,
+            "delta_2024_vs_select075_pp": -0.0529358369230681,
+            "delta_2025_vs_select075_pp": 0.0404065155768795,
+            "mdd_2022": -0.1152395903602194,
+            "loyo_matched_delta_min_pp": 0.0010499388186369,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2857842028178882,
+            "delta_2024_vs_select075_pp": 0.7836320824581605,
+            "delta_2025_vs_select075_pp": 0.4308960563331687,
+            "mdd_2022": -0.1141602859819377,
+            "loyo_matched_delta_min_pp": 0.1670207673710066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "mdd_2022": -0.110722484787838,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "survives_strict": true
+          }
+        ],
+        "no_job4_5_authority": true,
+        "no_2026": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 296.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "boundary": "CLEANUP_QUARANTINE_TRIAGE"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c0c33dff95d117a6e87e388725245245bd119d018e87721b0106bdd37c259089"
+      },
+      "input_fingerprint": "c0c33dff95d117a6e87e388725245245bd119d018e87721b0106bdd37c259089",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_coverage_jev_path": "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\jev_mechanism_coverage_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "question": "What limits the terminal Job4 decision?",
+        "choices": {
+          "BENCHMARK_AND_HOLDOUT": "0050 gaps and 2019 holdout remain.",
+          "PIT_COST_INDEPENDENCE": "Formal PIT, cost and independent validation remain.",
+          "NEED_MORE_EVIDENCE": "Abstain."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "dd14968ccda9a6e7977a42a43ffa17b7764474029d45759a68b29a9b90a07e63"
+      },
+      "input_fingerprint": "dd14968ccda9a6e7977a42a43ffa17b7764474029d45759a68b29a9b90a07e63",
+      "result": {
+        "choice": "PIT_COST_INDEPENDENCE",
+        "probabilities": {
+          "PIT_COST_INDEPENDENCE": 0.87,
+          "BENCHMARK_AND_HOLDOUT": 0.07,
+          "NEED_MORE_EVIDENCE": 0.06
+        },
+        "ranked_choices": [
+          "PIT_COST_INDEPENDENCE",
+          "BENCHMARK_AND_HOLDOUT",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.8,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "closed_mechanisms_not_reopened": true,
+        "current_reference": "V3_SELECT075_REPLACEMENT",
+        "strict_survivors": [
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+        ],
+        "all_candidate_metrics": [
+          {
+            "candidate_id": "V3_GLOBAL",
+            "geometric_2018_2025": 0.2787951489129656,
+            "delta_2024_vs_select075_pp": -1.4197755973980293,
+            "delta_2025_vs_select075_pp": -1.1185899846183096,
+            "mdd_2022": -0.111904706414586,
+            "loyo_matched_delta_min_pp": -0.5993900754784565,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "V3_SELECT075_REPLACEMENT",
+            "geometric_2018_2025": 0.2833037502645211,
+            "delta_2024_vs_select075_pp": 0.0,
+            "delta_2025_vs_select075_pp": 0.0,
+            "mdd_2022": -0.1152508783551867,
+            "loyo_matched_delta_min_pp": 0.0,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2926162641426331,
+            "delta_2024_vs_select075_pp": 1.785394899574702,
+            "delta_2025_vs_select075_pp": 0.6536246238938892,
+            "mdd_2022": -0.1128917221973905,
+            "loyo_matched_delta_min_pp": 0.8021462961216752,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2851460044565661,
+            "delta_2024_vs_select075_pp": -0.048989809915359,
+            "delta_2025_vs_select075_pp": 0.4946698309225894,
+            "mdd_2022": -0.1141683519373942,
+            "loyo_matched_delta_min_pp": 0.1344676798241462,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER_SIGNAL_PIT",
+            "geometric_2018_2025": 0.294076075471137,
+            "delta_2024_vs_select075_pp": 1.7299037344840509,
+            "delta_2025_vs_select075_pp": 1.1805214194174214,
+            "mdd_2022": -0.1118566302702221,
+            "loyo_matched_delta_min_pp": 0.9753272784209066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2833695220076614,
+            "delta_2024_vs_select075_pp": -0.0529358369230681,
+            "delta_2025_vs_select075_pp": 0.0404065155768795,
+            "mdd_2022": -0.1152395903602194,
+            "loyo_matched_delta_min_pp": 0.0010499388186369,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2857842028178882,
+            "delta_2024_vs_select075_pp": 0.7836320824581605,
+            "delta_2025_vs_select075_pp": 0.4308960563331687,
+            "mdd_2022": -0.1141602859819377,
+            "loyo_matched_delta_min_pp": 0.1670207673710066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "mdd_2022": -0.110722484787838,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "survives_strict": true
+          }
+        ],
+        "no_job4_5_authority": true,
+        "no_2026": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 282.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "question": "What can happen next without Job4.5 authority?",
+        "choices": {
+          "USER_GATE_ONLY": "Stop at Job4 gate and await separate user decision.",
+          "NEED_MORE_EVIDENCE": "No further execution is authorized."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9fc87d0e9bc4cbe57130a7fe62d9fa33380b1fd4da1af2d097d02edf783e6b0f"
+      },
+      "input_fingerprint": "9fc87d0e9bc4cbe57130a7fe62d9fa33380b1fd4da1af2d097d02edf783e6b0f",
+      "result": {
+        "choice": "USER_GATE_ONLY",
+        "probabilities": {
+          "USER_GATE_ONLY": 0.92,
+          "NEED_MORE_EVIDENCE": 0.08
+        },
+        "ranked_choices": [
+          "USER_GATE_ONLY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.84,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+        "closed_mechanisms_not_reopened": true,
+        "current_reference": "V3_SELECT075_REPLACEMENT",
+        "strict_survivors": [
+          "TIER_I_ONLY_SIGNAL_PIT",
+          "TIER_I_X_TIER_SIGNAL_PIT",
+          "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+        ],
+        "all_candidate_metrics": [
+          {
+            "candidate_id": "V3_GLOBAL",
+            "geometric_2018_2025": 0.2787951489129656,
+            "delta_2024_vs_select075_pp": -1.4197755973980293,
+            "delta_2025_vs_select075_pp": -1.1185899846183096,
+            "mdd_2022": -0.111904706414586,
+            "loyo_matched_delta_min_pp": -0.5993900754784565,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "V3_SELECT075_REPLACEMENT",
+            "geometric_2018_2025": 0.2833037502645211,
+            "delta_2024_vs_select075_pp": 0.0,
+            "delta_2025_vs_select075_pp": 0.0,
+            "mdd_2022": -0.1152508783551867,
+            "loyo_matched_delta_min_pp": 0.0,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2926162641426331,
+            "delta_2024_vs_select075_pp": 1.785394899574702,
+            "delta_2025_vs_select075_pp": 0.6536246238938892,
+            "mdd_2022": -0.1128917221973905,
+            "loyo_matched_delta_min_pp": 0.8021462961216752,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2851460044565661,
+            "delta_2024_vs_select075_pp": -0.048989809915359,
+            "delta_2025_vs_select075_pp": 0.4946698309225894,
+            "mdd_2022": -0.1141683519373942,
+            "loyo_matched_delta_min_pp": 0.1344676798241462,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER_SIGNAL_PIT",
+            "geometric_2018_2025": 0.294076075471137,
+            "delta_2024_vs_select075_pp": 1.7299037344840509,
+            "delta_2025_vs_select075_pp": 1.1805214194174214,
+            "mdd_2022": -0.1118566302702221,
+            "loyo_matched_delta_min_pp": 0.9753272784209066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2833695220076614,
+            "delta_2024_vs_select075_pp": -0.0529358369230681,
+            "delta_2025_vs_select075_pp": 0.0404065155768795,
+            "mdd_2022": -0.1152395903602194,
+            "loyo_matched_delta_min_pp": 0.0010499388186369,
+            "survives_strict": false
+          },
+          {
+            "candidate_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2857842028178882,
+            "delta_2024_vs_select075_pp": 0.7836320824581605,
+            "delta_2025_vs_select075_pp": 0.4308960563331687,
+            "mdd_2022": -0.1141602859819377,
+            "loyo_matched_delta_min_pp": 0.1670207673710066,
+            "survives_strict": true
+          },
+          {
+            "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "mdd_2022": -0.110722484787838,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "survives_strict": true
+          }
+        ],
+        "no_job4_5_authority": true,
+        "no_2026": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 265.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "EXACT_MATCHED_V3_CARRIER",
+    "cross_year_regime_robustness": "EIGHT_YEAR_AND_LOYO_DIAGNOSTICS_NOT_INDEPENDENT_OOS",
+    "strongest_year_dependence": "STRONGEST_YEAR_EXCLUSION_RECORDED_PER_CANDIDATE",
+    "interaction_coverage_and_unresolved_interactions": "MINIMAL_FOUR_CELL_TIER_REPEAT_INTERACTION",
+    "parameter_neighborhood_stability": "ONLY_INHERITED_MULTIPLIERS_AND_SCHEDULES; NO_NEW_GRID",
+    "concentration_utilization_and_structural_side_effects": "WEIGHT_QUANTILES_AND_CAPITAL_SHARES_RECORDED",
+    "downside_and_mdd_behavior": "2022_AND_WORST_ANNUAL_MDD_RECORDED",
+    "turnover_cost_and_execution_sensitivity": "ZERO_COST_EXACT_TARGET; FRICTION_UNCERTIFIED",
+    "benchmark_dependence": "2024_2025_TARGET_DIAGNOSTIC; 2019_NON_TARGET_HOLDOUT",
+    "hindsight_and_leakage_risk": "NO_OUTCOME_FEATURE; HISTORICAL_CANDIDATE_SELECTION_AND_PROXY_PIT_LIMIT",
+    "candidate_uniqueness_vs_alternatives": "CLOSED_MECHANISMS_PRESERVED; TWO_GENUINE_GAPS_TESTED",
+    "reproducibility_and_lineage_state": "EXACT_REPLAY_PINS_AND_SOURCE_MANIFEST",
+    "unresolved_material_paths": "FORMAL_PIT_COST_OOS_AND_SEPARATE_JOB4_5_USER_GATE"
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "INHERITED_V3_SELECT075_AND_MARKET_HASHES_RECONCILED",
+    "decision_time_availability": "SIGNAL_BEFORE_NEXT_OPEN; REVENUE_FLAG_CROSSCHECK_ZERO_DISAGREEMENT",
+    "legacy_engine_or_semantic_incompatibility": "OLDER_ALLOCATION_SCREEN_NOT_TRANSFERRED_AS_NAV",
+    "missing_source_bytes_or_coverage": "NO_MISSING_RESEARCH_BYTES; FORMAL_PIT_CERTIFICATION_OPEN",
+    "gap_impact_classification": {
+      "historical_proxy_pit": "BLOCKING_PROMOTION",
+      "transaction_cost_and_execution": "BLOCKING_PROMOTION",
+      "independent_out_of_sample": "MATERIAL_TO_INTERPRETATION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_GATE_ONLY_NO_JOB4_5_READY",
+    "gpt_coordinator_model_class": "GPT-6 Sol",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "Only after a separate user-authorized dispatch",
+    "rationale": "Same-Job Job4 bounded research is closed; no Job4.5 or production authority follows.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "RESULTS\\JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "2026 outcomes",
+      "unrelated archives"
+    ],
+    "expected_workload": "User decision review only",
+    "escalation_condition": "Separate user authorization",
+    "jev_start_and_decision_classes": "Direct coverage Jev plus typed lifecycle calls recorded",
+    "supporting_evidence_hashes": {
+      "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\mechanism_coverage_matrix.csv": "540fae57355d0cb94f22cff09e98e0df6caf07be8471ba399d7f11d2d35cab30",
+      "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\missing_mechanism_replay_comparison.csv": "b8c8ac79b7d811e1e78faf0423fa6679bff820fc21b935667d790f4856731d56",
+      "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\capital_priority_annual.csv": "97977d614a00deceece43726ec1b4ce0d763a6d6b94d6ad93b1e0f94a7986804",
+      "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\capital_priority_interaction.csv": "87866a31cb6c72e2842efd196bacf6cf6be99c300d68cac1fb886a0934878af1",
+      "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\preorder_target_weight_comparison.csv": "0e5ea0caf157482009f152b858929f7b25800766ca09176ca72d16f17659a877",
+      "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\carrier_eligibility_audit.json": "dee51a337a676916c4e52c61c6a4f6faebbe56f40f52c75dbfafd96d1fc6d291"
+    },
+    "advisory_only": true
+  },
+  "direct_live_calls": [
+    {
+      "stage": "MECHANISM_COVERAGE",
+      "choice": "RUN_BOTH_AS_BOUNDED_INTERACTION",
+      "evidence_sha256": {
+        "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\mechanism_coverage_matrix.csv": "540fae57355d0cb94f22cff09e98e0df6caf07be8471ba399d7f11d2d35cab30"
+      }
+    }
+  ],
+  "authority": "Jev advisory only; deterministic guards and user gate govern."
+}

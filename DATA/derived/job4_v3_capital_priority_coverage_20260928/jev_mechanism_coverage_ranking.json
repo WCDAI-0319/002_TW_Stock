@@ -1,0 +1,122 @@
+{
+  "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+  "stage": "MECHANISM_COVERAGE",
+  "model_requested": "jev-1.13.0",
+  "advisory_only": true,
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "choices": {
+    "RUN_TIER_PRIORITY_ONLY": "Only native-tier/I relative target priority needs current-V3 NAV.",
+    "RUN_REPEAT_PROMOTION_ONLY": "Only I-confirmed repeat relative target promotion needs current-V3 NAV.",
+    "RUN_BOTH_AS_BOUNDED_INTERACTION": "Both distinct gaps need standalone and minimal matched interaction tests.",
+    "ALL_RELEVANT_MECHANISMS_ALREADY_CLOSED": "Exact evidence closes both proposed mechanisms; no replay.",
+    "NEED_MORE_EVIDENCE": "Abstain if source or semantic coverage cannot be resolved."
+  },
+  "facts": {
+    "coverage": [
+      {
+        "mechanism": "FRONT",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "RADAR weak-entry downweight .50, alone and matched factorial before adopted V3"
+      },
+      {
+        "mechanism": "MIDDLE",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "post-admission score concentration tested before adopted V3; power 1.3 is retained inside V3"
+      },
+      {
+        "mechanism": "BACK",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "early weak-name exit, alone and matched factorial before adopted V3"
+      },
+      {
+        "mechanism": "FRONT_MIDDLE_BACK",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "all seven causal cells and baseline on earlier corrected carrier; FMB components inherited by V3"
+      },
+      {
+        "mechanism": "SELECT",
+        "coverage_class": "FULL_NAV_CURRENT_CARRIER",
+        "exact_semantics_and_boundary": "V3 Select .75 replacement full corrected NAV"
+      },
+      {
+        "mechanism": "ALLOCATION",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "Allocation-034 plus current V3 score concentration; do not sum gains"
+      },
+      {
+        "mechanism": "SIZING_CAP",
+        "coverage_class": "FULL_NAV_CURRENT_CARRIER",
+        "exact_semantics_and_boundary": "V3 strong-market CAP/Sizing exact replay"
+      },
+      {
+        "mechanism": "LIFECYCLE",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "Dynamic Trend20 and fixed lifecycle comparison on earlier carrier/engine; closed for this scope"
+      },
+      {
+        "mechanism": "GENERIC_ADD_REDUCE",
+        "coverage_class": "FULL_NAV_OLDER_COMPATIBLE_CARRIER",
+        "exact_semantics_and_boundary": "execution throttle/action-budget vs exact target on earlier carrier/engine; distinct from signal target promotion"
+      },
+      {
+        "mechanism": "G_CONDITIONING",
+        "coverage_class": "FULL_NAV_CURRENT_CARRIER",
+        "exact_semantics_and_boundary": "current and Yellow75 G/full NAV"
+      },
+      {
+        "mechanism": "STRONG_WEAK_TIER_CAPITAL_PRIORITY",
+        "coverage_class": "SCREEN_OR_PROXY_ONLY",
+        "exact_semantics_and_boundary": "native-tier 1.25/1/.75 and I 1.25/1/.75 only cheap cohort proxy; V3 FRONT RADAR .50 is overlapping direction but not same tier/I factor"
+      },
+      {
+        "mechanism": "REPEAT_CONFIRMATION_CAPITAL_PROMOTION",
+        "coverage_class": "SCREEN_OR_PROXY_ONLY",
+        "exact_semantics_and_boundary": "decision-time I-confirmed repeat orders and problem-year screens; no exact-target V3 priority NAV; generic Add/Reduce is execution throttle"
+      }
+    ],
+    "reference_v3_geometric": 0.278795,
+    "select075_geometric": 0.283304,
+    "select075_matched_delta_2024_pp": 1.4198,
+    "select075_matched_delta_2025_pp": 1.1186,
+    "repeat_screen_2024_second_add25_points": -0.001112099452645811,
+    "repeat_screen_2025_second_add25_points": -0.011346918068058784,
+    "repeat_screen_2024_third_plus_add25_points": 0.00783555668589849,
+    "repeat_screen_2025_third_plus_add25_points": 0.0017383029832768342,
+    "closed_research_not_reopened": true,
+    "no_new_mechanism": true
+  },
+  "evidence_sha256": {
+    "DATA\\derived\\job4_v3_capital_priority_coverage_20260928\\mechanism_coverage_matrix.csv": "540fae57355d0cb94f22cff09e98e0df6caf07be8471ba399d7f11d2d35cab30"
+  },
+  "called_at_utc": "2026-09-28T06:33:06.788331+00:00",
+  "status": "LIVE_TYPED_RESPONSE",
+  "result": {
+    "choice": "RUN_BOTH_AS_BOUNDED_INTERACTION",
+    "probabilities": {
+      "NEED_MORE_EVIDENCE": 0.13,
+      "RUN_BOTH_AS_BOUNDED_INTERACTION": 0.8,
+      "RUN_REPEAT_PROMOTION_ONLY": 0.02,
+      "ALL_RELEVANT_MECHANISMS_ALREADY_CLOSED": 0.03,
+      "RUN_TIER_PRIORITY_ONLY": 0.02
+    },
+    "ranked_choices": [
+      "RUN_BOTH_AS_BOUNDED_INTERACTION",
+      "NEED_MORE_EVIDENCE",
+      "ALL_RELEVANT_MECHANISMS_ALREADY_CLOSED",
+      "RUN_REPEAT_PROMOTION_ONLY",
+      "RUN_TIER_PRIORITY_ONLY"
+    ]
+  },
+  "confidence": 0.75,
+  "service_metadata": {
+    "model": "jev-1.13.0",
+    "latency_ms": 328.0,
+    "status": "SUCCESS",
+    "secrets_sent_in_payload": "NO",
+    "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+  }
+}
