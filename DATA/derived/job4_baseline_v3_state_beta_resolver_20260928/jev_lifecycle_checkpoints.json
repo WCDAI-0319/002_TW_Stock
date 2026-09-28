@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "TASK_START_CONTEXT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c7e4d1164ce10852e421f992089b2b7233d83add9907fdaa47c3abd6c205edb1"
+      },
+      "input_fingerprint": "c7e4d1164ce10852e421f992089b2b7233d83add9907fdaa47c3abd6c205edb1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "MULTI_PATH_NEXT_ACTION"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3ab3c93d98b1d0e1279a373e933a6e6f962529df95ce3f0ae6d92cdcde8fb763"
+      },
+      "input_fingerprint": "3ab3c93d98b1d0e1279a373e933a6e6f962529df95ce3f0ae6d92cdcde8fb763",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "BLOCKED_PRECHECK"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6717e788b64e104f5b4a207ee5d10eaccf290fe70ba482cd927c4c61cc1b85d5"
+      },
+      "input_fingerprint": "6717e788b64e104f5b4a207ee5d10eaccf290fe70ba482cd927c4c61cc1b85d5",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "question": "Rank only the named lawful hypotheses or candidates for research priority.",
+        "choices": {
+          "LAGGED_0050_TREND": "Use previous-close 0050 ret20 sign to distinguish alpha routing conditions.",
+          "G_STRESS_STATE": "Use preceding-session G state and subpool stress only.",
+          "CANDIDATE_QUALITY_DISTRIBUTION": "Use available signal-date candidate score and ret20 distribution.",
+          "RESIDUAL_G_CAPACITY": "Use only predecision capacity forecasts; post-alpha realized idle is diagnostics, not state input."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "e76b0758bbde7b0c9e1d6e1a333e64b505db802f522217e95045402bed06c2e6"
+      },
+      "input_fingerprint": "e76b0758bbde7b0c9e1d6e1a333e64b505db802f522217e95045402bed06c2e6",
+      "result": {
+        "choice": "CANDIDATE_QUALITY_DISTRIBUTION",
+        "probabilities": {
+          "RESIDUAL_G_CAPACITY": 0.01,
+          "LAGGED_0050_TREND": 0.0,
+          "NEED_MORE_EVIDENCE": 0.08,
+          "G_STRESS_STATE": 0.0,
+          "CANDIDATE_QUALITY_DISTRIBUTION": 0.91
+        },
+        "ranked_choices": [
+          "CANDIDATE_QUALITY_DISTRIBUTION",
+          "NEED_MORE_EVIDENCE",
+          "RESIDUAL_G_CAPACITY",
+          "LAGGED_0050_TREND",
+          "G_STRESS_STATE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.89,
+      "deterministic_facts": {
+        "source_live_stage": "STATE_HYPOTHESIS",
+        "source_live_evidence_sha256": "d0e3d1414e7d21216b7db196cae61b69e628a870ebc6f78aec032cc6fbde0786",
+        "source_live_choice": "CANDIDATE_QUALITY_DISTRIBUTION"
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 343.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "MODEL_READINESS"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "09f7bb8475aadd963c47d8df492f653bff8817e8f605e2f7e59bbf8f285c3b14"
+      },
+      "input_fingerprint": "09f7bb8475aadd963c47d8df492f653bff8817e8f605e2f7e59bbf8f285c3b14",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "DATA_READINESS"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4f901255b89ff045b2f5fe1a623e37e7e38b6db4b88fbfff648cbb40d1479b33"
+      },
+      "input_fingerprint": "4f901255b89ff045b2f5fe1a623e37e7e38b6db4b88fbfff648cbb40d1479b33",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "question": "Rank only the named lawful hypotheses or candidates for research priority.",
+        "choices": {
+          "V3_GLOBAL": "Retain adopted V3 as global research baseline.",
+          "V3_STATE_RESOLVER": "Prefer exact same-wallet decision-time revenue-quality branch if geometric/risk diagnostics support it.",
+          "V3_PLUS_BETA_GREEN": "Prioritize source/accounting closure for GREEN residual 0050 proxy.",
+          "V3_PLUS_BETA_GREEN_YELLOW": "Prioritize source/accounting closure for GREEN+YELLOW residual 0050 proxy.",
+          "V3_PLUS_BETA_NON_RED": "Prioritize source/accounting closure for all non-RED residual 0050 proxy.",
+          "NEED_MORE_EVIDENCE": "Abstain from ranking a replacement when bounded replay or source accounting is insufficient."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "46ac6ff14db9e34708ed77eecfdbbb2e264745a81b309c99ec6d891a78b76532"
+      },
+      "input_fingerprint": "46ac6ff14db9e34708ed77eecfdbbb2e264745a81b309c99ec6d891a78b76532",
+      "result": {
+        "choice": "V3_STATE_RESOLVER",
+        "probabilities": {
+          "V3_PLUS_BETA_NON_RED": 0.01,
+          "NEED_MORE_EVIDENCE": 0.09,
+          "V3_PLUS_BETA_GREEN": 0.0,
+          "V3_STATE_RESOLVER": 0.9,
+          "V3_PLUS_BETA_GREEN_YELLOW": 0.0,
+          "V3_GLOBAL": 0.0
+        },
+        "ranked_choices": [
+          "V3_STATE_RESOLVER",
+          "NEED_MORE_EVIDENCE",
+          "V3_PLUS_BETA_NON_RED",
+          "V3_PLUS_BETA_GREEN",
+          "V3_PLUS_BETA_GREEN_YELLOW",
+          "V3_GLOBAL"
+        ]
+      },
+      "confidence_or_uncertainty": 0.87,
+      "deterministic_facts": {
+        "source_live_stage": "RESOLVER_RANKING",
+        "source_live_evidence_sha256": "f24d54f45ab76be2b010f65edb18028f78a778ef2e27a051c5d307b755dc10c4",
+        "source_live_choice": "V3_STATE_RESOLVER"
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 297.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "CLEANUP_QUARANTINE_TRIAGE"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "731b88bd9fc28efba60c6a0c7c3ed2cb51a8fb3d2dfad2032c3ce00f3fa7b33d"
+      },
+      "input_fingerprint": "731b88bd9fc28efba60c6a0c7c3ed2cb51a8fb3d2dfad2032c3ce00f3fa7b33d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "TERMINAL_UNRESOLVED_RISK"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "affb568eef366632f90f6cf9090b74d5000c74fa8dea1b3dbaf81b324b11f35a"
+      },
+      "input_fingerprint": "affb568eef366632f90f6cf9090b74d5000c74fa8dea1b3dbaf81b324b11f35a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "boundary": "NEXT_RUNTIME_RECOMMENDATION"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ddf650f6f204b48443a8b9716bd3303d8127ba2e894a3722674788e4855ca8f1"
+      },
+      "input_fingerprint": "ddf650f6f204b48443a8b9716bd3303d8127ba2e894a3722674788e4855ca8f1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {},
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "EXACT_INHERITED_V3_AND_EXACT_RESOLVER_REPLAY",
+    "cross_year_regime_robustness": "LOYO_PASS_AS_DIAGNOSTIC_NOT_OOS",
+    "strongest_year_dependence": "V3 23.1143%; RESOLVER 23.0826% EX_STRONGEST",
+    "interaction_coverage_and_unresolved_interactions": "ONE_BOUNDED_RESOLVER; BETA_NONEXECUTABLE",
+    "parameter_neighborhood_stability": "NOT_TESTED_FOR_RESOLVER_40_PERCENT_RULE",
+    "concentration_utilization_and_structural_side_effects": "RESEARCH_ONLY_NOT_CERTIFIED",
+    "downside_and_mdd_behavior": "2022 AND WORST ANNUAL MDD MODESTLY WORSE FOR RESOLVER",
+    "turnover_cost_and_execution_sensitivity": "RESEARCH_ONLY_NOT_CERTIFIED",
+    "benchmark_dependence": "2019_2024_2025_GAPS_REMAIN",
+    "hindsight_and_leakage_risk": "NO_YEAR_FEATURE; SOURCE_PROXY_AND_HISTORICAL_SELECTION_LIMITS",
+    "candidate_uniqueness_vs_alternatives": "RESEARCH_ONLY_NOT_CERTIFIED",
+    "reproducibility_and_lineage_state": "EXACT_SOURCE_AND_REPLAY_MANIFEST_BOUND",
+    "unresolved_material_paths": "RESEARCH_ONLY_NOT_CERTIFIED"
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "OFFICIAL_0050_HASHES_AND_CLOSE_RECONCILED",
+    "decision_time_availability": "G_PREVIOUS_SESSION; SIGNAL_DATE_REVENUE; ETF_LAGGED_CLOSE",
+    "legacy_engine_or_semantic_incompatibility": "0050_TOTAL_RETURN_REFERENCE_NOT_EXECUTION_CASH_LEDGER",
+    "missing_source_bytes_or_coverage": "FIVE_0050_SPLIT_HALT_SESSIONS_AND_PAYMENT_DATE_CASH_TIMING",
+    "gap_impact_classification": {
+      "0050_payment_date_and_halt": "BLOCKING_PROMOTION",
+      "cost_and_lot_execution": "BLOCKING_PROMOTION",
+      "historical_proxy_PIT": "MATERIAL_TO_INTERPRETATION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_GATE_ONLY; NO_JOB4_5_READY",
+    "gpt_coordinator_model_class": "GPT-6 Sol",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "If separately authorized, complex execution/source work with high reasoning",
+    "rationale": "V3 research decision complete; user owns any Job4.5 transition or beta source closure.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "2026 outcomes",
+      "unrelated archives"
+    ],
+    "expected_workload": "Decision review only until separate authorization",
+    "escalation_condition": "User authorizes new job or source-accounting change",
+    "jev_start_and_decision_classes": "State and resolver live typed calls recorded; advisory only",
+    "supporting_evidence_hashes": {
+      "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/alpha_beta_resolver_candidates.csv": "19710f1d41fca38a40d93c45313ab486464bae025945c7d2c259004a6062d54d"
+    },
+    "advisory_only": true
+  },
+  "live_call_evidence": {
+    "jev_state_hypothesis_ranking.json": "223064d5733885dea9cd8430a81d4fdda5eec7483a9c9930a157d006a7c1ba03",
+    "jev_resolver_ranking.json": "dc0f7e62f30168f43fa1f4ed515bc0bd3f5ebb13d558f75c0ebf15a0fa1c46a2"
+  },
+  "direct_live_calls": [
+    {
+      "stage": "STATE_HYPOTHESIS",
+      "decision_class": "bounded_job4_state_hypothesis_or_candidate_ranking",
+      "evidence_sha256": "d0e3d1414e7d21216b7db196cae61b69e628a870ebc6f78aec032cc6fbde0786",
+      "choice": "CANDIDATE_QUALITY_DISTRIBUTION"
+    },
+    {
+      "stage": "RESOLVER_RANKING",
+      "decision_class": "bounded_job4_state_hypothesis_or_candidate_ranking",
+      "evidence_sha256": "f24d54f45ab76be2b010f65edb18028f78a778ef2e27a051c5d307b755dc10c4",
+      "choice": "V3_STATE_RESOLVER"
+    }
+  ],
+  "authority": "Jev advisory; deterministic evidence and user gate control adoption."
+}

@@ -1,0 +1,41 @@
+# JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928 — COMPLETE
+
+terminal_status_sync_token: JOB4BSL3
+terminal_state: JOB4_BASELINE_V3_STATE_BETA_RESOLVER_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5
+jev_checkpoint_manifest: DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/jev_lifecycle_checkpoints.json
+
+## Decision
+
+The user-authorized `SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G` is now `JOB4_RESEARCH_BASELINE_V3 / PRE_EXECUTION_RESEARCH_BASELINE / PIT_PROXY_RESEARCH_ONLY / NOT_FROZEN`. The exact 2018–2025 YEARLY_RESET geometric annual equivalent is 27.8795%. Baseline V2 Current G (26.2829%) and FMB remain prior evidence. This is a research-baseline adoption, not a production or Job4.5 decision.
+
+The one bounded, year-agnostic state resolver produced 27.9223%, only +0.0428 percentage points over V3. It improves 2019 by +0.2395 pp and 2024 by +0.0862 pp but worsens 2025 by −0.0346 pp; all three still materially trail official 0050 total return. Its 2022 return is −3.6612% versus V3 −3.6135%, 2022 MDD −11.2345% versus −11.1905%, and worst annual MDD −22.1593% versus −22.0921%. Strongest-year-excluded geometric result is 23.0826% versus V3 23.1143%. The increment is not a material or robust replacement. Retain V3 as the research baseline; retain the resolver as exploratory exact-replay evidence.
+
+The three residual 0050 beta scopes are **DIAGNOSTIC_UPPER_BOUND_ONLY**. The NON_RED proxy reaches 28.2125% geometric (+0.3330 pp versus V3), but is not an executable same-wallet candidate. Even this optimistic proxy leaves 2019/2024/2025 0050 deficits of −17.7855/−30.4713/−19.8604 pp. No beta scope closes the structural benchmark gaps.
+
+## Inherited causal baton and observable state
+
+This task did not restart weak-year root-cause discovery. The corrected full-cohort evidence already rejected wholesale leader absence as the main mechanism; capital routing, weak-name dilution and lifecycle remain material, and G is not the sole cause. V3 improved 2024/2025 relative to V2 Current G but not 2019. Calendar-year identity never enters a live rule.
+
+`state_signature_matrix.csv` contains preceding-session G state/cap and lagged 0050 ret20/ret60 calculated strictly from the previous session's split- and distribution-adjusted total-return index. The five split-halt sessions carry the last known index and allow no new beta proxy fill; no raw-price split crash enters the trend. It separately labels realized V3 alpha exposure and post-alpha residual G capacity as diagnostics, not resolver inputs. `state_year_diagnostics.csv` partitions those observations for historical interpretation only. The sole tested resolver branches on contemporaneous signal-date revenue-confirmed share: when signal-date G is GREEN and the unfiltered candidate cohort's revenue-confirmed share is below 40%, route that date's eligible ret20≥.70 signals with V2 Yellow75 scores; otherwise use V3 scores. Yellow75 G and the YELLOW/ORANGE 1% per-code ceiling remain fixed. This is a fixed single branch, not a year lookup or unrestricted search. Its selected 150,041 rows reconcile to inherited V3 hash `6bf3caa22ae225bc76bf31be71b33be87caa7ea050698351d9094eb5cdb75acc`; 14,528 rows take the fallback. The exact corrected shared-cash engine replays the complete 2017–2025 cohort under YEARLY_RESET with no open-cap-invariant failure. A small fitted historical gain still does not demonstrate out-of-sample durability.
+
+`state_contribution_attribution.csv` gives additive daily log-return contributions by year, preceding G state and lagged trend for V3, resolver and each beta proxy. It is attribution, not a live year rule. `alpha_beta_resolver_candidates.csv` contains every candidate's geometric/arithmetic return, weak-year and 2022 outcomes, worst annual MDD, strongest-year and leave-one-year-out sensitivity, exposure, idle cash, leader capital-day share, effective holdings and turnover. For beta proxies, alpha exposure/turnover are inherited V3 diagnostics; actual beta turnover is explicitly UNKNOWN_NOT_EXECUTABLE. `weak_year_resolution_matrix.csv` records matched V3 and 0050 increments for 2019/2024/2025.
+
+## 0050 source and accounting gate
+
+All official 0050 raw-source file hashes in the inherited source manifest were checked. Official opens are positive and official closes exactly match the 2,189-row evaluation benchmark. The alpha-session alignment identifies five 0050 split-halt sessions (2025-06-11 through 2025-06-17). The benchmark uses official cash distributions reinvested at ex-date close and a 2025 1:4 split; that is evaluation accounting, not a proven orderable same-wallet cash ledger. Payment-date cash availability, settlement, lot/order behavior and the five no-trade sessions have not been certified. The `0050_execution_compatibility.json` gate therefore says `NOT_CERTIFIED`. No beta exposure was inserted into the executable alpha wallet.
+
+For a bounded diagnostic only, each day's 0050 total-return factor was multiplied by V3's post-alpha idle G-cap fraction for GREEN, GREEN+YELLOW, or NON_RED; RED and split-halt days get zero new proxy allocation. A proxy budget guard reports zero *incremental beta* cap breaches. This factor construction assumes optimistic ex-date availability and does not model trading, settlement, actual beta turnover or dynamic cash interaction. It is labeled `DIAGNOSTIC_UPPER_BOUND_ONLY`, not a claim of mathematical attainability or executable performance. The inherited alpha carrier records 15 locked-holding cap-excess sessions, including small RED residual alpha exposures; these are pre-existing untradable holdings, not beta buys, and remain a deployment limitation rather than being hidden by the proxy.
+
+## Robustness, Jev and readiness
+
+The same resolver rule is applied to every historical year; 2017 is warmup/no-alpha and excluded from the fixed 2018–2025 geometric objective. Leave-one-year-out, strongest-year exclusion, and diagnostic exclusion of 2019/2024/2025 are recorded in `alpha_beta_resolver_candidates.csv`. The exact resolver's weakest LOYO geometric is 23.0826%; excluding the three weak-year labels for diagnosis yields 34.0998% versus V3 34.0932%. These exclusions were not used as live features or policy branches. V3 remains superior to the prior V2 variants on the fixed geometric objective.
+
+Live typed Jev ranked `CANDIDATE_QUALITY_DISTRIBUTION` at the first checkpoint and `V3_STATE_RESOLVER` after exact results. The final named choice set includes `NEED_MORE_EVIDENCE`. Both current responses, probabilities and evidence hashes are preserved in `jev_state_hypothesis_ranking.json` and `jev_resolver_ranking.json`; `jev_resolver_ranking_initial.json` preserves the earlier pre-correction advisory response. Jev is advisory only. The deterministic +0.0428 pp gain, adverse 2025 increment, unchanged large benchmark gaps and uncertified beta accounting override any inference of promotion from its ranking.
+
+Model readiness is `PRE_EXECUTION_RESEARCH_BASELINE`, not PIT/production certified. Data are present and replayable for the alpha proxy research; 0050 executable source/timing compatibility, actual friction and independent forward durability are not. No 2026 outcomes were accessed. No Job4.5 READY or execution, Freeze, Job5/6, or quarantine/archive deletion was undertaken.
+
+## Evidence and terminal gate
+
+Primary artifacts: `baseline_v3_decision.json`, `state_signature_matrix.csv`, `alpha_beta_resolver_candidates.csv`, `beta_sleeve_annual.csv`, `weak_year_resolution_matrix.csv`, `state_contribution_attribution.csv`, `jev_state_hypothesis_ranking.json`, `jev_resolver_ranking.json`, `0050_execution_compatibility.json`, `exact_lineage_source_manifest.csv`, `jev_lifecycle_checkpoints.json` and `terminal_manifest.json` under `DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/`. The durable conclusion is appended to `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json` without revising older protected claims. Regression and independent semantic review evidence, exact pushed-SHA governance CI and remote dispatch COMPLETE ACK are terminal requirements; the latter two must be verified against the final pushed main SHA.
+
+**Stop at the user gate.** A separate user decision is required to enter Job4.5 or promote/freeze any model.

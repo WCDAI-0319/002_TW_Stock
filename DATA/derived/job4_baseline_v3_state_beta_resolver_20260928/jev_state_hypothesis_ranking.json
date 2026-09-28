@@ -1,0 +1,111 @@
+{
+  "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+  "stage": "STATE_HYPOTHESIS",
+  "model_requested": "jev-1.13.0",
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "advisory_only": true,
+  "evidence_sha256": "d0e3d1414e7d21216b7db196cae61b69e628a870ebc6f78aec032cc6fbde0786",
+  "choices": {
+    "LAGGED_0050_TREND": "Use previous-close 0050 ret20 sign to distinguish alpha routing conditions.",
+    "G_STRESS_STATE": "Use preceding-session G state and subpool stress only.",
+    "CANDIDATE_QUALITY_DISTRIBUTION": "Use available signal-date candidate score and ret20 distribution.",
+    "RESIDUAL_G_CAPACITY": "Use only predecision capacity forecasts; post-alpha realized idle is diagnostics, not state input."
+  },
+  "facts": {
+    "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN",
+    "chronology": "G is previous-session state; ETF lag20 uses previous close only; alpha utilization is ex-post diagnostic, not resolver input",
+    "annual_diagnostics_not_live_features": {
+      "2017": {
+        "green_share": 0.7602,
+        "positive_lag20_share": 0.6748,
+        "mean_alpha_exposure": 0.0,
+        "mean_g_idle": 0.8728
+      },
+      "2018": {
+        "green_share": 0.0769,
+        "positive_lag20_share": 0.4737,
+        "mean_alpha_exposure": 0.5258,
+        "mean_g_idle": 0.1892
+      },
+      "2019": {
+        "green_share": 0.2107,
+        "positive_lag20_share": 0.7603,
+        "mean_alpha_exposure": 0.7654,
+        "mean_g_idle": 0.0111
+      },
+      "2020": {
+        "green_share": 0.4531,
+        "positive_lag20_share": 0.6898,
+        "mean_alpha_exposure": 0.7923,
+        "mean_g_idle": 0.0109
+      },
+      "2021": {
+        "green_share": 0.4344,
+        "positive_lag20_share": 0.6721,
+        "mean_alpha_exposure": 0.8487,
+        "mean_g_idle": 0.0189
+      },
+      "2022": {
+        "green_share": 0.0447,
+        "positive_lag20_share": 0.3618,
+        "mean_alpha_exposure": 0.3595,
+        "mean_g_idle": 0.0304
+      },
+      "2023": {
+        "green_share": 0.046,
+        "positive_lag20_share": 0.6402,
+        "mean_alpha_exposure": 0.7455,
+        "mean_g_idle": 0.0202
+      },
+      "2024": {
+        "green_share": 0.1818,
+        "positive_lag20_share": 0.7231,
+        "mean_alpha_exposure": 0.7505,
+        "mean_g_idle": 0.0206
+      },
+      "2025": {
+        "green_share": 0.4033,
+        "positive_lag20_share": 0.6996,
+        "mean_alpha_exposure": 0.8123,
+        "mean_g_idle": 0.0128
+      }
+    },
+    "known_benchmark_gap_years_diagnostic_only": [
+      2019,
+      2024,
+      2025
+    ],
+    "beta_executable": false,
+    "live_rule_may_use_year": false
+  },
+  "status": "LIVE_TYPED_RESPONSE",
+  "result": {
+    "choice": "CANDIDATE_QUALITY_DISTRIBUTION",
+    "probabilities": {
+      "G_STRESS_STATE": 0.32,
+      "NEED_MORE_EVIDENCE": 0.07,
+      "LAGGED_0050_TREND": 0.14,
+      "CANDIDATE_QUALITY_DISTRIBUTION": 0.33,
+      "RESIDUAL_G_CAPACITY": 0.14
+    },
+    "ranked_choices": [
+      "CANDIDATE_QUALITY_DISTRIBUTION",
+      "G_STRESS_STATE",
+      "LAGGED_0050_TREND",
+      "RESIDUAL_G_CAPACITY",
+      "NEED_MORE_EVIDENCE"
+    ]
+  },
+  "confidence": 0.16,
+  "service_metadata": {
+    "model": "jev-1.13.0",
+    "latency_ms": 407.0,
+    "status": "SUCCESS",
+    "secrets_sent_in_payload": "NO",
+    "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+  }
+}

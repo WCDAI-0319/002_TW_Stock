@@ -1,0 +1,124 @@
+{
+  "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+  "stage": "RESOLVER_RANKING",
+  "model_requested": "jev-1.13.0",
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "advisory_only": true,
+  "evidence_sha256": "f24d54f45ab76be2b010f65edb18028f78a778ef2e27a051c5d307b755dc10c4",
+  "choices": {
+    "V3_GLOBAL": "Retain adopted V3 as global research baseline.",
+    "V3_STATE_RESOLVER": "Prefer exact same-wallet decision-time revenue-quality branch if geometric/risk diagnostics support it.",
+    "V3_PLUS_BETA_GREEN": "Prioritize source/accounting closure for GREEN residual 0050 proxy.",
+    "V3_PLUS_BETA_GREEN_YELLOW": "Prioritize source/accounting closure for GREEN+YELLOW residual 0050 proxy.",
+    "V3_PLUS_BETA_NON_RED": "Prioritize source/accounting closure for all non-RED residual 0050 proxy."
+  },
+  "facts": {
+    "objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN",
+    "exact_or_proxy": [
+      {
+        "candidate_id": "V3_PLUS_BETA_NON_RED",
+        "maturity": "DIAGNOSTIC_UPPER_BOUND_ONLY",
+        "geometric_2018_2025": 0.282125,
+        "matched_delta_geo_vs_v3_pp": 0.332986,
+        "return2022": -0.045058,
+        "mdd2022": -0.110039,
+        "worst_annual_mdd": -0.220921,
+        "geo_ex_strongest": 0.233281
+      },
+      {
+        "candidate_id": "V3_PLUS_BETA_GREEN",
+        "maturity": "DIAGNOSTIC_UPPER_BOUND_ONLY",
+        "geometric_2018_2025": 0.28015,
+        "matched_delta_geo_vs_v3_pp": 0.135484,
+        "return2022": -0.036135,
+        "mdd2022": -0.111905,
+        "worst_annual_mdd": -0.220921,
+        "geo_ex_strongest": 0.231702
+      },
+      {
+        "candidate_id": "V3_STATE_RESOLVER",
+        "maturity": "EXACT_SHARED_CASH_ALPHA_REPLAY",
+        "geometric_2018_2025": 0.279223,
+        "matched_delta_geo_vs_v3_pp": 0.042752,
+        "return2022": -0.036612,
+        "mdd2022": -0.112345,
+        "worst_annual_mdd": -0.221593,
+        "geo_ex_strongest": 0.230826
+      },
+      {
+        "candidate_id": "V3_PLUS_BETA_GREEN_YELLOW",
+        "maturity": "DIAGNOSTIC_UPPER_BOUND_ONLY",
+        "geometric_2018_2025": 0.278902,
+        "matched_delta_geo_vs_v3_pp": 0.010677,
+        "return2022": -0.043771,
+        "mdd2022": -0.110039,
+        "worst_annual_mdd": -0.220921,
+        "geo_ex_strongest": 0.229739
+      },
+      {
+        "candidate_id": "V3_GLOBAL",
+        "maturity": "EXACT_SHARED_CASH_ALPHA_REPLAY",
+        "geometric_2018_2025": 0.278795,
+        "matched_delta_geo_vs_v3_pp": 0.0,
+        "return2022": -0.036135,
+        "mdd2022": -0.111905,
+        "worst_annual_mdd": -0.220921,
+        "geo_ex_strongest": 0.231143
+      },
+      {
+        "candidate_id": "V2_YELLOW75",
+        "maturity": "EXACT_SHARED_CASH_ALPHA_REPLAY",
+        "geometric_2018_2025": 0.272015,
+        "matched_delta_geo_vs_v3_pp": -0.678041,
+        "return2022": -0.03805,
+        "mdd2022": -0.113236,
+        "worst_annual_mdd": -0.220744,
+        "geo_ex_strongest": 0.224128
+      },
+      {
+        "candidate_id": "V2_CURRENT_G",
+        "maturity": "EXACT_SHARED_CASH_ALPHA_REPLAY",
+        "geometric_2018_2025": 0.262829,
+        "matched_delta_geo_vs_v3_pp": -1.596566,
+        "return2022": -0.031673,
+        "mdd2022": -0.107358,
+        "worst_annual_mdd": -0.220742,
+        "geo_ex_strongest": 0.220532
+      }
+    ],
+    "beta_execution_gate": "NOT_CERTIFIED; beta variants diagnostic upper bound only",
+    "scope": "2017-2025 YEARLY_RESET; no year in resolver policy"
+  },
+  "status": "LIVE_TYPED_RESPONSE",
+  "result": {
+    "choice": "V3_STATE_RESOLVER",
+    "probabilities": {
+      "V3_STATE_RESOLVER": 0.69,
+      "V3_PLUS_BETA_NON_RED": 0.07,
+      "V3_PLUS_BETA_GREEN": 0.01,
+      "V3_PLUS_BETA_GREEN_YELLOW": 0.0,
+      "V3_GLOBAL": 0.2,
+      "NEED_MORE_EVIDENCE": 0.03
+    },
+    "ranked_choices": [
+      "V3_STATE_RESOLVER",
+      "V3_GLOBAL",
+      "V3_PLUS_BETA_NON_RED",
+      "NEED_MORE_EVIDENCE",
+      "V3_PLUS_BETA_GREEN",
+      "V3_PLUS_BETA_GREEN_YELLOW"
+    ]
+  },
+  "confidence": 0.63,
+  "service_metadata": {
+    "model": "jev-1.13.0",
+    "latency_ms": 421.0,
+    "status": "SUCCESS",
+    "secrets_sent_in_payload": "NO",
+    "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+  }
+}

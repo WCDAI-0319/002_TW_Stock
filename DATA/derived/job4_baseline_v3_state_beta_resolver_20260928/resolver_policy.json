@@ -1,0 +1,20 @@
+{
+  "policy_id": "V3_STATE_RESOLVER",
+  "definition": "For each signal date, use V2 Yellow75 score when prior G signal state is GREEN and the contemporaneous revenue-confirmed fraction of the unfiltered candidate cohort is <0.40; use V3 otherwise. Same V2/V3 ret20>=0.70 cohort, Yellow75 G, YELLOW/ORANGE 1% per-code ceiling.",
+  "signal_rows_total": 150041,
+  "fallback_rows": 14528,
+  "decision_time_fields": [
+    "signal_date",
+    "g_state",
+    "i_revenue_confirmed",
+    "ret20_percentile"
+  ],
+  "forbidden_live_fields": [
+    "year",
+    "future_0050_return",
+    "future_pnl",
+    "leader_label"
+  ],
+  "source_v3_scored_frame_sha256": "6bf3caa22ae225bc76bf31be71b33be87caa7ea050698351d9094eb5cdb75acc",
+  "resolver_scored_frame_sha256": "82c07af4af88353b04277267abf797c5fb6d9692842570d12403e079ec0b7333"
+}

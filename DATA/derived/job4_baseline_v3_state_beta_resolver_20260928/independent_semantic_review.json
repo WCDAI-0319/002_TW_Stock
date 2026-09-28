@@ -1,0 +1,28 @@
+{
+  "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+  "status": "PASS",
+  "reviewed_on": "2026-09-28",
+  "report_sha256": "5d726002a3a2814c2b1ac188bb0cfce55a1a42002a4f2813ca8f3dc540f02c78",
+  "registry_sha256": "09f566af9a22d23ec1f7db9c65ca3073ff4ddba34857207406e9bb44c458fbe9",
+  "research_verification_sha256": "16d1ef80169c832b70288d70d788098fd03863ae080709447c1a9864a3f5246c",
+  "decision_sha256": "e4b806a9584ded46613ef5049dad2c9d26aa9c344b7d020cb950420daddd1643",
+  "independent_reviewers": ["/root/reopen_spec_review", "/root/reopen_standards_review"],
+  "unresolved_findings": [],
+  "reviewer_results": [
+    {
+      "reviewer": "/root/reopen_spec_review",
+      "status": "PASS",
+      "unresolved_findings": [],
+      "scope": "Ingress and decision boundaries, exact annual arithmetic, split-safe lagged state, additive beta attribution, explicit Jev abstention, research-only 0050 classification, registry and 55 lineage bindings.",
+      "conclusion": "All research conclusions reconcile; V3 remains canonical research baseline and neither resolver nor beta proxy receives production or Job4.5 authority."
+    },
+    {
+      "reviewer": "/root/reopen_standards_review",
+      "status": "PASS",
+      "unresolved_findings": [],
+      "scope": "Governance state, prior protected conclusions, Jev checkpoint identities/fingerprints, exact lineage, CI test wiring, 9 focused tests and scoped backup including verified recovered workflow.",
+      "conclusion": "No unresolved material governance findings; remote publication and exact-SHA CI remain separate terminal gates."
+    }
+  ],
+  "scope_limit": "This review binds local research content and governance evidence, not remote publication, exact pushed-SHA CI or dispatch ACK."
+}

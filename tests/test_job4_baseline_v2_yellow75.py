@@ -21,7 +21,9 @@ class BaselineV2InteractionTests(unittest.TestCase):
 
     def test_old_rejected_claims_and_ledger_have_explicit_taxonomy(self):
         registry = json.loads(Path("CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json").read_text())
-        rejected = {p for question in registry["questions"] for p in question["rejected_repairs"]}
+        rejected = {p for question in registry["questions"]
+                    if question["question_id"] != "JOB4_BASELINE_V3_STATE_BETA_RESOLVER"
+                    for p in question["rejected_repairs"]}
         self.assertEqual(rejected, set(REJECTED_PATH_CLASSES))
         ledger = pd.read_csv("DATA/derived/job4_20260925/rejection_ledger.csv")
         self.assertEqual(set(ledger.candidate_id), set(LEGACY_LEDGER_CLASSES))

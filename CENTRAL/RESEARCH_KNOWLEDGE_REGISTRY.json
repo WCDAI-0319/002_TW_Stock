@@ -311,6 +311,36 @@
       "rejection_taxonomy": {},
       "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
       "last_verified_main_sha": "0ede9441e987addb12772b32cff188a01ba7f1b6"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "scope": ["JOB4", "JOB4_5"],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G as canonical Job4 research Baseline V3 (27.8795% geometric annual equivalent, 2018-2025 YEARLY_RESET), not production Freeze. Baseline V2 and FMB remain prior evidence. A single signal-date revenue-quality state resolver replayed in the corrected shared-cash engine reaches 27.9223% (+0.0428 pp) and modestly improves 2019/2024, but loses slightly in 2025 and leaves large 0050 gaps; this is not a material replacement for V3. Official 0050 open/close and source hashes reconcile, but five split-halt sessions and unresolved distribution payment-date cash/tradability accounting prevent executable same-wallet sleeve certification. GREEN, GREEN+YELLOW and NON_RED residual beta scopes are DIAGNOSTIC_UPPER_BOUND_ONLY, not promotable candidates. Live Jev advised state and candidate priority, without override authority. 2026 remains sealed; Job4.5, Freeze and production are not authorized.",
+      "evidence_pointers": [
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/alpha_beta_resolver_candidates.csv",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/weak_year_resolution_matrix.csv",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/0050_execution_compatibility.json",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/jev_state_hypothesis_ranking.json",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/jev_resolver_ranking.json"
+      ],
+      "evidence_hashes": {
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/alpha_beta_resolver_candidates.csv": "19710f1d41fca38a40d93c45313ab486464bae025945c7d2c259004a6062d54d",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/weak_year_resolution_matrix.csv": "423a7fdeb6443789aeeaab9da5f57628c249ce50f108300df32014036ebdf3e5",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/0050_execution_compatibility.json": "70f201c4d98919bf71b8922bd2c62f44cc00348c3463a756c31375658cf3e64b",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/jev_state_hypothesis_ranking.json": "223064d5733885dea9cd8430a81d4fdda5eec7483a9c9930a157d006a7c1ba03",
+        "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/jev_resolver_ranking.json": "dc0f7e62f30168f43fa1f4ed515bc0bd3f5ebb13d558f75c0ebf15a0fa1c46a2"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": ["JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928"],
+      "supersedes": [],
+      "still_unknown": ["Payment-date and lot/corporate-action accounting for a tradable same-wallet 0050 sleeve", "Independent out-of-sample durability and realistic execution costs", "Separate user decision on Job4.5"],
+      "tested_paths": ["V3_USER_RESEARCH_BASELINE_ADOPTION", "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT", "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION", "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC"],
+      "path_dispositions": {"V3_USER_RESEARCH_BASELINE_ADOPTION": "TESTED_SUPPORTED", "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT": "TESTED_MIXED", "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED", "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC": "TESTED_MIXED"},
+      "rejected_repairs": ["RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION"],
+      "rejection_taxonomy": {"RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED_INVALID"},
+      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "last_verified_main_sha": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558"
     }
     ,{
       "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
