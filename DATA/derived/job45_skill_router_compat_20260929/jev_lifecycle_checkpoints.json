@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "242243dc31c4b51624a13307ec74502a897cd8b206e22d5e25e7a8b52c7189d8"
+      },
+      "input_fingerprint": "242243dc31c4b51624a13307ec74502a897cd8b206e22d5e25e7a8b52c7189d8",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "2257b8377956b3686a44de2c74ebfd8298486aee7e5a324904eb2478d70742af"
+      },
+      "input_fingerprint": "2257b8377956b3686a44de2c74ebfd8298486aee7e5a324904eb2478d70742af",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d2b9a883d8468053b57f4123f567cdabe0a9015f93339a761128051cd2cf66fb"
+      },
+      "input_fingerprint": "d2b9a883d8468053b57f4123f567cdabe0a9015f93339a761128051cd2cf66fb",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "af4b2468fec6dd3905f21b2a4425d0249333c48cb64c0e9e1fe8d92734627861"
+      },
+      "input_fingerprint": "af4b2468fec6dd3905f21b2a4425d0249333c48cb64c0e9e1fe8d92734627861",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "791476ceafa874b0e3a7446efc8f7f3041c26754a27be66d8886ccdaf59b2f21"
+      },
+      "input_fingerprint": "791476ceafa874b0e3a7446efc8f7f3041c26754a27be66d8886ccdaf59b2f21",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "111f04e56064d6af358a5994e5eae992d7bb8a8e93f589ecff7a8c20a209f736"
+      },
+      "input_fingerprint": "111f04e56064d6af358a5994e5eae992d7bb8a8e93f589ecff7a8c20a209f736",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d3aa70ea21012e9598ec6912e4e7d93b05ef5ec590710fe59358b312929df055"
+      },
+      "input_fingerprint": "d3aa70ea21012e9598ec6912e4e7d93b05ef5ec590710fe59358b312929df055",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a6382d938677241ed60cc6af6cc2f139a816d5a14e3e7d36d6b4ddabc41e394c"
+      },
+      "input_fingerprint": "a6382d938677241ed60cc6af6cc2f139a816d5a14e3e7d36d6b4ddabc41e394c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "213d902ff69ae42c1a9a9a164752559b3a687385cc853e52ac71fde56ea0f99a"
+      },
+      "input_fingerprint": "213d902ff69ae42c1a9a9a164752559b3a687385cc853e52ac71fde56ea0f99a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+        "scope": "FRACTIONAL_ROADMAP_PHASE_ROUTER_COMPAT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5f2260c2e5d779b7377614f1bbdeeb8f3218f862b6a78fd47f29e61dedae8c45"
+      },
+      "input_fingerprint": "5f2260c2e5d779b7377614f1bbdeeb8f3218f862b6a78fd47f29e61dedae8c45",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "exact_error": "mainline_job is not a stable ROADMAP phase identifier",
+        "fix_scope": "JOB4_5 canonical phase parser only",
+        "no_research_decision": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "EXACT_MATCHED_V3_CARRIER",
+    "cross_year_regime_robustness": "EIGHT_YEAR_AND_LOYO_DIAGNOSTICS_NOT_INDEPENDENT_OOS",
+    "strongest_year_dependence": "STRONGEST_YEAR_EXCLUSION_RECORDED_PER_CANDIDATE",
+    "interaction_coverage_and_unresolved_interactions": "MINIMAL_FOUR_CELL_TIER_REPEAT_INTERACTION",
+    "parameter_neighborhood_stability": "ONLY_INHERITED_MULTIPLIERS_AND_SCHEDULES; NO_NEW_GRID",
+    "concentration_utilization_and_structural_side_effects": "WEIGHT_QUANTILES_AND_CAPITAL_SHARES_RECORDED",
+    "downside_and_mdd_behavior": "2022_AND_WORST_ANNUAL_MDD_RECORDED",
+    "turnover_cost_and_execution_sensitivity": "ZERO_COST_EXACT_TARGET; FRICTION_UNCERTIFIED",
+    "benchmark_dependence": "2024_2025_TARGET_DIAGNOSTIC; 2019_NON_TARGET_HOLDOUT",
+    "hindsight_and_leakage_risk": "NO_OUTCOME_FEATURE; HISTORICAL_CANDIDATE_SELECTION_AND_PROXY_PIT_LIMIT",
+    "candidate_uniqueness_vs_alternatives": "CLOSED_MECHANISMS_PRESERVED; TWO_GENUINE_GAPS_TESTED",
+    "reproducibility_and_lineage_state": "EXACT_REPLAY_PINS_AND_SOURCE_MANIFEST",
+    "unresolved_material_paths": "FORMAL_PIT_COST_OOS_AND_SEPARATE_JOB4_5_USER_GATE"
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "INHERITED_V3_SELECT075_AND_MARKET_HASHES_RECONCILED",
+    "decision_time_availability": "SIGNAL_BEFORE_NEXT_OPEN; REVENUE_FLAG_CROSSCHECK_ZERO_DISAGREEMENT",
+    "legacy_engine_or_semantic_incompatibility": "OLDER_ALLOCATION_SCREEN_NOT_TRANSFERRED_AS_NAV",
+    "missing_source_bytes_or_coverage": "NO_MISSING_RESEARCH_BYTES; FORMAL_PIT_CERTIFICATION_OPEN",
+    "gap_impact_classification": {
+      "historical_proxy_pit": "BLOCKING_PROMOTION",
+      "transaction_cost_and_execution": "BLOCKING_PROMOTION",
+      "independent_out_of_sample": "MATERIAL_TO_INTERPRETATION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_AUTHORIZED_JOB4_TO_JOB4_5_GOVERNANCE_TRANSITION",
+    "gpt_coordinator_model_class": "GPT-6 Sol",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "Sol/High for Job4.5 architecture/execution integration; Luna/Medium for mechanical hashes/CI",
+    "rationale": "The user authorized Job4.5; router compatibility repair is deterministic and not a research ranking.",
+    "context_scope": [
+      "CENTRAL/ROADMAP.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json"
+    ],
+    "cold_paths_to_avoid": [
+      "2026 outcomes",
+      "unrelated archives"
+    ],
+    "expected_workload": "Roadmap Job4.5 execution optimization",
+    "escalation_condition": "Only true user gate or unavailable source",
+    "jev_start_and_decision_classes": "Task-specific typed checkpoints after Job4.5 RUNNING lock",
+    "supporting_evidence_hashes": {},
+    "advisory_only": true
+  },
+  "authority": "Deterministic code/test/CI controls this mechanical repair; Jev not invoked for a unique parser fix."
+}

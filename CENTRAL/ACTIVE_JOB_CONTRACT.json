@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
-  "task_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
+  "contract_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+  "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
   "status": "COMPLETE",
   "mainline_job": "JOB4",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-29",
   "completed_on": "2026-09-29",
   "phase": "JOB4_RESEARCH_BASELINE_V4_ADOPTED__JOB4_5_TRANSITION_AUTHORIZED_PENDING_FORMAL_DISPATCH",
-  "objective": "Preserve completed Job3/Job4 paths; close exact coverage and test only genuinely missing native-tier/I and I-confirmed repeat relative target-priority mechanisms on the corrected V3 carrier, with 2019 non-target holdout.",
+  "objective": "Repair only the skill-router fractional Job4.5 Roadmap phase compatibility blocker without altering strategy, hard guards or Job transition authority.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -70,17 +70,19 @@
     "DATA/derived/job4_v3_capital_priority_coverage_20260928/terminal_manifest.json",
     "RESULTS/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md",
     "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
-    "DATA/derived/job4_baseline_autonomy_20260929/terminal_manifest.json"
+    "DATA/derived/job4_baseline_autonomy_20260929/terminal_manifest.json",
+    "RESULTS/JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929.md",
+    "DATA/derived/job45_skill_router_compat_20260929/terminal_manifest.json",
+    "DATA/derived/job45_skill_router_compat_20260929/jev_lifecycle_checkpoints.json"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "required_blocks": [
-      "TERMINAL_REGISTRY_HASH_MODE_RECONCILIATION",
-      "DETERMINISTIC_GUARD_RECHECK",
-      "TERMINAL_JEV_RANKING_REUSE",
-      "RESEARCH_BASELINE_V4_ADOPTION",
-      "KNOWLEDGE_NON_REGRESSION",
+      "PRECHECK_BACKUP",
+      "FRACTIONAL_PHASE_ROUTER_FIX",
+      "FOCUSED_REGRESSION",
+      "RULE_OWNERSHIP_AUDIT",
       "TERMINAL_EXACT_SHA_CI"
     ],
     "terminal_gate": "JOB4_RESEARCH_BASELINE_V4_ADOPTED__JOB4_5_TRANSITION_AUTHORIZED_PENDING_FORMAL_DISPATCH"
@@ -98,22 +100,23 @@
     "The apparent registry-hash mismatch was a hash-mode interpretation error: terminal manifest and independent semantic review correctly use canonical sorted compact JSON SHA-256; prior evidence remains unchanged.",
     "After deterministic chronology, G/open-cap, RED, accounting, registry and exact-SHA CI checks, terminal Jev ranked the lawful combined priority candidate first. The user-authorized autonomy envelope permits research-only adoption.",
     "JOB4_RESEARCH_BASELINE_V4 is adopted as Job4 pre-execution alpha/exposure finalist; V3 and Select075 remain prior evidence. Formal PIT, execution costs, OOS and 2019 gap remain open.",
-    "A separate user authorization for Job4.5 exists, but this Job4 task does not execute the cross-Job transition or Freeze/production/2026."
+    "A separate user authorization for Job4.5 exists, but this Job4 task does not execute the cross-Job transition or Freeze/production/2026.",
+    "The Job4.5 transition preflight's deterministic JOB4_5 routing mismatch was repaired under a distinct same-Job lock; no Job4.5 execution or safety-rule change occurred."
   ],
   "reserved_user_decisions": [
     "Formal production Freeze/adoption.",
     "Opening Job5, Job6, or 2026 outcomes."
   ],
-  "terminal_evidence": "RESULTS/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md",
-  "provenance": "USER_AUTHORIZED_REOPEN READY at main 5d76266016657438d1bd6a3237c528093478a99b; RUNNING lock on origin/gpt-dispatch; source evidence task JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928 preserved.",
+  "terminal_evidence": "RESULTS/JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929.md",
+  "provenance": "USER_AUTHORIZED_REOPEN READY at main e0cf75bb9cb6ec6b84a710910f8325578e2ed5d3; separate mechanical repair after formal Job4.5 transition STOP; RUNNING c7b4a5323e4174cfe02b0cdb7b4f08cb7ef499e8.",
   "prior_terminal": {
-    "task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
-    "status": "COMPLETE_RESEARCH_EVIDENCE_PRESERVED",
-    "evidence": "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md"
+    "task_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
+    "status": "COMPLETE_RESEARCH_BASELINE_V4_PRESERVED",
+    "evidence": "RESULTS/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md"
   },
   "research_knowledge_required": false,
-  "terminal_status_sync_token": "JOB4AUTOBL",
-  "terminal_manifest": "DATA/derived/job4_baseline_autonomy_20260929/terminal_manifest.json",
+  "terminal_status_sync_token": "JOB4ROUTER",
+  "terminal_manifest": "DATA/derived/job45_skill_router_compat_20260929/terminal_manifest.json",
   "prior_provisional_research_challenger": {
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
     "reference_candidate_id": "V3_SELECT075_REPLACEMENT",

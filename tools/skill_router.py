@@ -95,10 +95,13 @@ def write_state(path: Path, state: dict[str, Any]) -> None:
 
 
 def validate_roadmap_phase(roadmap_path: Path, phase: str) -> None:
-    match = re.fullmatch(r"JOB([0-9]+)", phase)
+    match = re.fullmatch(r"JOB([0-9]+)(?:_([0-9]+))?", phase)
     if not match:
         raise RoutingError("mainline_job is not a stable ROADMAP phase identifier")
-    heading = re.compile(rf"^## Job {re.escape(match.group(1))}(?:\s|$)", re.MULTILINE)
+    roadmap_job = match.group(1)
+    if match.group(2) is not None:
+        roadmap_job += "." + match.group(2)
+    heading = re.compile(rf"^## Job {re.escape(roadmap_job)}(?:\s|$)", re.MULTILINE)
     if not roadmap_path.is_file() or not heading.search(roadmap_path.read_text(encoding="utf-8")):
         raise RoutingError(f"ROADMAP does not expose stable phase heading for {phase}")
 

@@ -344,10 +344,13 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
     def test_roadmap_phase_identity_requires_a_stable_job_heading(self):
         with tempfile.TemporaryDirectory() as root:
             roadmap = Path(root) / "ROADMAP.md"
-            roadmap.write_text("# Roadmap\n\n## Job 2 - Portfolio\n", encoding="utf-8")
+            roadmap.write_text("# Roadmap\n\n## Job 2 - Portfolio\n## Job 4 - Integration\n## Job 4.5 - Execution\n", encoding="utf-8")
             skill_router.validate_roadmap_phase(roadmap, "JOB2")
-            with self.assertRaises(skill_router.RoutingError):
-                skill_router.validate_roadmap_phase(roadmap, "JOB3")
+            skill_router.validate_roadmap_phase(roadmap, "JOB4")
+            skill_router.validate_roadmap_phase(roadmap, "JOB4_5")
+            for invalid in ("JOB3", "JOB4_6", "JOB4_5_1", "JOB4.5"):
+                with self.subTest(invalid=invalid), self.assertRaises(skill_router.RoutingError):
+                    skill_router.validate_roadmap_phase(roadmap, invalid)
 
 
 if __name__ == "__main__":
