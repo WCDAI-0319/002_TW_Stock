@@ -205,29 +205,35 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertIsNone(policy["confidence"].get("universal_threshold"))
         self.assertEqual("metadata_only", policy["confidence"]["semantics"])
 
-    def test_job4_transition_preserves_completed_job3_incumbent(self):
+    def test_job4_or_job45_preserves_completed_job3_incumbent(self):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
         self.assertIn(contract["status"], {"ACTIVE", "COMPLETE", "BLOCKED", "FAILED"})
         self.assertEqual(contract["task_id"], contract["contract_id"])
-        self.assertEqual("JOB4", contract["mainline_job"])
+        self.assertIn(contract["mainline_job"], {"JOB4", "JOB4_5"})
+        self.assertEqual(contract["mainline_job"], authorization["mainline_job"])
         self.assertEqual("FRONT_MIDDLE_BACK", contract["incumbent"]["candidate_id"])
         self.assertEqual("NOT_FROZEN", contract["incumbent"]["freeze_status"])
         self.assertTrue(authorization["job4_authorized"])
-        self.assertFalse(authorization["job4_5_authorized"])
+        self.assertEqual(contract["mainline_job"] == "JOB4_5", authorization["job4_5_authorized"])
         if contract["status"] == "ACTIVE":
             self.assertEqual(contract["task_id"], authorization["active_task_id"])
         else:
-            self.assertNotIn("active_task_id", authorization)
-            self.assertEqual(contract["task_id"], authorization["last_completed_task_id"])
+            self.assertFalse(authorization.get("active_task_id"))
+            if contract["status"] == "COMPLETE":
+                self.assertEqual(contract["task_id"], authorization["last_completed_task_id"])
+            elif contract["status"] == "BLOCKED":
+                self.assertEqual(contract["task_id"], authorization["last_terminal_task_id"])
+                self.assertEqual("BLOCKED", authorization["last_terminal_task_status"])
 
-    def test_job4_keeps_job45_freeze_and_2026_closed(self):
+    def test_job4_or_job45_keeps_freeze_and_2026_closed(self):
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
 
         self.assertNotIn("job3_5_authorized", authorization)
         self.assertTrue(authorization["job4_authorized"])
-        self.assertFalse(authorization["job4_5_authorized"])
+        self.assertIn(authorization["mainline_job"], {"JOB4", "JOB4_5"})
+        self.assertEqual(authorization["mainline_job"] == "JOB4_5", authorization["job4_5_authorized"])
         self.assertFalse(authorization["freeze_authorized"])
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")

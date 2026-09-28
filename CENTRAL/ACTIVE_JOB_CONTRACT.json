@@ -1,15 +1,14 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
-  "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
-  "status": "COMPLETE",
-  "mainline_job": "JOB4",
+  "contract_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+  "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+  "status": "BLOCKED",
+  "mainline_job": "JOB4_5",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-29",
-  "completed_on": "2026-09-29",
-  "phase": "JOB4_RESEARCH_BASELINE_V4_ADOPTED__JOB4_5_TRANSITION_AUTHORIZED_PENDING_FORMAL_DISPATCH",
-  "objective": "Repair only the skill-router fractional Job4.5 Roadmap phase compatibility blocker without altering strategy, hard guards or Job transition authority.",
+  "phase": "JOB4_5_EXECUTION_FEASIBILITY_SOURCE_BLOCKED",
+  "objective": "With JOB4_RESEARCH_BASELINE_V4 fixed as the pre-execution alpha/exposure target, optimize Track A execution efficiency and Track B labeled opportunistic Add/Reduce using matched 2017-2025 YEARLY_RESET shared-cash NAV, decision-time inputs and exact accounting; select a research-only Final Integrated Model or an evidence-backed Pareto finalist set for a separate user Freeze gate.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -79,48 +78,61 @@
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "required_blocks": [
-      "PRECHECK_BACKUP",
-      "FRACTIONAL_PHASE_ROUTER_FIX",
-      "FOCUSED_REGRESSION",
-      "RULE_OWNERSHIP_AUDIT",
+      "FIXED_TARGET_REPRODUCTION_AND_ACTION_LEDGER",
+      "TRACK_A_EXECUTION_EFFICIENCY_PARETO",
+      "TRACK_B_MATCHED_ADD_REDUCE_OVERLAY",
+      "COST_LIQUIDITY_AND_PIT_SOURCE_AUDIT",
+      "2017_2025_YEARLY_RESET_DOWNSIDE_ROBUSTNESS",
+      "FINAL_INTEGRATED_RESEARCH_MODEL_OR_PARETO_FINALISTS",
+      "KNOWLEDGE_NON_REGRESSION_AND_INDEPENDENT_REVIEW",
       "TERMINAL_EXACT_SHA_CI"
     ],
-    "terminal_gate": "JOB4_RESEARCH_BASELINE_V4_ADOPTED__JOB4_5_TRANSITION_AUTHORIZED_PENDING_FORMAL_DISPATCH"
+    "terminal_gate": "JOB4_5_EXECUTION_FEASIBILITY_SOURCE_BLOCKED__USER_SOURCE_GATE"
   },
   "frozen_boundaries": [
-    "Preserve Job1/Job2 frozen evidence and completed Job3/Job4 evidence.",
-    "Job4.5 entry is separately user-authorized but requires a formal GOVERNANCE_TRANSITION task; this Job4 reopen does not execute it.",
-    "Do not Freeze or promote a production model.",
-    "Do not execute Job5 or Job6.",
-    "Do not read or use 2026 strategy outcomes.",
-    "Do not use year/date identity as a live rule.",
-    "Do not delete or move quarantine/archive evidence without separate authority."
+    "Preserve Job4 V4 target-weight alpha/exposure architecture unless a measured implementation defect is proven.",
+    "No G, Select, I/M or major lifecycle redesign in Job4.5.",
+    "No production Freeze or promotion without separate user approval.",
+    "No Job5 or Job6.",
+    "No 2026 strategy outcomes.",
+    "No calendar-year identity as a live rule; decision-time chronology only.",
+    "No leverage; preserve G cap and RED zero-new-deployment.",
+    "No new external credential/source, hard-guard change, irreversible deletion or material architecture change without a true user gate."
   ],
   "decision_summary": [
-    "The apparent registry-hash mismatch was a hash-mode interpretation error: terminal manifest and independent semantic review correctly use canonical sorted compact JSON SHA-256; prior evidence remains unchanged.",
-    "After deterministic chronology, G/open-cap, RED, accounting, registry and exact-SHA CI checks, terminal Jev ranked the lawful combined priority candidate first. The user-authorized autonomy envelope permits research-only adoption.",
-    "JOB4_RESEARCH_BASELINE_V4 is adopted as Job4 pre-execution alpha/exposure finalist; V3 and Select075 remain prior evidence. Formal PIT, execution costs, OOS and 2019 gap remain open.",
-    "A separate user authorization for Job4.5 exists, but this Job4 task does not execute the cross-Job transition or Freeze/production/2026.",
-    "The Job4.5 transition preflight's deterministic JOB4_5 routing mismatch was repaired under a distinct same-Job lock; no Job4.5 execution or safety-rule change occurred."
+    "User authorized Job4.5 transition on 2026-09-29 after deterministic research-only adoption of Job4 V4.",
+    "Track A measures execution efficiency and action burden against the exact V4 target; Track B is a separate labeled alpha/execution overlay matched to exact-target and efficiency-only controls.",
+    "The Job4 pre-execution architecture remains fixed; this task does not Freeze, promote production, access 2026, or enter Job5/6.",
+    "Bounded Track A/B replays found exact-target orders above full-session proxy volume and prior-session liquidity caps breaching the hard opening G limit; no execution finalist adopted. New executable historical liquidity/cost source requires explicit user authorization. Typed Jev attempted but unavailable with no configured credential."
   ],
   "reserved_user_decisions": [
-    "Formal production Freeze/adoption.",
-    "Opening Job5, Job6, or 2026 outcomes."
+    "Formal production Freeze/adoption of the Job4.5 Final Integrated Model.",
+    "Opening Job5, Job6, or 2026 outcomes.",
+    "New external credential/source, hard-guard or material architecture change if required."
   ],
-  "terminal_evidence": "RESULTS/JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929.md",
-  "provenance": "USER_AUTHORIZED_REOPEN READY at main e0cf75bb9cb6ec6b84a710910f8325578e2ed5d3; separate mechanical repair after formal Job4.5 transition STOP; RUNNING c7b4a5323e4174cfe02b0cdb7b4f08cb7ef499e8.",
+  "terminal_evidence": "RESULTS/JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929.md",
+  "provenance": "USER_AUTHORIZED_TRANSITION READY at main 93789176c822dbf379ed56340c9c3a4aadcb54b0; RUNNING f252b49edff657491803ede2ddaad4431ad1312b; source V4 Job4 terminal CI/ACK preserved.",
   "prior_terminal": {
-    "task_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
-    "status": "COMPLETE_RESEARCH_BASELINE_V4_PRESERVED",
-    "evidence": "RESULTS/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md"
+    "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
+    "status": "COMPLETE_JOB4_ROUTER_REPAIR_AND_V4_BASELINE_PRESERVED",
+    "evidence": "RESULTS/JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929.md"
   },
   "research_knowledge_required": false,
-  "terminal_status_sync_token": "JOB4ROUTER",
-  "terminal_manifest": "DATA/derived/job45_skill_router_compat_20260929/terminal_manifest.json",
+  "terminal_status_sync_token": "JOB45EXEC",
+  "terminal_manifest": "DATA/derived/job45_execution_20260929/terminal_manifest.json",
   "prior_provisional_research_challenger": {
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
     "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
     "role": "PRIOR_UNADOPTED_STATE_NOW_ADOPTED_AS_RESEARCH_BASELINE",
     "source_task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928"
+  },
+  "fixed_preexecution_architecture": {
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
+    "source_decision": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "status": "FIXED_UNLESS_PROVEN_IMPLEMENTATION_DEFECT",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
   }
 }

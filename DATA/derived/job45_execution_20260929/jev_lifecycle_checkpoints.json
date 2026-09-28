@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "fb9165b02b16b8fb22507ada0ef8a430688425763947b698ecf0d312f64cc684"
+      },
+      "input_fingerprint": "fb9165b02b16b8fb22507ada0ef8a430688425763947b698ecf0d312f64cc684",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0074d5f2a3f20832d35695176c01e812773d0361abac72a5894c6b346cffcf93"
+      },
+      "input_fingerprint": "0074d5f2a3f20832d35695176c01e812773d0361abac72a5894c6b346cffcf93",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "76214100ff829cbe9a64721118bbb3861bedff01b232e8d40a40398933c1b316"
+      },
+      "input_fingerprint": "76214100ff829cbe9a64721118bbb3861bedff01b232e8d40a40398933c1b316",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "641142f440b27034115dfcaf0c1cbe91ca3a0e2c36c0a256724421bb6eb791ec"
+      },
+      "input_fingerprint": "641142f440b27034115dfcaf0c1cbe91ca3a0e2c36c0a256724421bb6eb791ec",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "989ef981993b59d9681853157662cb09fed5edf0509a1b6271e2bdc570145870"
+      },
+      "input_fingerprint": "989ef981993b59d9681853157662cb09fed5edf0509a1b6271e2bdc570145870",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "50a3e9b7f711f9e5ed7c20901607fab3bcefcbddf3a56c680af3e686c3c62b2e"
+      },
+      "input_fingerprint": "50a3e9b7f711f9e5ed7c20901607fab3bcefcbddf3a56c680af3e686c3c62b2e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "02e485074236f15a07ad2638a6edfc9d3672c6258a0427d565033abfd146d34b"
+      },
+      "input_fingerprint": "02e485074236f15a07ad2638a6edfc9d3672c6258a0427d565033abfd146d34b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "342bc53b37ff33cdf389579410f02fe4e770fe950a7f947cb1d0353411b236e3"
+      },
+      "input_fingerprint": "342bc53b37ff33cdf389579410f02fe4e770fe950a7f947cb1d0353411b236e3",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4408604822cf61cac0972c2d35982a8fe0dbaf1fb9e63547231b32784b82ceb6"
+      },
+      "input_fingerprint": "4408604822cf61cac0972c2d35982a8fe0dbaf1fb9e63547231b32784b82ceb6",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank lawful non-promotion dispositions after hard guards and source audit.",
+        "choices": {
+          "KEEP_CURRENT": "Retain the fixed Job4 V4 research target without adopting an execution finalist.",
+          "SEEK_AUTHORIZED_SOURCE": "Request a new PIT-timed executable liquidity/cost source before further Job4.5 promotion."
+        },
+        "scope": "Job4.5 fixed V4 research target; no eligible execution policy"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6374a941c81489ab78fd0c83c4a71ca7b879cf87430db5686a09ebb1fdfc51ca"
+      },
+      "input_fingerprint": "6374a941c81489ab78fd0c83c4a71ca7b879cf87430db5686a09ebb1fdfc51ca",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+        "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+        "exact_proxy_orders_over_full_session_volume": 9,
+        "prior_session_liquidity_cap_cells_with_g_fail": 2,
+        "prior_session_liquidity_cap_cells_tested": 2,
+        "source_pit_status": "RESEARCH_PROXY_ONLY",
+        "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+        "deterministic_eligible_execution_finalists": [],
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "PROMOTION_BLOCKED",
+    "alpha_effect_evidence_strength": "Fixed V4 research target inherited; no execution alpha claim accepted",
+    "cross_year_regime_robustness": "NOT_ESTABLISHED",
+    "strongest_year_dependence": "NOT_ESTABLISHED",
+    "interaction_coverage_and_unresolved_interactions": "NOT_ESTABLISHED",
+    "parameter_neighborhood_stability": "NOT_ESTABLISHED",
+    "concentration_utilization_and_structural_side_effects": "NOT_ESTABLISHED",
+    "downside_and_mdd_behavior": "NOT_ESTABLISHED",
+    "turnover_cost_and_execution_sensitivity": "Exact 10bps and bounded Track A/B matched sensitivities measured; fee is assumed",
+    "benchmark_dependence": "NOT_ESTABLISHED",
+    "hindsight_and_leakage_risk": "Prior-session cap is causal; same-day full-volume audit is diagnostic only",
+    "candidate_uniqueness_vs_alternatives": "NOT_ESTABLISHED",
+    "reproducibility_and_lineage_state": "Exact final replay source pins retained; legacy OHLCV remains proxy",
+    "unresolved_material_paths": "Executable liquidity/cost provenance and independent semantic review"
+  },
+  "data_readiness": {
+    "definition_complete": "Research diagnostic definitions recorded",
+    "reference_complete": "No executable-session source reference",
+    "bytes_present": "Legacy daily OHLCV proxy only",
+    "rebuildable": "Research replay source and exact pins retained",
+    "replay_verified": "2017-2025 yearly-reset replay measured",
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "Legacy proxy availability and revisions unknown",
+    "decision_time_availability": "Prior-session volume causal; same-session volume excluded from live rules",
+    "legacy_engine_or_semantic_incompatibility": "Unresolved execution-price/volume meaning",
+    "missing_source_bytes_or_coverage": "Historical execution-time liquidity and calibrated fees/slippage",
+    "gap_impact_classification": {
+      "historical_execution_time_liquidity": "BLOCKING_PROMOTION",
+      "calibrated_cost_slippage": "BLOCKING_PROMOTION",
+      "legacy_proxy_pit": "BLOCKING_PROMOTION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_AUTHORIZED_SOURCE_INTAKE_THEN_SAME_JOB_REPLAY",
+    "gpt_coordinator_model_class": "Sol",
+    "gpt_reasoning_level": "Medium",
+    "codex_execution_profile": "Sol/Medium for bounded source reconciliation and replay; Sol/High if architecture ambiguity",
+    "rationale": "Data and execution feasibility, not a new alpha search",
+    "context_scope": "This terminal manifest, guard matrix and source catalog row",
+    "cold_paths_to_avoid": "Closed Job3/Job4 mechanism searches",
+    "expected_workload": "Bounded provenance, source-unit reconciliation, exact replay and semantic review",
+    "escalation_condition": "Hard G/liquidity incompatibility or fixed-target architecture change",
+    "jev_start_and_decision_classes": "DATA_READINESS and TERMINAL_UNRESOLVED_RISK after deterministic guards",
+    "supporting_evidence_hashes": {
+      "DATA/derived/job45_execution_20260929/deterministic_guard_matrix.csv": "797a791e901a8d7cf8039e9fb2c24fbc9e24f6fddfbe52c3106f8970e85406f3",
+      "DATA/derived/job45_execution_20260929/liquidity_over_full_session_volume.csv": "e81b17efde692a0c4a42e376cb00996cbdc07ac9094c8d4c224dcde3ec428409"
+    },
+    "advisory_only": true
+  },
+  "deterministic_facts": {
+    "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+    "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+    "exact_2018_2025_geo_pct_at_assumed_10bps": 25.4785,
+    "band05_2018_2025_geo_pct_at_assumed_10bps": 24.7116,
+    "exact_proxy_orders_over_full_session_volume": 9,
+    "prior_session_liquidity_cap_cells_with_g_fail": 2,
+    "prior_session_liquidity_cap_cells_tested": 2,
+    "source_pit_status": "RESEARCH_PROXY_ONLY",
+    "cost_status": "UNCALIBRATED_10BPS_SENSITIVITY",
+    "deterministic_eligible_execution_finalists": [],
+    "freeze_or_production_authorized": false,
+    "year_2026_outcomes_accessed": false
+  },
+  "jev_availability": "INVOKED_IF_CONFIGURED_ELSE_RECORDED_SKIP"
+}

@@ -189,6 +189,8 @@ def replay_year_target_weight(
     action_budget_per_side: int | None = None,
     priority_mode: str = "EXACT",
     transaction_cost_bps: float = 0.0,
+    liquidity_fraction_prior_session: float | None = None,
+    liquidity_inventory_fraction_prior_session: float | None = None,
     per_code_ceiling_by_date: dict[pd.Timestamp, float] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int | bool]]:
     """Replay one calendar year using daily full-cohort code targets at open."""
@@ -211,6 +213,7 @@ def replay_year_target_weight(
     average_cost: dict[str, float] = {}
     last_mark: dict[str, float] = {}
     previous_scores: dict[str, float] = {}
+    prior_session_volume: dict[str, float] = {}
     cash = float(initial_capital)
     nav_rows: list[dict[str, object]] = []
     event_rows: list[dict[str, object]] = []
@@ -218,8 +221,20 @@ def replay_year_target_weight(
     increases = decreases = action_count = new_at_cap = cap_enforcement_actions = 0
     redistributed = turnover = transaction_cost = 0.0
     tracking_error_sum = missed_target_sum = 0.0
+    liquidity_capped_actions = 0
+    liquidity_unfilled_notional = 0.0
     if transaction_cost_bps < 0 or not np.isfinite(transaction_cost_bps):
         raise ValueError("transaction cost must be finite and non-negative")
+    if liquidity_fraction_prior_session is not None and (
+        not np.isfinite(liquidity_fraction_prior_session)
+        or not 0 < liquidity_fraction_prior_session <= 1
+    ):
+        raise ValueError("prior-session liquidity fraction must be in (0, 1]")
+    if liquidity_inventory_fraction_prior_session is not None and (
+        not np.isfinite(liquidity_inventory_fraction_prior_session)
+        or not 0 < liquidity_inventory_fraction_prior_session <= 1
+    ):
+        raise ValueError("prior-session inventory fraction must be in (0, 1]")
     cost_rate = transaction_cost_bps / 10_000.0
 
     for date in pd.DatetimeIndex(sessions):
@@ -267,6 +282,21 @@ def replay_year_target_weight(
                 raise ValueError("per-code sizing ceiling must be in (0, 1]")
             movable = targets.tradable & ~targets.locked
             targets.loc[movable, "target_notional"] = targets.loc[movable, "target_notional"].clip(upper=nav_open * ceiling)
+            targets["delta_notional"] = targets.target_notional - targets.current_notional
+        if liquidity_inventory_fraction_prior_session is not None:
+            inventory_limit = pd.Series(
+                [
+                    prior_session_volume.get(code, 0.0)
+                    * float(opening.get(code, 0.0))
+                    * liquidity_inventory_fraction_prior_session
+                    for code in targets.code
+                ],
+                index=targets.index,
+            )
+            movable = targets.tradable & ~targets.locked
+            targets.loc[movable, "target_notional"] = targets.loc[movable, "target_notional"].clip(
+                upper=inventory_limit.loc[movable]
+            )
             targets["delta_notional"] = targets.target_notional - targets.current_notional
         targets["score_change"] = [
             (float(score) - previous_scores.get(code, 0.0)) if pd.notna(score) else -previous_scores.get(code, 0.0)
@@ -346,8 +376,17 @@ def replay_year_target_weight(
         for target in ordered.itertuples(index=False):
             price = float(opening[target.code])
             delta = float(target.delta_notional)
+            liquidity_limit = (
+                float("inf")
+                if liquidity_fraction_prior_session is None
+                else prior_session_volume.get(target.code, 0.0)
+                * price
+                * liquidity_fraction_prior_session
+            )
             if delta < 0:
-                amount = min(-delta, shares.get(target.code, 0.0) * price)
+                amount = min(-delta, shares.get(target.code, 0.0) * price, liquidity_limit)
+                if amount <= TOLERANCE:
+                    continue
                 shares[target.code] = max(0.0, shares.get(target.code, 0.0) - amount / price)
                 fee = amount * cost_rate
                 cash += amount - fee
@@ -356,7 +395,7 @@ def replay_year_target_weight(
                 decreases += 1
             else:
                 residual_cap = max(0.0, cap * nav_open - gross_execution)
-                amount = min(delta, cash / (1.0 + cost_rate), residual_cap)
+                amount = min(delta, cash / (1.0 + cost_rate), residual_cap, liquidity_limit)
                 if amount <= TOLERANCE:
                     continue
                 prior_quantity = shares.get(target.code, 0.0)
@@ -374,11 +413,17 @@ def replay_year_target_weight(
             transaction_cost += fee
             turnover += amount
             action_count += 1
+            liquidity_capped = amount + TOLERANCE < abs(delta) and liquidity_limit + TOLERANCE < abs(delta)
+            liquidity_capped_actions += int(liquidity_capped)
+            if liquidity_capped:
+                liquidity_unfilled_notional += abs(delta) - amount
             event_rows.append({"date": date, "event_type": event_type, "code": target.code,
                                "price": price, "notional": amount, "current_before": target.current_notional,
                                "target_notional": target.target_notional, "score": target.score,
                                "newly_valid": target.code in newly_valid, "prior_at_g_cap": prior_at_cap,
-                               "cap_enforcement": bool(target.cap_enforcement)})
+                               "cap_enforcement": bool(target.cap_enforcement),
+                               "liquidity_cap_notional": liquidity_limit if np.isfinite(liquidity_limit) else np.nan,
+                               "liquidity_capped": liquidity_capped})
             cap_enforcement_actions += int(bool(target.cap_enforcement))
             if shares.get(target.code, 0.0) <= TOLERANCE:
                 shares.pop(target.code, None)
@@ -422,6 +467,12 @@ def replay_year_target_weight(
                                   "portfolio_weight": notional / nav_close if nav_close else 0.0,
                                   "valid": code in active, "score": max(active.get(code, {None: np.nan}).values())})
         previous_scores = {code: max(values.values()) for code, values in active.items()}
+        if "volume" in day:
+            prior_session_volume = {
+                str(code): float(volume)
+                for code, volume in day.volume.items()
+                if np.isfinite(volume) and volume > 0
+            }
 
     nav = pd.DataFrame(nav_rows)
     nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
@@ -445,6 +496,8 @@ def replay_year_target_weight(
         "mean_target_tracking_error": tracking_error_sum / len(nav),
         "missed_target_notional_sum": missed_target_sum,
         "transaction_cost_ntd": transaction_cost,
+        "liquidity_capped_actions": liquidity_capped_actions,
+        "liquidity_unfilled_notional_ntd": liquidity_unfilled_notional,
         "maximum_cap_shortfall": float(nav.executable_cap_shortfall.max()),
         "cap_shortfall_sessions": int((nav.executable_cap_shortfall > TOLERANCE).sum()),
         "maximum_locked_exposure": float(nav.locked_exposure_open.max()),

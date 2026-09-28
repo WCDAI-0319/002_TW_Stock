@@ -92,6 +92,36 @@ class TargetWeightSemanticsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sealed 2026"):
             validate_development_dates(pd.to_datetime(["2025-12-31", "2026-01-02"]))
 
+    def test_liquidity_cap_uses_prior_session_volume_not_execution_day_volume(self):
+        dates = pd.to_datetime(["2025-01-02", "2025-01-03"])
+        trades = pd.DataFrame({
+            "trade_id": [1], "code": ["0001"],
+            "signal_date": [dates[0]], "entry_date": [dates[1]],
+            "exit_date": [pd.Timestamp("2025-01-06")], "m_score": [1.0],
+        })
+        market = pd.DataFrame({
+            "date": dates, "code": ["0001", "0001"],
+            "open": [10.0, 10.0], "close": [10.0, 10.0],
+            "volume": [100.0, 10000.0],
+        })
+        caps = {dates[0]: 0.0, dates[1]: 1.0}
+        _, exact, _, _ = replay_year_target_weight(
+            trades, market, caps, dates, initial_capital=1000.0,
+        )
+        _, capped, _, stats = replay_year_target_weight(
+            trades, market, caps, dates, initial_capital=1000.0,
+            liquidity_fraction_prior_session=0.05,
+        )
+        self.assertAlmostEqual(1000.0, exact.notional.sum())
+        self.assertAlmostEqual(50.0, capped.notional.sum())
+        self.assertEqual(1, stats["liquidity_capped_actions"])
+        self.assertTrue(stats["all_open_cap_invariants_pass"])
+        _, inventory_limited, _, _ = replay_year_target_weight(
+            trades, market, caps, dates, initial_capital=1000.0,
+            liquidity_inventory_fraction_prior_session=0.05,
+        )
+        self.assertAlmostEqual(50.0, inventory_limited.notional.sum())
+
     def test_replay_rejects_2026_lifecycle_dates_even_with_2025_signal(self):
         trades = pd.DataFrame(
             {
