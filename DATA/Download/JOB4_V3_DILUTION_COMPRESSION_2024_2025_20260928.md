@@ -1,6 +1,8 @@
 # Job4 V3 Dilution Compression — 2024/2025
 
-status: USER_AUTHORIZED_REOPEN
+SUPERSEDED: user recalled and repo confirmed that FRONT/MIDDLE/BACK dilution controls were already comprehensively researched. Do not execute this ingress.
+
+status: SUPERSEDED_BEFORE_EXECUTION
 task_id: JOB4-V3-DILUTION-COMPRESSION-2024-2025-20260928
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
