@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929
 task_class: code_workflow
 skill_route_override: research_data

@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: b7225c92e40fd590c299f59f5aac11b764002210
@@ -19,7 +19,3 @@ skill_route_class: code_workflow
 resolved_skill_chain: SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
-running_main_base: e0cf75bb9cb6ec6b84a710910f8325578e2ed5d3
-running_input_blob: b7225c92e40fd590c299f59f5aac11b764002210
