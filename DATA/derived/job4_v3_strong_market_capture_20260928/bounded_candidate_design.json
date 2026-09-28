@@ -1,0 +1,24 @@
+{
+  "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+  "baseline": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+  "baseline_scored_frame_sha256": "6bf3caa22ae225bc76bf31be71b33be87caa7ea050698351d9094eb5cdb75acc",
+  "candidate_order": [
+    "V3_CAP0125_GLOBAL",
+    "V3_CAP0125_STRONG_STATE",
+    "V3_SIZING001_STRONG_STATE",
+    "V3_QUALITY_RET20_NON_GREEN",
+    "V3_SELECT075_REPLACEMENT"
+  ],
+  "jev_priority": [
+    "POSITION_SIZING_TOO_CONSERVATIVE",
+    "NEED_MORE_EVIDENCE",
+    "CAP_CEILING_TOO_TIGHT",
+    "QUALITY_WEIGHT_TOO_FLAT",
+    "SELECTOR_CONCENTRATION_TOO_WEAK",
+    "WINNER_LIFECYCLE_TOO_SHORT"
+  ],
+  "fixed_strong_rule": "lagged split-adjusted 0050 ret20>0 AND prior-session revenue-confirmed share>=0.40",
+  "selector_replacement": ".75 only, no extra YELLOW/ORANGE ceiling",
+  "quality_extension": "RET20 1.5 tilt only added in non-GREEN; GREEN is inherited exactly",
+  "no_new_threshold_or_sizing_grid": true
+}

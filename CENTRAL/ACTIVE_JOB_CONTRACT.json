@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
-  "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+  "contract_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+  "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
   "status": "COMPLETE",
   "mainline_job": "JOB4",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-28",
   "completed_on": "2026-09-28",
-  "phase": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
-  "objective": "Adopt the measured Yellow75 plus GREEN Ret20 tilt plus Middle1.3 composite as Job4 research Baseline V3; test a decision-time state-conditioned alpha policy and bounded residual 0050 beta sleeve under long-horizon geometric return, with proactive Jev advice and source/accounting guards.",
+  "phase": "JOB4_V3_STRONG_MARKET_CAPTURE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
+  "objective": "Keep the exact Job4 research Baseline V3 canonical and test only bounded, nonduplicative decision-time strong-market CAP, Sizing and selected alpha actions for common 2024/2025 0050 under-capture; 2019 is a non-target holdout.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -57,22 +57,24 @@
     "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md",
     "DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json",
     "RESULTS/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md",
-    "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/terminal_manifest.json"
+    "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/terminal_manifest.json",
+    "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md",
+    "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/terminal_manifest.json"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "required_blocks": [
-      "BASELINE_V3_RESEARCH_ADOPTION",
-      "INHERITED_WEAK_YEAR_CAUSAL_BATON",
-      "DECISION_TIME_STATE_SIGNATURE",
-      "0050_EXECUTION_COMPATIBILITY_GATE",
-      "BOUNDED_ALPHA_BETA_RESOLVER_REPLAY",
-      "WEAK_YEAR_AND_LOYO_ROBUSTNESS",
-      "LIVE_JEV_STATE_AND_FINAL_RANKING",
+      "EXACT_V3_COMPONENT_OVERLAP_MAP",
+      "REUSE_FIRST_STRONG_MARKET_CANDIDATES",
+      "DECISION_TIME_STRONG_STATE_SIGNATURE",
+      "LIVE_JEV_HYPOTHESIS_RANKING",
+      "BOUNDED_MATCHED_ALPHA_REPLAYS",
+      "2024_2025_HOLDOUT_AND_LOYO_ROBUSTNESS",
+      "LIVE_JEV_FINAL_SURVIVOR_RANKING",
       "TERMINAL_REVIEW_AND_EXACT_SHA_CI"
     ],
-    "terminal_gate": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
+    "terminal_gate": "JOB4_V3_STRONG_MARKET_CAPTURE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
   },
   "frozen_boundaries": [
     "Preserve Job1/Job2 frozen evidence and completed Job3/Job4 evidence.",
@@ -84,23 +86,24 @@
     "Do not delete or move quarantine/archive evidence without separate authority."
   ],
   "decision_summary": [
-    "The user adopted the exact GREEN Ret20 tilt plus Middle1.3 plus Yellow75 composite as canonical Job4 research Baseline V3, with 27.8795% geometric annual equivalent on the fixed 2018-2025 YEARLY_RESET vector; Baseline V2 and FMB remain prior evidence.",
-    "One exact year-agnostic signal-date revenue-quality resolver yielded 27.9223% geometric, only +0.0428 pp versus V3; 2019 and 2024 improve slightly, 2025 slips, all 0050 weak-year gaps persist, and downside is modestly worse. V3 remains canonical; resolver is exploratory evidence.",
-    "Official 0050 open/close hashes reconcile, but split-halt sessions and distribution payment-date/settlement accounting are not certified for a shared wallet. All three bounded beta scopes remain DIAGNOSTIC_UPPER_BOUND_ONLY and not executable candidates. Both live Jev responses are advisory and cannot set user authority."
+    "Canonical Job4 research Baseline V3 remains SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G, PRE_EXECUTION_RESEARCH_BASELINE, PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN.",
+    "The user reopened Job4 to address common 2024/2025 under-capture first using a bounded year-agnostic strong-state CAP/Sizing/selector/lifecycle analysis; 2019 is a non-target holdout and beta sleeve is not reopened.",
+    "Exact matched replay found V3_SELECT075_REPLACEMENT to improve both 2024 and 2025 and 2018-2025 geometry with modest downside and 2019 holdout tradeoffs; it is a provisional research variant, not a canonical V3 replacement. Strong-state CAP/Sizing did not close both target-year gaps.",
+    "No Job4.5 READY, Freeze, production, Job5/6, 2026 outcomes, broad threshold grid or invalid old-engine gain summation is authorized."
   ],
   "reserved_user_decisions": [
     "Whether to accept the Job4 pre-execution finalist and authorize Job4.5.",
     "Formal production Freeze/adoption.",
     "Opening Job5, Job6, or 2026 outcomes."
   ],
-  "terminal_evidence": "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md",
-  "provenance": "USER_AUTHORIZED_REOPEN READY at main a6c7147c5b3c7edc28ee197a05c25fe6c120b558; RUNNING f39b962213a24072d37fe42f5c8ed371babbe8d6; input blob f1672f1c2e6ac793d22299de0e5b1d2913fff41b.",
+  "terminal_evidence": "RESULTS/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md",
+  "provenance": "USER_AUTHORIZED_REOPEN READY at main 88bcfc5ea740a47278e085af72e1b00a29ea1397; RUNNING 03aa515c9cc0bd88a8230a93787f88f3b4623f2a; input blob fa50fb9734d2004643eaf79e2f5d3cd5173f8d59.",
   "prior_terminal": {
-    "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+    "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
     "status": "COMPLETE_RESEARCH_EVIDENCE_PRESERVED",
-    "evidence": "RESULTS/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md"
+    "evidence": "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md"
   },
   "research_knowledge_required": true,
-  "terminal_status_sync_token": "JOB4BSL3",
-  "terminal_manifest": "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/terminal_manifest.json"
+  "terminal_status_sync_token": "JOB4SMC2425",
+  "terminal_manifest": "DATA/derived/job4_v3_strong_market_capture_20260928/terminal_manifest.json"
 }

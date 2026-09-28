@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "boundary": "TASK_START_CONTEXT"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f6db572b5ec90f63b39de45af873d16ed3f4c0f0d839c495345c05c386a815dc"
+      },
+      "input_fingerprint": "f6db572b5ec90f63b39de45af873d16ed3f4c0f0d839c495345c05c386a815dc",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_preselection_jev_path": "DATA\\derived\\job4_v3_strong_market_capture_20260928\\jev_strong_market_hypothesis_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "boundary": "MULTI_PATH_NEXT_ACTION"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "b65bf19f19cc265f6e70b93eb39275aaa951bd91322003da74ac747261f56d7f"
+      },
+      "input_fingerprint": "b65bf19f19cc265f6e70b93eb39275aaa951bd91322003da74ac747261f56d7f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_preselection_jev_path": "DATA\\derived\\job4_v3_strong_market_capture_20260928\\jev_strong_market_hypothesis_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "boundary": "BLOCKED_PRECHECK"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9edd78511010abdafdeda55058632c38e02638530829c217c55a0ccfe9806b73"
+      },
+      "input_fingerprint": "9edd78511010abdafdeda55058632c38e02638530829c217c55a0ccfe9806b73",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_preselection_jev_path": "DATA\\derived\\job4_v3_strong_market_capture_20260928\\jev_strong_market_hypothesis_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "question": "Which exact candidate deserves research priority after overlap and matched tests?",
+        "choices": {
+          "SELECT075_RESEARCH_VARIANT": "One bounded research survivor; no canonical promotion.",
+          "KEEP_V3": "Canonical V3 remains fixed.",
+          "NEED_MORE_EVIDENCE": "Insufficient evidence."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6aea9dde068606649a87bba113a35bf13f3d6db0c8feb95b61144e3c10376e4e"
+      },
+      "input_fingerprint": "6aea9dde068606649a87bba113a35bf13f3d6db0c8feb95b61144e3c10376e4e",
+      "result": {
+        "choice": "SELECT075_RESEARCH_VARIANT",
+        "probabilities": {
+          "SELECT075_RESEARCH_VARIANT": 0.97,
+          "NEED_MORE_EVIDENCE": 0.02,
+          "KEEP_V3": 0.01
+        },
+        "ranked_choices": [
+          "SELECT075_RESEARCH_VARIANT",
+          "NEED_MORE_EVIDENCE",
+          "KEEP_V3"
+        ]
+      },
+      "confidence_or_uncertainty": 0.95,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "baseline": "V3_RESEARCH_ONLY",
+        "survivor": "V3_SELECT075_REPLACEMENT",
+        "selector_geo_delta_pp": 0.4508601351555508,
+        "selector_2024_delta_pp": 1.4197755973980293,
+        "selector_2025_delta_pp": 1.1185899846183096,
+        "selector_2019_holdout_delta_pp": -0.5043000794586916,
+        "selector_worst_mdd": -0.2233922965816472,
+        "selector_loyo_matched_min_pp": 0.2390129477263358,
+        "no_job4_5_authority": true,
+        "no_2026": true,
+        "advisory_only": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 343.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "question": "How mature is this bounded Job4 selector result?",
+        "choices": {
+          "RESEARCH_ONLY": "Exact historical replay, not production readiness.",
+          "NEED_MORE_EVIDENCE": "Additional validation is material."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "eb45975fb9d858dfecf77eafbb6cec6c698caa962d81047c7d52b1d4972f5ed0"
+      },
+      "input_fingerprint": "eb45975fb9d858dfecf77eafbb6cec6c698caa962d81047c7d52b1d4972f5ed0",
+      "result": {
+        "choice": "RESEARCH_ONLY",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.2,
+          "RESEARCH_ONLY": 0.8
+        },
+        "ranked_choices": [
+          "RESEARCH_ONLY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.61,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "baseline": "V3_RESEARCH_ONLY",
+        "survivor": "V3_SELECT075_REPLACEMENT",
+        "selector_geo_delta_pp": 0.4508601351555508,
+        "selector_2024_delta_pp": 1.4197755973980293,
+        "selector_2025_delta_pp": 1.1185899846183096,
+        "selector_2019_holdout_delta_pp": -0.5043000794586916,
+        "selector_worst_mdd": -0.2233922965816472,
+        "selector_loyo_matched_min_pp": 0.2390129477263358,
+        "no_job4_5_authority": true,
+        "no_2026": true,
+        "advisory_only": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 282.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "question": "Which data/source readiness limitation dominates interpretation?",
+        "choices": {
+          "PIT_PROXY_LIMIT": "Decision-time proxy source is not formally PIT-certified.",
+          "EXECUTION_FRICTION_LIMIT": "Zero-cost target-weight replay omits deployable friction.",
+          "NEED_MORE_EVIDENCE": "Cannot rank the limits."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a2824d3600f9609ac2e7572c675fa9bbd15fcfe15ec29040a4bddc1c2902b889"
+      },
+      "input_fingerprint": "a2824d3600f9609ac2e7572c675fa9bbd15fcfe15ec29040a4bddc1c2902b889",
+      "result": {
+        "choice": "PIT_PROXY_LIMIT",
+        "probabilities": {
+          "PIT_PROXY_LIMIT": 0.49,
+          "NEED_MORE_EVIDENCE": 0.24,
+          "EXECUTION_FRICTION_LIMIT": 0.27
+        },
+        "ranked_choices": [
+          "PIT_PROXY_LIMIT",
+          "EXECUTION_FRICTION_LIMIT",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.24,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "baseline": "V3_RESEARCH_ONLY",
+        "survivor": "V3_SELECT075_REPLACEMENT",
+        "selector_geo_delta_pp": 0.4508601351555508,
+        "selector_2024_delta_pp": 1.4197755973980293,
+        "selector_2025_delta_pp": 1.1185899846183096,
+        "selector_2019_holdout_delta_pp": -0.5043000794586916,
+        "selector_worst_mdd": -0.2233922965816472,
+        "selector_loyo_matched_min_pp": 0.2390129477263358,
+        "no_job4_5_authority": true,
+        "no_2026": true,
+        "advisory_only": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 250.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "question": "What bounded interaction most needs a separately authorized future check?",
+        "choices": {
+          "SELECTOR_WITH_V3": "Selector .75 is a replacement, with V3 score/G retained.",
+          "STRONG_STATE_HETEROGENEITY": "2024 and 2025 selector attribution differs by fixed state.",
+          "NEED_MORE_EVIDENCE": "No reliable interaction priority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5d8daad24120cde06c0488941ea6eb481c98b4472918eec996d715ee0cc8bee6"
+      },
+      "input_fingerprint": "5d8daad24120cde06c0488941ea6eb481c98b4472918eec996d715ee0cc8bee6",
+      "result": {
+        "choice": "STRONG_STATE_HETEROGENEITY",
+        "probabilities": {
+          "STRONG_STATE_HETEROGENEITY": 0.47000000000000003,
+          "SELECTOR_WITH_V3": 0.42,
+          "NEED_MORE_EVIDENCE": 0.11
+        },
+        "ranked_choices": [
+          "STRONG_STATE_HETEROGENEITY",
+          "SELECTOR_WITH_V3",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.19,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "baseline": "V3_RESEARCH_ONLY",
+        "survivor": "V3_SELECT075_REPLACEMENT",
+        "selector_geo_delta_pp": 0.4508601351555508,
+        "selector_2024_delta_pp": 1.4197755973980293,
+        "selector_2025_delta_pp": 1.1185899846183096,
+        "selector_2019_holdout_delta_pp": -0.5043000794586916,
+        "selector_worst_mdd": -0.2233922965816472,
+        "selector_loyo_matched_min_pp": 0.2390129477263358,
+        "no_job4_5_authority": true,
+        "no_2026": true,
+        "advisory_only": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 265.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "boundary": "CLEANUP_QUARANTINE_TRIAGE"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0a8e128dfeab79f4e775b0d02b34473bf31443a62a6ca48b7c82f23506425096"
+      },
+      "input_fingerprint": "0a8e128dfeab79f4e775b0d02b34473bf31443a62a6ca48b7c82f23506425096",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "direct_preselection_jev_path": "DATA\\derived\\job4_v3_strong_market_capture_20260928\\jev_strong_market_hypothesis_ranking.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "question": "What is the dominant unresolved risk at the Job4 user gate?",
+        "choices": {
+          "BENCHMARK_GAPS_REMAIN": "0050 gaps remain large despite common-direction improvement.",
+          "PIT_AND_COST_READINESS": "Formal source and execution certification remain absent.",
+          "NEED_MORE_EVIDENCE": "Abstain."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "e29e55c594be7c1dc4219e198f7b1a669d3eb32432a99c8059a91c00afb786af"
+      },
+      "input_fingerprint": "e29e55c594be7c1dc4219e198f7b1a669d3eb32432a99c8059a91c00afb786af",
+      "result": {
+        "choice": "PIT_AND_COST_READINESS",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.08,
+          "BENCHMARK_GAPS_REMAIN": 0.1,
+          "PIT_AND_COST_READINESS": 0.82
+        },
+        "ranked_choices": [
+          "PIT_AND_COST_READINESS",
+          "BENCHMARK_GAPS_REMAIN",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.73,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "baseline": "V3_RESEARCH_ONLY",
+        "survivor": "V3_SELECT075_REPLACEMENT",
+        "selector_geo_delta_pp": 0.4508601351555508,
+        "selector_2024_delta_pp": 1.4197755973980293,
+        "selector_2025_delta_pp": 1.1185899846183096,
+        "selector_2019_holdout_delta_pp": -0.5043000794586916,
+        "selector_worst_mdd": -0.2233922965816472,
+        "selector_loyo_matched_min_pp": 0.2390129477263358,
+        "no_job4_5_authority": true,
+        "no_2026": true,
+        "advisory_only": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 266.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": true,
+      "input_scope": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "question": "What next runtime is appropriate without Job4.5 authority?",
+        "choices": {
+          "USER_GATE_ONLY": "Stop after terminal sync and request separate user decision.",
+          "NEED_MORE_EVIDENCE": "No next execution authorization."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4d89e2d348ade81b6053256597bf17d59219fe0dca0056f0fcbc021d28c036c3"
+      },
+      "input_fingerprint": "4d89e2d348ade81b6053256597bf17d59219fe0dca0056f0fcbc021d28c036c3",
+      "result": {
+        "choice": "USER_GATE_ONLY",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.14,
+          "USER_GATE_ONLY": 0.86
+        },
+        "ranked_choices": [
+          "USER_GATE_ONLY",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.71,
+      "deterministic_facts": {
+        "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+        "baseline": "V3_RESEARCH_ONLY",
+        "survivor": "V3_SELECT075_REPLACEMENT",
+        "selector_geo_delta_pp": 0.4508601351555508,
+        "selector_2024_delta_pp": 1.4197755973980293,
+        "selector_2025_delta_pp": 1.1185899846183096,
+        "selector_2019_holdout_delta_pp": -0.5043000794586916,
+        "selector_worst_mdd": -0.2233922965816472,
+        "selector_loyo_matched_min_pp": 0.2390129477263358,
+        "no_job4_5_authority": true,
+        "no_2026": true,
+        "advisory_only": true
+      },
+      "advisory_effect": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "override_or_fallback": "DETERMINISTIC_WINS",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 312.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "EXACT_MATCHED_BOTH_TARGET_YEARS",
+    "cross_year_regime_robustness": "POSITIVE_EIGHT_LOYO_DIAGNOSTIC_NOT_OOS",
+    "strongest_year_dependence": "V3_EX_2020_23p1143_PERCENT_SELECTOR_EX_2020_23p6375_PERCENT",
+    "interaction_coverage_and_unresolved_interactions": "FIVE_BOUNDED_NON_DUPLICATIVE_PROJECTIONS; NO_NEW_GRID",
+    "parameter_neighborhood_stability": "INHERITED_SELECT_065_070_075_PLATEAU; NO_NEW_V3_NEIGHBOR_GRID",
+    "concentration_utilization_and_structural_side_effects": "HOLDINGS_156p75_TO_136p84; LEADER_SHARE_36p83_TO_39p03_PERCENT",
+    "downside_and_mdd_behavior": "2022_AND_WORST_MDD_MODESTLY_WORSE_NO_NEW_NEGATIVE_YEAR",
+    "turnover_cost_and_execution_sensitivity": "ZERO_COST_REPLAY; TURNOVER_SIMILAR; COST_UNCERTIFIED",
+    "benchmark_dependence": "2024_2025_GAPS_STILL_LARGE; 2019_DEFERRED_HOLDOUT",
+    "hindsight_and_leakage_risk": "NO_YEAR_FEATURE; HISTORICAL_TARGET_YEAR_SELECTION_AND_PROXY_PIT_LIMIT",
+    "candidate_uniqueness_vs_alternatives": "SELECT075_ONLY_COMMON_DIRECTION_SURVIVOR",
+    "reproducibility_and_lineage_state": "EXACT_REPLAY_OUTPUTS_AND_SOURCE_MANIFEST_BOUND",
+    "unresolved_material_paths": "FORMAL_PIT_COST_AND_INDEPENDENT_VALIDATION; JOB4_5_USER_GATE"
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "SOURCE_HASHES_AND_INHERITED_V3_IDENTITY_RECONCILED",
+    "decision_time_availability": "PREVIOUS_SESSION_G_AND_ADJUSTED_0050; PRIOR_SIGNAL_REVENUE_SHARE",
+    "legacy_engine_or_semantic_incompatibility": "OLD_ENGINE_ALLOCATION_AND_BETA_SLEEVE_EXCLUDED",
+    "missing_source_bytes_or_coverage": "NO_MISSING_RESEARCH_BYTES; FORMAL_PIT_AND_COST_CERTIFICATION_OPEN",
+    "gap_impact_classification": {
+      "historical_proxy_PIT": "BLOCKING_PROMOTION",
+      "transaction_cost_and_lot_execution": "BLOCKING_PROMOTION",
+      "independent_validation": "MATERIAL_TO_INTERPRETATION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_GATE_ONLY_NO_JOB4_5_READY",
+    "gpt_coordinator_model_class": "GPT-6 Sol",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "Only if separately authorized; exact Job4.5 decision envelope required",
+    "rationale": "Job4 research decision complete; 2019 and production decisions are outside current scope.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "RESULTS\\JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "2026 outcomes",
+      "unrelated archives"
+    ],
+    "expected_workload": "User decision review only",
+    "escalation_condition": "Separate user authorization for Job4.5 or another governed reopen",
+    "jev_start_and_decision_classes": "Direct pre/post typed calls and six lifecycle calls recorded",
+    "supporting_evidence_hashes": {
+      "DATA\\derived\\job4_v3_strong_market_capture_20260928\\strong_market_candidate_comparison.csv": "155dfeb657d0bb46d65b1063eb02f32370ddb86b79223703d3ad4939a7bf8a2c",
+      "DATA\\derived\\job4_v3_strong_market_capture_20260928\\strong_market_2024_2025_resolution_matrix.csv": "1809c3360bfc221a7f1fa6b06adc003eb2b13c93d8c3dc911cd270282ae7e6ca",
+      "DATA\\derived\\job4_v3_strong_market_capture_20260928\\state_contribution_attribution.csv": "43e17f8e9231e9f2c0b8582ffdcf5cc1701f19bb6cba5c501bac5ad40633575f"
+    },
+    "advisory_only": true
+  },
+  "direct_live_calls": [
+    {
+      "stage": "STRONG_MARKET_HYPOTHESIS",
+      "choice": "POSITION_SIZING_TOO_CONSERVATIVE",
+      "evidence_sha256": {
+        "DATA/derived/job4_v3_strong_market_capture_20260928/v3_component_overlap_map.csv": "3c599f6b5e5eb49ccf3ee42538b6cd7d47619d039bd356d5f7d989bb08148eca",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_state_signature.csv": "d74c32b3f738280a9e7a13c20d8c5c561d0ee41c3374c1f75d0ba8d9a7c4499b"
+      }
+    },
+    {
+      "stage": "STRONG_MARKET_FINAL",
+      "choice": "ADOPT_STRONG_MARKET_VARIANT_V3_SELECT075_REPLACEMENT",
+      "evidence_sha256": {
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_candidate_comparison.csv": "155dfeb657d0bb46d65b1063eb02f32370ddb86b79223703d3ad4939a7bf8a2c",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_2024_2025_resolution_matrix.csv": "1809c3360bfc221a7f1fa6b06adc003eb2b13c93d8c3dc911cd270282ae7e6ca",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/state_contribution_attribution.csv": "43e17f8e9231e9f2c0b8582ffdcf5cc1701f19bb6cba5c501bac5ad40633575f"
+      }
+    }
+  ],
+  "direct_live_call_sha256": {
+    "jev_strong_market_hypothesis_ranking.json": "0ef85de53ad4fdc221152618f97bf241abed61f600b6b866ea8501fa1bb0ed0e",
+    "jev_strong_market_final_ranking.json": "ebc88c88dbb42c4e18cc69ee9d7a4959b0a3cc01bfacb4a7df1f9dea9725d2d5"
+  },
+  "authority": "Jev advisory; deterministic guards and separate user decision control adoption."
+}

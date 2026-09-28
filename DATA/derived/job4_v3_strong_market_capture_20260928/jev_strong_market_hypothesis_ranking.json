@@ -1,0 +1,129 @@
+{
+  "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+  "stage": "STRONG_MARKET_HYPOTHESIS",
+  "model_requested": "jev-1.13.0",
+  "advisory_only": true,
+  "credential": {
+    "credential_present": true,
+    "credential_source_class": "AUTHORIZED_GITIGNORED_DOTENV_PROCESS_MEMORY",
+    "failure_class": null
+  },
+  "choices": {
+    "CAP_CEILING_TOO_TIGHT": "Prioritize isolated existing 1.25% conditional per-code cap relaxation.",
+    "POSITION_SIZING_TOO_CONSERVATIVE": "Prioritize independently isolated existing 1.00% strong-state GREEN sizing action and cap semantics.",
+    "SELECTOR_CONCENTRATION_TOO_WEAK": "Prioritize exact nonduplicative Select .75 replacement on V3.",
+    "WINNER_LIFECYCLE_TOO_SHORT": "Prioritize existing fixed-ten-session lifecycle replacement on V3.",
+    "QUALITY_WEIGHT_TOO_FLAT": "Prioritize a non-GREEN Ret20-tilt extension without double-counting V3 GREEN tilt.",
+    "NEED_MORE_EVIDENCE": "Abstain if the inherited overlap or observable state cannot distinguish a lawful action."
+  },
+  "facts": {
+    "objective": "NARROW_BOTH_2024_AND_2025_0050_GAPS_WITHOUT_MATERIAL_GEOMETRIC_OR_DOWNSIDE_LOSS",
+    "v3_2024_return": 0.2042886133298511,
+    "v3_2025_return": 0.1506460348374079,
+    "benchmark_2024": 0.4927761926400902,
+    "benchmark_2025": 0.3805234240926598,
+    "matched_prior_effects_pp_2024_2025": {
+      "CAP0125": [
+        1.0449,
+        0.9731
+      ],
+      "COMPOSITE_SELECT110": [
+        1.2918,
+        0.8601
+      ],
+      "GREEN_RET20_ALREADY_IN_V3": [
+        0.7295,
+        0.8887
+      ],
+      "MIDDLE130_ALREADY_IN_V3": [
+        0.3528,
+        0.4059
+      ]
+    },
+    "exact_overlap_classes": {
+      "GREEN_RET20_TILT": "ALREADY_IN_V3",
+      "MIDDLE130": "ALREADY_IN_V3",
+      "YELLOW75_G": "ALREADY_IN_V3",
+      "ROBUST_SELECT110_CAP0125": "OVERLAPPING_REPLACEMENT",
+      "CAP0125_ON_V3": "COMPATIBLE_INCREMENT_NOT_IN_V3",
+      "SIZING001__GLOBAL": "OVERLAPPING_REPLACEMENT",
+      "SIZING001_STRONG_STATE_ON_V3": "COMPATIBLE_INCREMENT_NOT_IN_V3",
+      "COMPOSITE_SELECT_110": "OVERLAPPING_REPLACEMENT",
+      "RET20_TILT150__GREEN": "ALREADY_IN_V3",
+      "ROBUST_FMB_MIDDLE130": "ALREADY_IN_V3",
+      "RET20_TILT150__GLOBAL": "OVERLAPPING_REPLACEMENT",
+      "FIXED10__GLOBAL": "OVERLAPPING_REPLACEMENT",
+      "0050_RESIDUAL_BETA": "SEMANTICALLY_INCOMPATIBLE",
+      "OLDER_I140_ALLOCATION034": "OLD_ENGINE_ONLY"
+    },
+    "state_summaries_diagnostic_year_only": {
+      "2019": {
+        "sessions": 242,
+        "strong_sessions": 44,
+        "strong_green": 8,
+        "strong_yellow_orange": 36,
+        "mean_lag_ret20": 0.0237,
+        "mean_revenue_share": 0.3649,
+        "mean_eligible_count": 108.9904,
+        "signal_coverage": 0.8636
+      },
+      "2024": {
+        "sessions": 242,
+        "strong_sessions": 110,
+        "strong_green": 15,
+        "strong_yellow_orange": 93,
+        "mean_lag_ret20": 0.037,
+        "mean_revenue_share": 0.4303,
+        "mean_eligible_count": 110.0143,
+        "signal_coverage": 0.8678
+      },
+      "2025": {
+        "sessions": 243,
+        "strong_sessions": 63,
+        "strong_green": 29,
+        "strong_yellow_orange": 33,
+        "mean_lag_ret20": 0.0252,
+        "mean_revenue_share": 0.4274,
+        "mean_eligible_count": 88.0794,
+        "signal_coverage": 0.8807
+      }
+    },
+    "live_year_identity_allowed": false,
+    "year2019": "NON_TARGET_HOLDOUT",
+    "fixed_state_rule": "lagged adjusted 0050 ret20>0 AND prior-session revenue-confirmed share>=0.40",
+    "beta_reopen": false,
+    "sizing_grid": false
+  },
+  "evidence_sha256": {
+    "DATA/derived/job4_v3_strong_market_capture_20260928/v3_component_overlap_map.csv": "3c599f6b5e5eb49ccf3ee42538b6cd7d47619d039bd356d5f7d989bb08148eca",
+    "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_state_signature.csv": "d74c32b3f738280a9e7a13c20d8c5c561d0ee41c3374c1f75d0ba8d9a7c4499b"
+  },
+  "status": "LIVE_TYPED_RESPONSE",
+  "result": {
+    "choice": "POSITION_SIZING_TOO_CONSERVATIVE",
+    "probabilities": {
+      "POSITION_SIZING_TOO_CONSERVATIVE": 0.31,
+      "WINNER_LIFECYCLE_TOO_SHORT": 0.02,
+      "NEED_MORE_EVIDENCE": 0.25,
+      "SELECTOR_CONCENTRATION_TOO_WEAK": 0.05,
+      "CAP_CEILING_TOO_TIGHT": 0.25,
+      "QUALITY_WEIGHT_TOO_FLAT": 0.12
+    },
+    "ranked_choices": [
+      "POSITION_SIZING_TOO_CONSERVATIVE",
+      "NEED_MORE_EVIDENCE",
+      "CAP_CEILING_TOO_TIGHT",
+      "QUALITY_WEIGHT_TOO_FLAT",
+      "SELECTOR_CONCENTRATION_TOO_WEAK",
+      "WINNER_LIFECYCLE_TOO_SHORT"
+    ]
+  },
+  "confidence": 0.18,
+  "service_metadata": {
+    "model": "jev-1.13.0",
+    "latency_ms": 3047.0,
+    "status": "SUCCESS",
+    "secrets_sent_in_payload": "NO",
+    "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+  }
+}

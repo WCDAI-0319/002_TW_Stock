@@ -341,6 +341,40 @@
       "rejection_taxonomy": {"RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED_INVALID"},
       "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
       "last_verified_main_sha": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "scope": ["JOB4", "JOB4_5"],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On exact V3 and the corrected 2018-2025 YEARLY_RESET shared-cash carrier, the nonduplicative global Select .75 replacement improves 2024 by 1.4198 pp and 2025 by 1.1186 pp versus V3 and increases geometric annual equivalent from 27.8795% to 28.3304%. Its matched leave-one-year-out geometric delta stays positive (minimum +0.2390 pp), but 2019 holdout falls 0.5043 pp, 2022 and worst annual MDD worsen modestly, and large 0050 gaps remain. Close-to-close attribution places most 2024 gain in the fixed strong state but most 2025 gain outside it; this global selector is a provisional research variant, not an adopted replacement of canonical V3 or a production/Freeze decision. CAP0125 global/strong-state, SIZING001 strong-state and non-GREEN Ret20 quality extension fail the common-direction or long-horizon tests. Jev ranked the selector advisory-only after deterministic guards. 2019-specific repair is deferred and unresolved; Job4.5, Freeze, production and 2026 remain unauthorized.",
+      "evidence_pointers": [
+        "DATA/derived/job4_v3_strong_market_capture_20260928/v3_component_overlap_map.csv",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_state_signature.csv",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_candidate_comparison.csv",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_2024_2025_resolution_matrix.csv",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/state_contribution_attribution.csv",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/jev_strong_market_hypothesis_ranking.json",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/jev_strong_market_final_ranking.json"
+      ],
+      "evidence_hashes": {
+        "DATA/derived/job4_v3_strong_market_capture_20260928/v3_component_overlap_map.csv": "3c599f6b5e5eb49ccf3ee42538b6cd7d47619d039bd356d5f7d989bb08148eca",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_state_signature.csv": "d74c32b3f738280a9e7a13c20d8c5c561d0ee41c3374c1f75d0ba8d9a7c4499b",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_candidate_comparison.csv": "155dfeb657d0bb46d65b1063eb02f32370ddb86b79223703d3ad4939a7bf8a2c",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/strong_market_2024_2025_resolution_matrix.csv": "1809c3360bfc221a7f1fa6b06adc003eb2b13c93d8c3dc911cd270282ae7e6ca",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/state_contribution_attribution.csv": "43e17f8e9231e9f2c0b8582ffdcf5cc1701f19bb6cba5c501bac5ad40633575f",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/jev_strong_market_hypothesis_ranking.json": "0ef85de53ad4fdc221152618f97bf241abed61f600b6b866ea8501fa1bb0ed0e",
+        "DATA/derived/job4_v3_strong_market_capture_20260928/jev_strong_market_final_ranking.json": "ebc88c88dbb42c4e18cc69ee9d7a4959b0a3cc01bfacb4a7df1f9dea9725d2d5"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": ["JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928"],
+      "supersedes": [],
+      "still_unknown": ["2019-specific benchmark-gap mechanism, explicitly deferred", "Independent out-of-sample durability", "Formal source/PIT and friction-certified production readiness", "Separate user decision on Job4.5"],
+      "tested_paths": ["V3_CAP0125_GLOBAL", "V3_CAP0125_STRONG_STATE", "V3_SIZING001_STRONG_STATE", "V3_QUALITY_RET20_NON_GREEN", "V3_SELECT075_REPLACEMENT"],
+      "path_dispositions": {"V3_CAP0125_GLOBAL": "TESTED_MIXED", "V3_CAP0125_STRONG_STATE": "TESTED_MIXED", "V3_SIZING001_STRONG_STATE": "TESTED_MIXED", "V3_QUALITY_RET20_NON_GREEN": "TESTED_MIXED", "V3_SELECT075_REPLACEMENT": "TESTED_SUPPORTED"},
+      "rejected_repairs": [],
+      "rejection_taxonomy": {},
+      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "last_verified_main_sha": "88bcfc5ea740a47278e085af72e1b00a29ea1397"
     }
     ,{
       "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",

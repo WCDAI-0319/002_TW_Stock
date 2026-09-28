@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
+  "status": "PASS",
+  "independent_reviewers": ["/root/reopen_spec_review", "/root/reopen_standards_review"],
+  "report_sha256": "a5a153c25fc1e6f9e6b5614847b4eed890cc342595f2ff17dc5af82133df5dd8",
+  "registry_sha256": "9030b06aca2253817757b3d98b476b864bc534fa8f7d219aeaf68ca030691cce",
+  "research_verification_sha256": "068c5479e043094c691a91d2c6fbf7c113de2acd186f88e5854f8d77b35b6de3",
+  "reviewed": [
+    "Ingress objective and scope versus report/registry",
+    "Exact V3 overlap and bounded candidate semantics",
+    "Close-to-close state attribution with all 48 candidate/year matched-log reconciliations",
+    "Jev advisory-only choices and lifecycle fingerprints",
+    "120 exact lineage entries including five generated G profiles and non-regression of protected claims",
+    "Terminal authority and future cache fail-closed behavior"
+  ],
+  "resolved_findings": [
+    "Original open-to-close state attribution omitted overnight return; corrected and independently reconciled.",
+    "Historical V2 rejected-path taxonomy was not expanded by mixed new candidates.",
+    "Final Jev confidence in report was synchronized to the refreshed typed response.",
+    "Jev ranking was removed as a terminal permission gate; future replay cache identity binds wrapper, original G and labels while old execution pins remain unchanged.",
+    "Terminal manifest paths were normalized to repository-relative forward slashes for exact authority identity."
+  ],
+  "unresolved_findings": [],
+  "review_scope_limit": "Research semantics and local evidence only; exact pushed-SHA CI and dispatch ACK are separate terminal checks."
+}
