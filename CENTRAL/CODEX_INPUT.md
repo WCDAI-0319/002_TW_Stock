@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928
+status: READY
+task_id: JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 0ede9441e987addb12772b32cff188a01ba7f1b6
-dispatch_parent_commit: 8a7125a81b3efe1131a0bb165d5df092d99abe89
+dispatch_base_commit: a6c7147c5b3c7edc28ee197a05c25fe6c120b558
+dispatch_parent_commit: 4e0e59916165da4194e331472a6d9713e6ed8100
 mainline_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
@@ -12,46 +12,42 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB4BSL2
-ingress: DATA/Download/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md
+terminal_status_sync_token: JOB4BSL3
+ingress: DATA/Download/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md
 required_skills: SKILLS/backup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/research/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 runtime_recommendation:
 gpt_coordinator_model_class: GPT-5.6 Sol
-gpt_reasoning_level: high
-codex_execution_profile: GPT-6 Astra/high for exact interaction replay, long-horizon objective evaluation, active Jev salvage triage, bounded composite integration, research-baseline authority update, and semantic verification
-mechanical_downgrade_allowed: Luna for deterministic table generation/hash/audit only
-rationale: user prioritizes long-term geometric return maximization, accepts local trade-offs, selected Baseline V2, and wants Codex to proactively call Jev during salvage triage rather than only after Codex has already decided what survives
+gpt_reasoning_level: medium
+codex_execution_profile: Sol/medium for state-signature semantics, alpha/beta architecture, exact replay interpretation, and active Jev reasoning; Luna may be used for bounded deterministic transforms/hash/audit
+rationale: user prefers long-horizon return maximization and has authorized Baseline V3; remaining problem is semantic state resolution rather than broad model search
 
 objective:
-Promote ROBUST_SELECT110_SEL070 to JOB4_RESEARCH_BASELINE_V2, run the exact Current-vs-Yellow75 x FMB-vs-BaselineV2 2x2, then perform a reuse-first Legacy Candidate Salvage Sweep. Deterministically exclude invalid paths first; proactively call Jev to classify/rank every lawful local-tradeoff salvage candidate before projection, use that ranking to choose bounded projection order, then call Jev again after exact results for final survivor/composite ranking. Evaluate all trade-offs primarily by long-horizon geometric return and stop at the Job4 user gate.
+Promote SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G to JOB4_RESEARCH_BASELINE_V3, preserve prior knowledge, then test whether an observable year-agnostic state resolver and bounded residual 0050 beta sleeve can reduce 2019/2024/2025 under-capture while improving long-horizon geometric return. Proactively call Jev for state-hypothesis ranking and final resolver ranking. Stop at the Job4 user gate.
 
 investment_objective:
 primary: MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN
 local_tradeoffs_allowed: true
 per_year_dominance_required: false
-hard_guards: no cap/leverage violation; no RED bypass; no PIT/chronology leakage; no single-year dependence hidden by averages; no catastrophic downside-regime shift; no 2026 fitting
+hard_guards: no leverage/cap breach; RED remains zero; no PIT/chronology leakage; no year identity; no future benchmark return; no 2026 fitting
 
-salvage_policy:
-reuse_first: true
-hard_invalid_filter_first: true
-rejection_classes: REJECTED_INVALID;REJECTED_LOCAL_TRADEOFF;REJECTED_DOMINATED;ACTIVE_SALVAGE_CANDIDATE
-may_reopen: REJECTED_LOCAL_TRADEOFF only, unless new evidence repairs an INVALID path
-new_threshold_search: false
-new_module_family_invention: false
-jev_triage_before_projection: true
-jev_rerank_after_projection: true
+state_resolver:
+year_identity_forbidden: true
+candidate_policies: V3 concentrated alpha; V2 Current-G; V2 Yellow75; residual 0050 beta sleeve
+beta_sleeve_scopes: GREEN;GREEN_YELLOW;NON_RED
+alpha_priority: true
+total_exposure_never_above_g_cap: true
 
 jev_active_invocation:
 codex_must_initiate: true
 may_load_gitignored_dotenv_for_typesafe_key: true
 allowed_secret_names: TYPESAFE_API_KEY;JEV_API_KEY
 secret_handling: process-memory only; never print/log/commit/serialize secret
-required_calls: Yellow75 final tradeoff; salvage triage before projection; survivor/composite ranking after exact results
+required_calls: state-hypothesis ranking before bounded resolver replay; resolver/beta-sleeve ranking after exact results
 advisory_only: true
 
 boundaries:
-No new threshold search. No new module-family invention. No Job4.5 execution. No Freeze/production. No 2026. Do not relabel prior conclusions unknown. Do not allow Jev to revive deterministic-invalid paths. Do not reject a lawful candidate merely because one year/MDD cell worsens when long-horizon geometric return improves and structural guards remain intact. Do not add gains from incompatible historical engines as if additive.
+No broad repo rescan. No repeat of 2019/2024/2025 root-cause discovery. No unrestricted ML/grid search. No Job4.5 execution. No Freeze/production. No 2026. Do not use benchmark future returns or calendar year in live logic. If executable 0050 accounting is unavailable, retain beta sleeve as diagnostic only rather than fail-open.
 
 completion:
-Baseline V2 is canonical research baseline. Complete Yellow75 interaction, deterministic invalid filter, active Jev salvage triage, reuse-first projections, bounded composite ablation, second Jev survivor ranking, annual/interaction/geometric-return/salvage evidence, updated knowledge registry/decision authority, exact-SHA CI and matching COMPLETE ACK; STOP without Job4.5 READY.
+Baseline V3 becomes canonical Job4 research baseline. Complete bounded state-resolver/beta-sleeve study, weak-year resolution matrix, active Jev ranking, knowledge-registry update, exact lineage, exact-SHA CI and matching COMPLETE ACK; STOP without Job4.5 READY.
