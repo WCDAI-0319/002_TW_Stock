@@ -1,22 +1,16 @@
 # Current Status
 
-mainline_status: `JOB4_V3_CAPITAL_PRIORITY_COVERAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5`
-governance_status: `GOVERNANCE_REOPEN_REPAIRED__KNOWLEDGE_NON_REGRESSION_ENFORCED`
-job_status: `JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928__COMPLETE`
-terminal_status_sync_token: `JOB4CAPPRI`
+mainline_status: `JOB4_RESEARCH_BASELINE_V4_ADOPTED__JOB4_5_TRANSITION_AUTHORIZED_PENDING_FORMAL_DISPATCH`
+governance_status: `USER_AUTHORIZED_RESEARCH_BASELINE_AUTONOMY__TERMINAL_HASH_MODE_VERIFIED`
+job_status: `JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929__COMPLETE`
+terminal_status_sync_token: `JOB4AUTOBL`
 
-The user adopted `SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G` as `JOB4_RESEARCH_BASELINE_V3`, a pre-execution, proxy-PIT research baseline. Baseline V2 and FMB remain prior research baseline and incumbent evidence. Prior Job3/JOB3FBM and Job4 research evidence are preserved.
+Job4's pre-execution research baseline/finalist is `JOB4_RESEARCH_BASELINE_V4` = `TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT`, on the corrected V3/Select075 carrier. It is PRE_EXECUTION_RESEARCH_BASELINE, PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN. 2018-2025 YEARLY_RESET geometric annual equivalent is 29.4872% versus prior canonical V3 27.8795%; 2024/2025 improve by +2.1991/+1.4900 pp versus Select075, with minimum matched LOYO +0.9995 pp. Worst annual MDD worsens 0.2314 pp versus Select075. Prior V3, Select075 and closed-path evidence are preserved. Costs/fill, formal PIT/source certification, independent OOS and the 2019 benchmark gap remain unresolved.
 
-V3's geometric annual equivalent is 27.8795% on the fixed 2018–2025 YEARLY_RESET vector. One exact, year-agnostic signal-date quality resolver reached 27.9223% (+0.0428 pp), too small and mixed across weak years to replace V3. Three predeclared residual 0050 beta-sleeve scopes remain `DIAGNOSTIC_UPPER_BOUND_ONLY`: official opens/closes reconcile, but split-halt sessions and distribution settlement/cash timing do not certify a tradable same-wallet path. The 2019/2024/2025 under-capture and prior 2022, benchmark, source/PIT, cost and adaptive-selection limitations remain explicit.
+The apparent registry-hash mismatch was a hash-mode interpretation error: the existing canonical sorted-JSON digest is correct. Prior terminal manifest and independent reviewer record remain byte-identical; registry conclusions and path claims reconcile. Exact evidence: `RESULTS/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md`; decision: `DATA/derived/job4_baseline_autonomy_20260929/decision_record.json`; registry: `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`.
 
-The previous same-Job reopen tested common 2024/2025 under-capture on the exact V3 carrier. The nonduplicative .75 selector replacement improved both years and 2018–2025 geometry, but remained a provisional research variant, not an adopted V3 replacement. State-gated CAP/Sizing did not improve both target years. Live Jev rankings were advisory.
-
-This completed same-Job reopen preserved closed FRONT/MIDDLE/BACK/FMB, generic Select/Allocation/Sizing/Add-Reduce/lifecycle/G, residual beta and prior strong-market paths. Exact coverage found only native tier/I capital priority and I-confirmed repeat target promotion without full current-carrier NAV evidence. Signal-close batch-safe definitions were replayed on V3/Select075; `I_X_TIER × DIMINISHING_050_025` reaches 29.4872% 2018–2025 geometry, +2.1991/+1.4900 points in 2024/2025 versus Select075, with positive matched LOYO and improved 2022 MDD. Entry-order repeat exploratory outputs were superseded. The 2021 worst annual MDD worsens modestly, 2019 still has a large 0050 gap, and formal PIT/source, costs and independent-validation limits remain. This is an unadopted research challenger. No user-imposed 1% single-stock hard rule exists; inherited conditional execution settings are not global policy.
-
-Inherited decision evidence: `RESULTS/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md`; active task result: `RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md`. Durable conclusions: `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`.
-
-Job4.5, Freeze, production promotion, Job5/6, quarantine/archive deletion and 2026 strategy outcomes remain unauthorized.
+The user has separately authorized Job4.5 entry. It awaits its formal GOVERNANCE_TRANSITION transaction; this Job4 task did not execute it. No Freeze, production promotion, Job5/6, 2026 outcomes or hard-guard change is authorized.
 
 ## Next Gate
 
-JOB4CAPPRI: `JOB4_V3_CAPITAL_PRIORITY_COVERAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5`. A separate user decision is required before any Job4.5 READY or execution, canonical research-baseline replacement, Freeze, production promotion, Job5/6 or 2026 outcome use.
+JOB4AUTOBL: Proceed through the separately user-authorized Job4 -> Job4.5 formal transition, pinning V4 as fixed pre-execution architecture. No further Job4 research loop or routine Read/Go approval is needed.

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
+  "status": "ADOPTED_RESEARCH_BASELINE_ONLY",
+  "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+  "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+  "inherits_reference": "V3_SELECT075_REPLACEMENT",
+  "prior_canonical_baseline": "JOB4_RESEARCH_BASELINE_V3",
+  "authority": "USER_AUTHORIZED_AUTONOMY_ENVELOPE_2026-09-29",
+  "source_task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+  "source_evidence": "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md",
+  "jev_terminal_ranking": "DATA/derived/job4_v3_capital_priority_coverage_20260928/jev_lifecycle_checkpoints.json#CANDIDATE_TRIAGE",
+  "deterministic_replay": {
+    "geometric_2018_2025": 0.2948723474071392,
+    "delta_2024_vs_select075_pp": 2.1990796911873804,
+    "delta_2025_vs_select075_pp": 1.4899887954101994,
+    "delta_2019_holdout_vs_select075_pp": 0.2148968734487305,
+    "mdd_2022": -0.110722484787838,
+    "worst_annual_mdd": -0.2257055811073005,
+    "loyo_matched_delta_min_pp": 0.9994743063407974,
+    "cap_invariants_pass": true,
+    "red_safety_pass": true,
+    "accounting_max_close_exposure_reconciliation_ntd": 1.6298145055770874e-09
+  },
+  "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+  "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "freeze_status": "NOT_FROZEN",
+  "production_status": "NOT_PROMOTED",
+  "2026_outcomes_used": false,
+  "limits": [
+    "Historical proxy-PIT evidence is not formal source/PIT certification",
+    "Zero-cost exact-target replay has no certified transaction costs, slippage or fill",
+    "Selection on known years is not independent out-of-sample validation",
+    "2019 benchmark gap remains unresolved",
+    "Worst annual MDD modestly worsens versus Select075"
+  ]
+}
