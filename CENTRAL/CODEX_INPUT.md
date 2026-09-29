@@ -4,7 +4,7 @@ task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 3f3295c8e4fea490d97a455fd1793b024fc49293
-dispatch_parent_commit: 34806c789e8b61ebe3503f1d3f593142bce6bac5
+dispatch_parent_commit: 33c2efef497dac398c0fb0d835c84c009989723d
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -29,6 +29,8 @@ The user's explicit authorization opens three ordered same-Job4.5 work units: W1
 delta:
 Consume the ingress as the detailed contract. Implement W3 early enough to route W1/W2. W1 must compare every material original DSM condition against actual terminal implementation and identify omissions/misinterpretations, including the critical distinction that daily Action10 is NOT a holdings-count cap. Audit missing K neighborhoods and >10 holdings hypotheses, state-machine activation, exact Run1 transfer fidelity, concentration/strongest-year/code/cluster dependence, bull expansion semantics, idle cash and 50%-CAGR attribution. W1 ends with a prioritized missing-condition registry.
 
+W1.5 then performs K1 weak-year root-cause attribution before any G tuning: decompose selection/ranking, concentration, G timing/exposure, entry/ignition, hold persistence, weak-proof/early-exit, challenger replacement, opportunity scarcity, action-budget and cost effects for 2019/2020/2022 and other weak years, with 2021/2024/2025 as positive controls. Determine which causes repeat across years and whether G is actually causal. W2 may tune G only where W1.5 supports it; route non-G causes to the relevant DSM mechanism.
+
 W2 then tests one year-agnostic G-conditioned DSM interaction architecture on the corrected search space. G-state interaction may condition K/concentration, exposure utilization, entry, hold/weak proof, challenger replacement, winner persistence and opportunity/bull expansion. Weak years are diagnostics only; no year-specific live rules. Preserve inherited G semantics unless a precise architecture conflict is surfaced.
 
 W3 upgrades Jev from task-level runtime recommendation to work-unit advisory routing, backed by deterministic minimum model/reasoning floors. Architecture/>=3-module/terminal integration floors at GPT-6 Sol/high; semantic cross-module at GPT-5.6 Sol/high; bounded research at GPT-5.6 Sol medium/high; fixed mechanical replay/hash/table can use Luna/medium. Jev unavailable must fall back to deterministic floors, never to accidental low-tier routing.
@@ -39,4 +41,4 @@ boundaries:
 Preserve all valid DSM/V4/A10/Run1 evidence. Do not Freeze. No production, Job5/6, 2026, leverage, hindsight/year live features, paid execution data, or user 1% ceiling. Daily <=10 applies to TOTAL human order actions, not holdings count. Do not silently weaken G to make high-K feasible. Closed generic G/Run1 research is reused, not rerun under new names.
 
 completion:
-Complete W3 routing/reuse infrastructure and tests; W1 requirement coverage matrix plus missing-condition registry and material followups; W2 corrected matched G x DSM interaction study; strongest-year/code/cluster robustness; same-convention V4/A10/K1/K3/K5/corrected-survivor comparison; action/G/PIT/leakage/cash/accounting/no-2026 guards; independent semantic/adversarial review; terminal Jev after deterministic filtering when available; exact-SHA CI and terminal sync. Stop only at a genuine reserved user gate before Freeze/production/Job5/6/2026.
+Complete W3 routing/reuse infrastructure and tests; W1 requirement coverage matrix plus missing-condition registry and material followups; W1.5 weak-year causal attribution matrix/root-cause report before G tuning; W2 corrected matched G x DSM interaction study; strongest-year/code/cluster robustness; same-convention V4/A10/K1/K3/K5/corrected-survivor comparison; action/G/PIT/leakage/cash/accounting/no-2026 guards; independent semantic/adversarial review; terminal Jev after deterministic filtering when available; exact-SHA CI and terminal sync. Stop only at a genuine reserved user gate before Freeze/production/Job5/6/2026.
