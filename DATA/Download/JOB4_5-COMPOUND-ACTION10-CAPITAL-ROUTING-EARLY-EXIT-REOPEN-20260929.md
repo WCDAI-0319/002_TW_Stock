@@ -2,7 +2,7 @@
 
 status: USER_AUTHORIZED_REOPEN
 task_id: JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929
-task_class: research_optimize
+task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 mainline_job: JOB4_5
