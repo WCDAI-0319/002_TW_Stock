@@ -94,6 +94,30 @@ Suspected gaps to verify rather than assume:
 
 W1 ends with prioritized missing-condition registry, not a winner.
 
+## W1 hard closure loop — Audit -> Repair -> Verification
+
+W1 is NOT complete when gaps are merely listed.
+
+For every material requirement classified PARTIAL, MISINTERPRETED or OMITTED:
+1. identify the smallest lawful corrective work unit;
+2. reuse existing evidence/code/agent/thread first;
+3. repair semantics/implementation where needed;
+4. replay only affected cells/dependencies unless a changed semantic dependency requires broader replay;
+5. rerun deterministic guards and update the requirement coverage matrix;
+6. close the item only as COMPLETE, VERIFIED_INFEASIBLE, or OUTSIDE_AUTHORITY_USER_GATE.
+
+A material gap that remains testable inside the active Job4.5 envelope MUST be repaired/tested autonomously before W1.5 begins. Do not stop merely to report it.
+
+INFEASIBLE requires exact evidence showing why no lawful in-envelope implementation/test path remains. If another lawful implementation exists, continue to it.
+
+SUPERSEDED items preserve evidence and require no replay unless a current dependency revives them under an allowed condition.
+
+If repair changes shared semantics that invalidate downstream prior cells, mark those cells stale and replay the affected dependency closure before proceeding.
+
+Only stop for the user when correction would require authority outside this envelope, such as weakening/changing protected G semantics beyond authorized interaction, Freeze/production, Job5/6, 2026 access, destructive unique-evidence disposition, or another reserved user decision.
+
+W1.5 may start only after all material W1 rows are COMPLETE, VERIFIED_INFEASIBLE, SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY, or OUTSIDE_AUTHORITY_USER_GATE.
+
 
 # W1.5 — K1 weak-year root-cause attribution
 
