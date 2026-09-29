@@ -1,31 +1,30 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
-  "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+  "contract_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+  "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
   "status": "COMPLETE",
   "mainline_job": "JOB4_5",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-29",
-  "phase": "JOB4_5_RESEARCH_PARETO_FINALISTS__AWAITING_USER_FREEZE_DECISION",
-  "objective": "Complete fixed-V4 Job4.5 Track A execution-efficiency and Track B labeled Add/Reduce research under explicit continuous fractional-equivalent accounting, exact shared cash, G/RED/no-leverage and 2017-2025 YEARLY_RESET, then stop at a research Final Integrated Model or genuine Pareto finalist set.",
+  "phase": "JOB4_5_ACTION10_COMPOUND_FINALIST__AWAITING_USER_FREEZE_DECISION",
+  "objective": "Preserve fixed Job4 V4 and select the lawful maximum-2017-2025-compounded-wealth research candidate under a hard maximum of ten routine actions per trading day, with inherited lifecycle and G/RED reductions separately labeled.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN",
-    "role": "PRIOR_INCUMBENT_CHAMPION_EVIDENCE"
+    "role": "PRESERVED_COMPLETED_JOB3_INCUMBENT"
   },
   "research_baseline": {
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
     "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
     "inherits_reference": "V3_SELECT075_REPLACEMENT",
     "g_variant": "FALSE_BRAKE_YELLOW75",
-    "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
-    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
-    "freeze_status": "NOT_FROZEN",
     "source_decision": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
-    "adoption_authority": "2026-09-29 user autonomy-envelope correction; preserved unchanged by the Job4.5 research abstraction"
+    "status": "FIXED_UNLESS_PROVEN_IMPLEMENTATION_DEFECT",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
   },
   "research_execution_abstraction": {
     "accounting": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
@@ -33,25 +32,18 @@
     "exact_share_capacity_queue_or_fill_hard_gate": false,
     "daily_liquidity_role": "DIAGNOSTIC_AND_SENSITIVITY_ONLY",
     "cost_slippage_maturity": "UNCALIBRATED_RESEARCH_SENSITIVITY",
+    "primary_ranking_cost_bps": 10,
     "production_execution_certified": false
   },
   "finalist": {
-    "set_type": "STRICT_MULTI_OBJECTIVE_PARETO_FRONTIER",
-    "candidate_ids": [
-      "BAND10",
-      "BUDGET050_ERROR",
-      "BUDGET100_CONVICTION",
-      "BUDGET100_DETERIORATION",
-      "BUDGET100_ERROR",
-      "BUDGET100_EVENT",
-      "BUDGET100_OPPORTUNISTIC",
-      "BUDGET100_PROFIT_HARVEST",
-      "BUDGET200_ERROR",
-      "EXACT"
-    ],
-    "excluded_candidate_ids": ["BAND05"],
-    "exclusion_reason": "Strictly dominated across return, actions, turnover, downside and tracking objectives after complete 5/10/25-bps replay.",
-    "maturity": "RESEARCH_PARETO_FINALISTS",
+    "set_type": "UNIQUE_COMPOUND_RETURN_WINNER_AFTER_ACTION10_FILTER",
+    "candidate_ids": ["A10_Q90_D10_ADV25"],
+    "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
+    "compounded_terminal_wealth": 5.37205626623512,
+    "same_chain_geometric_return": 0.20538762381827302,
+    "maximum_routine_actions_per_day": 10,
+    "routine_days_over_10": 0,
+    "maturity": "RESEARCH_FINALIST",
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN"
   },
@@ -61,62 +53,61 @@
     "CENTRAL/MAINLINE_AUTHORIZATION.json",
     "MODEL/ARCHITECTURE.md",
     "CENTRAL/SKILL_ROUTING_POLICY.json",
-    "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
-    "DATA/derived/job45_execution_abstraction_20260929/terminal_manifest.json",
-    "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv",
-    "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv",
-    "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv",
-    "DATA/derived/job45_execution_abstraction_20260929/yearly_robustness_matrix.csv",
-    "DATA/derived/job45_execution_abstraction_20260929/matched_cost10_deltas.csv"
+    "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+    "DATA/derived/job45_action10_reopen_20260929/terminal_manifest.json",
+    "DATA/derived/job45_action10_reopen_20260929/jev_lifecycle_checkpoints.json",
+    "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+    "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+    "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "completed_blocks": [
-      "FIXED_TARGET_REPRODUCTION_AND_ACTION_LEDGER",
-      "TRACK_A_EXECUTION_EFFICIENCY_PARETO",
-      "TRACK_B_MATCHED_ADD_REDUCE_OVERLAY",
-      "COST_LIQUIDITY_AND_PIT_SOURCE_AUDIT",
-      "2017_2025_YEARLY_RESET_DOWNSIDE_ROBUSTNESS",
-      "FINAL_INTEGRATED_RESEARCH_MODEL_OR_PARETO_FINALISTS",
-      "KNOWLEDGE_NON_REGRESSION_AND_INDEPENDENT_REVIEW",
+      "FOUR_MECHANISM_FACTORIAL_AND_BOUNDED_NEIGHBORHOOD",
+      "PERSISTENT_REPLACEMENT_AND_MANDATORY_EXCEPTION_REPAIR",
+      "2017_2025_YEARLY_RESET_PRIMARY_REPLAY",
+      "ACTION10_AND_G_RED_ACCOUNTING_GUARDS",
+      "2024_2025_CAUSAL_ATTRIBUTION",
+      "5_10_25_BPS_SERIOUS_SURVIVOR_SENSITIVITY",
+      "INDEPENDENT_SEMANTIC_REVIEW",
+      "KNOWLEDGE_NON_REGRESSION",
       "TERMINAL_EXACT_SHA_CI"
     ],
-    "terminal_gate": "JOB4_5_RESEARCH_PARETO_FINALISTS__AWAITING_USER_FREEZE_DECISION"
+    "terminal_gate": "JOB4_5_ACTION10_COMPOUND_FINALIST__AWAITING_USER_FREEZE_DECISION"
   },
   "frozen_boundaries": [
-    "Preserve Job4 V4 target-weight alpha/exposure architecture.",
-    "No G, Select, I/M or major lifecycle redesign in Job4.5.",
+    "Preserve Job3 research and JOB3FBM without reopening Job3.",
+    "Preserve Job4 V4 alpha/signal architecture.",
     "No production Freeze or promotion without separate user approval.",
-    "No Job5 or Job6.",
-    "No 2026 strategy outcomes.",
-    "No calendar-year identity as a live rule; decision-time chronology only.",
-    "No leverage; preserve the G open/tradable cap, inherited locked/untradable exception and RED zero-new-deployment.",
-    "Production or broker implementation may separately require integer/odd-lot routing, market-capacity controls and calibrated costs."
+    "No Job5 or Job6 and no 2026 strategy outcomes.",
+    "No calendar-year identity as a live rule and no holdings-count cap.",
+    "No leverage; preserve shared cash and G/RED accounting.",
+    "Mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions; entry, replacement, profit-taking and discretionary Add/Reduce remain routine."
   ],
   "decision_summary": [
-    "The user explicitly authorized continuous fractional-equivalent or odd-lot research accounting and removed exact shares, queue, fill, order-book, integer rounding and paid historical execution data as Job4.5 research gates.",
-    "All 11 Track A/B families received complete 5/10/25-bps matched replays under shared-cash, G/RED/no-leverage and 2017-2025 YEARLY_RESET; all 33 cells passed research G/accounting guards under the inherited open/tradable-cap and locked/untradable-exception semantics and excluded 2026 outcomes.",
-    "BAND05 is strictly dominated; the remaining ten candidates form a genuine strict Pareto set across cost-robust return, action burden, turnover, downside and target tracking. No deterministic single winner exists without a user preference tradeoff.",
-    "Track B is labeled and matched: profit-harvest marginally improves the 10-bps return/downside tradeoff over error-priority while opportunistic has the strongest 25-bps geometric return, but each pays a different action/tracking/downside tradeoff.",
-    "Daily liquidity remains diagnostic only and 5/10/25-bps costs remain uncalibrated assumed sensitivities; no realized fills, production execution or Freeze claim is made."
+    "The user corrected the terminal objective to one KPI: highest full 2017-2025 same-chain compounded terminal wealth after deterministic Action10 filtering.",
+    "The complete 16-cell interaction matrix plus 15 integrated variants produced 31 lawful primary candidates with passing Action10, mandatory-exception, G/RED/cash/accounting and no-2026 guards.",
+    "A10_Q90_D10_ADV25 is the unique 10-bps winner at 5.372056x terminal wealth and 20.538762% same-chain geometric return and remains first among serious survivors at 5 and 25 bps.",
+    "Independent review caused repair of pre-terminal mandatory-exception, no-trade-band, persistent-replacement and suspended-exit defects; every affected cell was replayed before selection.",
+    "The prior Job4.5 Pareto evidence is retained while its multi-objective terminal selection rule is superseded by the explicit user correction."
   ],
   "reserved_user_decisions": [
-    "Select among the strict Job4.5 research Pareto finalists and authorize a production Freeze, if desired.",
-    "Authorize any production/broker execution implementation, integer/odd-lot routing, hard market-capacity control or calibrated source intake.",
-    "Open Job5, Job6, or 2026 outcomes."
+    "Authorize a formal Freeze/production promotion of A10_Q90_D10_ADV25, if desired.",
+    "Authorize broker implementation, integer/odd-lot routing, hard capacity control or calibrated source intake.",
+    "Open Job5, Job6 or 2026 outcomes."
   ],
-  "terminal_evidence": "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
-  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main 2f2bc41186072a9a511853d7befada08898dcbbb; RUNNING dispatch ccc9d53bc696ed802f6b036cafd9f4c1bd61dd27; input blob 99dd2e1ee76ba54c1cd65b91a4d9b8c9c19cb352; fixed V4 and prior source-blocker evidence preserved.",
+  "terminal_evidence": "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main 5cfd25031cdf7ada633c19a46c0944a806899af8; RUNNING dispatch 77708370a73e79a53ca0263e04e5ac86eea23ee1; input blob 6ff8953f3291e7c0c27c17e7308348c83e51211b; fixed V4 and all earlier Job3/Job4.5 evidence preserved.",
   "prior_terminal": {
-    "task_id": "JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929",
-    "status": "BLOCKED",
-    "evidence": "RESULTS/JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929.md",
-    "current_disposition": "SUPERSEDED_FOR_RESEARCH_ONLY_BY_EXPLICIT_USER_ABSTRACTION; RETAINED_FOR_FUTURE_PRODUCTION_EXECUTION_RISK"
+    "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+    "status": "COMPLETE",
+    "evidence": "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
+    "current_disposition": "EVIDENCE_RETAINED; MULTI_OBJECTIVE_PARETO_SELECTION_LOGIC_SUPERSEDED_BY_EXPLICIT_USER_CORRECTION"
   },
   "research_knowledge_required": true,
-  "terminal_status_sync_token": "JOB45ABS",
-  "terminal_manifest": "DATA/derived/job45_execution_abstraction_20260929/terminal_manifest.json",
+  "terminal_status_sync_token": "JOB45A10",
+  "terminal_manifest": "DATA/derived/job45_action10_reopen_20260929/terminal_manifest.json",
   "fixed_preexecution_architecture": {
     "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",

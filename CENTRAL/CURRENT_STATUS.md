@@ -1,40 +1,39 @@
 # Current Status
 
-mainline_status: `JOB4_5_RESEARCH_PARETO_FINALISTS__AWAITING_USER_FREEZE_DECISION`
-governance_status: `USER_AUTHORIZED_JOB4_5_RESEARCH_ABSTRACTION__TERMINAL_COMPLETE`
-job_status: `JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929__COMPLETE`
-terminal_status_sync_token: `JOB45ABS`
+mainline_status: `JOB4_5_ACTION10_COMPOUND_FINALIST__AWAITING_USER_FREEZE_DECISION`
+governance_status: `USER_AUTHORIZED_JOB4_5_ACTION10_REOPEN__TERMINAL_COMPLETE`
+job_status: `JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929__COMPLETE`
+terminal_status_sync_token: `JOB45A10`
 
-The explicit continuous fractional-equivalent Job4.5 research abstraction is
-now deterministic in the portfolio engine. Fixed V4, shared cash, G/RED,
-no-leverage and 2017-2025 YEARLY_RESET were preserved. The complete matched
-Track A/B envelope contains 11 families by 5/10/25 bps (33 replay cells); every
-cell passes the research G/accounting guards under the inherited
-open/tradable-cap semantics, no 2026 outcomes were accessed, and daily
-liquidity remains diagnostic rather than a survival gate. Locked/untradable
-exposure retains its explicit accounting exception; the observed maximum
-locked cap excess is NT$6,945.7161 and is not an exchange-capacity claim.
+The fixed Job4 V4 signal architecture now has one lawful Action10 research
+finalist under the user's corrected sole ranking KPI. `A10_Q90_D10_ADV25`
+produces 5.372056x full 2017-2025 same-chain compounded terminal wealth
+(20.538762% geometric return) at the primary 10-bps convention. Its maximum is
+10 routine actions on any trading day, with zero days above ten. Mandatory
+inherited lifecycle and G/RED reductions are separately labeled; entries,
+ordinary replacement, profit-taking and discretionary Add/Reduce cannot use
+the exception.
 
-`BAND05` is strictly dominated. The remaining ten candidates form the genuine
-strict multi-objective Pareto finalist set across cost-robust geometric return,
-action burden, turnover, downside and target tracking. No unique research
-winner exists without a user preference among those tradeoffs. Costs/slippage
-are assumed sensitivities, not certified realized execution, and the complete
-package remains `PIT_PROXY_RESEARCH_ONLY` and NOT_FROZEN.
+The evidence covers a complete 16-cell four-mechanism interaction matrix plus
+15 bounded integrated variants, corrected 2017-2025 replay for all 31 primary
+candidates, 5/10/25-bps replay for six serious survivors, 2024/2025 causal
+attribution, and deterministic G/RED/cash/accounting/no-2026 guards. Independent
+review caught pre-terminal exception-classification, suspended-exit and
+replacement defects; the engine and regression tests were repaired and every
+affected cell was replayed before final selection.
 
-See `RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md` and
-`DATA/derived/job45_execution_abstraction_20260929/terminal_manifest.json`.
-Prior paid/custom-source and order-unit blocker evidence is preserved as future
-production-execution risk, but is superseded as a Job4.5 research hard gate by
-the user's explicit abstraction.
+The prior Job4.5 Pareto evidence is retained, but its multi-objective selection
+logic is superseded by the user's explicit single-KPI correction. This package
+remains `PIT_PROXY_RESEARCH_ONLY` and NOT_FROZEN. Exact fills, capacity,
+integer/odd-lot routing and calibrated realized costs remain production
+unknowns.
 
-Freeze/production, exact broker execution, Job5/6 and 2026 outcomes remain
-unauthorized.
+See
+`RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md`
+and `DATA/derived/job45_action10_reopen_20260929/terminal_manifest.json`.
 
 ## Next Gate
 
-JOB45ABS: user decision is required to select among the Job4.5 strict Pareto
-finalists and authorize any formal Freeze/production promotion. A future broker
-implementation, calibrated costs, integer/odd-lot routing or hard capacity
-control is a separate gate. Do not open Job5/6 or access 2026 outcomes without
-new explicit authority.
+`JOB45A10`: user decision is required to Freeze `A10_Q90_D10_ADV25`, retain it
+as research-only, or open another explicitly authorized task. Do not enter
+Freeze/production, Job5/6, or access 2026 outcomes without new authority.

@@ -4,8 +4,16 @@
   "questions": [
     {
       "question_id": "BENCHMARK_GAP_2019_2024_2025",
-      "tested_paths": ["WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS", "FULL_COHORT_LEADER_CAPTURE", "IM_POWER_120"],
-      "path_dispositions": {"WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS":"REJECTED", "FULL_COHORT_LEADER_CAPTURE":"TESTED_SUPPORTED", "IM_POWER_120":"TESTED_SUPPORTED"},
+      "tested_paths": [
+        "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS",
+        "FULL_COHORT_LEADER_CAPTURE",
+        "IM_POWER_120"
+      ],
+      "path_dispositions": {
+        "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS": "REJECTED",
+        "FULL_COHORT_LEADER_CAPTURE": "TESTED_SUPPORTED",
+        "IM_POWER_120": "TESTED_SUPPORTED"
+      },
       "canonical_conclusion": "Within the corrected full-cohort carrier, wholesale leader absence is not the primary unresolved mechanism. Signaled leader funded coverage is substantial (532/532, 486/486, 430/430 codes); capital dilution/routing and lifecycle remain material. This does not prove full rejected-universe coverage.",
       "evidence_pointers": [
         "DATA/derived/job3_general_solution_20260927/current_reference/leader_code_exposure_summary.csv",
@@ -14,7 +22,9 @@
       "rejected_repairs": [
         "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS"
       ],
-      "rejection_taxonomy": {"WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "Best decision-time capital routing and rejected-universe contribution."
       ],
@@ -42,8 +52,16 @@
     },
     {
       "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
-      "tested_paths": ["FMB_ELIMINATES_ALL_BENCHMARK_GAPS", "FMB_IS_PRODUCTION_READY", "MATCHED_FMB_SEVEN_CELL"],
-      "path_dispositions": {"FMB_ELIMINATES_ALL_BENCHMARK_GAPS":"REJECTED", "FMB_IS_PRODUCTION_READY":"REJECTED", "MATCHED_FMB_SEVEN_CELL":"TESTED_SUPPORTED"},
+      "tested_paths": [
+        "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
+        "FMB_IS_PRODUCTION_READY",
+        "MATCHED_FMB_SEVEN_CELL"
+      ],
+      "path_dispositions": {
+        "FMB_ELIMINATES_ALL_BENCHMARK_GAPS": "REJECTED",
+        "FMB_IS_PRODUCTION_READY": "REJECTED",
+        "MATCHED_FMB_SEVEN_CELL": "TESTED_SUPPORTED"
+      },
       "canonical_conclusion": "Matched FMB raises invested-year mean return 21.91% to 25.22%, reduces effective holdings 503 to 331 and diagnostic loser capital-days by 3.79%; effects are mostly additive. Benchmark gaps remain; 2022 worsens and 10/25-bps mean excess is negative.",
       "evidence_pointers": [
         "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
@@ -53,7 +71,10 @@
         "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
         "FMB_IS_PRODUCTION_READY"
       ],
-      "rejection_taxonomy": {"FMB_ELIMINATES_ALL_BENCHMARK_GAPS":"REJECTED_INVALID", "FMB_IS_PRODUCTION_READY":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "FMB_ELIMINATES_ALL_BENCHMARK_GAPS": "REJECTED_INVALID",
+        "FMB_IS_PRODUCTION_READY": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "Additional compatible gains and conditioning premium."
       ],
@@ -81,8 +102,16 @@
     },
     {
       "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
-      "tested_paths": ["ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB", "RET20_X_ALLOCATION034_X_REVENUE", "FIXED_WINNER_EXTENSION_10"],
-      "path_dispositions": {"ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB":"REJECTED", "RET20_X_ALLOCATION034_X_REVENUE":"TESTED_SUPPORTED", "FIXED_WINNER_EXTENSION_10":"TESTED_SUPPORTED"},
+      "tested_paths": [
+        "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB",
+        "RET20_X_ALLOCATION034_X_REVENUE",
+        "FIXED_WINNER_EXTENSION_10"
+      ],
+      "path_dispositions": {
+        "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB": "REJECTED",
+        "RET20_X_ALLOCATION034_X_REVENUE": "TESTED_SUPPORTED",
+        "FIXED_WINNER_EXTENSION_10": "TESTED_SUPPORTED"
+      },
       "canonical_conclusion": "Prior ret20 x Allocation-034 x revenue-strength plus fixed winner extension improves older-engine mean return by 7.8777 pp (7/8 invested years). Corrected carrier already contains ret20/034/revenue and Dynamic Trend20; old gains cannot be added again or transferred without matched reconciliation.",
       "evidence_pointers": [
         "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md",
@@ -92,7 +121,9 @@
       "rejected_repairs": [
         "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB"
       ],
-      "rejection_taxonomy": {"ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "Residual routing beyond the corrected-engine joint ablation now recorded in the corrective task's interaction matrix; old gains still cannot be added twice."
       ],
@@ -121,8 +152,18 @@
     },
     {
       "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
-      "tested_paths": ["GREEN_RET20_POWER2", "YELLOW_SELECT_RET20_075", "GREEN_LIFECYCLE_PLUS5", "YELLOW_ENTRY_DELAY1_ROBUST_WIN"],
-      "path_dispositions": {"GREEN_RET20_POWER2":"REJECTED", "YELLOW_SELECT_RET20_075":"REJECTED", "GREEN_LIFECYCLE_PLUS5":"REJECTED", "YELLOW_ENTRY_DELAY1_ROBUST_WIN":"REJECTED"},
+      "tested_paths": [
+        "GREEN_RET20_POWER2",
+        "YELLOW_SELECT_RET20_075",
+        "GREEN_LIFECYCLE_PLUS5",
+        "YELLOW_ENTRY_DELAY1_ROBUST_WIN"
+      ],
+      "path_dispositions": {
+        "GREEN_RET20_POWER2": "REJECTED",
+        "YELLOW_SELECT_RET20_075": "REJECTED",
+        "GREEN_LIFECYCLE_PLUS5": "REJECTED",
+        "YELLOW_ENTRY_DELAY1_ROBUST_WIN": "REJECTED"
+      },
       "canonical_conclusion": "Prior conditioned Allocation, Select and lifecycle gains are inferior to matched GLOBAL versions; Yellow Entry delay has positive mean premium but fails year and neighboring-state robustness. These are scope-specific tested falsifications. Profit-specific matched study was open in that original experiment, not an assertion about later corrective work.",
       "evidence_pointers": [
         "RESULTS/JOB4_FINAL_DECISION_PACKAGE_20260925.md",
@@ -135,7 +176,12 @@
         "GREEN_LIFECYCLE_PLUS5",
         "YELLOW_ENTRY_DELAY1_ROBUST_WIN"
       ],
-      "rejection_taxonomy": {"GREEN_RET20_POWER2":"REJECTED_INVALID", "YELLOW_SELECT_RET20_075":"REJECTED_INVALID", "GREEN_LIFECYCLE_PLUS5":"REJECTED_INVALID", "YELLOW_ENTRY_DELAY1_ROBUST_WIN":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "GREEN_RET20_POWER2": "REJECTED_INVALID",
+        "YELLOW_SELECT_RET20_075": "REJECTED_INVALID",
+        "GREEN_LIFECYCLE_PLUS5": "REJECTED_INVALID",
+        "YELLOW_ENTRY_DELAY1_ROBUST_WIN": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "Generalization beyond the explicitly measured corrected-carrier module and interaction controls; prior rejected paths remain rejected in their original scope."
       ],
@@ -164,8 +210,16 @@
     },
     {
       "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
-      "tested_paths": ["NO_G_AS_ROBUST_SAFE_WINNER", "RELAX_005", "RELAX_010"],
-      "path_dispositions": {"NO_G_AS_ROBUST_SAFE_WINNER":"REJECTED", "RELAX_005":"TESTED_MIXED", "RELAX_010":"TESTED_MIXED"},
+      "tested_paths": [
+        "NO_G_AS_ROBUST_SAFE_WINNER",
+        "RELAX_005",
+        "RELAX_010"
+      ],
+      "path_dispositions": {
+        "NO_G_AS_ROBUST_SAFE_WINNER": "REJECTED",
+        "RELAX_005": "TESTED_MIXED",
+        "RELAX_010": "TESTED_MIXED"
+      },
       "canonical_conclusion": "Relaxation/no-G diagnostic transforms improve mean return but worsen downside. Matched FMB no-G has about -12.83% in 2022 and -32.50% worst annual MDD. Transforms are not source-rescued G challengers; Current G is not presumed final or complete.",
       "evidence_pointers": [
         "DATA/derived/job4_preexecution_integration_20260927/g_challenger_comparison.csv",
@@ -174,7 +228,9 @@
       "rejected_repairs": [
         "NO_G_AS_ROBUST_SAFE_WINNER"
       ],
-      "rejection_taxonomy": {"NO_G_AS_ROBUST_SAFE_WINNER":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "NO_G_AS_ROBUST_SAFE_WINNER": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "New source/PIT-admissible evidence beyond the completed corrective CURRENT/early-risk/false-brake closure; locked research baseline is not production Freeze."
       ],
@@ -202,8 +258,16 @@
     },
     {
       "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
-      "tested_paths": ["SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED", "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION"],
-      "path_dispositions": {"SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE":"REJECTED", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED":"REJECTED", "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION":"TESTED_SUPPORTED"},
+      "tested_paths": [
+        "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
+        "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED",
+        "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION"
+      ],
+      "path_dispositions": {
+        "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE": "REJECTED",
+        "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED": "REJECTED",
+        "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION": "TESTED_SUPPORTED"
+      },
       "canonical_conclusion": "Official source presence differs from valid risk coverage. Incumbent SLOOS already uses the initial-release archives; 36 raw releases yield 21 valid risks after warmup from 2020-11-10. Later same-or-later panel is not an earlier-coverage rescue and cannot replace strictly-next-session timing. Breadth, older HY, CAPE/AAII vintages and FINRA timing remain gaps.",
       "evidence_pointers": [
         "CODE/tw_g/sources.py",
@@ -215,7 +279,10 @@
         "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
         "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED"
       ],
-      "rejection_taxonomy": {"SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE":"REJECTED_INVALID", "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE": "REJECTED_INVALID",
+        "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "Earlier first-release history and missing source chains."
       ],
@@ -244,8 +311,14 @@
     },
     {
       "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
-      "tested_paths": ["FORMAL_0050_REFERENCE_UNAVAILABLE", "FORMAL_0050_YEARLY_RESET_REFERENCE"],
-      "path_dispositions": {"FORMAL_0050_REFERENCE_UNAVAILABLE":"REJECTED", "FORMAL_0050_YEARLY_RESET_REFERENCE":"TESTED_SUPPORTED"},
+      "tested_paths": [
+        "FORMAL_0050_REFERENCE_UNAVAILABLE",
+        "FORMAL_0050_YEARLY_RESET_REFERENCE"
+      ],
+      "path_dispositions": {
+        "FORMAL_0050_REFERENCE_UNAVAILABLE": "REJECTED",
+        "FORMAL_0050_YEARLY_RESET_REFERENCE": "TESTED_SUPPORTED"
+      },
       "canonical_conclusion": "A reproducible 2017-2025 yearly-reset 0050 total-return research comparison exists; the blanket unavailable claim was superseded. Source/proxy limitations remain; availability is not PIT certification.",
       "evidence_pointers": [
         "RESULTS/JOB3_CORRECTIVE_FINAL_DECISION_PACKAGE_20260923.md",
@@ -254,7 +327,9 @@
       "rejected_repairs": [
         "FORMAL_0050_REFERENCE_UNAVAILABLE"
       ],
-      "rejection_taxonomy": {"FORMAL_0050_REFERENCE_UNAVAILABLE":"REJECTED_INVALID"},
+      "rejection_taxonomy": {
+        "FORMAL_0050_REFERENCE_UNAVAILABLE": "REJECTED_INVALID"
+      },
       "still_unknown": [
         "Formal source certification."
       ],
@@ -282,7 +357,10 @@
     },
     {
       "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
-      "scope": ["JOB4", "JOB4_5"],
+      "scope": [
+        "JOB4",
+        "JOB4_5"
+      ],
       "status": "SUPPORTED",
       "canonical_conclusion": "The user adopted corrected-carrier ROBUST_SELECT110_SEL070 with Current G as research Baseline V2; FMB remains prior incumbent evidence. Matched 2018-2025 YEARLY_RESET 2x2 gives Baseline V2 plus Yellow75 +0.9185 pp geometric annual equivalent versus Current G, with a 2022 return/MDD tradeoff and no material worst-annual-MDD shift. Yellow75 is the preferred G research variant, not silently merged into the canonical baseline. Reuse-first salvage found a bounded GREEN Ret20 tilt plus Middle1.3 plus Yellow75 composite at 27.8795% geometric versus 26.2829% for Baseline V2, with positive strongest-gain-year exclusion, but it remains a research alternative awaiting user decision. Broad G-conditioned full-strategy specialization remains unsupported; localized G-conditioned sizing/risk effects can add value. No production, Freeze or Job4.5 authority follows.",
       "evidence_pointers": [
@@ -298,10 +376,18 @@
         "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/objective_function_reclassification_summary.json": "a6d6b0f26615127db261275ac2977a3fcc2ded1b196abe7065dc0b229305944e"
       },
       "hash_mode": "UTF8_LF",
-      "established_by_tasks": ["JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928"],
+      "established_by_tasks": [
+        "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928"
+      ],
       "supersedes": [],
-      "still_unknown": ["Formal PIT/source certification, realistic execution friction, independent out-of-sample durability, and separately authorized Job4.5 decision."],
-      "tested_paths": ["BASELINE_V2_CURRENT_G_USER_ADOPTION", "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT", "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE"],
+      "still_unknown": [
+        "Formal PIT/source certification, realistic execution friction, independent out-of-sample durability, and separately authorized Job4.5 decision."
+      ],
+      "tested_paths": [
+        "BASELINE_V2_CURRENT_G_USER_ADOPTION",
+        "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT",
+        "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE"
+      ],
       "path_dispositions": {
         "BASELINE_V2_CURRENT_G_USER_ADOPTION": "TESTED_SUPPORTED",
         "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT": "TESTED_SUPPORTED",
@@ -309,12 +395,18 @@
       },
       "rejected_repairs": [],
       "rejection_taxonomy": {},
-      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
       "last_verified_main_sha": "0ede9441e987addb12772b32cff188a01ba7f1b6"
     },
     {
       "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
-      "scope": ["JOB4", "JOB4_5"],
+      "scope": [
+        "JOB4",
+        "JOB4_5"
+      ],
       "status": "SUPPORTED",
       "canonical_conclusion": "The user adopted SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G as canonical Job4 research Baseline V3 (27.8795% geometric annual equivalent, 2018-2025 YEARLY_RESET), not production Freeze. Baseline V2 and FMB remain prior evidence. A single signal-date revenue-quality state resolver replayed in the corrected shared-cash engine reaches 27.9223% (+0.0428 pp) and modestly improves 2019/2024, but loses slightly in 2025 and leaves large 0050 gaps; this is not a material replacement for V3. Official 0050 open/close and source hashes reconcile, but five split-halt sessions and unresolved distribution payment-date cash/tradability accounting prevent executable same-wallet sleeve certification. GREEN, GREEN+YELLOW and NON_RED residual beta scopes are DIAGNOSTIC_UPPER_BOUND_ONLY, not promotable candidates. Live Jev advised state and candidate priority, without override authority. 2026 remains sealed; Job4.5, Freeze and production are not authorized.",
       "evidence_pointers": [
@@ -332,19 +424,45 @@
         "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/jev_resolver_ranking.json": "dc0f7e62f30168f43fa1f4ed515bc0bd3f5ebb13d558f75c0ebf15a0fa1c46a2"
       },
       "hash_mode": "UTF8_LF",
-      "established_by_tasks": ["JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928"],
+      "established_by_tasks": [
+        "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928"
+      ],
       "supersedes": [],
-      "still_unknown": ["Payment-date and lot/corporate-action accounting for a tradable same-wallet 0050 sleeve", "Independent out-of-sample durability and realistic execution costs", "Separate user decision on Job4.5"],
-      "tested_paths": ["V3_USER_RESEARCH_BASELINE_ADOPTION", "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT", "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION", "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC"],
-      "path_dispositions": {"V3_USER_RESEARCH_BASELINE_ADOPTION": "TESTED_SUPPORTED", "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT": "TESTED_MIXED", "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED", "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC": "TESTED_MIXED"},
-      "rejected_repairs": ["RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION"],
-      "rejection_taxonomy": {"RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED_INVALID"},
-      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "still_unknown": [
+        "Payment-date and lot/corporate-action accounting for a tradable same-wallet 0050 sleeve",
+        "Independent out-of-sample durability and realistic execution costs",
+        "Separate user decision on Job4.5"
+      ],
+      "tested_paths": [
+        "V3_USER_RESEARCH_BASELINE_ADOPTION",
+        "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT",
+        "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION",
+        "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC"
+      ],
+      "path_dispositions": {
+        "V3_USER_RESEARCH_BASELINE_ADOPTION": "TESTED_SUPPORTED",
+        "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT": "TESTED_MIXED",
+        "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED",
+        "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC": "TESTED_MIXED"
+      },
+      "rejected_repairs": [
+        "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION"
+      ],
+      "rejection_taxonomy": {
+        "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION": "REJECTED_INVALID"
+      },
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
       "last_verified_main_sha": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558"
     },
     {
       "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
-      "scope": ["JOB4", "JOB4_5"],
+      "scope": [
+        "JOB4",
+        "JOB4_5"
+      ],
       "status": "SUPPORTED",
       "canonical_conclusion": "On exact V3 and the corrected 2018-2025 YEARLY_RESET shared-cash carrier, the nonduplicative global Select .75 replacement improves 2024 by 1.4198 pp and 2025 by 1.1186 pp versus V3 and increases geometric annual equivalent from 27.8795% to 28.3304%. Its matched leave-one-year-out geometric delta stays positive (minimum +0.2390 pp), but 2019 holdout falls 0.5043 pp, 2022 and worst annual MDD worsen modestly, and large 0050 gaps remain. Close-to-close attribution places most 2024 gain in the fixed strong state but most 2025 gain outside it; this global selector is a provisional research variant, not an adopted replacement of canonical V3 or a production/Freeze decision. CAP0125 global/strong-state, SIZING001 strong-state and non-GREEN Ret20 quality extension fail the common-direction or long-horizon tests. Jev ranked the selector advisory-only after deterministic guards. 2019-specific repair is deferred and unresolved; Job4.5, Freeze, production and 2026 remain unauthorized.",
       "evidence_pointers": [
@@ -366,19 +484,44 @@
         "DATA/derived/job4_v3_strong_market_capture_20260928/jev_strong_market_final_ranking.json": "ebc88c88dbb42c4e18cc69ee9d7a4959b0a3cc01bfacb4a7df1f9dea9725d2d5"
       },
       "hash_mode": "UTF8_LF",
-      "established_by_tasks": ["JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928"],
+      "established_by_tasks": [
+        "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928"
+      ],
       "supersedes": [],
-      "still_unknown": ["2019-specific benchmark-gap mechanism, explicitly deferred", "Independent out-of-sample durability", "Formal source/PIT and friction-certified production readiness", "Separate user decision on Job4.5"],
-      "tested_paths": ["V3_CAP0125_GLOBAL", "V3_CAP0125_STRONG_STATE", "V3_SIZING001_STRONG_STATE", "V3_QUALITY_RET20_NON_GREEN", "V3_SELECT075_REPLACEMENT"],
-      "path_dispositions": {"V3_CAP0125_GLOBAL": "TESTED_MIXED", "V3_CAP0125_STRONG_STATE": "TESTED_MIXED", "V3_SIZING001_STRONG_STATE": "TESTED_MIXED", "V3_QUALITY_RET20_NON_GREEN": "TESTED_MIXED", "V3_SELECT075_REPLACEMENT": "TESTED_SUPPORTED"},
+      "still_unknown": [
+        "2019-specific benchmark-gap mechanism, explicitly deferred",
+        "Independent out-of-sample durability",
+        "Formal source/PIT and friction-certified production readiness",
+        "Separate user decision on Job4.5"
+      ],
+      "tested_paths": [
+        "V3_CAP0125_GLOBAL",
+        "V3_CAP0125_STRONG_STATE",
+        "V3_SIZING001_STRONG_STATE",
+        "V3_QUALITY_RET20_NON_GREEN",
+        "V3_SELECT075_REPLACEMENT"
+      ],
+      "path_dispositions": {
+        "V3_CAP0125_GLOBAL": "TESTED_MIXED",
+        "V3_CAP0125_STRONG_STATE": "TESTED_MIXED",
+        "V3_SIZING001_STRONG_STATE": "TESTED_MIXED",
+        "V3_QUALITY_RET20_NON_GREEN": "TESTED_MIXED",
+        "V3_SELECT075_REPLACEMENT": "TESTED_SUPPORTED"
+      },
       "rejected_repairs": [],
       "rejection_taxonomy": {},
-      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
       "last_verified_main_sha": "88bcfc5ea740a47278e085af72e1b00a29ea1397"
-    }
-    ,{
+    },
+    {
       "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
-      "scope": ["JOB4", "JOB4_5"],
+      "scope": [
+        "JOB4",
+        "JOB4_5"
+      ],
       "status": "SUPPORTED",
       "canonical_conclusion": "On the corrected carrier with fixed Current G and FMB, GLOBAL ret20 Select .70 plus a 1% tradable-target ceiling only in YELLOW/ORANGE raises 2018-2025 mean return by 2.4468 pp. The .65/.70/.75 neighborhood is positive, but .80 reverses negative. 2022 return improves while MDD worsens; large 2019/2024/2025 benchmark deficits remain. This is a bounded historical research tradeoff, not CLEAR_ROBUST_WIN or production readiness.",
       "evidence_pointers": [
@@ -394,19 +537,43 @@
         "DATA/derived/job4_corrective_gcond_jev_20260927/replays/ROBUST_SELECT110_SEL080/yearly_metrics.csv": "0ea35399ab4d740be6bc6b153bcc4c7469bc525e8ee3ba2d0fd484a06ee35812"
       },
       "hash_mode": "UTF8_LF",
-      "established_by_tasks": ["JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"],
+      "established_by_tasks": [
+        "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927"
+      ],
       "supersedes": [],
-      "still_unknown": ["Out-of-sample durability, actual deployable friction, and remaining benchmark gap; 2026 stays sealed."],
-      "tested_paths": ["SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU", "SELECT080_AS_ROBUST_NEIGHBOR", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"],
-      "path_dispositions": {"SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU":"TESTED_MIXED", "SELECT080_AS_ROBUST_NEIGHBOR":"REJECTED", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS":"REJECTED"},
-      "rejected_repairs": ["SELECT080_AS_ROBUST_NEIGHBOR", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"],
-      "rejection_taxonomy": {"SELECT080_AS_ROBUST_NEIGHBOR":"REJECTED_DOMINATED", "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS":"REJECTED_INVALID"},
-      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "still_unknown": [
+        "Out-of-sample durability, actual deployable friction, and remaining benchmark gap; 2026 stays sealed."
+      ],
+      "tested_paths": [
+        "SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU",
+        "SELECT080_AS_ROBUST_NEIGHBOR",
+        "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"
+      ],
+      "path_dispositions": {
+        "SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU": "TESTED_MIXED",
+        "SELECT080_AS_ROBUST_NEIGHBOR": "REJECTED",
+        "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS": "REJECTED"
+      },
+      "rejected_repairs": [
+        "SELECT080_AS_ROBUST_NEIGHBOR",
+        "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS"
+      ],
+      "rejection_taxonomy": {
+        "SELECT080_AS_ROBUST_NEIGHBOR": "REJECTED_DOMINATED",
+        "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS": "REJECTED_INVALID"
+      },
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
       "last_verified_main_sha": "c1a258205ba3d2cdf2f68422992fb98a59ccbd72"
     },
     {
       "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
-      "scope": ["JOB4", "JOB4_5"],
+      "scope": [
+        "JOB4",
+        "JOB4_5"
+      ],
       "status": "SUPPORTED",
       "canonical_conclusion": "FRONT, MIDDLE, BACK, their matched seven-cell combination, generic Select/Allocation/Sizing/CAP/lifecycle/Add-Reduce/G conditioning and V3 strong-market CAP/Sizing remain closed research knowledge. Exact coverage found native tier/I capital priority and I-confirmed same-lane repeat target promotion had only cheap screens or order code, not corrected-carrier V3 full NAV. Signal-close batch-safe repeat classification corrects 1,150 inherited false repeat rows, including 242 selected rows; old entry-ordered candidate outputs are superseded exploratory evidence. On the same Select075 reference, corrected inherited I_ONLY and I_X_TIER priority, DIMINISHING_050_025 repeat priority, and their bounded I_X_TIER plus repeat interaction improve both 2024 and 2025, 2018-2025 geometry and every matched leave-one-year-out comparison. The combined challenger reaches 29.4872% geometric versus Select075 28.3304% and canonical V3 27.8795%, with +2.1991/+1.4900 pp in 2024/2025 versus Select075, +0.2149 pp on non-target 2019 holdout, improved 2022 return/MDD and unchanged worst-drawdown year/negative-year regime. Worst annual MDD nevertheless worsens 0.2314 pp versus Select075; 2024/2025 interaction terms are negative, so component gains are not additive. Pre-order target-weight quantiles are separately reconstructed and daily capital reconciled; they are not close-marked executed weights. Pure tier priority and second-only repeat promotion do not improve both target years. Combined and surviving standalone mechanisms are research-only challengers, not canonical adoption, production, Freeze or Job4.5 authorization. No 1% single-stock hard rule was imposed by the user; inherited conditional YELLOW/ORANGE 1% replay ceiling is an existing candidate execution setting, not a global policy.",
       "evidence_pointers": [
@@ -426,40 +593,75 @@
         "DATA/derived/job4_v3_capital_priority_coverage_20260928/preorder_target_weight_comparison.csv": "69677daf0b5a3ab6a60bb96d1b517a635e226fae35d6bca1d2f6db4843bb4277"
       },
       "hash_mode": "UTF8_LF",
-      "established_by_tasks": ["JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928"],
+      "established_by_tasks": [
+        "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928"
+      ],
       "supersedes": [],
-      "still_unknown": ["Formal source/PIT certification and realistic execution friction", "Independent out-of-sample durability", "2019-specific benchmark gap remains deferred", "Separate user decision on Job4.5 and any research-baseline adoption"],
-      "tested_paths": ["TIER_I_ONLY_SIGNAL_PIT", "TIER_TIER_ONLY_SIGNAL_PIT", "TIER_I_X_TIER_SIGNAL_PIT", "REPEAT_SECOND_ONLY_025_SIGNAL_PIT", "REPEAT_DIMINISHING_050_025_SIGNAL_PIT", "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"],
-      "path_dispositions": {"TIER_I_ONLY_SIGNAL_PIT": "TESTED_SUPPORTED", "TIER_TIER_ONLY_SIGNAL_PIT": "TESTED_MIXED", "TIER_I_X_TIER_SIGNAL_PIT": "TESTED_SUPPORTED", "REPEAT_SECOND_ONLY_025_SIGNAL_PIT": "TESTED_MIXED", "REPEAT_DIMINISHING_050_025_SIGNAL_PIT": "TESTED_SUPPORTED", "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT": "TESTED_SUPPORTED"},
+      "still_unknown": [
+        "Formal source/PIT certification and realistic execution friction",
+        "Independent out-of-sample durability",
+        "2019-specific benchmark gap remains deferred",
+        "Separate user decision on Job4.5 and any research-baseline adoption"
+      ],
+      "tested_paths": [
+        "TIER_I_ONLY_SIGNAL_PIT",
+        "TIER_TIER_ONLY_SIGNAL_PIT",
+        "TIER_I_X_TIER_SIGNAL_PIT",
+        "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+        "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+        "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT"
+      ],
+      "path_dispositions": {
+        "TIER_I_ONLY_SIGNAL_PIT": "TESTED_SUPPORTED",
+        "TIER_TIER_ONLY_SIGNAL_PIT": "TESTED_MIXED",
+        "TIER_I_X_TIER_SIGNAL_PIT": "TESTED_SUPPORTED",
+        "REPEAT_SECOND_ONLY_025_SIGNAL_PIT": "TESTED_MIXED",
+        "REPEAT_DIMINISHING_050_025_SIGNAL_PIT": "TESTED_SUPPORTED",
+        "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT": "TESTED_SUPPORTED"
+      },
       "rejected_repairs": [],
       "rejection_taxonomy": {},
-      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
       "last_verified_main_sha": "9c56ab037d95765d99897c74b69ef6f5d0f99555"
     },
     {
       "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
-      "scope": ["JOB4_5"],
+      "scope": [
+        "JOB4_5"
+      ],
       "status": "SUPPORTED",
-      "canonical_conclusion": "Under the user's explicit continuous fractional-equivalent research abstraction, exact shares, queue/fill, order-book capacity and integer/board-lot rounding are not Job4.5 research survival gates. Fixed JOB4_RESEARCH_BASELINE_V4 was replayed in 33 matched shared-cash cells: 11 Track A/B families by assumed 5/10/25-bps costs, with G open/tradable cap, only unavoidable locked excess excluded from executable-shortfall, RED zero-new-deployment, no leverage and 2017-2025 YEARLY_RESET. All research G/accounting guards pass; liquidity was not reevaluated and remains diagnostic, and costs are uncalibrated sensitivities. BAND05 is strictly dominated by BUDGET200_ERROR. BAND10, BUDGET050_ERROR, BUDGET100_CONVICTION, BUDGET100_DETERIORATION, BUDGET100_ERROR, BUDGET100_EVENT, BUDGET100_OPPORTUNISTIC, BUDGET100_PROFIT_HARVEST, BUDGET200_ERROR and EXACT form the genuine strict Pareto frontier across cost-robust return, actions, turnover, downside and tracking. No unique winner or Freeze/production decision is established; Job5/6 and 2026 remain closed.",
+      "canonical_conclusion": "Under the user's explicit single-KPI correction, Job4.5 terminal selection is determined only after deterministic Action10 filtering, then by maximum full 2017-2025 same-chain compounded terminal wealth at the central 10-bps research convention. Fixed JOB4_RESEARCH_BASELINE_V4 and continuous fractional-equivalent shared-cash/G/RED/no-leverage accounting were preserved. A complete 16-cell pool/routing/early-exit/replacement interaction matrix plus 15 integrated variants produced 31 lawful primary candidates. A10_Q90_D10_ADV25 is the unique winner within 1e-12 at 5.37205626623512x terminal wealth and 20.538762381827302% geometric return, with maximum 10 routine actions per day and zero days above ten; separately labeled mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions. It remains first among six serious survivors at 5/10/25 bps. Earlier multi-objective Pareto evidence and execution-risk cautions remain retained, but that Pareto set no longer owns terminal selection. The result is PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN; production fills/capacity/calibrated costs, Job5/6 and 2026 remain outside authority.",
       "evidence_pointers": [
-        "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
-        "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv",
-        "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv",
-        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv",
-        "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md"
+        "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+        "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+        "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv",
+        "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+        "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+        "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv",
+        "DATA/derived/job45_action10_reopen_20260929/winner_selection.json",
+        "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json"
       ],
       "evidence_hashes": {
-        "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md": "3cd427daab20287d842328d34e92a1104601cc485ea7dcd576e429969bd9de00",
-        "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv": "9cb0224d61980de8ca1078e64c731e9011de6f148dec7b01f7f4ffe895890703",
-        "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv": "84f92de4962724c22ad8a20b0bcccdc4e9d74de75c8bf7959dd361c4f269a709",
-        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv": "e77ede4f5d8daaba6e0444a545c9fb7338eb4433c1bb3bcc4de4f356faa56090",
-        "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md": "6eb513ae06f2191b4f9be6c6738f836af4dedd8118951e8ed038d18630924817"
+        "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md": "2294432dc77f7fb83fb962f796fce5b9ca9789bb56ba0584e5c4c781a0c59387",
+        "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv": "07fc7eec5f3e91239c4f88279380e690ff57f394ff7f0dd0bddedabbf947848d",
+        "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv": "a95729190acde1aa0aef7b8ea3abb507829e0aa125e9a3d24cf0b96ec624825c",
+        "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv": "6007d69f5763275a061c1f820a54c28db978fd2d42b95b6051f05dcda2f15143",
+        "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv": "247d1217fb0519da47705cdfeecc120d84bca755ae9eebbd016c21e1f469b15c",
+        "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv": "dd0b39151ea085c5a70cc08b722a0dd4f793d0380537d0274b1e85189c0e1ab4",
+        "DATA/derived/job45_action10_reopen_20260929/winner_selection.json": "d733a865ebf5b9a1efac5403d70aebc25c17e7f385954b005d881c0ad4d451ab",
+        "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json": "678be1f7a5b40df9124ee1c6d571231427054db753e73ce315ebc6d39614f413"
       },
       "hash_mode": "UTF8_LF",
-      "established_by_tasks": ["JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929"],
+      "established_by_tasks": [
+        "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929"
+      ],
       "supersedes": [],
       "still_unknown": [
-        "User preference among the ten strict research Pareto finalists and any separately authorized Freeze decision.",
+        "Separate user Freeze/production decision for A10_Q90_D10_ADV25.",
         "Production broker routing, exact capacity, queue/fill, integer or odd-lot handling and calibrated realized costs.",
         "Independent future out-of-sample durability; 2026 outcomes remain sealed."
       ],
@@ -474,7 +676,38 @@
         "BUDGET100_CONVICTION",
         "BUDGET100_DETERIORATION",
         "BUDGET100_PROFIT_HARVEST",
-        "BUDGET100_OPPORTUNISTIC"
+        "BUDGET100_OPPORTUNISTIC",
+        "A10_ADV05",
+        "A10_ADV25",
+        "A10_B10",
+        "A10_B50",
+        "A10_D10",
+        "A10_D50",
+        "A10_P0R0E0N0",
+        "A10_P0R0E0N1",
+        "A10_P0R0E1N0",
+        "A10_P0R0E1N1",
+        "A10_P0R1E0N0",
+        "A10_P0R1E0N1",
+        "A10_P0R1E1N0",
+        "A10_P0R1E1N1",
+        "A10_P1R0E0N0",
+        "A10_P1R0E0N1",
+        "A10_P1R0E1N0",
+        "A10_P1R0E1N1",
+        "A10_P1R1E0N0",
+        "A10_P1R1E0N1",
+        "A10_P1R1E1N0",
+        "A10_P1R1E1N1",
+        "A10_Q50",
+        "A10_Q90",
+        "A10_Q90_D10",
+        "A10_Q90_D10_ADV25",
+        "A10_Q90_D10_ROUTE_CONVICTION",
+        "A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+        "A10_ROUTE_CONVICTION",
+        "A10_ROUTE_DETERIORATION",
+        "A10_ROUTE_EVENT"
       ],
       "path_dispositions": {
         "EXACT": "TESTED_SUPPORTED",
@@ -487,27 +720,75 @@
         "BUDGET100_CONVICTION": "TESTED_SUPPORTED",
         "BUDGET100_DETERIORATION": "TESTED_SUPPORTED",
         "BUDGET100_PROFIT_HARVEST": "TESTED_SUPPORTED",
-        "BUDGET100_OPPORTUNISTIC": "TESTED_SUPPORTED"
+        "BUDGET100_OPPORTUNISTIC": "TESTED_SUPPORTED",
+        "A10_ADV05": "TESTED_SUPPORTED",
+        "A10_ADV25": "TESTED_SUPPORTED",
+        "A10_B10": "TESTED_SUPPORTED",
+        "A10_B50": "TESTED_SUPPORTED",
+        "A10_D10": "TESTED_SUPPORTED",
+        "A10_D50": "TESTED_SUPPORTED",
+        "A10_P0R0E0N0": "TESTED_SUPPORTED",
+        "A10_P0R0E0N1": "TESTED_SUPPORTED",
+        "A10_P0R0E1N0": "TESTED_SUPPORTED",
+        "A10_P0R0E1N1": "TESTED_SUPPORTED",
+        "A10_P0R1E0N0": "TESTED_SUPPORTED",
+        "A10_P0R1E0N1": "TESTED_SUPPORTED",
+        "A10_P0R1E1N0": "TESTED_SUPPORTED",
+        "A10_P0R1E1N1": "TESTED_SUPPORTED",
+        "A10_P1R0E0N0": "TESTED_SUPPORTED",
+        "A10_P1R0E0N1": "TESTED_SUPPORTED",
+        "A10_P1R0E1N0": "TESTED_SUPPORTED",
+        "A10_P1R0E1N1": "TESTED_SUPPORTED",
+        "A10_P1R1E0N0": "TESTED_SUPPORTED",
+        "A10_P1R1E0N1": "TESTED_SUPPORTED",
+        "A10_P1R1E1N0": "TESTED_SUPPORTED",
+        "A10_P1R1E1N1": "TESTED_SUPPORTED",
+        "A10_Q50": "TESTED_SUPPORTED",
+        "A10_Q90": "TESTED_SUPPORTED",
+        "A10_Q90_D10": "TESTED_SUPPORTED",
+        "A10_Q90_D10_ADV25": "TESTED_SUPPORTED",
+        "A10_Q90_D10_ROUTE_CONVICTION": "TESTED_SUPPORTED",
+        "A10_Q90_D10_ROUTE_CONVICTION_ADV25": "TESTED_SUPPORTED",
+        "A10_ROUTE_CONVICTION": "TESTED_SUPPORTED",
+        "A10_ROUTE_DETERIORATION": "TESTED_SUPPORTED",
+        "A10_ROUTE_EVENT": "TESTED_SUPPORTED"
       },
       "rejected_repairs": [],
       "rejection_taxonomy": {},
-      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
-      "last_verified_main_sha": "2f2bc41186072a9a511853d7befada08898dcbbb",
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "5cfd25031cdf7ada633c19a46c0944a806899af8",
       "reopen_record": {
-        "condition": "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION",
-        "previous_claim_sha256": "90de8fafabd87f26345c1c78f043d9670d9dbac120893deabdde516ea575d1b3",
-        "replacement_claim_sha256": "ac24f3cf2ba308ad01fca8e27f51aa1b0adf3d6c7f7ed8f862a4aa312b69fc98",
-        "contrary_observation": "The terminal validator requires one unique top-level Jev checkpoint-manifest pointer, but the evidence commit report omitted that metadata even though the lifecycle artifact already existed.",
-        "reason": "Rebind terminal report evidence after a metadata-only validation repair; the Job4.5 research conclusion and strict Pareto set are unchanged.",
+        "condition": "NEW_CONTRARY_EVIDENCE",
+        "previous_claim_sha256": "ac24f3cf2ba308ad01fca8e27f51aa1b0adf3d6c7f7ed8f862a4aa312b69fc98",
+        "replacement_claim_sha256": "95d3ae211f93f5c920857ef478fe793dd8ed05c19cc6f6b6981a513fd6d6ab55",
+        "contrary_observation": "The user explicitly corrected the terminal objective from multi-objective Pareto choice to one full-horizon compound-return KPI under a hard maximum of ten routine actions per trading day; the corrected Action10 replay establishes one unique lawful winner.",
+        "reason": "Supersede only the prior Pareto terminal selection logic while retaining its measured evidence and production-execution cautions.",
         "evidence_pointers": [
-          "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md"
+          "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+          "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+          "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv",
+          "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+          "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+          "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv",
+          "DATA/derived/job45_action10_reopen_20260929/winner_selection.json",
+          "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json"
         ],
         "evidence_hashes": {
-          "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md": "6eb513ae06f2191b4f9be6c6738f836af4dedd8118951e8ed038d18630924817"
+          "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md": "2294432dc77f7fb83fb962f796fce5b9ca9789bb56ba0584e5c4c781a0c59387",
+          "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv": "07fc7eec5f3e91239c4f88279380e690ff57f394ff7f0dd0bddedabbf947848d",
+          "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv": "a95729190acde1aa0aef7b8ea3abb507829e0aa125e9a3d24cf0b96ec624825c",
+          "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv": "6007d69f5763275a061c1f820a54c28db978fd2d42b95b6051f05dcda2f15143",
+          "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv": "247d1217fb0519da47705cdfeecc120d84bca755ae9eebbd016c21e1f469b15c",
+          "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv": "dd0b39151ea085c5a70cc08b722a0dd4f793d0380537d0274b1e85189c0e1ab4",
+          "DATA/derived/job45_action10_reopen_20260929/winner_selection.json": "d733a865ebf5b9a1efac5403d70aebc25c17e7f385954b005d881c0ad4d451ab",
+          "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json": "678be1f7a5b40df9124ee1c6d571231427054db753e73ce315ebc6d39614f413"
         },
         "hash_mode": "UTF8_LF",
-        "review_artifact": "DATA/derived/job45_execution_abstraction_20260929/registry_reopen_review.json",
-        "review_sha256": "8fd0b14361dded15192063916e99db54ab3750da923cf4af05f5efa1413b9957"
+        "review_artifact": "DATA/derived/job45_action10_reopen_20260929/registry_reopen_review.json",
+        "review_sha256": "cfc5cfa7e7e195eef1200e91fa153e2119aa03ac22c3f98f007328ffe1f0d95e"
       }
     }
   ]

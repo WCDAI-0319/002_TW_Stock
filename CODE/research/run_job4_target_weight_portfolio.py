@@ -44,6 +44,93 @@ def residual_capacity_funding(*, current_gross: float, nav: float, g_cap: float)
     return max(0.0, g_cap * nav - current_gross)
 
 
+def compress_daily_admissions(
+    entries: pd.DataFrame,
+    *,
+    existing_active_codes: set[str],
+    new_code_quantile: float,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return accepted and rejected decision-time entries for one session."""
+    if not 0 <= new_code_quantile <= 1:
+        raise ValueError("new-code admission quantile must be in [0, 1]")
+    if entries.empty or new_code_quantile <= 0:
+        return entries.copy(), entries.iloc[0:0].copy()
+    required = {"code", "score"}
+    if missing := required.difference(entries.columns):
+        raise ValueError(f"entries missing {sorted(missing)}")
+    rows = entries.copy()
+    rows["code"] = rows.code.astype(str)
+    rows["score"] = pd.to_numeric(rows.score, errors="raise")
+    new_codes = rows.loc[~rows.code.isin(existing_active_codes)].groupby("code").score.max()
+    if new_codes.empty:
+        return rows, rows.iloc[0:0].copy()
+    threshold = float(new_codes.quantile(new_code_quantile))
+    accepted_codes = set(new_codes.loc[new_codes.ge(threshold)].index) | set(existing_active_codes)
+    accepted = rows.loc[rows.code.isin(accepted_codes)].copy()
+    rejected = rows.loc[~rows.code.isin(accepted_codes)].copy()
+    return accepted, rejected
+
+
+def apply_residual_deterioration_exit(
+    targets: pd.DataFrame,
+    *,
+    previous_scores: dict[str, float],
+    score_drop_ratio: float,
+) -> pd.DataFrame:
+    """Mark held losing codes whose decision-time score has deteriorated."""
+    if not 0 < score_drop_ratio <= 1:
+        raise ValueError("score-drop ratio must be in (0, 1]")
+    output = targets.copy()
+    prior = output.code.map(previous_scores)
+    score = pd.to_numeric(output.score, errors="coerce")
+    held = pd.to_numeric(output.current_notional, errors="raise").gt(TOLERANCE)
+    losing = pd.to_numeric(output.unrealized_return, errors="raise").lt(0)
+    valid = output.valid.fillna(False).astype(bool)
+    output["early_exit"] = (
+        held & losing & valid & prior.notna() & score.le(prior * (1.0 - score_drop_ratio))
+    )
+    output.loc[output.early_exit, "target_notional"] = 0.0
+    output["delta_notional"] = output.target_notional - output.current_notional
+    return output
+
+
+def suppress_weak_replacement_candidates(
+    valid_scores: pd.DataFrame,
+    current: pd.DataFrame,
+    *,
+    prior_at_cap: bool,
+    replacement_advantage_ratio: float,
+) -> tuple[pd.DataFrame, set[str]]:
+    """Exclude unheld challengers that cannot justify replacing a held valid code.
+
+    This filter is evaluated from current holdings on every session, so a weak
+    challenger cannot evade the replacement threshold merely by remaining in
+    the active signal set after its entry date.
+    """
+    if not np.isfinite(replacement_advantage_ratio) or replacement_advantage_ratio < 0:
+        raise ValueError("replacement advantage ratio must be finite and non-negative")
+    output = valid_scores.copy()
+    if output.empty or not prior_at_cap or replacement_advantage_ratio <= 0:
+        return output, set()
+    holdings = current[["code", "current_notional"]].copy()
+    holdings["code"] = holdings.code.astype(str)
+    holdings["current_notional"] = pd.to_numeric(holdings.current_notional, errors="raise")
+    output["code"] = output.code.astype(str)
+    output["score"] = pd.to_numeric(output.score, errors="raise")
+    joined = output.merge(holdings, on="code", how="left")
+    joined["current_notional"] = joined.current_notional.fillna(0.0)
+    held = joined.loc[joined.current_notional.gt(TOLERANCE), "score"]
+    if held.empty:
+        return output, set()
+    required = float(held.min()) * (1.0 + replacement_advantage_ratio)
+    suppressed = set(
+        joined.loc[
+            joined.current_notional.le(TOLERANCE) & joined.score.lt(required), "code"
+        ].astype(str)
+    )
+    return output.loc[~output.code.isin(suppressed)].copy(), suppressed
+
+
 def compute_code_targets(
     current: pd.DataFrame,
     valid_scores: pd.DataFrame,
@@ -107,7 +194,10 @@ def select_target_orders(
     nav: float,
     no_trade_band_bps: float = 0.0,
     action_budget_per_side: int | None = None,
+    routine_action_budget_total: int | None = None,
     priority_mode: str = "EXACT",
+    replacement_advantage_ratio: float = 0.0,
+    prior_at_cap: bool = False,
 ) -> pd.DataFrame:
     """Select deterministic target deltas under an explicit execution constraint.
 
@@ -121,6 +211,12 @@ def select_target_orders(
         raise ValueError("no-trade band must be non-negative")
     if action_budget_per_side is not None and action_budget_per_side < 1:
         raise ValueError("action budget per side must be positive")
+    if routine_action_budget_total is not None and routine_action_budget_total < 1:
+        raise ValueError("routine action budget must be positive")
+    if action_budget_per_side is not None and routine_action_budget_total is not None:
+        raise ValueError("per-side and total action budgets are mutually exclusive")
+    if not np.isfinite(replacement_advantage_ratio) or replacement_advantage_ratio < 0:
+        raise ValueError("replacement advantage ratio must be finite and non-negative")
     allowed = {
         "EXACT",
         "LARGEST_ERROR",
@@ -137,13 +233,47 @@ def select_target_orders(
         ("score_change", 0.0),
         ("unrealized_return", 0.0),
         ("repeat_strengthening", False),
+        ("newly_valid", False),
+        ("mandatory_exit", False),
+        ("early_exit", False),
     ):
         if column not in output:
             output[column] = default
     threshold = nav * no_trade_band_bps / 10_000.0
+    target_notional = (
+        pd.to_numeric(output["target_notional"], errors="raise")
+        if "target_notional" in output
+        else pd.to_numeric(output.current_notional, errors="raise")
+        + pd.to_numeric(output.delta_notional, errors="raise")
+    )
+    mandatory_full_exit = (
+        output.mandatory_exit.fillna(False).astype(bool)
+        & output.current_notional.gt(TOLERANCE)
+        & target_notional.le(TOLERANCE)
+        & output.delta_notional.lt(-TOLERANCE)
+    )
     output = output.loc[
-        output.tradable.astype(bool) & output.delta_notional.abs().gt(max(TOLERANCE, threshold))
+        output.tradable.astype(bool)
+        & (mandatory_full_exit | output.delta_notional.abs().gt(max(TOLERANCE, threshold)))
     ].copy()
+    if replacement_advantage_ratio > 0 and prior_at_cap and not output.empty:
+        held_scores = pd.to_numeric(
+            output.loc[
+                output.current_notional.gt(TOLERANCE)
+                & output.valid.fillna(False).astype(bool)
+                & output.score.notna(),
+                "score",
+            ],
+            errors="raise",
+        )
+        if not held_scores.empty:
+            required_score = float(held_scores.min()) * (1.0 + replacement_advantage_ratio)
+            weak_new_addition = (
+                output.delta_notional.gt(0)
+                & output.newly_valid.fillna(False).astype(bool)
+                & pd.to_numeric(output.score, errors="coerce").lt(required_score)
+            )
+            output = output.loc[~weak_new_addition].copy()
     output["normalized_target_error"] = output.delta_notional.abs() / max(nav, TOLERANCE)
     reductions = output.loc[output.delta_notional.lt(0)].copy()
     additions = output.loc[output.delta_notional.gt(0)].copy()
@@ -193,7 +323,38 @@ def select_target_orders(
     if action_budget_per_side is not None:
         reductions = reductions.head(action_budget_per_side)
         additions = additions.head(action_budget_per_side)
-    return pd.concat([reductions, additions], ignore_index=True)
+    ordered = pd.concat([reductions, additions], ignore_index=True)
+    if routine_action_budget_total is None:
+        return ordered
+
+    mandatory = ordered.loc[ordered.mandatory_exit.fillna(False).astype(bool)].copy()
+    routine = ordered.loc[~ordered.mandatory_exit.fillna(False).astype(bool)].copy()
+    routine_reductions = routine.loc[routine.delta_notional.lt(0)]
+    routine_additions = routine.loc[routine.delta_notional.gt(0)]
+    if routine_reductions.empty:
+        selected_routine = routine_additions.head(routine_action_budget_total)
+    elif routine_additions.empty:
+        selected_routine = routine_reductions.head(routine_action_budget_total)
+    else:
+        reduction_slots = min(len(routine_reductions), routine_action_budget_total // 2)
+        chosen_reductions = routine_reductions.head(reduction_slots)
+        addition_slots = routine_action_budget_total - len(chosen_reductions)
+        chosen_additions = routine_additions.head(addition_slots)
+        remaining = routine_action_budget_total - len(chosen_reductions) - len(chosen_additions)
+        if remaining:
+            chosen_reductions = pd.concat(
+                [chosen_reductions, routine_reductions.iloc[reduction_slots:].head(remaining)]
+            )
+        selected_routine = pd.concat([chosen_reductions, chosen_additions], ignore_index=True)
+    return pd.concat(
+        [
+            mandatory.loc[mandatory.delta_notional.lt(0)],
+            selected_routine.loc[selected_routine.delta_notional.lt(0)],
+            mandatory.loc[mandatory.delta_notional.gt(0)],
+            selected_routine.loc[selected_routine.delta_notional.gt(0)],
+        ],
+        ignore_index=True,
+    )
 
 
 def replay_year_target_weight(
@@ -205,7 +366,11 @@ def replay_year_target_weight(
     initial_capital: float = INITIAL_CAPITAL,
     no_trade_band_bps: float = 0.0,
     action_budget_per_side: int | None = None,
+    routine_action_budget_total: int | None = None,
     priority_mode: str = "EXACT",
+    entry_pool_quantile: float = 0.0,
+    early_exit_score_drop_ratio: float | None = None,
+    replacement_advantage_ratio: float = 0.0,
     transaction_cost_bps: float = 0.0,
     execution_abstraction: str = RESEARCH_EXECUTION_ABSTRACTION,
     liquidity_fraction_prior_session: float | None = None,
@@ -239,17 +404,24 @@ def replay_year_target_weight(
     last_mark: dict[str, float] = {}
     previous_scores: dict[str, float] = {}
     prior_session_volume: dict[str, float] = {}
+    pending_mandatory_exit_codes: set[str] = set()
     cash = float(initial_capital)
     nav_rows: list[dict[str, object]] = []
     event_rows: list[dict[str, object]] = []
     exposure_rows: list[dict[str, object]] = []
     increases = decreases = action_count = new_at_cap = cap_enforcement_actions = 0
+    routine_action_count = mandatory_exception_count = admissions_suppressed = 0
+    early_exit_actions = 0
     redistributed = turnover = transaction_cost = 0.0
     tracking_error_sum = missed_target_sum = 0.0
     liquidity_capped_actions = 0
     liquidity_unfilled_notional = 0.0
     if transaction_cost_bps < 0 or not np.isfinite(transaction_cost_bps):
         raise ValueError("transaction cost must be finite and non-negative")
+    if not 0 <= entry_pool_quantile <= 1:
+        raise ValueError("entry-pool quantile must be in [0, 1]")
+    if early_exit_score_drop_ratio is not None and not 0 < early_exit_score_drop_ratio <= 1:
+        raise ValueError("early-exit score-drop ratio must be in (0, 1]")
     if liquidity_fraction_prior_session is not None and (
         not np.isfinite(liquidity_fraction_prior_session)
         or not 0 < liquidity_fraction_prior_session <= 1
@@ -263,7 +435,9 @@ def replay_year_target_weight(
     cost_rate = transaction_cost_bps / 10_000.0
 
     for date in pd.DatetimeIndex(sessions):
+        day_exit_reasons: dict[str, list[str]] = {}
         for row in exits.get(date, pd.DataFrame()).itertuples(index=False):
+            day_exit_reasons.setdefault(row.code, []).append(str(getattr(row, "exit_reason", "")))
             identities = active.get(row.code)
             if identities is not None:
                 identities.pop(row.identity, None)
@@ -271,13 +445,30 @@ def replay_year_target_weight(
                     active.pop(row.code, None)
         newly_valid: set[str] = set()
         repeat_strengthening: set[str] = set()
-        for row in entries.get(date, pd.DataFrame()).itertuples(index=False):
+        day_entries = entries.get(date, pd.DataFrame()).copy()
+        accepted_entries, rejected_entries = compress_daily_admissions(
+            day_entries,
+            existing_active_codes=set(active),
+            new_code_quantile=entry_pool_quantile,
+        )
+        admissions_suppressed += int(rejected_entries.code.nunique()) if not rejected_entries.empty else 0
+        for row in accepted_entries.itertuples(index=False):
             active.setdefault(row.code, {})[row.identity] = float(row.score)
             newly_valid.add(row.code)
             repeat_count = getattr(row, "prior_same_code_state_10_sessions", 0)
             repeat_flag = getattr(row, "d72_weak_repeat_pressure", False)
             if (pd.notna(repeat_count) and float(repeat_count) > 0) or bool(repeat_flag):
                 repeat_strengthening.add(row.code)
+        newly_mandatory_exit_codes = {
+            code
+            for code, reasons in day_exit_reasons.items()
+            if code not in active
+            and reasons
+            and all(reason in {"TERMINAL_40BD", "max_hold_20bd"} for reason in reasons)
+        }
+        pending_mandatory_exit_codes.update(newly_mandatory_exit_codes)
+        pending_mandatory_exit_codes.difference_update(active)
+        mandatory_exit_codes = set(pending_mandatory_exit_codes)
 
         day = market_days.get(date, pd.DataFrame(columns=["open", "close"]))
         opening = day.open if "open" in day else pd.Series(dtype=float)
@@ -294,9 +485,16 @@ def replay_year_target_weight(
         gross_before = float(current.current_notional.sum()) if not current.empty else 0.0
         nav_open = cash + gross_before
         cap = float(execution_caps.get(date, 0.0) or 0.0)
+        prior_at_cap = gross_before >= cap * nav_open - TOLERANCE and cap > 0
         valid = pd.DataFrame(
             [(code, max(identity_scores.values())) for code, identity_scores in active.items()],
             columns=["code", "score"],
+        )
+        valid, _replacement_suppressed = suppress_weak_replacement_candidates(
+            valid,
+            current,
+            prior_at_cap=prior_at_cap,
+            replacement_advantage_ratio=replacement_advantage_ratio,
         )
         targets = compute_code_targets(current, valid, nav=nav_open, g_cap=cap)
         # Research sizing policy only: no action budget or execution optimization.
@@ -334,7 +532,23 @@ def replay_year_target_weight(
             for code in targets.code
         ]
         targets["repeat_strengthening"] = targets.code.isin(repeat_strengthening)
-        prior_at_cap = gross_before >= cap * nav_open - TOLERANCE and cap > 0
+        targets["newly_valid"] = targets.code.isin(newly_valid)
+        targets["mandatory_exit"] = (
+            targets.code.isin(mandatory_exit_codes)
+            & targets.current_notional.gt(TOLERANCE)
+            & targets.target_notional.le(TOLERANCE)
+            & targets.delta_notional.lt(-TOLERANCE)
+        )
+        if early_exit_score_drop_ratio is None:
+            targets["early_exit"] = False
+        else:
+            targets = apply_residual_deterioration_exit(
+                targets,
+                previous_scores=previous_scores,
+                score_drop_ratio=early_exit_score_drop_ratio,
+            )
+            for code in targets.loc[targets.early_exit, "code"]:
+                active.pop(str(code), None)
         locked_exposure_before = (
             float(current.loc[~current.tradable, "current_notional"].sum())
             if not current.empty
@@ -353,7 +567,10 @@ def replay_year_target_weight(
             nav=nav_open,
             no_trade_band_bps=no_trade_band_bps,
             action_budget_per_side=action_budget_per_side,
+            routine_action_budget_total=routine_action_budget_total,
             priority_mode=priority_mode,
+            replacement_advantage_ratio=replacement_advantage_ratio,
+            prior_at_cap=prior_at_cap,
         )
         ordered["cap_enforcement"] = False
         required_reduction = max(
@@ -398,6 +615,8 @@ def replay_year_target_weight(
                     ignore_index=True,
                 )
         gross_execution = gross_before
+        day_routine_actions = 0
+        day_mandatory_exceptions = 0
         for target in ordered.itertuples(index=False):
             price = float(opening[target.code])
             delta = float(target.delta_notional)
@@ -438,6 +657,23 @@ def replay_year_target_weight(
             transaction_cost += fee
             turnover += amount
             action_count += 1
+            mandatory_lifecycle_exit = bool(target.mandatory_exit) and delta < -TOLERANCE
+            mandatory_cap_reduction = bool(target.cap_enforcement) and delta < -TOLERANCE
+            mandatory_exception = mandatory_lifecycle_exit or mandatory_cap_reduction
+            mandatory_reason = (
+                "INHERITED_LIFECYCLE_EXIT"
+                if mandatory_lifecycle_exit
+                else "G_RED_CAP_ENFORCEMENT"
+                if mandatory_cap_reduction
+                else ""
+            )
+            if mandatory_exception:
+                mandatory_exception_count += 1
+                day_mandatory_exceptions += 1
+            else:
+                routine_action_count += 1
+                day_routine_actions += 1
+            early_exit_actions += int(bool(target.early_exit))
             liquidity_capped = amount + TOLERANCE < abs(delta) and liquidity_limit + TOLERANCE < abs(delta)
             liquidity_capped_actions += int(liquidity_capped)
             if liquidity_capped:
@@ -449,6 +685,10 @@ def replay_year_target_weight(
                                "current_before": target.current_notional,
                                "target_notional": target.target_notional, "score": target.score,
                                "newly_valid": target.code in newly_valid, "prior_at_g_cap": prior_at_cap,
+                               "routine_action": not mandatory_exception,
+                               "mandatory_exception": mandatory_exception,
+                               "mandatory_reason": mandatory_reason,
+                               "early_exit": bool(target.early_exit),
                                "cap_enforcement": bool(target.cap_enforcement),
                                "liquidity_cap_notional": liquidity_limit if np.isfinite(liquidity_limit) else np.nan,
                                "liquidity_capped": liquidity_capped})
@@ -456,6 +696,7 @@ def replay_year_target_weight(
             if shares.get(target.code, 0.0) <= TOLERANCE:
                 shares.pop(target.code, None)
                 average_cost.pop(target.code, None)
+                pending_mandatory_exit_codes.discard(str(target.code))
 
         gross_open = 0.0
         for code, quantity in shares.items():
@@ -488,6 +729,8 @@ def replay_year_target_weight(
                          "target_tracking_error": tracking_error,
                          "missed_target_notional": target_error,
                          "transaction_cost_cumulative": transaction_cost,
+                         "routine_action_count": day_routine_actions,
+                         "mandatory_exception_count": day_mandatory_exceptions,
                          "open_cap_invariant": cap_shortfall <= TOLERANCE})
         for code, quantity in sorted(shares.items()):
             notional = quantity * last_mark[code]
@@ -503,6 +746,8 @@ def replay_year_target_weight(
             }
 
     nav = pd.DataFrame(nav_rows)
+    if routine_action_budget_total is not None and nav.routine_action_count.max() > routine_action_budget_total:
+        raise ValueError("ROUTINE_ACTION_BUDGET_EXCEEDED")
     nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
     events = pd.DataFrame(event_rows)
     exposure = pd.DataFrame(exposure_rows)
@@ -517,6 +762,17 @@ def replay_year_target_weight(
         "mean_g_cap_utilization": float(nav.mean_g_utilization.mean()),
         "turnover_notional": turnover,
         "action_count": action_count,
+        "routine_action_count": routine_action_count,
+        "maximum_routine_actions_per_day": int(nav.routine_action_count.max()),
+        "p95_routine_actions_per_day": float(nav.routine_action_count.quantile(0.95)),
+        "mean_routine_actions_per_day": float(nav.routine_action_count.mean()),
+        "routine_days_over_budget": int(
+            (nav.routine_action_count > (routine_action_budget_total or 10)).sum()
+        ),
+        "mandatory_exception_count": mandatory_exception_count,
+        "mandatory_exception_days": int((nav.mandatory_exception_count > 0).sum()),
+        "admissions_suppressed": admissions_suppressed,
+        "early_exit_actions": early_exit_actions,
         "cap_enforcement_actions": cap_enforcement_actions,
         "target_increases": increases,
         "target_decreases": decreases,

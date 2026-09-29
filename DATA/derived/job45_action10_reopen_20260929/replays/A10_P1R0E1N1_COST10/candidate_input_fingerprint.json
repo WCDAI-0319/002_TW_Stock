@@ -1,0 +1,31 @@
+{
+  "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+  "candidate_id": "A10_P1R0E1N1_COST10",
+  "candidate_family": "A10_P1R0E1N1",
+  "fixed_target_candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+  "source_candidate_pin_sha256": "fb22496f8adb468b88e526c4cc1b2fb079c2325e62d2ce86d19bb87a0051411d",
+  "engine_sha256": "42edb062d0700fac108d55528ebd71b9db46648c06576e90d13bcc6ec341e5f2",
+  "runner_replay_semantics_sha256": "a7d36249a5d71381f016e5e228fa4df309e79ca57b3051bc7e7dcb5dd8e352e9",
+  "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+  "pool_compression": true,
+  "capital_routing": false,
+  "early_exit": true,
+  "replacement_suppression": true,
+  "entry_pool_quantile": 0.75,
+  "priority_mode": "LARGEST_ERROR",
+  "early_exit_score_drop_ratio": 0.25,
+  "no_trade_band_bps": 25.0,
+  "replacement_advantage_ratio": 0.1,
+  "routine_action_budget_total": 10,
+  "transaction_cost_bps": 10.0,
+  "primary_ranking_cost_bps": 10.0,
+  "mandatory_exception_semantics": [
+    "INHERITED_LIFECYCLE_EXIT",
+    "G_RED_CAP_ENFORCEMENT"
+  ],
+  "profit_taking_is_routine": true,
+  "simultaneous_holdings_cap": null,
+  "daily_liquidity_role": "DIAGNOSTIC_ONLY_NOT_A_RESEARCH_SURVIVAL_GATE",
+  "status": "PIT_PROXY_RESEARCH_ONLY_NOT_FROZEN",
+  "uses_2026_outcomes": false
+}

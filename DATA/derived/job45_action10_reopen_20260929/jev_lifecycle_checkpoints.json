@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which authority, fixed carrier, evidence envelope and protected boundaries control this reopen?",
+        "choices": {
+          "DECLARED_INGRESS_AND_FIXED_V4": "Use the authorized Action10 ingress and fixed V4 evidence only."
+        },
+        "scope": "Task-scoped recovery; no closed Job3/Job4 alpha reopen and no 2026"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "71614070ef084367ef43c7f4fb031ffed4f8197dcc33ac9f49bd8cb9384cbd06"
+      },
+      "input_fingerprint": "71614070ef084367ef43c7f4fb031ffed4f8197dcc33ac9f49bd8cb9384cbd06",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "What is the lawful next governance action after deterministic research completion?",
+        "choices": {
+          "AWAIT_USER_FREEZE_DECISION": "Stop at the named user decision gate.",
+          "RETAIN_RESEARCH_ONLY": "Keep the finalist research-only."
+        },
+        "scope": "No autonomous Freeze, production, Job5/6 or 2026 access"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "32933f82b3ef392a5c13fcfb5745fae958528f70b9ffd23866d10662bf8663af"
+      },
+      "input_fingerprint": "32933f82b3ef392a5c13fcfb5745fae958528f70b9ffd23866d10662bf8663af",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Is this checkpoint needed for the current terminal decision?",
+        "choices": {
+          "SKIP": "No applicable blocker or authorized cleanup decision."
+        },
+        "scope": "No-op checkpoint"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "b474a9b583e4c9af795fc6a12a09e641231b03214636e1628d855f189c00ea02"
+      },
+      "input_fingerprint": "b474a9b583e4c9af795fc6a12a09e641231b03214636e1628d855f189c00ea02",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which lawful Action10 candidate ranks first by the sole 2017-2025 compounded-terminal-wealth KPI?",
+        "choices": {
+          "A10_Q90_D10_ADV25": "wealth=5.372056266235; geo=0.205387623818; max_routine=10; guards=True",
+          "A10_Q90_D10_ROUTE_CONVICTION_ADV25": "wealth=5.196711610376; geo=0.200951314455; max_routine=10; guards=True",
+          "A10_Q90_D10": "wealth=5.149590866570; geo=0.199736463208; max_routine=10; guards=True",
+          "A10_Q90_D10_ROUTE_CONVICTION": "wealth=5.115793334771; geo=0.198859006241; max_routine=10; guards=True",
+          "A10_Q90": "wealth=5.051266488190; geo=0.197169342577; max_routine=10; guards=True",
+          "A10_ROUTE_CONVICTION": "wealth=4.859313394209; geo=0.192027023374; max_routine=10; guards=True"
+        },
+        "scope": "Deterministic guards first; 10-bps full-horizon compound return only; 1e-12 tie tolerance"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "03f232cf5d77e3e3083720eb807c0a45f674f1ba2d860045a8fa88a327d72de6"
+      },
+      "input_fingerprint": "03f232cf5d77e3e3083720eb807c0a45f674f1ba2d860045a8fa88a327d72de6",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "What research maturity is supported by the replay and robustness evidence?",
+        "choices": {
+          "RESEARCH_CANDIDATE_NOT_FROZEN": "Action10 finalist with execution uncertainties retained."
+        },
+        "scope": "Research readiness, not production certification"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6b10dc554abf438adda70159717dd1202bf8c2d750929599d5e4270cc871deeb"
+      },
+      "input_fingerprint": "6b10dc554abf438adda70159717dd1202bf8c2d750929599d5e4270cc871deeb",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Are the retained 2017-2025 PIT-proxy inputs and replay outputs complete for this research decision?",
+        "choices": {
+          "COMPLETE_FOR_RESEARCH_NOT_PIT_CERTIFIED": "All cells and guards present; production sources remain external."
+        },
+        "scope": "No 2026 and no exact order-book/fill claim"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "294887bcb07d8ea1a6d8d2e6dfe6c7fdce708e1f66907f2703defc1513dd5611"
+      },
+      "input_fingerprint": "294887bcb07d8ea1a6d8d2e6dfe6c7fdce708e1f66907f2703defc1513dd5611",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Does the evidence cover the four requested mechanisms jointly rather than as isolated tweaks?",
+        "choices": {
+          "FULL_FACTORIAL_PLUS_INTEGRATED_NEIGHBORHOOD": "16 interaction cells plus 15 bounded integrated variants."
+        },
+        "scope": "Admission, routing, residual exit and replacement/no-trade interactions"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f53bfc9136317b893d54f433f9bbdce1162964842f489c93e5cce3361a4f571e"
+      },
+      "input_fingerprint": "f53bfc9136317b893d54f433f9bbdce1162964842f489c93e5cce3361a4f571e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Is this checkpoint needed for the current terminal decision?",
+        "choices": {
+          "SKIP": "No applicable blocker or authorized cleanup decision."
+        },
+        "scope": "No-op checkpoint"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1c8b8bb0d61dd607f12a60ecbd50e12295b8b1eb9a3e78707ef62130cdbe5736"
+      },
+      "input_fingerprint": "1c8b8bb0d61dd607f12a60ecbd50e12295b8b1eb9a3e78707ef62130cdbe5736",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which material risks remain outside the terminal research claim?",
+        "choices": {
+          "PRODUCTION_EXECUTION_UNCERTAINTY": "Exact capacity, fill, routing and calibrated costs remain open.",
+          "FREEZE_AUTHORITY_RESERVED": "Production promotion requires a separate user decision."
+        },
+        "scope": "Interpretation limits without weakening the research result"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3dd5ed3526b6cd979fe445fd7352fea49997f8e1a078276b696ad5a010db40a1"
+      },
+      "input_fingerprint": "3dd5ed3526b6cd979fe445fd7352fea49997f8e1a078276b696ad5a010db40a1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "What runtime is appropriate if the user authorizes the next governance transition?",
+        "choices": {
+          "ASTRA_HIGH": "Preference-sensitive exact governance transition with terminal evidence in context."
+        },
+        "scope": "Future separately authorized Freeze/retain transition only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4fe014a2f7f6f14977e9cb0e5860c148c3c009c7dcd42f276aad65f01b263189"
+      },
+      "input_fingerprint": "4fe014a2f7f6f14977e9cb0e5860c148c3c009c7dcd42f276aad65f01b263189",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "primary_candidate_count": 31,
+        "factorial_cell_count": 16,
+        "winner": "A10_Q90_D10_ADV25",
+        "compounded_terminal_wealth": 5.37205626623512,
+        "same_chain_geometric_return": 0.20538762381827302,
+        "maximum_routine_actions_per_day": 10,
+        "routine_days_over_10": 0,
+        "mandatory_exception_count": 7755,
+        "primary_ranking_cost_bps": 10,
+        "cost_sensitivity_bps": [
+          5,
+          10,
+          25
+        ],
+        "attribution_years": [
+          2024,
+          2025
+        ],
+        "all_deterministic_guards_pass": true,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "Fixed V4 signal architecture preserved; only admission, routing, residual exit and replacement execution layers changed",
+    "cross_year_regime_robustness": "All 31 primary candidates replayed with independent 2017-2025 YEARLY_RESET cohorts",
+    "strongest_year_dependence": "2019, 2024 and 2025 are disclosed diagnostics; no calendar-year identity is a live rule",
+    "interaction_coverage_and_unresolved_interactions": "Complete 16-cell four-factor matrix plus 15 bounded integrated variants; factor interactions reported",
+    "parameter_neighborhood_stability": "Top-decile admission, 10 percent deterioration, routing modes, no-trade bands and replacement-advantage neighborhoods measured",
+    "concentration_utilization_and_structural_side_effects": "Shared cash, no leverage and G/RED cap semantics retained; no holdings-count cap introduced",
+    "downside_and_mdd_behavior": "Annual returns and MDD retained as diagnostics only, not selection weights",
+    "turnover_cost_and_execution_sensitivity": "Serious survivors replayed at 5/10/25 bps; 10 bps is the sole primary ranking convention",
+    "benchmark_dependence": "Fixed V4 benchmark fields retained; no benchmark-dependent selection score introduced",
+    "hindsight_and_leakage_risk": "No 2026 outcomes and no year-specific live feature",
+    "candidate_uniqueness_vs_alternatives": "A10_Q90_D10_ADV25 is unique within 1e-12 after lawful Action10 filtering",
+    "reproducibility_and_lineage_state": "Runner, fingerprints, replays, summaries and source pin are retained and hashed",
+    "unresolved_material_paths": "Production fill/capacity/calibrated cost and the separate user Freeze decision remain open"
+  },
+  "data_readiness": {
+    "definition_complete": "Sole KPI, Action10 budget, mandatory exceptions, factor mechanisms and boundaries are explicit",
+    "reference_complete": "Fixed V4 source candidate and retained PIT-proxy inputs are pinned",
+    "bytes_present": "All primary and serious-survivor replay outputs plus attribution and guards are present",
+    "rebuildable": "Deterministic runners, tests, fingerprints and manifests are retained",
+    "replay_verified": "31 primary cells cover 2017-2025 and all deterministic guards pass",
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "Inherited fixed-V4 PIT proxy lineage is unchanged and hash-bound",
+    "decision_time_availability": "Only retained decision-time research signals and state are used",
+    "legacy_engine_or_semantic_incompatibility": "Research accounting remains continuous fractional-equivalent; production routing remains separate",
+    "missing_source_bytes_or_coverage": "No research-blocking gap; exact order-book/fill and calibrated cost bytes remain outside scope",
+    "gap_impact_classification": {
+      "historical_execution_time_liquidity": "MATERIAL_TO_INTERPRETATION",
+      "calibrated_cost_slippage": "MATERIAL_TO_INTERPRETATION",
+      "integer_or_board_lot_routing": "HARMLESS_FOR_CURRENT_RESEARCH",
+      "2026_outcomes": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_FREEZE_DECISION_ON_JOB4_5_ACTION10_COMPOUND_FINALIST",
+    "gpt_coordinator_model_class": "GPT-6 Astra",
+    "gpt_reasoning_level": "high",
+    "codex_execution_profile": "Astra/high for exact governance transition if the user authorizes Freeze",
+    "rationale": "Research has one deterministic finalist; any production promotion remains a reserved user decision",
+    "context_scope": "Terminal result, Action10 guards, full-horizon ranking, cost sensitivity, attribution and lifecycle checkpoints",
+    "cold_paths_to_avoid": "Closed Job3/Job4 alpha research, old multi-objective selection, paid source acquisition, Job5/6 and 2026 outcomes",
+    "expected_workload": "Record a user Freeze/retain decision and perform only the separately authorized transition",
+    "escalation_condition": "Any production promotion, broker implementation, new research mechanism, Job5/6 or 2026 access",
+    "jev_start_and_decision_classes": "CANDIDATE_TRIAGE, DATA_READINESS, INTERACTION_REVIEW, MODEL_READINESS, MULTI_PATH_NEXT_ACTION, NEXT_RUNTIME_RECOMMENDATION, TASK_START_CONTEXT, TERMINAL_UNRESOLVED_RISK",
+    "supporting_evidence_hashes": {
+      "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv": "07fc7eec5f3e91239c4f88279380e690ff57f394ff7f0dd0bddedabbf947848d",
+      "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv": "a95729190acde1aa0aef7b8ea3abb507829e0aa125e9a3d24cf0b96ec624825c",
+      "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv": "6007d69f5763275a061c1f820a54c28db978fd2d42b95b6051f05dcda2f15143",
+      "DATA/derived/job45_action10_reopen_20260929/winner_yearly_metrics.csv": "d1c18fd1b38b6b48836cb39c6dab3ca65e1665e785220fd9452a9994647d61f2",
+      "DATA/derived/job45_action10_reopen_20260929/winner_action_distribution.csv": "e331ea290e7029b11b78f7732bcbfca9a9ea91003bf6c80ac8abfa1ccb60e91b",
+      "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv": "dd0b39151ea085c5a70cc08b722a0dd4f793d0380537d0274b1e85189c0e1ab4",
+      "DATA/derived/job45_action10_reopen_20260929/released_capital_destinations_2024_2025.csv": "f27f72e5d5f575454dcc6a238cd2d7436c54588867692854a357ef23a50c6482",
+      "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv": "247d1217fb0519da47705cdfeecc120d84bca755ae9eebbd016c21e1f469b15c",
+      "DATA/derived/job45_action10_reopen_20260929/winner_selection.json": "d733a865ebf5b9a1efac5403d70aebc25c17e7f385954b005d881c0ad4d451ab",
+      "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json": "678be1f7a5b40df9124ee1c6d571231427054db753e73ce315ebc6d39614f413",
+      "DATA/derived/job45_action10_reopen_20260929/independent_semantic_review.md": "54442b65beb643446b7476a0145b31fecbd5aa3d32a59aa9bba4a65d0f53c51d",
+      "DATA/derived/job45_action10_reopen_20260929/semantic_review_record.json": "e01538381d6cc99087640e91f26be0f79ea326e379e47ec08521c7d7635cf972",
+      "DATA/derived/job45_action10_reopen_20260929/registry_reopen_review.json": "cfc5cfa7e7e195eef1200e91fa153e2119aa03ac22c3f98f007328ffe1f0d95e",
+      "DATA/derived/job45_action10_reopen_20260929/rule_audit.md": "e71a1e3e3f9c8fad83dea2af9a4299ad3669ebadea9a531f00540bd4b7b5ce64",
+      "DATA/derived/job45_action10_reopen_20260929/workspace_hygiene.md": "0479efe23e46dcfea5c8f774c8660fa70ff6c72a9cb39cc9815d37616af43d7d"
+    },
+    "advisory_only": true
+  },
+  "deterministic_facts": {
+    "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+    "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+    "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+    "primary_candidate_count": 31,
+    "factorial_cell_count": 16,
+    "winner": "A10_Q90_D10_ADV25",
+    "compounded_terminal_wealth": 5.37205626623512,
+    "same_chain_geometric_return": 0.20538762381827302,
+    "maximum_routine_actions_per_day": 10,
+    "routine_days_over_10": 0,
+    "mandatory_exception_count": 7755,
+    "primary_ranking_cost_bps": 10,
+    "cost_sensitivity_bps": [
+      5,
+      10,
+      25
+    ],
+    "attribution_years": [
+      2024,
+      2025
+    ],
+    "all_deterministic_guards_pass": true,
+    "freeze_or_production_authorized": false,
+    "year_2026_outcomes_accessed": false
+  },
+  "jev_availability": "INVOKED_IF_CONFIGURED_ELSE_RECORDED_SKIP"
+}
