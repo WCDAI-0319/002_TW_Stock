@@ -1,11 +1,11 @@
 status: READY
-task_id: JOB4_5-G-GATED-DYNAMIC-TOPK-50CAGR-ARCH-REOPEN-20260929
+task_id: JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 7d349edd86e2e2aaa3a7446db0733c616ed7d3e9
+input_hash_or_blob: b94003111906d77548ebde30f1aeee759794271b
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 6c35d2393bdec0f5eda4e3881cde593f363dfe1c
-dispatch_parent_commit: de249b48607ce3d9fa90360d1fb6a7d354b92f00
+dispatch_parent_commit: 8a8659e2e63869c906c8f614bb6a4b3e34ce59d4
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -13,6 +13,6 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: research_data
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB45TOPK
-ingress: DATA/Download/JOB4_5-G-GATED-DYNAMIC-TOPK-50CAGR-ARCH-REOPEN-20260929.md
+terminal_status_sync_token: JOB45DSM
+ingress: DATA/Download/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md
 execution_scope: ROADMAP_JOB
