@@ -30,6 +30,7 @@ from CODE.research.run_job2_block_g_portfolio_nav import (
 
 TOLERANCE = 1e-7
 DEFAULT_SOURCE = Path(r"C:\Users\User\Desktop\OPEN_AI\飆股\HISTORY\legacy_sources")
+RESEARCH_EXECUTION_ABSTRACTION = "CONTINUOUS_FRACTIONAL_EQUIVALENT"
 
 
 def validate_development_dates(dates: pd.Series | pd.DatetimeIndex) -> None:
@@ -120,7 +121,15 @@ def select_target_orders(
         raise ValueError("no-trade band must be non-negative")
     if action_budget_per_side is not None and action_budget_per_side < 1:
         raise ValueError("action budget per side must be positive")
-    allowed = {"EXACT", "LARGEST_ERROR", "CONVICTION", "PROFIT_HARVEST", "DETERIORATION_X_PROFIT", "EVENT"}
+    allowed = {
+        "EXACT",
+        "LARGEST_ERROR",
+        "CONVICTION",
+        "PROFIT_HARVEST",
+        "DETERIORATION_X_PROFIT",
+        "EVENT",
+        "OPPORTUNISTIC_ADD_REDUCE",
+    }
     if priority_mode not in allowed:
         raise ValueError(f"unsupported priority mode: {priority_mode}")
     output = targets.copy()
@@ -166,10 +175,19 @@ def select_target_orders(
         additions = additions.sort_values(
             ["score_change", "normalized_target_error", "code"], ascending=[False, False, True]
         )
-    else:
+    elif priority_mode == "EVENT":
         reductions = reductions.sort_values(["normalized_target_error", "code"], ascending=[False, True])
         additions = additions.sort_values(
             ["repeat_strengthening", "score_change", "normalized_target_error", "code"],
+            ascending=[False, False, False, True],
+        )
+    else:
+        reductions = reductions.sort_values(
+            ["score_change", "unrealized_return", "normalized_target_error", "code"],
+            ascending=[True, False, False, True],
+        )
+        additions = additions.sort_values(
+            ["score_change", "repeat_strengthening", "normalized_target_error", "code"],
             ascending=[False, False, False, True],
         )
     if action_budget_per_side is not None:
@@ -189,11 +207,18 @@ def replay_year_target_weight(
     action_budget_per_side: int | None = None,
     priority_mode: str = "EXACT",
     transaction_cost_bps: float = 0.0,
+    execution_abstraction: str = RESEARCH_EXECUTION_ABSTRACTION,
     liquidity_fraction_prior_session: float | None = None,
     liquidity_inventory_fraction_prior_session: float | None = None,
     per_code_ceiling_by_date: dict[pd.Timestamp, float] | None = None,
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int | bool]]:
-    """Replay one calendar year using daily full-cohort code targets at open."""
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, float | int | bool | str]]:
+    """Replay daily research targets with continuous fractional-equivalent shares.
+
+    This abstraction is deterministic portfolio accounting, not a claim about
+    exchange-valid lots, queue position, capacity, or realized fills.
+    """
+    if execution_abstraction != RESEARCH_EXECUTION_ABSTRACTION:
+        raise ValueError("unsupported execution abstraction")
     rows = trades.copy()
     for column in ("signal_date", "entry_date", "exit_date"):
         rows[column] = pd.to_datetime(rows[column], errors="raise")
@@ -418,7 +443,10 @@ def replay_year_target_weight(
             if liquidity_capped:
                 liquidity_unfilled_notional += abs(delta) - amount
             event_rows.append({"date": date, "event_type": event_type, "code": target.code,
-                               "price": price, "notional": amount, "current_before": target.current_notional,
+                               "price": price, "notional": amount,
+                               "research_share_quantity": amount / price,
+                               "execution_abstraction": execution_abstraction,
+                               "current_before": target.current_notional,
                                "target_notional": target.target_notional, "score": target.score,
                                "newly_valid": target.code in newly_valid, "prior_at_g_cap": prior_at_cap,
                                "cap_enforcement": bool(target.cap_enforcement),
@@ -478,7 +506,8 @@ def replay_year_target_weight(
     nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
     events = pd.DataFrame(event_rows)
     exposure = pd.DataFrame(exposure_rows)
-    stats: dict[str, float | int | bool] = {
+    stats: dict[str, float | int | bool | str] = {
+        "execution_abstraction": execution_abstraction,
         "starting_capital": initial_capital,
         "year_end_value": float(nav.nav_close.iloc[-1]),
         "yearly_return": float(nav.nav_close.iloc[-1] / initial_capital - 1.0),

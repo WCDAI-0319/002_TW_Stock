@@ -435,6 +435,62 @@
       "rejection_taxonomy": {},
       "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
       "last_verified_main_sha": "9c56ab037d95765d99897c74b69ef6f5d0f99555"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "scope": ["JOB4_5"],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Under the user's explicit continuous fractional-equivalent research abstraction, exact shares, queue/fill, order-book capacity and integer/board-lot rounding are not Job4.5 research survival gates. Fixed JOB4_RESEARCH_BASELINE_V4 was replayed in 33 matched shared-cash cells: 11 Track A/B families by assumed 5/10/25-bps costs, with G open/tradable cap, only unavoidable locked excess excluded from executable-shortfall, RED zero-new-deployment, no leverage and 2017-2025 YEARLY_RESET. All research G/accounting guards pass; liquidity was not reevaluated and remains diagnostic, and costs are uncalibrated sensitivities. BAND05 is strictly dominated by BUDGET200_ERROR. BAND10, BUDGET050_ERROR, BUDGET100_CONVICTION, BUDGET100_DETERIORATION, BUDGET100_ERROR, BUDGET100_EVENT, BUDGET100_OPPORTUNISTIC, BUDGET100_PROFIT_HARVEST, BUDGET200_ERROR and EXACT form the genuine strict Pareto frontier across cost-robust return, actions, turnover, downside and tracking. No unique winner or Freeze/production decision is established; Job5/6 and 2026 remain closed.",
+      "evidence_pointers": [
+        "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
+        "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv",
+        "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv",
+        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv"
+      ],
+      "evidence_hashes": {
+        "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md": "0a14a86f4ea52c7452e06a8a137f94fc13bf995454124291d8cad2d2ba5350ac",
+        "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv": "9cb0224d61980de8ca1078e64c731e9011de6f148dec7b01f7f4ffe895890703",
+        "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv": "84f92de4962724c22ad8a20b0bcccdc4e9d74de75c8bf7959dd361c4f269a709",
+        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv": "e77ede4f5d8daaba6e0444a545c9fb7338eb4433c1bb3bcc4de4f356faa56090"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": ["JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929"],
+      "supersedes": [],
+      "still_unknown": [
+        "User preference among the ten strict research Pareto finalists and any separately authorized Freeze decision.",
+        "Production broker routing, exact capacity, queue/fill, integer or odd-lot handling and calibrated realized costs.",
+        "Independent future out-of-sample durability; 2026 outcomes remain sealed."
+      ],
+      "tested_paths": [
+        "EXACT",
+        "BAND05",
+        "BAND10",
+        "BUDGET050_ERROR",
+        "BUDGET100_ERROR",
+        "BUDGET200_ERROR",
+        "BUDGET100_EVENT",
+        "BUDGET100_CONVICTION",
+        "BUDGET100_DETERIORATION",
+        "BUDGET100_PROFIT_HARVEST",
+        "BUDGET100_OPPORTUNISTIC"
+      ],
+      "path_dispositions": {
+        "EXACT": "TESTED_SUPPORTED",
+        "BAND05": "REJECTED",
+        "BAND10": "TESTED_SUPPORTED",
+        "BUDGET050_ERROR": "TESTED_SUPPORTED",
+        "BUDGET100_ERROR": "TESTED_SUPPORTED",
+        "BUDGET200_ERROR": "TESTED_SUPPORTED",
+        "BUDGET100_EVENT": "TESTED_SUPPORTED",
+        "BUDGET100_CONVICTION": "TESTED_SUPPORTED",
+        "BUDGET100_DETERIORATION": "TESTED_SUPPORTED",
+        "BUDGET100_PROFIT_HARVEST": "TESTED_SUPPORTED",
+        "BUDGET100_OPPORTUNISTIC": "TESTED_SUPPORTED"
+      },
+      "rejected_repairs": [],
+      "rejection_taxonomy": {},
+      "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
+      "last_verified_main_sha": "2f2bc41186072a9a511853d7befada08898dcbbb"
     }
   ]
 }

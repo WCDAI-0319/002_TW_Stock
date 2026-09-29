@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+  "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+  "fixed_v4": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+  "cost_sensitivities_bps": [
+    5.0,
+    10.0,
+    25.0
+  ],
+  "candidate_families_complete": [
+    "BAND05",
+    "BAND10",
+    "BUDGET050_ERROR",
+    "BUDGET100_CONVICTION",
+    "BUDGET100_DETERIORATION",
+    "BUDGET100_ERROR",
+    "BUDGET100_EVENT",
+    "BUDGET100_OPPORTUNISTIC",
+    "BUDGET100_PROFIT_HARVEST",
+    "BUDGET200_ERROR",
+    "EXACT"
+  ],
+  "pareto_finalists": [
+    "BAND10",
+    "BUDGET050_ERROR",
+    "BUDGET100_CONVICTION",
+    "BUDGET100_DETERIORATION",
+    "BUDGET100_ERROR",
+    "BUDGET100_EVENT",
+    "BUDGET100_OPPORTUNISTIC",
+    "BUDGET100_PROFIT_HARVEST",
+    "BUDGET200_ERROR",
+    "EXACT"
+  ],
+  "exact_intraday_capacity_hard_gate": false,
+  "integer_or_board_lot_rounding": false,
+  "production_execution_certified": false,
+  "freeze_authorized": false,
+  "uses_2026_outcomes": false
+}

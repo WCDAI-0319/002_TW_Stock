@@ -6,6 +6,7 @@ from CODE.research.run_job4_target_weight_portfolio import (
     compute_code_targets,
     replay_year_target_weight,
     residual_capacity_funding,
+    select_target_orders,
     validate_development_dates,
 )
 
@@ -191,6 +192,77 @@ class TargetWeightSemanticsTests(unittest.TestCase):
         self.assertAlmostEqual(30.0, locked_day.locked_cap_excess)
         self.assertEqual(0.0, locked_day.executable_cap_shortfall)
         self.assertTrue(stats["all_open_cap_invariants_pass"])
+
+    def test_fractional_equivalent_execution_is_explicit_and_preserves_quantity(self):
+        dates = pd.to_datetime(["2025-01-02", "2025-01-03"])
+        trades = pd.DataFrame(
+            {
+                "trade_id": [1],
+                "code": ["0001"],
+                "signal_date": [dates[0]],
+                "entry_date": [dates[1]],
+                "exit_date": [pd.Timestamp("2025-01-06")],
+                "m_score": [1.0],
+            }
+        )
+        market = pd.DataFrame(
+            {
+                "date": dates,
+                "code": ["0001", "0001"],
+                "open": [30.0, 30.0],
+                "close": [30.0, 30.0],
+            }
+        )
+
+        _, events, _, stats = replay_year_target_weight(
+            trades,
+            market,
+            {dates[0]: 0.0, dates[1]: 1.0},
+            dates,
+            initial_capital=1000.0,
+            execution_abstraction="CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        )
+
+        self.assertAlmostEqual(1000.0 / 30.0, events.research_share_quantity.iloc[0])
+        self.assertEqual("CONTINUOUS_FRACTIONAL_EQUIVALENT", stats["execution_abstraction"])
+
+    def test_unknown_execution_abstraction_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "execution abstraction"):
+            replay_year_target_weight(
+                pd.DataFrame(columns=["signal_date", "entry_date", "exit_date", "code"]),
+                pd.DataFrame(columns=["date", "code", "open", "close"]),
+                {},
+                pd.DatetimeIndex([]),
+                execution_abstraction="INTEGER_BOARD_LOTS",
+            )
+
+    def test_opportunistic_add_reduce_prioritizes_profit_deterioration_and_repeat_conviction(self):
+        targets = pd.DataFrame(
+            [
+                ("R_LOSS", 10.0, -10.0, True, -1.0, -0.2, False),
+                ("R_PROFIT", 10.0, -10.0, True, -1.0, 0.5, False),
+                ("A_PLAIN", 0.0, 10.0, True, 1.0, 0.0, False),
+                ("A_REPEAT", 0.0, 10.0, True, 1.0, 0.0, True),
+            ],
+            columns=[
+                "code",
+                "current_notional",
+                "delta_notional",
+                "tradable",
+                "score_change",
+                "unrealized_return",
+                "repeat_strengthening",
+            ],
+        )
+
+        selected = select_target_orders(
+            targets,
+            nav=100.0,
+            action_budget_per_side=1,
+            priority_mode="OPPORTUNISTIC_ADD_REDUCE",
+        )
+
+        self.assertEqual(["R_PROFIT", "A_REPEAT"], selected.code.tolist())
 
 
 if __name__ == "__main__":

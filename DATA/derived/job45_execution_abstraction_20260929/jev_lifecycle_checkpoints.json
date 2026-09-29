@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3095165b6120bd0c323f829cbcede298ce6d7deb7fccafe4455eef1c627d11ac"
+      },
+      "input_fingerprint": "3095165b6120bd0c323f829cbcede298ce6d7deb7fccafe4455eef1c627d11ac",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0ba85ee28eaa57d023f814dbee0cff1a775176f2480e229d8336d368329bce9c"
+      },
+      "input_fingerprint": "0ba85ee28eaa57d023f814dbee0cff1a775176f2480e229d8336d368329bce9c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "052b97ffa5347c9c7da93f2af79e31f76e7cd315da433f6ace57514744c0af7f"
+      },
+      "input_fingerprint": "052b97ffa5347c9c7da93f2af79e31f76e7cd315da433f6ace57514744c0af7f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "e4593d6f20935cbba6e77ca82ad5440622578265af20e914f005ecf03081f504"
+      },
+      "input_fingerprint": "e4593d6f20935cbba6e77ca82ad5440622578265af20e914f005ecf03081f504",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "fe2965aa4fc7f807c7ac920774edbb31431cea0224af5f3f3c45eae9fe13e31f"
+      },
+      "input_fingerprint": "fe2965aa4fc7f807c7ac920774edbb31431cea0224af5f3f3c45eae9fe13e31f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "371e04eb0b70a57500a84da4c402b155f61cda579e860951aef8e934eccc846c"
+      },
+      "input_fingerprint": "371e04eb0b70a57500a84da4c402b155f61cda579e860951aef8e934eccc846c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f70fbff783ab5c497c70f1890b86f7f50bbc882ee10935ebbdb6666c7a0b6b97"
+      },
+      "input_fingerprint": "f70fbff783ab5c497c70f1890b86f7f50bbc882ee10935ebbdb6666c7a0b6b97",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "2b7debd5f056de4f04d01b48e8b7eb8653102cc3ab2a3992251a587fac8ff327"
+      },
+      "input_fingerprint": "2b7debd5f056de4f04d01b48e8b7eb8653102cc3ab2a3992251a587fac8ff327",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "no_meaningful_decision",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "166f15e49ede86e60b7ddb681ae4640f3290a7073c807bdd20392df60a97e3cd"
+      },
+      "input_fingerprint": "166f15e49ede86e60b7ddb681ae4640f3290a7073c807bdd20392df60a97e3cd",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank the measured Job4.5 research Pareto tradeoffs without inventing a Freeze predicate.",
+        "choices": {
+          "EXACT_RETURN_AND_TRACKING": "Prefer exact-target return and target fidelity with much larger action burden.",
+          "BAND10_ACTION_AND_DOWNSIDE": "Prefer the lowest action burden and strongest downside profile with larger tracking error.",
+          "BUDGET_ERROR_BALANCE": "Prefer a bounded error-priority balance across return, actions, turnover and tracking.",
+          "TRACK_B_ADD_REDUCE": "Prefer one of the separately labeled Add/Reduce tradeoffs.",
+          "RETAIN_PARETO": "Do not Freeze until the user supplies a preference over the measured objectives."
+        },
+        "scope": "Fixed V4 research only; no production, Job5/6 or 2026 outcomes"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "35ea4a96a2195ec282541e1fed684e554578444e0af98a038a89e8e1326a912b"
+      },
+      "input_fingerprint": "35ea4a96a2195ec282541e1fed684e554578444e0af98a038a89e8e1326a912b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+        "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+        "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+        "candidate_families": 11,
+        "matched_cost_cells": 33,
+        "pareto_finalists": [
+          "BAND10",
+          "BUDGET050_ERROR",
+          "BUDGET100_CONVICTION",
+          "BUDGET100_DETERIORATION",
+          "BUDGET100_ERROR",
+          "BUDGET100_EVENT",
+          "BUDGET100_OPPORTUNISTIC",
+          "BUDGET100_PROFIT_HARVEST",
+          "BUDGET200_ERROR",
+          "EXACT"
+        ],
+        "dominated_candidates": [
+          "BAND05"
+        ],
+        "all_g_and_accounting_guards_pass": true,
+        "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+        "maximum_locked_cap_excess_ntd": 6945.716117250569,
+        "exact_cost10_geo": 0.2547848854263559,
+        "band10_mean_annual_actions": 8717.375,
+        "opportunistic_min_cost_geo": 0.198970511613103,
+        "liquidity_is_hard_research_gate": false,
+        "costs_are_calibrated_realized": false,
+        "freeze_or_production_authorized": false,
+        "year_2026_outcomes_accessed": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "Fixed V4 target preserved; Job4.5 changes only research execution efficiency and labeled Add/Reduce ordering",
+    "cross_year_regime_robustness": "All 33 cells replayed as independent 2017-2025 YEARLY_RESET cohorts",
+    "strongest_year_dependence": "Leave-one-year-out minimum geometric return recorded for every complete family; no strongest-year selection",
+    "interaction_coverage_and_unresolved_interactions": "Track A exact/band/budget neighborhoods and matched Track B event, conviction, deterioration, profit-harvest and integrated ordering completed",
+    "parameter_neighborhood_stability": "Band 5/10 and action-budget 50/100/200 neighborhoods measured; BAND05 strictly dominated after complete cost replay",
+    "concentration_utilization_and_structural_side_effects": "Shared cash, G open/tradable cap, inherited locked/untradable exception, RED zero-new-deployment and no leverage retained; maximum locked cap excess is disclosed and target-tracking cost is explicit",
+    "downside_and_mdd_behavior": "Worst annual return and MDD included in strict Pareto objectives and 2017-2025 matrices",
+    "turnover_cost_and_execution_sensitivity": "5/10/25-bps assumed cost family complete; daily liquidity remains diagnostic and no realized fill claim is made",
+    "benchmark_dependence": "Fixed V4 and formal benchmark fields preserved; no benchmark-tuned terminal predicate introduced",
+    "hindsight_and_leakage_risk": "No 2026 outcomes and no same-session final liquidity promoted to a live rule",
+    "candidate_uniqueness_vs_alternatives": "No unique winner under strict multi-objective dominance; ten genuine Pareto finalists remain",
+    "reproducibility_and_lineage_state": "Runner, summarizer, 33 fingerprints, yearly outputs, matched deltas and manifests are retained and hashed",
+    "unresolved_material_paths": "User preference for Freeze; production broker routing, capacity and calibrated costs remain outside research scope"
+  },
+  "data_readiness": {
+    "definition_complete": "Research abstraction, guards, costs, tracks and Pareto objectives are explicit",
+    "reference_complete": "Fixed V4 target and lawful retained 2017-2025 inputs are pinned",
+    "bytes_present": "All 33 replay cells, fingerprints, annual metrics, NAV/event evidence and aggregate matrices are present",
+    "rebuildable": "Module runners and deterministic fingerprints are retained",
+    "replay_verified": "33/33 cells complete; 2017-2025 YEARLY_RESET and G/accounting checks pass",
+    "pit_certified": false,
+    "restore_tested": true,
+    "source_provenance_integrity": "Inherited fixed-V4 PIT proxy sources preserved; no paid/order-book source required for this research abstraction",
+    "decision_time_availability": "Existing lawful decision-time research inputs retained; exact realized capacity intentionally external",
+    "legacy_engine_or_semantic_incompatibility": "Resolved for research by explicit continuous fractional-equivalent accounting; production routing remains separate",
+    "missing_source_bytes_or_coverage": "No research-blocking source gap; execution-time order-book and calibrated cost bytes remain production-only unknowns",
+    "gap_impact_classification": {
+      "historical_execution_time_liquidity": "MATERIAL_TO_INTERPRETATION",
+      "calibrated_cost_slippage": "MATERIAL_TO_INTERPRETATION",
+      "integer_or_board_lot_routing": "HARMLESS_FOR_CURRENT_RESEARCH",
+      "2026_outcomes": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_FREEZE_DECISION_ON_JOB4_5_RESEARCH_PARETO_FINALISTS",
+    "gpt_coordinator_model_class": "GPT-6 Astra",
+    "gpt_reasoning_level": "high",
+    "codex_execution_profile": "Astra/high for preference-sensitive Pareto review and exact governance transition",
+    "rationale": "Research is complete but strict dominance does not identify one winner; the remaining choice is an explicit user utility/Freeze decision",
+    "context_scope": "Terminal result, Pareto matrix, matched deltas, cost robustness and Jev lifecycle checkpoints",
+    "cold_paths_to_avoid": "Closed Job3/Job4 alpha research, paid source acquisition, 2026 outcomes and unapproved production execution",
+    "expected_workload": "Choose a finalist or retain the set, record the preference predicate, and only then perform any separately authorized Freeze",
+    "escalation_condition": "Any production promotion, broker routing, hard capacity guard, calibrated source intake, Job5/6 or 2026 access",
+    "jev_start_and_decision_classes": "TASK_START_CONTEXT, MULTI_PATH_NEXT_ACTION, MODEL_READINESS, DATA_READINESS, INTERACTION_REVIEW, TERMINAL_UNRESOLVED_RISK and NEXT_RUNTIME_RECOMMENDATION",
+    "supporting_evidence_hashes": {
+      "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv": "4ae3faac1919ff1f9e72780bed116ec65f22767885e62bfb9dc270ebd5a6d341",
+      "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv": "fd7eae1e4b5a0c9a2edc5022b7d1173e22fc33b4a3d1c3b6278c9d76b07174a9",
+      "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv": "667f2116f8da00ba8e3a312e1e7cbc6cd688b2c26edc29d94bc17154377b74c4",
+      "DATA/derived/job45_execution_abstraction_20260929/matched_cost10_deltas.csv": "e7c4517d82a5ad303427b8b68612079c242a5b9a22a95c5c62d018080aac9fbb",
+      "DATA/derived/job45_execution_abstraction_20260929/yearly_robustness_matrix.csv": "9d27c12018f1eda0e9228733a0acf794c80fd07f5907f08a6b9dca390fc60c92",
+      "DATA/derived/job45_execution_abstraction_20260929/research_execution_manifest.json": "4cd4b4c26943b1de4622aa65a29e28a6a00ab685f17fa7b234c943ac10ff0932",
+      "DATA/derived/job45_execution_abstraction_20260929/prior_evidence_review.md": "4b226a943a65a36ce3b6506e13cd94cbeb59ef6c9e6a75f4702cb5e1d9de43dd",
+      "DATA/derived/job45_execution_abstraction_20260929/independent_semantic_review.md": "f26e32b8934f37d632986875252a9ade9563cf19e438fb785592235958fb8f70",
+      "DATA/derived/job45_execution_abstraction_20260929/semantic_review_record.json": "6a50e0427dfb5d34a17603f653b9efbdd6ba68c77e9e0359e9ccd55052500223",
+      "DATA/derived/job45_execution_abstraction_20260929/rule_audit.md": "73e9d67a3470dd600d046bb703a2a41ddc734b3aa51be9410893884349d41476",
+      "DATA/derived/job45_execution_abstraction_20260929/workspace_hygiene.md": "14f4447ce87ebd2d04084f4c9cb213ba0d19b82853d0da40e32e2f56daae4837"
+    },
+    "advisory_only": true
+  },
+  "deterministic_facts": {
+    "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+    "fixed_research_target": "JOB4_RESEARCH_BASELINE_V4",
+    "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+    "candidate_families": 11,
+    "matched_cost_cells": 33,
+    "pareto_finalists": [
+      "BAND10",
+      "BUDGET050_ERROR",
+      "BUDGET100_CONVICTION",
+      "BUDGET100_DETERIORATION",
+      "BUDGET100_ERROR",
+      "BUDGET100_EVENT",
+      "BUDGET100_OPPORTUNISTIC",
+      "BUDGET100_PROFIT_HARVEST",
+      "BUDGET200_ERROR",
+      "EXACT"
+    ],
+    "dominated_candidates": [
+      "BAND05"
+    ],
+    "all_g_and_accounting_guards_pass": true,
+    "g_guard_semantics": "OPEN_TRADABLE_CAP_WITH_INHERITED_LOCKED_UNTRADABLE_EXCEPTION",
+    "maximum_locked_cap_excess_ntd": 6945.716117250569,
+    "exact_cost10_geo": 0.2547848854263559,
+    "band10_mean_annual_actions": 8717.375,
+    "opportunistic_min_cost_geo": 0.198970511613103,
+    "liquidity_is_hard_research_gate": false,
+    "costs_are_calibrated_realized": false,
+    "freeze_or_production_authorized": false,
+    "year_2026_outcomes_accessed": false
+  },
+  "jev_availability": "INVOKED_IF_CONFIGURED_ELSE_RECORDED_SKIP"
+}
