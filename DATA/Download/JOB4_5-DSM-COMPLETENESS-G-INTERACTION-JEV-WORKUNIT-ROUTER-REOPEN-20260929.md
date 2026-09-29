@@ -94,6 +94,47 @@ Suspected gaps to verify rather than assume:
 
 W1 ends with prioritized missing-condition registry, not a winner.
 
+
+# W1.5 — K1 weak-year root-cause attribution
+
+This work unit is mandatory after W1 completeness audit and before W2 G x DSM tuning.
+
+Goal: determine WHY DSM_K1 performs poorly in weak years/regimes before assigning the defect to G. Do not tune G until this attribution is complete.
+
+Primary diagnostic years include 2019, 2020, 2022 and any other materially weak K1 year identified by same-convention comparison. 2021/2024/2025 are positive controls. Year identity is diagnostic only and must never enter live rules.
+
+For every weak year, decompose at least:
+- selection/ranking error: wrong stock became K1 versus stronger lawful alternatives available at the same decision time;
+- concentration error: selected name was reasonable but K1 concentration amplified an ordinary miss;
+- G exposure/timing error: G allowed too much exposure during deterioration, reduced too late, or prevented useful participation/re-entry;
+- entry timing / ignition error;
+- hold persistence / hysteresis error;
+- weak/no-follow-through proof failure and whether an observable earlier exit existed;
+- challenger/replacement failure: stronger lawful candidate appeared but did not displace incumbent;
+- opportunity scarcity versus avoidable missed opportunity;
+- exit timing / winner-loss asymmetry;
+- action-budget interaction;
+- cost/execution sensitivity where material.
+
+Required counterfactual diagnostics must remain PIT-safe for promotable conclusions. Hindsight/oracle may be used only as labeled upper bounds to identify where value was lost, never as a live feature.
+
+For each weak year produce a causal waterfall / attribution matrix identifying the dominant loss stage(s), evidence strength, whether the cause is shared across multiple years/regimes, and the lawful repair family. Compare with positive-control years so a repair does not destroy the mechanism that created 2021/2024/2025 gains.
+
+Explicitly answer:
+1. Is the weak year primarily a G problem, selection problem, concentration problem, lifecycle problem, replacement problem, or interaction?
+2. Would K2/K3 or dynamic K have reduced the loss using only information available then?
+3. Did a stronger challenger exist while the losing K1 position remained held?
+4. Did observable deterioration precede the realized loss enough to support earlier exit?
+5. Did G state/transition contain useful information before the loss?
+6. Which causes repeat across years and therefore justify a global live rule?
+
+W1.5 terminal artifact: machine-readable weak-year causal attribution matrix + concise root-cause report. W2 may only tune G dimensions supported by W1.5 evidence; non-G causes must be routed to the appropriate DSM mechanism rather than forced into G.
+
+AI routing floor:
+- deterministic trade/code/year attribution extraction: GPT-5.6 Sol/Medium or Luna/Medium only when semantics are fixed;
+- causal interpretation across selection/concentration/G/lifecycle/replacement: GPT-6 Sol/High;
+- final cross-year root-cause synthesis: GPT-6 Sol/High.
+
 # W2 — G x DSM interaction / weak-year repair
 
 Test whether one unchanged, year-agnostic DSM can condition concentration/slots/allocation/hold/exit/replacement/participation on observable G state to improve weak regimes/years while preserving compound wealth. Do not optimize separate live rules for individual years.
