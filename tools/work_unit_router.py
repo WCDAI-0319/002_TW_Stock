@@ -1,0 +1,203 @@
+"""Deterministic work-unit runtime and reuse-first routing over the Jev checkpoint seam.
+
+This module records a decision; it never creates an agent or changes job authority.
+The caller must verify actual runtime handle availability before dispatch.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Sequence
+
+from tools.jev_checkpoints import ADVISER, CheckpointError, evaluate_checkpoint
+
+
+PROFILES = ("LUNA_MEDIUM", "GPT_5_6_SOL_MEDIUM", "GPT_5_6_SOL_HIGH", "GPT_6_SOL_HIGH")
+PROFILE_DETAILS = {
+    "LUNA_MEDIUM": ("GPT-6 Luna", "Medium"),
+    "GPT_5_6_SOL_MEDIUM": ("GPT-5.6 Sol", "Medium"),
+    "GPT_5_6_SOL_HIGH": ("GPT-5.6 Sol", "High"),
+    "GPT_6_SOL_HIGH": ("GPT-6 Sol", "High"),
+}
+TASK_FLOORS = {
+    "mechanical": "LUNA_MEDIUM",
+    "fixed_replay": "LUNA_MEDIUM",
+    "bounded_semantic": "GPT_5_6_SOL_MEDIUM",
+    "causal_reconciliation": "GPT_5_6_SOL_MEDIUM",
+    "hard_causal": "GPT_5_6_SOL_HIGH",
+    "pit_semantics": "GPT_5_6_SOL_HIGH",
+    "cross_module_transfer": "GPT_5_6_SOL_HIGH",
+    "architecture": "GPT_6_SOL_HIGH",
+    "architecture_ceiling": "GPT_6_SOL_HIGH",
+    "terminal_integration": "GPT_6_SOL_HIGH",
+}
+NEW_AGENT_REASONS = {"independent_domain", "independent_review", "intentional_reset", "prior_unavailable", "prior_failed", "prior_untrustworthy"}
+
+
+@dataclass(frozen=True)
+class WorkUnit:
+    work_unit_id: str
+    parent_task_id: str
+    goal: str
+    task_type: str
+    complexity: str = "bounded"
+    semantic_ambiguity: bool = False
+    interaction_depth: int = 1
+    governance_risk: bool = False
+    evidence_conflict: bool = False
+    dependencies: tuple[str, ...] = ()
+    escalation_triggers: tuple[str, ...] = ()
+    lineage: str = ""
+    domain: str = ""
+    scope_paths: tuple[str, ...] = ()
+    parallel_with: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ReuseHandle:
+    handle: str
+    lineage: str
+    domain: str
+    available: bool = True
+    trustworthy: bool = True
+
+
+def minimum_floor(unit: WorkUnit) -> tuple[str, list[str]]:
+    if not unit.work_unit_id or not unit.parent_task_id or not unit.goal:
+        raise CheckpointError("work-unit id, parent task id, and goal are required")
+    if unit.task_type not in TASK_FLOORS or unit.interaction_depth < 1:
+        raise CheckpointError("unknown task type or invalid interaction depth")
+    floor = TASK_FLOORS[unit.task_type]
+    reasons = [f"task_type:{unit.task_type}"]
+    escalations = (
+        (unit.semantic_ambiguity, "semantic_ambiguity", "GPT_5_6_SOL_HIGH"),
+        (unit.governance_risk, "governance_risk", "GPT_5_6_SOL_HIGH"),
+        (unit.interaction_depth >= 3, "three_or_more_interacting_modules", "GPT_6_SOL_HIGH"),
+        (unit.evidence_conflict, "contradictory_evidence", "GPT_6_SOL_HIGH"),
+        (unit.complexity == "architecture", "architecture_complexity", "GPT_6_SOL_HIGH"),
+    )
+    for active, reason, raised in escalations:
+        if active:
+            reasons.append(reason)
+            floor = PROFILES[max(PROFILES.index(floor), PROFILES.index(raised))]
+    return floor, reasons
+
+
+def _reuse(unit: WorkUnit, handles: Sequence[ReuseHandle], *, new_agent_reason: str | None,
+           baton_pointer: str | None) -> tuple[bool, str | None, str | None]:
+    for candidate in handles:
+        if (candidate.available and candidate.trustworthy and candidate.handle
+                and candidate.lineage == unit.lineage and candidate.domain == unit.domain
+                and unit.lineage and unit.domain):
+            return True, candidate.handle, None
+    if new_agent_reason not in NEW_AGENT_REASONS:
+        raise CheckpointError("new agent requires a permitted, recorded reason")
+    if new_agent_reason in {"prior_unavailable", "prior_failed", "prior_untrustworthy"} and not baton_pointer:
+        raise CheckpointError("replacement agent requires a compact baton pointer")
+    if not baton_pointer:
+        raise CheckpointError("new agent requires an exact compact baton pointer")
+    return False, baton_pointer, new_agent_reason
+
+
+def route_work_unit(
+    unit: WorkUnit, *, handles: Sequence[ReuseHandle] = (), adviser: ADVISER | None = None,
+    user_runtime_override: str | None = None, new_agent_reason: str | None = None,
+    baton_pointer: str | None = None, continuing_owner_handle: str | None = None,
+    evidence_hashes: Mapping[str, str] | None = None,
+    cache: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Route one unit; Jev is advisory, floors bind unless explicit user override."""
+    floor, floor_reasons = minimum_floor(unit)
+    if user_runtime_override is not None and user_runtime_override not in PROFILES:
+        raise CheckpointError("unknown user runtime override profile")
+    if continuing_owner_handle:
+        if handles or new_agent_reason or baton_pointer:
+            raise CheckpointError("continuing owner is exclusive of reuse/new-agent inputs")
+        reused, pointer, reason = False, continuing_owner_handle, None
+    else:
+        reused, pointer, reason = _reuse(unit, handles, new_agent_reason=new_agent_reason,
+                                         baton_pointer=baton_pointer)
+    choices = {profile: f"{PROFILE_DETAILS[profile][0]} / {PROFILE_DETAILS[profile][1]}"
+               for profile in PROFILES[PROFILES.index(floor):]}
+    # Jev's typed-choice adapter requires at least two named options before it
+    # appends its own evidence option. Architecture has only one legal profile.
+    choices["NEED_MORE_EVIDENCE"] = "Keep the deterministic floor and request corroboration."
+    scope = {
+        "question": "Which lawful runtime profile is appropriate for this work unit?",
+        "choices": choices,
+        "work_unit_id": unit.work_unit_id,
+        "goal": unit.goal,
+        "task_type": unit.task_type,
+        "dependencies": list(unit.dependencies),
+        "escalation_triggers": list(unit.escalation_triggers),
+    }
+    checkpoint = evaluate_checkpoint(
+        checkpoint="NEXT_RUNTIME_RECOMMENDATION", input_scope=scope,
+        evidence_hashes=evidence_hashes or {},
+        deterministic_facts={"minimum_model_floor": floor, "floor_reasons": floor_reasons,
+                             "user_runtime_override": user_runtime_override},
+        adviser=adviser, cache=cache,
+    )
+    choice = checkpoint.get("result", {}).get("choice") if isinstance(checkpoint.get("result"), Mapping) else None
+    if choice == "NEED_MORE_EVIDENCE":
+        choice = None
+        checkpoint["override_or_fallback"] = "NEED_MORE_EVIDENCE_DETERMINISTIC_FLOOR"
+    elif choice not in PROFILES or choice not in choices:
+        choice = None
+        if checkpoint["state"] in {"INVOKED", "REUSED"}:
+            checkpoint["override_or_fallback"] = "INVALID_ROUTING_CHOICE_DETERMINISTIC_FALLBACK"
+    recommended = choice or floor
+    effective = user_runtime_override or recommended
+    override = "USER_RUNTIME_OVERRIDE" if user_runtime_override else (
+        "JEV_ADVISORY_WITH_FLOOR" if choice else "DETERMINISTIC_FLOOR_FALLBACK")
+    if user_runtime_override:
+        checkpoint["override_or_fallback"] = "USER_RUNTIME_OVERRIDE"
+    model, reasoning = PROFILE_DETAILS[effective]
+    return {
+        "work_unit_id": unit.work_unit_id, "parent_task_id": unit.parent_task_id,
+        "goal": unit.goal, "task_type": unit.task_type, "complexity": unit.complexity,
+        "semantic_ambiguity": unit.semantic_ambiguity, "interaction_depth": unit.interaction_depth,
+        "governance_risk": unit.governance_risk, "evidence_conflict": unit.evidence_conflict,
+        "dependencies": list(unit.dependencies), "recommended_model_class": PROFILE_DETAILS[recommended][0],
+        "recommended_reasoning": PROFILE_DETAILS[recommended][1], "minimum_model_floor": floor,
+        "downgrade_allowed": bool(user_runtime_override),
+        "escalation_triggers": list(unit.escalation_triggers) + floor_reasons,
+        "jev_confidence_or_uncertainty": checkpoint["confidence_or_uncertainty"],
+        "deterministic_override": override, "effective_model_and_reasoning": {"model": model, "reasoning": reasoning},
+        "routing_reason": "; ".join(floor_reasons + [override] + (["CONTINUING_OWNER"] if continuing_owner_handle else [])),
+        "reused_agent_or_thread": reused, "reuse_handle_or_baton_pointer": pointer,
+        "new_agent_reason_if_any": reason, "continuing_owner": bool(continuing_owner_handle),
+        "parallel_with": list(unit.parallel_with),
+        "scope_paths": list(unit.scope_paths), "jev_checkpoint": checkpoint,
+    }
+
+
+def routing_manifest(task_id: str, decisions: Sequence[Mapping[str, Any]], *,
+                     repeated_context_bytes: int | None = None,
+                     compact_baton_bytes: int | None = None) -> dict[str, Any]:
+    """Audit routing decisions and genuine parallel independence (no shared scope/dependency)."""
+    if any(value is not None and (not isinstance(value, int) or value < 0)
+           for value in (repeated_context_bytes, compact_baton_bytes)):
+        raise CheckpointError("context sizes cannot be negative")
+    by_id = {d["work_unit_id"]: d for d in decisions}
+    if len(by_id) != len(decisions) or any(d["parent_task_id"] != task_id for d in decisions):
+        raise CheckpointError("routing decisions must have unique IDs and matching parent task")
+    parallel = []
+    for decision in decisions:
+        for peer_id in decision.get("parallel_with", []):
+            if peer_id not in by_id or peer_id == decision["work_unit_id"]:
+                raise CheckpointError("parallel peer must name a distinct routed work unit")
+            peer = by_id[peer_id]
+            independent = (not set(decision.get("scope_paths", ())) & set(peer.get("scope_paths", ()))
+                           and peer_id not in decision.get("dependencies", ())
+                           and decision["work_unit_id"] not in peer.get("dependencies", ()))
+            if not independent:
+                raise CheckpointError("parallel units share scope or dependency")
+            parallel.append(sorted((decision["work_unit_id"], peer_id)))
+    return {"schema_version": 1, "parent_task_id": task_id, "work_units": list(decisions),
+            "stats": {"reused_handle_count": sum(bool(d["reused_agent_or_thread"]) for d in decisions),
+                      "continuing_owner_count": sum(bool(d.get("continuing_owner")) for d in decisions),
+                      "new_agent_count": sum(bool(d["new_agent_reason_if_any"]) for d in decisions),
+                      "compact_baton_bytes": compact_baton_bytes,
+                      "repeated_context_bytes": repeated_context_bytes,
+                      "independent_parallel_pairs": [list(pair) for pair in sorted({tuple(p) for p in parallel})]}}

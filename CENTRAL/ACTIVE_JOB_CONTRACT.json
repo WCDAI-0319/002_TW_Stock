@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
-  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "contract_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
+  "task_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
   "status": "COMPLETE",
   "mainline_job": "JOB4_5",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-29",
-  "phase": "JOB4_5_DYNAMIC_STATE_MACHINE_FINALIST__AWAITING_USER_DECISION",
-  "objective": "Research and select the highest full 2017-2025 same-chain compounded-wealth Run1-informed Dynamic Portfolio State Machine candidate under a hard maximum of ten total human order actions per day, preserving G/RED, shared-cash and no-leverage semantics; compare against fixed Job4 V4 and the prior A10 finalist.",
+  "phase": "JOB4_5_DSM_G_INTERACTION_RESEARCH_FINALIST__AWAITING_USER_DECISION",
+  "objective": "Close original DSM dispatch by Audit-Repair-Verification, attribute K1 weak-year causes, then compare bounded year-agnostic G x DSM interactions with 2017-2025 same-chain compound wealth and hard total Action10/G/RED/cash guards; implement Jev work-unit router and reuse-first governance.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -42,7 +42,12 @@
     "risk_capacity": "Inherited G/RED exposure limits; opportunity breadth cannot override G.",
     "base_slots": "Search coarse-to-fine in 1..10; allow zero positions where G/opportunity state requires.",
     "bull_expansion_slots": "Test conditional expansion up to 15 only when observable opportunity breadth supports it.",
-    "holding_states": ["STRONG", "NORMAL", "WEAK", "DETERIORATING"],
+    "holding_states": [
+      "STRONG",
+      "NORMAL",
+      "WEAK",
+      "DETERIORATING"
+    ],
     "entry_hold_exit": "Asymmetric decision-time Entry/Hold hysteresis; weak/no-follow-through proof is bounded; true deterioration, lifecycle failure or G contraction can exit.",
     "weak_proof_semantics": "Exact mapped weak labels feed a new bounded 5-session single-weak/3-session repeat-weak research hypothesis; it is not frozen D72 timing, and no feasible candidate recorded a weak exit. BALANCED_ADDON remains unmapped and is not inferred.",
     "replacement": "Require tested decision-time challenger margin; respect shared cash, G and Action10.",
@@ -64,7 +69,9 @@
   },
   "prior_terminal_finalist": {
     "set_type": "UNIQUE_COMPOUND_RETURN_WINNER_AFTER_ACTION10_FILTER",
-    "candidate_ids": ["A10_Q90_D10_ADV25"],
+    "candidate_ids": [
+      "A10_Q90_D10_ADV25"
+    ],
     "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
     "compounded_terminal_wealth": 5.37205626623512,
     "same_chain_geometric_return": 0.20538762381827302,
@@ -92,25 +99,26 @@
     "RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md",
     "DATA/derived/job2_block_e/d63_d65_d72_reconstruction_20260920/",
     "DATA/derived/job3_third_revision/run1_full_recovery_20260923/current_carrier_state_ledger.csv.gz",
-    "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/manifest.json"
+    "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/manifest.json",
+    "RESULTS/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md",
+    "DATA/derived/job45_dsm_reopen_20260929/terminal_manifest.json",
+    "DATA/derived/job45_dsm_reopen_20260929/jev_lifecycle_checkpoints.json",
+    "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-    "active_task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+    "active_task_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
     "completed_blocks": [
-      "PRIMARY_2017_2025_10BPS_DYNAMIC_STATE_MACHINE_MATRIX",
-      "STRICT_TOTAL_ACTION10_AND_G_RED_FEASIBILITY",
-      "MATCHED_SEVEN_CELL_CAUSAL_INTERACTION_MATRIX",
-      "SERIOUS_SURVIVOR_5_10_25BPS_ROBUSTNESS",
-      "G_OPPORTUNITY_IDLE_CASH_AND_ARCHITECTURE_GAP_DECOMPOSITION",
-      "2019_2020_2021_2024_2025_INCUMBENT_COHORT_DIAGNOSTICS",
-      "RUN1_LABEL_TRANSFER_AND_WEAK_PROOF_LIMITATION_RECORDED",
-      "INDEPENDENT_SEMANTIC_AND_GOVERNANCE_REVIEW",
-      "TERMINAL_JEV_LIFECYCLE_AND_SEPARATE_READINESS",
-      "RESEARCH_KNOWLEDGE_REGRESSION_AND_LOCAL_AUDITS"
+      "W3_WORK_UNIT_JEV_ROUTER_DETERMINISTIC_FLOORS_AND_REUSE_POLICY",
+      "W1_AUDIT_REPAIR_VERIFICATION_COMPLETE",
+      "W15_K1_WEAK_YEAR_ROOT_CAUSE_ATTRIBUTION",
+      "W2_G_DSM_YEAR_AGNOSTIC_MATCHED_INTERACTION_AND_COST_REPLAYS",
+      "TWO_INDEPENDENT_SEMANTIC_AND_GOVERNANCE_REVIEWS",
+      "TERMINAL_JEV_LIFECYCLE_ATTEMPT_AND_FALLBACK",
+      "KNOWLEDGE_NON_REGRESSION_AND_EXACT_SHA_CI"
     ],
-    "terminal_gate": "JOB4_5_DYNAMIC_STATE_MACHINE_FINALIST__AWAITING_USER_DECISION"
+    "terminal_gate": "JOB4_5_DSM_G_INTERACTION_RESEARCH_FINALIST__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
     "Preserve Job3 research and JOB3FBM without reopening Job3.",
@@ -126,29 +134,29 @@
     "The prior package remains PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN, with exact fills, capacity, integer routing and calibrated costs unresolved."
   ],
   "reserved_user_decisions": [
-    "Authorize a formal Freeze/production promotion of A10_Q90_D10_ADV25, if desired.",
-    "Authorize broker implementation, integer/odd-lot routing, hard capacity control or calibrated source intake.",
-    "Open Job5, Job6 or 2026 outcomes.",
-    "Choose whether to retain DSM_K1 as research-only or authorize a separately scoped exact-D72/source/execution-validation task."
+    "Choose whether to adopt W2_K_RECENTDOWN5_WEAK2_CONTRACT as research baseline, retain current V4, or request more evidence.",
+    "Separately authorize any formal source/cost/fill intake, Freeze or production promotion.",
+    "Separately authorize Job5, Job6 or 2026 outcome access."
   ],
   "decision_summary": [
-    "DSM_K1 is the highest-wealth feasible candidate at 10 bps, with 70.838978x and 60.5409% same-chain geometric annual equivalent; it is Run1-informed but not an exact D72 weak-proof implementation.",
-    "The strict-total Action10 feasible set includes K1, K3, K5, K5_GSCALED and K1 local variants; all feasible candidates pass total action, cash, no-leverage, G/RED, accounting and no-2026 guards.",
-    "All tested K8/K10 and breadth-expansion/integrated candidates were rejected because required G/RED/lifecycle contractions exceeded ten total actions; no constraint was relaxed.",
-    "K1 exceeds the 50% CAGR aspiration at 5/10/25 bps but has -59.66% worst annual MDD, loses in 2020, and concentrates heavily in 2021; PIT and production execution remain uncertified.",
-    "No feasible candidate recorded a dynamic weak exit; 2025 no-follow-through repair is not demonstrated. BALANCED_ADDON mapping and exact frozen D72 timing remain open. No Freeze or production promotion is authorized."
+    "W1 closed 15 material original requirements: 12 COMPLETE and three VERIFIED_INFEASIBLE; 17 full guard-pass replays plus three precise lifecycle-action rejections. Corrected cap-first base K1-K10 all satisfy strict total daily Action10; the previous blanket K8/K10 rejection was overbroad.",
+    "W1.5 found repeated weak-name selection and concentration amplification; G timing is contributory but insufficient, and broad G tightening discards positive controls.",
+    "W2_K_RECENTDOWN5_WEAK2_CONTRACT is the highest-wealth lawful research candidate: 72.246382x versus same-source K1 70.838978x at 10bps; it passes G/RED, strict total Action10, shared-cash, no-leverage, accounting and no-2026 guards at 5/10/25bps.",
+    "The W2 candidate has fourteen trigger days, 200 later two-STRONG holdings days above desired K1, and one non-STRONG contraction; 2019 positive return rises and 2020/2022 losses shrink, but concentration, 2021 dependence, PIT/source and fill/cost uncertainty remain.",
+    "Jev availability was checked at all ten lifecycle checkpoints; all were skipped because credentials were unavailable. Two independent terminal reviews accepted the evidence; no recommendation was fabricated.",
+    "Fixed V4 remains canonical research baseline. No research-baseline adoption, Freeze, production promotion, Job5/6 transition or 2026 outcome access is authorized."
   ],
-  "terminal_evidence": "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
-  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main 6c35d2393bdec0f5eda4e3881cde593f363dfe1c; RUNNING dispatch a54c4f502c319553d25e7f12648d1b09670ee212; input blob b94003111906d77548ebde30f1aeee759794271b; fixed V4, prior A10 and all earlier Job3/Job4.5 evidence preserved.",
+  "terminal_evidence": "RESULTS/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md",
+  "provenance": "User-authorized same-Job4.5 GOVERNANCE_REOPEN at fixed main 3f3295c8e4fea490d97a455fd1793b024fc49293; gpt-dispatch RUNNING lock 0de4213f4a6f897a2981d7d437cf079f5b46164e; input blob 3631f91a3d6320ba9362f5a406b1b10d84cbe736; fixed V4 and prior evidence preserved; exact source/replay hashes in terminal manifest.",
   "prior_terminal": {
-    "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+    "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
     "status": "COMPLETE",
-    "evidence": "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
-    "current_disposition": "PRESERVED_MATCHED_INCUMBENT_EVIDENCE; NO_FREEZE_AUTHORIZED"
+    "evidence": "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+    "current_disposition": "FORMALLY_CORRECTED_K8_K10_OVERBROAD_REJECTION; K1_RETAINED_AS_MATCHED_PRIOR_EVIDENCE"
   },
   "research_knowledge_required": true,
-  "terminal_status_sync_token": "JOB45DSM",
-  "terminal_manifest": "DATA/derived/job45_dynamic_state_machine_20260929/terminal_manifest.json",
+  "terminal_status_sync_token": "JOB45DSM3",
+  "terminal_manifest": "DATA/derived/job45_dsm_reopen_20260929/terminal_manifest.json",
   "fixed_preexecution_architecture": {
     "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",

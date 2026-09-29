@@ -1,0 +1,2254 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
+  "work_unit": "W1.5_K1_WEAK_YEAR_CAUSAL_ATTRIBUTION",
+  "status": "DIAGNOSTIC_COMPLETE_WITH_IDENTIFIED_UNKNOWN_COUNTERFACTUALS",
+  "uses_2026_outcomes": false,
+  "scope": "2017-2025 same-chain 10bps W1 verified K1/K2/K3/K5; years 2019/2020/2022 weak, 2021/2024/2025 positive controls; 2018 and 2023 not materially weak by K1 absolute/0050 comparison.",
+  "method": "Gross code price P&L plus portfolio costs is an exact additive annual accounting waterfall. K2/K3/K5 are fixed-policy matched replays, not decision-time oracle switching. G attribution is contemporaneous, not predictive by itself. Event prices are execution-open diagnostics; only emitted decision score, state, opportunity breadth, and G cap are decision-time proxies. Exact queue ranks and lot-level proof are unavailable.",
+  "source_paths": [
+    "DATA\\derived\\job45_dsm_reopen_20260929\\w1_coverage.json",
+    "DATA\\derived\\job45_dsm_reopen_20260929\\w1_repair_guard_matrix.csv",
+    "DATA\\derived\\job45_dsm_reopen_20260929\\concentration_report.md",
+    "DATA\\derived\\job45_dsm_reopen_20260929\\run1_fidelity_audit.json",
+    "DATA\\derived\\job45_dsm_reopen_20260929\\w1_verified\\replays\\DSM_K{1,2,3,5}_CAPFIRST_V2",
+    "DATA\\derived\\job45_dynamic_state_machine_20260929\\incumbent_year_comparison.csv"
+  ],
+  "year_matrix": [
+    {
+      "year": 2019,
+      "role": "WEAK",
+      "k1_exact_accounting_waterfall_ntd": {
+        "gross_positive_code_price_pnl": 280668.27451955987,
+        "gross_negative_code_price_pnl": -167602.68849341216,
+        "transaction_cost": -36731.706363138444,
+        "net_portfolio_pnl": 76333.87966300943
+      },
+      "matched_fixed_policy_metrics": {
+        "K1": {
+          "yearly_return": 0.07633387966300953,
+          "mdd": -0.33646539110180473,
+          "mean_gross_utilization": 0.7720581682333999,
+          "mean_g_cap_utilization": 0.9833116628936326,
+          "mean_g_required_cash": 0.22355371900826443,
+          "mean_opportunity_required_cash": 0.004132231404958678,
+          "mean_avoidable_idle_cash": 0.0018022146606559977,
+          "mean_effective_holdings": 1.0,
+          "mean_strong_opportunity_breadth": 110.65289256198348,
+          "dynamic_entries": 7.0,
+          "dynamic_replacements": 1.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 36731.706363138444,
+          "portfolio_pnl_ntd": 76333.87966300943,
+          "maximum_total_actions_per_day": 2.0,
+          "action_count": 201.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3613007842291296
+        },
+        "K2": {
+          "yearly_return": 0.2559028663316951,
+          "mdd": -0.19455906405953594,
+          "mean_gross_utilization": 0.7680785060994024,
+          "mean_g_cap_utilization": 0.9784334904972891,
+          "mean_g_required_cash": 0.22355371900826443,
+          "mean_opportunity_required_cash": 0.007851239669421486,
+          "mean_avoidable_idle_cash": 0.0018488878057090492,
+          "mean_effective_holdings": 1.9799333708915348,
+          "mean_strong_opportunity_breadth": 110.63636363636364,
+          "dynamic_entries": 15.0,
+          "dynamic_replacements": 2.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 40608.5395642305,
+          "portfolio_pnl_ntd": 255902.8663316951,
+          "maximum_total_actions_per_day": 4.0,
+          "action_count": 403.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3613007842291296
+        },
+        "K3": {
+          "yearly_return": 0.15987686872670026,
+          "mdd": -0.2671862614369367,
+          "mean_gross_utilization": 0.7646314236840411,
+          "mean_g_cap_utilization": 0.9741364183031784,
+          "mean_g_required_cash": 0.22355371900826443,
+          "mean_opportunity_required_cash": 0.011019283746556476,
+          "mean_avoidable_idle_cash": 0.0017768893520362348,
+          "mean_effective_holdings": 2.9500625388132424,
+          "mean_strong_opportunity_breadth": 110.63223140495867,
+          "dynamic_entries": 26.0,
+          "dynamic_replacements": 4.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 37607.101149592665,
+          "portfolio_pnl_ntd": 159876.8687267003,
+          "maximum_total_actions_per_day": 4.0,
+          "action_count": 571.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3613007842291296
+        },
+        "K5": {
+          "yearly_return": 0.1797066533886278,
+          "mdd": -0.21257854471890802,
+          "mean_gross_utilization": 0.7644892948974092,
+          "mean_g_cap_utilization": 0.9741459061741227,
+          "mean_g_required_cash": 0.22355371900826443,
+          "mean_opportunity_required_cash": 0.010413223140495868,
+          "mean_avoidable_idle_cash": 0.002285435058920991,
+          "mean_effective_holdings": 4.872597784709596,
+          "mean_strong_opportunity_breadth": 110.6198347107438,
+          "dynamic_entries": 42.0,
+          "dynamic_replacements": 6.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 37052.43131712498,
+          "portfolio_pnl_ntd": 179706.6533886278,
+          "maximum_total_actions_per_day": 6.0,
+          "action_count": 842.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3613007842291296
+        }
+      },
+      "fixed_v4_return": 0.147843508443471,
+      "prior_a10_return_not_strict_action_comparable": 0.1414537278805312,
+      "k1_bottom_gross_code_pnl_ntd": {
+        "6667": -75758.29685279405,
+        "4304": -41892.046573815984,
+        "8059": -30603.13640869003,
+        "3704": -15082.56508187633,
+        "3037": -4266.64357623578,
+        "2387": 6118.969132623188
+      },
+      "k1_top_gross_code_pnl_ntd": {
+        "4536": 266265.4441940732,
+        "4958": 8283.861192863491,
+        "2387": 6118.969132623188,
+        "3037": -4266.64357623578,
+        "3704": -15082.56508187633,
+        "8059": -30603.13640869003
+      },
+      "focused_code_gross_pnl_by_fixed_k_ntd": {
+        "4536": {
+          "K1": 266265.4441940732,
+          "K2": 138342.10062137668,
+          "K3": 88609.1076055119,
+          "K5": 49983.939120400646
+        },
+        "8059": {
+          "K1": -30603.13640869003,
+          "K2": 5679.43210503018,
+          "K3": 72137.53218607676,
+          "K5": 50847.60399414351
+        },
+        "6667": {
+          "K1": -75758.29685279405,
+          "K2": 114944.20411893485,
+          "K3": 68613.85499452044,
+          "K5": 47451.78358400023
+        },
+        "3363": {
+          "K1": 0.0,
+          "K2": 152242.3873111138,
+          "K3": 100286.51222355966,
+          "K5": 55637.69983170582
+        }
+      },
+      "g_state_contemporaneous_attribution": {
+        "GREEN": {
+          "sessions": 51,
+          "nav_change_ntd": 14321.255451144883,
+          "mean_gross_nav": 0.9803921568627451,
+          "mean_allowed_cap": 1.0
+        },
+        "ORANGE": {
+          "sessions": 45,
+          "nav_change_ntd": 250059.23124392028,
+          "mean_gross_nav": 0.5005804877685164,
+          "mean_allowed_cap": 0.5
+        },
+        "RED": {
+          "sessions": 2,
+          "nav_change_ntd": 15227.246047433,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YEAR_RESET_NO_PRIOR_SESSION": {
+          "sessions": 1,
+          "nav_change_ntd": 0.0,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YELLOW": {
+          "sessions": 143,
+          "nav_change_ntd": -203273.85307948873,
+          "mean_gross_nav": 0.7993842990412556,
+          "mean_allowed_cap": 0.8
+        }
+      },
+      "decision_date_g_and_breadth_evidence": {
+        "2019-09-17": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 94,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1142233.177079934
+        },
+        "2019-09-26": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 89,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1199459.4055467155
+        },
+        "2019-11-15": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.7999999999999999,
+          "strong_opportunity_breadth": 91,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1123391.2925843531
+        },
+        "2019-11-22": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.9980019980019982,
+          "strong_opportunity_breadth": 85,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1162699.2598502513
+        },
+        "2019-12-26": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 38,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1063304.231240618
+        }
+      },
+      "k1_funded_event_evidence": {
+        "4536": {
+          "first_funded_event_date": "2019-01-03",
+          "first_funded_execution_open_price": 108.0,
+          "first_funded_score": 4.329252950760065,
+          "first_funded_state": "NORMAL",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": null,
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2019-01-03",
+              "score": 4.329252950760065
+            },
+            {
+              "date": "2019-01-04",
+              "score": 5.427852667935145
+            },
+            {
+              "date": "2019-03-14",
+              "score": 5.291166593605322
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2019-04-08",
+              "transition": "EXIT_REPLACED_BY_ADVANTAGED_CHALLENGER",
+              "execution_open_price": 155.0
+            }
+          ],
+          "last_event_date": "2019-04-08"
+        },
+        "8059": {
+          "first_funded_event_date": "2019-09-17",
+          "first_funded_execution_open_price": 16.2,
+          "first_funded_score": 6.817967155721638,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2019-11-15",
+            "price": 14.55
+          },
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2019-09-17",
+              "score": 6.817967155721638
+            },
+            {
+              "date": "2019-09-26",
+              "score": 4.984897883972947
+            },
+            {
+              "date": "2019-11-15",
+              "score": 4.890356454930224
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2019-11-22",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 15.25
+            }
+          ],
+          "last_event_date": "2019-11-22"
+        },
+        "6667": {
+          "first_funded_event_date": "2019-11-22",
+          "first_funded_execution_open_price": 78.1,
+          "first_funded_score": 6.779208132678236,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": null,
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2019-11-22",
+              "score": 6.779208132678236
+            },
+            {
+              "date": "2019-12-25",
+              "score": 6.768965865722937
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2019-12-26",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 72.2
+            }
+          ],
+          "last_event_date": "2019-12-26"
+        }
+      },
+      "causal_dimensions": {
+        "selection_ranking": {
+          "finding": "EX_POST_MISROUTING_BUT_EX_ANTE_RANK_ERROR_UNKNOWN",
+          "evidence": "Matched wider-K admissions and per-code P&L; complete daily scored queue absent."
+        },
+        "concentration": {
+          "finding": "DOMINANT_AMPLIFIER",
+          "evidence": "K1 mean effective holdings 1.000; matched K2/K3/K5 annual returns in matched_fixed_policy_metrics."
+        },
+        "g_exposure_timing": {
+          "finding": "MIXED_NOT_PRIMARY",
+          "evidence": "Same G caps across matched K runs; exact G-state attribution and dated cap changes included."
+        },
+        "entry_ignition_timing": {
+          "finding": "POSSIBLE_BUT_COUNTERFACTUAL_UNTESTED",
+          "evidence": "Funded admission date, score, state and same-date G cap included; no alternate-entry replay."
+        },
+        "hold_hysteresis": {
+          "finding": "PIT_SCORE_LEAD_IN_SOME_NAMES_NOT_PROVEN_NET_BENEFIT",
+          "evidence": "Funded score changes and explicit stock-deterioration exits included; trade-open prices are diagnostic only."
+        },
+        "weak_no_follow_through_proof": {
+          "finding": "INACTIVE_EXACT_D72_UNAVAILABLE",
+          "evidence": "K1 dynamic weak exits 0; W1 Run1 fidelity records exact D72 source/lot gaps."
+        },
+        "challenger_replacement": {
+          "finding": "STRONGER_CHALLENGER_UNIDENTIFIED",
+          "evidence": "K1 replacement pairs 1; full daily incumbent-versus-queue margins not emitted."
+        },
+        "opportunity_scarcity": {
+          "finding": "BREADTH_NOT_SCARCE__ACTIONABLE_QUALITY_UNKNOWN",
+          "evidence": "Mean strong breadth 110.65; opportunity-required cash fraction 0.0041."
+        },
+        "exit_winner_loss_asymmetry": {
+          "finding": "LOSER_EXIT_LAG_POSSIBLE__BLANKET_EXIT_HARMS_CONTROL",
+          "evidence": "2019/2020/2022 loser transitions versus 2021 2609 early drawdown and later +3.579m captured gross P&L."
+        },
+        "action_budget": {
+          "finding": "NOT_BINDING_IN_K1_OR_MATCHED_K2_K3_K5",
+          "evidence": "K1 maximum total actions/day 2; matched K maxima [4, 4, 6]; all <=10."
+        },
+        "cost_execution": {
+          "finding": "SECONDARY_NOT_PRIMARY__FRACTIONAL_EXECUTION_LIMITATION",
+          "evidence": "K1 exact cost 36731.71 NTD on 1m annual start; matched-K return direction persists at 10bps. Execution is continuous-fractional-equivalent."
+        }
+      },
+      "assessment": {
+        "primary_cause": "K1 concentration plus lifecycle/selection interaction; not G-only. A large early winner was followed by several single-name weak outcomes.",
+        "selection_vs_concentration": "The first K2 alternative 3363 was scored 4.066 versus funded K1 4536 at 4.329 on 2019-01-03; ex-post outperformance is not proof the ranker was wrong ex ante. Concentration amplified later K1 6667/8059 losses.",
+        "g_lead": "MIXED: YELLOW sessions lost 203274 NTD, but ORANGE gained 250059 NTD; 6667 entered on a GREEN cap-1.0 day. No monotone G-only repair is identified.",
+        "earlier_deterioration": "8059 event score fell 6.818 to 4.985 on 2019-09-26 and remained funded until 2019-11-22; this is a decision-time lead. Whether earlier exit improves full-chain wealth is untested.",
+        "stronger_challenger_while_held": "UNKNOWN: K2/K3 funded alternatives at the same decision times, but exact incumbent-versus-queue score/margin and eligibility are not logged in replay outputs.",
+        "k2_k3_dynamic_k": "Matched fixed K2/K3/K5 gave 25.59/15.99/17.97% versus K1 7.63%; dynamic-K improvement at decision time remains untested.",
+        "repeatable_repair_family": "Selective concentration/hold proof when stock evidence weakens; not year identity or standalone G cap.",
+        "confidence": "MODERATE"
+      }
+    },
+    {
+      "year": 2020,
+      "role": "WEAK",
+      "k1_exact_accounting_waterfall_ntd": {
+        "gross_positive_code_price_pnl": 324724.22679620306,
+        "gross_negative_code_price_pnl": -603967.3989377839,
+        "transaction_cost": -25016.58067873315,
+        "net_portfolio_pnl": -304259.75282031356
+      },
+      "matched_fixed_policy_metrics": {
+        "K1": {
+          "yearly_return": -0.3042597528203136,
+          "mdd": -0.5966368852676517,
+          "mean_gross_utilization": 0.7984191777006512,
+          "mean_g_cap_utilization": 0.9386781795184144,
+          "mean_g_required_cash": 0.19673469387755102,
+          "mean_opportunity_required_cash": 0.004081632653061225,
+          "mean_avoidable_idle_cash": 0.0019152775175546553,
+          "mean_effective_holdings": 1.0,
+          "mean_strong_opportunity_breadth": 74.57551020408164,
+          "dynamic_entries": 10.0,
+          "dynamic_replacements": 1.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 25016.58067873315,
+          "portfolio_pnl_ntd": -304259.75282031356,
+          "maximum_total_actions_per_day": 2.0,
+          "action_count": 167.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3014473166132185
+        },
+        "K2": {
+          "yearly_return": 0.1699684492378477,
+          "mdd": -0.32324953800450984,
+          "mean_gross_utilization": 0.7920479370353547,
+          "mean_g_cap_utilization": 0.9301498055397439,
+          "mean_g_required_cash": 0.196734693877551,
+          "mean_opportunity_required_cash": 0.009183673469387756,
+          "mean_avoidable_idle_cash": 0.0031412986156325847,
+          "mean_effective_holdings": 1.9159395387773488,
+          "mean_strong_opportunity_breadth": 74.57551020408164,
+          "dynamic_entries": 19.0,
+          "dynamic_replacements": 1.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 36381.252020315645,
+          "portfolio_pnl_ntd": 169968.4492378477,
+          "maximum_total_actions_per_day": 3.0,
+          "action_count": 421.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3014473166132185
+        },
+        "K3": {
+          "yearly_return": 0.27521833721758093,
+          "mdd": -0.2712602127459578,
+          "mean_gross_utilization": 0.7943468980990159,
+          "mean_g_cap_utilization": 0.9326514709934595,
+          "mean_g_required_cash": 0.19673469387755102,
+          "mean_opportunity_required_cash": 0.007210884353741497,
+          "mean_avoidable_idle_cash": 0.0026595317289483072,
+          "mean_effective_holdings": 2.87667286512927,
+          "mean_strong_opportunity_breadth": 74.56326530612245,
+          "dynamic_entries": 24.0,
+          "dynamic_replacements": 3.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 41271.6598141052,
+          "portfolio_pnl_ntd": 275218.337217581,
+          "maximum_total_actions_per_day": 4.0,
+          "action_count": 607.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3014473166132185
+        },
+        "K5": {
+          "yearly_return": 0.293645075864172,
+          "mdd": -0.2584016025272744,
+          "mean_gross_utilization": 0.7935728492120925,
+          "mean_g_cap_utilization": 0.9320245922638464,
+          "mean_g_required_cash": 0.19673469387755102,
+          "mean_opportunity_required_cash": 0.007102040816326529,
+          "mean_avoidable_idle_cash": 0.0033669242578416537,
+          "mean_effective_holdings": 4.7859043371804715,
+          "mean_strong_opportunity_breadth": 74.55510204081632,
+          "dynamic_entries": 39.0,
+          "dynamic_replacements": 5.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 41376.15976712538,
+          "portfolio_pnl_ntd": 293645.0758641721,
+          "maximum_total_actions_per_day": 7.0,
+          "action_count": 963.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3014473166132185
+        }
+      },
+      "fixed_v4_return": 0.5921840573718049,
+      "prior_a10_return_not_strict_action_comparable": 0.4231522775659779,
+      "k1_bottom_gross_code_pnl_ntd": {
+        "4760": -234462.33487864363,
+        "4702": -229227.46732432762,
+        "5603": -56274.96730822101,
+        "3693": -40714.725161232695,
+        "2406": -29735.091047090275,
+        "4934": -13552.813218268691
+      },
+      "k1_top_gross_code_pnl_ntd": {
+        "4743": 264829.5977933106,
+        "3540": 31641.337472926796,
+        "5269": 16035.104093763051,
+        "1414": 12218.187436202626,
+        "4934": -13552.813218268691,
+        "2406": -29735.091047090275
+      },
+      "focused_code_gross_pnl_by_fixed_k_ntd": {
+        "4702": {
+          "K1": -229227.46732432762,
+          "K2": -94266.532141454,
+          "K3": -63213.02859118173,
+          "K5": -40611.339025826754
+        },
+        "4760": {
+          "K1": -234462.33487864363,
+          "K2": -133860.5399911794,
+          "K3": -96714.74265128221,
+          "K5": 28670.294119810485
+        },
+        "3067": {
+          "K1": 0.0,
+          "K2": 100699.60146149603,
+          "K3": 71757.6104353185,
+          "K5": 47452.498916779354
+        },
+        "3373": {
+          "K1": 0.0,
+          "K2": 0.0,
+          "K3": 220774.78293315723,
+          "K5": 141123.74743891103
+        },
+        "3552": {
+          "K1": 0.0,
+          "K2": 220600.7336345954,
+          "K3": 159816.54894840246,
+          "K5": 99285.41525814087
+        },
+        "6169": {
+          "K1": 0.0,
+          "K2": 68964.99399179274,
+          "K3": 146774.2560725793,
+          "K5": 68828.00555339413
+        }
+      },
+      "g_state_contemporaneous_attribution": {
+        "GREEN": {
+          "sessions": 111,
+          "nav_change_ntd": 148735.2118930063,
+          "mean_gross_nav": 0.990990990990991,
+          "mean_allowed_cap": 1.0
+        },
+        "ORANGE": {
+          "sessions": 34,
+          "nav_change_ntd": -102398.03203519352,
+          "mean_gross_nav": 0.4973008424522773,
+          "mean_allowed_cap": 0.5
+        },
+        "RED": {
+          "sessions": 13,
+          "nav_change_ntd": -34414.500302964705,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YEAR_RESET_NO_PRIOR_SESSION": {
+          "sessions": 1,
+          "nav_change_ntd": 0.0,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YELLOW": {
+          "sessions": 86,
+          "nav_change_ntd": -316182.4323751616,
+          "mean_gross_nav": 0.7988891848056059,
+          "mean_allowed_cap": 0.7999999999999999
+        }
+      },
+      "decision_date_g_and_breadth_evidence": {
+        "2020-01-03": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.9990009990009993,
+          "strong_opportunity_breadth": 0,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1006266.4608119155
+        },
+        "2020-01-14": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 40,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 936432.9171669532
+        },
+        "2020-01-31": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5000000000000001,
+          "strong_opportunity_breadth": 56,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 802719.0810087221
+        },
+        "2020-02-03": {
+          "g_cap_for_open": 0.0,
+          "gross_open_over_nav": 0.0,
+          "strong_opportunity_breadth": 57,
+          "desired_slot_count": 0,
+          "nav_close_ntd": 768571.6017989342
+        },
+        "2020-02-07": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.7999999999999999,
+          "strong_opportunity_breadth": 65,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 742007.3164614467
+        },
+        "2020-02-13": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8000000000000002,
+          "strong_opportunity_breadth": 76,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 720903.1557423586
+        },
+        "2020-02-20": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 83,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 641761.7548900939
+        },
+        "2020-02-25": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 84,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 645146.8143377103
+        },
+        "2020-03-13": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 90,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 534016.4950896321
+        },
+        "2020-03-16": {
+          "g_cap_for_open": 0.0,
+          "gross_open_over_nav": 0.0,
+          "strong_opportunity_breadth": 89,
+          "desired_slot_count": 0,
+          "nav_close_ntd": 533749.4739964553
+        },
+        "2020-03-27": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 68,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 542319.5110805904
+        },
+        "2020-07-01": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.9985034856771463,
+          "strong_opportunity_breadth": 92,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 517904.43635550863
+        }
+      },
+      "k1_funded_event_evidence": {
+        "4702": {
+          "first_funded_event_date": "2020-01-03",
+          "first_funded_execution_open_price": 13.75,
+          "first_funded_score": 5.454773642299218,
+          "first_funded_state": "NORMAL",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2020-01-14",
+            "price": 11.6
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2020-01-31",
+            "price": 10.6
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2020-01-03",
+              "score": 5.454773642299218
+            }
+          ],
+          "explicit_exit_events": [],
+          "last_event_date": "2020-02-03"
+        },
+        "4760": {
+          "first_funded_event_date": "2020-02-07",
+          "first_funded_execution_open_price": 85.3,
+          "first_funded_score": 6.819266677276215,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2020-02-13",
+            "price": 75.0
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2020-02-20",
+            "price": 65.2
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2020-02-07",
+              "score": 6.819266677276215
+            },
+            {
+              "date": "2020-04-24",
+              "score": 6.819704832931306
+            },
+            {
+              "date": "2020-06-18",
+              "score": 6.650743847366342
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2020-07-01",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 77.8
+            }
+          ],
+          "last_event_date": "2020-07-01"
+        }
+      },
+      "causal_dimensions": {
+        "selection_ranking": {
+          "finding": "EX_POST_MISROUTING_BUT_EX_ANTE_RANK_ERROR_UNKNOWN",
+          "evidence": "Matched wider-K admissions and per-code P&L; complete daily scored queue absent."
+        },
+        "concentration": {
+          "finding": "DOMINANT_AMPLIFIER",
+          "evidence": "K1 mean effective holdings 1.000; matched K2/K3/K5 annual returns in matched_fixed_policy_metrics."
+        },
+        "g_exposure_timing": {
+          "finding": "INTERACTION_POSSIBLE",
+          "evidence": "Same G caps across matched K runs; exact G-state attribution and dated cap changes included."
+        },
+        "entry_ignition_timing": {
+          "finding": "POSSIBLE_BUT_COUNTERFACTUAL_UNTESTED",
+          "evidence": "Funded admission date, score, state and same-date G cap included; no alternate-entry replay."
+        },
+        "hold_hysteresis": {
+          "finding": "PIT_SCORE_LEAD_IN_SOME_NAMES_NOT_PROVEN_NET_BENEFIT",
+          "evidence": "Funded score changes and explicit stock-deterioration exits included; trade-open prices are diagnostic only."
+        },
+        "weak_no_follow_through_proof": {
+          "finding": "INACTIVE_EXACT_D72_UNAVAILABLE",
+          "evidence": "K1 dynamic weak exits 0; W1 Run1 fidelity records exact D72 source/lot gaps."
+        },
+        "challenger_replacement": {
+          "finding": "STRONGER_CHALLENGER_UNIDENTIFIED",
+          "evidence": "K1 replacement pairs 1; full daily incumbent-versus-queue margins not emitted."
+        },
+        "opportunity_scarcity": {
+          "finding": "BREADTH_NOT_SCARCE__ACTIONABLE_QUALITY_UNKNOWN",
+          "evidence": "Mean strong breadth 74.58; opportunity-required cash fraction 0.0041."
+        },
+        "exit_winner_loss_asymmetry": {
+          "finding": "LOSER_EXIT_LAG_POSSIBLE__BLANKET_EXIT_HARMS_CONTROL",
+          "evidence": "2019/2020/2022 loser transitions versus 2021 2609 early drawdown and later +3.579m captured gross P&L."
+        },
+        "action_budget": {
+          "finding": "NOT_BINDING_IN_K1_OR_MATCHED_K2_K3_K5",
+          "evidence": "K1 maximum total actions/day 2; matched K maxima [3, 4, 7]; all <=10."
+        },
+        "cost_execution": {
+          "finding": "SECONDARY_NOT_PRIMARY__FRACTIONAL_EXECUTION_LIMITATION",
+          "evidence": "K1 exact cost 25016.58 NTD on 1m annual start; matched-K return direction persists at 10bps. Execution is continuous-fractional-equivalent."
+        }
+      },
+      "assessment": {
+        "primary_cause": "Concentration of 4702/4760 losses plus capital routing away from already lawful alternatives; G reduced exposure only after substantial initial drawdown and later permitted re-entry. Selection, lifecycle, and G interact.",
+        "selection_vs_concentration": "K1 4702/4760 gross price P&L was -463689 NTD; K3 admitted positive contributors 3373/3552/6169 while K1 held its narrow path. Their future gains are oracle outcomes, not decision-time rankings.",
+        "g_lead": "YES BUT INSUFFICIENT: cap fell to 0.8 on 2020-01-07, 0.5 on 01-31, RED on 02-03; fell again to 0.5 on 02-25 and RED on 03-16. K1 nevertheless lost 316182 NTD on YELLOW-state sessions and 102398 on ORANGE.",
+        "earlier_deterioration": "Execution-event 4702 price had fallen >10% by 2020-01-14; 4760 >10% by 02-13 and >20% by 02-20, with explicit stock-specific exit only 07-01. Open-price declines are diagnostic, not prior-close live triggers; the funded event score stayed near 6.819 until June.",
+        "stronger_challenger_while_held": "UNKNOWN: lawful K2/K3 alternatives were funded, including 3067 on 2020-02-07, but their exact replacement margin against the K1 incumbent cannot be reconstructed from emitted events.",
+        "k2_k3_dynamic_k": "Matched K2/K3/K5 returns were +17.00/+27.52/+29.36% versus K1 -30.43%; these are fixed predeclared K policies, not hindsight switching. Dynamic-K improvement remains untested.",
+        "repeatable_repair_family": "G-fragility x concentration and stock-level proof/hold interaction; avoid blanket price-only exit because 2021 control suffered a deeper early decline before winning.",
+        "confidence": "HIGH_FOR_MATCHED_K_AND_LOSS_CODES__MODERATE_FOR_MECHANISM"
+      }
+    },
+    {
+      "year": 2021,
+      "role": "POSITIVE_CONTROL",
+      "k1_exact_accounting_waterfall_ntd": {
+        "gross_positive_code_price_pnl": 5510858.61451133,
+        "gross_negative_code_price_pnl": 0,
+        "transaction_cost": -74625.59022322732,
+        "net_portfolio_pnl": 5436233.024288103
+      },
+      "matched_fixed_policy_metrics": {
+        "K1": {
+          "yearly_return": 5.436233024288103,
+          "mdd": -0.4873896497979596,
+          "mean_gross_utilization": 0.8622870596678142,
+          "mean_g_cap_utilization": 0.9917464390143782,
+          "mean_g_required_cash": 0.13237704918032786,
+          "mean_opportunity_required_cash": 0.004098360655737705,
+          "mean_avoidable_idle_cash": 0.0027663761860804562,
+          "mean_effective_holdings": 1.0,
+          "mean_strong_opportunity_breadth": 92.65573770491804,
+          "dynamic_entries": 3.0,
+          "dynamic_replacements": 0.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 74625.59022322732,
+          "portfolio_pnl_ntd": 5436233.024288103,
+          "maximum_total_actions_per_day": 2.0,
+          "action_count": 156.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.1991107849221596
+        },
+        "K2": {
+          "yearly_return": 1.88859794738954,
+          "mdd": -0.43636829355848017,
+          "mean_gross_utilization": 0.8542594898981459,
+          "mean_g_cap_utilization": 0.9817723707615571,
+          "mean_g_required_cash": 0.13237704918032786,
+          "mean_opportunity_required_cash": 0.010655737704918034,
+          "mean_avoidable_idle_cash": 0.00371045758240888,
+          "mean_effective_holdings": 1.9405815159381616,
+          "mean_strong_opportunity_breadth": 92.64344262295081,
+          "dynamic_entries": 13.0,
+          "dynamic_replacements": 2.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 60255.267425315345,
+          "portfolio_pnl_ntd": 1888597.9473895398,
+          "maximum_total_actions_per_day": 3.0,
+          "action_count": 415.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.1991107849221596
+        },
+        "K3": {
+          "yearly_return": 2.1616939276942055,
+          "mdd": -0.3983278714806401,
+          "mean_gross_utilization": 0.8505512502666613,
+          "mean_g_cap_utilization": 0.9764122131599402,
+          "mean_g_required_cash": 0.13237704918032786,
+          "mean_opportunity_required_cash": 0.014754098360655738,
+          "mean_avoidable_idle_cash": 0.003296016269757315,
+          "mean_effective_holdings": 2.9063484264982153,
+          "mean_strong_opportunity_breadth": 92.6311475409836,
+          "dynamic_entries": 27.0,
+          "dynamic_replacements": 5.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 71721.58464151609,
+          "portfolio_pnl_ntd": 2161693.9276942057,
+          "maximum_total_actions_per_day": 4.0,
+          "action_count": 601.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.1991107849221596
+        },
+        "K5": {
+          "yearly_return": 0.9776698729918598,
+          "mdd": -0.38743557830295483,
+          "mean_gross_utilization": 0.8528795382537112,
+          "mean_g_cap_utilization": 0.9791008225289215,
+          "mean_g_required_cash": 0.13237704918032786,
+          "mean_opportunity_required_cash": 0.012131147540983604,
+          "mean_avoidable_idle_cash": 0.0034258784005544384,
+          "mean_effective_holdings": 4.906853671903715,
+          "mean_strong_opportunity_breadth": 92.60655737704919,
+          "dynamic_entries": 46.0,
+          "dynamic_replacements": 8.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 56560.961123386674,
+          "portfolio_pnl_ntd": 977669.8729918599,
+          "maximum_total_actions_per_day": 7.0,
+          "action_count": 964.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.1991107849221596
+        }
+      },
+      "fixed_v4_return": 0.4931199364650753,
+      "prior_a10_return_not_strict_action_comparable": 0.4016475268741608,
+      "k1_bottom_gross_code_pnl_ntd": {
+        "3555": 544735.697605443,
+        "6104": 1387372.6940913233,
+        "2609": 3578750.222814563
+      },
+      "k1_top_gross_code_pnl_ntd": {
+        "2609": 3578750.222814563,
+        "6104": 1387372.6940913233,
+        "3555": 544735.697605443
+      },
+      "focused_code_gross_pnl_by_fixed_k_ntd": {
+        "2609": {
+          "K1": 3578750.222814563,
+          "K2": 1562954.9837510576,
+          "K3": 1049397.4045100913,
+          "K5": 508785.8511152294
+        },
+        "6104": {
+          "K1": 1387372.6940913233,
+          "K2": 425156.5875134169,
+          "K3": 280780.4764294448,
+          "K5": 99566.14574564224
+        }
+      },
+      "g_state_contemporaneous_attribution": {
+        "GREEN": {
+          "sessions": 106,
+          "nav_change_ntd": 8178419.479308146,
+          "mean_gross_nav": 0.9905660377358491,
+          "mean_allowed_cap": 1.0
+        },
+        "ORANGE": {
+          "sessions": 13,
+          "nav_change_ntd": -314235.95038084127,
+          "mean_gross_nav": 0.4934213235850388,
+          "mean_allowed_cap": 0.5
+        },
+        "YEAR_RESET_NO_PRIOR_SESSION": {
+          "sessions": 1,
+          "nav_change_ntd": 0.0,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YELLOW": {
+          "sessions": 124,
+          "nav_change_ntd": -2427950.5046392013,
+          "mean_gross_nav": 0.7982545592930738,
+          "mean_allowed_cap": 0.8
+        }
+      },
+      "decision_date_g_and_breadth_evidence": {
+        "2021-01-05": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.9990009990009991,
+          "strong_opportunity_breadth": 0,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1011646.5812668344
+        },
+        "2021-01-08": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.9997822456401116,
+          "strong_opportunity_breadth": 18,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 903492.9242790669
+        },
+        "2021-01-20": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 49,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 705969.9635158384
+        },
+        "2021-02-02": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 75,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 744800.0676633718
+        }
+      },
+      "k1_funded_event_evidence": {
+        "2609": {
+          "first_funded_event_date": "2021-01-05",
+          "first_funded_execution_open_price": 31.6,
+          "first_funded_score": 5.392576943744713,
+          "first_funded_state": "NORMAL",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2021-01-08",
+            "price": 25.65
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2021-01-20",
+            "price": 21.9
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2021-01-05",
+              "score": 5.392576943744713
+            },
+            {
+              "date": "2021-03-22",
+              "score": 5.7138359357703035
+            },
+            {
+              "date": "2021-05-18",
+              "score": 4.73024365950132
+            },
+            {
+              "date": "2021-05-21",
+              "score": 4.534447770852364
+            },
+            {
+              "date": "2021-05-25",
+              "score": 5.2676046502402905
+            },
+            {
+              "date": "2021-07-09",
+              "score": 5.582309326668714
+            },
+            {
+              "date": "2021-09-03",
+              "score": 5.354923716964039
+            },
+            {
+              "date": "2021-09-06",
+              "score": 5.136104095022644
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2021-09-07",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 117.0
+            }
+          ],
+          "last_event_date": "2021-09-07"
+        },
+        "6104": {
+          "first_funded_event_date": "2021-09-07",
+          "first_funded_execution_open_price": 151.0,
+          "first_funded_score": 5.6681779215603,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2021-09-08",
+            "price": 132.0
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2021-10-05",
+            "price": 115.0
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2021-09-07",
+              "score": 5.6681779215603
+            },
+            {
+              "date": "2021-09-23",
+              "score": 5.570101000491658
+            },
+            {
+              "date": "2021-10-05",
+              "score": 5.564204434033813
+            },
+            {
+              "date": "2021-10-06",
+              "score": 5.548859792773811
+            },
+            {
+              "date": "2021-10-07",
+              "score": 5.464797023005129
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2021-12-03",
+              "transition": "EXIT_NO_VALID_CANDIDATE",
+              "execution_open_price": 188.0
+            }
+          ],
+          "last_event_date": "2021-12-03"
+        }
+      },
+      "causal_dimensions": {
+        "selection_ranking": {
+          "finding": "SHARED_WINNERS_SELECTED",
+          "evidence": "Matched wider-K admissions and per-code P&L; complete daily scored queue absent."
+        },
+        "concentration": {
+          "finding": "DOMINANT_GAIN_MECHANISM",
+          "evidence": "K1 mean effective holdings 1.000; matched K2/K3/K5 annual returns in matched_fixed_policy_metrics."
+        },
+        "g_exposure_timing": {
+          "finding": "NON_GREEN_WINNER_EXPOSURE_MUST_BE_PRESERVED",
+          "evidence": "Same G caps across matched K runs; exact G-state attribution and dated cap changes included."
+        },
+        "entry_ignition_timing": {
+          "finding": "EARLY_LOSER_OR_WINNER_ENTRY_CONTROL",
+          "evidence": "Funded admission date, score, state and same-date G cap included; no alternate-entry replay."
+        },
+        "hold_hysteresis": {
+          "finding": "WINNER_PERSISTENCE_PROTECTIVE",
+          "evidence": "Funded score changes and explicit stock-deterioration exits included; trade-open prices are diagnostic only."
+        },
+        "weak_no_follow_through_proof": {
+          "finding": "INACTIVE_EXACT_D72_UNAVAILABLE",
+          "evidence": "K1 dynamic weak exits 0; W1 Run1 fidelity records exact D72 source/lot gaps."
+        },
+        "challenger_replacement": {
+          "finding": "STRONGER_CHALLENGER_UNIDENTIFIED",
+          "evidence": "K1 replacement pairs 0; full daily incumbent-versus-queue margins not emitted."
+        },
+        "opportunity_scarcity": {
+          "finding": "BREADTH_PRESENT",
+          "evidence": "Mean strong breadth 92.66; opportunity-required cash fraction 0.0041."
+        },
+        "exit_winner_loss_asymmetry": {
+          "finding": "BLANKET_EARLY_EXIT_RISK",
+          "evidence": "2019/2020/2022 loser transitions versus 2021 2609 early drawdown and later +3.579m captured gross P&L."
+        },
+        "action_budget": {
+          "finding": "NOT_BINDING_IN_K1_OR_MATCHED_K2_K3_K5",
+          "evidence": "K1 maximum total actions/day 2; matched K maxima [3, 4, 7]; all <=10."
+        },
+        "cost_execution": {
+          "finding": "SECONDARY_NOT_PRIMARY__FRACTIONAL_EXECUTION_LIMITATION",
+          "evidence": "K1 exact cost 74625.59 NTD on 1m annual start; matched-K return direction persists at 10bps. Execution is continuous-fractional-equivalent."
+        }
+      },
+      "assessment": {
+        "primary_cause": "POSITIVE_CONTROL: K1 winner persistence/concentration, especially 2609; early price weakness did not imply failure.",
+        "selection_vs_concentration": "2609 was funded on 2021-01-05 under the same policy in K1/K2/K3/K5; K1's much larger captured P&L is concentration/routing, not discovery of a missing symbol.",
+        "g_lead": "YELLOW sessions lost 2427951 NTD while GREEN gained 8178419; a YELLOW-only cut could interfere with ongoing winner recovery and is not validated by annual attribution.",
+        "earlier_deterioration": "2609 event execution price fell below 80% of entry by 2021-01-20, yet gross captured P&L was +3578750 NTD. Blanket drawdown/weak-proof exit fails this control.",
+        "stronger_challenger_while_held": "UNKNOWN/NOT_NEEDED: the full queue is absent and observed K1 persistence created the gain.",
+        "k2_k3_dynamic_k": "K2/K3/K5 returned +188.86/+216.17/+97.77% against K1 +543.62%; fixed diversification sacrificed substantial positive-control gains. Dynamic K must preserve this path.",
+        "repeatable_repair_family": "Protect confirmed winners and require stock-specific failure evidence before trimming concentration.",
+        "confidence": "HIGH"
+      }
+    },
+    {
+      "year": 2022,
+      "role": "WEAK",
+      "k1_exact_accounting_waterfall_ntd": {
+        "gross_positive_code_price_pnl": 93835.74648576126,
+        "gross_negative_code_price_pnl": -373938.2514402343,
+        "transaction_cost": -22512.142774777923,
+        "net_portfolio_pnl": -302614.6477292506
+      },
+      "matched_fixed_policy_metrics": {
+        "K1": {
+          "yearly_return": -0.3026146477292506,
+          "mdd": -0.320126728354295,
+          "mean_gross_utilization": 0.3863509488636813,
+          "mean_g_cap_utilization": 0.5893355512365944,
+          "mean_g_required_cash": 0.6101626016260162,
+          "mean_opportunity_required_cash": 0.0032520325203252032,
+          "mean_avoidable_idle_cash": 0.0016546795869758198,
+          "mean_effective_holdings": 1.0,
+          "mean_strong_opportunity_breadth": 95.5691056910569,
+          "dynamic_entries": 14.0,
+          "dynamic_replacements": 0.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 22512.142774777923,
+          "portfolio_pnl_ntd": -302614.6477292506,
+          "maximum_total_actions_per_day": 2.0,
+          "action_count": 143.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": -0.2182514928483356
+        },
+        "K2": {
+          "yearly_return": -0.13201834514788235,
+          "mdd": -0.2198119018066954,
+          "mean_gross_utilization": 0.38295266326557065,
+          "mean_g_cap_utilization": 0.5826632822302703,
+          "mean_g_required_cash": 0.6101626016260162,
+          "mean_opportunity_required_cash": 0.006300813008130081,
+          "mean_avoidable_idle_cash": 0.0019181113149981221,
+          "mean_effective_holdings": 1.8766948031858561,
+          "mean_strong_opportunity_breadth": 95.5650406504065,
+          "dynamic_entries": 26.0,
+          "dynamic_replacements": 0.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 26908.05468523788,
+          "portfolio_pnl_ntd": -132018.34514788236,
+          "maximum_total_actions_per_day": 4.0,
+          "action_count": 262.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": -0.2182514928483356
+        },
+        "K3": {
+          "yearly_return": -0.09675651760024961,
+          "mdd": -0.277881591882954,
+          "mean_gross_utilization": 0.38034765390959757,
+          "mean_g_cap_utilization": 0.5792634479831422,
+          "mean_g_required_cash": 0.6101626016260162,
+          "mean_opportunity_required_cash": 0.009078590785907859,
+          "mean_avoidable_idle_cash": 0.0015743263561031175,
+          "mean_effective_holdings": 2.8432339934330906,
+          "mean_strong_opportunity_breadth": 95.5609756097561,
+          "dynamic_entries": 39.0,
+          "dynamic_replacements": 1.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 23293.555841048837,
+          "portfolio_pnl_ntd": -96756.51760024962,
+          "maximum_total_actions_per_day": 5.0,
+          "action_count": 360.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": -0.2182514928483356
+        },
+        "K5": {
+          "yearly_return": -0.09891023742405136,
+          "mdd": -0.2551388404885806,
+          "mean_gross_utilization": 0.3825835545274653,
+          "mean_g_cap_utilization": 0.5821398746187096,
+          "mean_g_required_cash": 0.6101626016260162,
+          "mean_opportunity_required_cash": 0.006747967479674795,
+          "mean_avoidable_idle_cash": 0.001405750106225792,
+          "mean_effective_holdings": 4.816787235648907,
+          "mean_strong_opportunity_breadth": 95.54065040650407,
+          "dynamic_entries": 61.0,
+          "dynamic_replacements": 1.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 22695.429419924625,
+          "portfolio_pnl_ntd": -98910.23742405139,
+          "maximum_total_actions_per_day": 7.0,
+          "action_count": 543.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": -0.2182514928483356
+        }
+      },
+      "fixed_v4_return": null,
+      "prior_a10_return_not_strict_action_comparable": null,
+      "k1_bottom_gross_code_pnl_ntd": {
+        "5227": -136368.41187086524,
+        "1218": -106461.20287393974,
+        "4133": -56436.06498856021,
+        "8279": -38048.46760679586,
+        "4513": -20732.317831482465,
+        "8426": -10100.084917231427
+      },
+      "k1_top_gross_code_pnl_ntd": {
+        "6113": 73610.23918300729,
+        "1760": 18674.320856724065,
+        "8147": 1551.1864460299048,
+        "4728": -2246.781862120699,
+        "2745": -3544.9194892386713,
+        "8426": -10100.084917231427
+      },
+      "focused_code_gross_pnl_by_fixed_k_ntd": {
+        "5227": {
+          "K1": -136368.41187086524,
+          "K2": -70047.28395802624,
+          "K3": -42137.14534253851,
+          "K5": -23404.07958614103
+        },
+        "1218": {
+          "K1": -106461.20287393974,
+          "K2": -89810.0779234997,
+          "K3": -15175.691617717912,
+          "K5": -8741.602089201073
+        },
+        "4946": {
+          "K1": 0.0,
+          "K2": 80521.75880780764,
+          "K3": 55557.64433320904,
+          "K5": 36148.46912008985
+        },
+        "4911": {
+          "K1": 0.0,
+          "K2": 77108.80608830477,
+          "K3": 44175.84843812853,
+          "K5": 27560.729983833713
+        },
+        "6133": {
+          "K1": 0.0,
+          "K2": 0.0,
+          "K3": 59425.954359795316,
+          "K5": 38251.08264667643
+        }
+      },
+      "g_state_contemporaneous_attribution": {
+        "GREEN": {
+          "sessions": 11,
+          "nav_change_ntd": -33819.20471370709,
+          "mean_gross_nav": 1.0,
+          "mean_allowed_cap": 1.0
+        },
+        "ORANGE": {
+          "sessions": 77,
+          "nav_change_ntd": -23060.139643525472,
+          "mean_gross_nav": 0.49959779538118215,
+          "mean_allowed_cap": 0.5
+        },
+        "RED": {
+          "sessions": 99,
+          "nav_change_ntd": -5386.889814279741,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YEAR_RESET_NO_PRIOR_SESSION": {
+          "sessions": 1,
+          "nav_change_ntd": 0.0,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YELLOW": {
+          "sessions": 58,
+          "nav_change_ntd": -240348.4135577383,
+          "mean_gross_nav": 0.7857466064847343,
+          "mean_allowed_cap": 0.8
+        }
+      },
+      "decision_date_g_and_breadth_evidence": {
+        "2022-01-04": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.9990009990009991,
+          "strong_opportunity_breadth": 0,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1014370.2451394759
+        },
+        "2022-01-17": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 40,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 859256.7832849602
+        },
+        "2022-03-08": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5000000000000001,
+          "strong_opportunity_breadth": 124,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 836608.1555490913
+        },
+        "2022-03-18": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 125,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 877131.171597417
+        },
+        "2022-03-30": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 133,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 859333.133657946
+        },
+        "2022-12-06": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 37,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 790463.1980970828
+        },
+        "2022-12-20": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5000000000000001,
+          "strong_opportunity_breadth": 26,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 706735.0815399905
+        },
+        "2022-12-23": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 22,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 697840.878343536
+        },
+        "2022-12-26": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 18,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 697179.3590775919
+        }
+      },
+      "k1_funded_event_evidence": {
+        "5227": {
+          "first_funded_event_date": "2022-01-04",
+          "first_funded_execution_open_price": 97.5,
+          "first_funded_score": 5.426497811782951,
+          "first_funded_state": "NORMAL",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2022-01-17",
+            "price": 78.5
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2022-03-08",
+            "price": 78.0
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2022-01-04",
+              "score": 5.426497811782951
+            },
+            {
+              "date": "2022-01-07",
+              "score": 6.783568708490511
+            },
+            {
+              "date": "2022-03-18",
+              "score": 5.532738586641932
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2022-03-30",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 82.5
+            }
+          ],
+          "last_event_date": "2022-03-30"
+        },
+        "1218": {
+          "first_funded_event_date": "2022-12-06",
+          "first_funded_execution_open_price": 40.05,
+          "first_funded_score": 5.601327630572924,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2022-12-20",
+            "price": 34.0
+          },
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2022-12-06",
+              "score": 5.601327630572924
+            },
+            {
+              "date": "2022-12-23",
+              "score": 5.048267858572341
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2022-12-26",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 32.55
+            }
+          ],
+          "last_event_date": "2022-12-26"
+        }
+      },
+      "causal_dimensions": {
+        "selection_ranking": {
+          "finding": "EX_POST_MISROUTING_BUT_EX_ANTE_RANK_ERROR_UNKNOWN",
+          "evidence": "Matched wider-K admissions and per-code P&L; complete daily scored queue absent."
+        },
+        "concentration": {
+          "finding": "DOMINANT_AMPLIFIER",
+          "evidence": "K1 mean effective holdings 1.000; matched K2/K3/K5 annual returns in matched_fixed_policy_metrics."
+        },
+        "g_exposure_timing": {
+          "finding": "INTERACTION_POSSIBLE",
+          "evidence": "Same G caps across matched K runs; exact G-state attribution and dated cap changes included."
+        },
+        "entry_ignition_timing": {
+          "finding": "POSSIBLE_BUT_COUNTERFACTUAL_UNTESTED",
+          "evidence": "Funded admission date, score, state and same-date G cap included; no alternate-entry replay."
+        },
+        "hold_hysteresis": {
+          "finding": "PIT_SCORE_LEAD_IN_SOME_NAMES_NOT_PROVEN_NET_BENEFIT",
+          "evidence": "Funded score changes and explicit stock-deterioration exits included; trade-open prices are diagnostic only."
+        },
+        "weak_no_follow_through_proof": {
+          "finding": "INACTIVE_EXACT_D72_UNAVAILABLE",
+          "evidence": "K1 dynamic weak exits 0; W1 Run1 fidelity records exact D72 source/lot gaps."
+        },
+        "challenger_replacement": {
+          "finding": "STRONGER_CHALLENGER_UNIDENTIFIED",
+          "evidence": "K1 replacement pairs 0; full daily incumbent-versus-queue margins not emitted."
+        },
+        "opportunity_scarcity": {
+          "finding": "BREADTH_NOT_SCARCE__ACTIONABLE_QUALITY_UNKNOWN",
+          "evidence": "Mean strong breadth 95.57; opportunity-required cash fraction 0.0033."
+        },
+        "exit_winner_loss_asymmetry": {
+          "finding": "LOSER_EXIT_LAG_POSSIBLE__BLANKET_EXIT_HARMS_CONTROL",
+          "evidence": "2019/2020/2022 loser transitions versus 2021 2609 early drawdown and later +3.579m captured gross P&L."
+        },
+        "action_budget": {
+          "finding": "NOT_BINDING_IN_K1_OR_MATCHED_K2_K3_K5",
+          "evidence": "K1 maximum total actions/day 2; matched K maxima [4, 5, 7]; all <=10."
+        },
+        "cost_execution": {
+          "finding": "SECONDARY_NOT_PRIMARY__FRACTIONAL_EXECUTION_LIMITATION",
+          "evidence": "K1 exact cost 22512.14 NTD on 1m annual start; matched-K return direction persists at 10bps. Execution is continuous-fractional-equivalent."
+        }
+      },
+      "assessment": {
+        "primary_cause": "Concentrated weak-name path under fragile G, not too-little G de-risking alone: RED prevented deployment for 99 sessions, yet losses accrued mostly in YELLOW. Lifecycle/entry proof and concentration interact.",
+        "selection_vs_concentration": "5227 and 1218 cost K1 -242829 NTD gross; K2/K3/K5 diluted those names and admitted other lawful candidates. First K2 alternative 4946 scored 5.368 versus K1 5227 5.426 on 2022-01-04, so ex-post win is not ex-ante rank-error proof.",
+        "g_lead": "PARTIAL: cap 0.8 on 2022-01-07 before 5227's observed >10% decline on 01-17; cap 0.5 by 03-08 and RED from 04-28. December 1218 entered at cap 0.8 and fell while cap 0.5. Still, G's 61.02% required cash shows substantial protection already.",
+        "earlier_deterioration": "5227 observed trade price fell >10% by 2022-01-17; decision score dropped 6.784 to 5.533 on 03-18, twelve calendar days before exit. 1218 score fell only on 12-23, one session before exit. Price-only lead is not a validated PIT exit trigger.",
+        "stronger_challenger_while_held": "UNKNOWN: K2/K3 alternatives 4946, 4911 and 6133 were funded, but emitted replay events omit the full incumbent/queue comparison at each K1 decision.",
+        "k2_k3_dynamic_k": "Matched K2/K3/K5 returns were -13.20/-9.68/-9.89% versus K1 -30.26%; fixed diversification mitigated but did not eliminate loss. Dynamic-K improvement remains untested.",
+        "repeatable_repair_family": "Fragile-G concentration and quality/proof interaction; no evidence for blanket lower total G cap or RED-rule change.",
+        "confidence": "HIGH_FOR_MATCHED_K_AND_G_EXPOSURE__MODERATE_FOR_MECHANISM"
+      }
+    },
+    {
+      "year": 2024,
+      "role": "POSITIVE_CONTROL",
+      "k1_exact_accounting_waterfall_ntd": {
+        "gross_positive_code_price_pnl": 2285109.9475359656,
+        "gross_negative_code_price_pnl": -151694.92703259023,
+        "transaction_cost": -44716.48487747685,
+        "net_portfolio_pnl": 2088698.5356258987
+      },
+      "matched_fixed_policy_metrics": {
+        "K1": {
+          "yearly_return": 2.0886985356258987,
+          "mdd": -0.3142086379455168,
+          "mean_gross_utilization": 0.76699511184379,
+          "mean_g_cap_utilization": 0.9791519001107409,
+          "mean_g_required_cash": 0.22892561983471077,
+          "mean_opportunity_required_cash": 0.004132231404958678,
+          "mean_avoidable_idle_cash": 0.001998580816836526,
+          "mean_effective_holdings": 1.0,
+          "mean_strong_opportunity_breadth": 110.21900826446281,
+          "dynamic_entries": 9.0,
+          "dynamic_replacements": 0.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 44716.48487747685,
+          "portfolio_pnl_ntd": 2088698.5356258987,
+          "maximum_total_actions_per_day": 2.0,
+          "action_count": 195.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.4927761926400902
+        },
+        "K2": {
+          "yearly_return": 0.8396810164854727,
+          "mdd": -0.28936342610544674,
+          "mean_gross_utilization": 0.7590470075390046,
+          "mean_g_cap_utilization": 0.9677601053515522,
+          "mean_g_required_cash": 0.22892561983471077,
+          "mean_opportunity_required_cash": 0.010950413223140495,
+          "mean_avoidable_idle_cash": 0.0027618498778491647,
+          "mean_effective_holdings": 1.9239872346053033,
+          "mean_strong_opportunity_breadth": 110.20247933884298,
+          "dynamic_entries": 22.0,
+          "dynamic_replacements": 2.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 44275.56534630769,
+          "portfolio_pnl_ntd": 839681.0164854727,
+          "maximum_total_actions_per_day": 4.0,
+          "action_count": 404.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.4927761926400902
+        },
+        "K3": {
+          "yearly_return": 1.4141390159487726,
+          "mdd": -0.2698961635590241,
+          "mean_gross_utilization": 0.7582468856379054,
+          "mean_g_cap_utilization": 0.9668841475803899,
+          "mean_g_required_cash": 0.22892561983471077,
+          "mean_opportunity_required_cash": 0.01184573002754821,
+          "mean_avoidable_idle_cash": 0.0026069052107028172,
+          "mean_effective_holdings": 2.815718872746729,
+          "mean_strong_opportunity_breadth": 110.19834710743801,
+          "dynamic_entries": 29.0,
+          "dynamic_replacements": 4.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 56065.81646083216,
+          "portfolio_pnl_ntd": 1414139.0159487724,
+          "maximum_total_actions_per_day": 5.0,
+          "action_count": 584.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.4927761926400902
+        },
+        "K5": {
+          "yearly_return": 0.695253214771445,
+          "mdd": -0.20352024665098378,
+          "mean_gross_utilization": 0.759288683386926,
+          "mean_g_cap_utilization": 0.9685998823995128,
+          "mean_g_required_cash": 0.22892561983471077,
+          "mean_opportunity_required_cash": 0.010413223140495866,
+          "mean_avoidable_idle_cash": 0.0025023936299997844,
+          "mean_effective_holdings": 4.748397842316786,
+          "mean_strong_opportunity_breadth": 110.1694214876033,
+          "dynamic_entries": 52.0,
+          "dynamic_replacements": 4.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 46744.53893792744,
+          "portfolio_pnl_ntd": 695253.2147714449,
+          "maximum_total_actions_per_day": 7.0,
+          "action_count": 884.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.4927761926400902
+        }
+      },
+      "fixed_v4_return": 0.1992314286420708,
+      "prior_a10_return_not_strict_action_comparable": 0.2794857146022582,
+      "k1_bottom_gross_code_pnl_ntd": {
+        "2362": -150723.8315202856,
+        "6865": -971.0955123046388,
+        "3294": 25121.663780667233,
+        "4994": 44951.23352805283,
+        "8096": 66157.64708527483,
+        "5484": 383991.92959048075
+      },
+      "k1_top_gross_code_pnl_ntd": {
+        "8937": 1764887.47355149,
+        "5484": 383991.92959048075,
+        "8096": 66157.64708527483,
+        "4994": 44951.23352805283,
+        "3294": 25121.663780667233,
+        "6865": -971.0955123046388
+      },
+      "focused_code_gross_pnl_by_fixed_k_ntd": {
+        "2362": {
+          "K1": -150723.8315202856,
+          "K2": -77390.37947812155,
+          "K3": -54457.91364048022,
+          "K5": -33406.48379987083
+        },
+        "8937": {
+          "K1": 1764887.47355149,
+          "K2": 663464.998940934,
+          "K3": 573530.0948524673,
+          "K5": 271967.13633191295
+        }
+      },
+      "g_state_contemporaneous_attribution": {
+        "GREEN": {
+          "sessions": 44,
+          "nav_change_ntd": 1162449.7392683683,
+          "mean_gross_nav": 0.9772727272727273,
+          "mean_allowed_cap": 1.0
+        },
+        "ORANGE": {
+          "sessions": 42,
+          "nav_change_ntd": 218065.80627411976,
+          "mean_gross_nav": 0.5007190280450113,
+          "mean_allowed_cap": 0.5
+        },
+        "RED": {
+          "sessions": 3,
+          "nav_change_ntd": -6271.568361361511,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YEAR_RESET_NO_PRIOR_SESSION": {
+          "sessions": 1,
+          "nav_change_ntd": 0.0,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YELLOW": {
+          "sessions": 152,
+          "nav_change_ntd": 714454.5584447721,
+          "mean_gross_nav": 0.7998856440020177,
+          "mean_allowed_cap": 0.8
+        }
+      },
+      "decision_date_g_and_breadth_evidence": {
+        "2024-09-10": {
+          "g_cap_for_open": 0.5,
+          "gross_open_over_nav": 0.5,
+          "strong_opportunity_breadth": 86,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1330189.0254599066
+        },
+        "2024-12-31": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.0,
+          "strong_opportunity_breadth": 0,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 3088698.5356258987
+        }
+      },
+      "k1_funded_event_evidence": {
+        "2362": {
+          "first_funded_event_date": "2024-01-03",
+          "first_funded_execution_open_price": 46.05,
+          "first_funded_score": 4.345382854259949,
+          "first_funded_state": "NORMAL",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2024-01-29",
+            "price": 41.4
+          },
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2024-01-03",
+              "score": 4.345382854259949
+            },
+            {
+              "date": "2024-01-04",
+              "score": 5.326025281343898
+            },
+            {
+              "date": "2024-01-08",
+              "score": 5.434281298510655
+            },
+            {
+              "date": "2024-01-09",
+              "score": 5.5636694203126655
+            },
+            {
+              "date": "2024-01-10",
+              "score": 5.565779260296906
+            },
+            {
+              "date": "2024-03-18",
+              "score": 5.497004402956495
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2024-03-19",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 38.35
+            }
+          ],
+          "last_event_date": "2024-03-19"
+        },
+        "8937": {
+          "first_funded_event_date": "2024-09-10",
+          "first_funded_execution_open_price": 55.5,
+          "first_funded_score": 6.798966376263471,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": null,
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2024-09-10",
+              "score": 6.798966376263471
+            },
+            {
+              "date": "2024-12-03",
+              "score": 5.335172482465085
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2024-12-31",
+              "transition": "EXIT_NO_VALID_CANDIDATE",
+              "execution_open_price": 142.0
+            }
+          ],
+          "last_event_date": "2024-12-31"
+        }
+      },
+      "causal_dimensions": {
+        "selection_ranking": {
+          "finding": "SHARED_WINNERS_SELECTED",
+          "evidence": "Matched wider-K admissions and per-code P&L; complete daily scored queue absent."
+        },
+        "concentration": {
+          "finding": "DOMINANT_GAIN_MECHANISM",
+          "evidence": "K1 mean effective holdings 1.000; matched K2/K3/K5 annual returns in matched_fixed_policy_metrics."
+        },
+        "g_exposure_timing": {
+          "finding": "NON_GREEN_WINNER_EXPOSURE_MUST_BE_PRESERVED",
+          "evidence": "Same G caps across matched K runs; exact G-state attribution and dated cap changes included."
+        },
+        "entry_ignition_timing": {
+          "finding": "EARLY_LOSER_OR_WINNER_ENTRY_CONTROL",
+          "evidence": "Funded admission date, score, state and same-date G cap included; no alternate-entry replay."
+        },
+        "hold_hysteresis": {
+          "finding": "WINNER_PERSISTENCE_PROTECTIVE",
+          "evidence": "Funded score changes and explicit stock-deterioration exits included; trade-open prices are diagnostic only."
+        },
+        "weak_no_follow_through_proof": {
+          "finding": "INACTIVE_EXACT_D72_UNAVAILABLE",
+          "evidence": "K1 dynamic weak exits 0; W1 Run1 fidelity records exact D72 source/lot gaps."
+        },
+        "challenger_replacement": {
+          "finding": "STRONGER_CHALLENGER_UNIDENTIFIED",
+          "evidence": "K1 replacement pairs 0; full daily incumbent-versus-queue margins not emitted."
+        },
+        "opportunity_scarcity": {
+          "finding": "BREADTH_PRESENT",
+          "evidence": "Mean strong breadth 110.22; opportunity-required cash fraction 0.0041."
+        },
+        "exit_winner_loss_asymmetry": {
+          "finding": "BLANKET_EARLY_EXIT_RISK",
+          "evidence": "2019/2020/2022 loser transitions versus 2021 2609 early drawdown and later +3.579m captured gross P&L."
+        },
+        "action_budget": {
+          "finding": "NOT_BINDING_IN_K1_OR_MATCHED_K2_K3_K5",
+          "evidence": "K1 maximum total actions/day 2; matched K maxima [4, 5, 7]; all <=10."
+        },
+        "cost_execution": {
+          "finding": "SECONDARY_NOT_PRIMARY__FRACTIONAL_EXECUTION_LIMITATION",
+          "evidence": "K1 exact cost 44716.48 NTD on 1m annual start; matched-K return direction persists at 10bps. Execution is continuous-fractional-equivalent."
+        }
+      },
+      "assessment": {
+        "primary_cause": "POSITIVE_CONTROL: concentration into 8937 after early 2362 loss.",
+        "selection_vs_concentration": "8937 is present in wider K runs; K1 gross captured P&L +1764887 NTD versus K3 +573508, so routing rather than absent-name discovery dominates.",
+        "g_lead": "YELLOW and ORANGE sessions gained 714455 and 218066 NTD. Blanket fragile-G de-risking would risk this path; 8937 entered at cap 0.8 on 2024-09-10.",
+        "earlier_deterioration": "Early 2362 loser exited on 03-19; no replay establishes a superior earlier PIT proof rule. 8937 persisted to year end despite a later score drop.",
+        "stronger_challenger_while_held": "UNKNOWN from emitted candidate queue; no replacement in K1.",
+        "k2_k3_dynamic_k": "K2/K3/K5 returned +83.97/+141.41/+69.53% versus K1 +208.87%; fixed diversification reduced gain.",
+        "repeatable_repair_family": "Preserve strong-winner persistence even in YELLOW/ORANGE if stock proof remains strong.",
+        "confidence": "HIGH_FOR_OUTCOME__LIMITED_FOR_CHALLENGER"
+      }
+    },
+    {
+      "year": 2025,
+      "role": "POSITIVE_CONTROL",
+      "k1_exact_accounting_waterfall_ntd": {
+        "gross_positive_code_price_pnl": 2826129.112914067,
+        "gross_negative_code_price_pnl": -394095.3604272453,
+        "transaction_cost": -36512.288811889666,
+        "net_portfolio_pnl": 2395521.463674932
+      },
+      "matched_fixed_policy_metrics": {
+        "K1": {
+          "yearly_return": 2.395521463674932,
+          "mdd": -0.4328842360317573,
+          "mean_gross_utilization": 0.8201365237750514,
+          "mean_g_cap_utilization": 0.9819588926645408,
+          "mean_g_required_cash": 0.1748971193415638,
+          "mean_opportunity_required_cash": 0.00411522633744856,
+          "mean_avoidable_idle_cash": 0.003015075241533136,
+          "mean_effective_holdings": 1.0,
+          "mean_strong_opportunity_breadth": 95.99588477366255,
+          "dynamic_entries": 5.0,
+          "dynamic_replacements": 0.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 36512.288811889666,
+          "portfolio_pnl_ntd": 2395521.463674932,
+          "maximum_total_actions_per_day": 2.0,
+          "action_count": 175.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3805234240926598
+        },
+        "K2": {
+          "yearly_return": 1.6209419113494055,
+          "mdd": -0.27129757636273877,
+          "mean_gross_utilization": 0.8146599904827523,
+          "mean_g_cap_utilization": 0.9761285327331097,
+          "mean_g_required_cash": 0.1748971193415638,
+          "mean_opportunity_required_cash": 0.009465020576131687,
+          "mean_avoidable_idle_cash": 0.002259277497676146,
+          "mean_effective_holdings": 1.9592537188320702,
+          "mean_strong_opportunity_breadth": 95.98765432098766,
+          "dynamic_entries": 14.0,
+          "dynamic_replacements": 1.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 43949.05635893507,
+          "portfolio_pnl_ntd": 1620941.9113494055,
+          "maximum_total_actions_per_day": 3.0,
+          "action_count": 428.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3805234240926598
+        },
+        "K3": {
+          "yearly_return": 0.809664398723968,
+          "mdd": -0.19958870650298033,
+          "mean_gross_utilization": 0.8139765671850839,
+          "mean_g_cap_utilization": 0.9756144969152636,
+          "mean_g_required_cash": 0.17489711934156377,
+          "mean_opportunity_required_cash": 0.010150891632373114,
+          "mean_avoidable_idle_cash": 0.0020275383734186542,
+          "mean_effective_holdings": 2.941984566765495,
+          "mean_strong_opportunity_breadth": 95.97119341563786,
+          "dynamic_entries": 25.0,
+          "dynamic_replacements": 3.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 42426.05143736856,
+          "portfolio_pnl_ntd": 809664.3987239681,
+          "maximum_total_actions_per_day": 5.0,
+          "action_count": 609.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3805234240926598
+        },
+        "K5": {
+          "yearly_return": 0.6503192718862671,
+          "mdd": -0.19419740481570402,
+          "mean_gross_utilization": 0.8115111243451962,
+          "mean_g_cap_utilization": 0.972518287370573,
+          "mean_g_required_cash": 0.17489711934156377,
+          "mean_opportunity_required_cash": 0.01251028806584362,
+          "mean_avoidable_idle_cash": 0.0018266071947873994,
+          "mean_effective_holdings": 4.789067625705456,
+          "mean_strong_opportunity_breadth": 95.94238683127573,
+          "dynamic_entries": 46.0,
+          "dynamic_replacements": 6.0,
+          "dynamic_weak_exits": 0.0,
+          "transaction_cost_ntd": 41394.08258699102,
+          "portfolio_pnl_ntd": 650319.2718862672,
+          "maximum_total_actions_per_day": 8.0,
+          "action_count": 957.0,
+          "early_exit_actions": 0.0,
+          "cap_shortfall_sessions": 0.0,
+          "formal_0050_return": 0.3805234240926598
+        }
+      },
+      "fixed_v4_return": 0.1316203490795215,
+      "prior_a10_return_not_strict_action_comparable": 0.1235412253051413,
+      "k1_bottom_gross_code_pnl_ntd": {
+        "1597": -212972.46811612172,
+        "8096": -181122.8923111236,
+        "4946": 160381.7301597314,
+        "5475": 916454.9771204783,
+        "2344": 1749292.4056338577
+      },
+      "k1_top_gross_code_pnl_ntd": {
+        "2344": 1749292.4056338577,
+        "5475": 916454.9771204783,
+        "4946": 160381.7301597314,
+        "8096": -181122.8923111236,
+        "1597": -212972.46811612172
+      },
+      "focused_code_gross_pnl_by_fixed_k_ntd": {
+        "1597": {
+          "K1": -212972.46811612172,
+          "K2": -115784.55293756866,
+          "K3": -77866.36321869293,
+          "K5": -46729.87166909359
+        },
+        "8096": {
+          "K1": -181122.8923111236,
+          "K2": -73998.56090257793,
+          "K3": -81345.86037871291,
+          "K5": -48468.31633588433
+        },
+        "2344": {
+          "K1": 1749292.4056338577,
+          "K2": 810387.5609183593,
+          "K3": 376216.7240231454,
+          "K5": 260060.2314326138
+        },
+        "5475": {
+          "K1": 916454.9771204783,
+          "K2": 508979.2922278513,
+          "K3": 346874.703032234,
+          "K5": 184233.2505726494
+        }
+      },
+      "g_state_contemporaneous_attribution": {
+        "GREEN": {
+          "sessions": 98,
+          "nav_change_ntd": 1781357.76215985,
+          "mean_gross_nav": 0.9897959183673469,
+          "mean_allowed_cap": 1.0
+        },
+        "ORANGE": {
+          "sessions": 37,
+          "nav_change_ntd": 65174.66507914476,
+          "mean_gross_nav": 0.503799062682207,
+          "mean_allowed_cap": 0.5
+        },
+        "RED": {
+          "sessions": 2,
+          "nav_change_ntd": 6278.668944435194,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YEAR_RESET_NO_PRIOR_SESSION": {
+          "sessions": 1,
+          "nav_change_ntd": 0.0,
+          "mean_gross_nav": 0.0,
+          "mean_allowed_cap": 0.0
+        },
+        "YELLOW": {
+          "sessions": 105,
+          "nav_change_ntd": 542710.3674915018,
+          "mean_gross_nav": 0.7966915234104364,
+          "mean_allowed_cap": 0.8
+        }
+      },
+      "decision_date_g_and_breadth_evidence": {
+        "2025-01-03": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 0,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 973803.1746031746
+        },
+        "2025-01-09": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 22,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 877715.6650159163
+        },
+        "2025-02-03": {
+          "g_cap_for_open": 1.0,
+          "gross_open_over_nav": 0.999788134200336,
+          "strong_opportunity_breadth": 52,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 777828.7992374016
+        },
+        "2025-03-11": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.7999999999999999,
+          "strong_opportunity_breadth": 104,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 776677.6900703484
+        },
+        "2025-03-18": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.8,
+          "strong_opportunity_breadth": 134,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 737141.9722010546
+        },
+        "2025-10-16": {
+          "g_cap_for_open": 0.8,
+          "gross_open_over_nav": 0.7999999999999999,
+          "strong_opportunity_breadth": 99,
+          "desired_slot_count": 1,
+          "nav_close_ntd": 1752625.330548184
+        }
+      },
+      "k1_funded_event_evidence": {
+        "1597": {
+          "first_funded_event_date": "2025-01-03",
+          "first_funded_execution_open_price": 126.0,
+          "first_funded_score": 4.393057913051356,
+          "first_funded_state": "NORMAL",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2025-01-09",
+            "price": 113.0
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2025-02-03",
+            "price": 96.5
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2025-01-03",
+              "score": 4.393057913051356
+            },
+            {
+              "date": "2025-01-06",
+              "score": 5.456122257607074
+            },
+            {
+              "date": "2025-01-07",
+              "score": 5.459118114772902
+            },
+            {
+              "date": "2025-01-08",
+              "score": 6.422975290050913
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2025-03-18",
+              "transition": "EXIT_STOCK_SPECIFIC_DETERIORATION",
+              "execution_open_price": 96.9
+            }
+          ],
+          "last_event_date": "2025-03-18"
+        },
+        "8096": {
+          "first_funded_event_date": "2025-03-18",
+          "first_funded_execution_open_price": 77.8,
+          "first_funded_score": 6.809658884677816,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": {
+            "date": "2025-03-25",
+            "price": 67.5
+          },
+          "first_observed_trade_price_below_80pct_of_entry": {
+            "date": "2025-03-31",
+            "price": 61.0
+          },
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2025-03-18",
+              "score": 6.809658884677816
+            },
+            {
+              "date": "2025-04-14",
+              "score": 6.809037580733925
+            }
+          ],
+          "explicit_exit_events": [],
+          "last_event_date": "2025-04-14"
+        },
+        "2344": {
+          "first_funded_event_date": "2025-10-16",
+          "first_funded_execution_open_price": 41.1,
+          "first_funded_score": 6.819317384139081,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": null,
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2025-10-16",
+              "score": 6.819317384139081
+            },
+            {
+              "date": "2025-11-21",
+              "score": 6.792976734949506
+            },
+            {
+              "date": "2025-11-26",
+              "score": 6.763492417931127
+            },
+            {
+              "date": "2025-12-16",
+              "score": 6.634889413698504
+            }
+          ],
+          "explicit_exit_events": [
+            {
+              "date": "2025-12-31",
+              "transition": "EXIT_NO_VALID_CANDIDATE",
+              "execution_open_price": 84.1
+            }
+          ],
+          "last_event_date": "2025-12-31"
+        },
+        "5475": {
+          "first_funded_event_date": "2025-06-19",
+          "first_funded_execution_open_price": 26.65,
+          "first_funded_score": 6.818555795993895,
+          "first_funded_state": "STRONG",
+          "first_funded_transition": "ENTER_DYNAMIC_SLOT",
+          "first_observed_trade_price_below_90pct_of_entry": null,
+          "first_observed_trade_price_below_80pct_of_entry": null,
+          "decision_score_changes_on_funded_event_days": [
+            {
+              "date": "2025-06-19",
+              "score": 6.818555795993895
+            },
+            {
+              "date": "2025-06-26",
+              "score": 6.81861413423285
+            },
+            {
+              "date": "2025-07-01",
+              "score": 6.819466392783397
+            },
+            {
+              "date": "2025-08-28",
+              "score": 6.5631067814906405
+            },
+            {
+              "date": "2025-09-16",
+              "score": 6.2416140679680865
+            },
+            {
+              "date": "2025-09-25",
+              "score": 5.658794868824943
+            },
+            {
+              "date": "2025-10-14",
+              "score": 5.785566701209558
+            }
+          ],
+          "explicit_exit_events": [],
+          "last_event_date": "2025-10-15"
+        }
+      },
+      "causal_dimensions": {
+        "selection_ranking": {
+          "finding": "SHARED_WINNERS_SELECTED",
+          "evidence": "Matched wider-K admissions and per-code P&L; complete daily scored queue absent."
+        },
+        "concentration": {
+          "finding": "DOMINANT_GAIN_MECHANISM",
+          "evidence": "K1 mean effective holdings 1.000; matched K2/K3/K5 annual returns in matched_fixed_policy_metrics."
+        },
+        "g_exposure_timing": {
+          "finding": "NON_GREEN_WINNER_EXPOSURE_MUST_BE_PRESERVED",
+          "evidence": "Same G caps across matched K runs; exact G-state attribution and dated cap changes included."
+        },
+        "entry_ignition_timing": {
+          "finding": "EARLY_LOSER_OR_WINNER_ENTRY_CONTROL",
+          "evidence": "Funded admission date, score, state and same-date G cap included; no alternate-entry replay."
+        },
+        "hold_hysteresis": {
+          "finding": "WINNER_PERSISTENCE_PROTECTIVE",
+          "evidence": "Funded score changes and explicit stock-deterioration exits included; trade-open prices are diagnostic only."
+        },
+        "weak_no_follow_through_proof": {
+          "finding": "INACTIVE_EXACT_D72_UNAVAILABLE",
+          "evidence": "K1 dynamic weak exits 0; W1 Run1 fidelity records exact D72 source/lot gaps."
+        },
+        "challenger_replacement": {
+          "finding": "STRONGER_CHALLENGER_UNIDENTIFIED",
+          "evidence": "K1 replacement pairs 0; full daily incumbent-versus-queue margins not emitted."
+        },
+        "opportunity_scarcity": {
+          "finding": "BREADTH_PRESENT",
+          "evidence": "Mean strong breadth 96.00; opportunity-required cash fraction 0.0041."
+        },
+        "exit_winner_loss_asymmetry": {
+          "finding": "BLANKET_EARLY_EXIT_RISK",
+          "evidence": "2019/2020/2022 loser transitions versus 2021 2609 early drawdown and later +3.579m captured gross P&L."
+        },
+        "action_budget": {
+          "finding": "NOT_BINDING_IN_K1_OR_MATCHED_K2_K3_K5",
+          "evidence": "K1 maximum total actions/day 2; matched K maxima [3, 5, 8]; all <=10."
+        },
+        "cost_execution": {
+          "finding": "SECONDARY_NOT_PRIMARY__FRACTIONAL_EXECUTION_LIMITATION",
+          "evidence": "K1 exact cost 36512.29 NTD on 1m annual start; matched-K return direction persists at 10bps. Execution is continuous-fractional-equivalent."
+        }
+      },
+      "assessment": {
+        "primary_cause": "POSITIVE_CONTROL WITH EARLY LOSERS: 1597/8096 losses were more than offset by concentrated 5475/2344 gains.",
+        "selection_vs_concentration": "K1 lost -394095 NTD gross on negative codes but gained +2826129 on positive codes; 2344 and 5475 were shared with wider K runs.",
+        "g_lead": "YELLOW and ORANGE sessions gained 542710 and 65175 NTD; both early 1597 loser and late 2344 winner entered under cap 0.8, so state alone does not discriminate.",
+        "earlier_deterioration": "1597 price fell >10% by 01-09, exited 03-18; 8096 also fell >20% by 03-31. Yet full-year K1 won through later persistence. Exit study must isolate weak names without suppressing subsequent admission.",
+        "stronger_challenger_while_held": "UNKNOWN from emitted candidate queue.",
+        "k2_k3_dynamic_k": "K2/K3/K5 returned +162.09/+80.97/+65.03% versus K1 +239.55%; fixed diversification reduced gain.",
+        "repeatable_repair_family": "Selective loser proof plus rapid lawful re-routing, while retaining strong-winner concentration.",
+        "confidence": "HIGH_FOR_OUTCOME__MODERATE_FOR_EARLIER_EXIT"
+      }
+    }
+  ],
+  "cross_year_diagnosis": {
+    "repeated_causes": [
+      "single-name concentration magnifies weak-name misses in 2019/2020/2022",
+      "G YELLOW contains substantial losses in all three weak years, but also gains in 2024/2025",
+      "stock-specific weak proof/hold can lag observable deterioration, while 2021 winner survived deeper early drawdown"
+    ],
+    "g_interaction_families_for_W2": [
+      {
+        "family": "G_STATE_X_K_CONCENTRATION",
+        "support": "JUSTIFIED_TEST",
+        "reason": "fixed K2/K3/K5 mitigate each weak year at nearly identical G utilization, while fixed diversification sacrifices 2021/2024/2025; conditional concentration is the causal hypothesis."
+      },
+      {
+        "family": "G_TRANSITION_X_STOCK_LEVEL_HOLD_PROOF",
+        "support": "JUSTIFIED_BOUNDED_TEST",
+        "reason": "2020/2022 cap deterioration precedes portions of code loss; require independent stock-specific weak evidence and preserve 2021 winner. G transition alone is not an exit rule."
+      },
+      {
+        "family": "G_STATE_X_ENTRY_THRESHOLD",
+        "support": "WEAK_CONDITIONAL_TEST_ONLY",
+        "reason": "early green and yellow losers coexist with yellow winners; test only with contemporaneous stock proof, not a blanket G threshold."
+      },
+      {
+        "family": "G_STATE_X_TOTAL_EXPOSURE",
+        "support": "NOT_PRIMARY_CAUSAL_REPAIR",
+        "reason": "G already restricted 2022 cash/RED and all K runs share G; blanket reduction threatens 2024/2025 yellow gains."
+      },
+      {
+        "family": "G_STATE_X_CHALLENGER_REPLACEMENT_HURDLE",
+        "support": "INSUFFICIENT_QUEUE_EVIDENCE",
+        "reason": "replay events lack full candidate versus incumbent score/margin at each decision."
+      },
+      {
+        "family": "G_STATE_X_WINNER_PERSISTENCE",
+        "support": "PROTECTIVE_GUARD_NOT_LOOSENED_EXIT",
+        "reason": "2021/2024/2025 concentration gains depend on retaining winners across non-GREEN states."
+      },
+      {
+        "family": "G_STATE_X_OPPORTUNITY_BREADTH",
+        "support": "SECONDARY_MATCHED_TEST",
+        "reason": "candidate breadth is ample in weak years, so breadth alone is not quality; may condition K only with proof/action feasibility."
+      },
+      {
+        "family": "G_TRANSITION_VELOCITY_DIRECTION",
+        "support": "EXPLORATORY_ONLY",
+        "reason": "several pre-loss cap downgrades occurred, but no isolated predictive lead/false-positive test is available."
+      }
+    ],
+    "dynamic_K_decision_time_effect": "UNKNOWN_UNTESTED",
+    "oracle_upper_bound_policy": "No oracle result is treated as a live feature; ex-post code P&L ranks identify loss location only."
+  },
+  "limitations": [
+    "Replay event output omits all unselected candidates and exact incumbent-versus-queue replacement margins; stronger lawful challenger while held remains unknown.",
+    "Execution-open price declines do not prove a prior-close PIT exit trigger or net counterfactual benefit.",
+    "Gross per-code captured P&L is not realized trade P&L; cost is reconciled only at portfolio level.",
+    "Exact Run1 D72 weak identity/lot exit is unavailable; zero K1 dynamic weak exits does not prove its hypothetical ineffectiveness.",
+    "V4 and prior A10 annual reference is available only for selected years; prior A10 is not strict-total-action comparable.",
+    "No W2 dynamic-K or G-interaction replay was run here."
+  ]
+}

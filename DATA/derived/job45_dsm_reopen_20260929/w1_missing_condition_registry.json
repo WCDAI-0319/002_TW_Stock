@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
+  "status": "CLOSED_WITH_EXPLICIT_EXTERNAL_LIMITS",
+  "material_gap_count": 15,
+  "missing_conditions": [
+    {
+      "requirement_id": "ACTION10_VS_HOLDINGS",
+      "original_intent": "At most ten total daily human orders, not at most ten holdings",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#1-holdings-range--k-search",
+      "implemented_semantics": "Cap-first order selection deepens selected exposure reductions and retains lifecycle exits; no cap relaxation.",
+      "tested_candidates_or_cells": [
+        "DSM_K8_CAPFIRST_V2",
+        "DSM_K10_CAPFIRST_V2"
+      ],
+      "result": "DSM_K8_CAPFIRST_V2 14.180020x, guard PASS; DSM_K10_CAPFIRST_V2 12.180913x, guard PASS",
+      "original_status": "MISINTERPRETED",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+        "tests/test_dsm_cap_first.py",
+        "CODE/research/run_job4_target_weight_portfolio.py"
+      ],
+      "materiality": "CRITICAL",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "D72_EXACT_5_3",
+      "original_intent": "Recover exact retained D72 before claiming semantic identity",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#3-run1-transfer-fidelity",
+      "implemented_semantics": "Generic bounded 5/3 is explicitly a hypothesis, not frozen D72.",
+      "tested_candidates_or_cells": [
+        "exact_source_recovery"
+      ],
+      "result": "Exact repeat-D3 trigger recovered; base-D5 predicate, ADDON identities and identity-lot execution missing.",
+      "original_status": "MISINTERPRETED",
+      "closure_status": "VERIFIED_INFEASIBLE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/run1_fidelity_audit.json"
+      ],
+      "materiality": "CRITICAL",
+      "required_followup": "Exact D72 requires new retained source/lot architecture authority; do not promote generic 5/3 as exact."
+    },
+    {
+      "requirement_id": "K1_10_COMPLETE",
+      "original_intent": "Coarse-to-fine base K1..10, not a holdings cap",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#1-holdings-range--k-search",
+      "implemented_semantics": "All ten K settings replayed at fixed 10bps; K limits new admissions only.",
+      "tested_candidates_or_cells": [
+        "DSM_K1_CAPFIRST_V2",
+        "DSM_K2_CAPFIRST_V2",
+        "DSM_K3_CAPFIRST_V2",
+        "DSM_K4_CAPFIRST_V2",
+        "DSM_K5_CAPFIRST_V2",
+        "DSM_K6_CAPFIRST_V2",
+        "DSM_K7_CAPFIRST_V2",
+        "DSM_K8_CAPFIRST_V2",
+        "DSM_K9_CAPFIRST_V2",
+        "DSM_K10_CAPFIRST_V2"
+      ],
+      "result": "K1 70.838978x, guard PASS; K2 14.414176x, guard PASS; K3 21.933903x, guard PASS; K4 13.893363x, guard PASS; K5 7.629742x, guard PASS; K6 12.050161x, guard PASS; K7 19.428684x, guard PASS; K8 14.180020x, guard PASS; K9 13.016025x, guard PASS; K10 12.180913x, guard PASS",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+        "tests/test_dsm_cap_first.py"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "BULL_EXPANSION_12_15",
+      "original_intent": "Test conditional 12/15 slots when decision-time strong opportunity breadth exists",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#5-bull-expansion--ignition",
+      "implemented_semantics": "Three conditional expansion cells performance-tested or exactly rejected by guards.",
+      "tested_candidates_or_cells": [
+        "DSM_K5_EXP12_CAPFIRST_V2",
+        "DSM_K8_EXP15_CAPFIRST_V2",
+        "DSM_K10_EXP15_CAPFIRST_V2"
+      ],
+      "result": "DSM_K5_EXP12_CAPFIRST_V2 REJECTED_ACTION10_G_CONTRACTION: STRICT_TOTAL_ACTION_BUDGET_UNSATISFIABLE: mandatory lifecycle actions exceed daily limit; DSM_K8_EXP15_CAPFIRST_V2 REJECTED_ACTION10_G_CONTRACTION: STRICT_TOTAL_ACTION_BUDGET_UNSATISFIABLE: mandatory lifecycle actions exceed daily limit; DSM_K10_EXP15_CAPFIRST_V2 REJECTED_ACTION10_G_CONTRACTION: STRICT_TOTAL_ACTION_BUDGET_UNSATISFIABLE: mandatory lifecycle actions exceed daily limit",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+        "tests/test_dsm_cap_first.py"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "STATE_ACTIVATION",
+      "original_intent": "Classify reachable versus inactive entry/hold/replacement/weak proof",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#2-state-machine-activation",
+      "implemented_semantics": "Full-chain K1 transitions and funded decisions counted; strong-override replacements included.",
+      "tested_candidates_or_cells": [
+        "DSM_K1",
+        "DSM_K1_RUN1_ENTRYFIRST"
+      ],
+      "result": "Prior 14-entry/1-replacement count was a 2022 slice; full K1 has 63 entries, six replacements and zero dynamic weak exits.",
+      "original_status": "MISINTERPRETED",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/run1_fidelity_audit.json"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "RUN1_WEAK_ENTRY_FIRST",
+      "original_intent": "WEAK entry precedes failure proof; failure is not strength",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#3-run1-transfer-fidelity",
+      "implemented_semantics": "Opt-in vacancy-only WEAK admission and positive-repeat separation, then K1/K3/K5 full replay.",
+      "tested_candidates_or_cells": [
+        "DSM_K1_RUN1_ENTRYFIRST",
+        "DSM_K3_RUN1_ENTRYFIRST",
+        "DSM_K5_RUN1_ENTRYFIRST"
+      ],
+      "result": "K1 70.838978x, guard PASS; K3 21.943413x, guard PASS; K5 7.625337x, guard PASS; zero funded WEAK in these selected cells",
+      "original_status": "OMITTED",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/run1_fidelity_audit.json",
+        "tests/test_job45_run1_transfer_fidelity.py",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "BALANCED_ADDON",
+      "original_intent": "Map BALANCED_ADDON only from exact retained source",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#3-run1-transfer-fidelity",
+      "implemented_semantics": "Fail-closed; no synthetic ADDON identity.",
+      "tested_candidates_or_cells": [
+        "fixed V4 scored 125285 rows",
+        "full carrier 496969 rows"
+      ],
+      "result": "Zero exact BALANCED_ADDON rows in both inspected carriers.",
+      "original_status": "PARTIAL",
+      "closure_status": "VERIFIED_INFEASIBLE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/run1_fidelity_audit.json"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "New PIT source/constructor required for exact ADDON transfer."
+    },
+    {
+      "requirement_id": "D58_D62_D63_D69_D73_D74",
+      "original_intent": "Separate reusable Run1 authority from regression lessons",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#3-run1-transfer-fidelity",
+      "implemented_semantics": "D69 mapped WEAK exact; D58/D62/D63/D73/D74 not falsely promoted as live exact rules.",
+      "tested_candidates_or_cells": [
+        "D69 31 fixed-V4 blocked rows",
+        "D63 regression-only",
+        "D73/D74 regression-only"
+      ],
+      "result": "D69 exact mapped WEAK; other historical paths retained as diagnostic/superseded evidence.",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/run1_fidelity_audit.json"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "OPPORTUNITY_REPLACEMENT",
+      "original_intent": "Bounded PIT challenger margin, protected winners, shared cash/G",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#3-run1-transfer-fidelity",
+      "implemented_semantics": "25% tested margin/5% STRONG override, six K1 replacement events, corrected counter.",
+      "tested_candidates_or_cells": [
+        "DSM_K1",
+        "DSM_K3",
+        "DSM_K5"
+      ],
+      "result": "Six K1 replacement pairs: five STRONG overrides and one tested-margin.",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/run1_fidelity_audit.json",
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "CONCENTRATION_YEAR_CODE",
+      "original_intent": "Strongest-year and strongest-code dependence with same-chain convention",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#4-concentration-robustness",
+      "implemented_semantics": "Ex-2021 chain, code-level P&L and K1/K3/K5 same-code matched attribution.",
+      "tested_candidates_or_cells": [
+        "DSM_K1",
+        "DSM_K3",
+        "DSM_K5"
+      ],
+      "result": "K1 ex-2021 11.006x; 2021/2024/2025 top-code shares of positive gross P&L 64.94/77.23/61.90%.",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/concentration_report.md",
+        "DATA/derived/job45_dsm_reopen_20260929/concentration_cross_k_decomposition.csv"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "IDLE_CASH_RECONCILIATION",
+      "original_intent": "Classify G-required, opportunity-required and avoidable cash against actual cash",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#6-idle-cash",
+      "implemented_semantics": "Priority residual cash classification reconciles NAV buckets, without NAV mutation.",
+      "tested_candidates_or_cells": [
+        "DSM_K1",
+        "DSM_K3",
+        "DSM_K5"
+      ],
+      "result": "Prior K1 611 mismatch days; repaired max error <2.4e-10 NTD.",
+      "original_status": "MISINTERPRETED",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/cash_reconciliation/cash_reconciliation_summary.csv",
+        "tests/test_dsm_cash_reconciliation.py"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "CAGR_CEILING",
+      "original_intent": "Separate broad architecture lift from strongest-year/code concentration",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#7-50-cagr-gap",
+      "implemented_semantics": "Compare full versus ex-2021 chain and exact shared-code routing effects.",
+      "tested_candidates_or_cells": [
+        "DSM_K1",
+        "DSM_K3",
+        "DSM_K5"
+      ],
+      "result": "K1 60.54% full geometric but 34.96% ex-2021 8-year geometric; K1 uplift dominated by shared winners.",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/concentration_report.md"
+      ],
+      "materiality": "HIGH",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "HOLD_HYSTERESIS_LOCAL",
+      "original_intent": "Test stock-specific hold neighborhood without blanket winner release",
+      "exact_source_pointer": "8a8659e2:DATA/Download/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+      "implemented_semantics": "5%/10%/20% stock score-drop and loss thresholds; no year-identity live rule.",
+      "tested_candidates_or_cells": [
+        "DSM_K1_HOLD_DROP05",
+        "DSM_K1",
+        "DSM_K1_HOLD_DROP20"
+      ],
+      "result": "DROP05 51.021987x, guard PASS; DROP20 70.850509x, guard PASS",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv"
+      ],
+      "materiality": "MEDIUM",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "ALLOCATION_WEIGHTING",
+      "original_intent": "Test bounded conviction weighting beyond K1 where power is inert",
+      "exact_source_pointer": "8a8659e2:DATA/Download/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+      "implemented_semantics": "K3/K5 power 1.25 matched against equal-baseline K cells.",
+      "tested_candidates_or_cells": [
+        "DSM_K3_POWER125",
+        "DSM_K5_POWER125"
+      ],
+      "result": "K3 24.043219x, guard PASS; K5 7.491630x, guard PASS",
+      "original_status": "PARTIAL",
+      "closure_status": "COMPLETE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv"
+      ],
+      "materiality": "MEDIUM",
+      "required_followup": "NONE"
+    },
+    {
+      "requirement_id": "PIT_SECTOR_CLUSTER",
+      "original_intent": "Cluster-excluded attribution only where PIT taxonomy is available",
+      "exact_source_pointer": "tools/.runtime/codex/DATA/Download/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md#4-concentration-robustness",
+      "implemented_semantics": "No PIT industry taxonomy in exact carrier; same-code grouping is labeled, no sector claim.",
+      "tested_candidates_or_cells": [
+        "K1/K3/K5 code sets"
+      ],
+      "result": "Sector/industry cluster exclusion is not identifiable from available PIT fields.",
+      "original_status": "PARTIAL",
+      "closure_status": "VERIFIED_INFEASIBLE",
+      "evidence": [
+        "DATA/derived/job45_dsm_reopen_20260929/concentration_report.md"
+      ],
+      "materiality": "MEDIUM",
+      "required_followup": "Requires approved PIT classification source; no inferred historical cluster label."
+    }
+  ]
+}

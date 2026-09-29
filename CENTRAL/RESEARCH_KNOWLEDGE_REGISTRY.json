@@ -797,7 +797,7 @@
         "JOB4_5"
       ],
       "status": "SUPPORTED",
-      "canonical_conclusion": "On the 2017-2025 yearly-reset Run1-informed research carrier at 10 bps, using exact mapped Run1 state labels but a new bounded weak-proof timeout rather than frozen D72 D5/tightened-D3 timing, DSM_K1 is the highest-wealth feasible bounded dynamic-state-machine candidate at 70.838978x (60.5409% geometric annual equivalent), with strict total Action10 and inherited G/lifecycle guards intact. No feasible candidate recorded a dynamic weak exit, so no weak-exit return effect is claimed. K1 also has severe downside (worst annual MDD -59.66%) and material year concentration; 5/25-bps sensitivities preserve the >50% CAGR aspiration but remain uncalibrated execution assumptions. K3, K5 and K5_GSCALED are feasible but lower wealth; K8/K10 and all tested breadth expansions fail strict total Action10 G/lifecycle feasibility. Evidence is PIT-proxy research only, not freeze or production authority.",
+      "canonical_conclusion": "On the fixed-V4 2017-2025 yearly-reset research carrier at 10 bps, the corrected cap-first strict-total-Action10 replay verifies fixed base K1 through K10, rather than rejecting K8/K10 as a holdings-count violation. K1 remains the highest-wealth fixed-base DSM cell at 70.838978x (60.5409% nine-year geometric annual equivalent). Only the three tested K5/K8/K10 breadth-expansion cells are invalid because inherited mandatory lifecycle reductions require more than ten total daily actions. The prior blanket K8/K10 rejection and 2022-only activation statement were overbroad. Run1 exact D72 D5/tightened-D3, BALANCED_ADDON and identity-lot exits remain unavailable; K1 has no funded WEAK exit and remains concentrated in 2021/2024/2025. All findings are PIT-proxy research only, with no baseline replacement, Freeze or production authority.",
       "evidence_pointers": [
         "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
         "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv",
@@ -807,7 +807,11 @@
         "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv",
         "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv",
         "tests/test_job45_action10.py",
-        "CODE/research/run_job4_target_weight_portfolio.py"
+        "CODE/research/run_job4_target_weight_portfolio.py",
+        "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv"
       ],
       "evidence_hashes": {
         "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md": "dfe12e677be8f044307c29f06a679af9ae53ba46f6c793e8a959689f12adaf42",
@@ -818,24 +822,116 @@
         "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv": "a8d9ed23d2fbf90ed75a82320660b105145809666268e3c06b8170f6e91f0738",
         "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv": "1f02cc4ea03422b747aa12fd7dcc47b2d5931869b43174aae2dc6ffe60f8150b",
         "tests/test_job45_action10.py": "99607fa4b67cc1fd1d6ed12f9d07e4c6aff85b39267c36e07cb2dd458e8ca1d7",
-        "CODE/research/run_job4_target_weight_portfolio.py": "65af88d5f472406a6af86899076d57e0a000bdd5f26d975b407dbf40b3b6e32f"
+        "CODE/research/run_job4_target_weight_portfolio.py": "574f45bef3444ccea30e5ef433ae8dbe9109db346af32417b2d5dc4b18f93c59",
+        "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md": "a630e8ef7478fe8d7c3315e9217b57771f9f5d11278456cefada8ae6b2047e09",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json": "77ff7a2a372a62094ca07b3b038b49d142841d4597c7d4cf3120008793fda8d4",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv": "0741058bb97a92228646796e98a4484fc675d4fb2379297b9c6b6ffa383eb612",
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv": "cd936df18f18b60f1996daf3aaa7d6333124e72699135f0684f3a4caf10c8586"
       },
       "hash_mode": "UTF8_LF",
       "established_by_tasks": [
-        "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929"
+        "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+        "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929"
       ],
       "supersedes": [],
       "still_unknown": [
         "Exact integer or board-lot orders, broker fills, capacity and queue position.",
         "Calibrated realized transaction costs and slippage.",
         "PIT certification of all source/data dependencies and independent future holdout durability.",
-        "Whether a user chooses a research finalist, source/execution validation, or no follow-on task."
+        "Whether a user chooses a research finalist, source/execution validation, or no follow-on task.",
+        "Exact D72 timing, BALANCED_ADDON mapping and identity-lot execution require a separate source/architecture scope."
       ],
       "tested_paths": [
-        "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS"
+        "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS",
+        "DSM_K8_CAPFIRST_V2",
+        "DSM_K10_CAPFIRST_V2",
+        "DSM_K5_EXP12_CAPFIRST_V2",
+        "DSM_K8_EXP15_CAPFIRST_V2",
+        "DSM_K10_EXP15_CAPFIRST_V2"
       ],
       "path_dispositions": {
-        "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS": "TESTED_SUPPORTED"
+        "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS": "TESTED_SUPPORTED",
+        "DSM_K8_CAPFIRST_V2": "TESTED_SUPPORTED",
+        "DSM_K10_CAPFIRST_V2": "TESTED_SUPPORTED",
+        "DSM_K5_EXP12_CAPFIRST_V2": "REJECTED",
+        "DSM_K8_EXP15_CAPFIRST_V2": "REJECTED",
+        "DSM_K10_EXP15_CAPFIRST_V2": "REJECTED"
+      },
+      "rejected_repairs": [
+        "DSM_K5_EXP12_CAPFIRST_V2",
+        "DSM_K8_EXP15_CAPFIRST_V2",
+        "DSM_K10_EXP15_CAPFIRST_V2"
+      ],
+      "rejection_taxonomy": {
+        "DSM_K5_EXP12_CAPFIRST_V2": "REJECTED_INVALID",
+        "DSM_K8_EXP15_CAPFIRST_V2": "REJECTED_INVALID",
+        "DSM_K10_EXP15_CAPFIRST_V2": "REJECTED_INVALID"
+      },
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE",
+        "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "3f3295c8e4fea490d97a455fd1793b024fc49293",
+      "reopen_record": {
+        "condition": "NEW_CONTRARY_EVIDENCE",
+        "previous_claim_sha256": "61394792967a242ea8d1e5616182d33c06b2d088211a3420c062f809a8fcbca4",
+        "replacement_claim_sha256": "6698ccc9bad65cfabfa867be75c0730257aca4cbd2f6469335919c11587cf599",
+        "contrary_observation": "Cap-first fixed K8 and K10 each pass strict total Action10, inherited G/RED and accounting over all 2017-2025 years; only three expansion cells fail mandatory lifecycle action capacity.",
+        "reason": "The previous conclusion conflated desired holdings K with daily human order actions and generalized rejected expansion cells to all K8/K10 base cells. W1 repaired the engine order selector and reran the complete corrected envelope.",
+        "evidence_pointers": [
+          "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv"
+        ],
+        "evidence_hashes": {
+          "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md": "a630e8ef7478fe8d7c3315e9217b57771f9f5d11278456cefada8ae6b2047e09",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json": "77ff7a2a372a62094ca07b3b038b49d142841d4597c7d4cf3120008793fda8d4",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv": "0741058bb97a92228646796e98a4484fc675d4fb2379297b9c6b6ffa383eb612",
+          "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv": "cd936df18f18b60f1996daf3aaa7d6333124e72699135f0684f3a4caf10c8586"
+        },
+        "hash_mode": "UTF8_LF",
+        "review_artifact": "DATA/derived/job45_dsm_reopen_20260929/registry_reopen_review.json",
+        "review_sha256": "730dfc304bf1f078aaf5337564252ac1d2329245e22b24474cf7a67a3056f562"
+      }
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "scope": [
+        "JOB4_5"
+      ],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Among the bounded year-agnostic G x DSM interactions on corrected fixed-V4 strict-total-Action10 research replays, the preregistered recent-five-trading-session G-downgrade plus current stock-specific loss-and-score-deterioration conditional K2 rule with non-STRONG excess-slot contraction has the highest 2017-2025 same-chain 10-bps wealth, 72.246382x (60.8922% nine-year geometric annual equivalent), versus K1 70.838978x. It passes G/RED, total Action10, shared-cash and accounting guards at 5/10/25 bps, improves 2019 positive return, reduces 2020/2022 losses, and improves worst annual MDD. Its fourteen expansion-trigger days create 200 later days with two PIT-STRONG protected holdings above desired K1; there is one non-STRONG excess-slot contraction. It still loses in 2020/2022 and depends heavily on 2021 plus concentrated 2024/2025 names. The integrated tighter-hold rule is lower-wealth. This is a PIT-proxy research finalist, not a replacement of canonical V4, Freeze, or production validation.",
+      "established_by_tasks": [
+        "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929"
+      ],
+      "supersedes": [],
+      "still_unknown": [
+        "Independent forward durability without accessing sealed 2026 outcomes.",
+        "Formal PIT/source certification, calibrated costs, exchange-valid lots, broker fills and capacity.",
+        "Whether the user authorizes a research-baseline adoption or further evidence; no Freeze or production authority exists."
+      ],
+      "tested_paths": [
+        "W2_K1_CONTROL",
+        "W2_EXPOSURE_DOWN_WEAK90",
+        "W2_K_ORANGE2",
+        "W2_K_DOWN_WEAK2",
+        "W2_K_ORANGE2_CONTRACT",
+        "W2_K_DOWN_WEAK2_CONTRACT",
+        "W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+        "W2_HOLD_RECENTDOWN5_05",
+        "W2_INTEGRATED_RECENTDOWN5"
+      ],
+      "path_dispositions": {
+        "W2_K1_CONTROL": "TESTED_SUPPORTED",
+        "W2_EXPOSURE_DOWN_WEAK90": "TESTED_MIXED",
+        "W2_K_ORANGE2": "TESTED_MIXED",
+        "W2_K_DOWN_WEAK2": "TESTED_MIXED",
+        "W2_K_ORANGE2_CONTRACT": "TESTED_MIXED",
+        "W2_K_DOWN_WEAK2_CONTRACT": "TESTED_MIXED",
+        "W2_K_RECENTDOWN5_WEAK2_CONTRACT": "TESTED_SUPPORTED",
+        "W2_HOLD_RECENTDOWN5_05": "TESTED_MIXED",
+        "W2_INTEGRATED_RECENTDOWN5": "TESTED_MIXED"
       },
       "rejected_repairs": [],
       "rejection_taxonomy": {},
@@ -843,7 +939,32 @@
         "NEW_CONTRARY_EVIDENCE",
         "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
       ],
-      "last_verified_main_sha": "6c35d2393bdec0f5eda4e3881cde593f363dfe1c"
+      "last_verified_main_sha": "3f3295c8e4fea490d97a455fd1793b024fc49293",
+      "evidence_pointers": [
+        "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md",
+        "RESULTS/JOB4_5-DSM-W15-K1-WEAK-YEAR-ROOT-CAUSE-20260929.md",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_preregistered_repair.json",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_research_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_final_cost_sensitivity.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_matched_reference_summary.csv",
+        "CODE/research/job45_g_dsm_interaction.py",
+        "CODE/research/run_job4_target_weight_portfolio.py"
+      ],
+      "evidence_hashes": {
+        "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md": "ff5da42c031c156b9ed858e7a1f905cf409a3c4162e2906e225b0d5833a3d2db",
+        "RESULTS/JOB4_5-DSM-W15-K1-WEAK-YEAR-ROOT-CAUSE-20260929.md": "01a4b98f23180b57196a7d7e3a3855ca9368a0100b4b38ba427daa102308d222",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_preregistered_repair.json": "225b6e76d12baa44dffda3858687abb1266e0885909f5c9798e35c09bb1b6297",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_research_guard_matrix.csv": "c5c4777f2d421f6eecf2c88223df4b386a75667988d25a7f151e044863101e4b",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_guard_matrix.csv": "bd815065b5b51daac3d8810bc5ed1639996f3a8a12f56367ddbab8476fa98ecb",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv": "994b140a72c197fba8047406f157ca76614f9e30e00182d4f5e516cef579e81b",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_final_cost_sensitivity.csv": "db71d2edb3996d4544a4a87e452063fdb881e2418d06bbeeff869572bacc4f06",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_matched_reference_summary.csv": "503e70a6a9a8f879982d943dcef50c112aad86f6b3d80a47f8e1a04ace8c3503",
+        "CODE/research/job45_g_dsm_interaction.py": "1ac477b17ebc14cb3b170cfd415f8304f22df2fdf1f29105ebac6028e79d514c",
+        "CODE/research/run_job4_target_weight_portfolio.py": "574f45bef3444ccea30e5ef433ae8dbe9109db346af32417b2d5dc4b18f93c59"
+      },
+      "hash_mode": "UTF8_LF"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
+  "stage": "PRE_REGISTERED_BEFORE_V2_REPLAYS",
+  "reason": "W2 v1 desired_slots constrains admission only; an added holding persists after a conditional K trigger expires. This makes a G-conditioned K rule semantically sticky and confounds its causal attribution.",
+  "fixed_source_and_objective": {
+    "baseline": "JOB4_RESEARCH_BASELINE_V4",
+    "scored_frame_sha256": "dd8b1194b038d9bb449fa0236936ef9403795db0d46ae8cec6d5e2f0fe8d2f6e",
+    "years": "2017-2025 yearly-reset same-chain",
+    "primary_cost_bps": 10,
+    "primary_kpi": "compounded_terminal_wealth",
+    "hard_guards": ["strict total daily Action10", "inherited G/RED", "shared cash", "no leverage", "PIT chronology", "no 2026 outcomes"]
+  },
+  "repair": "Opt-in contraction removes the lowest-score non-STRONG excess holding when conditional desired K falls. STRONG remains protected, while inherited G/RED cap reduction still applies independently.",
+  "window_hypothesis": "A G downgrade in the current or prior four trading sessions may be combined with current stock-specific loss and score deterioration. Five sessions is the existing bounded single-weak proof horizon, not selected from a calendar-year outcome.",
+  "selective_v2_candidates": [
+    "W2_K1_CONTROL",
+    "W2_K_ORANGE2_CONTRACT",
+    "W2_K_DOWN_WEAK2_CONTRACT",
+    "W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+    "W2_HOLD_RECENTDOWN5_05",
+    "W2_INTEGRATED_RECENTDOWN5"
+  ],
+  "matched_interpretation": "The repaired ORANGE/same-day/recent-window K cells separate state, trigger timing, and contraction. Hold-alone and integrated cells isolate the incremental stock-specific exit effect. All six use one unchanged rule across all nine years.",
+  "ranking_policy": "Only complete, guarded, causally supported candidates are eligible. Compare 10bps same-chain wealth and strongest-year/code dependence; serious survivors receive 5/25bps sensitivity. Tiny or sparse-trigger gains are reported as evidence limits, never silently promoted.",
+  "forbidden_changes": ["calendar-year live rule", "G cap relaxation", "unprotected STRONG contraction", "Freeze", "production", "Job5/6", "2026 outcomes"]
+}

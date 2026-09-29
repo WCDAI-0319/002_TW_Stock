@@ -30,6 +30,34 @@
     "required_result_sections": ["Architecture findings", "Next-job plan"],
     "next_job_plan_policy": "separate_dispatch_with_user_authorization"
   },
+  "work_unit_routing": {
+    "owner": "tools/work_unit_router.py",
+    "schema_version": 1,
+    "jev_checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+    "authority_order": ["deterministic_guards_tests_hashes", "explicit_user_runtime_override", "deterministic_model_floor", "jev_advisory"],
+    "profiles_low_to_high": ["LUNA_MEDIUM", "GPT_5_6_SOL_MEDIUM", "GPT_5_6_SOL_HIGH", "GPT_6_SOL_HIGH"],
+    "task_floors": {
+      "mechanical": "LUNA_MEDIUM",
+      "fixed_replay": "LUNA_MEDIUM",
+      "bounded_semantic": "GPT_5_6_SOL_MEDIUM",
+      "causal_reconciliation": "GPT_5_6_SOL_MEDIUM",
+      "hard_causal": "GPT_5_6_SOL_HIGH",
+      "pit_semantics": "GPT_5_6_SOL_HIGH",
+      "cross_module_transfer": "GPT_5_6_SOL_HIGH",
+      "architecture": "GPT_6_SOL_HIGH",
+      "architecture_ceiling": "GPT_6_SOL_HIGH",
+      "terminal_integration": "GPT_6_SOL_HIGH"
+    },
+    "escalation": {
+      "semantic_ambiguity_or_governance_risk": "GPT_5_6_SOL_HIGH",
+      "three_or_more_interacting_modules_or_evidence_conflict_or_architecture_complexity": "GPT_6_SOL_HIGH"
+    },
+    "fallback": "jev_unavailable_or_invalid_choice_uses_deterministic_floor",
+    "user_override": "Explicit user runtime override is authoritative and recorded, even below the advisory floor; it never overrides deterministic guards or governance.",
+    "reuse_first": "Resume an available trustworthy same-lineage and same-domain handle with delta-only instructions. Otherwise record a permitted new-agent reason and exact compact baton pointer. Parallel units must have disjoint scopes and no dependencies.",
+    "required_decision_fields": ["work_unit_id", "parent_task_id", "goal", "task_type", "complexity", "semantic_ambiguity", "interaction_depth", "governance_risk", "evidence_conflict", "dependencies", "recommended_model_class", "recommended_reasoning", "minimum_model_floor", "downgrade_allowed", "escalation_triggers", "jev_confidence_or_uncertainty", "deterministic_override", "effective_model_and_reasoning", "routing_reason", "reused_agent_or_thread", "reuse_handle_or_baton_pointer", "new_agent_reason_if_any"],
+    "prohibited_authority": ["freeze_or_production_promotion", "pit_or_source_certification", "job_transition", "destructive_cleanup"]
+  },
   "jev_advisory": {
     "role": "typed_advisory_triage_only",
     "decision_classes": [

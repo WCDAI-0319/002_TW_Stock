@@ -239,6 +239,9 @@ def run_cell(config: dict[str, object], rows: pd.DataFrame, yellow: pd.DataFrame
             sessions,
             **kwargs,
             strict_total_action_budget=int(config["strict_total_action_budget"]),
+            strict_cap_first=bool(config.get("strict_cap_first", False)),
+            run1_weak_entry_first=bool(config.get("run1_weak_entry_first", False)),
+            g_interaction_profile=str(config.get("g_interaction_profile") or "NONE"),
             dynamic_base_slots=(int(config["dynamic_base_slots"])
                                 if pd.notna(config["dynamic_base_slots"]) else None),
             dynamic_expansion_slots=(int(config["dynamic_expansion_slots"])

@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "audit_id": "W1_RUN1_SEMANTIC_TRANSFER_FIDELITY_20260929",
+  "status": "MATERIAL_GAPS_FOUND__BOUNDED_REPAIRS_APPLIED__EXACT_D72_FAIL_CLOSED",
+  "uses_2026_outcomes": false,
+  "scope": {
+    "authority_domain": "RUN1_RETAINED_STATE_AND_LIFECYCLE_SEMANTICS",
+    "no_lock_no_push": true,
+    "full_candidate_replay_performed": false,
+    "old_terminal_evidence_mutated": false
+  },
+  "provenance": {
+    "original_dsm_ingress": {
+      "commit": "8a8659e2e63869c906c8f614bb6a4b3e34ce59d4",
+      "path": "DATA/Download/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+      "blob": "0144f5f43f5a852bf96f4ea0d160652ae34ae73c"
+    },
+    "self_contained_spec": {
+      "path": "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml",
+      "blob": "2b499ad6769ed3a56562e384583d19fda3056c7c"
+    },
+    "exact_recovery_pointers": [
+      "RESULTS/RUN1_FINAL_AUTHORITY_RESOLUTION_DETAIL_20260909.md",
+      "RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md",
+      "DATA/derived/job2_block_e/d63_d65_d72_reconstruction_20260920/d63_d65_d72_reconstruction_summary.json",
+      "CODE/research/build_job3_run1_state_ledger.py",
+      "CODE/research/build_job3_run1_d72_weak_repeat_exit.py"
+    ],
+    "implementation_pointers": [
+      "CODE/research/run_job45_dynamic_state_machine.py",
+      "CODE/research/run_job4_target_weight_portfolio.py",
+      "CODE/research/job45_run1_transfer.py"
+    ]
+  },
+  "state_source_evidence": {
+    "full_carrier_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+    "full_carrier_rows": 496969,
+    "full_carrier_state_counts": {
+      "STRONG_IGNITION": 8910,
+      "WEAK_IGNITION": 432,
+      "BALANCED_ADDON": 0,
+      "OTHER_UNMAPPED": 487627
+    },
+    "fixed_v4_scored_rows": 125285,
+    "fixed_v4_state_counts": {
+      "STRONG_IGNITION": 714,
+      "WEAK_IGNITION": 83,
+      "BALANCED_ADDON": 0,
+      "OTHER_UNMAPPED": 124488
+    },
+    "fixed_v4_d69_block_rows": 31,
+    "fixed_v4_d72_weak_repeat_pressure_rows": 59,
+    "fixed_v4_i_confirmed_same_lane_repeat_rows": 53431,
+    "conclusion": "STRONG_AND_WEAK_STATE_SOURCE_EXISTS__BALANCED_ADDON_SOURCE_DOES_NOT"
+  },
+  "transfer_fidelity_matrix": [
+    {
+      "mechanism": "D58",
+      "retained_semantics": "Rapid/Filler weak-no-ignite proof-fast concept; historical D5 MFE5/DD8 or D10 MFE10/DD12 candidates are evidence, while outcome-selected replacement is non-promotable.",
+      "authority_pointer": "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml:163",
+      "implemented": "Generic score/confirmation/unrealized proof plus independent score-drop-and-loss deterioration.",
+      "implementation_pointer": "CODE/research/run_job4_target_weight_portfolio.py:811",
+      "fidelity": "HYPOTHESIS_ONLY_NOT_EXACT_D58",
+      "w1_closure_status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY",
+      "material_repair": "NONE_REQUIRED_FOR_EXACT_TRANSFER; do not relabel generic logic as D58"
+    },
+    {
+      "mechanism": "D62",
+      "retained_semantics": "Diagnostic evidence that 2025 losers lacked follow-through; blanket release damaged winners and is not current authority.",
+      "authority_pointer": "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml:182",
+      "implemented": "Not copied as a blanket rule; only a new score-drop-and-loss hypothesis exists.",
+      "implementation_pointer": "CODE/research/run_job4_target_weight_portfolio.py:839",
+      "fidelity": "CORRECTLY_NOT_PROMOTED",
+      "w1_closure_status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY"
+    },
+    {
+      "mechanism": "D63",
+      "retained_semantics": "Historical D1<=-3%, else D3<0 and MFE3<4% and MAE3<=-5%; regression-only due winner damage/path dependence.",
+      "authority_pointer": "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml:186",
+      "implemented": "Not copied into the DSM live rule.",
+      "fidelity": "CORRECTLY_NOT_PROMOTED",
+      "w1_closure_status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY"
+    },
+    {
+      "mechanism": "D69",
+      "retained_semantics": "Monster50 only: WEAK block after 3 prior same-state entries in 10 sessions; ADDON after 2; STRONG excluded.",
+      "authority_pointer": "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml:91",
+      "implemented": "State ledger computes exact session counts and d69_block; replay filters blocked admission and explicitly exempts STRONG.",
+      "implementation_pointers": [
+        "CODE/research/build_job3_run1_state_ledger.py:24",
+        "CODE/research/run_job4_target_weight_portfolio.py:710"
+      ],
+      "fidelity": "EXACT_FOR_MAPPED_WEAK__ADDON_UNTESTABLE_UNMAPPED",
+      "w1_closure_status": "COMPLETE",
+      "activation_evidence": {
+        "fixed_v4_d69_block_rows": 31,
+        "balanced_addon_rows": 0
+      }
+    },
+    {
+      "mechanism": "D72",
+      "retained_semantics": "Entry first; Monster50 repeat-WEAK can tighten D5 to D3; ADDON remains D5; STRONG excluded. Recovered repeat-D3 trigger is D1<=-3% AND D3<=-3%, release next open.",
+      "authority_pointers": [
+        "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml:100",
+        "CODE/research/build_job3_run1_d72_weak_repeat_exit.py:16"
+      ],
+      "pre_repair_implementation": "New WEAK was excluded from entrants and zero-default unrealized return normalized it before funding; the generic 5/3 timeout was not exact D72.",
+      "pre_repair_activation_evidence": {
+        "DSM_K1_state_weak_session_sum": 0,
+        "DSM_K1_dynamic_weak_exits": 0
+      },
+      "repair": "Opt-in run1_weak_entry_first permits exact WEAK to fill a vacancy before proof, starts proof age only after funding, and prevents WEAK from acting as a replacement challenger.",
+      "repair_pointer": "CODE/research/run_job4_target_weight_portfolio.py:604",
+      "post_repair_fidelity": "ENTRY_FIRST_REPAIRED__EXACT_5_3_NOT_IMPLEMENTED_FAIL_CLOSED",
+      "w1_closure_status": "VERIFIED_INFEASIBLE",
+      "exact_5_3_source_sufficiency": {
+        "sufficient": false,
+        "available": [
+          "per-identity WEAK_IGNITION mapping",
+          "d72_weak_repeat_pressure",
+          "repeat-D3 D1/D3 <= -3% next-open reconstruction"
+        ],
+        "irreducible_gaps": [
+          "No retained exact Monster50 base-WEAK D5 failure predicate.",
+          "No mapped BALANCED_ADDON identities or current decision-time constructor.",
+          "Current target engine pools exposure and average cost by code, while exact D72 exits an identity/lot; exact lot reduction cannot be represented without architecture expansion."
+        ]
+      }
+    },
+    {
+      "mechanism": "D73_D74",
+      "retained_semantics": "Regression evidence: preserve winners while selectively blocking/releasing weak losers; not deployable source truth.",
+      "authority_pointer": "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml:241",
+      "implemented": "STRONG persistence, D69 admission, generic weak/deterioration and replacement interact in one engine, but this is not an exact D73/D74 transfer.",
+      "fidelity": "LESSON_TRANSFER_ONLY",
+      "w1_closure_status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY"
+    },
+    {
+      "mechanism": "OPPORTUNITY_QUEUE_REPLACEMENT_ENGINE",
+      "retained_semantics": "Stronger observable challenger replaces weakest eligible holding only above bounded margin, at next open, shared cash/G/no leverage.",
+      "implemented": "25% tested margin; 5% STRONG override; STRONG holdings protected from ordinary replacement; target orders execute at current replay open under G/shared cash.",
+      "implementation_pointer": "CODE/research/run_job4_target_weight_portfolio.py:135",
+      "fidelity": "MATERIAL_SEMANTICS_IMPLEMENTED",
+      "w1_closure_status": "COMPLETE",
+      "activation_evidence": {
+        "DSM_K1_event_replacement_pairs": 6,
+        "DSM_K1_strong_override_entries": 5,
+        "DSM_K1_tested_margin_entries": 1,
+        "pre_repair_reported_dynamic_replacements": 1
+      },
+      "repair": "dynamic_replacements now counts both REPLACE_BY_TESTED_MARGIN and REPLACE_BY_STRONG_IGNITION.",
+      "repair_pointer": "CODE/research/run_job4_target_weight_portfolio.py:864"
+    },
+    {
+      "mechanism": "REPEAT_STRENGTH_ADD",
+      "retained_semantics": "Positive confirmed repeat may support add; repeated weak failure must not be confused with repeated strength.",
+      "pre_repair_implementation": "Any prior weak/addon state count or d72 pressure was marked repeat_strengthening and prioritized for additions.",
+      "repair": "Opt-in Run1 transfer uses only I-confirmed same-lane repeat outside WEAK/ADDON and without d72 pressure.",
+      "repair_pointer": "CODE/research/job45_run1_transfer.py:15",
+      "fidelity": "REPAIRED_OPT_IN",
+      "w1_closure_status": "COMPLETE"
+    }
+  ],
+  "w1_closure_statuses": [
+    {
+      "row": "D58_EXACT_POLICY",
+      "status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY",
+      "basis": "Outcome-selected historical replacement is non-promotable; only a separately labeled generic hypothesis remains."
+    },
+    {
+      "row": "D62_D63_BLANKET_EARLY_RELEASE",
+      "status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY",
+      "basis": "Retained authority classifies these as diagnostic/regression-only due winner damage."
+    },
+    {
+      "row": "D69_MAPPED_WEAK",
+      "status": "COMPLETE",
+      "basis": "Exact 10-session weak counts, cap-3 block, STRONG exclusion and replay admission filter exist."
+    },
+    {
+      "row": "D69_D72_BALANCED_ADDON",
+      "status": "VERIFIED_INFEASIBLE",
+      "basis": "Zero exact current-carrier BALANCED_ADDON identities and no recovered decision-time constructor; fail closed."
+    },
+    {
+      "row": "D72_WEAK_ENTRY_FIRST",
+      "status": "COMPLETE",
+      "basis": "Bounded opt-in repair and focused regression test complete; coordinator must enable and fingerprint the flag for integrated replay."
+    },
+    {
+      "row": "D72_EXACT_5_3_CURRENT_ENGINE",
+      "status": "VERIFIED_INFEASIBLE",
+      "basis": "Repeat-D3 trigger is recovered, but exact base-D5 predicate and ADDON state are absent and pooled code accounting cannot express exact identity-lot exits."
+    },
+    {
+      "row": "D72_EXACT_LOT_ENGINE_ARCHITECTURE_EXPANSION",
+      "status": "OUTSIDE_AUTHORITY_USER_GATE",
+      "basis": "Would require a material execution/accounting architecture expansion beyond this bounded semantic-transfer repair."
+    },
+    {
+      "row": "D73_D74_EXACT_STACK",
+      "status": "SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY",
+      "basis": "Regression-freeze evidence is not deployable source truth; only its winner-preservation lesson is retained."
+    },
+    {
+      "row": "OPPORTUNITY_QUEUE_REPLACEMENT",
+      "status": "COMPLETE",
+      "basis": "Bounded replacement, strong protection/override, shared-cash/G execution and corrected activation counter are implemented and tested."
+    },
+    {
+      "row": "WEAK_REPEAT_VS_POSITIVE_REPEAT",
+      "status": "COMPLETE",
+      "basis": "Opt-in classification prevents D69/D72 weak pressure from entering positive add priority; focused test passes."
+    }
+  ],
+  "material_findings": [
+    {
+      "id": "W1_D72_ENTRY_BLOCKED",
+      "severity": "HIGH",
+      "status": "REPAIRED_OPT_IN",
+      "finding": "The prior DSM could not exercise D72 because exact WEAK identities were not admissible into vacant slots."
+    },
+    {
+      "id": "W1_D72_5_3_NOT_EXACT",
+      "severity": "HIGH",
+      "status": "FAIL_CLOSED_SOURCE_AND_ENGINE_GAP",
+      "finding": "The 5/3 generic timeout must not be described as frozen D72. Exact repeat-D3 trigger is known, but exact base-D5/ADDON and pooled-to-lot execution are unavailable."
+    },
+    {
+      "id": "W1_WEAK_REPEAT_MISCLASSIFIED_AS_STRENGTH",
+      "severity": "HIGH",
+      "status": "REPAIRED_OPT_IN",
+      "finding": "Weak repeat pressure previously entered positive add-order priority."
+    },
+    {
+      "id": "W1_REPLACEMENT_COUNTER_UNDERCOUNT",
+      "severity": "MEDIUM",
+      "status": "REPAIRED",
+      "finding": "Strong-ignition replacements were omitted from dynamic_replacements; old K1 events show 5 strong overrides plus 1 tested-margin replacement while summary reported 1."
+    }
+  ],
+  "repairs_applied": [
+    {
+      "path": "CODE/research/job45_run1_transfer.py",
+      "change": "Exact-source repeat-strength classification and explicit fail-closed D72 availability record."
+    },
+    {
+      "path": "CODE/research/run_job4_target_weight_portfolio.py",
+      "change": "Opt-in WEAK entry-first behavior, funded-only proof clock start, no WEAK replacement challenge, correct repeat-strength separation, complete replacement counter."
+    },
+    {
+      "path": "tests/test_job45_run1_transfer_fidelity.py",
+      "change": "Focused entry-first, weak-no-replacement, weak-vs-positive-repeat, strong-override counter and source-gap tests."
+    }
+  ],
+  "integration_required": {
+    "runner_flag": "run1_weak_entry_first=True",
+    "fingerprint_requirement": "Include run1_weak_entry_first in candidate identity before any integrated replay.",
+    "owner": "PARENT_COORDINATOR",
+    "reason": "Repair is intentionally opt-in so already-running cap-first diagnostics remain comparable."
+  },
+  "verification": {
+    "command": "python -m unittest tests.test_job45_run1_transfer_fidelity tests.test_job45_action10 -v",
+    "tests_run": 32,
+    "failures": 0,
+    "errors": 0,
+    "pytest_available": false
+  },
+  "audit_conclusion": "Run1 state provenance is real for STRONG/WEAK and D69, but the prior terminal DSM did not faithfully activate WEAK/D72. Entry-first and repeat-strength separation are repaired behind an opt-in flag. Exact D72 5/3 remains unavailable and must stay explicitly unresolved rather than inferred."
+}
