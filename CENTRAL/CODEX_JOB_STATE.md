@@ -1,11 +1,11 @@
 status: READY
 task_id: JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: b3655809aa31ef453db67ca60d621bbe9a3ae1b1
+input_hash_or_blob: 3631f91a3d6320ba9362f5a406b1b10d84cbe736
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 3f3295c8e4fea490d97a455fd1793b024fc49293
-dispatch_parent_commit: 33c2efef497dac398c0fb0d835c84c009989723d
+dispatch_parent_commit: 8eced7a759582fb9fa5da5e1f34c5266f394d387
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
