@@ -1,0 +1,16 @@
+{
+  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "status": "PASS",
+  "unresolved_findings": [],
+  "report_sha256": "dfe12e677be8f044307c29f06a679af9ae53ba46f6c793e8a959689f12adaf42",
+  "registry_sha256": "ab7c551b0638b365d7a0e537e5928d937f02349894a042ca0b3e5e2a531b0b6a",
+  "independent_reviewers": [
+    "/root/job45_dsm_semantic_review",
+    "/root/job45_dsm_governance_review"
+  ],
+  "scope": "Independent semantic and governance review of the final Job4.5 Dynamic State Machine research package; terminal hash bindings and this review record are validated separately before publish.",
+  "findings_resolved": [
+    "The generic weak-proof timeout is explicitly separated from frozen D72 semantics; no feasible dynamic weak exit is credited with a return effect.",
+    "Fixed V4 and prior A10 comparison values, strict Action10 comparability, cohort diagnostics, state transitions, guard proof and preservation boundaries are explicit."
+  ]
+}

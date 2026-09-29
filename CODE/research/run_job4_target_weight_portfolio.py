@@ -131,12 +131,120 @@ def suppress_weak_replacement_candidates(
     return output.loc[~output.code.isin(suppressed)].copy(), suppressed
 
 
+def dynamic_slot_transition(
+    valid_scores: pd.DataFrame,
+    *,
+    current_codes: set[str],
+    holding_states: dict[str, str],
+    desired_slots: int,
+    replacement_margin: float,
+    weak_proof_passed_codes: set[str] | None = None,
+    strong_ignition_codes: set[str] | None = None,
+    strong_override_margin: float = 0.05,
+) -> tuple[pd.DataFrame, dict[str, str]]:
+    """Apply persistent entry/hold/replacement transitions to one open.
+
+    Desired slots constrain new admissions, not an unconditional daily Top-K
+    liquidation. Existing NORMAL/STRONG names persist outside entry rank until
+    a stock-specific proof/deterioration transition or an advantaged challenger
+    replaces a non-STRONG holding. This keeps the entry hurdle asymmetric with
+    the exit hurdle while allowing G to set exposure independently.
+    """
+    if desired_slots < 0:
+        raise ValueError("desired slots must be non-negative")
+    if not np.isfinite(replacement_margin) or replacement_margin < 0:
+        raise ValueError("replacement margin must be finite and non-negative")
+    if not np.isfinite(strong_override_margin) or strong_override_margin < 0:
+        raise ValueError("strong override margin must be finite and non-negative")
+    required = {"code", "score"}
+    if missing := required.difference(valid_scores.columns):
+        raise ValueError(f"valid scores missing {sorted(missing)}")
+    scores = valid_scores[["code", "score"]].copy()
+    scores["code"] = scores.code.astype(str)
+    scores["score"] = pd.to_numeric(scores.score, errors="raise")
+    if (~np.isfinite(scores.score) | scores.score.le(0)).any():
+        raise ValueError("dynamic slot scores must be finite and positive")
+    scores = scores.groupby("code", as_index=False, sort=True).score.max()
+    scores = scores.sort_values(["score", "code"], ascending=[False, True]).reset_index(drop=True)
+    scores["entry_rank"] = np.arange(1, len(scores) + 1)
+    proof_passed = set() if weak_proof_passed_codes is None else {str(code) for code in weak_proof_passed_codes}
+    strong_ignition = set() if strong_ignition_codes is None else {str(code) for code in strong_ignition_codes}
+    state_by_code = {str(code): str(state).upper() for code, state in holding_states.items()}
+    current = {str(code) for code in current_codes}
+    available = set(scores.code)
+    rank = scores.set_index("code").entry_rank.to_dict()
+    score = scores.set_index("code").score.to_dict()
+    states = {code: state_by_code.get(code, "NORMAL") for code in available | current}
+    transitions: dict[str, str] = {}
+    selected: set[str] = set()
+
+    for code in sorted(current):
+        state = states.get(code, "DETERIORATING")
+        if code not in available:
+            transitions[code] = "EXIT_NO_VALID_CANDIDATE"
+        elif state == "DETERIORATING":
+            transitions[code] = "EXIT_STOCK_SPECIFIC_DETERIORATION"
+        elif state == "WEAK" and code not in proof_passed:
+            transitions[code] = "EXIT_WEAK_PROOF_FAILED"
+        else:
+            selected.add(code)
+            transitions[code] = (
+                "HOLD_STRONG_PERSISTENCE"
+                if state == "STRONG"
+                else "HOLD_WEAK_PROOF_PASS"
+                if state == "WEAK"
+                else "HOLD_RANK_HYSTERESIS"
+            )
+
+    initial_holding_count = len(selected)
+    # Fill open slots by entry rank. A new WEAK/Deteriorating code cannot enter
+    # without a completed proof; normal and strong codes use decision-time score.
+    entrants = [
+        code for code in scores.code.astype(str)
+        if code not in selected and states.get(code, "NORMAL") in {"STRONG", "NORMAL"}
+    ]
+    while len(selected) < desired_slots and entrants:
+        code = entrants.pop(0)
+        selected.add(code)
+        transitions[code] = "ENTER_DYNAMIC_SLOT"
+
+    # Once full, rank jitter is insufficient. A challenger must clear the tested
+    # margin against the weakest non-STRONG holding; exceptional ignition uses a
+    # separately tested, narrower hurdle, never a hindsight return label.
+    if desired_slots > 0 and initial_holding_count >= desired_slots:
+        for challenger in entrants:
+            replaceable = [code for code in selected if states.get(code) != "STRONG"]
+            if not replaceable:
+                break
+            weakest = min(replaceable, key=lambda code: (score.get(code, 0.0), code))
+            margin = strong_override_margin if challenger in strong_ignition else replacement_margin
+            if score.get(challenger, 0.0) + TOLERANCE < score.get(weakest, 0.0) * (1.0 + margin):
+                continue
+            selected.remove(weakest)
+            transitions[weakest] = "EXIT_REPLACED_BY_ADVANTAGED_CHALLENGER"
+            selected.add(challenger)
+            transitions[challenger] = (
+                "REPLACE_BY_STRONG_IGNITION"
+                if challenger in strong_ignition
+                else "REPLACE_BY_TESTED_MARGIN"
+            )
+            break
+
+    for code in sorted(available - selected):
+        transitions.setdefault(code, "WAIT_OUTSIDE_DYNAMIC_SLOT")
+    output = scores.loc[scores.code.isin(selected)].copy()
+    output["holding_state"] = output.code.map(states)
+    output["transition"] = output.code.map(transitions)
+    return output.reset_index(drop=True), transitions
+
+
 def compute_code_targets(
     current: pd.DataFrame,
     valid_scores: pd.DataFrame,
     *,
     nav: float,
     g_cap: float,
+    allocation_power: float = 1.0,
 ) -> pd.DataFrame:
     """Compute deterministic code targets with untradable exposure locked.
 
@@ -146,6 +254,8 @@ def compute_code_targets(
     """
     if not np.isfinite(nav) or nav < 0 or not np.isfinite(g_cap) or not 0 <= g_cap <= 1:
         raise ValueError("invalid NAV or G cap")
+    if not np.isfinite(allocation_power) or not 0.5 <= allocation_power <= 2.0:
+        raise ValueError("allocation power must be in the bounded [0.5, 2.0] range")
     required_current = {"code", "current_notional", "tradable"}
     required_valid = {"code", "score"}
     if missing := required_current.difference(current.columns):
@@ -177,11 +287,12 @@ def compute_code_targets(
     cap_value = g_cap * nav
     deployable = max(0.0, cap_value - locked)
     eligible = result.valid & result.tradable
-    score_sum = float(result.loc[eligible, "score"].sum())
+    result["allocation_weight"] = result.score.pow(allocation_power)
+    score_sum = float(result.loc[eligible, "allocation_weight"].sum())
     result["target_notional"] = 0.0
     result.loc[result.locked, "target_notional"] = result.loc[result.locked, "current_notional"]
     if score_sum > 0 and deployable > 0:
-        result.loc[eligible, "target_notional"] = deployable * result.loc[eligible, "score"] / score_sum
+        result.loc[eligible, "target_notional"] = deployable * result.loc[eligible, "allocation_weight"] / score_sum
     result["delta_notional"] = result.target_notional - result.current_notional
     result["cap_value"] = cap_value
     result["cap_shortfall"] = max(0.0, locked - cap_value)
@@ -195,6 +306,7 @@ def select_target_orders(
     no_trade_band_bps: float = 0.0,
     action_budget_per_side: int | None = None,
     routine_action_budget_total: int | None = None,
+    strict_total_action_budget: int | None = None,
     priority_mode: str = "EXACT",
     replacement_advantage_ratio: float = 0.0,
     prior_at_cap: bool = False,
@@ -213,6 +325,10 @@ def select_target_orders(
         raise ValueError("action budget per side must be positive")
     if routine_action_budget_total is not None and routine_action_budget_total < 1:
         raise ValueError("routine action budget must be positive")
+    if strict_total_action_budget is not None and strict_total_action_budget < 1:
+        raise ValueError("strict total action budget must be positive")
+    if strict_total_action_budget is not None and routine_action_budget_total is not None:
+        raise ValueError("routine and strict total action budgets are mutually exclusive")
     if action_budget_per_side is not None and routine_action_budget_total is not None:
         raise ValueError("per-side and total action budgets are mutually exclusive")
     if not np.isfinite(replacement_advantage_ratio) or replacement_advantage_ratio < 0:
@@ -324,6 +440,15 @@ def select_target_orders(
         reductions = reductions.head(action_budget_per_side)
         additions = additions.head(action_budget_per_side)
     ordered = pd.concat([reductions, additions], ignore_index=True)
+    if strict_total_action_budget is not None:
+        mandatory = ordered.loc[ordered.mandatory_exit.fillna(False).astype(bool)].copy()
+        routine = ordered.loc[~ordered.mandatory_exit.fillna(False).astype(bool)].copy()
+        if len(mandatory) > strict_total_action_budget:
+            raise ValueError("STRICT_TOTAL_ACTION_BUDGET_UNSATISFIABLE: mandatory lifecycle actions exceed daily limit")
+        return pd.concat(
+            [mandatory, routine.head(strict_total_action_budget - len(mandatory))],
+            ignore_index=True,
+        )
     if routine_action_budget_total is None:
         return ordered
 
@@ -367,6 +492,15 @@ def replay_year_target_weight(
     no_trade_band_bps: float = 0.0,
     action_budget_per_side: int | None = None,
     routine_action_budget_total: int | None = None,
+    strict_total_action_budget: int | None = None,
+    dynamic_base_slots: int | None = None,
+    dynamic_expansion_slots: int | None = None,
+    dynamic_expansion_breadth: int = 5,
+    dynamic_risk_scale_slots: bool = False,
+    dynamic_replacement_margin: float = 0.25,
+    dynamic_allocation_power: float = 1.0,
+    weak_single_proof_sessions: int = 5,
+    weak_repeat_proof_sessions: int = 3,
     priority_mode: str = "EXACT",
     entry_pool_quantile: float = 0.0,
     early_exit_score_drop_ratio: float | None = None,
@@ -391,6 +525,7 @@ def replay_year_target_weight(
     rows["code"] = rows.code.astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(4)
     rows["score"] = pd.to_numeric(rows.get("m_score", 1.0), errors="raise")
     rows["identity"] = np.arange(len(rows)) if "trade_id" not in rows else rows.trade_id
+    identity_metadata = rows.set_index("identity", drop=False).to_dict(orient="index")
     entries = {date: block for date, block in rows.groupby("entry_date", sort=False)}
     exits = {date: block for date, block in rows.groupby("exit_date", sort=False)}
 
@@ -403,6 +538,7 @@ def replay_year_target_weight(
     average_cost: dict[str, float] = {}
     last_mark: dict[str, float] = {}
     previous_scores: dict[str, float] = {}
+    weak_age_sessions: dict[str, int] = {}
     prior_session_volume: dict[str, float] = {}
     pending_mandatory_exit_codes: set[str] = set()
     cash = float(initial_capital)
@@ -412,6 +548,8 @@ def replay_year_target_weight(
     increases = decreases = action_count = new_at_cap = cap_enforcement_actions = 0
     routine_action_count = mandatory_exception_count = admissions_suppressed = 0
     early_exit_actions = 0
+    dynamic_entries = dynamic_replacements = dynamic_weak_exits = 0
+    dynamic_weak_failure_codes: set[str] = set()
     redistributed = turnover = transaction_cost = 0.0
     tracking_error_sum = missed_target_sum = 0.0
     liquidity_capped_actions = 0
@@ -422,6 +560,21 @@ def replay_year_target_weight(
         raise ValueError("entry-pool quantile must be in [0, 1]")
     if early_exit_score_drop_ratio is not None and not 0 < early_exit_score_drop_ratio <= 1:
         raise ValueError("early-exit score-drop ratio must be in (0, 1]")
+    if dynamic_base_slots is not None and not 1 <= dynamic_base_slots <= 10:
+        raise ValueError("dynamic base slots must be in [1, 10]")
+    if dynamic_expansion_slots is not None and not (
+        dynamic_base_slots is not None
+        and dynamic_base_slots <= dynamic_expansion_slots <= 15
+    ):
+        raise ValueError("dynamic expansion slots must be between base slots and 15")
+    if dynamic_expansion_breadth < 1:
+        raise ValueError("dynamic expansion breadth must be positive")
+    if not np.isfinite(dynamic_replacement_margin) or dynamic_replacement_margin < 0:
+        raise ValueError("dynamic replacement margin must be finite and non-negative")
+    if not np.isfinite(dynamic_allocation_power) or not 0.5 <= dynamic_allocation_power <= 2.0:
+        raise ValueError("dynamic allocation power must be in the bounded [0.5, 2.0] range")
+    if weak_single_proof_sessions < 1 or weak_repeat_proof_sessions < 1:
+        raise ValueError("weak proof windows must be positive trading-session counts")
     if liquidity_fraction_prior_session is not None and (
         not np.isfinite(liquidity_fraction_prior_session)
         or not 0 < liquidity_fraction_prior_session <= 1
@@ -452,6 +605,12 @@ def replay_year_target_weight(
             new_code_quantile=entry_pool_quantile,
         )
         admissions_suppressed += int(rejected_entries.code.nunique()) if not rejected_entries.empty else 0
+        if dynamic_base_slots is not None and "d69_block" in accepted_entries:
+            d69_rejected = accepted_entries.d69_block.fillna(False).astype(bool)
+            if "run_one_state" in accepted_entries:
+                d69_rejected &= ~accepted_entries.run_one_state.astype(str).str.upper().eq("STRONG_IGNITION")
+            admissions_suppressed += int(accepted_entries.loc[d69_rejected, "code"].nunique())
+            accepted_entries = accepted_entries.loc[~d69_rejected].copy()
         for row in accepted_entries.itertuples(index=False):
             active.setdefault(row.code, {})[row.identity] = float(row.score)
             newly_valid.add(row.code)
@@ -490,13 +649,122 @@ def replay_year_target_weight(
             [(code, max(identity_scores.values())) for code, identity_scores in active.items()],
             columns=["code", "score"],
         )
+        holding_states: dict[str, str] = {}
+        weak_proof_passed_codes: set[str] = set()
+        strong_ignition_codes: set[str] = set()
+        strong_breadth = 0
+        desired_slots = np.nan
+        selected_slot_transitions: dict[str, str] = {}
+        if dynamic_base_slots is not None:
+            for code, identities in active.items():
+                metadata = [identity_metadata[key] for key in identities if key in identity_metadata]
+                if not metadata:
+                    holding_states[code] = "WEAK"
+                    continue
+                confirmed = any(bool(row.get("i_revenue_confirmed", False)) for row in metadata)
+                run1_states = {str(row.get("run_one_state", "")).upper() for row in metadata}
+                exact_strong_state = "STRONG_IGNITION" in run1_states
+                exact_weak_state = "WEAK_IGNITION" in run1_states
+                repeated_confirmed = any(
+                    bool(row.get("i_revenue_confirmed", False))
+                    and str(row.get("ignition_type", "")) == "REPEAT_SAME_LANE_IGNITION"
+                    for row in metadata
+                )
+                repeat_weak = any(bool(row.get("d72_weak_repeat_pressure", False)) for row in metadata)
+                if exact_strong_state or (confirmed and repeated_confirmed):
+                    holding_states[code] = "STRONG"
+                    strong_ignition_codes.add(code)
+                    weak_age_sessions.pop(code, None)
+                    continue
+                # Unknown/unmapped state and RADAR tier are not weak labels.
+                # Only exact Run1 weak-state or D72 repeat-weak pressure enters
+                # the bounded weak-proof lifecycle.
+                weak = exact_weak_state or repeat_weak
+                if not weak:
+                    holding_states[code] = "NORMAL"
+                    weak_age_sessions.pop(code, None)
+                    continue
+                weak_age = weak_age_sessions.get(code, 0) + 1
+                weak_age_sessions[code] = weak_age
+                horizon = weak_repeat_proof_sessions if repeat_weak else weak_single_proof_sessions
+                code_score = float(valid.loc[valid.code.eq(code), "score"].max())
+                score_improved = code_score > previous_scores.get(code, 0.0) + TOLERANCE
+                opening_price = float(opening.get(code, np.nan)) if not opening.empty else np.nan
+                entry_cost = average_cost.get(code, np.nan)
+                unrealized = opening_price / entry_cost - 1.0 if (
+                    np.isfinite(opening_price) and np.isfinite(entry_cost) and entry_cost > 0
+                ) else 0.0
+                has_proof = confirmed or score_improved or unrealized >= 0
+                if has_proof:
+                    holding_states[code] = "NORMAL"
+                    weak_age_sessions.pop(code, None)
+                elif weak_age >= horizon:
+                    holding_states[code] = "DETERIORATING"
+                    dynamic_weak_failure_codes.add(code)
+                else:
+                    holding_states[code] = "WEAK"
+                    weak_proof_passed_codes.add(code)  # bounded proof window remains open
+
+            # Independent deterioration proof: decision-time score loss plus an
+            # unrealized loss. It can exit STRONG too; weak timing never does.
+            for code in list(holding_states):
+                code_score = float(valid.loc[valid.code.eq(code), "score"].max()) if valid.code.eq(code).any() else 0.0
+                prior_score = previous_scores.get(code, 0.0)
+                open_price = float(opening.get(code, np.nan)) if not opening.empty else np.nan
+                cost_basis = average_cost.get(code, np.nan)
+                losing = bool(np.isfinite(open_price) and np.isfinite(cost_basis) and cost_basis > 0 and open_price < cost_basis)
+                if early_exit_score_drop_ratio is not None and prior_score > 0 and losing and code_score <= prior_score * (1.0 - early_exit_score_drop_ratio):
+                    holding_states[code] = "DETERIORATING"
+                    weak_proof_passed_codes.discard(code)
+            strong_breadth = sum(state == "STRONG" for state in holding_states.values())
+            raw_slots = dynamic_base_slots
+            if dynamic_expansion_slots is not None and strong_breadth >= dynamic_expansion_breadth:
+                raw_slots = dynamic_expansion_slots
+            if cap <= 0:
+                desired_slots = 0
+            elif dynamic_risk_scale_slots:
+                desired_slots = max(1, int(np.floor(raw_slots * cap + TOLERANCE)))
+            else:
+                desired_slots = raw_slots
+            held_codes = set(current.loc[current.current_notional.gt(TOLERANCE), "code"].astype(str))
+            selected_valid, selected_slot_transitions = dynamic_slot_transition(
+                valid,
+                current_codes=held_codes,
+                holding_states=holding_states,
+                desired_slots=int(desired_slots),
+                replacement_margin=dynamic_replacement_margin,
+                weak_proof_passed_codes=weak_proof_passed_codes,
+                strong_ignition_codes=strong_ignition_codes,
+            )
+            dynamic_entries += sum(value == "ENTER_DYNAMIC_SLOT" for value in selected_slot_transitions.values())
+            dynamic_replacements += sum(value == "REPLACE_BY_TESTED_MARGIN" for value in selected_slot_transitions.values())
+            dynamic_weak_exits += sum(
+                code in dynamic_weak_failure_codes
+                and value in {"EXIT_WEAK_PROOF_FAILED", "EXIT_STOCK_SPECIFIC_DETERIORATION"}
+                for code, value in selected_slot_transitions.items()
+            )
+            valid = selected_valid[["code", "score"]].copy()
         valid, _replacement_suppressed = suppress_weak_replacement_candidates(
             valid,
             current,
             prior_at_cap=prior_at_cap,
             replacement_advantage_ratio=replacement_advantage_ratio,
         )
-        targets = compute_code_targets(current, valid, nav=nav_open, g_cap=cap)
+        opportunity_scale = (
+            min(1.0, len(valid) / max(float(desired_slots), 1.0))
+            if dynamic_base_slots is not None and float(desired_slots) > 0
+            else 0.0
+            if dynamic_base_slots is not None
+            else 1.0
+        )
+        target_cap = cap * opportunity_scale
+        targets = compute_code_targets(
+            current,
+            valid,
+            nav=nav_open,
+            g_cap=target_cap,
+            allocation_power=dynamic_allocation_power if dynamic_base_slots is not None else 1.0,
+        )
         # Research sizing policy only: no action budget or execution optimization.
         # Locked/untradable holdings cannot be sold; clipping retains excess cash.
         if per_code_ceiling_by_date is not None:
@@ -568,6 +836,7 @@ def replay_year_target_weight(
             no_trade_band_bps=no_trade_band_bps,
             action_budget_per_side=action_budget_per_side,
             routine_action_budget_total=routine_action_budget_total,
+            strict_total_action_budget=strict_total_action_budget,
             priority_mode=priority_mode,
             replacement_advantage_ratio=replacement_advantage_ratio,
             prior_at_cap=prior_at_cap,
@@ -614,6 +883,11 @@ def replay_year_target_weight(
                     ],
                     ignore_index=True,
                 )
+        if strict_total_action_budget is not None and len(ordered) > strict_total_action_budget:
+            raise ValueError(
+                "STRICT_TOTAL_ACTION_BUDGET_UNSATISFIABLE: G/RED or lifecycle reductions require "
+                f"{len(ordered)} selected actions for daily limit {strict_total_action_budget} on {date:%Y-%m-%d}"
+            )
         gross_execution = gross_before
         day_routine_actions = 0
         day_mandatory_exceptions = 0
@@ -689,6 +963,8 @@ def replay_year_target_weight(
                                "mandatory_exception": mandatory_exception,
                                "mandatory_reason": mandatory_reason,
                                "early_exit": bool(target.early_exit),
+                               "holding_state": holding_states.get(str(target.code), ""),
+                               "slot_transition": selected_slot_transitions.get(str(target.code), ""),
                                "cap_enforcement": bool(target.cap_enforcement),
                                "liquidity_cap_notional": liquidity_limit if np.isfinite(liquidity_limit) else np.nan,
                                "liquidity_capped": liquidity_capped})
@@ -731,6 +1007,24 @@ def replay_year_target_weight(
                          "transaction_cost_cumulative": transaction_cost,
                          "routine_action_count": day_routine_actions,
                          "mandatory_exception_count": day_mandatory_exceptions,
+                         "maximum_total_actions_count": day_routine_actions + day_mandatory_exceptions,
+                         "desired_slot_count": desired_slots,
+                         "strong_opportunity_breadth": strong_breadth,
+                         "eligible_opportunity_count": len(valid),
+                         "opportunity_slots_unfilled": max(0.0, float(desired_slots) - len(valid)) if dynamic_base_slots is not None else 0.0,
+                         "g_required_cash": max(0.0, nav_close * (1.0 - cap)),
+                         "opportunity_required_cash": max(0.0, nav_close * (cap - target_cap)),
+                         "avoidable_idle_cash": max(0.0, cash - max(0.0, nav_close * (1.0 - cap)) - max(0.0, nav_close * (cap - target_cap))),
+                         "state_strong_count": sum(value == "STRONG" for value in holding_states.values()),
+                         "state_normal_count": sum(value == "NORMAL" for value in holding_states.values()),
+                         "state_weak_count": sum(value == "WEAK" for value in holding_states.values()),
+                         "state_deteriorating_count": sum(value == "DETERIORATING" for value in holding_states.values()),
+                         "dynamic_entries_cumulative": dynamic_entries,
+                         "dynamic_replacements_cumulative": dynamic_replacements,
+                         "dynamic_weak_exits_cumulative": dynamic_weak_exits,
+                         "slot_transition_decisions": json.dumps(
+                             selected_slot_transitions, sort_keys=True, separators=(",", ":")
+                         ),
                          "open_cap_invariant": cap_shortfall <= TOLERANCE})
         for code, quantity in sorted(shares.items()):
             notional = quantity * last_mark[code]
@@ -748,6 +1042,10 @@ def replay_year_target_weight(
     nav = pd.DataFrame(nav_rows)
     if routine_action_budget_total is not None and nav.routine_action_count.max() > routine_action_budget_total:
         raise ValueError("ROUTINE_ACTION_BUDGET_EXCEEDED")
+    if strict_total_action_budget is not None and (
+        nav.routine_action_count + nav.mandatory_exception_count
+    ).max() > strict_total_action_budget:
+        raise ValueError("STRICT_TOTAL_ACTION_BUDGET_EXCEEDED")
     nav["drawdown"] = nav.nav_close / nav.nav_close.cummax() - 1.0
     events = pd.DataFrame(event_rows)
     exposure = pd.DataFrame(exposure_rows)
@@ -759,11 +1057,22 @@ def replay_year_target_weight(
         "mdd": float(nav.drawdown.min()),
         "mean_gross_utilization": float((nav.gross_close / nav.nav_close).mean()),
         "mean_idle_cash": float((nav.cash_close / nav.nav_close).mean()),
+        "mean_g_required_cash": float((nav.g_required_cash / nav.nav_close).mean()),
+        "mean_opportunity_required_cash": float((nav.opportunity_required_cash / nav.nav_close).mean()),
+        "mean_avoidable_idle_cash": float((nav.avoidable_idle_cash / nav.nav_close).mean()),
+        "dynamic_slots_enabled": dynamic_base_slots is not None,
+        "dynamic_allocation_power": dynamic_allocation_power if dynamic_base_slots is not None else 1.0,
+        "maximum_desired_slots": int(nav.desired_slot_count.max()) if dynamic_base_slots is not None else 0,
+        "mean_strong_opportunity_breadth": float(nav.strong_opportunity_breadth.mean()),
+        "dynamic_entries": dynamic_entries,
+        "dynamic_replacements": dynamic_replacements,
+        "dynamic_weak_exits": dynamic_weak_exits,
         "mean_g_cap_utilization": float(nav.mean_g_utilization.mean()),
         "turnover_notional": turnover,
         "action_count": action_count,
         "routine_action_count": routine_action_count,
         "maximum_routine_actions_per_day": int(nav.routine_action_count.max()),
+        "maximum_total_actions_per_day": int((nav.routine_action_count + nav.mandatory_exception_count).max()),
         "p95_routine_actions_per_day": float(nav.routine_action_count.quantile(0.95)),
         "mean_routine_actions_per_day": float(nav.routine_action_count.mean()),
         "routine_days_over_budget": int(

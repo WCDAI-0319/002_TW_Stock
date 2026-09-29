@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
-  "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+  "contract_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
   "status": "COMPLETE",
   "mainline_job": "JOB4_5",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-29",
-  "phase": "JOB4_5_ACTION10_COMPOUND_FINALIST__AWAITING_USER_FREEZE_DECISION",
-  "objective": "Preserve fixed Job4 V4 and select the lawful maximum-2017-2025-compounded-wealth research candidate under a hard maximum of ten routine actions per trading day, with inherited lifecycle and G/RED reductions separately labeled.",
+  "phase": "JOB4_5_DYNAMIC_STATE_MACHINE_FINALIST__AWAITING_USER_DECISION",
+  "objective": "Research and select the highest full 2017-2025 same-chain compounded-wealth Run1-informed Dynamic Portfolio State Machine candidate under a hard maximum of ten total human order actions per day, preserving G/RED, shared-cash and no-leverage semantics; compare against fixed Job4 V4 and the prior A10 finalist.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -26,6 +26,33 @@
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN"
   },
+  "prior_action10_incumbent": {
+    "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+    "candidate_id": "A10_Q90_D10_ADV25",
+    "compounded_terminal_wealth_2017_2025": 5.37205626623512,
+    "same_chain_geometric_return": 0.20538762381827302,
+    "maximum_routine_human_actions_per_day": 10,
+    "action_budget_scope": "ROUTINE_ONLY_WITH_INHERITED_MANDATORY_EXCEPTIONS; NOT_COMPLIANT_WITH_CURRENT_STRICT_TOTAL_ACTION10",
+    "status": "RESEARCH_ONLY_NOT_FROZEN",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "evidence": "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md"
+  },
+  "dynamic_state_machine_scope": {
+    "opportunity_capacity": "Decision-time opportunity and strong-ignition breadth; no year/index identity or future outcomes.",
+    "risk_capacity": "Inherited G/RED exposure limits; opportunity breadth cannot override G.",
+    "base_slots": "Search coarse-to-fine in 1..10; allow zero positions where G/opportunity state requires.",
+    "bull_expansion_slots": "Test conditional expansion up to 15 only when observable opportunity breadth supports it.",
+    "holding_states": ["STRONG", "NORMAL", "WEAK", "DETERIORATING"],
+    "entry_hold_exit": "Asymmetric decision-time Entry/Hold hysteresis; weak/no-follow-through proof is bounded; true deterioration, lifecycle failure or G contraction can exit.",
+    "weak_proof_semantics": "Exact mapped weak labels feed a new bounded 5-session single-weak/3-session repeat-weak research hypothesis; it is not frozen D72 timing, and no feasible candidate recorded a weak exit. BALANCED_ADDON remains unmapped and is not inferred.",
+    "replacement": "Require tested decision-time challenger margin; respect shared cash, G and Action10.",
+    "capital": "Compare equal and bounded strength weighting; explicitly classify G_REQUIRED_CASH, OPPORTUNITY_REQUIRED_CASH and AVOIDABLE_IDLE_CASH; no leverage or user 1-percent ceiling.",
+    "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
+    "total_human_actions_per_day_max": 10,
+    "mandatory_action_exclusion": false,
+    "uses_2026_outcomes": false,
+    "freeze_status": "NOT_FROZEN"
+  },
   "research_execution_abstraction": {
     "accounting": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
     "integer_or_board_lot_rounding_required": false,
@@ -35,7 +62,7 @@
     "primary_ranking_cost_bps": 10,
     "production_execution_certified": false
   },
-  "finalist": {
+  "prior_terminal_finalist": {
     "set_type": "UNIQUE_COMPOUND_RETURN_WINNER_AFTER_ACTION10_FILTER",
     "candidate_ids": ["A10_Q90_D10_ADV25"],
     "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
@@ -58,23 +85,32 @@
     "DATA/derived/job45_action10_reopen_20260929/jev_lifecycle_checkpoints.json",
     "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
     "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
-    "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv"
+    "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+    "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+    "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml",
+    "RESULTS/RUN1_FINAL_AUTHORITY_RESOLUTION_DETAIL_20260909.md",
+    "RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md",
+    "DATA/derived/job2_block_e/d63_d65_d72_reconstruction_20260920/",
+    "DATA/derived/job3_third_revision/run1_full_recovery_20260923/current_carrier_state_ledger.csv.gz",
+    "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/manifest.json"
   ],
   "execution_scope": {
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "active_task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
     "completed_blocks": [
-      "FOUR_MECHANISM_FACTORIAL_AND_BOUNDED_NEIGHBORHOOD",
-      "PERSISTENT_REPLACEMENT_AND_MANDATORY_EXCEPTION_REPAIR",
-      "2017_2025_YEARLY_RESET_PRIMARY_REPLAY",
-      "ACTION10_AND_G_RED_ACCOUNTING_GUARDS",
-      "2024_2025_CAUSAL_ATTRIBUTION",
-      "5_10_25_BPS_SERIOUS_SURVIVOR_SENSITIVITY",
-      "INDEPENDENT_SEMANTIC_REVIEW",
-      "KNOWLEDGE_NON_REGRESSION",
-      "TERMINAL_EXACT_SHA_CI"
+      "PRIMARY_2017_2025_10BPS_DYNAMIC_STATE_MACHINE_MATRIX",
+      "STRICT_TOTAL_ACTION10_AND_G_RED_FEASIBILITY",
+      "MATCHED_SEVEN_CELL_CAUSAL_INTERACTION_MATRIX",
+      "SERIOUS_SURVIVOR_5_10_25BPS_ROBUSTNESS",
+      "G_OPPORTUNITY_IDLE_CASH_AND_ARCHITECTURE_GAP_DECOMPOSITION",
+      "2019_2020_2021_2024_2025_INCUMBENT_COHORT_DIAGNOSTICS",
+      "RUN1_LABEL_TRANSFER_AND_WEAK_PROOF_LIMITATION_RECORDED",
+      "INDEPENDENT_SEMANTIC_AND_GOVERNANCE_REVIEW",
+      "TERMINAL_JEV_LIFECYCLE_AND_SEPARATE_READINESS",
+      "RESEARCH_KNOWLEDGE_REGRESSION_AND_LOCAL_AUDITS"
     ],
-    "terminal_gate": "JOB4_5_ACTION10_COMPOUND_FINALIST__AWAITING_USER_FREEZE_DECISION"
+    "terminal_gate": "JOB4_5_DYNAMIC_STATE_MACHINE_FINALIST__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
     "Preserve Job3 research and JOB3FBM without reopening Job3.",
@@ -85,29 +121,34 @@
     "No leverage; preserve shared cash and G/RED accounting.",
     "Mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions; entry, replacement, profit-taking and discretionary Add/Reduce remain routine."
   ],
-  "decision_summary": [
-    "The user corrected the terminal objective to one KPI: highest full 2017-2025 same-chain compounded terminal wealth after deterministic Action10 filtering.",
-    "The complete 16-cell interaction matrix plus 15 integrated variants produced 31 lawful primary candidates with passing Action10, mandatory-exception, G/RED/cash/accounting and no-2026 guards.",
-    "A10_Q90_D10_ADV25 is the unique 10-bps winner at 5.372056x terminal wealth and 20.538762% same-chain geometric return and remains first among serious survivors at 5 and 25 bps.",
-    "Independent review caused repair of pre-terminal mandatory-exception, no-trade-band, persistent-replacement and suspended-exit defects; every affected cell was replayed before selection.",
-    "The prior Job4.5 Pareto evidence is retained while its multi-objective terminal selection rule is superseded by the explicit user correction."
+  "prior_terminal_decision_summary": [
+    "The prior Action10 study selected A10_Q90_D10_ADV25 as a 5.372056x research finalist; this remains incumbent evidence for matched comparison.",
+    "The prior package remains PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN, with exact fills, capacity, integer routing and calibrated costs unresolved."
   ],
   "reserved_user_decisions": [
     "Authorize a formal Freeze/production promotion of A10_Q90_D10_ADV25, if desired.",
     "Authorize broker implementation, integer/odd-lot routing, hard capacity control or calibrated source intake.",
-    "Open Job5, Job6 or 2026 outcomes."
+    "Open Job5, Job6 or 2026 outcomes.",
+    "Choose whether to retain DSM_K1 as research-only or authorize a separately scoped exact-D72/source/execution-validation task."
   ],
-  "terminal_evidence": "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
-  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main 5cfd25031cdf7ada633c19a46c0944a806899af8; RUNNING dispatch 77708370a73e79a53ca0263e04e5ac86eea23ee1; input blob 6ff8953f3291e7c0c27c17e7308348c83e51211b; fixed V4 and all earlier Job3/Job4.5 evidence preserved.",
+  "decision_summary": [
+    "DSM_K1 is the highest-wealth feasible candidate at 10 bps, with 70.838978x and 60.5409% same-chain geometric annual equivalent; it is Run1-informed but not an exact D72 weak-proof implementation.",
+    "The strict-total Action10 feasible set includes K1, K3, K5, K5_GSCALED and K1 local variants; all feasible candidates pass total action, cash, no-leverage, G/RED, accounting and no-2026 guards.",
+    "All tested K8/K10 and breadth-expansion/integrated candidates were rejected because required G/RED/lifecycle contractions exceeded ten total actions; no constraint was relaxed.",
+    "K1 exceeds the 50% CAGR aspiration at 5/10/25 bps but has -59.66% worst annual MDD, loses in 2020, and concentrates heavily in 2021; PIT and production execution remain uncertified.",
+    "No feasible candidate recorded a dynamic weak exit; 2025 no-follow-through repair is not demonstrated. BALANCED_ADDON mapping and exact frozen D72 timing remain open. No Freeze or production promotion is authorized."
+  ],
+  "terminal_evidence": "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main 6c35d2393bdec0f5eda4e3881cde593f363dfe1c; RUNNING dispatch a54c4f502c319553d25e7f12648d1b09670ee212; input blob b94003111906d77548ebde30f1aeee759794271b; fixed V4, prior A10 and all earlier Job3/Job4.5 evidence preserved.",
   "prior_terminal": {
-    "task_id": "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
+    "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
     "status": "COMPLETE",
-    "evidence": "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
-    "current_disposition": "EVIDENCE_RETAINED; MULTI_OBJECTIVE_PARETO_SELECTION_LOGIC_SUPERSEDED_BY_EXPLICIT_USER_CORRECTION"
+    "evidence": "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+    "current_disposition": "PRESERVED_MATCHED_INCUMBENT_EVIDENCE; NO_FREEZE_AUTHORIZED"
   },
   "research_knowledge_required": true,
-  "terminal_status_sync_token": "JOB45A10",
-  "terminal_manifest": "DATA/derived/job45_action10_reopen_20260929/terminal_manifest.json",
+  "terminal_status_sync_token": "JOB45DSM",
+  "terminal_manifest": "DATA/derived/job45_dynamic_state_machine_20260929/terminal_manifest.json",
   "fixed_preexecution_architecture": {
     "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",

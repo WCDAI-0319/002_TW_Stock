@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "mainline_job": "JOB4_5",
+  "status": "COMPLETE",
+  "terminal_state": "JOB4_5_DYNAMIC_STATE_MACHINE_FINALIST__AWAITING_USER_DECISION",
+  "terminal_status_sync_token": "JOB45DSM",
+  "terminal_evidence": "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+  "jev_checkpoint_manifest": "DATA/derived/job45_dynamic_state_machine_20260929/jev_lifecycle_checkpoints.json",
+  "fixed_research_baseline": "JOB4_RESEARCH_BASELINE_V4",
+  "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+  "primary_candidate_count": 8,
+  "tested_candidate_count": 25,
+  "matched_causal_cell_count": 7,
+  "winner": "DSM_K1",
+  "winner_terminal_wealth_x": 70.83897776542383,
+  "winner_same_chain_geometric_return": 0.6054094294665384,
+  "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
+  "primary_ranking_cost_bps": 10,
+  "maximum_total_human_actions_per_day": 10,
+  "all_feasible_candidate_guards_pass": true,
+  "expansion_candidates_rejected_under_total_action10": true,
+  "daily_liquidity_role": "DIAGNOSTIC_AND_SENSITIVITY_ONLY",
+  "cost_maturity": "UNCALIBRATED_RESEARCH_SENSITIVITY",
+  "production_execution_certified": false,
+  "freeze_status": "NOT_FROZEN",
+  "uses_2026_outcomes": false,
+  "registry_sha256": "ab7c551b0638b365d7a0e537e5928d937f02349894a042ca0b3e5e2a531b0b6a",
+  "semantic_review": {
+    "report_path": "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+    "report_sha256": "dfe12e677be8f044307c29f06a679af9ae53ba46f6c793e8a959689f12adaf42",
+    "review_record_path": "DATA/derived/job45_dynamic_state_machine_20260929/semantic_review_record.json",
+    "review_record_sha256": "208a08ab003dcf23d482d670c1ae2eb831369ff19df03e1d33829ffa3ea79328"
+  },
+  "inherited_conclusions": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Within the corrected full-cohort carrier, wholesale leader absence is not the primary unresolved mechanism. Signaled leader funded coverage is substantial (532/532, 486/486, 430/430 codes); capital dilution/routing and lifecycle remain material. This does not prove full rejected-universe coverage."
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Matched FMB raises invested-year mean return 21.91% to 25.22%, reduces effective holdings 503 to 331 and diagnostic loser capital-days by 3.79%; effects are mostly additive. Benchmark gaps remain; 2022 worsens and 10/25-bps mean excess is negative."
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Prior ret20 x Allocation-034 x revenue-strength plus fixed winner extension improves older-engine mean return by 7.8777 pp (7/8 invested years). Corrected carrier already contains ret20/034/revenue and Dynamic Trend20; old gains cannot be added again or transferred without matched reconciliation."
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Prior conditioned Allocation, Select and lifecycle gains are inferior to matched GLOBAL versions; Yellow Entry delay has positive mean premium but fails year and neighboring-state robustness. These are scope-specific tested falsifications. Profit-specific matched study was open in that original experiment, not an assertion about later corrective work."
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Relaxation/no-G diagnostic transforms improve mean return but worsen downside. Matched FMB no-G has about -12.83% in 2022 and -32.50% worst annual MDD. Transforms are not source-rescued G challengers; Current G is not presumed final or complete."
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Official source presence differs from valid risk coverage. Incumbent SLOOS already uses the initial-release archives; 36 raw releases yield 21 valid risks after warmup from 2020-11-10. Later same-or-later panel is not an earlier-coverage rescue and cannot replace strictly-next-session timing. Breadth, older HY, CAPE/AAII vintages and FINRA timing remain gaps."
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "A reproducible 2017-2025 yearly-reset 0050 total-return research comparison exists; the blanket unavailable claim was superseded. Source/proxy limitations remain; availability is not PIT certification."
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted corrected-carrier ROBUST_SELECT110_SEL070 with Current G as research Baseline V2; FMB remains prior incumbent evidence. Matched 2018-2025 YEARLY_RESET 2x2 gives Baseline V2 plus Yellow75 +0.9185 pp geometric annual equivalent versus Current G, with a 2022 return/MDD tradeoff and no material worst-annual-MDD shift. Yellow75 is the preferred G research variant, not silently merged into the canonical baseline. Reuse-first salvage found a bounded GREEN Ret20 tilt plus Middle1.3 plus Yellow75 composite at 27.8795% geometric versus 26.2829% for Baseline V2, with positive strongest-gain-year exclusion, but it remains a research alternative awaiting user decision. Broad G-conditioned full-strategy specialization remains unsupported; localized G-conditioned sizing/risk effects can add value. No production, Freeze or Job4.5 authority follows."
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G as canonical Job4 research Baseline V3 (27.8795% geometric annual equivalent, 2018-2025 YEARLY_RESET), not production Freeze. Baseline V2 and FMB remain prior evidence. A single signal-date revenue-quality state resolver replayed in the corrected shared-cash engine reaches 27.9223% (+0.0428 pp) and modestly improves 2019/2024, but loses slightly in 2025 and leaves large 0050 gaps; this is not a material replacement for V3. Official 0050 open/close and source hashes reconcile, but five split-halt sessions and unresolved distribution payment-date cash/tradability accounting prevent executable same-wallet sleeve certification. GREEN, GREEN+YELLOW and NON_RED residual beta scopes are DIAGNOSTIC_UPPER_BOUND_ONLY, not promotable candidates. Live Jev advised state and candidate priority, without override authority. 2026 remains sealed; Job4.5, Freeze and production are not authorized."
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On exact V3 and the corrected 2018-2025 YEARLY_RESET shared-cash carrier, the nonduplicative global Select .75 replacement improves 2024 by 1.4198 pp and 2025 by 1.1186 pp versus V3 and increases geometric annual equivalent from 27.8795% to 28.3304%. Its matched leave-one-year-out geometric delta stays positive (minimum +0.2390 pp), but 2019 holdout falls 0.5043 pp, 2022 and worst annual MDD worsen modestly, and large 0050 gaps remain. Close-to-close attribution places most 2024 gain in the fixed strong state but most 2025 gain outside it; this global selector is a provisional research variant, not an adopted replacement of canonical V3 or a production/Freeze decision. CAP0125 global/strong-state, SIZING001 strong-state and non-GREEN Ret20 quality extension fail the common-direction or long-horizon tests. Jev ranked the selector advisory-only after deterministic guards. 2019-specific repair is deferred and unresolved; Job4.5, Freeze, production and 2026 remain unauthorized."
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the corrected carrier with fixed Current G and FMB, GLOBAL ret20 Select .70 plus a 1% tradable-target ceiling only in YELLOW/ORANGE raises 2018-2025 mean return by 2.4468 pp. The .65/.70/.75 neighborhood is positive, but .80 reverses negative. 2022 return improves while MDD worsens; large 2019/2024/2025 benchmark deficits remain. This is a bounded historical research tradeoff, not CLEAR_ROBUST_WIN or production readiness."
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "FRONT, MIDDLE, BACK, their matched seven-cell combination, generic Select/Allocation/Sizing/CAP/lifecycle/Add-Reduce/G conditioning and V3 strong-market CAP/Sizing remain closed research knowledge. Exact coverage found native tier/I capital priority and I-confirmed same-lane repeat target promotion had only cheap screens or order code, not corrected-carrier V3 full NAV. Signal-close batch-safe repeat classification corrects 1,150 inherited false repeat rows, including 242 selected rows; old entry-ordered candidate outputs are superseded exploratory evidence. On the same Select075 reference, corrected inherited I_ONLY and I_X_TIER priority, DIMINISHING_050_025 repeat priority, and their bounded I_X_TIER plus repeat interaction improve both 2024 and 2025, 2018-2025 geometry and every matched leave-one-year-out comparison. The combined challenger reaches 29.4872% geometric versus Select075 28.3304% and canonical V3 27.8795%, with +2.1991/+1.4900 pp in 2024/2025 versus Select075, +0.2149 pp on non-target 2019 holdout, improved 2022 return/MDD and unchanged worst-drawdown year/negative-year regime. Worst annual MDD nevertheless worsens 0.2314 pp versus Select075; 2024/2025 interaction terms are negative, so component gains are not additive. Pre-order target-weight quantiles are separately reconstructed and daily capital reconciled; they are not close-marked executed weights. Pure tier priority and second-only repeat promotion do not improve both target years. Combined and surviving standalone mechanisms are research-only challengers, not canonical adoption, production, Freeze or Job4.5 authorization. No 1% single-stock hard rule was imposed by the user; inherited conditional YELLOW/ORANGE 1% replay ceiling is an existing candidate execution setting, not a global policy."
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Under the user's explicit single-KPI correction, Job4.5 terminal selection is determined only after deterministic Action10 filtering, then by maximum full 2017-2025 same-chain compounded terminal wealth at the central 10-bps research convention. Fixed JOB4_RESEARCH_BASELINE_V4 and continuous fractional-equivalent shared-cash/G/RED/no-leverage accounting were preserved. A complete 16-cell pool/routing/early-exit/replacement interaction matrix plus 15 integrated variants produced 31 lawful primary candidates. A10_Q90_D10_ADV25 is the unique winner within 1e-12 at 5.37205626623512x terminal wealth and 20.538762381827302% geometric return, with maximum 10 routine actions per day and zero days above ten; separately labeled mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions. It remains first among six serious survivors at 5/10/25 bps. Earlier multi-objective Pareto evidence and execution-risk cautions remain retained, but that Pareto set no longer owns terminal selection. The result is PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN; production fills/capacity/calibrated costs, Job5/6 and 2026 remain outside authority."
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the 2017-2025 yearly-reset Run1-informed research carrier at 10 bps, using exact mapped Run1 state labels but a new bounded weak-proof timeout rather than frozen D72 D5/tightened-D3 timing, DSM_K1 is the highest-wealth feasible bounded dynamic-state-machine candidate at 70.838978x (60.5409% geometric annual equivalent), with strict total Action10 and inherited G/lifecycle guards intact. No feasible candidate recorded a dynamic weak exit, so no weak-exit return effect is claimed. K1 also has severe downside (worst annual MDD -59.66%) and material year concentration; 5/25-bps sensitivities preserve the >50% CAGR aspiration but remain uncalibrated execution assumptions. K3, K5 and K5_GSCALED are feasible but lower wealth; K8/K10 and all tested breadth expansions fail strict total Action10 G/lifecycle feasibility. Evidence is PIT-proxy research only, not freeze or production authority."
+    }
+  ],
+  "path_claims": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "FULL_COHORT_LEADER_CAPTURE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "IM_POWER_120",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "FMB_IS_PRODUCTION_READY",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "MATCHED_FMB_SEVEN_CELL",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "RET20_X_ALLOCATION034_X_REVENUE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "FIXED_WINNER_EXTENSION_10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "GREEN_RET20_POWER2",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "YELLOW_SELECT_RET20_075",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "GREEN_LIFECYCLE_PLUS5",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "YELLOW_ENTRY_DELAY1_ROBUST_WIN",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "NO_G_AS_ROBUST_SAFE_WINNER",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "RELAX_005",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "RELAX_010",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "path_id": "FORMAL_0050_REFERENCE_UNAVAILABLE",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "path_id": "FORMAL_0050_YEARLY_RESET_REFERENCE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "BASELINE_V2_CURRENT_G_USER_ADOPTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "V3_USER_RESEARCH_BASELINE_ADOPTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_CAP0125_GLOBAL",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_CAP0125_STRONG_STATE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_SIZING001_STRONG_STATE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_QUALITY_RET20_NON_GREEN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_SELECT075_REPLACEMENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "SELECT080_AS_ROBUST_NEIGHBOR",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_ONLY_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_X_TIER_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "EXACT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BAND05",
+      "status": "REJECTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BAND10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET050_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET200_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_EVENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_DETERIORATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_PROFIT_HARVEST",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_OPPORTUNISTIC",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ADV05",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_B10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_B50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_D10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_D50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ROUTE_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_DETERIORATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_EVENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS",
+      "status": "TESTED_SUPPORTED"
+    }
+  ],
+  "artifact_sha256": {
+    "DATA/derived/job45_dynamic_state_machine_20260929/candidate_catalog.csv": "f2d020f2b773f6b9a68df61b6a602e56b1cc2bcbaf04c080d10bfc018fffb71c",
+    "DATA/derived/job45_dynamic_state_machine_20260929/candidate_run_dispositions.csv": "f27748409c9ac2152b7fc85bf10eccf976983b8f30a8dd5f02b5ec2b807ee9eb",
+    "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv": "4d014eba3aee6beafc21581498feab90d47b0e60a87e62d5d525b9f90cd3d5f3",
+    "DATA/derived/job45_dynamic_state_machine_20260929/matched_seven_cell_causal_matrix.csv": "7bf0cfe49b12fc1b26b2a9cf1b897adbb91d451f2f8772b16a0b0221179b4359",
+    "DATA/derived/job45_dynamic_state_machine_20260929/matched_seven_cell_causal_matrix_results.csv": "d707891cffe85c916eae6330c4bcbbf6e54fb85d1ed12ee4a98a2d8c48145c66",
+    "DATA/derived/job45_dynamic_state_machine_20260929/serious_survivor_cost_sensitivity.csv": "23b7bf63e0dbd9a802721786c2955070d0cf04856c20082b30a37ebe1098c521",
+    "DATA/derived/job45_dynamic_state_machine_20260929/idle_cash_and_capacity_diagnostics.csv": "1c3229c9c1461eae2525df783343259cdb7e059ff5627a4ca6f4d6fad7ebef52",
+    "DATA/derived/job45_dynamic_state_machine_20260929/annual_cohort_diagnostics.csv": "a2b0181849f5511dd26d8e3c83cbdee16f88da7753cc10595a7d406d476863cf",
+    "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv": "4490993ad8fdba62131e39caceaa90bda6f426bb5ec0353c67f41fe786895736",
+    "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv": "83e50fa698fdd3e24f37bab3d756c4677a0255aa8797307089af0a80c4634d23",
+    "DATA/derived/job45_dynamic_state_machine_20260929/research_guard_matrix.csv": "9004aa4b89ff3d4011e5048b31bc6701ce124040dbe963bef78d3e4b537fa821",
+    "DATA/derived/job45_dynamic_state_machine_20260929/jev_lifecycle_checkpoints.json": "ff169e59991c61fa3ef808e8321e55738b3373ec03e58830a47a57b4bb4a75b6"
+  }
+}

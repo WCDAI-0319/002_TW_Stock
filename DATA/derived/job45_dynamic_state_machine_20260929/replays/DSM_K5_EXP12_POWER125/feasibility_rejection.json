@@ -1,0 +1,14 @@
+{
+  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "candidate_id": "DSM_K5_EXP12_POWER125",
+  "status": "REJECTED_ACTION10_G_CONTRACTION",
+  "canonical": false,
+  "reason": "STRICT_TOTAL_ACTION_BUDGET_UNSATISFIABLE: G/RED or lifecycle reductions require 12 selected actions for daily limit 10 on 2018-04-26",
+  "uses_2026_outcomes": false,
+  "partial_artifact_sha256": {
+    "candidate_input_fingerprint.json": "8957fe50cefa26efbc9ad2d62f031f2724eba7402f2c5cec70ccb019586b1992",
+    "events/2017.csv.gz": "074f2f79a28be9f82ea01dd832e88004b2c5a53cad1c483b0005372756be953d",
+    "nav/2017.csv": "5d5ff476bd79be741487fa115514b40c8df41f36805850b7789665faa466dede"
+  },
+  "decision": "candidate is infeasible under inherited G/lifecycle and hard total Action10; do not relax either constraint"
+}
