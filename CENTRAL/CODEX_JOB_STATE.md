@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 6ff8953f3291e7c0c27c17e7308348c83e51211b
@@ -15,4 +15,11 @@ task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB45A10
 ingress: DATA/Download/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 5cfd25031cdf7ada633c19a46c0944a806899af8
+running_input_blob: 6ff8953f3291e7c0c27c17e7308348c83e51211b
