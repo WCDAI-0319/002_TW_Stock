@@ -47,6 +47,8 @@ def main() -> None:
         ROOT / "prior_evidence_review.md",
         ROOT / "independent_semantic_review.md",
         ROOT / "semantic_review_record.json",
+        ROOT / "terminal_metadata_reconciliation.md",
+        ROOT / "registry_reopen_review.json",
         ROOT / "rule_audit.md",
         ROOT / "workspace_hygiene.md",
         RESULT,

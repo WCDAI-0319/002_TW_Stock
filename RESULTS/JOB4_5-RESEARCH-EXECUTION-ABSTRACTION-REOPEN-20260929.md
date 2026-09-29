@@ -7,6 +7,7 @@ terminal_status_sync_token: `JOB45ABS`
 fixed_research_baseline: `JOB4_RESEARCH_BASELINE_V4`
 execution_abstraction: `CONTINUOUS_FRACTIONAL_EQUIVALENT`
 freeze_status: `NOT_FROZEN`
+jev_checkpoint_manifest: DATA/derived/job45_execution_abstraction_20260929/jev_lifecycle_checkpoints.json
 
 ## Decision
 

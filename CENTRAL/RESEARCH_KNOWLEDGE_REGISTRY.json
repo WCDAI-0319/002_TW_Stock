@@ -445,13 +445,15 @@
         "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md",
         "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv",
         "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv",
-        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv"
+        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv",
+        "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md"
       ],
       "evidence_hashes": {
-        "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md": "0a14a86f4ea52c7452e06a8a137f94fc13bf995454124291d8cad2d2ba5350ac",
+        "RESULTS/JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929.md": "3cd427daab20287d842328d34e92a1104601cc485ea7dcd576e429969bd9de00",
         "DATA/derived/job45_execution_abstraction_20260929/pareto_finalists.csv": "9cb0224d61980de8ca1078e64c731e9011de6f148dec7b01f7f4ffe895890703",
         "DATA/derived/job45_execution_abstraction_20260929/research_guard_matrix.csv": "84f92de4962724c22ad8a20b0bcccdc4e9d74de75c8bf7959dd361c4f269a709",
-        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv": "e77ede4f5d8daaba6e0444a545c9fb7338eb4433c1bb3bcc4de4f356faa56090"
+        "DATA/derived/job45_execution_abstraction_20260929/cost_robustness_matrix.csv": "e77ede4f5d8daaba6e0444a545c9fb7338eb4433c1bb3bcc4de4f356faa56090",
+        "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md": "6eb513ae06f2191b4f9be6c6738f836af4dedd8118951e8ed038d18630924817"
       },
       "hash_mode": "UTF8_LF",
       "established_by_tasks": ["JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929"],
@@ -490,7 +492,23 @@
       "rejected_repairs": [],
       "rejection_taxonomy": {},
       "allowed_reopen_conditions": ["NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"],
-      "last_verified_main_sha": "2f2bc41186072a9a511853d7befada08898dcbbb"
+      "last_verified_main_sha": "2f2bc41186072a9a511853d7befada08898dcbbb",
+      "reopen_record": {
+        "condition": "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION",
+        "previous_claim_sha256": "90de8fafabd87f26345c1c78f043d9670d9dbac120893deabdde516ea575d1b3",
+        "replacement_claim_sha256": "ac24f3cf2ba308ad01fca8e27f51aa1b0adf3d6c7f7ed8f862a4aa312b69fc98",
+        "contrary_observation": "The terminal validator requires one unique top-level Jev checkpoint-manifest pointer, but the evidence commit report omitted that metadata even though the lifecycle artifact already existed.",
+        "reason": "Rebind terminal report evidence after a metadata-only validation repair; the Job4.5 research conclusion and strict Pareto set are unchanged.",
+        "evidence_pointers": [
+          "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md"
+        ],
+        "evidence_hashes": {
+          "DATA/derived/job45_execution_abstraction_20260929/terminal_metadata_reconciliation.md": "6eb513ae06f2191b4f9be6c6738f836af4dedd8118951e8ed038d18630924817"
+        },
+        "hash_mode": "UTF8_LF",
+        "review_artifact": "DATA/derived/job45_execution_abstraction_20260929/registry_reopen_review.json",
+        "review_sha256": "8fd0b14361dded15192063916e99db54ab3750da923cf4af05f5efa1413b9957"
+      }
     }
   ]
 }
