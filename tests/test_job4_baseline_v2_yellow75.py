@@ -5,7 +5,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from CODE.research.job4_baseline_v2_salvage import LEGACY_LEDGER_CLASSES, REJECTED_PATH_CLASSES
+from CODE.research.job4_baseline_v2_salvage import (
+    LEGACY_LEDGER_CLASSES, LEGACY_REJECTED_QUESTION_IDS, REJECTED_PATH_CLASSES,
+)
 from CODE.research.run_job4_baseline_v2_yellow75 import ROOT, PRIOR, geometric
 
 
@@ -22,7 +24,7 @@ class BaselineV2InteractionTests(unittest.TestCase):
     def test_old_rejected_claims_and_ledger_have_explicit_taxonomy(self):
         registry = json.loads(Path("CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json").read_text())
         rejected = {p for question in registry["questions"]
-                    if question["question_id"] != "JOB4_BASELINE_V3_STATE_BETA_RESOLVER"
+                    if question["question_id"] in LEGACY_REJECTED_QUESTION_IDS
                     for p in question["rejected_repairs"]}
         self.assertEqual(rejected, set(REJECTED_PATH_CLASSES))
         ledger = pd.read_csv("DATA/derived/job4_20260925/rejection_ledger.csv")

@@ -33,6 +33,19 @@ REJECTED_PATH_CLASSES = {
     "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS": "REJECTED_INVALID",
 }
 
+# This historical Baseline V2 inventory is pinned to questions available in its
+# own research scope. Later Job4.5 registry additions have their own taxonomy.
+LEGACY_REJECTED_QUESTION_IDS = {
+    "BENCHMARK_GAP_2019_2024_2025",
+    "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+    "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+    "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+    "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+    "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+    "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+    "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+}
+
 LEGACY_LEDGER_CLASSES = {
     "JOB4_GCOND_RET20_STRONG": "REJECTED_INVALID",
     "JOB4_GCOND_SELECT75": "REJECTED_INVALID",
@@ -81,7 +94,9 @@ def inventory() -> pd.DataFrame:
     baseline = by["ROBUST_SELECT110_SEL070"]
     if baseline.index.tolist() != list(range(2018, 2026)):
         raise ValueError("BASELINE_YEAR_VECTOR_INCOMPLETE")
-    rejected = {(q["question_id"], p) for q in registry["questions"] for p in q["rejected_repairs"]}
+    rejected = {(q["question_id"], p) for q in registry["questions"]
+                if q["question_id"] in LEGACY_REJECTED_QUESTION_IDS
+                for p in q["rejected_repairs"]}
     if {p for _, p in rejected} != set(REJECTED_PATH_CLASSES):
         raise ValueError("REJECTED_PATH_TAXONOMY_INCOMPLETE")
     rows = []
