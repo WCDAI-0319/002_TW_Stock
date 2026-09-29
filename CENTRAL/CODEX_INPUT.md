@@ -1,10 +1,10 @@
 status: READY
-task_id: JOB4_5-G-GATED-DYNAMIC-TOPK-50CAGR-ARCH-REOPEN-20260929
+task_id: JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 6c35d2393bdec0f5eda4e3881cde593f363dfe1c
-dispatch_parent_commit: de249b48607ce3d9fa90360d1fb6a7d354b92f00
+dispatch_parent_commit: 8a8659e2e63869c906c8f614bb6a4b3e34ce59d4
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -12,63 +12,87 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB45TOPK
-ingress: DATA/Download/JOB4_5-G-GATED-DYNAMIC-TOPK-50CAGR-ARCH-REOPEN-20260929.md
+terminal_status_sync_token: JOB45DSM
+ingress: DATA/Download/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md
 use_skills: SKILLS/backup/SKILL.md, SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 required_skills: SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/validation/SKILL.md
 
 runtime_recommendation:
 gpt_coordinator_model_class: GPT-6 Sol
 gpt_reasoning_level: high
-codex_execution_profile: GPT-6 Sol/high for architecture, interaction, ceiling attribution and final integration; GPT-5.6 Sol/medium for bounded research replay; Luna/medium only for deterministic hashes/tables/tests
+codex_execution_profile: GPT-6 Sol/high for state-machine architecture, Run1 semantic transfer, interaction design, G/Action10 conflict resolution and ceiling attribution; GPT-5.6 Sol/medium for bounded replay; Luna/medium only for deterministic hashes/tables/tests
 mechanical_downgrade_allowed: true
 
 authority:
-The user's 2026-09-29 explicit Go authorizes a same-Job4.5 architecture challenger and corrects the prior inherited-ceiling assumption. There is no user policy imposing a YELLOW/ORANGE 1% per-stock target ceiling. Preserve that fact durably. V4 and A10_Q90_D10_ADV25 remain incumbent evidence, not frozen authority.
+The user's 2026-09-29 explicit Go supersedes the not-yet-executed simple 0-5 Top-K READY design with a Run1-informed Dynamic Portfolio State Machine research challenger inside the same Job4.5. No Freeze/production/Job5/6/2026 authority follows.
+
+durable_correction:
+There is NO user policy imposing a YELLOW/ORANGE 1% per-stock target ceiling. Any historical 1% ceiling is candidate-specific evidence only and must not constrain this architecture.
+
+retained_run1_exact_pointers:
+- DATA/Download/JOB3_THIRD_REVISION_RUNTIME_EXPANSION_RUN1_HISTORICAL_RESCUE_PRIORS_20260923.md
+- DATA/Download/JOB3_THIRD_REVISION_RUN1_FULL_RECOVERY_VALIDATION_20260923.md
+- MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml
+- RESULTS/RUN1_FINAL_AUTHORITY_RESOLUTION_DETAIL_20260909.md
+- RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md
+- DATA/derived/job2_block_e/d63_d65_d72_reconstruction_20260920/
+- DATA/Download/JOB3_RESCUE_PORTFOLIO_CONVERSION_ATTRIBUTION_DELTA_20260924.md
+- DATA/Download/JOB3_RESCUE_REPEAT_SIGNAL_STACKING_DELTA_20260924.md
 
 delta:
-Research a G-gated Dynamic Top-K persistent-slot portfolio as the primary architecture challenger and combine it with a 50%-CAGR gap decomposition.
+Build and test a persistent Dynamic Portfolio State Machine rather than a fixed/daily Top-K rebalance.
 
-Architecture:
-- hold only 0-5 active names;
-- K(G) is monotone with safety and must be researched within 0..5 rather than guessed once;
-- RED/zero-G may map to K=0;
-- G controls portfolio-level allowed exposure/slots; global decision-time conviction/ranking determines which names receive capital;
-- when a slot is empty, fund the best lawful current candidate;
-- existing holdings persist until lawful exit, G slot contraction, or a challenger exceeds a tested replacement hurdle;
-- do not daily rerank/rebalance the whole book;
-- compare equal allocation and bounded conviction-weighted allocation, plus retained lawful allocation priors where nonduplicative;
-- no inherited 1% per-stock ceiling is a user constraint.
+G = risk capacity. Opportunity/strong-ignition breadth = opportunity capacity. Holding state = STRONG/NORMAL/WEAK/DETERIORATING or exact retained semantic equivalents. Dynamic slots are an interaction of risk capacity and opportunity capacity, not G alone.
 
-Human operations:
-- hard maximum <=10 TOTAL human order actions per trading day, including entries, exits, G/risk reductions, replacements and Add/Reduce;
-- no mandatory-action exception outside the total;
-- report max/p95/mean and days >10;
-- any candidate above 10 is invalid.
+Search base concentration in 1..10 with bull/strong-opportunity expansion allowed up to 15 as a hypothesis. Use coarse-to-fine monotone neighborhoods, not brute-force Cartesian tuning. Zero positions remain allowed.
+
+Entry and exit are asymmetric:
+- high conviction/rank required for entry;
+- held names have rank/conviction hysteresis and do not exit merely by falling just outside entry K;
+- weak/no-follow-through names use Run1-informed fast-proof/tightening;
+- strong/I-confirmed/repeated-strength names do not inherit weak tightening and may receive winner persistence;
+- true deterioration/proof failure/lifecycle/G contraction can exit.
+
+Use OpportunityQueue/ReplacementEngine prior: a challenger replaces the weakest acceptable holding only after a tested decision-time replacement margin. Exceptional strong ignition may overtake; ordinary rank jitter may not.
+
+Capital:
+- compare equal versus bounded conviction/strength weighting;
+- G controls total exposure;
+- no user 1% per-stock ceiling;
+- split idle cash into G_REQUIRED, OPPORTUNITY_REQUIRED and AVOIDABLE_IDLE.
+
+Human actions:
+- <=10 TOTAL human order actions per trading day, including all entries/exits/G reductions/lifecycle exits/replacements/Add-Reduce;
+- no mandatory-action exclusion;
+- explicitly test bull expansion x sudden G contraction. If K>10 makes inherited immediate G/RED compliance incompatible with Action10, reject that state/candidate or surface the architecture conflict; do not weaken either silently.
 
 Objective:
-- sole ranking KPI is full 2017-2025 same-chain compounded terminal wealth/geometric return under the existing central primary cost convention;
-- ~50% CAGR is an aspiration/gap-decomposition reference, not a guaranteed threshold and not permission to overfit;
-- MDD, yearly return, turnover, idle cash, 0050, cost sensitivity and tracking are diagnostics/guards only.
+- sole ranking KPI = full 2017-2025 same-chain compounded terminal wealth under the existing central primary research cost convention;
+- ~50% CAGR is an aspiration/gap-decomposition reference, not a guaranteed threshold;
+- MDD/yearly/0050/turnover/actions-under-cap/cost/idle-cash are diagnostics/guards.
 
 Gap decomposition:
-Quantify opportunity/selection quality x capital utilization x concentration/allocation x winner persistence x loser early exit x challenger replacement x Action10. Explicitly split idle cash into G-required cash versus avoidable unused G capacity. Use hindsight/oracle only as labeled diagnostic upper bounds, never candidate/live features.
+opportunity/selection x G x opportunity breadth/ignition x Dynamic K/concentration x capital allocation/utilization x winner persistence x weak early exit x challenger replacement x Action10. Hindsight/oracle only as labeled upper-bound diagnostics.
 
-Failure cohorts:
-2024 and 2025 are primary diagnostics; 2019 is a non-target diagnostic. No year identity may enter live logic. Specifically test whether the architecture fixes 2025 bad-stock persistence rather than only 2024 dilution.
+Required cohorts:
+- 2024/2025 primary failure diagnostics;
+- explicitly test 2025 no-follow-through/bad-stock persistence;
+- test recovery of 2020/2021 strong-year capture lost by prior Action10;
+- 2019 non-target diagnostic;
+- no year identity in live logic.
 
-Reuse-first:
-Consult RESEARCH_KNOWLEDGE_REGISTRY and retained V4/FMB/Select/Conviction/IxM/ret20/tier/repeat/BACK/lifecycle/deterioration evidence before new work. Closed generic research stays closed unless an explicit compatibility/reopen condition is proven.
+reuse_first:
+Consume RESEARCH_KNOWLEDGE_REGISTRY and exact Run1/Job3 pointers above before new hypotheses. D58/D62/D63/D69/D72/D73/D74 and OpportunityQueue/Replacement are priors to reconstruct compatibly, not research to rerun blindly. Historical outcome-selected accepted paths are non-promotable.
 
 decomposition:
-Up to three independent read/research workers are authorized where scopes do not mutate the same files:
-A = K(G), capital utilization/concentration/allocation neighborhood.
-B = persistent hold, residual early exit, challenger replacement.
-C = 50%-CAGR gap/ceiling attribution and lawful diagnostic upper bounds.
-Coordinator owns definitions, shared carrier, implementation, factorial/interaction design, integrated replay, conflict resolution, candidate ranking and terminal package. Avoid parallel conflicting engine edits.
+Up to 3 independent read/research workers + coordinator:
+A = G x OpportunityBreadth/Ignition x Dynamic K/base/bull expansion x capital utilization x G-contraction/Action10.
+B = exact Run1 lifecycle transfer x Entry/Hold hysteresis x weak fast-proof x winner persistence x challenger replacement.
+C = 50%-CAGR ceiling attribution x same-convention incumbent comparison x lawful oracle diagnostics.
+Coordinator owns shared definitions/code, state machine, factorial/interaction design, integrated replay, guards, ranking and terminal governance. Workers must not make conflicting shared-engine edits.
 
 boundaries:
-No 1% YELLOW/ORANGE per-stock user ceiling. No leverage; preserve G/RED portfolio safety semantics. Continuous fractional-equivalent research accounting remains authorized. Exact same-day capacity/fill is external production uncertainty, not a research hard gate. No paid execution data. No hindsight live features. No Freeze/production, Job5/6 or 2026. Do not rewrite V4 history; this is a challenger.
+V4 and A10_Q90_D10_ADV25 remain incumbent evidence, not frozen. Preserve G/RED/no-leverage unless a genuine G x Action10 incompatibility reaches the user gate. Continuous fractional-equivalent research accounting remains authorized. Exact market capacity/fill is external production uncertainty. No paid execution data. No hindsight live feature. No 2026. No Freeze/production. No Job5/6. Closed research reused, not renamed and rerun.
 
 completion:
-Continue autonomously through productive in-envelope research. Terminal success requires the highest-compound lawful Dynamic Top-K survivor under <=10 total human actions/day, same-convention comparison with V4 and A10 incumbent, exact K(G)/allocation/hold/exit/replacement semantics, idle-cash decomposition, 2024/2025 attribution, 2019 diagnostic, 50%-CAGR architecture-gap attribution, deterministic PIT/leakage/G/RED/cash/accounting/no-2026 guards, independent review, terminal Jev after deterministic filtering when available, exact-SHA CI and terminal sync. Stop at the user gate before Freeze/production/Job5/6/2026. Missing 50% alone is not a blocker; explain the residual ceiling and bottleneck.
+Continue autonomously through productive in-envelope work. Terminal package must select the highest-compound lawful Dynamic State Machine survivor under <=10 TOTAL actions/day; specify exact G/opportunity/K mapping, expansion, Entry/Hold/Weak/Exit/Replacement transitions; compare same-convention V4 and prior A10; split idle cash; report 2020/21, 2024/25 and 2019; quantify 50%-CAGR gap by layer; prove action/G/PIT/leakage/cash/accounting/no-2026 guards; run independent semantic review and terminal Jev after deterministic filtering when available; exact-SHA CI and terminal sync; stop before Freeze/production/Job5/6/2026. Missing 50% alone is not a blocker.
