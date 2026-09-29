@@ -4,7 +4,7 @@ task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 3f3295c8e4fea490d97a455fd1793b024fc49293
-dispatch_parent_commit: 33c2efef497dac398c0fb0d835c84c009989723d
+dispatch_parent_commit: 8eced7a759582fb9fa5da5e1f34c5266f394d387
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -27,7 +27,7 @@ authority:
 The user's explicit authorization opens three ordered same-Job4.5 work units: W1 dispatch-vs-result completeness audit, W2 matched year-agnostic G x DSM weak-regime repair, and W3 Jev work-unit AI routing with deterministic floors and reuse-first agent/thread orchestration. No Freeze/production/Job5/6/2026 authority.
 
 delta:
-Consume the ingress as the detailed contract. Implement W3 early enough to route W1/W2. W1 must compare every material original DSM condition against actual terminal implementation and identify omissions/misinterpretations, including the critical distinction that daily Action10 is NOT a holdings-count cap. Audit missing K neighborhoods and >10 holdings hypotheses, state-machine activation, exact Run1 transfer fidelity, concentration/strongest-year/code/cluster dependence, bull expansion semantics, idle cash and 50%-CAGR attribution. W1 ends with a prioritized missing-condition registry.
+Consume the ingress as the detailed contract. Implement W3 early enough to route W1/W2. W1 must compare every material original DSM condition against actual terminal implementation and identify omissions/misinterpretations, including the critical distinction that daily Action10 is NOT a holdings-count cap. Audit missing K neighborhoods and >10 holdings hypotheses, state-machine activation, exact Run1 transfer fidelity, concentration/strongest-year/code/cluster dependence, bull expansion semantics, idle cash and 50%-CAGR attribution. W1 ends with a prioritized missing-condition registry and is governed by a hard Audit -> Repair -> Verification closure loop: every material PARTIAL/MISINTERPRETED/OMITTED item that is testable inside Job4.5 must be autonomously repaired, selectively replayed, guarded and reclassified before W1.5. Listing a gap is not completion. Only COMPLETE / VERIFIED_INFEASIBLE / SUPERSEDED_WITH_NO_CURRENT_DEPENDENCY / OUTSIDE_AUTHORITY_USER_GATE may close a material row.
 
 W1.5 then performs K1 weak-year root-cause attribution before any G tuning: decompose selection/ranking, concentration, G timing/exposure, entry/ignition, hold persistence, weak-proof/early-exit, challenger replacement, opportunity scarcity, action-budget and cost effects for 2019/2020/2022 and other weak years, with 2021/2024/2025 as positive controls. Determine which causes repeat across years and whether G is actually causal. W2 may tune G only where W1.5 supports it; route non-G causes to the relevant DSM mechanism.
 
