@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-  "contract_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
-  "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+  "contract_id": "JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929",
+  "task_id": "JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929",
   "status": "BLOCKED",
   "mainline_job": "JOB4_5",
   "uses_2026_outcomes": false,
   "approved_by_user_on": "2026-09-29",
-  "phase": "JOB4_5_EXECUTION_FEASIBILITY_SOURCE_BLOCKED",
-  "objective": "With JOB4_RESEARCH_BASELINE_V4 fixed as the pre-execution alpha/exposure target, optimize Track A execution efficiency and Track B labeled opportunistic Add/Reduce using matched 2017-2025 YEARLY_RESET shared-cash NAV, decision-time inputs and exact accounting; select a research-only Final Integrated Model or an evidence-backed Pareto finalist set for a separate user Freeze gate.",
+  "phase": "JOB4_5_EXECUTION_SOURCE_UNBLOCK_BLOCKED__PAID_OR_CUSTOM_SOURCE_AND_ORDER_UNIT_GATE",
+  "objective": "With JOB4_RESEARCH_BASELINE_V4 fixed, rank and validate the minimum lawful historical execution-time liquidity/cost source bundle for the actual TWSE/TPEx actions, then rerun only the necessary matched Job4.5 cells if and only if a source passes coverage, licence, PIT, unit and provenance acceptance.",
   "incumbent": {
     "candidate_id": "FRONT_MIDDLE_BACK",
     "maturity": "RESEARCH_CANDIDATE",
@@ -87,7 +87,7 @@
       "KNOWLEDGE_NON_REGRESSION_AND_INDEPENDENT_REVIEW",
       "TERMINAL_EXACT_SHA_CI"
     ],
-    "terminal_gate": "JOB4_5_EXECUTION_FEASIBILITY_SOURCE_BLOCKED__USER_SOURCE_GATE"
+    "terminal_gate": "JOB4_5_EXECUTION_SOURCE_UNBLOCK_BLOCKED__PAID_OR_CUSTOM_SOURCE_AND_ORDER_UNIT_GATE"
   },
   "frozen_boundaries": [
     "Preserve Job4 V4 target-weight alpha/exposure architecture unless a measured implementation defect is proven.",
@@ -97,29 +97,30 @@
     "No 2026 strategy outcomes.",
     "No calendar-year identity as a live rule; decision-time chronology only.",
     "No leverage; preserve G cap and RED zero-new-deployment.",
-    "No new external credential/source, hard-guard change, irreversible deletion or material architecture change without a true user gate."
+    "No paid transaction, subscription, account creation requiring user action, new user-supplied credential, hard-guard change, irreversible deletion or material architecture change without a true user gate."
   ],
   "decision_summary": [
     "User authorized Job4.5 transition on 2026-09-29 after deterministic research-only adoption of Job4 V4.",
     "Track A measures execution efficiency and action burden against the exact V4 target; Track B is a separate labeled alpha/execution overlay matched to exact-target and efficiency-only controls.",
     "The Job4 pre-execution architecture remains fixed; this task does not Freeze, promote production, access 2026, or enter Job5/6.",
-    "Bounded Track A/B replays found exact-target orders above full-session proxy volume and prior-session liquidity caps breaching the hard opening G limit; no execution finalist adopted. New executable historical liquidity/cost source requires explicit user authorization. Typed Jev attempted but unavailable with no configured credential."
+    "Bounded Track A/B replays found exact-target orders above full-session proxy volume and prior-session liquidity caps breaching the hard opening G limit; no execution finalist adopted.",
+    "The source reopen found no retained/free complete TWSE+TPEx execution-time bundle and no relevant available credential. Official routes are paid/custom, with pre-2022-11 TPEx and applicable 2025-tail coverage requiring dated confirmation. The exact action ledger also uses continuous float-share accounting without exchange-valid order-unit rounding; paid source acquisition or any execution-unit architecture change remains a user gate."
   ],
   "reserved_user_decisions": [
     "Formal production Freeze/adoption of the Job4.5 Final Integrated Model.",
     "Opening Job5, Job6, or 2026 outcomes.",
-    "New external credential/source, hard-guard or material architecture change if required."
+    "Paid/custom source acquisition, account action, new user-supplied credential, hard-guard or material execution-architecture change if required."
   ],
-  "terminal_evidence": "RESULTS/JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929.md",
-  "provenance": "USER_AUTHORIZED_TRANSITION READY at main 93789176c822dbf379ed56340c9c3a4aadcb54b0; RUNNING f252b49edff657491803ede2ddaad4431ad1312b; source V4 Job4 terminal CI/ACK preserved.",
+  "terminal_evidence": "RESULTS/JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929.md",
+  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main d070872dc215d9e56613cbbd2de1d2e725dc09fe; RUNNING dispatch 35b0d776731e55b55b76ac898c03f844c7091b3d; prior Job4.5 source-blocked evidence and fixed V4 preserved.",
   "prior_terminal": {
-    "task_id": "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
-    "status": "COMPLETE_JOB4_ROUTER_REPAIR_AND_V4_BASELINE_PRESERVED",
-    "evidence": "RESULTS/JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929.md"
+    "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+    "status": "BLOCKED_JOB4_5_EXECUTION_FEASIBILITY_SOURCE_GATE",
+    "evidence": "RESULTS/JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929.md"
   },
   "research_knowledge_required": false,
-  "terminal_status_sync_token": "JOB45EXEC",
-  "terminal_manifest": "DATA/derived/job45_execution_20260929/terminal_manifest.json",
+  "terminal_status_sync_token": "JOB45SRC",
+  "terminal_manifest": "DATA/derived/job45_execution_source_unblock_20260929/terminal_manifest.json",
   "prior_provisional_research_challenger": {
     "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
     "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
