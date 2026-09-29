@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
