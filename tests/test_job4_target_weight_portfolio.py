@@ -2,6 +2,8 @@ import unittest
 
 import pandas as pd
 
+from CODE.research import run_job45_integrated_portfolio_engine as portfolio
+
 from CODE.research.run_job4_target_weight_portfolio import (
     compute_code_targets,
     replay_year_target_weight,
@@ -17,6 +19,202 @@ class TargetWeightSemanticsTests(unittest.TestCase):
 
     def valid(self, rows):
         return pd.DataFrame(rows, columns=["code", "score"])
+
+    def test_funded_new_main_order_has_exclusive_increase_reason(self):
+        dates = pd.to_datetime(["2025-01-02", "2025-01-03"])
+        trades = pd.DataFrame({
+            "trade_id": [1], "code": ["0001"], "signal_date": [dates[0]],
+            "entry_date": [dates[1]], "exit_date": [pd.Timestamp("2025-01-06")],
+            "m_score": [1.0],
+        })
+        market = pd.DataFrame({
+            "date": dates, "code": ["0001", "0001"],
+            "open": [10.0, 10.0], "close": [10.0, 10.0],
+        })
+        _, events, _, _ = portfolio.replay_year_target_weight(
+            trades, market, {dates[0]: 0.0, dates[1]: 1.0}, dates,
+            initial_capital=100.0,
+        )
+        added = events.loc[events.event_type.eq("TARGET_INCREASE")]
+        self.assertEqual(1, len(added))
+        self.assertEqual(["NEW_MAIN_ENTRY"], added.target_increase_reason.tolist())
+
+    def test_increase_reason_priority_separates_candidate_from_rebalance(self):
+        classify = portfolio.classify_target_increase_reason
+        base = dict(prior_quantity=1.0, newly_valid=False, activation=False,
+                    addon_new_identity=False, repeat_strengthening=False,
+                    score_change=0.0, cap_recovered=False, cash_released=False)
+        cases = [
+            ({"prior_quantity": 0.0, "activation": True}, "NEW_ACTIVATION_ENTRY"),
+            ({"prior_quantity": 0.0, "addon_new_identity": True}, "ADDON_NEW_IDENTITY"),
+            ({"prior_quantity": 0.0}, "NEW_MAIN_ENTRY"),
+            ({"repeat_strengthening": True, "score_change": 0.2}, "REPEAT_STRENGTH_ADD"),
+            ({"cap_recovered": True}, "G_CAP_RECOVERY_ADD"),
+            ({"cash_released": True}, "CASH_RELEASE_REALLOCATION_ADD"),
+            ({"score_change": 0.2}, "SCORE_REALLOCATION_ADD"),
+            ({}, "OTHER_EXPLICIT_REASON"),
+        ]
+        for delta, expected in cases:
+            with self.subTest(expected=expected):
+                self.assertEqual(expected, classify(**(base | delta)))
+
+    def test_strict_activation_is_suppressed_when_main_signal_is_present(self):
+        dates = pd.to_datetime(["2025-01-02", "2025-01-03"])
+        trades = pd.DataFrame({
+            "code": ["0001", "0002"], "signal_date": [dates[0], dates[0]],
+            "entry_date": [dates[1], dates[1]],
+            "exit_date": [pd.Timestamp("2025-01-06")] * 2,
+            "m_score": [1.0, 1.0], "candidate_pool": ["MAIN", "ACTIVATION"],
+        })
+        market = pd.DataFrame(
+            [(day, code, 10.0, 10.0) for day in dates for code in ("0001", "0002")],
+            columns=["date", "code", "open", "close"],
+        )
+        cap = {dates[0]: 0.0, dates[1]: 1.0}
+        _, strict, _, _ = portfolio.replay_year_target_weight(
+            trades, market, cap, dates, initial_capital=100.0,
+            activation_mode="STRICT_NO_MAIN",
+        )
+        _, forced, _, _ = portfolio.replay_year_target_weight(
+            trades, market, cap, dates, initial_capital=100.0,
+            activation_mode="FORCED",
+        )
+        self.assertEqual(["0001"], strict.loc[strict.event_type.eq("TARGET_INCREASE"), "code"].tolist())
+        self.assertEqual(["0001", "0002"], sorted(forced.loc[forced.event_type.eq("TARGET_INCREASE"), "code"].tolist()))
+
+    def test_main_only_mode_handles_dates_without_any_candidate_entries(self):
+        dates = pd.to_datetime(["2025-01-02", "2025-01-03"])
+        trades = pd.DataFrame({
+            "code": ["0001"], "signal_date": [dates[0]], "entry_date": [dates[1]],
+            "exit_date": [pd.Timestamp("2025-01-06")], "m_score": [1.0],
+            "candidate_pool": ["MAIN"],
+        })
+        market = pd.DataFrame({"date": dates, "code": ["0001", "0001"],
+                               "open": [10.0, 10.0], "close": [10.0, 10.0]})
+        _, events, _, _ = portfolio.replay_year_target_weight(
+            trades, market, {dates[0]: 0.0, dates[1]: 1.0}, dates,
+            initial_capital=100.0, activation_mode="NONE",
+        )
+        self.assertEqual(1, int(events.event_type.eq("TARGET_INCREASE").sum()))
+
+    def test_strict_activation_can_enter_empty_main_then_surrenders_on_reappearance(self):
+        dates = pd.to_datetime(["2025-01-02", "2025-01-03", "2025-01-06"])
+        trades = pd.DataFrame({
+            "code": ["0001", "0002"], "signal_date": [dates[0], dates[1]],
+            "entry_date": [dates[1], dates[2]],
+            "exit_date": [pd.Timestamp("2025-01-08")] * 2,
+            "m_score": [1.0, 1.0], "candidate_pool": ["ACTIVATION", "MAIN"],
+            "ret20_percentile": [0.725, 0.80],
+        })
+        market = pd.DataFrame(
+            [(day, code, 10.0, 10.0) for day in dates for code in ("0001", "0002")],
+            columns=["date", "code", "open", "close"],
+        )
+        _, events, _, _ = portfolio.replay_year_target_weight(
+            trades, market, {dates[0]: 0.0, dates[1]: 1.0, dates[2]: 1.0}, dates,
+            initial_capital=100.0, activation_mode="STRICT_NO_MAIN",
+        )
+        self.assertEqual(["NEW_ACTIVATION_ENTRY", "NEW_MAIN_ENTRY"],
+                         events.loc[events.event_type.eq("TARGET_INCREASE"), "target_increase_reason"].tolist())
+        self.assertAlmostEqual(50.0, events.loc[
+            events.target_increase_reason.eq("NEW_ACTIVATION_ENTRY"), "notional"
+        ].iloc[0])
+        self.assertIn("0001", events.loc[events.event_type.eq("TARGET_DECREASE"), "code"].tolist())
+
+    def test_soft_slots_expand_past_ten_only_with_strong_breadth_and_g_room(self):
+        quality = {f"{index:04d}": "STRONG" for index in range(12)}
+        self.assertEqual(11, portfolio.soft_slot_count(
+            quality, cap=1.0, cash_fraction=0.5, healthy_held_count=0,
+        ))
+        self.assertEqual(6, portfolio.soft_slot_count(
+            quality, cap=0.5, cash_fraction=0.5, healthy_held_count=0,
+        ))
+        self.assertEqual(0, portfolio.soft_slot_count(
+            quality, cap=0.0, cash_fraction=1.0, healthy_held_count=0,
+        ))
+
+    def test_soft_slots_do_not_fill_weak_names_to_target(self):
+        quality = {f"{index:04d}": "WEAK" for index in range(10)}
+        self.assertEqual(3, portfolio.soft_slot_count(
+            quality, cap=1.0, cash_fraction=1.0, healthy_held_count=0,
+        ))
+
+    def test_activation_competes_with_cash_inside_inherited_select_band(self):
+        self.assertEqual(0.0, portfolio.activation_cash_competition(0.70))
+        self.assertAlmostEqual(0.5, portfolio.activation_cash_competition(0.725))
+        self.assertEqual(1.0, portfolio.activation_cash_competition(0.75))
+
+    def test_replacement_off_keeps_valid_holding_despite_stronger_challenger(self):
+        candidates = pd.DataFrame({"code": ["0001", "0002"], "score": [1.0, 2.0]})
+        selected, transitions = portfolio.dynamic_slot_transition(
+            candidates, current_codes={"0001"},
+            holding_states={"0001": "NORMAL", "0002": "STRONG"},
+            desired_slots=1, replacement_margin=0.25,
+            strong_ignition_codes={"0002"}, allow_replacement=False,
+        )
+        self.assertEqual(["0001"], selected.code.tolist())
+        self.assertEqual("WAIT_OUTSIDE_DYNAMIC_SLOT", transitions["0002"])
+
+    def test_contingency_filter_preserves_soft_aspiration_but_limits_funded_names(self):
+        self.assertEqual(10, portfolio.contingency_fundable_slots(
+            soft_desired_slots=12, total_action_budget=10,
+        ))
+        self.assertEqual(4, portfolio.contingency_fundable_slots(
+            soft_desired_slots=4, total_action_budget=10,
+        ))
+
+    def test_staged_g_contingency_can_exceed_ten_only_at_full_current_g_permission(self):
+        self.assertEqual(12, portfolio.contingency_fundable_slots(
+            soft_desired_slots=12, total_action_budget=10, cap=1.0, staged=True,
+        ))
+        self.assertEqual(10, portfolio.contingency_fundable_slots(
+            soft_desired_slots=12, total_action_budget=10, cap=0.8, staged=True,
+        ))
+        self.assertEqual(0, portfolio.contingency_fundable_slots(
+            soft_desired_slots=12, total_action_budget=10, cap=0.0, staged=True,
+        ))
+
+    def test_staged_g_contract_overrides_strong_protection_only_during_risk_stepdown(self):
+        self.assertEqual((True, False), portfolio.staged_contraction_controls(
+            cap=1.0, staged_contract=True, protect_strong=True, contract_excess=False,
+        ))
+        self.assertEqual((False, True), portfolio.staged_contraction_controls(
+            cap=0.8, staged_contract=True, protect_strong=True, contract_excess=False,
+        ))
+        self.assertEqual((True, False), portfolio.staged_contraction_controls(
+            cap=0.8, staged_contract=False, protect_strong=True, contract_excess=False,
+        ))
+
+    def test_mandatory_action_failure_reports_exact_decision_date_and_count(self):
+        targets = pd.DataFrame({
+            "code": [f"{index:04d}" for index in range(11)],
+            "tradable": [True] * 11,
+            "mandatory_exit": [True] * 11,
+            "delta_notional": [-1.0] * 11,
+        })
+        with self.assertRaisesRegex(ValueError, "2025-01-03.*mandatory_count=11"):
+            portfolio.enforce_mandatory_action_count(
+                targets, date=pd.Timestamp("2025-01-03"), budget=10,
+            )
+
+    def test_exit_execution_ablation_preserves_score_drop_state_input(self):
+        targets = pd.DataFrame({
+            "code": ["0001"], "score": [0.8], "current_notional": [100.0],
+            "target_notional": [100.0], "delta_notional": [0.0],
+            "unrealized_return": [-0.1], "valid": [True],
+        })
+        active = portfolio.apply_residual_deterioration_exit(
+            targets, previous_scores={"0001": 1.0}, score_drop_ratio=0.1,
+            execution_enabled=True,
+        )
+        off = portfolio.apply_residual_deterioration_exit(
+            targets, previous_scores={"0001": 1.0}, score_drop_ratio=0.1,
+            execution_enabled=False,
+        )
+        self.assertTrue(active.early_exit.iloc[0])
+        self.assertEqual(0.0, active.target_notional.iloc[0])
+        self.assertFalse(off.early_exit.iloc[0])
+        self.assertEqual(100.0, off.target_notional.iloc[0])
 
     def test_full_deployment_reaches_g_times_nav(self):
         result = compute_code_targets(

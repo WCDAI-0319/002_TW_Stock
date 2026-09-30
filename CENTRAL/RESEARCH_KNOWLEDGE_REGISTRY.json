@@ -797,7 +797,7 @@
         "JOB4_5"
       ],
       "status": "SUPPORTED",
-      "canonical_conclusion": "On the fixed-V4 2017-2025 yearly-reset research carrier at 10 bps, the corrected cap-first strict-total-Action10 replay verifies fixed base K1 through K10, rather than rejecting K8/K10 as a holdings-count violation. K1 remains the highest-wealth fixed-base DSM cell at 70.838978x (60.5409% nine-year geometric annual equivalent). Only the three tested K5/K8/K10 breadth-expansion cells are invalid because inherited mandatory lifecycle reductions require more than ten total daily actions. The prior blanket K8/K10 rejection and 2022-only activation statement were overbroad. Run1 exact D72 D5/tightened-D3, BALANCED_ADDON and identity-lot exits remain unavailable; K1 has no funded WEAK exit and remains concentrated in 2021/2024/2025. All findings are PIT-proxy research only, with no baseline replacement, Freeze or production authority.",
+      "canonical_conclusion": "On the fixed-V4 2017-2025 yearly-reset research carrier at 10 bps, the corrected cap-first strict-total-Action10 replay verifies fixed base K1 through K10, rather than rejecting K8/K10 as a holdings-count violation. K1 remains the highest-wealth fixed-base DSM cell at 70.838978x (60.5409% nine-year geometric annual equivalent). Only the three tested K5/K8/K10 breadth-expansion cells are invalid because inherited mandatory lifecycle reductions require more than ten total daily actions. The prior blanket K8/K10 rejection and 2022-only activation statement were overbroad. Original Run1 code now source-verifies the exact D72 base-D5 and weak-repeat guarded-D3 predicates; those original accepted-identity/lot exits and BALANCED_ADDON identities remain unavailable for faithful current pooled-code NAV transfer. K1 has no funded WEAK exit and remains concentrated in 2021/2024/2025. All findings are PIT-proxy research only, with no baseline replacement, Freeze or production authority.",
       "evidence_pointers": [
         "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
         "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv",
@@ -811,7 +811,8 @@
         "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
         "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
         "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
-        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv"
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md"
       ],
       "evidence_hashes": {
         "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md": "dfe12e677be8f044307c29f06a679af9ae53ba46f6c793e8a959689f12adaf42",
@@ -826,12 +827,14 @@
         "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md": "a630e8ef7478fe8d7c3315e9217b57771f9f5d11278456cefada8ae6b2047e09",
         "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json": "77ff7a2a372a62094ca07b3b038b49d142841d4597c7d4cf3120008793fda8d4",
         "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv": "0741058bb97a92228646796e98a4484fc675d4fb2379297b9c6b6ffa383eb612",
-        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv": "cd936df18f18b60f1996daf3aaa7d6333124e72699135f0684f3a4caf10c8586"
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv": "cd936df18f18b60f1996daf3aaa7d6333124e72699135f0684f3a4caf10c8586",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md": "e1472f6522b3405c58c5bb8044056cf2eb92a7579428226d917ac644fbefc7cc"
       },
       "hash_mode": "UTF8_LF",
       "established_by_tasks": [
         "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
-        "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929"
+        "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
+        "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930"
       ],
       "supersedes": [],
       "still_unknown": [
@@ -839,7 +842,7 @@
         "Calibrated realized transaction costs and slippage.",
         "PIT certification of all source/data dependencies and independent future holdout durability.",
         "Whether a user chooses a research finalist, source/execution validation, or no follow-on task.",
-        "Exact D72 timing, BALANCED_ADDON mapping and identity-lot execution require a separate source/architecture scope."
+        "Exact current-carrier transfer of the source-verified D72 timing, BALANCED_ADDON mapping and identity-lot execution requires an accepted-identity/lot source and architecture scope."
       ],
       "tested_paths": [
         "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS",
@@ -874,25 +877,19 @@
       "last_verified_main_sha": "3f3295c8e4fea490d97a455fd1793b024fc49293",
       "reopen_record": {
         "condition": "NEW_CONTRARY_EVIDENCE",
-        "previous_claim_sha256": "61394792967a242ea8d1e5616182d33c06b2d088211a3420c062f809a8fcbca4",
-        "replacement_claim_sha256": "6698ccc9bad65cfabfa867be75c0730257aca4cbd2f6469335919c11587cf599",
-        "contrary_observation": "Cap-first fixed K8 and K10 each pass strict total Action10, inherited G/RED and accounting over all 2017-2025 years; only three expansion cells fail mandatory lifecycle action capacity.",
-        "reason": "The previous conclusion conflated desired holdings K with daily human order actions and generalized rejected expansion cells to all K8/K10 base cells. W1 repaired the engine order selector and reran the complete corrected envelope.",
+        "previous_claim_sha256": "6698ccc9bad65cfabfa867be75c0730257aca4cbd2f6469335919c11587cf599",
+        "replacement_claim_sha256": "860684a8e5c5fdfeb143d73ad4f1a2838bdf3533e669135be3781f4d0c3bc749",
+        "contrary_observation": "Original Run1 D72 source file was recovered and hash-verified; it contains the Monster50 base D5 and weak-repeat guarded D3 predicates previously described as unavailable in original source.",
+        "reason": "The prior source-availability sentence was overbroad. This revision corrects that sentence without revising prior DSM NAV, guard or K8/K10 findings. Current pooled-code portfolio state still cannot faithfully transfer accepted-identity or lot-specific original exits.",
         "evidence_pointers": [
-          "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
-          "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
-          "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
-          "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv"
+          "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md"
         ],
         "evidence_hashes": {
-          "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md": "a630e8ef7478fe8d7c3315e9217b57771f9f5d11278456cefada8ae6b2047e09",
-          "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json": "77ff7a2a372a62094ca07b3b038b49d142841d4597c7d4cf3120008793fda8d4",
-          "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv": "0741058bb97a92228646796e98a4484fc675d4fb2379297b9c6b6ffa383eb612",
-          "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv": "cd936df18f18b60f1996daf3aaa7d6333124e72699135f0684f3a4caf10c8586"
+          "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md": "e1472f6522b3405c58c5bb8044056cf2eb92a7579428226d917ac644fbefc7cc"
         },
         "hash_mode": "UTF8_LF",
-        "review_artifact": "DATA/derived/job45_dsm_reopen_20260929/registry_reopen_review.json",
-        "review_sha256": "730dfc304bf1f078aaf5337564252ac1d2329245e22b24474cf7a67a3056f562"
+        "review_artifact": "DATA/derived/job45_integrated_reopen_20260930/registry_reopen_review.json",
+        "review_sha256": "b5847df36e72a1b8ed2d0d88489ba45ed1ab1ea7569dd4fc6494764e07844867"
       }
     },
     {
@@ -965,6 +962,85 @@
         "CODE/research/run_job4_target_weight_portfolio.py": "574f45bef3444ccea30e5ef433ae8dbe9109db346af32417b2d5dc4b18f93c59"
       },
       "hash_mode": "UTF8_LF"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "scope": ["JOB4_5"],
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The 2017-2025 fixed-V4 PIT-proxy integrated research envelope source-verifies original Run1 D72 D5/guarded-D3 but cannot transfer exact accepted-identity/lot Exit or BALANCED_ADDON NAV to the pooled-code wallet. In the proposed noncanonical ownership bridge independent I is neutral because no verified information feed exists; revenue is M fundamental, and the behavior-preserving bridge matches legacy identities, ranks, orders, targets and NAV. At 10 bps four K1 score cells tie at 72.246382x within numerical tolerance, but strongest-year exclusion, weak years and top-code concentration prevent robust 50%-CAGR or baseline-adoption claims. A strict no-main activation pool has zero overlapping source support and zero funded orders; forced activation is worse. The guarded soft-K main genuinely funds up to 12 names on 55 sessions above ten holdings while obeying at most ten total daily actions, yet returns 14.687992x. Nineteen primary cells pass hard guards, seven specific expansion/Exit-mixed paths fail Action10/G/lifecycle, and eight serious-survivor 5/25-bps cost cells pass. Fixed V4 remains canonical PIT-proxy research baseline; there is no Freeze, production, Job5/6 or 2026 authority.",
+      "evidence_pointers": [
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_by_year.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w7_v3_engine_migration_parity.json"
+      ],
+      "evidence_hashes": {
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md": "7f62e8f2e8aaa22a69ac4ad6052bb02208d22047f4fd6c9ac1c6a3298916a407",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md": "e1472f6522b3405c58c5bb8044056cf2eb92a7579428226d917ac644fbefc7cc",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv": "37197b4d6093d32cd85668a908f97e9ef90a5b7065f4beee3fd5cbffdc58c183",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json": "b7625e92529c831f7cae6ef5386d08cf17ffd281bd553e4adb790a16732a1a99",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz": "d065cc65797938f5e629dc4739043fb6e0018339799c396c4e3f64f2bf155820",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv": "727156ae280fc3185bf7115d3c73edccf006e087c49d3683c08750061bece9ef",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json": "9f23cfb25f11d307611c9d46ec686444b55fd28e9e13a73c274175e93dcdcd98",
+        "DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_by_year.csv": "80de56c2da7ddd22a8096ee242090ed60468ad77ce7b269f70a1f258b6636134",
+        "DATA/derived/job45_integrated_reopen_20260930/w7_v3_engine_migration_parity.json": "e02c6bde8d7ad3983129bf28547af8f5d121b80d4648d335a053ff366c1f25ba"
+      },
+      "hash_mode": "UTF8_LF",
+      "established_by_tasks": ["JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930"],
+      "supersedes": [],
+      "still_unknown": [
+        "Independent information/news I feed and exact accepted-identity/lot BALANCED_ADDON and original D72 current-carrier transfer.",
+        "Formal PIT/source certification and independent forward durability without sealed 2026 outcome access.",
+        "Calibrated costs, exchange-valid lots, fills, queue, capacity and an executable 0050 sleeve.",
+        "A user research-baseline choice or separate source/architecture validation authorization."
+      ],
+      "tested_paths": [
+        "BRIDGE_K1_V3_MAIN", "DEDUP_INT_K1_MAIN", "NO_REPEAT_K1_MAIN",
+        "BRIDGE_SOFT_V3_MAIN", "BRIDGE_SOFT_SAFE_STRICT_ACT",
+        "BRIDGE_SOFT_SAFE_FORCED_ACT", "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY",
+        "BRIDGE_SOFT_MAIN", "BRIDGE_SOFT_STRICT_ACT", "BRIDGE_SOFT_FORCED_ACT",
+        "BRIDGE_SOFT_SAFE_NO_EARLY_EXIT", "BRIDGE_SOFT_STAGED_MAIN",
+        "BRIDGE_SOFT_STAGED_CONTRACT_MAIN", "BRIDGE_SOFT_STAGED_CONTRACT_DIAGNOSTIC"
+      ],
+      "path_dispositions": {
+        "BRIDGE_K1_V3_MAIN": "TESTED_SUPPORTED",
+        "DEDUP_INT_K1_MAIN": "TESTED_SUPPORTED",
+        "NO_REPEAT_K1_MAIN": "TESTED_MIXED",
+        "BRIDGE_SOFT_V3_MAIN": "TESTED_MIXED",
+        "BRIDGE_SOFT_SAFE_STRICT_ACT": "TESTED_MIXED",
+        "BRIDGE_SOFT_SAFE_FORCED_ACT": "TESTED_MIXED",
+        "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY": "TESTED_MIXED",
+        "BRIDGE_SOFT_MAIN": "REJECTED",
+        "BRIDGE_SOFT_STRICT_ACT": "REJECTED",
+        "BRIDGE_SOFT_FORCED_ACT": "REJECTED",
+        "BRIDGE_SOFT_SAFE_NO_EARLY_EXIT": "REJECTED",
+        "BRIDGE_SOFT_STAGED_MAIN": "REJECTED",
+        "BRIDGE_SOFT_STAGED_CONTRACT_MAIN": "REJECTED",
+        "BRIDGE_SOFT_STAGED_CONTRACT_DIAGNOSTIC": "REJECTED"
+      },
+      "rejected_repairs": [
+        "BRIDGE_SOFT_MAIN", "BRIDGE_SOFT_STRICT_ACT", "BRIDGE_SOFT_FORCED_ACT",
+        "BRIDGE_SOFT_SAFE_NO_EARLY_EXIT", "BRIDGE_SOFT_STAGED_MAIN",
+        "BRIDGE_SOFT_STAGED_CONTRACT_MAIN", "BRIDGE_SOFT_STAGED_CONTRACT_DIAGNOSTIC"
+      ],
+      "rejection_taxonomy": {
+        "BRIDGE_SOFT_MAIN": "REJECTED_INVALID",
+        "BRIDGE_SOFT_STRICT_ACT": "REJECTED_INVALID",
+        "BRIDGE_SOFT_FORCED_ACT": "REJECTED_INVALID",
+        "BRIDGE_SOFT_SAFE_NO_EARLY_EXIT": "REJECTED_INVALID",
+        "BRIDGE_SOFT_STAGED_MAIN": "REJECTED_INVALID",
+        "BRIDGE_SOFT_STAGED_CONTRACT_MAIN": "REJECTED_INVALID",
+        "BRIDGE_SOFT_STAGED_CONTRACT_DIAGNOSTIC": "REJECTED_INVALID"
+      },
+      "allowed_reopen_conditions": [
+        "NEW_CONTRARY_EVIDENCE", "ENGINE_CARRIER_STATE_OR_SOURCE_CHANGE_WITH_RECONCILIATION"
+      ],
+      "last_verified_main_sha": "c87a71af9b955f1a5f62422f56062c540e8f1207"
     }
   ]
 }

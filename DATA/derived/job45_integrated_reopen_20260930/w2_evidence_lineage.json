@@ -1,0 +1,109 @@
+{
+  "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "carrier_scope": "2017-2025 CURRENT_V4",
+  "rows": [
+    {
+      "raw_evidence": "revenue_yoy/acceleration",
+      "transformed_feature": "i_revenue_confirmed/available",
+      "owner": "M_FUNDAMENTALS",
+      "score_use": "B^1.3 and C",
+      "eligibility_filter_use": "candidate confirmation",
+      "allocation_use": "target score",
+      "add_replacement_use": "repeat eligibility",
+      "exit_risk_use": "none",
+      "repeat_class": "SAME_EVIDENCE_DUPLICATE_REWARD"
+    },
+    {
+      "raw_evidence": "ret20 returns",
+      "transformed_feature": "ret20_percentile",
+      "owner": "M_MOMENTUM",
+      "score_use": "R^1.3 and GREEN H",
+      "eligibility_filter_use": "Select075",
+      "allocation_use": "target score",
+      "add_replacement_use": "replacement rank",
+      "exit_risk_use": "score-drop Exit",
+      "repeat_class": "LEGITIMATE_INTERACTION_TERM"
+    },
+    {
+      "raw_evidence": "ret10/relative strength/volume/trend",
+      "transformed_feature": "native tier/Run1 labels",
+      "owner": "M_MOMENTUM",
+      "score_use": "tier proxy",
+      "eligibility_filter_use": "tier/entry gate",
+      "allocation_use": "target score",
+      "add_replacement_use": "possible activation",
+      "exit_risk_use": "lane Exit",
+      "repeat_class": "UNRESOLVED"
+    },
+    {
+      "raw_evidence": "tier identity",
+      "transformed_feature": "Allocation034 and native tier",
+      "owner": "STRATEGY_PRIOR",
+      "score_use": "A^1.3 and T",
+      "eligibility_filter_use": "tier gate",
+      "allocation_use": "target score",
+      "add_replacement_use": "replacement",
+      "exit_risk_use": "none",
+      "repeat_class": "SAME_EVIDENCE_DUPLICATE_REWARD"
+    },
+    {
+      "raw_evidence": "RADAR/Core/High Precision",
+      "transformed_feature": "tier_identity",
+      "owner": "STRATEGY_PRIOR",
+      "score_use": "D and T",
+      "eligibility_filter_use": "entry tier",
+      "allocation_use": "target score",
+      "add_replacement_use": "replacement",
+      "exit_risk_use": "none",
+      "repeat_class": "SAME_EVIDENCE_DUPLICATE_REWARD"
+    },
+    {
+      "raw_evidence": "ignition/repeat identity",
+      "transformed_feature": "ignition_type/repeat_number",
+      "owner": "M_MOMENTUM_INTERACTION",
+      "score_use": "U",
+      "eligibility_filter_use": "repeat eligibility",
+      "allocation_use": "target score",
+      "add_replacement_use": "repeat promotion",
+      "exit_risk_use": "D69/D72 proxy",
+      "repeat_class": "LEGITIMATE_INTERACTION_TERM"
+    },
+    {
+      "raw_evidence": "Run1 weak/addon state",
+      "transformed_feature": "run_one_state/d72_weak_repeat_pressure",
+      "owner": "M_MOMENTUM_STATE",
+      "score_use": "none",
+      "eligibility_filter_use": "D69/entry",
+      "allocation_use": "none",
+      "add_replacement_use": "ADDON unresolved",
+      "exit_risk_use": "weak proof",
+      "repeat_class": "SAME_EVIDENCE_DIFFERENT_NONSCORING_ROLE"
+    },
+    {
+      "raw_evidence": "G market/risk ledger",
+      "transformed_feature": "g_state/current_cap",
+      "owner": "G_RISK",
+      "score_use": "GREEN H",
+      "eligibility_filter_use": "admission strictness",
+      "allocation_use": "exposure cap",
+      "add_replacement_use": "replacement hurdle",
+      "exit_risk_use": "G reduction only",
+      "repeat_class": "LEGITIMATE_INTERACTION_TERM"
+    },
+    {
+      "raw_evidence": "news/event information",
+      "transformed_feature": "NO_VERIFIED_FEED",
+      "owner": "I_INFORMATION",
+      "score_use": "neutral 1",
+      "eligibility_filter_use": "none",
+      "allocation_use": "none",
+      "add_replacement_use": "none",
+      "exit_risk_use": "none",
+      "repeat_class": "UNRESOLVED"
+    }
+  ],
+  "no_independent_i_feed": true,
+  "legacy_information_i_field_semantics": "REVENUE_FUNDAMENTAL_NOT_INFORMATION",
+  "candidate_pool_unchanged_in_score_cells": true,
+  "uses_2026_outcomes": false
+}

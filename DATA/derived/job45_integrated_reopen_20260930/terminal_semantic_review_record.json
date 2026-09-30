@@ -1,0 +1,20 @@
+{
+  "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "status": "PASS",
+  "independent_reviewers": [
+    "/root/job45_dsm_semantic_review",
+    "/root/job45_dsm_governance_review"
+  ],
+  "review_axes": {
+    "adversarial_semantic": "PASS: original D72 source and nonportable accepted-identity/lot semantics, I/M ownership, no-main activation gate, actual funded soft-K versus total Action10, separate mechanism ablations and benchmark maturity checked. Four tied K1 cells were explicitly listed after a minor clarity note.",
+    "governance_data": "PASS: fixed V4 implementation preserved; 19 guarded primary, seven exact invalid and eight additional cost cells reconciled; current authority synchronized. Initial raw market/benchmark source-chain concern was repaired with fail-closed verification of six raw inputs, 34 replay-cell fingerprints and source index, then independently re-reviewed with no remaining defect."
+  },
+  "unresolved_findings": [],
+  "report_sha256": "7f62e8f2e8aaa22a69ac4ad6052bb02208d22047f4fd6c9ac1c6a3298916a407",
+  "registry_sha256": "2cf04a6b350b0253970246bcf4bc9d5cd8f257f3cdbd82284e7d5a4c32d795ea",
+  "scope_limits": [
+    "No formal PIT certification or calibrated execution finding is implied.",
+    "Exact original Run1 identity-to-lot transfer remains unavailable.",
+    "Exact pushed-SHA CI and terminal dispatch sync remain publication gates."
+  ]
+}

@@ -129,6 +129,10 @@ Default:
 
 Run One did not validate a sufficient PIT-safe non-neutral information feed. I remains neutral until a new PIT-safe implementation exists, passes validation, and user approves reopening/adoption where required.
 
+### Job4.5 integrated research ownership proposal (not the fixed V4 baseline)
+
+The authorized 2017–2025 integrated reopen tests a semantic bridge only. `I` owns independently timed news, events, and information credibility; the current scored carrier has no verified independent I feed, so its proposed I component is exactly neutral. Revenue availability/confirmation, profit and financial quality belong to `M_fundamentals`, while ret10/ret20, relative strength, volume, trend, and ignition belong to `M_momentum`. `M = M_fundamentals × M_momentum` is exposed separately from tier/strategy priors, repeat-confirmation interactions, G exposure, and stock-specific Exit. The historical field `information_i` in frozen Job4 code is a legacy revenue multiplier name, not evidence that revenue is independent information; the fixed V4 source and its prior results remain unchanged. `DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json` owns the trial evidence map and `w2_bridge_row_rank_target_order_parity.json` owns behavior equivalence. Dedup and dual-pool variants remain research challengers until separately authorized; no Freeze or production rule follows.
+
 ## Sizing
 
 Sizing applies after candidate eligibility/ranking and market controls.

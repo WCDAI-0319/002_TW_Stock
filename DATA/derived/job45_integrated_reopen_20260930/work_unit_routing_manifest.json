@@ -1,0 +1,676 @@
+{
+  "schema_version": 1,
+  "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "work_units": [
+    {
+      "work_unit_id": "W0",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Record routing and reuse",
+      "task_type": "mechanical",
+      "complexity": "bounded",
+      "semantic_ambiguity": false,
+      "interaction_depth": 1,
+      "governance_risk": false,
+      "evidence_conflict": false,
+      "dependencies": [],
+      "recommended_model_class": "GPT-6 Luna",
+      "recommended_reasoning": "Medium",
+      "minimum_model_floor": "LUNA_MEDIUM",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:mechanical"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Luna",
+        "reasoning": "Medium"
+      },
+      "routing_reason": "task_type:mechanical; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+      "reused_agent_or_thread": false,
+      "reuse_handle_or_baton_pointer": "/root",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": true,
+      "parallel_with": [],
+      "scope_paths": [
+        "W0"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "LUNA_MEDIUM": "GPT-6 Luna / Medium",
+            "GPT_5_6_SOL_MEDIUM": "GPT-5.6 Sol / Medium",
+            "GPT_5_6_SOL_HIGH": "GPT-5.6 Sol / High",
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W0",
+          "goal": "Record routing and reuse",
+          "task_type": "mechanical",
+          "dependencies": [],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "824a87c393607fa235cb25d694f886ef1797778c6890fca928afca56aa3bb45a"
+        },
+        "input_fingerprint": "824a87c393607fa235cb25d694f886ef1797778c6890fca928afca56aa3bb45a",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "LUNA_MEDIUM",
+          "floor_reasons": [
+            "task_type:mechanical"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "OUTER_WRITER",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W1",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Run1 exact semantic transfer",
+      "task_type": "cross_module_transfer",
+      "complexity": "bounded",
+      "semantic_ambiguity": true,
+      "interaction_depth": 3,
+      "governance_risk": false,
+      "evidence_conflict": false,
+      "dependencies": [],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:cross_module_transfer",
+        "semantic_ambiguity",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:cross_module_transfer; semantic_ambiguity; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK",
+      "reused_agent_or_thread": true,
+      "reuse_handle_or_baton_pointer": "/root/run1_semantic_transfer",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": false,
+      "parallel_with": [],
+      "scope_paths": [
+        "W1"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W1",
+          "goal": "Run1 exact semantic transfer",
+          "task_type": "cross_module_transfer",
+          "dependencies": [],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "410383023a3e2e9d99f3bb9b0608833bbed6e19606797e695042333c9a45d6d5"
+        },
+        "input_fingerprint": "410383023a3e2e9d99f3bb9b0608833bbed6e19606797e695042333c9a45d6d5",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:cross_module_transfer",
+            "semantic_ambiguity",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "READ_ONLY_REUSED_AGENT; OUTER_WRITER_RETAINS_ALL_MUTATION",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W2",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "I/M ownership and dedup architecture",
+      "task_type": "architecture",
+      "complexity": "bounded",
+      "semantic_ambiguity": true,
+      "interaction_depth": 3,
+      "governance_risk": true,
+      "evidence_conflict": false,
+      "dependencies": [
+        "W1"
+      ],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:architecture",
+        "semantic_ambiguity",
+        "governance_risk",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:architecture; semantic_ambiguity; governance_risk; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+      "reused_agent_or_thread": false,
+      "reuse_handle_or_baton_pointer": "/root",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": true,
+      "parallel_with": [],
+      "scope_paths": [
+        "W2"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W2",
+          "goal": "I/M ownership and dedup architecture",
+          "task_type": "architecture",
+          "dependencies": [
+            "W1"
+          ],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "04c8cf7babeafc46b39347fc38cbea8139821007f7b4956f37fc1a31896abaa1"
+        },
+        "input_fingerprint": "04c8cf7babeafc46b39347fc38cbea8139821007f7b4956f37fc1a31896abaa1",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:architecture",
+            "semantic_ambiguity",
+            "governance_risk",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "OUTER_WRITER",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W3",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Score and capital-add attribution",
+      "task_type": "hard_causal",
+      "complexity": "bounded",
+      "semantic_ambiguity": true,
+      "interaction_depth": 3,
+      "governance_risk": false,
+      "evidence_conflict": false,
+      "dependencies": [
+        "W2"
+      ],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:hard_causal",
+        "semantic_ambiguity",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:hard_causal; semantic_ambiguity; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+      "reused_agent_or_thread": false,
+      "reuse_handle_or_baton_pointer": "/root",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": true,
+      "parallel_with": [],
+      "scope_paths": [
+        "W3"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W3",
+          "goal": "Score and capital-add attribution",
+          "task_type": "hard_causal",
+          "dependencies": [
+            "W2"
+          ],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "888ae135e81fe3c3098a0e4835402fb8da6ee71dc743a0e77923e953c2933da0"
+        },
+        "input_fingerprint": "888ae135e81fe3c3098a0e4835402fb8da6ee71dc743a0e77923e953c2933da0",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:hard_causal",
+            "semantic_ambiguity",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "OUTER_WRITER",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W4",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Dual-pool same-wallet selection",
+      "task_type": "architecture",
+      "complexity": "bounded",
+      "semantic_ambiguity": true,
+      "interaction_depth": 3,
+      "governance_risk": false,
+      "evidence_conflict": false,
+      "dependencies": [
+        "W3"
+      ],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:architecture",
+        "semantic_ambiguity",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:architecture; semantic_ambiguity; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK",
+      "reused_agent_or_thread": true,
+      "reuse_handle_or_baton_pointer": "/root/dynamic_k_capacity",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": false,
+      "parallel_with": [],
+      "scope_paths": [
+        "W4"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W4",
+          "goal": "Dual-pool same-wallet selection",
+          "task_type": "architecture",
+          "dependencies": [
+            "W3"
+          ],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "67e5d4ce9f415801651bb25518d7d13627bc1d1830cf5413692d811661bf8201"
+        },
+        "input_fingerprint": "67e5d4ce9f415801651bb25518d7d13627bc1d1830cf5413692d811661bf8201",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:architecture",
+            "semantic_ambiguity",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "READ_ONLY_REUSED_AGENT; OUTER_WRITER_RETAINS_ALL_MUTATION",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W5",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Dynamic K, G, portfolio quality",
+      "task_type": "architecture",
+      "complexity": "bounded",
+      "semantic_ambiguity": true,
+      "interaction_depth": 4,
+      "governance_risk": false,
+      "evidence_conflict": false,
+      "dependencies": [
+        "W4"
+      ],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:architecture",
+        "semantic_ambiguity",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:architecture; semantic_ambiguity; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK",
+      "reused_agent_or_thread": true,
+      "reuse_handle_or_baton_pointer": "/root/dynamic_k_capacity",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": false,
+      "parallel_with": [],
+      "scope_paths": [
+        "W5"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W5",
+          "goal": "Dynamic K, G, portfolio quality",
+          "task_type": "architecture",
+          "dependencies": [
+            "W4"
+          ],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "0e6971fee84d9b1a6e9e5a9cb440d4a4592a375b63bf1a988f2710ed143cf789"
+        },
+        "input_fingerprint": "0e6971fee84d9b1a6e9e5a9cb440d4a4592a375b63bf1a988f2710ed143cf789",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:architecture",
+            "semantic_ambiguity",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "READ_ONLY_REUSED_AGENT; OUTER_WRITER_RETAINS_ALL_MUTATION",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W6",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Exit, replacement, add and rebalance",
+      "task_type": "hard_causal",
+      "complexity": "bounded",
+      "semantic_ambiguity": true,
+      "interaction_depth": 4,
+      "governance_risk": false,
+      "evidence_conflict": false,
+      "dependencies": [
+        "W1",
+        "W3",
+        "W5"
+      ],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:hard_causal",
+        "semantic_ambiguity",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:hard_causal; semantic_ambiguity; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+      "reused_agent_or_thread": false,
+      "reuse_handle_or_baton_pointer": "/root",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": true,
+      "parallel_with": [],
+      "scope_paths": [
+        "W6"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W6",
+          "goal": "Exit, replacement, add and rebalance",
+          "task_type": "hard_causal",
+          "dependencies": [
+            "W1",
+            "W3",
+            "W5"
+          ],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "5a29553106cdb115dff2bc6bbe97e1ce45ff703bf04b3103891f23ec56ab5d9a"
+        },
+        "input_fingerprint": "5a29553106cdb115dff2bc6bbe97e1ce45ff703bf04b3103891f23ec56ab5d9a",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:hard_causal",
+            "semantic_ambiguity",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "OUTER_WRITER",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    },
+    {
+      "work_unit_id": "W7",
+      "parent_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+      "goal": "Integrated replay, robustness and review",
+      "task_type": "terminal_integration",
+      "complexity": "bounded",
+      "semantic_ambiguity": false,
+      "interaction_depth": 5,
+      "governance_risk": true,
+      "evidence_conflict": false,
+      "dependencies": [
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "recommended_model_class": "GPT-6 Sol",
+      "recommended_reasoning": "High",
+      "minimum_model_floor": "GPT_6_SOL_HIGH",
+      "downgrade_allowed": false,
+      "escalation_triggers": [
+        "task_type:terminal_integration",
+        "governance_risk",
+        "three_or_more_interacting_modules"
+      ],
+      "jev_confidence_or_uncertainty": null,
+      "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+      "effective_model_and_reasoning": {
+        "model": "GPT-6 Sol",
+        "reasoning": "High"
+      },
+      "routing_reason": "task_type:terminal_integration; governance_risk; three_or_more_interacting_modules; DETERMINISTIC_FLOOR_FALLBACK",
+      "reused_agent_or_thread": true,
+      "reuse_handle_or_baton_pointer": "/root/cagr_gap_attribution",
+      "new_agent_reason_if_any": null,
+      "continuing_owner": false,
+      "parallel_with": [],
+      "scope_paths": [
+        "W7"
+      ],
+      "jev_checkpoint": {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Which lawful runtime profile is appropriate for this work unit?",
+          "choices": {
+            "GPT_6_SOL_HIGH": "GPT-6 Sol / High",
+            "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+          },
+          "work_unit_id": "W7",
+          "goal": "Integrated replay, robustness and review",
+          "task_type": "terminal_integration",
+          "dependencies": [
+            "W2",
+            "W3",
+            "W4",
+            "W5",
+            "W6"
+          ],
+          "escalation_triggers": []
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "7a73386e07e129c99296199af3c2555e2f37dca7cf41f3f040b20c4b3c934a91"
+        },
+        "input_fingerprint": "7a73386e07e129c99296199af3c2555e2f37dca7cf41f3f040b20c4b3c934a91",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "minimum_model_floor": "GPT_6_SOL_HIGH",
+          "floor_reasons": [
+            "task_type:terminal_integration",
+            "governance_risk",
+            "three_or_more_interacting_modules"
+          ],
+          "user_runtime_override": null
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      "actual_assignment_scope": "READ_ONLY_REUSED_AGENT; OUTER_WRITER_RETAINS_ALL_MUTATION",
+      "runtime_attestation": "Router recommendation only; no runtime model switch is claimed."
+    }
+  ],
+  "stats": {
+    "reused_handle_count": 4,
+    "continuing_owner_count": 4,
+    "new_agent_count": 0,
+    "compact_baton_bytes": null,
+    "repeated_context_bytes": null,
+    "independent_parallel_pairs": []
+  },
+  "status": "ACTIVE",
+  "actual_reused_agents": [
+    "/root/run1_semantic_transfer",
+    "/root/dynamic_k_capacity",
+    "/root/cagr_gap_attribution"
+  ],
+  "new_agent_count": 0,
+  "outer_writer": "/root",
+  "uses_2026_outcomes": false
+}

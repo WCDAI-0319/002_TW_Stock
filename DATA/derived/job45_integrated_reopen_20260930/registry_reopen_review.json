@@ -1,0 +1,13 @@
+{
+  "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+  "reviewer_role": "INDEPENDENT_REVIEWER",
+  "reviewer": "/root/job45_dsm_semantic_review",
+  "disposition": "ACCEPTED",
+  "previous_claim_sha256": "6698ccc9bad65cfabfa867be75c0730257aca4cbd2f6469335919c11587cf599",
+  "replacement_claim_sha256": "860684a8e5c5fdfeb143d73ad4f1a2838bdf3533e669135be3781f4d0c3bc749",
+  "evidence_hashes": {
+    "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md": "e1472f6522b3405c58c5bb8044056cf2eb92a7579428226d917ac644fbefc7cc"
+  },
+  "rationale": "The independent semantic reviewer verified the original Run1 D72 source and predicates and found no material semantic defect in the W1 closure. The old statement that exact D72 D5 source was unavailable is contradicted by hash-pinned original source. This acceptance corrects source availability only; original accepted identity and lot semantics are not falsely transferred to the current pooled-code wallet, and prior measured DSM NAV and guard findings remain unchanged."
+}

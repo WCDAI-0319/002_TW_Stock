@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "checkpoint_count": 10,
+  "all_eligible_checkpoints_invoked_or_validly_skipped": true,
+  "adviser_status": "UNAVAILABLE_CREDENTIALS_NOT_CONFIGURED",
+  "secret_values_logged": false,
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "context_relevance",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3f73abbddb79a140c41a58cd86ff2677836f9d3929ed023e8d862ef9ce382081"
+      },
+      "input_fingerprint": "3f73abbddb79a140c41a58cd86ff2677836f9d3929ed023e8d862ef9ce382081",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "lawful_next_action_ranking",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5bba4631826da681b9673a1dfde5753f74a8a95444b131f9bfc9ad8244f50e20"
+      },
+      "input_fingerprint": "5bba4631826da681b9673a1dfde5753f74a8a95444b131f9bfc9ad8244f50e20",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "blocker_root_cause_triage",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "55c9b76189de7e9b8c6cc5e0cd7bfe894b1d679d40db940bda81e27062d8d4c7"
+      },
+      "input_fingerprint": "55c9b76189de7e9b8c6cc5e0cd7bfe894b1d679d40db940bda81e27062d8d4c7",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "bounded_research_choices": {
+          "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY": {
+            "wealth_x_10bps": 18.07807199609778,
+            "hard_guards": "PASS"
+          },
+          "BRIDGE_K1_V3_MAIN": {
+            "wealth_x_10bps": 72.24638205878139,
+            "hard_guards": "PASS"
+          },
+          "NO_REPEAT_K1_MAIN": {
+            "wealth_x_10bps": 35.264496702887044,
+            "hard_guards": "PASS"
+          },
+          "BRIDGE_SOFT_V3_MAIN": {
+            "wealth_x_10bps": 14.687991570544124,
+            "hard_guards": "PASS"
+          },
+          "KEEP_FIXED_V4": {
+            "authority": "CANONICAL_RESEARCH_BASELINE_UNCHANGED"
+          },
+          "NEED_MORE_EVIDENCE": {
+            "authority": "USER_RESERVED_SOURCE_OR_EXECUTION_VALIDATION"
+          }
+        },
+        "no_automatic_baseline_adoption": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d7f78645f654b4c46aa678ab46463c09ec5b58d74781d6936eea10009d3e5d97"
+      },
+      "input_fingerprint": "d7f78645f654b4c46aa678ab46463c09ec5b58d74781d6936eea10009d3e5d97",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "model_maturity_and_readiness",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "2d3af30d17ccda82916dace8d16bd06840d41d30761e9fd7f891d68cda810542"
+      },
+      "input_fingerprint": "2d3af30d17ccda82916dace8d16bd06840d41d30761e9fd7f891d68cda810542",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "data_governance_and_completeness_risk",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ea2dad4721974cf156c6077c770d337249d1f1c94f3959158018692c6b73df70"
+      },
+      "input_fingerprint": "ea2dad4721974cf156c6077c770d337249d1f1c94f3959158018692c6b73df70",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "interaction_coverage_review",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "656d6cea2075e9b63d526576fd6d8d919c424aa4e7d07caed7f994f8a08bb2c8"
+      },
+      "input_fingerprint": "656d6cea2075e9b63d526576fd6d8d919c424aa4e7d07caed7f994f8a08bb2c8",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "cleanup_disposition",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9c6200c526a95dde85881c21eb92ab9b5b4d5878f7ac482d3398af30951656e2"
+      },
+      "input_fingerprint": "9c6200c526a95dde85881c21eb92ab9b5b4d5878f7ac482d3398af30951656e2",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "terminal_maturity_and_unresolved_risk",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "96629422b20ef7137faa36eb611943a33b959737c80751692bf044b367c11f0e"
+      },
+      "input_fingerprint": "96629422b20ef7137faa36eb611943a33b959737c80751692bf044b367c11f0e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "decision_class": "runtime_model_recommendation",
+        "user_gate_reserved": true
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0da3143791d48808616f3383eef2c001fb087e75ba37a1fabc752354dfcb2f08"
+      },
+      "input_fingerprint": "0da3143791d48808616f3383eef2c001fb087e75ba37a1fabc752354dfcb2f08",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+        "guarded_10bps_cells": 19,
+        "hard_rejections": 7,
+        "highest_guarded_candidate": "BRIDGE_K1_V3_MAIN",
+        "highest_guarded_terminal_wealth_x": 72.24638205878139,
+        "top_equivalent_candidates": [
+          "LEGACY_K1_MAIN",
+          "BRIDGE_K1_MAIN",
+          "DEDUP_INT_K1_MAIN",
+          "BRIDGE_K1_V3_MAIN"
+        ],
+        "fixed_v4_unchanged": true,
+        "exact_run1_d72_portable": false,
+        "strict_activation_source_support": 0,
+        "pit_proxy_only": true,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "PROMOTION_BLOCKED",
+    "alpha_effect_evidence_strength": "Matched historical research-proxy NAV only; no independent forward validation.",
+    "cross_year_regime_robustness": "Full 2017-2025 chain and weak/positive year panels are retained; no 2026 outcomes.",
+    "strongest_year_dependence": "Strongest-year-excluded geometry and top-code concentration are reported separately.",
+    "interaction_coverage_and_unresolved_interactions": "Score ownership, dedup, pool, soft K, G, replacement, repeat, and Exit ablations; exact D72/ADDON identities unavailable.",
+    "parameter_neighborhood_stability": "Fixed K controls and 5/10/25-bps serious-survivor costs; no broad parameter-optimum claim.",
+    "concentration_utilization_and_structural_side_effects": "Funded holdings, top-code PnL, cash split, G cap and Action10 distributions are measured.",
+    "downside_and_mdd_behavior": "Annual return and MDD, including weak years, remain decision caveats.",
+    "turnover_cost_and_execution_sensitivity": "Action10 is strict total; research costs assumed and fills/lot sizing uncalibrated.",
+    "benchmark_dependence": "Formal 0050 is a research benchmark with known source/execution limitations.",
+    "hindsight_and_leakage_risk": "No 2026 outcome or calendar-year live rule; historical selection is not a holdout.",
+    "candidate_uniqueness_vs_alternatives": "Highest guarded wealth is ranked within a bounded tested catalog only.",
+    "reproducibility_and_lineage_state": "Fixed V4 pin, bridge parity, per-cell source fingerprints, and evidence hashes retained; exact-SHA CI is a terminal gate.",
+    "unresolved_material_paths": "Exact Run1 lot identity/ADDON, independent I feed, PIT source certification, calibrated execution and user baseline choice."
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "Original Run1 source SHA, fixed V4 source fingerprint and candidate frame/engine hashes pinned.",
+    "decision_time_availability": "Current carrier is historical PIT proxy; no inaccessible I/news feed is imputed.",
+    "legacy_engine_or_semantic_incompatibility": "Original accepted-identity D72/D57 cannot be called equivalent to pooled-code current Exit/ADDON.",
+    "missing_source_bytes_or_coverage": "Exact accepted identity/lot sidecar and current independent information feed absent.",
+    "gap_impact_classification": {
+      "exact_D72_ADDON_lot_identity": "MATERIAL_TO_INTERPRETATION",
+      "independent_I_feed": "MATERIAL_TO_INTERPRETATION",
+      "PIT_and_execution_certification": "BLOCKING_PROMOTION",
+      "sealed_2026_holdout": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_AUTHORIZED_RESEARCH_DECISION_OR_SOURCE_VALIDATION_ONLY",
+    "gpt_coordinator_model_class": "GPT-6 Sol",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "High-reasoning semantic/architecture review; deterministic Python for replay and exact hashes.",
+    "rationale": "No new Job, Freeze or production authority follows this research envelope.",
+    "context_scope": "Use this terminal package and fixed V4 pointers; do not rescan closed branches.",
+    "cold_paths_to_avoid": [
+      "prior invalidated replay cleanup",
+      "closed generic G search",
+      "sealed 2026 outcomes"
+    ],
+    "expected_workload": "Only the user-selected decision or source-certification task, if any.",
+    "escalation_condition": "Material authority, source, model adoption or hard-guard change requires an explicit user gate.",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "CANDIDATE_TRIAGE",
+      "NEXT_RUNTIME_RECOMMENDATION"
+    ],
+    "supporting_evidence_hashes": {
+      "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md": "7f62e8f2e8aaa22a69ac4ad6052bb02208d22047f4fd6c9ac1c6a3298916a407",
+      "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md": "e1472f6522b3405c58c5bb8044056cf2eb92a7579428226d917ac644fbefc7cc",
+      "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv": "f0988a886d925235c8c24251e8f09398e72860b2ad9edc4f875003c6521f5b21",
+      "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json": "9458a7c15b4d4b15014662ccf566ba3628b823a6c252c87b699f9d34c4d61e38",
+      "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz": "6c8272338a39fc01d4d5209e0737b49efcaff3594a69ae81375dd0398f533e81",
+      "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json": "683fea76fcb8cd872795305893d588589e9298b34e6c3ba66907e1b516284a0a"
+    },
+    "advisory_only": true
+  },
+  "plausible_next_step": true
+}
