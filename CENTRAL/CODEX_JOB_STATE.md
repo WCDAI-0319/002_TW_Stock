@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 735066fbd9a2f784f1b2c824652b64fba58c1bb1
@@ -15,4 +15,12 @@ task_class: governance_repair
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVREF1
 ingress: DATA/Download/GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930.md
+skill_route_class: governance_repair
+resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/data/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/cleanup/SKILL.md
+architecture_review_triggers: roadmap_phase
+governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: f7735895759a1b23a17da52ed07650a6acb29b70
+running_input_blob: 735066fbd9a2f784f1b2c824652b64fba58c1bb1
