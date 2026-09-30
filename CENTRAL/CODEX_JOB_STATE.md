@@ -1,11 +1,11 @@
 status: READY
 task_id: GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 82f74d5f3ceb9c54b1aa61cae29dbbfe6b573915
+input_hash_or_blob: 479d60eca440c90edd91dcfc66750d98b5d2c332
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: b553cde29d851c0086452d87c8529601a021b6e1
-dispatch_parent_commit: c7addeb58dabbfde0cbccccf163bf87ec1cc1f3a
+dispatch_parent_commit: d1d0ba9147880e2c1df72793dd541066857a3d7c
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -13,6 +13,7 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 task_class: architecture_decision
+skill_route_override: documentation
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVWF1
 ingress: DATA/Download/GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930.md
