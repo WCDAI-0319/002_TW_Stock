@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: c5ff3aed2138df194506a8946adcc24493f3528a
+executor_status: PENDING
+executor_note: Publication approval required for isolated task/govauto2-20261001 commit d0e5ab99; branch push rejected by automatic review, local verification passed, main untouched, exact-SHA CI and COMPLETE ACK not performed.
 task_id: GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 71e14adc409a8d78171eff31002694d79c04f568
