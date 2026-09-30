@@ -88,7 +88,8 @@ class JobScopedControllerTests(unittest.TestCase):
     def test_controller_has_no_planner_daemon_or_separate_authority(self):
         metadata = controller_metadata()
 
-        self.assertEqual("CENTRAL/ACTIVE_JOB_CONTRACT.json", metadata["decision_envelope"])
+        self.assertEqual(['CENTRAL/SPEC.md','CENTRAL/ROADMAP.md','CENTRAL/MAINLINE_AUTHORIZATION.json',
+                          'CENTRAL/ACTIVE_JOB_CONTRACT.json','TASK_DELTA'], metadata["decision_envelope"])
         self.assertFalse(metadata["background_service"])
         self.assertFalse(metadata["coordinator_planning"])
 
@@ -178,8 +179,8 @@ All presently authorized paths are either exhausted or need unavailable external
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         policy = (ROOT / "CENTRAL" / "WORKSPACE_POLICY.md").read_text(encoding="utf-8")
 
-        self.assertEqual("CENTRAL/ACTIVE_JOB_CONTRACT.json", contract["execution_scope"]["controller_authority"])
-        self.assertEqual("TASK", contract["execution_scope"]["outer_transaction"])
+        self.assertEqual(3, contract['schema_version'])
+        self.assertEqual('ROADMAP_JOB', contract['current_task']['execution_scope'])
         self.assertIn("Internal `COMPLETE` and `BLOCKED_PATH`", policy)
         self.assertIn("No daemon, watcher, background service", policy)
 

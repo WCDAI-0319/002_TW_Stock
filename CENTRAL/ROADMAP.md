@@ -8,7 +8,7 @@ Run Two mainline consists of Jobs 0–6. Job 4.5 is a bounded substage between J
 
 Every cross-job transition requires a coordinator/review package and explicit user decision. The coordinator may recommend but may not substitute for user approval.
 
-Roadmap Job, execution task, and user gate are distinct: the six Jobs are mainline units, tasks are traceable bounded work inside the active Job Contract, and only a cross-Job transition or a decision reserved outside that Contract is a normal user gate. A completed Job may receive a bounded evidence-only drill-down; it cannot alter a frozen conclusion, current authority, or Roadmap progression without an explicit user-authorized revision/reopen.
+Roadmap Job, execution task, and user gate are distinct: the six Jobs are mainline units, tasks are traceable bounded work inside the composed SPEC/ROADMAP/authorization/active-pointer envelope, and only a cross-Job transition or a decision reserved outside that Contract is a normal user gate. A completed Job may receive a bounded evidence-only drill-down; it cannot alter a frozen conclusion, current authority, or Roadmap progression without an explicit user-authorized revision/reopen.
 
 ## Job 0 - Planning / Reboot Intake
 
@@ -56,7 +56,7 @@ Use Job 0 inheritance:
 
 Job 1 owns only the pure core baseline: `Universe -> Select -> Entry -> Profit -> Exit -> Independent Trade Ledger`. It must not optimize, select, or tune alpha rules as a function of G. Calendar-year partitions are robustness/attribution only and may not select live parameters.
 
-F1 remains frozen and provisional solely as a future downstream compatibility interface. It is not an active Job 1 alpha input and may not be retuned here. Monster50, Rapid20, and future alpha branches remain independently governed. Formal G/Market Safety, Crash, Recovery, allocation, sizing, exposure, and NAV begin in Job 2. The current Roadmap assigns bounded, year-agnostic downstream G participation and G x I/M/lifecycle research to Job 3, with final integration and adversarial robustness in Job 4; no downstream research may redefine or tune G from alpha outcomes.
+F1 remains frozen and provisional solely as a future downstream compatibility interface. It is not an active Job 1 alpha input and may not be retuned here. Monster50, Rapid20, and future alpha branches remain independently governed. Formal G/Market Safety, Crash, Recovery, allocation, sizing, exposure, and NAV begin in Job 2. Prospective Job3 owns independent opportunity quality and Job4 owns capital pooling/integration. New G-definition proposals require the SPEC matched-defense gate without mutating historical frozen Job2 evidence.
 
 No portfolio compounding, allocation, GIM optimization, or NAV optimization in Job 1.
 
@@ -74,7 +74,7 @@ Before formal Job 2 work, close TW-G source/PIT/freeze questions needed for cert
 
 `Market Safety / G -> causal stacking / cross-lane confirmation -> Crash -> Recovery -> Allocation / M -> Sizing -> Portfolio / daily NAV`
 
-Job 2 owns causal stacking/confirmation, portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Frozen Job1 identities may support causal stacking only; no base selector or exit retune is permitted. Job 1 has no G-conditioned alpha-rule permission. Under the current rephase, completed Job 3 owns bounded downstream G participation and interaction research for the general solution; Job 4 owns pre-execution alpha/exposure integration, residual benchmark-capture attribution, and robustness; Job 4.5 owns execution and Add/Reduce optimization. None may redefine frozen G.
+Job 2 owns causal stacking/confirmation, portfolio exposure implementation, cross-branch allocation, sizing, add/reduce, and compounding. Frozen Job1 identities may support causal stacking only; no base selector or exit retune is permitted. Job 1 has no G-conditioned alpha-rule permission. Completed historical Job2/Job3 evidence retains its original labels and frozen pins. Prospective Jobs3-6 follow the definitions below; a new G challenger requires the SPEC matched-defense gate and does not rewrite historical frozen G.
 
 Current entry state is `JOB2_G_GATE_BLOCKED`; only Block A may proceed after an explicit task authorization. Blocks B-G cannot start merely because a deterministic research ledger exists.
 
@@ -84,193 +84,110 @@ Measure yearly return, CAGR reference, MDD, capital utilization, idle cash, oppo
 
 End with user gate.
 
-## Job 3 - General Solution / Alpha + Exposure Architecture
+## Job 3 - Independent Opportunity Alpha / Winner Coverage
 
-Job 3 owns the search for a **year-agnostic general solution** before execution
-fine-tuning. The purpose is to determine what the portfolio should own and how much
-total/cross-sectional exposure it should target. It does not optimize action count.
+Maximize single-investment / independent-trade return quality and practical winner coverage using lawful decision-time evidence. Do not pool opportunities into one competing-capital portfolio in Job3. Evaluate independent ROI/return distribution, winner coverage, loser dilution/miss attribution, and causal Select/Entry/Exit/I/M/G interaction only where it improves independent opportunity quality.
 
-The canonical executable baseline is the corrected full-cohort target-weight contract:
+Complete when major lawful paths relevant to independent return/winner coverage are sufficiently explored, major loser/winner-miss causes are understood, and Jev completion review identifies no untested high-value material path. Output a Job4-consumable opportunity/candidate system. Portfolio CAGR does not own Job3 completion.
 
-`NAV X -> G × X total exposure -> normalized positive I × M cross-sectional targets`.
+Completed earlier research remains immutable historical evidence; reconcile its lineage rather than relabeling historical pooled accounting as independent trades.
 
-Existing holdings and new candidates compete in the same target allocation pool.
-Residual-capacity execution is historical evidence only.
+## Job 4 - Pooling / Capital Competition / Allocation
 
-### Job 3 research questions
+Take Job3 opportunities and optimize finite-capital pooling/stacking, capital competition, replacement, concentration, cash use, target allocation/capital routing, G-conditioned total deployable capital and same-chain compounding.
 
-1. **G participation:** how much of the bull-market gap is caused by the outer G exposure
-   level rather than stock selection? Use matched diagnostics and bounded, year-agnostic
-   G-cap challengers only after attribution; preserve downside controls.
-2. **I / M discrimination:** how well can decision-time information and allocation scores
-   separate strong from weak holdings?
-3. **Loser dilution / concentration:** are weak names consuming excessive capital, and can
-   they be excluded or down-weighted using only contemporaneously observable evidence?
-4. **Select breadth × M concentration:** distinguish upstream exclusion from downstream
-   weighting. Do not use hindsight Top-N membership as a live rule.
-5. **Lifecycle:** keep winner participation long enough without turning future return,
-   MFE/MAE, or post-exit continuation into live inputs.
-6. **Interactions:** test `G total exposure × I/M concentration × lifecycle` only after
-   standalone effects are understood.
+From Job4 onward, SAME_CHAIN_CAGR and FINAL_RETURN / TERMINAL_WEALTH over the matched formal chain are primary, with matched 0050 and calendar-year robustness evidence. YEARLY_RESET remains diagnostic/attribution only where same-chain accounting is available. No historical reset-chain product may be relabeled a newly replayed continuous same-chain result.
 
-### Job 3 required research order
+Stage completion requires material capital-allocation paths analyzed, full 2017-2025 same-chain evaluation and robustness, Jev review finding no remaining high-value material Job4 path, and `CAGR >=30%`. Exhausted serious lawful paths below 30% require USER_DECISION_REQUIRED; executors may not lower this floor. Annual 0050 deficits may remain at stage completion, but the result stays Candidate/non-Final and later Jobs continue repair.
 
-A. Reproduce the corrected target-weight baseline and the latest research I×M/lifecycle
-reference.
+## Job 4.5 - Action / Turnover / Execution Efficiency
 
-B. Build a non-double-counted attribution for every invested year, with 2019/2024/2025
-as diagnostics rather than fitting keys:
-- total exposure allowed by G and actual G utilization;
-- cross-sectional I/M target distribution;
-- leader and non-leader capital-day exposure;
-- bottom-half P&L drag;
-- concentration and effective number of holdings;
-- lifecycle participation.
+Reduce action count, turnover, replacement churn, execution burden and modeled cost while preserving Job4 return quality as much as practical. SAME_CHAIN_CAGR / FINAL_RETURN and Job4 target retention remain primary economic comparisons.
 
-C. Run a two-dimensional causal matrix:
-- **G exposure / participation axis**
-- **I/M concentration / weak-stock dilution axis**
+Daily action count has no fixed hard cap and no permanent Action10 gate. Lower burden is preferred when returns are preserved; material CAGR/Final-Return degradation solely to reduce actions requires explicit user decision. Historical Action10 evidence remains preserved with its original assumptions.
 
-Use the same rule across 2017–2025. Include 2022 and other control years explicitly so
-a bull-market gain cannot silently trade away downside protection.
+Search may include lawful model/module/interaction/architecture changes relevant to this Job. It is not restricted to the old fixed-architecture list. Global hard constraints and the SPEC G-defense gate remain binding. Complete only after material paths and required comparison/robustness evidence are addressed and Jev review finds no high-value material path. Completion does not authorize Freeze, production or Job5.
 
-D. Test bounded general-solution families supported by the attribution:
-- decision-time I/M score improvements;
-- weak-stock down-weight/exclusion;
-- continuous concentration transforms and bounded concentration curves;
-- G-cap mapping challengers if G participation is proven material;
-- lifecycle refinements only when independently supported.
+## Job 5 - Recursive Optimization
 
-E. Integrate only supported components and run 2017–2025 YEARLY_RESET validation,
-strongest-year exclusion, adjacent-parameter checks, chronology/reuse-aware robustness,
-MDD, utilization, concentration, turnover diagnostics, and PIT/source audit.
+Start at the best integrated research model and maximize SAME_CHAIN_CAGR and FINAL_RETURN / TERMINAL_WEALTH. Use nearby/local optimization first; permit architecture changes when evidence/Jev identifies a credible material improvement path.
 
-### Job 3 exclusions
+CURRENT_BEST -> lawful hypothesis/mutation -> evaluate -> evidence-dominant better or structurally superior research center -> repeat. Job5 is not parameter-only and does not freeze Job4.5 architecture. Reaching 50% does not force a stop while high-value lawful paths remain.
 
-- No Add/Reduce action-count optimization or no-trade scheduling. That belongs to Job 4.5.
-- No annual special case or calendar-year feature.
-- No future winner labels, future returns, MFE/MAE, perfect exits, or benchmark hindsight
-  in executable rules.
-- No 2026 strategy outcomes.
-- Do not call a finite search an impossibility proof.
+Normal completion requires `CAGR >=50%`, required robustness/finalization checks and evidence plus Jev review finding no remaining high-value material lawful path. Exhaustion below 50% requires USER_DECISION_REQUIRED. SPEC benchmark/annual/jackpot Finalization gates still apply. 2026 remains sealed.
 
-### Job 3 output
+## Job 6 - 2026 Sealed OOS Check
 
-Produce a research-pinned **GENERAL_SOLUTION_V1** (or up to three material trade-off
-candidates) with exact attribution showing how G, I/M concentration, loser dilution and
-lifecycle contribute. This is not yet the final production model and is not a Job 5
-fine-tune.
+Only after explicit user transition/opening authority, open the approved 2026 interval once for OOS/forward evaluation of the pre-2026 finalized model. Evaluate interval return/CAGR where meaningful, matched 0050, MDD, utilization, concentration, execution, G/crash/recovery and failure attribution.
 
-End with user gate before Job 4.
+Do not refit Jobs1-5 after seeing 2026. Poor OOS results produce future hypotheses and require a new user-authorized research cycle with a newly protected holdout. Never retroactively repair the tested model using 2026.
 
-## Job 4 - Final Alpha/Exposure Architecture Integration and Robustness
+## Search And Job Gate Standard
 
-Job 4 starts from the user-accepted Job 3 general-solution candidate. It owns the
-final architecture-level integration of alpha, G participation, cross-sectional
-exposure, concentration, and lifecycle before execution-policy optimization.
+Within an explicitly authorized active Job, research search is unrestricted by default over relevant modules, parameters, interactions, lifecycle, allocation, sizing, selector, entry/exit, execution and architecture. Evidence-dominant same-Job research Candidate/baseline choices are autonomous and remain research-only; unresolved material trade-offs require the user.
 
-Job 4 does not own Add/Reduce policy, hysteresis/no-trade bands, batching or
-scheduling, action budgets, minimum target-delta or minimum-notional triggers,
-turnover-penalty execution policy, or liquidity-aware execution priority. Those
-families belong to Job 4.5.
+This does not relax PIT/no-hindsight, source/provenance, deterministic validation, single writer, reproducibility/model lifecycle, SPEC hard constraints, 2026 seal, cross-Job or Final/Freeze/production authority. Current frozen historical snapshots remain immutable.
 
-### Mandatory residual benchmark-capture root-cause block
+Task COMPLETE is not Job COMPLETE. Continue lawful in-Job research until JOB_OBJECTIVE_SATISFIED, evidence-backed EXHAUSTED_IN_ENVELOPE, RESERVED_USER_DECISION, recoverable EXTERNAL_WAIT_OR_DEPENDENCY, or UNREPAIRABLE_GOVERNANCE_OR_SOURCE_CONFLICT. A finite failed search is not an impossibility proof. Every cross-Job transition and Final/Freeze/production decision remains user-owned.
 
-Before Job 4 may choose a pre-execution finalist, it must explain the residual
-benchmark-capture deficits using matched, decision-time, year-agnostic evidence. The
-required diagnostic anchors are:
+Each Job conclusion reports candidate comparison, robustness, PIT/source status, material trade-offs, evidence coverage, Jev completion review and the exact next gate. Completed historical RESULT evidence is preserved; these prospective definitions do not fabricate new strategy results.
 
-- 2019: BASE 17.63% -> FMB 18.71% (+1.08 pp), 0050 36.13%, residual -17.42 pp;
-- 2024: BASE 15.31% -> FMB 16.34% (+1.03 pp), 0050 49.28%, residual -32.94 pp;
-- 2025: BASE 5.72% -> FMB 7.72% (+2.00 pp), 0050 38.05%, residual -30.33 pp;
-- gross utilization is 76.3%, 76.5%, and 81.1% respectively while the G cap is near
-  the allowed level.
+## Machine-readable ROADMAP Contract
 
-The block must decompose and quantify:
+This block owns prospective Job rules. Historical evidence remains under its original task definitions.
 
-1. outer G participation and actual utilization;
-2. selection/benchmark capture, separating universe miss, selector miss, and
-   target-allocation miss;
-3. concentration and capital routing;
-4. lifecycle participation;
-5. interactions: G × selection, G × concentration, selection × concentration,
-   concentration × lifecycle, and G × concentration × lifecycle;
-6. cost/execution sensitivity as a diagnostic only, without optimizing execution.
-
-The named years are diagnostic cohorts, never fitting keys, live features, or
-year-specific branches. Missing portfolio-level joins remain explicit unknowns rather
-than inferred causal stages.
-
-Job 4 then performs complete 2017–2025 YEARLY_RESET replay, module and interaction
-ablation, strongest-year and target-year exclusion diagnostics, adjacent-parameter
-stability, MDD, G utilization, concentration, leader exposure, turnover/cost
-diagnostics, PIT/source audit, exact lineage, and independent/adversarial review where
-available.
-
-Job 4 ends with one recommended **PRE-EXECUTION FINALIST** / alpha-exposure
-architecture candidate, or up to three material trade-off candidates requiring user
-choice. It does not produce a Final Integrated Model, Freeze candidate, or production
-promotion. A bounded failed block does not retroactively alter completed Job 3
-evidence.
-
-## Job 4.5 - Add/Reduce, Action Burden, Execution and Cost Optimization
-
-Job 4.5 starts only after Job 4 selects its pre-execution alpha/exposure architecture.
-That architecture remains fixed unless an implementation defect is proven.
-
-### Track A — execution efficiency
-
-Build a Pareto frontier across annual return, tracking error to the Job 4 target,
-action count, turnover, estimated costs/slippage, liquidity feasibility, and
-operational burden. Permitted families include no-trade/hysteresis bands, minimum
-notional and minimum target-delta triggers, batching and scheduled rebalance, action
-budgets, turnover penalties, and liquidity-aware execution priority.
-
-### Track B — opportunistic Add/Reduce
-
-Test only as a labeled alpha/execution overlay, never as a silent rewrite of target
-weights. Permitted decision-time inputs include target delta × conviction or trend
-change, current observable profit state, repeat-signal strength, holding age/warning
-state, and constrained sell/add priority. High unrealized profit alone is not a forced
-sell rule; future return, MFE/MAE, and post-exit outcomes remain diagnostic only.
-
-Every Track B candidate must be compared with exact-target execution, a matched
-efficiency-only control, and its realized reduction in action count/turnover.
-
-Job 4.5 ends with a selected execution/rebalance/Add-Reduce policy or a Pareto finalist
-set, and then one **Final Integrated Model** ready for explicit user Freeze. It does not
-redesign G, Select, I/M, or the major lifecycle architecture.
-
-## Job 5 - Frozen Final Module Fine-Tuning
-
-Job 5 starts only after the user selects/freezes the Job 4.5 Final Integrated Model.
-
-The major architecture, G/I/M ownership, target-weight semantics and execution policy
-are fixed. Job 5 performs bounded local parameter fine-tuning of existing modules,
-not architecture redesign.
-
-Fine-tuning may include local Select/Entry/Profit/Exit, Allocation/M, Sizing,
-Crash/Recovery downstream parameters and execution thresholds already owned by the
-frozen architecture. Use one shared rule across years, bounded neighbourhoods,
-before/after evidence and robustness checks.
-
-Job 5 ends with a single frozen **Fine-Tuned Final Model** and user gate.
-2026 remains sealed throughout Job 5.
-
-## Job 6 - 2026 Sealed Forward Check
-
-Use the frozen Job 5 final only.
-
-Open 2026 once for forward/OOS evaluation over the approved sealed interval.
-
-Evaluate return, `0050` relative performance, MDD, capital utilization, action count,
-execution, regime behavior and failure attribution.
-
-Do not refit Jobs 1-5 after seeing Job 6 results. If poor, analyze and document future
-Run hypotheses without retroactively repairing the evaluated model using 2026.
-
-## Job Gate Standard
-
-Each job should end with Recommended Final, up to 3 meaningful candidates only when real alternatives exist, KPI comparison, robustness, PIT/source status, risk, and next-step implication.
-
-The user explicitly chooses final, candidate, revision, stop, or additional evidence.
+```job-governance
+{
+  "schema_version": 1,
+  "jobs": {
+    "JOB3": {
+      "objective": "INDEPENDENT_OPPORTUNITY_RETURN_AND_WINNER_COVERAGE",
+      "pooling_allowed": false,
+      "completion_cagr_floor": null,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": true,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true
+    },
+    "JOB4": {
+      "objective": "SAME_CHAIN_PORTFOLIO_CAPITAL_OPTIMIZATION",
+      "pooling_allowed": true,
+      "completion_cagr_floor": 0.3,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": true,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true
+    },
+    "JOB4_5": {
+      "objective": "EXECUTION_EFFICIENCY_WITH_ECONOMIC_RETENTION",
+      "pooling_allowed": true,
+      "completion_cagr_floor": null,
+      "material_return_degradation_requires_user": true,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": true,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true
+    },
+    "JOB5": {
+      "objective": "RECURSIVE_SAME_CHAIN_OPTIMIZATION",
+      "pooling_allowed": true,
+      "completion_cagr_floor": 0.5,
+      "local_first": true,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": true,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true
+    },
+    "JOB6": {
+      "objective": "SEALED_OOS_CHECK",
+      "pooling_allowed": true,
+      "completion_cagr_floor": null,
+      "explicit_open_authority_required": true,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": false,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true
+    }
+  }
+}
+```

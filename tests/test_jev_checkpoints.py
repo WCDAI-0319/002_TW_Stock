@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from tools.job_authority import load_effective_authority, preserved_terminal_contract
 
 from tools.jev_checkpoints import (
     CHECKPOINTS,
@@ -11,6 +12,7 @@ from tools.jev_checkpoints import (
     evaluate_checkpoint,
     fingerprint_input,
     load_jev_policy,
+    review_next_actions,
 )
 
 
@@ -67,6 +69,37 @@ def complete_manifest():
 
 
 class JevCheckpointTests(unittest.TestCase):
+    def test_single_lawful_next_action_still_invokes_jev(self):
+        calls=[]
+        def adviser(payload):
+            calls.append(payload)
+            return {'result':{'choice':'A0_DO_NOW'},'confidence':.4}
+        record=review_next_actions(actions=[{'task_id':'NEXT','goal':'Check accounting','fingerprint':'f'}],
+                                   evidence_hashes={'report':'1'*64},adviser=adviser)
+        self.assertEqual(1,len(calls))
+        self.assertEqual({'NEXT':'DO_NOW'},record['dispositions'])
+
+    def test_jev_cannot_close_a_path_without_prior_closure_proof(self):
+        record=review_next_actions(actions=[{'task_id':'NEXT','goal':'Check accounting','fingerprint':'f'}],
+                                   evidence_hashes={},adviser=lambda _: {'result':{'choice':'A0_CLOSED_BY_EVIDENCE'}})
+        self.assertEqual('SKIPPED',record['state'])
+        self.assertEqual('malformed_output',record['skip_reason'])
+
+    def test_new_manifest_requires_next_review_even_for_unique_path(self):
+        manifest=complete_manifest(); manifest['schema_version']=2
+        review=next(r for r in manifest['checkpoints'] if r['checkpoint']=='NEXT_TASK_REVIEW')
+        review['skip_reason']='deterministic_unique_answer'
+        with self.assertRaisesRegex(CheckpointError,'mandatory next-task review'):
+            audit_manifest(manifest)
+
+    def test_preserved_legacy_manifest_still_validates_without_new_checkpoint(self):
+        manifest=complete_manifest()
+        manifest['checkpoints']=[r for r in manifest['checkpoints'] if r['checkpoint']!='NEXT_TASK_REVIEW']
+        audit_manifest(manifest)
+        manifest['schema_version']=2
+        with self.assertRaisesRegex(CheckpointError,'checkpoint coverage'):
+            audit_manifest(manifest)
+
     def test_low_confidence_low_risk_advice_is_retained_with_uncertainty(self):
         record = evaluate_checkpoint(
             checkpoint="TASK_START_CONTEXT",
@@ -208,7 +241,13 @@ class JevCheckpointTests(unittest.TestCase):
     def test_job4_or_job45_preserves_completed_job3_incumbent(self):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
-
+        if contract.get('schema_version') == 3:
+            authority = load_effective_authority(ROOT)
+            self.assertEqual(contract['task_id'], authorization['active_task_id'])
+            self.assertEqual(contract['task_id'], contract['current_task']['task_id'])
+            self.assertEqual(contract['mainline_job'], authority['job'])
+            contract = preserved_terminal_contract(ROOT, contract)
+            authorization = json.loads((ROOT / 'HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/MAINLINE_AUTHORIZATION.json').read_text(encoding='utf-8'))
         self.assertIn(contract["status"], {"ACTIVE", "COMPLETE", "BLOCKED", "FAILED"})
         self.assertEqual(contract["task_id"], contract["contract_id"])
         self.assertIn(contract["mainline_job"], {"JOB4", "JOB4_5"})
@@ -247,6 +286,14 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
+        if contract.get('schema_version') == 3:
+            self.assertEqual('ACTIVE', contract['status'])
+            self.assertEqual(contract['task_id'], authorization['active_task_id'])
+            self.assertIn(contract['task_id'], current)
+            self.assertIn('GOVAUTO2', current.split('## Next Gate', 1)[1])
+            historical = preserved_terminal_contract(ROOT, contract)
+            self.assertFalse(historical['uses_2026_outcomes'])
+            return
         reopen = contract.get("governance_reopen", {})
         terminal_scope = reopen if reopen.get("status") == "COMPLETE" else contract
         expected_token = terminal_scope["terminal_status_sync_token"]

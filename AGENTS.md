@@ -29,4 +29,6 @@ Preflight is the absolute first execution gate: before it returns `EXECUTE`, mai
 
 While a RUNNING task is `ACTIVE`, the executor continues in its current control flow and must not intentionally return a user-facing progress update. `PENDING` is only for a needed user decision/input; `INTERRUPTED` is only for an unavailable external result/dependency, unavoidable session ending, or recoverable blocker. Detailed interruption semantics are owned by `CENTRAL/WORKSPACE_POLICY.md`. `Continue` returns either genuine activity state to ACTIVE on the same lock, without preflight. Hard termination cannot always persist a transition; it is not a permitted reason to leave an intentional yield marked ACTIVE.
 
+The effective Job envelope composes SPEC + ROADMAP(active Job) + MAINLINE_AUTHORIZATION + thin ACTIVE_JOB_CONTRACT + task delta; a runtime pointer never owns KPI or Job rules. Task COMPLETE is not Job COMPLETE.
+
 For an applicable repository skill, follow the Skill-First Dispatch Contract in `CENTRAL/WORKSPACE_POLICY.md`; dispatch defines the task and the skill defines the procedure.

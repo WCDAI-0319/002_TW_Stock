@@ -29,5 +29,23 @@
   "last_architecture_review_task_id": "GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927",
   "last_reviewed_roadmap_phase": "JOB3",
   "qualifying_dispatch_count_since_review": 18,
-  "schema_version": 2
+  "schema_version": 2,
+  "pending_branch_review": {
+    "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+    "reviewed_at": "2026-09-30T18:37:48.391577+00:00",
+    "branch": "task/govauto2-20261001",
+    "baseline_main_sha": "c5ff3aed2138df194506a8946adcc24493f3528a",
+    "status": "REVIEWED_AWAITING_MAIN_BINDING",
+    "evidence": "RESULTS/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md",
+    "covered_due_reasons": [
+      "roadmap_phase"
+    ],
+    "findings": [
+      "SPEC owns project objectives/limits, ROADMAP owns Job rules; thin pointer runtime only.",
+      "Supervisor is pure permission resolver; all hosts share canonical input, lock and guards.",
+      "No new scheduler, background service, AI routing policy, Model/DATA owner or Jev authority.",
+      "Historical terminal pointer hash verified; model representation and research conclusions preserved."
+    ],
+    "reset_policy": "Existing due flag and main review baseline remain until authorized main finalization binds evidence."
+  }
 }

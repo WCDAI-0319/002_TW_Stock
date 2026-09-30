@@ -10,10 +10,23 @@ REQUIRED = {"scenario", "classification", "actor", "permitted_scope", "guards", 
 CLASSES = {"PREAUTHORIZED", "PREAUTHORIZED_WITH_GUARDS", "RESERVED_USER_DECISION"}
 CORE_RESERVED = {"freeze_or_production", "job_transition", "2026_outcomes", "hard_guard_relaxation",
                  "new_paid_access_or_credential", "unique_evidence_deletion", "irreversible_action",
-                 "unresolved_material_strategy_choice", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"}
+                  "unresolved_material_strategy_choice", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"}
+CORE_RESERVED |= {'primary_kpi_change','g_material_defense_tradeoff','job_floor_after_exhaustion',
+                  'annual_deficit_after_exhaustion','jackpot_material_tradeoff'}
 
 
-def audit(contract: dict) -> None:
+def audit(contract: dict, root: Path | None = None) -> None:
+    if contract.get('schema_version') == 3:
+        if root is None:
+            raise ValueError('thin contract requires composed canonical authority')
+        try:
+            from tools.job_authority import load_effective_authority
+        except ModuleNotFoundError:
+            from job_authority import load_effective_authority
+        authority=load_effective_authority(root)
+        if authority['pointer'] != contract:
+            raise ValueError('supplied thin pointer differs from canonical authority')
+        return
     envelope = contract if contract.get("status") == "ACTIVE" else contract.get("governance_reopen", {})
     if envelope.get("status") != "ACTIVE":
         return
@@ -48,7 +61,7 @@ if __name__ == "__main__":
             routing = json.loads(routing_path.read_text(encoding="utf-8"))
             if set(routing.get("reserved_gates", [])) != CORE_RESERVED:
                 raise ValueError("reserved-gate checker and workflow projection drift")
-        audit(json.loads(args.contract.read_text(encoding="utf-8")))
+        audit(json.loads(args.contract.read_text(encoding="utf-8")),args.contract.parent.parent)
         print('{"status":"PASS"}')
     except (OSError, ValueError) as exc:
         print(json.dumps({"status": "FAIL", "reason": str(exc)}))

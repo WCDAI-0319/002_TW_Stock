@@ -226,6 +226,11 @@
         "decision_class": "runtime_model_recommendation",
         "risk_level": "LOW",
         "trigger": "Every terminal task with a plausible next task/decision."
+      },
+      "NEXT_TASK_REVIEW": {
+        "decision_class": "lawful_next_action_ranking",
+        "risk_level": "LOW",
+        "trigger": "Every material task terminal with an active Job and plausible lawful next action; invoke even for one lawful action, or explicitly record unavailable/malformed fallback."
       }
     },
     "skip_reasons": [
@@ -244,7 +249,8 @@
       "large_feature",
       "research_data",
       "documentation",
-      "architecture_review"
+      "architecture_review",
+      "governance_repair"
     ],
     "checkpoint_evidence": {
       "owner": "tools/jev_checkpoints.py",
@@ -345,7 +351,7 @@
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "d749c8887fd0d0bb3d4e615b70ea404a9f70ed927162a9bf80e5571532118a0c",
+    "sha256": "ba562418df78b994923c3574f37859b5610529083f8c4ef4804be374edfbdef1",
     "contract": {
       "automatic_profiles": [
         "LUNA_LOW",
@@ -403,8 +409,39 @@
         "unresolved_material_strategy_choice",
         "ASTRA_XHIGH",
         "ASTRA_MAX",
-        "PRO"
-      ]
+        "PRO",
+        "primary_kpi_change",
+        "g_material_defense_tradeoff",
+        "job_floor_after_exhaustion",
+        "annual_deficit_after_exhaustion",
+        "jackpot_material_tradeoff"
+      ],
+      "continuation": {
+        "authority": "COMPOSED_CANONICAL",
+        "task_complete_is_job_complete": false,
+        "next_task_jev_checkpoint": "NEXT_TASK_REVIEW",
+        "next_task_jev_required": true,
+        "jev_dispositions": [
+          "DO_NOW",
+          "DEFER",
+          "NO_ACTIONABLE_VALUE",
+          "CLOSED_BY_EVIDENCE"
+        ],
+        "supervisor_actions": [
+          "START_READY",
+          "MONITOR_RUNNING",
+          "RESUME_INTERRUPTED",
+          "WAIT_EXTERNAL_OR_CI",
+          "PUBLISH_NEXT_SAME_JOB_READY",
+          "USER_GATE",
+          "JOB_COMPLETE",
+          "BLOCKED_EXHAUSTED",
+          "REJECT_CONFLICT"
+        ],
+        "superseded_task_ids": [
+          "GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930"
+        ]
+      }
     }
   },
   "governance_skill_bundles": {
@@ -446,6 +483,37 @@
     "unresolved_material_strategy_choice",
     "ASTRA_XHIGH",
     "ASTRA_MAX",
-    "PRO"
-  ]
+    "PRO",
+    "primary_kpi_change",
+    "g_material_defense_tradeoff",
+    "job_floor_after_exhaustion",
+    "annual_deficit_after_exhaustion",
+    "jackpot_material_tradeoff"
+  ],
+  "continuation": {
+    "authority": "COMPOSED_CANONICAL",
+    "task_complete_is_job_complete": false,
+    "next_task_jev_checkpoint": "NEXT_TASK_REVIEW",
+    "next_task_jev_required": true,
+    "jev_dispositions": [
+      "DO_NOW",
+      "DEFER",
+      "NO_ACTIONABLE_VALUE",
+      "CLOSED_BY_EVIDENCE"
+    ],
+    "supervisor_actions": [
+      "START_READY",
+      "MONITOR_RUNNING",
+      "RESUME_INTERRUPTED",
+      "WAIT_EXTERNAL_OR_CI",
+      "PUBLISH_NEXT_SAME_JOB_READY",
+      "USER_GATE",
+      "JOB_COMPLETE",
+      "BLOCKED_EXHAUSTED",
+      "REJECT_CONFLICT"
+    ],
+    "superseded_task_ids": [
+      "GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930"
+    ]
+  }
 }

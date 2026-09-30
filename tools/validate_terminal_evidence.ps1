@@ -51,7 +51,15 @@ if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -Liter
                 if (Test-Path -LiteralPath $bundled -PathType Leaf) { $python = $bundled }
             }
             if (-not $python) { throw 'NOT_TERMINAL:jev_checkpoint_python_unavailable' }
-            $auditOutput = & $python (Join-Path $RepoPath 'tools/jev_checkpoints.py') --validate-policy $routingPolicyPath --audit-manifest $resolvedManifest 2>&1 | Out-String
+            $schemaArguments = @()
+            $activePointerPath = Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+            if (Test-Path -LiteralPath $activePointerPath -PathType Leaf) {
+                $activePointer = Get-Content -LiteralPath $activePointerPath -Raw | ConvertFrom-Json
+                if ($activePointer.schema_version -eq 3 -and $activePointer.task_id -eq $TaskId) {
+                    $schemaArguments = @('--require-current-schema')
+                }
+            }
+            $auditOutput = & $python (Join-Path $RepoPath 'tools/jev_checkpoints.py') --validate-policy $routingPolicyPath --audit-manifest $resolvedManifest @schemaArguments 2>&1 | Out-String
             if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:jev_checkpoint_audit_failed:$($auditOutput.Trim())" }
         }
     }

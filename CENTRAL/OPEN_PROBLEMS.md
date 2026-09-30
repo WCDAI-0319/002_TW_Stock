@@ -6,4 +6,4 @@ This file owns non-mainline backlog. Mainline tasks do not read or execute these
 
 ## Backlog
 
-No non-mainline backlog is recorded. Current Job 1 source and PIT materialization blockers are mainline gates owned by `CENTRAL/CURRENT_STATUS.md`; they are not backlog items.
+No non-mainline backlog is recorded. Active mainline gates are owned by `CENTRAL/CURRENT_STATUS.md`. Historical source and PIT blockers are retained evidence, not a current Job selection or an automatically executable backlog.

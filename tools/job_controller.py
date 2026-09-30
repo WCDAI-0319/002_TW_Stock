@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Mapping, Sequence
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +37,8 @@ BLOCKER_EVIDENCE_HEADINGS = (
 def controller_metadata() -> dict[str, Any]:
     """Describe the controller's deliberately narrow operating boundary."""
     return {
-        "decision_envelope": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "decision_envelope": ['CENTRAL/SPEC.md','CENTRAL/ROADMAP.md','CENTRAL/MAINLINE_AUTHORIZATION.json',
+                              'CENTRAL/ACTIVE_JOB_CONTRACT.json','TASK_DELTA'],
         "background_service": False,
         "coordinator_planning": False,
     }
@@ -130,6 +132,148 @@ def main() -> int:
         print(json.dumps({"status": "PASS" if passed else "FAIL", "evidence": str(args.evidence)}))
         return 0 if passed else 2
     return 2
+
+
+def lawful_next_actions(state: Mapping[str, Any], authority: Mapping[str, Any],
+                       actions: list[dict[str, Any]], seen_fingerprints=()) -> list[dict[str, Any]]:
+    """Filter proposed deltas with the same deterministic guards as a READY task."""
+    lawful = []
+    seen = set(seen_fingerprints)
+    for action in actions:
+        if not isinstance(action, Mapping):
+            continue
+        if (action.get('job') != authority['job'] or action.get('prerequisites_met') is not True
+            or action.get('task_id') in {None, state.get('task_id')}
+            or not action.get('fingerprint') or action['fingerprint'] in seen
+            or not action.get('goal') or not action.get('acceptance')
+            or action.get('reserved_gate') or action.get('hard_constraint_violation')
+            or action.get('closed_by_evidence')):
+            continue
+        guard_evidence = action.get('action_evidence', {})
+        if not isinstance(guard_evidence, Mapping):
+            continue
+        decision = resolve_supervisor_action({**state, 'status':'READY'}, authority, guard_evidence)
+        if decision['action'] == 'START_READY':
+            lawful.append(action)
+    return lawful
+
+
+def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, Any],
+                              evidence: Mapping[str, Any]) -> dict[str, Any]:
+    """Pure supervisor permission: same canonical input gives the same action for every host."""
+    job=authority['job']
+    candidate_only=bool(evidence.get('annual_deficits') or evidence.get('jackpot_dependence'))
+    def result(action,reason,**extra):
+        return {'action':action,'reason':reason,'notify_user':action=='USER_GATE',
+                'writer_start_allowed':action=='START_READY','task_id':state.get('task_id'),
+                'mainline_job':job,'evidence_pointers':evidence.get('evidence_pointers',[]),
+                'fingerprint':evidence.get('fingerprint'),**extra}
+    def disposition(action,reason,**extra):
+        return result(action,reason,candidate_disposition='CANDIDATE_ONLY' if candidate_only else 'RESEARCH_ONLY',**extra)
+    if state.get('mainline_job')!=job:
+        return result('REJECT_CONFLICT','JOB_IDENTITY_MISMATCH')
+    for name in ('base_commit','input_hash'):
+        if not state.get(name) or state[name]!=state.get('expected_'+name):
+            return result('REJECT_CONFLICT','STALE_'+name.upper())
+    if state.get('task_id')=='GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930':
+        return result('REJECT_CONFLICT','SUPERSEDED_GOVAUTO1')
+    if evidence.get('backward_refit'):
+        return result('REJECT_CONFLICT','BACKWARD_REFIT_PROHIBITED')
+    for gate in ('primary_kpi_change','freeze_or_production','new_paid_source_or_credential',
+                 'unique_evidence_deletion','irreversible_action','hard_guard_relaxation',
+                 'nonautomatic_runtime'):
+        if evidence.get(gate):return result('USER_GATE',gate.upper())
+    if evidence.get('requested_job',job)!=job:
+        return result('USER_GATE','CROSS_JOB_TRANSITION')
+    if evidence.get('request_2026_outcomes') and not (
+        job=='JOB6' and authority['authorization'].get('job6_authorized') is True
+        and authority['authorization'].get('job6_open_user_authorized') is True):
+        return result('USER_GATE','SEALED_2026_OR_OPENING_AUTHORITY_REQUIRED')
+    holdings=evidence.get('active_holdings')
+    if holdings is not None and job in {'JOB4','JOB4_5','JOB5','JOB6'}:
+        if isinstance(holdings,bool) or not isinstance(holdings,int) or holdings<0:
+            return result('REJECT_CONFLICT','INVALID_ACTIVE_HOLDINGS')
+        if holdings>authority['spec']['maximum_active_holdings']:
+            return result('REJECT_CONFLICT','HOLDINGS_HARD_CEILING')
+    g=evidence.get('g_change_disposition')
+    if g:
+        if g=='G_DEFENSE_INFERIOR_REJECT':return result('REJECT_CONFLICT',g)
+        if g=='G_DEFENSE_TRADEOFF_REQUIRES_USER':return result('USER_GATE',g)
+        if g!='G_DEFENSE_EQUIVALENT_OR_BETTER' or evidence.get('g_validation_verified') is not True or (
+            evidence.get('g_validation_years')!=authority['spec']['evaluation_years'] or
+            not set(authority['spec']['g_validation_dimensions']).issubset(evidence.get('g_validation_dimensions',[]))):
+            return result('REJECT_CONFLICT','G_MATCHED_DEFENSE_EVIDENCE_MISSING')
+    if evidence.get('research_baseline_adoption') and evidence.get('evidence_dominant') is not True:
+        return result('USER_GATE','UNRESOLVED_MATERIAL_RESEARCH_CHOICE')
+    if (authority['job_rules'].get('material_return_degradation_requires_user') is True
+        and evidence.get('material_return_degradation')):
+        return result('USER_GATE','MATERIAL_RETURN_SACRIFICE')
+    if not authority.get('job_active'):
+        return result('JOB_COMPLETE','JOB_NOT_ACTIVE')
+    exhausted=evidence.get('serious_paths_exhausted') is True
+    if exhausted or evidence.get('job_objective_satisfied'):
+        review=evidence.get('jev_completion_review',{})
+        if (evidence.get('exhaustion_evidence_verified') is not True or
+            review.get('verified') is not True or review.get('no_material_path') is not True):
+            return result('REJECT_CONFLICT','EXHAUSTION_OR_COMPLETION_UNPROVEN')
+        if lawful_next_actions(state, authority, evidence.get('next_actions', []), evidence.get('seen_fingerprints', [])):
+            return result('REJECT_CONFLICT','MATERIAL_LAWFUL_PATH_REMAINS')
+        floor=authority['job_rules'].get('completion_cagr_floor')
+        if floor is not None:
+            cagr=evidence.get('same_chain_cagr')
+            if isinstance(cagr,bool) or not isinstance(cagr,(int,float)) or not math.isfinite(cagr):
+                return result('REJECT_CONFLICT','MATCHED_SAME_CHAIN_CAGR_MISSING')
+            if cagr<floor:return result('USER_GATE','JOB_COMPLETION_CAGR_FLOOR_UNMET')
+        if evidence.get('job_objective_satisfied'):
+            if evidence.get('full_period_evaluation_verified') is not True:
+                return result('REJECT_CONFLICT','COMPLETION_EVALUATION_NOT_VERIFIED')
+            if job in {'JOB4','JOB4_5','JOB5'}:
+                wealth=evidence.get('same_chain_terminal_wealth')
+                if isinstance(wealth,bool) or not isinstance(wealth,(int,float)) or not math.isfinite(wealth) or wealth<=0:
+                    return result('REJECT_CONFLICT','MATCHED_SAME_CHAIN_TERMINAL_WEALTH_MISSING')
+            if job=='JOB5' and evidence.get('aggregate_beats_benchmark') is not True:
+                return result('USER_GATE','FINAL_AGGREGATE_BENCHMARK_FLOOR_UNMET')
+            if candidate_only and job!='JOB4':return disposition('USER_GATE','FINALIZATION_DEFICIT_AFTER_EXHAUSTION')
+            return disposition('JOB_COMPLETE','JOB_OBJECTIVE_SATISFIED')
+        if candidate_only:return disposition('USER_GATE','UNRESOLVED_ANNUAL_OR_JACKPOT_TRADEOFF_AFTER_EXHAUSTION')
+        return result('BLOCKED_EXHAUSTED','SERIOUS_LAWFUL_PATHS_EXHAUSTED')
+    if evidence.get('external_pending') or evidence.get('ci_pending'):
+        return result('WAIT_EXTERNAL_OR_CI','RECOVERABLE_EXTERNAL_WAIT')
+    if state.get('status')=='RUNNING':
+        if evidence.get('request_new_writer'):
+            return result('REJECT_CONFLICT','OCCUPIED_RUNNING_LOCK')
+        activity=state.get('executor_status','ACTIVE')
+        if activity=='PENDING':
+            return result('USER_GATE','RECORDED_RESERVED_USER_DECISION')
+        if activity=='INTERRUPTED':
+            if evidence.get('recovery_verified') is not True:
+                return result('WAIT_EXTERNAL_OR_CI','RECOVERY_NOT_VERIFIED')
+            return result('RESUME_INTERRUPTED','SAME_TASK_RECOVERY')
+        if activity!='ACTIVE':
+            return result('REJECT_CONFLICT','UNKNOWN_EXECUTOR_ACTIVITY')
+        return disposition('MONITOR_RUNNING','EXISTING_EXECUTOR_CONTINUES',executor_permission='CONTINUE_LAWFUL_WORK')
+    if state.get('status')=='READY':
+        return disposition('START_READY','VALID_SAME_JOB_READY')
+    if state.get('status') not in {'COMPLETE','BLOCKED','FAILED'}:
+        return result('REJECT_CONFLICT','UNKNOWN_TASK_STATE')
+    lawful=lawful_next_actions(state,authority,evidence.get('next_actions',[]),evidence.get('seen_fingerprints',[]))
+    if not lawful:
+        return result('REJECT_CONFLICT','NO_VERIFIED_LAWFUL_NEXT_ACTION')
+    review=evidence.get('jev_review',{})
+    if review.get('state') not in {'INVOKED','REUSED'} and not (
+        review.get('state')=='SKIPPED' and review.get('skip_reason') in {'jev_unavailable','malformed_output'}):
+        return result('REJECT_CONFLICT','MANDATORY_NEXT_TASK_JEV_REVIEW_MISSING')
+    dispositions=review.get('dispositions',{})
+    for action in lawful:
+        typed=dispositions.get(action['task_id'])
+        if typed=='CLOSED_BY_EVIDENCE' and action.get('closure_evidence_verified') is not True:
+            return result('REJECT_CONFLICT','JEV_CLOSURE_NEEDS_DETERMINISTIC_CORROBORATION')
+        if typed is not None and typed not in {'DO_NOW','DEFER','NO_ACTIONABLE_VALUE','CLOSED_BY_EVIDENCE'}:
+            return result('REJECT_CONFLICT','INVALID_JEV_NEXT_TASK_DISPOSITION')
+    selected=[a for a in lawful if dispositions.get(a['task_id']) in {None,'DO_NOW'}]
+    if not selected:return result('REJECT_CONFLICT','NEXT_ACTION_ADVISORY_DEFERRED_NOT_EXHAUSTION')
+    selected.sort(key=lambda a:(a.get('priority',0),a['fingerprint'],a['task_id']))
+    return disposition('PUBLISH_NEXT_SAME_JOB_READY','LAWFUL_BOUNDED_CONTINUATION',next_action=selected[0])
 
 
 if __name__ == "__main__":

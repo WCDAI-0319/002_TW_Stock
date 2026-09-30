@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+  "status": "IMPLEMENTED_AWAITING_MAIN_FINALIZATION",
+  "recorded_at": "2026-09-30T18:37:48.391577+00:00",
+  "branch": "task/govauto2-20261001",
+  "base_main_sha": "c5ff3aed2138df194506a8946adcc24493f3528a",
+  "dispatch_input_blob": "71e14adc409a8d78171eff31002694d79c04f568",
+  "authorization_scope": "User-approved isolated canonical governance migration; no main writes/merge, research replay, routing change or promotion.",
+  "owners": {
+    "project": "CENTRAL/SPEC.md",
+    "job": "CENTRAL/ROADMAP.md",
+    "authorization": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "runtime": "CENTRAL/ACTIVE_JOB_CONTRACT.json"
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/governance.yml",
+      "before_git_blob_sha256": "b14cf2f6a25b7e88ab256c8107b5f76d02ddee7989d3a3797539baaa7d34e6ee",
+      "after_worktree_sha256": "b3c5b0b735ffe02f9352e43047234d7515a72456a1a856c41effb20e9c5d5034",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "AGENTS.md",
+      "before_git_blob_sha256": "261065d8bb9c5114f6bf244a5abc6a8e73dbfd657c0de93506912549dbc38753",
+      "after_worktree_sha256": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "before_git_blob_sha256": "88b7592f82c7f7f3abc564a71272f932e362f74bbd817b7058139bb75a640dcc",
+      "after_worktree_sha256": "7bf583a586ad462f82a208881f7048f472d56f084211d48dfe7e06f64c971d14",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "before_git_blob_sha256": "a5c2ba0443593aee2b7bbd2ddb2cf702cf82ce9fac41c0e40498aa71c3244d53",
+      "after_worktree_sha256": "e8590bb98bccf171289d750224698c00699af78bad61e174f29672e9c08785ea",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/CURRENT_STATUS.md",
+      "before_git_blob_sha256": "6dd604267c0b116842aa86c539bb907e1745a91c00211123211394164b768faf",
+      "after_worktree_sha256": "e167135d56e8e06e8da54923f18d5203c2c9bbd81838b6582c8541b51be0ccaa",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/KNOWN_BLOCKERS.json",
+      "before_git_blob_sha256": "737cc72b75318ecb81aa7305e399247bb07e0e49797a27721109fa4bb44f75c8",
+      "after_worktree_sha256": "927955e0f7e9724fd559c2cb50a412f4661f1dc4588f973d4ff8d5e783567fc8",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "before_git_blob_sha256": "871d0db6161231ddc4a79865cec71a15fc4140c2b930a1f0912cde84d53da25b",
+      "after_worktree_sha256": "9b7e47678aad3acc42f53ed28365264b9a3cfaa788650123e2a74ab3d8404a3a",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/OPEN_PROBLEMS.md",
+      "before_git_blob_sha256": "0f72c4e9921dc6c473c32e0f3474bc247b9070f88504e81f1c2364d206611b1f",
+      "after_worktree_sha256": "795e01702c8cb372f11e6cd76b13679faad4f7956607d287b1695773af5f49f6",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/ROADMAP.md",
+      "before_git_blob_sha256": "91b932ed38bb7fd599bf4b9df6b62eb29aea4e9e5d5fa63e36a9dce73e1f491d",
+      "after_worktree_sha256": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "before_git_blob_sha256": "0b920ea009d53d93e3a638ad070962ae896c9c9fc4cdcb00a39f6105506ceafd",
+      "after_worktree_sha256": "fd3325935c84a4cad7314252dd2437abdaaa65b8ef73bb4baeafc338e00208d4",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/SPEC.md",
+      "before_git_blob_sha256": "49f8412c97cd2d9d67883f399b8cab3d473be995784f587ee148ad4e68810014",
+      "after_worktree_sha256": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "CENTRAL/WORKSPACE_POLICY.md",
+      "before_git_blob_sha256": "6980728c94bdae108fc7c04995c388d6044b062f35ef72c3d94e70e7b5d37419",
+      "after_worktree_sha256": "5a12cbe2547d44c31732215c080298d5cb7d57ad8b7b881c45c048640d845d23",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/.gitattributes",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "48747480eddba024928d03be9bf83dc579e5515768647507a767e8187a85c9ab",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/.github/workflows/governance.yml",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "d7dc9d56170b3cf9b78d8d6fbc18b5bae6a8bc6a13d008bd0f5d15ec64e7f1c9",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/AGENTS.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "b709bd580d5ccde59a85baa03321c8a1de529885d3c7f9c6ffd3aa4877ad8b61",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "7179616e1d4d42fc8fc1f8df555ff476987b9033d4d59f89fcd6b753b07bda2e",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/CURRENT_STATUS.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "4d42914c76703dc5abf9084155f4bc58f04b139bdd567c3173b75ef4913f8220",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/KNOWN_BLOCKERS.json",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "00a694f1e7fd3c5533d81b698ce78088f6b988b6ad7acba74b6914c93eb26233",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "7df2bd01c0da9342ce9dd6f1b53650a074235b5e7bd1866f29ab685f23d54db8",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/OPEN_PROBLEMS.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "699fb612bbbff79f78a1467eb7f84bf35e6fc8c07f84922315c7197c1ddb8d8e",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ROADMAP.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "d87b46a3af902d40c0c66a0aafea01dcb42fdcd7555e63bc54015e91752ebd8a",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/SKILL_ROUTING_POLICY.json",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "07c59934db4c52966b1c6b391dada8a282a40e02659d011d73e8291e11c73c36",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/SPEC.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "0c1213620c633894854659e5066c4d99ad9ec5c2cb6ef7f7baec4e8480d5545f",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/WORKSPACE_POLICY.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "13925e2492bceca3fae0af7558da1aa8213cebdcc44aa380bc84fb29baec852c",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/HISTORY/backup/BACKUP_HISTORY.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "7c79bba67d68e6c5591774f74ad7811bf09b35706e4cde0d2f3a9d8d7404ae16",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/README.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "5c20c1449479ecc5b0def7db5f3614e2dae64e9eb469785113a4b4942f1c77e7",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/manifest.json",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "47cee051cceaba793a8af827bd4c35aabf0f13bba80dab0edf4f160ef1b5dbc6",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tests/test_governance_contract_audit.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "3a58ebba97fabdad29f873c940276e0bd205748eb519238fd89ee4fee8e87794",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tests/test_jev_checkpoints.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "f6f8d4ba92aeb85d40fb55138d0f4675741e458781fe882f68e79c12edc6ce97",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tests/test_job2_autonomy_contract.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "3a7e544630d4340bfaccaf04d482f9ced9bba40a416a8e730fd6d16e97b40f00",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tests/test_job_scoped_controller.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "1683d1a239a628c53b183d08c3ebea497981ac897222ebb0d4683906c96d18bc",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/do_job_preflight.ps1",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "cbfa6df0db8842959ce76953c68fea89e4e84f807f238d5ac21abf5ea3144c4c",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/governance_contract_audit.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "b23a1cb2498a2fb33682dc330ee06d961c9e604b5d183b66790d8f007f4a788f",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/jev_checkpoints.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "3038cbb8242d8b36bd9697ca50e79d2f88f2e82b224751d57f2a527651f5eb01",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/job_controller.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "369652833686def58240ac75877b7fad4459ac43f7f9eb2fbd9a2e2da9a5d21a",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/model_lifecycle_audit.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "195ba47cdffb54491c6d9fef4e72e065d90f27a9ab96ddf42bea7ee02702140e",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/research_conclusion_regression_audit.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "d95710c860ac2ecd193bfdb41efeed56b525afe42dd0fe782c1750e9fd38b99a",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/validate_terminal_evidence.ps1",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "6b03044a8774cf96bbb12b34c1fd7c1e56fe46c749726a0d164c8a7a4f9f7256",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/tools/workflow_policy_projection.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "521e968f2365d41273c27ac36cec3c0d4984c8baf8c1add7551c0f393eef9e76",
+      "role": "PRESERVED_BACKUP"
+    },
+    {
+      "path": "HISTORY/backup/BACKUP_HISTORY.md",
+      "before_git_blob_sha256": "0570f680bfdb2d0834f24b3a14a980eca856167c9b667f7adab64ccabef18594",
+      "after_worktree_sha256": "63ef928ce0df6c42e4d2ffc091a8292b3d0b923ee54394e36e8b889ef11129cc",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "README.md",
+      "before_git_blob_sha256": "85d84dc2ee27da4ad0e8d0a58c2bff81d4be161a67418090159669b5abebd398",
+      "after_worktree_sha256": "35500da54d70c69e02f0e43e6fd93c70d95a8f19407a5f95b2d224b95cc656c4",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "RESULTS/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "6e747b5e3e887c64ad9f1d707a39b549775fd0a43dcc80cf28cd283abb0a92d0",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tests/test_govauto2_continuation.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "f79f1f3bdbeaf33f321e209e3e232d9baaa9ea0e86a1607bac698cb5f4ab24ef",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tests/test_jev_checkpoints.py",
+      "before_git_blob_sha256": "9eb83b603cdde5b3fb3f6640d9c342c9c43008ece9591fb6ab218fc237d73383",
+      "after_worktree_sha256": "1f76e2f754a13e733b334d4333c43ec4cadcf2807916172c2003c3822591e684",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tests/test_job2_autonomy_contract.py",
+      "before_git_blob_sha256": "c3f8d229c6a4e7671d5bdee33d322b2752464bffcae4f830e70c9e1c4511d126",
+      "after_worktree_sha256": "e860e282c8864d2734e2a8e3ba4e537cd834d3be78841a5edf218931d960b2f7",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tests/test_job_scoped_controller.py",
+      "before_git_blob_sha256": "443eefda23b20dbe99b0b4e127f23b5a41fc97a985805047c41567ca620cd0d7",
+      "after_worktree_sha256": "91090f3a41cd33d2b402c1410aa505dfc90954ab2818cf33ba6c71089206332b",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tools/governance_contract_audit.py",
+      "before_git_blob_sha256": "61ed8a64472e9a3e811322676fb8a279401da7b39aa5ee8c08886da9a0dfe0da",
+      "after_worktree_sha256": "110144dc80f6b414b71ebc922f5580dad73d3473ca8ec60cc899298cbbd88c00",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tools/jev_checkpoints.py",
+      "before_git_blob_sha256": "6b4a6fd1380845a4cd9915ac9edf942f7971051bcabc35e6187c18ca718279a4",
+      "after_worktree_sha256": "a3d2bbe7e77c34ecadae4ed83dbf46425f2678fd8e29041fec4ccac08abb10fe",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tools/job_authority.py",
+      "before_git_blob_sha256": null,
+      "after_worktree_sha256": "a86effc58d554b4c02d1526a96a9876967e804a9215d509265c3799ddcbbcecd",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tools/job_controller.py",
+      "before_git_blob_sha256": "f9292b50161aad4b4dbf5462ee995703f94d58eaed99d9b8e7f4a154f4a3bb17",
+      "after_worktree_sha256": "e777697f8053906a3e9587d6a34f6432620c8599f7813f7fa04c81bbffa70ac4",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tools/validate_terminal_evidence.ps1",
+      "before_git_blob_sha256": "9bbd7377421ecd10ba1e166764adc71398fc2689ae94c3dc5169a1c50eb291b5",
+      "after_worktree_sha256": "70825003354c975f84f1a90f883f885c0ecc31fe3f5b4d2796594937f0e8a4c2",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    },
+    {
+      "path": "tools/workflow_policy_projection.py",
+      "before_git_blob_sha256": "89dba55ff90bd0165330d3b029a8b1150fb2a28c0af46684c2ce4af38d926fb6",
+      "after_worktree_sha256": "96c7808f51036780acb777eb7f05aaf001f4e09889218bad68896281e1c7ea18",
+      "role": "GOVERNANCE_IMPLEMENTATION_OR_EVIDENCE"
+    }
+  ],
+  "backup_integrity": {
+    "status": "PASS",
+    "entries_verified": 26,
+    "manifest": "HISTORY/backup/2026-10-01-govauto2-isolated/manifest.json",
+    "text_conversion": "Scoped backup .gitattributes disables text conversion to preserve exact bytes."
+  },
+  "architecture_review": {
+    "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+    "reviewed_at": "2026-09-30T18:37:48.391577+00:00",
+    "branch": "task/govauto2-20261001",
+    "baseline_main_sha": "c5ff3aed2138df194506a8946adcc24493f3528a",
+    "status": "REVIEWED_AWAITING_MAIN_BINDING",
+    "evidence": "RESULTS/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md",
+    "covered_due_reasons": [
+      "roadmap_phase"
+    ],
+    "findings": [
+      "SPEC owns project objectives/limits, ROADMAP owns Job rules; thin pointer runtime only.",
+      "Supervisor is pure permission resolver; all hosts share canonical input, lock and guards.",
+      "No new scheduler, background service, AI routing policy, Model/DATA owner or Jev authority.",
+      "Historical terminal pointer hash verified; model representation and research conclusions preserved."
+    ],
+    "reset_policy": "Existing due flag and main review baseline remain until authorized main finalization binds evidence."
+  },
+  "rule_audit": {
+    "status": "PASS",
+    "total_unresolved": 0,
+    "integration_decision_required": true
+  },
+  "preserved": {
+    "candidate_count": 333,
+    "baseline": "JOB4_RESEARCH_BASELINE_V4",
+    "job2_freeze": true,
+    "MODEL_changes": [],
+    "strategy_implementation_changes": [],
+    "prior_results_changed": [],
+    "work_unit_router_and_config_changes": [],
+    "no_2026_opening": true,
+    "no_strategy_replay": true,
+    "no_final_or_production_promotion": true
+  },
+  "tests": {
+    "governance_workflow_suite": {
+      "status": "PASS",
+      "tests": 354
+    },
+    "final_focused_suite": {
+      "status": "PASS",
+      "tests": 46
+    },
+    "q_scenario_coverage": [
+      {
+        "id": 1,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_ready_valid_job_starts"
+      },
+      {
+        "id": 2,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_running_never_starts_second_writer"
+      },
+      {
+        "id": 3,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_resume_recoverable_same_task"
+      },
+      {
+        "id": 4,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_pending_external_and_ci_are_waits"
+      },
+      {
+        "id": 5,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_repairable_failure_continues_inside_running_lock"
+      },
+      {
+        "id": 6,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_task_complete_can_publish_same_job_delta"
+      },
+      {
+        "id": 7,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_duplicate_fingerprint_is_not_republished"
+      },
+      {
+        "id": 8,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_exhaustion_requires_independent_evidence_and_review"
+      },
+      {
+        "id": 9,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026"
+      },
+      {
+        "id": 10,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026"
+      },
+      {
+        "id": 11,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026"
+      },
+      {
+        "id": 12,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026"
+      },
+      {
+        "id": 13,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_g_defense_classification_and_matched_evidence"
+      },
+      {
+        "id": 14,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_job4_and_job5_exhaustion_never_lowers_stage_floor"
+      },
+      {
+        "id": 15,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_job4_and_job5_exhaustion_never_lowers_stage_floor"
+      },
+      {
+        "id": 16,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_annual_deficit_candidate_continues_then_exhaustion_is_user_gate"
+      },
+      {
+        "id": 17,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_annual_deficit_candidate_continues_then_exhaustion_is_user_gate"
+      },
+      {
+        "id": 18,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_holdings_ceiling_and_uncapped_daily_actions"
+      },
+      {
+        "id": 19,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_jackpot_dependence_is_candidate_only_with_exhausted_tradeoff_gate"
+      },
+      {
+        "id": 20,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_holdings_ceiling_and_uncapped_daily_actions"
+      },
+      {
+        "id": 21,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_evidence_dominant_same_job_baseline_adoption_is_lawful"
+      },
+      {
+        "id": 22,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_typed_jev_closure_needs_deterministic_corroboration"
+      },
+      {
+        "id": 23,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_exhaustion_requires_independent_evidence_and_review"
+      },
+      {
+        "id": 24,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_terminal_job_never_silently_reactivates"
+      },
+      {
+        "id": 25,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_manual_and_supervisor_permission_equivalence"
+      },
+      {
+        "id": 26,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_stale_hash_and_base_fail_closed"
+      },
+      {
+        "id": 27,
+        "test": "tests.test_govauto2_continuation.ContinuationTests.test_job6_explicit_open_authority_never_allows_backward_refit"
+      }
+    ],
+    "audits": [
+      "job_authority",
+      "workflow_policy_projection",
+      "governance_contract",
+      "research_conclusion_regression",
+      "model_version_governance",
+      "model_version_cutover",
+      "model_reference",
+      "model_reference_ownership",
+      "repository_ownership"
+    ]
+  },
+  "jev_checkpoint_manifest": {
+    "schema_version": 2,
+    "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+    "status": "BRANCH_IMPLEMENTATION_AWAITING_MAIN_FINALIZATION",
+    "recorded_at": "2026-09-30T18:37:48.391577+00:00",
+    "timing_note": "Checkpoint evidence recorded during branch packaging; not a claim of a Jev call at original launch.",
+    "plausible_next_step": true,
+    "checkpoints": [
+      {
+        "checkpoint": "NEXT_TASK_REVIEW",
+        "decision_class": "lawful_next_action_ranking",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Rank a lawful next action; deferral is not exhaustion.",
+          "choices": {
+            "A0_DO_NOW": "DO_NOW: Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+            "A0_DEFER": "DEFER: Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+            "A0_NO_ACTIONABLE_VALUE": "NO_ACTIONABLE_VALUE: Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers."
+          },
+          "actions": [
+            {
+              "task_id": "JOB4_5-MATCHED-SAME-CHAIN-ACCOUNTING-VALIDATION-20261001",
+              "goal": "Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+              "fingerprint": "e87ac480c20e3cbbb3b36f6660e8ff9da26d8fa0c081211453328018a50c5143"
+            }
+          ]
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "cdb4dcace68d2c699577ec434f98e0e0556e34f3546ca8374c52602874c8456c"
+        },
+        "input_fingerprint": "cdb4dcace68d2c699577ec434f98e0e0556e34f3546ca8374c52602874c8456c",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "lawful_actions_prechecked": true,
+          "closure_evidence_verified": false
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE",
+        "dispositions": {}
+      },
+      {
+        "checkpoint": "TASK_START_CONTEXT",
+        "decision_class": "context_relevance",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "ca48d7f4b6ddea24bfe0781580cb3d2265cb0d20c9850059081991bf0156947b"
+        },
+        "input_fingerprint": "ca48d7f4b6ddea24bfe0781580cb3d2265cb0d20c9850059081991bf0156947b",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      {
+        "checkpoint": "MULTI_PATH_NEXT_ACTION",
+        "decision_class": "lawful_next_action_ranking",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "ff0d3c77d5426667f538752e88c8554f780dcd1f7aeea4d6542bd33853126b7d"
+        },
+        "input_fingerprint": "ff0d3c77d5426667f538752e88c8554f780dcd1f7aeea4d6542bd33853126b7d",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "irrelevant_to_task",
+        "state": "SKIPPED"
+      },
+      {
+        "checkpoint": "BLOCKED_PRECHECK",
+        "decision_class": "blocker_root_cause_triage",
+        "risk_level": "MEDIUM",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "244793b5feebe1eabb16f35a6f041b62c769f0128680adf48112810d758a835f"
+        },
+        "input_fingerprint": "244793b5feebe1eabb16f35a6f041b62c769f0128680adf48112810d758a835f",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      {
+        "checkpoint": "CANDIDATE_TRIAGE",
+        "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+        "risk_level": "MEDIUM",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "22d16aba587cb53319ea4353be2cd20f7ceadc22361e766a820f5f184631bba6"
+        },
+        "input_fingerprint": "22d16aba587cb53319ea4353be2cd20f7ceadc22361e766a820f5f184631bba6",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "irrelevant_to_task",
+        "state": "SKIPPED"
+      },
+      {
+        "checkpoint": "MODEL_READINESS",
+        "decision_class": "model_maturity_and_readiness",
+        "risk_level": "MEDIUM",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "178a8185942cca3d815416e2b0b2902187b2bab237d3c2523df5a0f960e91132"
+        },
+        "input_fingerprint": "178a8185942cca3d815416e2b0b2902187b2bab237d3c2523df5a0f960e91132",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      {
+        "checkpoint": "DATA_READINESS",
+        "decision_class": "data_governance_and_completeness_risk",
+        "risk_level": "MEDIUM",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "9320fe197409e821e7216d8975e98995d00bc025d54ce99b58874c1b75a61d5e"
+        },
+        "input_fingerprint": "9320fe197409e821e7216d8975e98995d00bc025d54ce99b58874c1b75a61d5e",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      {
+        "checkpoint": "INTERACTION_REVIEW",
+        "decision_class": "interaction_coverage_review",
+        "risk_level": "MEDIUM",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "bcb9f0ed4bdf8ffc51c247b3458d6d830eca8470eab8f8677055106f62122041"
+        },
+        "input_fingerprint": "bcb9f0ed4bdf8ffc51c247b3458d6d830eca8470eab8f8677055106f62122041",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "irrelevant_to_task",
+        "state": "SKIPPED"
+      },
+      {
+        "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+        "decision_class": "cleanup_disposition",
+        "risk_level": "HIGH",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "d3f8271fc000b77c5f4d7c584040a6c0d0c3fdd5e05930002ce8b41d6f595289"
+        },
+        "input_fingerprint": "d3f8271fc000b77c5f4d7c584040a6c0d0c3fdd5e05930002ce8b41d6f595289",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "irrelevant_to_task",
+        "state": "SKIPPED"
+      },
+      {
+        "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+        "decision_class": "terminal_maturity_and_unresolved_risk",
+        "risk_level": "MEDIUM",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "81b286406184566943782fc4bb580eb66f36bc8ab936c1cd4250750bfac5888b"
+        },
+        "input_fingerprint": "81b286406184566943782fc4bb580eb66f36bc8ab936c1cd4250750bfac5888b",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      },
+      {
+        "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+        "decision_class": "runtime_model_recommendation",
+        "risk_level": "LOW",
+        "jev_invoked": false,
+        "input_scope": {
+          "question": "Choose lawful verification focus within the already approved governance migration.",
+          "choices": {
+            "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+            "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+          }
+        },
+        "input_evidence_hashes_or_compact_fingerprint": {
+          "sha256": "2295e6afff2d1927e8eea569c640c2735c9fd911ac54caf6d9aae467926a3d76"
+        },
+        "input_fingerprint": "2295e6afff2d1927e8eea569c640c2735c9fd911ac54caf6d9aae467926a3d76",
+        "result": null,
+        "confidence_or_uncertainty": null,
+        "deterministic_facts": {
+          "advisory_only": true,
+          "phase": "BRANCH_PACKAGING",
+          "no_main_or_strategy_execution": true
+        },
+        "advisory_effect": "NONE",
+        "override_or_fallback": "DETERMINISTIC_FALLBACK",
+        "material_effect": false,
+        "skip_reason": "jev_unavailable",
+        "state": "SKIPPED",
+        "failure_class": "CREDENTIALS_UNAVAILABLE"
+      }
+    ],
+    "model_readiness": {
+      "maturity": "RESEARCH_CANDIDATE",
+      "alpha_effect_evidence_strength": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "cross_year_regime_robustness": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "strongest_year_dependence": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "interaction_coverage_and_unresolved_interactions": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "parameter_neighborhood_stability": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "concentration_utilization_and_structural_side_effects": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "downside_and_mdd_behavior": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "turnover_cost_and_execution_sensitivity": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "benchmark_dependence": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "hindsight_and_leakage_risk": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "candidate_uniqueness_vs_alternatives": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "reproducibility_and_lineage_state": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+      "unresolved_material_paths": "Preserved inherited research evidence; no new model evaluation in this governance task."
+    },
+    "data_readiness": {
+      "definition_complete": true,
+      "reference_complete": true,
+      "bytes_present": true,
+      "rebuildable": "Current governance reproducible; original strategy/source prerequisites remain qualified.",
+      "replay_verified": false,
+      "pit_certified": false,
+      "restore_tested": false,
+      "source_provenance_integrity": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+      "decision_time_availability": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+      "legacy_engine_or_semantic_incompatibility": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+      "missing_source_bytes_or_coverage": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+      "gap_impact_classification": {
+        "YEARLY_RESET_IS_NOT_CONTINUOUS_CHAIN": "MATERIAL_TO_INTERPRETATION",
+        "SOURCE_PIT_EXECUTABLE_FILL_UNCERTIFIED": "BLOCKING_PROMOTION",
+        "JEV_UNAVAILABLE": "HARMLESS_FOR_CURRENT_RESEARCH"
+      }
+    },
+    "next_runtime_recommendation": {
+      "next_task_type": "same_Job_accounting_validation",
+      "gpt_coordinator_model_class": "Existing canonical policy",
+      "gpt_reasoning_level": "Existing tier preserved",
+      "codex_execution_profile": "Existing deterministic router",
+      "rationale": "Validate economic comparison semantics before material research tradeoffs.",
+      "context_scope": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md"
+      ],
+      "cold_paths_to_avoid": [
+        "DATA/Initials/",
+        "HISTORY/ except exact pointers"
+      ],
+      "expected_workload": "bounded accounting/source evidence validation",
+      "escalation_condition": "Canonical existing router rules only",
+      "jev_start_and_decision_classes": [
+        "TASK_START_CONTEXT",
+        "NEXT_TASK_REVIEW"
+      ],
+      "supporting_evidence_hashes": {
+        "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+        "CENTRAL/ROADMAP.md": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json": "9b7e47678aad3acc42f53ed28365264b9a3cfaa788650123e2a74ab3d8404a3a",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json": "7bf583a586ad462f82a208881f7048f472d56f084211d48dfe7e06f64c971d14",
+        "CENTRAL/WORKSPACE_POLICY.md": "5a12cbe2547d44c31732215c080298d5cb7d57ad8b7b881c45c048640d845d23",
+        "CENTRAL/SKILL_ROUTING_POLICY.json": "fd3325935c84a4cad7314252dd2437abdaaa65b8ef73bb4baeafc338e00208d4",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md": "a29a035ed268e09f4de06e0b5ab40d2fcc2466355b71783266717db6df8c332d"
+      },
+      "advisory_only": true
+    }
+  },
+  "job45_reassessment": {
+    "baseline_adoption": "NOT_EVIDENCE_DOMINANT; V4 retained",
+    "next_action": "MATCHED_CONTINUOUS_CHAIN_ACCOUNTING_VALIDATION",
+    "research_replayed": false
+  },
+  "proposed_next_delta": {
+    "task_id": "JOB4_5-MATCHED-SAME-CHAIN-ACCOUNTING-VALIDATION-20261001",
+    "job": "JOB4_5",
+    "authority_references": [
+      "CENTRAL/SPEC.md",
+      "CENTRAL/ROADMAP.md",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json"
+    ],
+    "goal": "Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+    "scope": "Retained evidence, accounting/source/identity joins and feasible validation design. No automatic strategy replay, new paid source, 2026, cross-Job or promotion.",
+    "acceptance": "Distinguish reset products from actual continuous same-chain proof; bind candidate and benchmark intervals/capital/dividends/costs/G assumptions; record exact lawful follow-up or evidence-backed dependency.",
+    "skill": "SKILLS/research/SKILL.md; SKILLS/data/SKILL.md",
+    "runtime": "Existing policy floor / work-unit router; no automatic routing change",
+    "prerequisites_met": true,
+    "base_commit": "c5ff3aed2138df194506a8946adcc24493f3528a",
+    "authority_hashes": {
+      "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+      "CENTRAL/ROADMAP.md": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json": "9b7e47678aad3acc42f53ed28365264b9a3cfaa788650123e2a74ab3d8404a3a",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json": "7bf583a586ad462f82a208881f7048f472d56f084211d48dfe7e06f64c971d14",
+      "CENTRAL/WORKSPACE_POLICY.md": "5a12cbe2547d44c31732215c080298d5cb7d57ad8b7b881c45c048640d845d23",
+      "CENTRAL/SKILL_ROUTING_POLICY.json": "fd3325935c84a4cad7314252dd2437abdaaa65b8ef73bb4baeafc338e00208d4",
+      "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md": "a29a035ed268e09f4de06e0b5ab40d2fcc2466355b71783266717db6df8c332d"
+    },
+    "recovery_note": "Proposal only: rebase hashes to finalized main and publish only after matching GOVAUTO2 main CI and COMPLETE ACK. Reuse one writer and genuine lock; do not execute from this migration branch.",
+    "publication_status": "PROPOSED_NOT_PUBLISHED",
+    "fingerprint": "e87ac480c20e3cbbb3b36f6660e8ff9da26d8fa0c081211453328018a50c5143"
+  },
+  "terminal_state_simulation": {
+    "simulation_only": true,
+    "not_published": true,
+    "decision": {
+      "action": "PUBLISH_NEXT_SAME_JOB_READY",
+      "reason": "LAWFUL_BOUNDED_CONTINUATION",
+      "notify_user": false,
+      "writer_start_allowed": false,
+      "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+      "mainline_job": "JOB4_5",
+      "evidence_pointers": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md"
+      ],
+      "fingerprint": "e87ac480c20e3cbbb3b36f6660e8ff9da26d8fa0c081211453328018a50c5143",
+      "candidate_disposition": "RESEARCH_ONLY",
+      "next_action": {
+        "task_id": "JOB4_5-MATCHED-SAME-CHAIN-ACCOUNTING-VALIDATION-20261001",
+        "job": "JOB4_5",
+        "authority_references": [
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json"
+        ],
+        "goal": "Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+        "scope": "Retained evidence, accounting/source/identity joins and feasible validation design. No automatic strategy replay, new paid source, 2026, cross-Job or promotion.",
+        "acceptance": "Distinguish reset products from actual continuous same-chain proof; bind candidate and benchmark intervals/capital/dividends/costs/G assumptions; record exact lawful follow-up or evidence-backed dependency.",
+        "skill": "SKILLS/research/SKILL.md; SKILLS/data/SKILL.md",
+        "runtime": "Existing policy floor / work-unit router; no automatic routing change",
+        "prerequisites_met": true,
+        "base_commit": "c5ff3aed2138df194506a8946adcc24493f3528a",
+        "authority_hashes": {
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/ROADMAP.md": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": "9b7e47678aad3acc42f53ed28365264b9a3cfaa788650123e2a74ab3d8404a3a",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "7bf583a586ad462f82a208881f7048f472d56f084211d48dfe7e06f64c971d14",
+          "CENTRAL/WORKSPACE_POLICY.md": "5a12cbe2547d44c31732215c080298d5cb7d57ad8b7b881c45c048640d845d23",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "fd3325935c84a4cad7314252dd2437abdaaa65b8ef73bb4baeafc338e00208d4",
+          "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md": "a29a035ed268e09f4de06e0b5ab40d2fcc2466355b71783266717db6df8c332d"
+        },
+        "recovery_note": "Proposal only: rebase hashes to finalized main and publish only after matching GOVAUTO2 main CI and COMPLETE ACK. Reuse one writer and genuine lock; do not execute from this migration branch.",
+        "publication_status": "PROPOSED_NOT_PUBLISHED",
+        "fingerprint": "e87ac480c20e3cbbb3b36f6660e8ff9da26d8fa0c081211453328018a50c5143"
+      }
+    }
+  },
+  "remaining_gates": [
+    "EXACT_PUSHED_SHA_GOVERNANCE_CI",
+    "AUTHORIZED_MAIN_INTEGRATION",
+    "MAIN_TERMINAL_FINALIZATION",
+    "MATCHING_COMPLETE_ACK"
+  ],
+  "self_hash_policy": "Manifest excludes its own hash; commit identity anchors it. After hashes are worktree bytes and before hashes are Git blob bytes."
+}

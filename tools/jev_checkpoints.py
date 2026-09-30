@@ -14,6 +14,7 @@ from typing import Any, Callable, Mapping
 ADVISER = Callable[[dict[str, Any]], Mapping[str, Any]]
 
 CHECKPOINTS: dict[str, dict[str, str]] = {
+    'NEXT_TASK_REVIEW': {'decision_class':'lawful_next_action_ranking','risk_level':'LOW'},
     "TASK_START_CONTEXT": {"decision_class": "context_relevance", "risk_level": "LOW"},
     "MULTI_PATH_NEXT_ACTION": {"decision_class": "lawful_next_action_ranking", "risk_level": "LOW"},
     "BLOCKED_PRECHECK": {"decision_class": "blocker_root_cause_triage", "risk_level": "MEDIUM"},
@@ -261,6 +262,45 @@ def evaluate_checkpoint(
     return record
 
 
+def review_next_actions(*, actions: list[dict[str, Any]], evidence_hashes: Mapping[str,str],
+                        adviser: ADVISER | None = None, cache=None) -> dict[str, Any]:
+    """Review already-filtered lawful paths, including a single path, without closing by opinion."""
+    if not actions or len(actions)>62 or len({a['task_id'] for a in actions})!=len(actions):
+        raise CheckpointError('next review requires 1..62 distinct deterministic lawful actions')
+    choices = {}
+    selections = {}
+    for index, action in enumerate(actions):
+        for disposition in ('DO_NOW','DEFER','NO_ACTIONABLE_VALUE','CLOSED_BY_EVIDENCE'):
+            if disposition=='CLOSED_BY_EVIDENCE' and action.get('closure_evidence_verified') is not True:
+                continue
+            key=f'A{index}_{disposition}'
+            selections[key]=(action['task_id'],disposition)
+            choices[key]=f"{disposition}: {action['goal']}"
+    record=evaluate_checkpoint(
+        checkpoint='NEXT_TASK_REVIEW',
+        input_scope={'question':'Rank a lawful next action; deferral is not exhaustion.',
+                     'choices':choices,'actions':[{'task_id':a['task_id'],'goal':a['goal'],
+                                                  'fingerprint':a['fingerprint']} for a in actions]},
+        evidence_hashes=evidence_hashes,
+        deterministic_facts={'lawful_actions_prechecked':True,
+                             'closure_evidence_verified':all(a.get('closure_evidence_verified') is True for a in actions)},
+        adviser=adviser,cache=cache)
+    record['dispositions']={}
+    if record['state'] in {'INVOKED','REUSED'}:
+        answer=record['result']
+        choice=answer.get('choice') if isinstance(answer,Mapping) else None
+        if choice in selections:
+            record['dispositions']={a['task_id']:'DEFER' for a in actions}
+            task_id, disposition=selections[choice]
+            record['dispositions'][task_id]=disposition
+        elif choice=='NEED_MORE_EVIDENCE':
+            record['dispositions']={a['task_id']:'DEFER' for a in actions}
+        else:
+            record.update(state='SKIPPED',skip_reason='malformed_output',jev_invoked=False,
+                          result=None,advisory_effect='NONE',override_or_fallback='DETERMINISTIC_FALLBACK',material_effect=False)
+    return record
+
+
 def load_jev_policy(path: Path) -> dict[str, Any]:
     policy = json.loads(path.read_text(encoding="utf-8"))
     jev = policy.get("jev_advisory", {})
@@ -277,13 +317,16 @@ def load_jev_policy(path: Path) -> dict[str, Any]:
 
 
 def audit_manifest(manifest: Mapping[str, Any]) -> None:
-    if manifest.get("schema_version") != 1 or not manifest.get("task_id"):
+    if manifest.get("schema_version") not in {1,2} or not manifest.get("task_id"):
         raise CheckpointError("manifest schema_version and task_id are required")
     records = manifest.get("checkpoints")
     if not isinstance(records, list):
         raise CheckpointError("checkpoints must be a list")
     by_name = {record.get("checkpoint"): record for record in records if isinstance(record, Mapping)}
-    if len(by_name) != len(records) or set(by_name) != set(CHECKPOINTS):
+    expected=set(CHECKPOINTS)
+    if manifest.get('schema_version')==1 and 'NEXT_TASK_REVIEW' not in by_name:
+        expected.remove('NEXT_TASK_REVIEW')  # Preserved historical manifests are immutable.
+    if len(by_name) != len(records) or set(by_name) != expected:
         raise CheckpointError("checkpoint coverage must include each lifecycle checkpoint exactly once")
     required_record_fields = {
         "decision_class", "risk_level", "state", "jev_invoked", "input_scope",
@@ -311,6 +354,12 @@ def audit_manifest(manifest: Mapping[str, Any]) -> None:
                 raise CheckpointError(f"{name} high-risk advice cannot have authority effect")
         else:
             raise CheckpointError(f"{name} has an unknown checkpoint state")
+    if manifest.get('schema_version')==2 and manifest.get('plausible_next_step'):
+        review=by_name['NEXT_TASK_REVIEW']
+        if review['state']=='SKIPPED' and review.get('skip_reason') not in {'jev_unavailable','malformed_output'}:
+            raise CheckpointError('mandatory next-task review must invoke or record unavailable/malformed fallback')
+        if any(v=='CLOSED_BY_EVIDENCE' for v in review.get('dispositions',{}).values()) and not review['deterministic_facts'].get('closure_evidence_verified'):
+            raise CheckpointError('Jev closure requires deterministic corroboration')
 
     model = manifest.get("model_readiness")
     if not isinstance(model, Mapping):
@@ -349,12 +398,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit-manifest", type=Path)
     parser.add_argument("--validate-policy", type=Path)
+    parser.add_argument('--require-current-schema', action='store_true')
     args = parser.parse_args()
     try:
         if args.validate_policy:
             load_jev_policy(args.validate_policy)
         if args.audit_manifest:
-            audit_manifest(json.loads(args.audit_manifest.read_text(encoding="utf-8")))
+            manifest=json.loads(args.audit_manifest.read_text(encoding='utf-8'))
+            if args.require_current_schema and manifest.get('schema_version')!=2:
+                raise CheckpointError('current thin-envelope terminal requires Jev manifest schema 2')
+            audit_manifest(manifest)
     except (OSError, json.JSONDecodeError, CheckpointError) as error:
         parser.error(str(error))
     print("PASS")

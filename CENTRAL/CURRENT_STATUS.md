@@ -1,7 +1,7 @@
 # Current Status
 
 mainline_status: `JOB4_5_INTEGRATED_REOPEN_RESEARCH_DECISION__AWAITING_USER_DECISION`
-governance_status: `GOV_MODEL_REFERENCE_OWNERSHIP_SLIM__COMPLETE`
+governance_status: `GOV_AUTONOMOUS_JOB_GOVERNANCE_V2__ACTIVE_ON_ISOLATED_BRANCH`
 job_status: `JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930__COMPLETE`
 terminal_status_sync_token: `GOVREF1`
 
@@ -11,4 +11,6 @@ Seven latest Module snapshots now have representation-only slim successors. Thei
 
 ## Next Gate
 
-`GOVREF1` closes only the reference-ownership repair. The existing research choice remains with the user: retain V4 (default), explicitly select a research-only challenger, or authorize a separate source/architecture validation task. No next Job starts automatically.
+`GOVAUTO2` / `GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930` is being implemented on the isolated task branch. Exact pushed-SHA governance CI, main integration by the authorized owner, terminal finalization and the matching dispatch ACK remain gates; this branch does not assert task or Job completion. `GOVREF1` remains the immutable prior reference-ownership terminal token.
+
+Under the prospective GOVAUTO2 rules, a routine evidence-dominant same-Job research continuation does not require a new baseline-choice permission. Existing evidence does not establish a continuous matched 2017–2025 chain or an evidence-dominant challenger: earlier K1 and soft-main comparisons retain concentration, accounting, source/PIT and executable-fill limitations. V4 therefore remains the research baseline. The lawful next direction is to validate continuous same-chain accounting and the matched benchmark from retained evidence, followed by material unresolved same-Job paths; no strategy replay is performed in this migration. Any material unresolved research tradeoff, cross-Job transition, 2026 opening, Freeze or production action still requires user authority.

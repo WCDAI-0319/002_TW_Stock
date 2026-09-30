@@ -41,6 +41,8 @@ def verify(root: Path) -> dict:
         raise ProjectionError("Jev delegation levels drift")
     if routing.get("reserved_gates") != contract["reserved_gates"]:
         raise ProjectionError("reserved decision gates drift")
+    if routing.get('continuation') != contract.get('continuation'):
+        raise ProjectionError('same-Job continuation projection drift')
     return {"status": "PASS", "source_sha256": digest}
 
 
