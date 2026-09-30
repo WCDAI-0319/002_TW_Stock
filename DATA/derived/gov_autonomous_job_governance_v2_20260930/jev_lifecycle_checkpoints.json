@@ -1,0 +1,414 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+  "status": "COMPLETE",
+  "recorded_at": "2026-09-30T23:35:39.984203+00:00",
+  "timing_note": "Fresh main-terminal-preparation evaluations; not a claim of invocation at original launch. User-ordered TW_9 routing defers the old matched-chain proposal; no next dispatch published.",
+  "plausible_next_step": true,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank a lawful next action; deferral is not exhaustion.",
+        "choices": {
+          "A0_DO_NOW": "DO_NOW: Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+          "A0_DEFER": "DEFER: Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+          "A0_NO_ACTIONABLE_VALUE": "NO_ACTIONABLE_VALUE: Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers."
+        },
+        "actions": [
+          {
+            "task_id": "JOB4_5-MATCHED-SAME-CHAIN-ACCOUNTING-VALIDATION-20261001",
+            "goal": "Validate retained continuous-chain accounting and a matched 2017-2025 benchmark before interpreting or adopting existing challengers.",
+            "fingerprint": "e87ac480c20e3cbbb3b36f6660e8ff9da26d8fa0c081211453328018a50c5143"
+          }
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c19dc476cfa68c6c8c85bdaf5d94961873a5929ab7618b9f43b0df713fb8c5d0"
+      },
+      "input_fingerprint": "c19dc476cfa68c6c8c85bdaf5d94961873a5929ab7618b9f43b0df713fb8c5d0",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "lawful_actions_prechecked": true,
+        "closure_evidence_verified": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE",
+      "dispositions": {}
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "faae50d4ee66f9c200a36a7248348f1c27a27d8ad5b7e45ef857b5aade18cf12"
+      },
+      "input_fingerprint": "faae50d4ee66f9c200a36a7248348f1c27a27d8ad5b7e45ef857b5aade18cf12",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7192778ec278aad9d50965b57c5534d3b6837861cf5d4bcc7fe48de7d01aee5e"
+      },
+      "input_fingerprint": "7192778ec278aad9d50965b57c5534d3b6837861cf5d4bcc7fe48de7d01aee5e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8ec3c2845371f00f1a68665f2e5b4bc8ecef579a10cd461e3985788b19ab8a33"
+      },
+      "input_fingerprint": "8ec3c2845371f00f1a68665f2e5b4bc8ecef579a10cd461e3985788b19ab8a33",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "63951e3a81d56c3bc2e11045b2672ccb199084f97869c7bf0ecf70a3b35a81fd"
+      },
+      "input_fingerprint": "63951e3a81d56c3bc2e11045b2672ccb199084f97869c7bf0ecf70a3b35a81fd",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ee23f7fe04fe2a06a71a9d9b7392f8d068419205058867b3cb7dda240eac1abe"
+      },
+      "input_fingerprint": "ee23f7fe04fe2a06a71a9d9b7392f8d068419205058867b3cb7dda240eac1abe",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f5ff1a8a801051727e9a6dc9d66a7e54390fb479d0bc1f53d9986104d13c2d65"
+      },
+      "input_fingerprint": "f5ff1a8a801051727e9a6dc9d66a7e54390fb479d0bc1f53d9986104d13c2d65",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3981112bb176039da929d333f7c5a8fda1ae7716bf868be7443020728395c70d"
+      },
+      "input_fingerprint": "3981112bb176039da929d333f7c5a8fda1ae7716bf868be7443020728395c70d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "546588265d2f2f3232a0a13990340abe9b95dbbbeeede2974ba37bc4324f8212"
+      },
+      "input_fingerprint": "546588265d2f2f3232a0a13990340abe9b95dbbbeeede2974ba37bc4324f8212",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "2d2a18f7d589b1acd4d1044f162a451a1308fced9f99bf6781614820060bd15e"
+      },
+      "input_fingerprint": "2d2a18f7d589b1acd4d1044f162a451a1308fced9f99bf6781614820060bd15e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Choose lawful verification focus within the already approved governance migration.",
+        "choices": {
+          "CANONICAL_GOVERNANCE": "Use canonical composition, deterministic audits and guarded continuation.",
+          "EXACT_HISTORICAL_POINTER": "Consult only exact immutable historical evidence needed for the gate."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "47b7442341b3efa64f95bf885539422ff77865625eee89cde23f612e80ef79d7"
+      },
+      "input_fingerprint": "47b7442341b3efa64f95bf885539422ff77865625eee89cde23f612e80ef79d7",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "advisory_only": true,
+        "phase": "MAIN_TERMINAL_PREPARATION",
+        "research_or_new_executor_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "cross_year_regime_robustness": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "strongest_year_dependence": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "interaction_coverage_and_unresolved_interactions": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "parameter_neighborhood_stability": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "concentration_utilization_and_structural_side_effects": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "downside_and_mdd_behavior": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "turnover_cost_and_execution_sensitivity": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "benchmark_dependence": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "hindsight_and_leakage_risk": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "candidate_uniqueness_vs_alternatives": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "reproducibility_and_lineage_state": "Preserved inherited research evidence; no new model evaluation in this governance task.",
+    "unresolved_material_paths": "Preserved inherited research evidence; no new model evaluation in this governance task."
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": "Current governance reproducible; original strategy/source prerequisites remain qualified.",
+    "replay_verified": false,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+    "decision_time_availability": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+    "legacy_engine_or_semantic_incompatibility": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+    "missing_source_bytes_or_coverage": "Retained evidence only; no source/PIT certification or restore/replay in this task.",
+    "gap_impact_classification": {
+      "YEARLY_RESET_IS_NOT_CONTINUOUS_CHAIN": "MATERIAL_TO_INTERPRETATION",
+      "SOURCE_PIT_EXECUTABLE_FILL_UNCERTIFIED": "BLOCKING_PROMOTION",
+      "JEV_UNAVAILABLE": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "same_Job_accounting_validation",
+    "gpt_coordinator_model_class": "Existing canonical policy",
+    "gpt_reasoning_level": "Existing tier preserved",
+    "codex_execution_profile": "Existing deterministic router",
+    "rationale": "Validate economic comparison semantics before material research tradeoffs.",
+    "context_scope": [
+      "CENTRAL/SPEC.md",
+      "CENTRAL/ROADMAP.md",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "HISTORY/ except exact pointers"
+    ],
+    "expected_workload": "bounded accounting/source evidence validation",
+    "escalation_condition": "Canonical existing router rules only",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "NEXT_TASK_REVIEW"
+    ],
+    "supporting_evidence_hashes": {
+      "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+      "CENTRAL/ROADMAP.md": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json": "8588480934d36c2f9198aca99029256cf6786b8f7d7445528b6d76948b540b1a",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json": "56bea907755795ccbf4fee295a2792ae60fc07f15280a58ac4c08e1005cfe342",
+      "CENTRAL/WORKSPACE_POLICY.md": "5a12cbe2547d44c31732215c080298d5cb7d57ad8b7b881c45c048640d845d23",
+      "CENTRAL/SKILL_ROUTING_POLICY.json": "fd3325935c84a4cad7314252dd2437abdaaa65b8ef73bb4baeafc338e00208d4",
+      "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md": "7f62e8f2e8aaa22a69ac4ad6052bb02208d22047f4fd6c9ac1c6a3298916a407"
+    },
+    "advisory_only": true
+  }
+}

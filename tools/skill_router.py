@@ -222,6 +222,14 @@ def apply_terminal_transition(
     if not task_id:
         raise RoutingError("terminal transition requires task_id")
     task_class = metadata.get("task_class")
+    # A governance boundary may include and bind its required read-only review.
+    # Its recorded pre-lock triggers are then consumed by that same completed review.
+    if (terminal_status == "COMPLETE" and state["last_architecture_review_task_id"] == task_id
+        and state["last_architecture_review_main_sha"]
+        and state["last_reviewed_roadmap_phase"] == roadmap_phase
+        and state["qualifying_dispatch_count_since_review"] == 0
+        and state["counted_task_ids_since_review"] == []):
+        return state
     if task_class == "architecture_review" and terminal_status == "COMPLETE":
         if (
             state["last_architecture_review_task_id"] == task_id

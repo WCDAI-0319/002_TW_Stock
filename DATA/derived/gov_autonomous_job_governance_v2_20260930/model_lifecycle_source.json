@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+  "records": [
+    {
+      "record_id": "GOVAUTO2_GOVERNANCE_ONLY",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "approved_checkpoint": "c138152c232f840a477a3b2856176fabfabbe584",
+      "protected_model_tree": "beb603ed339d2b2682f50102e9b952f8689f24a2",
+      "model_changed_paths": [],
+      "reason": "Project/Job governance changes future research gates; no current Model snapshot, Candidate, baseline, strategy definition or Freeze changed."
+    },
+    {
+      "record_id": "GOVAUTO2_TERMINAL_ONLY",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "approved_checkpoint": "c138152c232f840a477a3b2856176fabfabbe584",
+      "reason": "Main integration and terminal metadata/source-coverage/architecture-review cadence only; no research formation or replay."
+    }
+  ]
+}

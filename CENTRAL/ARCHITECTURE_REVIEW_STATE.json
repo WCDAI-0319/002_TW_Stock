@@ -1,51 +1,31 @@
 {
-  "architecture_review_due": true,
-  "architecture_review_due_at": "2026-09-27T12:30:47.556620Z",
-  "architecture_review_due_reasons": [
-    "roadmap_phase"
-  ],
-  "counted_task_ids_since_review": [
-    "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
-    "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
-    "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
-    "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
-    "JOB4-V3-STRONG-MARKET-CAPTURE-2024-2025-20260928",
-    "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
-    "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
-    "JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929",
-    "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
-    "JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929",
-    "JOB4_5-RESEARCH-EXECUTION-ABSTRACTION-REOPEN-20260929",
-    "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
-    "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
-    "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
-    "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
-    "GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930",
-    "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
-    "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930"
-  ],
-  "last_architecture_review_at": "2026-09-27T10:52:16.934526Z",
-  "last_architecture_review_main_sha": "a959c78ee2d45290089fb64d72e70cac49af6664",
-  "last_architecture_review_task_id": "GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927",
-  "last_reviewed_roadmap_phase": "JOB3",
-  "qualifying_dispatch_count_since_review": 18,
-  "schema_version": 2,
-  "pending_branch_review": {
-    "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
-    "reviewed_at": "2026-09-30T18:50:22.018278+00:00",
-    "branch": "task/govauto2-20261001",
+  "architecture_review_due": false,
+  "architecture_review_due_at": null,
+  "architecture_review_due_reasons": [],
+  "completed_boundary_review": {
     "baseline_main_sha": "c5ff3aed2138df194506a8946adcc24493f3528a",
-    "status": "REVIEWED_AWAITING_MAIN_BINDING",
-    "evidence": "RESULTS/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md",
+    "branch": "task/govauto2-20261001",
     "covered_due_reasons": [
       "roadmap_phase"
     ],
+    "evidence": "RESULTS/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md",
     "findings": [
       "SPEC owns project objectives/limits, ROADMAP owns Job rules; thin pointer runtime only.",
       "Supervisor is pure permission resolver; all hosts share canonical input, lock and guards.",
       "No new scheduler, background service, AI routing policy, Model/DATA owner or Jev authority.",
       "Historical terminal pointer hash verified; model representation and research conclusions preserved."
     ],
-    "reset_policy": "Existing due flag and main review baseline remain until authorized main finalization binds evidence."
-  }
+    "integrated_main_sha": "c138152c232f840a477a3b2856176fabfabbe584",
+    "reset_policy": "Completed embedded review consumes the existing DUE signals; the same outer governance terminal is not self-counted or rearmed from pre-lock cache.",
+    "reviewed_at": "2026-09-30T23:35:39.984203+00:00",
+    "status": "COMPLETE",
+    "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930"
+  },
+  "counted_task_ids_since_review": [],
+  "last_architecture_review_at": "2026-09-30T23:35:39.984203Z",
+  "last_architecture_review_main_sha": "c138152c232f840a477a3b2856176fabfabbe584",
+  "last_architecture_review_task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+  "last_reviewed_roadmap_phase": "JOB4_5",
+  "qualifying_dispatch_count_since_review": 0,
+  "schema_version": 2
 }

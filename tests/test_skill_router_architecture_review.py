@@ -257,6 +257,10 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
         (repo / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").write_text(
             '{"mainline_job":"JOB2","uses_2026_outcomes":false}', encoding="utf-8"
         )
+        (repo / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").write_text(
+            '{"task_id":"ROUTER-TEST","status":"ACTIVE","mainline_job":"JOB2","uses_2026_outcomes":false}',
+            encoding="utf-8",
+        )
         (repo / "CENTRAL" / "ROADMAP.md").write_text("# Roadmap\n\n## Job 2 - Fixture\n", encoding="utf-8")
         (repo / "CENTRAL" / "SKILL_ROUTING_POLICY.json").write_text(
             POLICY_PATH.read_text(encoding="utf-8"), encoding="utf-8"
@@ -285,6 +289,7 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
             "mainline_job: JOB2\n"
             "uses_2026_outcomes: false\n"
             "task_class: code_workflow\n"
+            "job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\n"
         )
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text(input_text, encoding="utf-8")
         blob = self._git(repo, "hash-object", "CENTRAL/CODEX_INPUT.md")
@@ -363,6 +368,21 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
                 with self.subTest(invalid=invalid), self.assertRaises(skill_router.RoutingError):
                     skill_router.validate_roadmap_phase(roadmap, invalid)
 
+
+
+class GovernanceBoundaryReviewTests(unittest.TestCase):
+    def test_completed_embedded_review_does_not_self_count_or_rearm_cached_due(self):
+        now=ArchitectureReviewTriggerTests.NOW
+        state=ArchitectureReviewTriggerTests._state()
+        reviewed=skill_router.apply_terminal_transition(copy.deepcopy(state),
+            {'task_id':'GOVAUTO2','task_class':'architecture_review'},'COMPLETE','JOB4_5',now)
+        reviewed=skill_router.bind_review_main_sha(reviewed,'GOVAUTO2','a'*40)
+        terminal=skill_router.apply_terminal_transition(copy.deepcopy(reviewed),
+            {'task_id':'GOVAUTO2','task_class':'governance_repair'},'COMPLETE','JOB4_5',now,
+            due_reasons=['roadmap_phase'])
+        self.assertEqual(reviewed,terminal)
+        self.assertFalse(terminal['architecture_review_due'])
+        self.assertEqual(0,terminal['qualifying_dispatch_count_since_review'])
 
 if __name__ == "__main__":
     unittest.main()

@@ -243,7 +243,12 @@ class JevCheckpointTests(unittest.TestCase):
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
         if contract.get('schema_version') == 3:
             authority = load_effective_authority(ROOT)
-            self.assertEqual(contract['task_id'], authorization['active_task_id'])
+            if contract['status']=='ACTIVE':
+                self.assertEqual(contract['task_id'], authorization['active_task_id'])
+            else:
+                self.assertEqual('COMPLETE',contract['status'])
+                self.assertFalse(authorization.get('active_task_id'))
+                self.assertEqual(contract['task_id'],authorization['last_completed_task_id'])
             self.assertEqual(contract['task_id'], contract['current_task']['task_id'])
             self.assertEqual(contract['mainline_job'], authority['job'])
             contract = preserved_terminal_contract(ROOT, contract)
@@ -287,8 +292,13 @@ class JevCheckpointTests(unittest.TestCase):
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         if contract.get('schema_version') == 3:
-            self.assertEqual('ACTIVE', contract['status'])
-            self.assertEqual(contract['task_id'], authorization['active_task_id'])
+            self.assertIn(contract['status'], {'ACTIVE','COMPLETE'})
+            if contract['status']=='ACTIVE':
+                self.assertEqual(contract['task_id'], authorization['active_task_id'])
+            else:
+                self.assertEqual('COMPLETE',contract['status'])
+                self.assertFalse(authorization.get('active_task_id'))
+                self.assertEqual(contract['task_id'],authorization['last_completed_task_id'])
             self.assertIn(contract['task_id'], current)
             self.assertIn('GOVAUTO2', current.split('## Next Gate', 1)[1])
             historical = preserved_terminal_contract(ROOT, contract)
