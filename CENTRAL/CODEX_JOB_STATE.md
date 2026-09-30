@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: f4e3fa25cad5cba7c64ee0131bf3a20ed30ead6d
@@ -15,4 +15,12 @@ task_class: governance_repair
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVMOD1
 ingress: DATA/Download/GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930.md
+skill_route_class: governance_repair
+resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/research/SKILL.md|SKILLS/data/SKILL.md
+architecture_review_triggers: roadmap_phase
+governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 58cc61e26c8f19de376386d1bb0d6c5d850c2dcc
+running_input_blob: f4e3fa25cad5cba7c64ee0131bf3a20ed30ead6d
