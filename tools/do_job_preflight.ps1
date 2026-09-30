@@ -78,7 +78,7 @@ function Test-ManagedTemporaryRoot([string]$DirtyPath) {
     return ($normalizedDirtyPath -eq 'TEMPORARY/MANIFEST.csv' -or $normalizedDirtyPath -in $expected)
 }
 
-function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob, [string]$ExecutionScope = 'TASK', [string]$SkillRouteClass = '', [string]$ResolvedSkillChain = '', [string]$ArchitectureReviewTriggers = '') {
+function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob, [string]$ExecutionScope = 'TASK', [string]$SkillRouteClass = '', [string]$ResolvedSkillChain = '', [string]$ArchitectureReviewTriggers = '', [string]$GovernanceStageBundle = '') {
     git fetch origin $DispatchBranch
     $currentInput = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
     $currentState = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
@@ -89,11 +89,12 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
     git worktree add --detach $work "origin/$DispatchBranch" | Out-Null
     try {
         $statePath = Join-Path $work $StatePath
-        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' -and $_ -notmatch '^execution_scope:\s*' -and $_ -notmatch '^skill_route_class:\s*' -and $_ -notmatch '^resolved_skill_chain:\s*' -and $_ -notmatch '^architecture_review_triggers:\s*' })
+        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' -and $_ -notmatch '^execution_scope:\s*' -and $_ -notmatch '^skill_route_class:\s*' -and $_ -notmatch '^resolved_skill_chain:\s*' -and $_ -notmatch '^architecture_review_triggers:\s*' -and $_ -notmatch '^governance_stage_bundle:\s*' })
         $routerLines = @()
         if ($SkillRouteClass) { $routerLines += "skill_route_class: $SkillRouteClass" }
         if ($ResolvedSkillChain) { $routerLines += "resolved_skill_chain: $ResolvedSkillChain" }
         if ($ArchitectureReviewTriggers) { $routerLines += "architecture_review_triggers: $ArchitectureReviewTriggers" }
+        if ($GovernanceStageBundle) { $routerLines += "governance_stage_bundle: $GovernanceStageBundle" }
         $updated = @("status: RUNNING") + $lines + $routerLines + @("execution_scope: $ExecutionScope", "executor_status: ACTIVE", "executor_note: RUNNING lock acquired; executor continues in the current control flow", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
         [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
         git -C $work add $StatePath
@@ -213,6 +214,20 @@ try {
     $contract = Get-Content -LiteralPath $activeJobContract -Raw | ConvertFrom-Json
 } catch {
     Stop-Preflight "active Job Contract failed closed: $($_.Exception.Message)" $ChangedPaths
+}
+$contractAudit = Join-Path $RepoPath 'tools/governance_contract_audit.py'
+if ((Test-Path -LiteralPath (Join-Path $RepoPath 'CENTRAL/WORKSPACE_POLICY.md') -PathType Leaf) -and
+    -not (Test-Path -LiteralPath $contractAudit -PathType Leaf)) {
+    Stop-Preflight 'active Job Contract scenario audit failed closed: checker missing' $ChangedPaths
+}
+if (Test-Path -LiteralPath $contractAudit -PathType Leaf) {
+    try {
+        $contractPython = Resolve-PythonExecutable
+        $contractAuditOutput = (& $contractPython $contractAudit --contract $activeJobContract 2>&1 | Out-String).Trim()
+        if ($LASTEXITCODE -ne 0) { Stop-Preflight "active Job Contract scenario audit failed closed: $contractAuditOutput" $ChangedPaths }
+    } catch {
+        Stop-Preflight "active Job Contract scenario audit failed closed: $($_.Exception.Message)" $ChangedPaths
+    }
 }
 
 $ingressPath = $inbox.ingress
@@ -360,6 +375,15 @@ if ((Test-Path -LiteralPath $skillRoutingPolicy -PathType Leaf) -or (Test-Path -
     if (-not (Test-Path -LiteralPath $roadmapPath -PathType Leaf)) { Stop-Preflight "skill routing failed closed: ROADMAP phase authority missing" $ChangedPaths }
     try {
         $python = Resolve-PythonExecutable
+        $projectionChecker = Join-Path $RepoPath 'tools/workflow_policy_projection.py'
+        if ((Test-Path -LiteralPath $workspacePolicy -PathType Leaf) -and
+            -not (Test-Path -LiteralPath $projectionChecker -PathType Leaf)) {
+            Stop-Preflight 'workflow routing projection failed closed: checker missing' $ChangedPaths
+        }
+        if (Test-Path -LiteralPath $projectionChecker -PathType Leaf) {
+            $projectionOutput = (& $python $projectionChecker --repo $RepoPath 2>&1 | Out-String).Trim()
+            if ($LASTEXITCODE -ne 0) { Stop-Preflight "workflow routing projection failed closed: $projectionOutput" $ChangedPaths }
+        }
         $routerOutput = (& $python $skillRouter resolve --input $runtimeInbox --policy $skillRoutingPolicy --state $architectureReviewState --project-root $RepoPath --roadmap $roadmapPath 2>&1 | Out-String).Trim()
         if ($LASTEXITCODE -ne 0) { Stop-Preflight "skill routing failed closed: $routerOutput" $ChangedPaths }
         $routerPayload = $routerOutput | ConvertFrom-Json
@@ -379,7 +403,8 @@ if ($unknown.Count) { Stop-Preflight "dispatch includes paths outside the contro
 $routeClass = if ($routerPayload) { [string]$routerPayload.task_class } else { '' }
 $resolvedChain = if ($routerPayload) { @($routerPayload.resolved_skill_chain) -join '|' } else { '' }
 $reviewTriggers = if ($routerPayload -and $routerPayload.architecture_review_gate.due) { @($routerPayload.architecture_review_gate.reasons) -join ',' } else { '' }
-try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob $executionScope $routeClass $resolvedChain $reviewTriggers } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
+$governanceStages = if ($routerPayload) { @($routerPayload.governance_stage_bundle) -join '>' } else { '' }
+try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob $executionScope $routeClass $resolvedChain $reviewTriggers $governanceStages } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 git fetch origin $DispatchBranch
 $runningHead = (git rev-parse "origin/$DispatchBranch").Trim()
 $hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0

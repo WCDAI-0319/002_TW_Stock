@@ -286,6 +286,7 @@ def _command_resolve(args: argparse.Namespace) -> dict[str, Any]:
         "task_class": metadata["task_class"],
         "resolved_skill_chain": [item.record for item in chain],
         "resolved_skill_sources": [asdict(item) for item in chain],
+        "governance_stage_bundle": policy.get("governance_skill_bundles", {}).get(metadata["task_class"], []),
         "architecture_review_gate": asdict(gate),
     }
 

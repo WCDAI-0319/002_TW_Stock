@@ -59,7 +59,7 @@ class JevAdapter:
         _check_minimized(state)
         question=scope.get('question','Which declared lawful advisory option best fits the compact evidence?')
         body={'model':MODEL,'state':state,'questions':{'decision':{'type':'choice',
-              'instructions':{'question':question,'authority':'Advisory priority only. Never authorize promotion, cleanup, PIT certification or roadmap changes.'},
+              'instructions':{'question':question,'authority':'Typed bounded choice only. Caller must independently verify delegated class, preauthorization, deterministic guards and backup before acting. Never certify PIT, promote, cross Jobs, or delete unique evidence.'},
               'criteria':choices}}}
         encoded=json.dumps(body,ensure_ascii=False).encode('utf-8')
         if len(encoded)>24000: raise ValueError('minimized payload exceeds 24000 bytes')

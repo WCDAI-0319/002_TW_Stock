@@ -56,6 +56,17 @@ class SkillRouterTests(unittest.TestCase):
                 chain = self._resolve({"task_class": task_class})
                 self.assertEqual(names, [item.name for item in chain])
 
+    def test_governance_bundles_resolve_existing_project_skills(self):
+        for task_class in ("governance_audit", "governance_repair", "repository_cleanup", "architecture_cleanup"):
+            with self.subTest(task_class=task_class):
+                for token in self.policy["project_primary_skills"][task_class]:
+                    path = self.root / token
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("# test skill\n", encoding="utf-8")
+                chain = self._resolve({"task_class": task_class})
+                self.assertEqual(list(dict.fromkeys(self.policy["governance_skill_bundles"][task_class])),
+                                 [item.name for item in chain])
+
     def test_research_data_keeps_project_skills_primary(self):
         for relative in ("SKILLS/research/SKILL.md", "SKILLS/data/SKILL.md"):
             path = self.root / relative

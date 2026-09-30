@@ -16,6 +16,8 @@ Do not trigger this skill for ordinary strategy research, ordinary candidate/mod
 3. Record a manifest with source path, backup path, action, and pre-change hash or provenance note.
 4. Record purpose, scope, rollback note, and post-change verification status.
 5. Maintain `HISTORY/backup/BACKUP_HISTORY.md` as a thin index when backups become recurring.
-6. After changes, scan for architecture conflicts, stale pointers, duplicate authority, dead references, and backup coverage gaps.
+6. After changes, verify manifest coverage, source/destination hashes, and byte-for-byte rollback reachability; report missing coverage to rule_audit.
+
+Backup verifies that every listed source can be restored byte-for-byte. Governance meaning, audit PASS, and cleanup disposition belong to rule_audit and cleanup; backup reports coverage and rollback only.
 
 `CENTRAL/WORKSPACE_POLICY.md` owns when backup is required. This skill owns the default procedure.

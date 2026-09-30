@@ -95,6 +95,24 @@ class CheckpointError(ValueError):
     """Raised when checkpoint inputs or terminal evidence violate the contract."""
 
 
+def resolve_delegated_choice(
+    record: Mapping[str, Any], *, level: str, allowed_choices: set[str],
+    preauthorized: bool, deterministic_guards_passed: bool, backup_verified: bool = False,
+) -> str | None:
+    """Return a bounded Jev selection only after independent guards pass."""
+    if level not in {"DECIDE", "DECIDE_WITH_GUARDS", "ADVISE_ONLY"}:
+        raise CheckpointError("unknown Jev delegation level")
+    if level == "ADVISE_ONLY" or not preauthorized or not deterministic_guards_passed:
+        return None
+    if level == "DECIDE_WITH_GUARDS" and not backup_verified:
+        return None
+    if record.get("state") not in {"INVOKED", "REUSED"} or record.get("override_or_fallback") == "DETERMINISTIC_WINS":
+        return None
+    result = record.get("result")
+    choice = result.get("choice") if isinstance(result, Mapping) else None
+    return choice if isinstance(choice, str) and choice in allowed_choices else None
+
+
 def _canonical(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 

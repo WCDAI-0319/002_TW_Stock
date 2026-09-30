@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "Which authorized governance work should lead after the RUNNING lock?",
+        "choices": {
+          "POLICY_PROJECTION": "Align policy and machine projection first.",
+          "SKILL_BOUNDARIES": "Repair skill ownership first."
+        },
+        "task_id": "GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "dce262751c84d8bdac9d4752c0bab4bd4de209c026ab7eeb8e69b50edebbafee"
+      },
+      "input_fingerprint": "dce262751c84d8bdac9d4752c0bab4bd4de209c026ab7eeb8e69b50edebbafee",
+      "result": {
+        "choice": "NEED_MORE_EVIDENCE",
+        "probabilities": {
+          "SKILL_BOUNDARIES": 0.08,
+          "NEED_MORE_EVIDENCE": 0.61,
+          "POLICY_PROJECTION": 0.31
+        },
+        "ranked_choices": [
+          "NEED_MORE_EVIDENCE",
+          "POLICY_PROJECTION",
+          "SKILL_BOUNDARIES"
+        ]
+      },
+      "confidence_or_uncertainty": 0.42,
+      "deterministic_facts": {
+        "lock": "RUNNING",
+        "scope": "governance_only",
+        "fixed_v4": "preserved"
+      },
+      "advisory_effect": "ADVISORY_MAY_INFORM_ROUTING",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 437.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "scope": "governance_only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "798b507494059dc17fbca38d76e28a268fd2f596416e4827c7e9ad6033f75d6e"
+      },
+      "input_fingerprint": "798b507494059dc17fbca38d76e28a268fd2f596416e4827c7e9ad6033f75d6e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task": "governance_only"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "scope": "governance_only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4ed062da4b150c3c9e0196ec8ac0ed858e43f7755dce0ed700c21ca401b392f4"
+      },
+      "input_fingerprint": "4ed062da4b150c3c9e0196ec8ac0ed858e43f7755dce0ed700c21ca401b392f4",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task": "governance_only"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "scope": "governance_only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "079be66ce04e31e2887ab47ec4682c136e29f8392320dacf004f32d900039b96"
+      },
+      "input_fingerprint": "079be66ce04e31e2887ab47ec4682c136e29f8392320dacf004f32d900039b96",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task": "governance_only"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "scope": "governance_only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "47b964b5d06422ffb832c39e0d6b4de84490f2f5707cce3fb2a9bdecf889ed57"
+      },
+      "input_fingerprint": "47b964b5d06422ffb832c39e0d6b4de84490f2f5707cce3fb2a9bdecf889ed57",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task": "governance_only"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "scope": "governance_only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f8dfa4abf7381b7d445279fa75b84c48c78fa53863fc5e0c249b531099d7889e"
+      },
+      "input_fingerprint": "f8dfa4abf7381b7d445279fa75b84c48c78fa53863fc5e0c249b531099d7889e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task": "governance_only"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "Which governance interaction needs the terminal audit focus?",
+        "choices": {
+          "POLICY_ROUTER": "Check WORKSPACE_POLICY projection against router and preflight/CI.",
+          "SUPERVISOR_LOCK": "Check OpenClaw bootstrap against sole RUNNING lock."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1525a92a5d9406484cdf55644b05c491da87e77aca543cf5eca87c0341e17bd9"
+      },
+      "input_fingerprint": "1525a92a5d9406484cdf55644b05c491da87e77aca543cf5eca87c0341e17bd9",
+      "result": {
+        "choice": "NEED_MORE_EVIDENCE",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.36,
+          "SUPERVISOR_LOCK": 0.3,
+          "POLICY_ROUTER": 0.34
+        },
+        "ranked_choices": [
+          "NEED_MORE_EVIDENCE",
+          "POLICY_ROUTER",
+          "SUPERVISOR_LOCK"
+        ]
+      },
+      "confidence_or_uncertainty": 0.04,
+      "deterministic_facts": {
+        "job45_research": "preserved",
+        "fixed_v4": "canonical",
+        "governance_task": "same_job",
+        "no_auto_next_job": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 344.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "How should the prior cleanup skill be disposed under the approved governance scenario?",
+        "choices": {
+          "MOVE_ADAPT": "Move the sole existing project skill to the expected cleanup path and adapt its role.",
+          "KEEP_OLD": "Retain the old skill path without adding a second procedure."
+        },
+        "source": "SKILLS/cleanup-research-artifacts/SKILL.md",
+        "unique_evidence": "preserved"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "36b58c7ec852f9caf7223d38750c29b25270ff9ff46f3afd5823381fe4aac6fa"
+      },
+      "input_fingerprint": "36b58c7ec852f9caf7223d38750c29b25270ff9ff46f3afd5823381fe4aac6fa",
+      "result": {
+        "choice": "MOVE_ADAPT",
+        "probabilities": {
+          "KEEP_OLD": 0.16,
+          "NEED_MORE_EVIDENCE": 0.32,
+          "MOVE_ADAPT": 0.52
+        },
+        "ranked_choices": [
+          "MOVE_ADAPT",
+          "NEED_MORE_EVIDENCE",
+          "KEEP_OLD"
+        ]
+      },
+      "confidence_or_uncertainty": 0.28,
+      "deterministic_facts": {
+        "backup": "scoped_prechange_copy",
+        "historical_skill": "no prior SKILLS/cleanup path found",
+        "disposition": "reversible_move"
+      },
+      "advisory_effect": "FLAG_OR_TRIAGE_ONLY",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 407.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "Which unresolved governance limitation should be recorded most explicitly?",
+        "choices": {
+          "LIVE_SUPERVISION": "Task-specific OpenClaw autonomous resume and notifications are not verified.",
+          "RUNTIME_EFFECTIVE": "This session cannot verify a host runtime switch from a route label."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "151de99b97c46eb5d78d6023be283e0c11d84ff4b751370098a300d7153f298e"
+      },
+      "input_fingerprint": "151de99b97c46eb5d78d6023be283e0c11d84ff4b751370098a300d7153f298e",
+      "result": {
+        "choice": "RUNTIME_EFFECTIVE",
+        "probabilities": {
+          "LIVE_SUPERVISION": 0.3,
+          "RUNTIME_EFFECTIVE": 0.64,
+          "NEED_MORE_EVIDENCE": 0.06
+        },
+        "ranked_choices": [
+          "RUNTIME_EFFECTIVE",
+          "LIVE_SUPERVISION",
+          "NEED_MORE_EVIDENCE"
+        ]
+      },
+      "confidence_or_uncertainty": 0.45,
+      "deterministic_facts": {
+        "job45_research": "preserved",
+        "fixed_v4": "canonical",
+        "governance_task": "same_job",
+        "no_auto_next_job": true
+      },
+      "advisory_effect": "ADVISORY_MAY_RANK_LAWFUL_PATHS_SUBJECT_TO_EVIDENCE",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 266.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": true,
+      "input_scope": {
+        "question": "What is the lowest lawful profile for the next known gate?",
+        "choices": {
+          "LUNA_LOW": "Exact status/evidence checks only after a user research decision.",
+          "SOL_HIGH": "A semantic coordinator package if the user asks to resolve the research tradeoff."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "596f93c8b12eb1a9a9eaa8cd26d677da37d873c076aea8969a5de7a63da604da"
+      },
+      "input_fingerprint": "596f93c8b12eb1a9a9eaa8cd26d677da37d873c076aea8969a5de7a63da604da",
+      "result": {
+        "choice": "LUNA_LOW",
+        "probabilities": {
+          "NEED_MORE_EVIDENCE": 0.02,
+          "SOL_HIGH": 0.01,
+          "LUNA_LOW": 0.97
+        },
+        "ranked_choices": [
+          "LUNA_LOW",
+          "NEED_MORE_EVIDENCE",
+          "SOL_HIGH"
+        ]
+      },
+      "confidence_or_uncertainty": 0.96,
+      "deterministic_facts": {
+        "job45_research": "preserved",
+        "fixed_v4": "canonical",
+        "governance_task": "same_job",
+        "no_auto_next_job": true
+      },
+      "advisory_effect": "ADVISORY_MAY_INFORM_ROUTING",
+      "override_or_fallback": "ADVISORY_RETAINED_NONAUTHORITATIVE",
+      "material_effect": false,
+      "skip_reason": null,
+      "state": "INVOKED",
+      "service_metadata": {
+        "model": "jev-1.13.0",
+        "latency_ms": 265.0,
+        "status": "SUCCESS",
+        "secrets_sent_in_payload": "NO",
+        "authentication": "ENVIRONMENT_BEARER_HEADER_ONLY"
+      }
+    }
+  ],
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "INHERITED_NOT_REASSESSED",
+    "cross_year_regime_robustness": "INHERITED_NOT_REASSESSED",
+    "strongest_year_dependence": "INHERITED_NOT_REASSESSED",
+    "interaction_coverage_and_unresolved_interactions": "INHERITED_NOT_REASSESSED",
+    "parameter_neighborhood_stability": "INHERITED_NOT_REASSESSED",
+    "concentration_utilization_and_structural_side_effects": "INHERITED_NOT_REASSESSED",
+    "downside_and_mdd_behavior": "INHERITED_NOT_REASSESSED",
+    "turnover_cost_and_execution_sensitivity": "INHERITED_NOT_REASSESSED",
+    "benchmark_dependence": "INHERITED_NOT_REASSESSED",
+    "hindsight_and_leakage_risk": "INHERITED_NOT_REASSESSED",
+    "candidate_uniqueness_vs_alternatives": "INHERITED_NOT_REASSESSED",
+    "reproducibility_and_lineage_state": "Prior integrated Job4.5 terminal evidence preserved; no research replay in this task.",
+    "unresolved_material_paths": "INHERITED_NOT_REASSESSED"
+  },
+  "data_readiness": {
+    "definition_complete": "INHERITED_NOT_REASSESSED",
+    "reference_complete": "INHERITED_NOT_REASSESSED",
+    "bytes_present": "INHERITED_NOT_REASSESSED",
+    "rebuildable": "INHERITED_NOT_REASSESSED",
+    "replay_verified": "INHERITED_NOT_REASSESSED",
+    "pit_certified": false,
+    "restore_tested": "INHERITED_NOT_REASSESSED",
+    "source_provenance_integrity": "INHERITED_NOT_REASSESSED",
+    "decision_time_availability": "INHERITED_NOT_REASSESSED",
+    "legacy_engine_or_semantic_incompatibility": "INHERITED_NOT_REASSESSED",
+    "missing_source_bytes_or_coverage": "INHERITED_NOT_REASSESSED",
+    "gap_impact_classification": {
+      "prior_source_pit": "BLOCKING_PROMOTION",
+      "prior_execution_calibration": "BLOCKING_PROMOTION"
+    }
+  },
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "USER_RESEARCH_DECISION_GATE",
+    "gpt_coordinator_model_class": "SOL_HIGH",
+    "gpt_reasoning_level": "high",
+    "codex_execution_profile": "LUNA_LOW for exact evidence/status checks; future scoped dispatch chooses its own floor",
+    "rationale": "Current task closes governance; fixed V4 research decision remains user-reserved.",
+    "context_scope": "README -> CURRENT_STATUS -> exact terminal report and Contract gate",
+    "cold_paths_to_avoid": "HISTORY and prior RESULTS unless the user reopens a named issue",
+    "expected_workload": "Decision package, no automatic execution",
+    "escalation_condition": "Material architecture or research validation requires a new authorization",
+    "jev_start_and_decision_classes": "Only when the next authorized task has a material typed choice",
+    "supporting_evidence_hashes": {
+      "CENTRAL/WORKSPACE_POLICY.md": "02f99229d845bf97b7d298f702719370c2bb651c98195bd48c442f3d5fc52dbd"
+    },
+    "advisory_only": true
+  },
+  "delegation_resolution": {
+    "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+    "level": "DECIDE_WITH_GUARDS",
+    "selected_choice": "MOVE_ADAPT",
+    "preauthorized": true,
+    "deterministic_guards_passed": true,
+    "backup_verified": true,
+    "timing": "post-move retention gate",
+    "applied_disposition": "RETAIN_MOVED_CLEANUP_SKILL",
+    "execution": "retained reversible skill migration; no unique evidence deleted"
+  }
+}

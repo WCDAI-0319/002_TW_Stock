@@ -23,7 +23,7 @@ Agent delegation, reuse, compact-baton fallback, and parallel-dispatch rules are
 
 ## Local Tooling
 
-`do job` is the sole normal executor entry. `gpt-dispatch` is the only control-plane and transient-ingress owner; treat `tools/.runtime/codex/` only as generated local runtime-copy state.
+`do job` is the manual executor entry. A supervisor may initiate the same governed entry; `gpt-dispatch` remains the only control-plane and transient-ingress owner. Treat `tools/.runtime/codex/` only as generated local runtime-copy state.
 
 Preflight is the absolute first execution gate: before it returns `EXECUTE`, main is read-only except fetch/pull/status/rev-parse/read operations and ignored runtime copies. `EXECUTE` means the remote READY pair was atomically converted to a durable `RUNNING` lock. On `STOP`, report the task and machine reason; never repair, commit, push, or mutate tracked state. After the lock, task-owned legal changes and ordinary checks continue without re-preflight until a genuinely terminal durable publish.
 

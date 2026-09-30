@@ -7,6 +7,8 @@ description: Use for Run Two data requests, raw/cleaned/derived data handling, s
 
 Use this skill when work requires new data, catalog changes, feature-table construction, PIT certification, source integrity checks, or source/PIT prerequisite repair.
 
+For a governance cleanup, participate only when a DATA-lane item's meaning, provenance, owner, or readiness is in scope. Generic file inventory and movement belong to workspace-hygiene and cleanup. Existing PIT/source ratings remain unchanged unless the task explicitly authorizes a source decision with evidence.
+
 ## Data Authority
 
 Data Skill judges whether data is clean, available, historically valid, and point-in-time usable. It does not judge whether a feature has alpha.

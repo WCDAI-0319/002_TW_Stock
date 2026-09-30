@@ -30,39 +30,68 @@ class WorkUnitRouterTests(unittest.TestCase):
         self.assertEqual(TASK_FLOORS, policy["task_floors"])
 
     def test_mechanical_and_fixed_replay_floor(self):
-        self.assertEqual("LUNA_MEDIUM", minimum_floor(unit(task_type="mechanical"))[0])
+        self.assertEqual("LUNA_LOW", minimum_floor(unit(task_type="mechanical"))[0])
         self.assertEqual("LUNA_MEDIUM", minimum_floor(unit(task_type="fixed_replay"))[0])
 
     def test_semantic_and_architecture_escalation(self):
-        self.assertEqual("GPT_5_6_SOL_HIGH", minimum_floor(unit(semantic_ambiguity=True))[0])
-        self.assertEqual("GPT_5_6_SOL_HIGH", minimum_floor(unit(task_type="hard_causal"))[0])
-        self.assertEqual("GPT_6_SOL_HIGH", minimum_floor(unit(interaction_depth=3))[0])
-        self.assertEqual("GPT_6_SOL_HIGH", minimum_floor(unit(evidence_conflict=True))[0])
-        self.assertEqual("GPT_6_SOL_HIGH", minimum_floor(unit(task_type="architecture"))[0])
-        self.assertEqual("GPT_6_SOL_HIGH", minimum_floor(unit(task_type="architecture_ceiling"))[0])
+        self.assertEqual("SOL_XHIGH", minimum_floor(unit(semantic_ambiguity=True))[0])
+        self.assertEqual("SOL_XHIGH", minimum_floor(unit(task_type="hard_causal"))[0])
+        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(interaction_depth=3))[0])
+        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(evidence_conflict=True))[0])
+        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(task_type="architecture"))[0])
+        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(task_type="architecture_ceiling"))[0])
 
     def test_jev_unavailable_never_downgrades_architecture(self):
         routed = route_work_unit(unit(task_type="architecture"), adviser=unavailable,
                                  new_agent_reason="prior_unavailable", baton_pointer="baton.json")
         self.assertEqual("jev_unavailable", routed["jev_checkpoint"]["skip_reason"])
-        self.assertEqual("GPT-6 Sol", routed["effective_model_and_reasoning"]["model"])
-        self.assertEqual("High", routed["effective_model_and_reasoning"]["reasoning"])
+        self.assertEqual("ASTRA_HIGH", routed["requested_profile"])
+        self.assertFalse(routed["effective_model_and_reasoning"]["verified"])
 
     def test_jev_below_floor_is_rejected_and_legal_choice_applies(self):
         bad = lambda _: {"result": {"choice": "LUNA_MEDIUM"}, "confidence": 0.9}
-        good = lambda _: {"result": {"choice": "GPT_6_SOL_HIGH"}, "confidence": 0.7}
+        good = lambda _: {"result": {"choice": "ASTRA_HIGH"}, "confidence": 0.7}
         common = dict(new_agent_reason="independent_domain", baton_pointer="baton.json")
-        self.assertEqual("GPT-5.6 Sol", route_work_unit(unit(), adviser=bad, **common)["effective_model_and_reasoning"]["model"])
-        self.assertEqual("GPT-6 Sol", route_work_unit(unit(), adviser=good, **common)["effective_model_and_reasoning"]["model"])
+        self.assertEqual("SOL_HIGH", route_work_unit(unit(), adviser=bad, **common)["requested_profile"])
+        self.assertEqual("ASTRA_HIGH", route_work_unit(unit(), adviser=good, **common)["requested_profile"])
 
     def test_user_override_precedes_jev_and_records_floor_exception(self):
-        advice = lambda _: {"result": {"choice": "GPT_6_SOL_HIGH"}, "confidence": 0.8}
+        advice = lambda _: {"result": {"choice": "ASTRA_HIGH"}, "confidence": 0.8}
         routed = route_work_unit(unit(task_type="architecture"), adviser=advice,
                                  user_runtime_override="LUNA_MEDIUM",
                                  new_agent_reason="independent_review", baton_pointer="baton.json")
-        self.assertEqual("GPT-6 Luna", routed["effective_model_and_reasoning"]["model"])
+        self.assertEqual("LUNA_MEDIUM", routed["requested_profile"])
         self.assertTrue(routed["downgrade_allowed"])
         self.assertEqual("USER_RUNTIME_OVERRIDE", routed["deterministic_override"])
+
+    def test_nonautomatic_profiles_require_exact_user_command(self):
+        for profile in ("ASTRA_XHIGH", "ASTRA_MAX", "PRO"):
+            with self.subTest(profile=profile):
+                with self.assertRaisesRegex(CheckpointError, "exact work-unit user command"):
+                    route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",
+                                    user_runtime_override=profile)
+                routed = route_work_unit(
+                    unit(), adviser=unavailable, continuing_owner_handle="/root",
+                    user_runtime_override=profile,
+                    user_runtime_authorization={"work_unit_id": "W1A", "profile": profile,
+                                                "authority": "EXPLICIT_USER_COMMAND"},
+                )
+                self.assertEqual(profile, routed["requested_profile"])
+
+    def test_runtime_label_does_not_claim_effective_switch(self):
+        routed = route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root")
+        self.assertIsNone(routed["effective_model_and_reasoning"]["model"])
+        with self.assertRaisesRegex(CheckpointError, "successful host capability probe"):
+            route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",
+                            verified_runtime={"model": "gpt-6-luna", "reasoning": "low"})
+        with self.assertRaisesRegex(CheckpointError, "does not match verified capability"):
+            route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",
+                            verified_runtime={"model": "gpt-6-luna", "reasoning": "low",
+                                              "source": "HOST_RUNTIME_PROBE", "available": True})
+        verified = route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",
+                                   verified_runtime={"model": "gpt-6-sol", "reasoning": "high",
+                                                     "source": "HOST_RUNTIME_PROBE", "available": True})
+        self.assertTrue(verified["effective_model_and_reasoning"]["verified"])
 
     def test_reuse_first_over_new_agent_request(self):
         handle = ReuseHandle("agent-123", "DSM", "coverage")

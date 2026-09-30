@@ -12,6 +12,11 @@ jobs:
       - run: python -m unittest tests.test_preflight_governance_reopen
       - run: python -m unittest tests.test_research_conclusion_regression tests.test_research_knowledge_ownership tests.test_repository_ownership_audit
       - run: python -m unittest tests.test_jev_adapter
+      - run: python -m unittest tests.test_jev_delegation
+      - run: python tools/workflow_policy_projection.py --repo .
+      - run: python -m unittest tests.test_workflow_policy_projection tests.test_work_unit_router tests.test_skill_router_architecture_review.SkillRouterTests
+      - run: python -m unittest tests.test_governance_contract_audit
+      - run: python tools/governance_contract_audit.py
       - run: python -m pip install numpy==2.5.3 pandas==3.0.6
       - run: python -m unittest tests.test_job4_corrective_research tests.test_job4_target_weight_portfolio tests.test_job4_factorial_accounting tests.test_job4_corrective_packaging tests.test_job4_baseline_v2_yellow75 tests.test_job4_baseline_v3_state_beta tests.test_job4_v3_strong_market tests.test_job4_capital_priority tests.test_job4_signal_time_repeat_metadata tests.test_job4_capital_target_reconstruction tests.test_job45_source_unblock tests.test_job45_execution_abstraction tests.test_job45_action10 tests.test_job45_action10_research tests.test_job45_action10_summary
       - run: python -m unittest tests.test_job45_integrated_score tests.test_job45_integrated_reopen tests.test_job45_integrated_audit

@@ -1,0 +1,55 @@
+"""Fail closed on an active Job Contract without a decision envelope."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+REQUIRED = {"scenario", "classification", "actor", "permitted_scope", "guards", "evidence", "rollback", "escalation"}
+CLASSES = {"PREAUTHORIZED", "PREAUTHORIZED_WITH_GUARDS", "RESERVED_USER_DECISION"}
+CORE_RESERVED = {"freeze_or_production", "job_transition", "2026_outcomes", "hard_guard_relaxation",
+                 "new_paid_access_or_credential", "unique_evidence_deletion", "irreversible_action",
+                 "unresolved_material_strategy_choice", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"}
+
+
+def audit(contract: dict) -> None:
+    envelope = contract if contract.get("status") == "ACTIVE" else contract.get("governance_reopen", {})
+    if envelope.get("status") != "ACTIVE":
+        return
+    inventory = envelope.get("scenario_inventory")
+    if not isinstance(inventory, list) or not inventory:
+        raise ValueError("active Job Contract lacks scenario_inventory")
+    seen = set()
+    for row in inventory:
+        if not isinstance(row, dict) or REQUIRED - row.keys():
+            raise ValueError("scenario row lacks required decision fields")
+        if row["classification"] not in CLASSES or not all(row[key] for key in REQUIRED):
+            raise ValueError("scenario row has invalid classification or empty decision field")
+        if row["scenario"] in seen:
+            raise ValueError("duplicate scenario")
+        seen.add(row["scenario"])
+    if not any(row["classification"] == "RESERVED_USER_DECISION" for row in inventory):
+        raise ValueError("active Job Contract lacks reserved user gate")
+    reserved = envelope.get("reserved_gates")
+    if not isinstance(reserved, list) or CORE_RESERVED - set(reserved):
+        raise ValueError("active Job Contract lacks protected reserved_gates")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--contract", type=Path, default=Path(__file__).resolve().parents[1] / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json")
+    args = parser.parse_args()
+    try:
+        routing_path = args.contract.parent / "SKILL_ROUTING_POLICY.json"
+        if routing_path.is_file():
+            routing = json.loads(routing_path.read_text(encoding="utf-8"))
+            if set(routing.get("reserved_gates", [])) != CORE_RESERVED:
+                raise ValueError("reserved-gate checker and workflow projection drift")
+        audit(json.loads(args.contract.read_text(encoding="utf-8")))
+        print('{"status":"PASS"}')
+    except (OSError, ValueError) as exc:
+        print(json.dumps({"status": "FAIL", "reason": str(exc)}))
+        raise SystemExit(2)

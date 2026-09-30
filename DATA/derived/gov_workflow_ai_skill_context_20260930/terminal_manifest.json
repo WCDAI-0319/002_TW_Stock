@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930",
+  "status": "COMPLETE",
+  "main_base": "b553cde29d851c0086452d87c8529601a021b6e1",
+  "running_dispatch_lock": "0c03de9d84e7b2591914d6d8703d57f539a89b62",
+  "input_blob": "479d60eca440c90edd91dcfc66750d98b5d2c332",
+  "requirements": {
+    "workflow_owner": [
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tools/workflow_policy_projection.py",
+      "tests/test_workflow_policy_projection.py"
+    ],
+    "scenario_preauthorization": [
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "tools/governance_contract_audit.py",
+      "tests/test_governance_contract_audit.py"
+    ],
+    "skill_bundles": [
+      "SKILLS/cleanup/SKILL.md",
+      "tools/skill_router.py",
+      "tests/test_skill_router_architecture_review.py"
+    ],
+    "runtime_profiles": [
+      "tools/work_unit_router.py",
+      "tests/test_work_unit_router.py"
+    ],
+    "jev_delegation": [
+      "tools/jev_checkpoints.py",
+      "tests/test_jev_delegation.py"
+    ],
+    "supervisor_sync": [
+      "C:/Users/User/.openclaw/workspace/AGENTS.md"
+    ],
+    "research_preservation": [
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+    ]
+  },
+  "evidence_hashes": {
+    "CENTRAL/WORKSPACE_POLICY.md": "02f99229d845bf97b7d298f702719370c2bb651c98195bd48c442f3d5fc52dbd",
+    "CENTRAL/SKILL_ROUTING_POLICY.json": "07c59934db4c52966b1c6b391dada8a282a40e02659d011d73e8291e11c73c36",
+    "CENTRAL/CURRENT_STATUS.md": "bbe0141eccf2bdf31f019e2ec0e399b8755d3c22d5d2ec0763d3ba53a03a7fdb",
+    "RESULTS/GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930.md": "6cce19e94eda94d1d5d9f7283369c47290c18b3511f5ebc20b1e6e4cd6c1fd80",
+    "jev_checkpoint_manifest": "03ead1f7fba1804478f64123104c51b7777fcca5d4510861d7b1247040bb2bda",
+    "disposition_manifest": "789d2dde49cf4f9bf8e594d3d6428d7c4e562acdcd659588775834c4a6742656",
+    "backup_manifest": "ef276acefc93bff817b4f987976046600a76a0c47ffbd17161cc088700f22ec5"
+  },
+  "backup": {
+    "manifest": "HISTORY/backup/2026-09-30-gov-workflow-ai-skill-context/manifest.json",
+    "files_verified": 25,
+    "restore_sha256": "PASS"
+  },
+  "disposition": {
+    "manifest": "DATA/derived/gov_workflow_ai_skill_context_20260930/disposition_manifest.json",
+    "rows": 25,
+    "unique_evidence_deleted": false
+  },
+  "checks": {
+    "targeted_governance_unittests": "106 PASS",
+    "workflow_projection": "PASS",
+    "governance_contract_audit": "PASS",
+    "repository_ownership_audit": "PASS",
+    "model_version_governance": "exit 0; CUTOVER",
+    "model_reference_candidate": "PASS",
+    "research_contract_unchanged": true,
+    "git_diff_check": "PASS",
+    "terminal_evidence_local": "PASS",
+    "rule_audit_total_unresolved": 0,
+    "workspace_hygiene": "PASS"
+  },
+  "independent_review": "ACCEPTED_AFTER_REPAIRS",
+  "openclaw": {
+    "policy_applied": true,
+    "local_backup": "C:/Users/User/AppData/Local/TW_Stock/openclaw-backup/2026-09-30-gov-workflow-ai-skill-context/manifest.json",
+    "gateway": "RUNNING_LOOPBACK_PROBE_OK",
+    "cron": "ENABLED_TRIGGERS_ENABLED",
+    "task_specific_resume_notification": "NOT_VERIFIED"
+  },
+  "runtime": {
+    "configured_auto_profiles": [
+      "LUNA_LOW",
+      "LUNA_MEDIUM",
+      "SOL_HIGH",
+      "SOL_XHIGH",
+      "ASTRA_HIGH"
+    ],
+    "effective_current_model": "NOT_VERIFIED_BY_HOST_PROBE",
+    "nonauto_invoked": false
+  },
+  "next_gate": "USER_RESEARCH_DECISION_FIXED_V4_DEFAULT",
+  "exact_sha_ci": "TO_BE_VERIFIED_BY_FINALIZER",
+  "dispatch_terminal_sync": "TO_BE_VERIFIED_BY_FINALIZER"
+}

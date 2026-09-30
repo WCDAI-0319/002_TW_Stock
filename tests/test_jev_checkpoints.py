@@ -220,9 +220,18 @@ class JevCheckpointTests(unittest.TestCase):
         if contract["status"] == "ACTIVE":
             self.assertEqual(contract["task_id"], authorization["active_task_id"])
         else:
-            self.assertFalse(authorization.get("active_task_id"))
+            governance_reopen = contract.get("governance_reopen", {})
+            if governance_reopen.get("status") == "ACTIVE":
+                self.assertEqual(governance_reopen["task_id"], authorization["active_task_id"])
+                self.assertEqual("PRESERVED_PENDING_USER_DECISION", governance_reopen["research_decision"])
+            else:
+                self.assertFalse(authorization.get("active_task_id"))
             if contract["status"] == "COMPLETE":
-                self.assertEqual(contract["task_id"], authorization["last_completed_task_id"])
+                expected_completed = (governance_reopen["task_id"]
+                                      if governance_reopen.get("status") == "COMPLETE" else contract["task_id"])
+                self.assertEqual(expected_completed, authorization["last_completed_task_id"])
+                if governance_reopen:
+                    self.assertEqual("PRESERVED_PENDING_USER_DECISION", governance_reopen.get("research_decision"))
             elif contract["status"] == "BLOCKED":
                 self.assertEqual(contract["task_id"], authorization["last_terminal_task_id"])
                 self.assertEqual("BLOCKED", authorization["last_terminal_task_status"])
@@ -238,7 +247,9 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
-        self.assertIn(contract["terminal_status_sync_token"], current.split("## Next Gate", 1)[1])
+        expected_token = ("GOVWF1" if contract.get("governance_reopen", {}).get("status") == "COMPLETE"
+                          else contract["terminal_status_sync_token"])
+        self.assertIn(expected_token, current.split("## Next Gate", 1)[1])
         self.assertIn(contract["task_id"], current)
         if contract["status"] == "COMPLETE":
             self.assertIn(contract["phase"], current)

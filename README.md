@@ -25,7 +25,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json` owns durable research conclusions, exact evidence and allowed conditions for reopening them; task batons inherit applicable conclusions.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
-- `CENTRAL/SKILL_ROUTING_POLICY.json` owns deterministic generic-skill routing; `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` owns its deferred review cadence; `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns the one active pointer-based Job Decision Envelope.
+- `CENTRAL/SKILL_ROUTING_POLICY.json` is a checked machine projection of the workflow policy for deterministic skill/runtime/Jev routing; `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` owns deferred review cadence; `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns the one active pointer-based Job Decision Envelope.
 - `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.
 - `MODEL/LATEST_MODEL.md` is the sole current Module Version composition owner.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
@@ -46,7 +46,7 @@ unless a task explicitly requires a cited legacy artifact.
 
 ## Local Tooling
 
-- `do job` is the sole manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it.
+- `do job` is the manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it. A thin OpenClaw supervisor may initiate the same path; it does not own a second controller or durable truth.
 - A RUNNING task is `ACTIVE` only while the executor is continuing in the current control flow. It must not intentionally return a progress-only response while ACTIVE.
 - `PENDING` is only for a genuine user decision/input. `INTERRUPTED` is only for an unavailable external result/dependency, an unavoidable session ending, or a recoverable blocker; phase completion, backup, checkpoint, duration, and preference to stop are not valid reasons. `Continue` resumes either genuine state to ACTIVE on the same lock without a second preflight. Detailed lifecycle semantics are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 - An involuntary hard termination cannot always publish an activity transition; the normal intentional path must therefore transition before yielding.

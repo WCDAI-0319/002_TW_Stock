@@ -12,24 +12,28 @@ from typing import Any, Mapping, Sequence
 from tools.jev_checkpoints import ADVISER, CheckpointError, evaluate_checkpoint
 
 
-PROFILES = ("LUNA_MEDIUM", "GPT_5_6_SOL_MEDIUM", "GPT_5_6_SOL_HIGH", "GPT_6_SOL_HIGH")
+PROFILES = ("LUNA_LOW", "LUNA_MEDIUM", "SOL_HIGH", "SOL_XHIGH", "ASTRA_HIGH")
+NON_AUTOMATIC = ("ASTRA_XHIGH", "ASTRA_MAX", "PRO")
 PROFILE_DETAILS = {
-    "LUNA_MEDIUM": ("GPT-6 Luna", "Medium"),
-    "GPT_5_6_SOL_MEDIUM": ("GPT-5.6 Sol", "Medium"),
-    "GPT_5_6_SOL_HIGH": ("GPT-5.6 Sol", "High"),
-    "GPT_6_SOL_HIGH": ("GPT-6 Sol", "High"),
+    "LUNA_LOW": ("gpt-6-luna", "low"),
+    "LUNA_MEDIUM": ("gpt-6-luna", "medium"),
+    "SOL_HIGH": ("gpt-6-sol", "high"),
+    "SOL_XHIGH": ("gpt-6-sol", "xhigh"),
+    "ASTRA_HIGH": ("gpt-6-astra", "high"),
+    "ASTRA_XHIGH": ("gpt-6-astra", "xhigh"),
+    "ASTRA_MAX": ("gpt-6-astra", "max"),
 }
 TASK_FLOORS = {
-    "mechanical": "LUNA_MEDIUM",
+    "mechanical": "LUNA_LOW",
     "fixed_replay": "LUNA_MEDIUM",
-    "bounded_semantic": "GPT_5_6_SOL_MEDIUM",
-    "causal_reconciliation": "GPT_5_6_SOL_MEDIUM",
-    "hard_causal": "GPT_5_6_SOL_HIGH",
-    "pit_semantics": "GPT_5_6_SOL_HIGH",
-    "cross_module_transfer": "GPT_5_6_SOL_HIGH",
-    "architecture": "GPT_6_SOL_HIGH",
-    "architecture_ceiling": "GPT_6_SOL_HIGH",
-    "terminal_integration": "GPT_6_SOL_HIGH",
+    "bounded_semantic": "SOL_HIGH",
+    "causal_reconciliation": "SOL_HIGH",
+    "hard_causal": "SOL_XHIGH",
+    "pit_semantics": "SOL_XHIGH",
+    "cross_module_transfer": "SOL_XHIGH",
+    "architecture": "ASTRA_HIGH",
+    "architecture_ceiling": "ASTRA_HIGH",
+    "terminal_integration": "SOL_XHIGH",
 }
 NEW_AGENT_REASONS = {"independent_domain", "independent_review", "intentional_reset", "prior_unavailable", "prior_failed", "prior_untrustworthy"}
 
@@ -70,11 +74,11 @@ def minimum_floor(unit: WorkUnit) -> tuple[str, list[str]]:
     floor = TASK_FLOORS[unit.task_type]
     reasons = [f"task_type:{unit.task_type}"]
     escalations = (
-        (unit.semantic_ambiguity, "semantic_ambiguity", "GPT_5_6_SOL_HIGH"),
-        (unit.governance_risk, "governance_risk", "GPT_5_6_SOL_HIGH"),
-        (unit.interaction_depth >= 3, "three_or_more_interacting_modules", "GPT_6_SOL_HIGH"),
-        (unit.evidence_conflict, "contradictory_evidence", "GPT_6_SOL_HIGH"),
-        (unit.complexity == "architecture", "architecture_complexity", "GPT_6_SOL_HIGH"),
+        (unit.semantic_ambiguity, "semantic_ambiguity", "SOL_XHIGH"),
+        (unit.governance_risk, "governance_risk", "SOL_XHIGH"),
+        (unit.interaction_depth >= 3, "three_or_more_interacting_modules", "ASTRA_HIGH"),
+        (unit.evidence_conflict, "contradictory_evidence", "ASTRA_HIGH"),
+        (unit.complexity == "architecture", "architecture_complexity", "ASTRA_HIGH"),
     )
     for active, reason, raised in escalations:
         if active:
@@ -105,11 +109,22 @@ def route_work_unit(
     baton_pointer: str | None = None, continuing_owner_handle: str | None = None,
     evidence_hashes: Mapping[str, str] | None = None,
     cache: dict[str, dict[str, Any]] | None = None,
+    user_runtime_authorization: Mapping[str, str] | None = None,
+    verified_runtime: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Route one unit; Jev is advisory, floors bind unless explicit user override."""
     floor, floor_reasons = minimum_floor(unit)
-    if user_runtime_override is not None and user_runtime_override not in PROFILES:
+    if user_runtime_override is not None and user_runtime_override not in PROFILES + NON_AUTOMATIC:
         raise CheckpointError("unknown user runtime override profile")
+    if user_runtime_override in NON_AUTOMATIC and (
+        not user_runtime_authorization
+        or user_runtime_authorization.get("work_unit_id") != unit.work_unit_id
+        or user_runtime_authorization.get("profile") != user_runtime_override
+        or user_runtime_authorization.get("authority") != "EXPLICIT_USER_COMMAND"
+    ):
+        raise CheckpointError("nonautomatic runtime requires exact work-unit user command")
+    if user_runtime_authorization and user_runtime_override not in NON_AUTOMATIC:
+        raise CheckpointError("nonautomatic authorization does not match a nonautomatic override")
     if continuing_owner_handle:
         if handles or new_agent_reason or baton_pointer:
             raise CheckpointError("continuing owner is exclusive of reuse/new-agent inputs")
@@ -152,7 +167,18 @@ def route_work_unit(
         "JEV_ADVISORY_WITH_FLOOR" if choice else "DETERMINISTIC_FLOOR_FALLBACK")
     if user_runtime_override:
         checkpoint["override_or_fallback"] = "USER_RUNTIME_OVERRIDE"
-    model, reasoning = PROFILE_DETAILS[effective]
+    model, reasoning = PROFILE_DETAILS.get(effective, (None, None))
+    actual = {"model": None, "reasoning": None, "verified": False}
+    if verified_runtime:
+        if verified_runtime.get("source") != "HOST_RUNTIME_PROBE" or verified_runtime.get("available") is not True:
+            raise CheckpointError("effective runtime requires a successful host capability probe")
+        if effective == "PRO":
+            if verified_runtime.get("mode") != "pro" or not verified_runtime.get("model"):
+                raise CheckpointError("Pro mode requires a verified host capability")
+            model, reasoning = verified_runtime["model"], verified_runtime.get("reasoning")
+        if verified_runtime.get("model") != model or verified_runtime.get("reasoning") != reasoning:
+            raise CheckpointError("effective runtime does not match verified capability")
+        actual = {"model": model, "reasoning": reasoning, "verified": True, "source": "HOST_RUNTIME_PROBE"}
     return {
         "work_unit_id": unit.work_unit_id, "parent_task_id": unit.parent_task_id,
         "goal": unit.goal, "task_type": unit.task_type, "complexity": unit.complexity,
@@ -163,7 +189,8 @@ def route_work_unit(
         "downgrade_allowed": bool(user_runtime_override),
         "escalation_triggers": list(unit.escalation_triggers) + floor_reasons,
         "jev_confidence_or_uncertainty": checkpoint["confidence_or_uncertainty"],
-        "deterministic_override": override, "effective_model_and_reasoning": {"model": model, "reasoning": reasoning},
+        "deterministic_override": override, "effective_model_and_reasoning": actual,
+        "requested_profile": effective,
         "routing_reason": "; ".join(floor_reasons + [override] + (["CONTINUING_OWNER"] if continuing_owner_handle else [])),
         "reused_agent_or_thread": reused, "reuse_handle_or_baton_pointer": pointer,
         "new_agent_reason_if_any": reason, "continuing_owner": bool(continuing_owner_handle),

@@ -19,7 +19,8 @@ It may report:
 - Folder-role drift against `README.md` and `CENTRAL/WORKSPACE_POLICY.md`.
 - Empty placeholder folders or scaffolds without a stated policy reason.
 - Missing backup manifests for governance/structure changes.
-- Stale `HANDOFF.md` checkpoint state.
+- Stale recovery pointers relative to `README.md` and `CENTRAL/CURRENT_STATUS.md`; a missing root `HANDOFF.md` is not itself a defect.
+- Actual selected-skill paths, router projection, local runtime/cache/quarantine inventory inside the governed workspace, and backup coverage.
 - Unexpected files in retired or wrong-role locations.
 
 It must not:
@@ -40,4 +41,4 @@ Report:
 - `WARN`: needs user or later cleanup decision.
 - `ACTIONABLE`: specific cleanup/policy fix recommended.
 
-If cleanup is needed, hand off to a later approved cleanup task.
+If cleanup is needed, pass exact paths and observations to rule_audit for classification, then the authorized cleanup executor. Do not decide or execute the disposition here.

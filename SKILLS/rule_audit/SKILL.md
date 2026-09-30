@@ -5,7 +5,9 @@ description: Use after Run Two governance, management-rule, workflow, authority-
 
 # Rule Audit Skill
 
-Run this skill for repository-level governance, rule, workflow, local-tooling, or file-architecture changes after the Backup Skill requirement has been satisfied where applicable.
+Run a read-only classification before backup and governance mutation. After the scoped Backup Skill requirement is satisfied, repair authorized governance defects and run the final rule audit.
+
+Rule Audit classifies governance semantics and owns task-authorized governance repair. It does not execute evidence movement; cleanup does. For each proposed disposition, identify canonical owner, live references, duplicate or unique status, guard, and rollback requirement before backup/cleanup acts.
 
 ## Authority Inputs
 

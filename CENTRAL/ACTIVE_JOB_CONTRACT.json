@@ -115,7 +115,17 @@
     "outer_transaction": "ROADMAP_JOB",
     "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "active_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
-    "completed_blocks": ["W0_ROUTING_AND_REUSE_MANIFEST", "W1_RUN1_SEMANTIC_CLOSURE", "W2_I_M_OWNERSHIP_AND_BRIDGE", "W3_RANKING_AND_ADD_ATTRIBUTION", "W4_DUAL_POOL", "W5_SOFT_K_ACTION10_G", "W6_MECHANISM_ABLATIONS", "W7_FULL_CHAIN_ROBUSTNESS", "TERMINAL_JEV_AND_INDEPENDENT_REVIEW"],
+    "completed_blocks": [
+      "W0_ROUTING_AND_REUSE_MANIFEST",
+      "W1_RUN1_SEMANTIC_CLOSURE",
+      "W2_I_M_OWNERSHIP_AND_BRIDGE",
+      "W3_RANKING_AND_ADD_ATTRIBUTION",
+      "W4_DUAL_POOL",
+      "W5_SOFT_K_ACTION10_G",
+      "W6_MECHANISM_ABLATIONS",
+      "W7_FULL_CHAIN_ROBUSTNESS",
+      "TERMINAL_JEV_AND_INDEPENDENT_REVIEW"
+    ],
     "terminal_gate": "JOB4_5_INTEGRATED_REOPEN_RESEARCH_DECISION__AWAITING_USER_DECISION"
   },
   "frozen_boundaries": [
@@ -163,5 +173,72 @@
     "status": "FIXED_UNLESS_PROVEN_IMPLEMENTATION_DEFECT",
     "pit_status": "PIT_PROXY_RESEARCH_ONLY",
     "freeze_status": "NOT_FROZEN"
+  },
+  "governance_reopen": {
+    "task_id": "GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930",
+    "status": "COMPLETE",
+    "scope": "governance-only same-Job4.5 workflow/skill/runtime/Jev/context repair",
+    "authorization_matrix": "HISTORY/backup/2026-09-30-gov-workflow-ai-skill-context/authorization_matrix.json",
+    "research_decision": "PRESERVED_PENDING_USER_DECISION",
+    "reserved_gates": [
+      "2026_outcomes",
+      "ASTRA_MAX",
+      "ASTRA_XHIGH",
+      "Job5",
+      "Job6",
+      "PRO",
+      "freeze_or_production",
+      "hard_guard_relaxation",
+      "irreversible_action",
+      "job_transition",
+      "new_paid_access_or_credential",
+      "research_baseline_adoption",
+      "unique_evidence_deletion",
+      "unresolved_material_strategy_choice"
+    ],
+    "scenario_inventory": [
+      {
+        "scenario": "same_job_governance_repair",
+        "classification": "PREAUTHORIZED",
+        "actor": "Codex",
+        "permitted_scope": "governance documents, skills, router, tests",
+        "guards": "same RUNNING lock; no research/model/2026",
+        "evidence": "tests, audit, backup manifest",
+        "rollback": "restore scoped backup",
+        "escalation": "User for reserved or out-of-class action"
+      },
+      {
+        "scenario": "governance_artifact_move_merge_archive_slim",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "non-unique governance artifacts",
+        "guards": "classified owner; references checked; backup; no unique loss",
+        "evidence": "disposition manifest and hashes",
+        "rollback": "restore backup",
+        "escalation": "User for reserved or out-of-class action"
+      },
+      {
+        "scenario": "Jev bounded selection",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Jev suggestion plus Codex validation",
+        "permitted_scope": "allowlisted reversible choices",
+        "guards": "deterministic guards and exact fingerprint",
+        "evidence": "checkpoint manifest",
+        "rollback": "deterministic fallback",
+        "escalation": "User for reserved or out-of-class action"
+      },
+      {
+        "scenario": "research adoption, Freeze, production, Job5/6, 2026, unique deletion, Astra XHigh/Max, Pro, new credentials",
+        "classification": "RESERVED_USER_DECISION",
+        "actor": "User",
+        "permitted_scope": "outside this task",
+        "guards": "explicit work-unit approval",
+        "evidence": "new authorization",
+        "rollback": "no action without approval",
+        "escalation": "User for reserved or out-of-class action"
+      }
+    ],
+    "terminal_evidence": "RESULTS/GOV-WORKFLOW-GOVERNANCE-AI-SKILL-CONTEXT-OPTIMIZATION-20260930.md",
+    "terminal_manifest": "DATA/derived/gov_workflow_ai_skill_context_20260930/terminal_manifest.json"
   }
 }
