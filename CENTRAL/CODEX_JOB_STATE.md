@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 2d80ac48e409c9f333bc765398e179ebe0b89509
@@ -15,4 +15,11 @@ task_class: research_data
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB45IMDPK
 ingress: DATA/Download/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md
+skill_route_class: research_data
+resolved_skill_chain: SKILLS/research/SKILL.md|SKILLS/data/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/optimize/SKILL.md|SKILLS/performance/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/workspace-hygiene/SKILL.md
+architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: c87a71af9b955f1a5f62422f56062c540e8f1207
+running_input_blob: 2d80ac48e409c9f333bc765398e179ebe0b89509
