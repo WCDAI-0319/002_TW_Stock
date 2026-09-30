@@ -1,0 +1,324 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Sizing",
+  "version": "V3",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Core": {
+      "current_state_identity": "UNCAPPED_EQUAL_M_BASELINE",
+      "semantics": "The selected sizing rule applies no additional concentration ceiling beyond the fixed Allocation/M and G-cap rules. Sizing cannot expand exposure beyond G.",
+      "provenance": [
+        "RESULTS/JOB2_BLOCK_F_PIT_SAFE_SIZING_CANDIDATES_20260921.md",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "identity": "JOB2_LIFECYCLE_FREEZE__UNCAPPED_EQUAL_M_BASELINE",
+    "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED",
+    "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY",
+    "representation_migration_only": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_101",
+      "identity": "COMPOSITE_SELECT_101",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_101",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_110",
+      "identity": "COMPOSITE_SELECT_110",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_110",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_111",
+      "identity": "COMPOSITE_SELECT_111",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_111",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT070_NOCAP",
+      "identity": "ROBUST_SELECT070_NOCAP",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT070_NOCAP",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT110_CAP0125",
+      "identity": "ROBUST_SELECT110_CAP0125",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT110_CAP0125",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT110_SEL070",
+      "identity": "ROBUST_SELECT110_SEL070",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT110_SEL070",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::SIZING001__YELLOW_ORANGE",
+      "identity": "SIZING001__YELLOW_ORANGE",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SIZING001__YELLOW_ORANGE",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": []
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "yellow_orange_per_code_ceiling": 0.01
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "SIZING001__YELLOW_ORANGE",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "SIZING001__YELLOW_ORANGE",
+            "mean_return": "0.2475950161723043",
+            "mean_0050_excess": "0.03136135092197266",
+            "delta_vs_fmb": "-0.004594175664683195",
+            "positive_years_vs_fmb": "4",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.006656312475053193",
+            "delta_ex_strongest": "-0.00518817171596398",
+            "delta_ex2020": "-0.00518817171596398",
+            "largest_gain_year": "2022",
+            "delta_ex_largest_gain_year": "-0.0062234107052712645",
+            "delta_ex_diagnostic": "-0.007739901262613774",
+            "diagnostic_mean_delta": "0.0006487003318677714",
+            "return2022": "-0.032965701422073",
+            "delta2022": "0.006810469619433296",
+            "mdd2022": "-0.0997852635667001",
+            "worst_mdd": "-0.1997284293856929",
+            "mean_turnover": "34823717.14148767",
+            "mean_utilization": "0.7100327369751184",
+            "mean_effective_holdings": "332.28537696194866",
+            "mean_leader_capital_day_share": "0.2614730439115528",
+            "bottom_half_pnl_drag_ntd": "-180096.73578401556",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    }
+  ],
+  "reference_dependencies": {
+    "Core": []
+  },
+  "validation": {
+    "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "transaction_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930::H15.0",
+    "event_ids": [
+      "E15.0.052",
+      "E15.0.053",
+      "E15.0.054",
+      "E15.0.060",
+      "E15.0.061",
+      "E15.0.062",
+      "E15.0.064"
+    ],
+    "status": "PASS",
+    "reference_completeness": "PASS",
+    "kind": "HISTORICAL_LIFECYCLE_RECONCILIATION",
+    "historical_event": {
+      "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+      "timestamp": "2026-09-27T23:51:51+08:00",
+      "ancestry_index": 729,
+      "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+      "effective_job": "JOB4",
+      "authority_mode": "GOVERNANCE_REOPEN"
+    },
+    "reconciliation_date": "2026-09-30",
+    "freeze_semantic_identity_unchanged": true,
+    "research_replay_performed": false,
+    "evidence_manifest": "DATA/derived/gov_model_lifecycle_reconcile_20260930/terminal_manifest.json"
+  },
+  "previous_version": "MODEL/modules/Sizing/V2/MODULE_VERSION.json",
+  "research_state": {
+    "canonical_research_baseline_at_event": null,
+    "freeze_current_unchanged": true,
+    "baseline_scope": "Historical as of this transaction; later candidates do not replace approved baseline.",
+    "maturity": "PIT_PROXY_RESEARCH_ONLY",
+    "production_authorized": false,
+    "uses_2026_outcomes": false
+  }
+}

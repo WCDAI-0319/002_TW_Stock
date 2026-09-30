@@ -1,0 +1,75 @@
+{
+  "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+  "status": "ACCEPTED_METADATA_RECONCILIATION",
+  "reviews": [
+    {
+      "reviewer": "/root/terminal_governance_reviewer",
+      "scope": "W5 independent read-only adversarial guard and real terminal package",
+      "verdict": "ACCEPTED",
+      "prior_findings": [
+        "event type relabel accepted",
+        "untyped material original downgrade accepted",
+        "new snapshot could self-label another task"
+      ],
+      "resolved_probes": {
+        "event_type_relabel": "LIFECYCLE_EVENT_TYPE_MISMATCH",
+        "baseline_relabel": "LIFECYCLE_BASELINE_CLASSIFICATION_MISMATCH",
+        "original_diagnostic_downgrade": "LIFECYCLE_SOURCE_EXPECTATION_MISMATCH",
+        "foreign_task_new_snapshot": "LIFECYCLE_NEW_SNAPSHOT_TASK_MISMATCH",
+        "historical_snapshot_edit": "LIFECYCLE_IMMUTABLE_SNAPSHOT_CHANGED"
+      },
+      "coverage_counts": {
+        "declared_sources": 28,
+        "original_untyped_pairs": 361,
+        "typed_crossbound_pairs": 388,
+        "source_dispositions": 776,
+        "events": 125
+      },
+      "remaining_blockers": []
+    },
+    {
+      "reviewer": "/root/lifecycle_chronology",
+      "scope": "Independent historical authority, Job4/4.5 materiality and source fidelity",
+      "verdict": "SUFFICIENT_WITH_EXPLICIT_SOURCE_REPRESENTATION_CAVEATS",
+      "fixed_findings": [
+        "V2/V3 adoption moved before same-task research",
+        "FMB pre-execution finalist added",
+        "Yellow75 V2 interaction retained",
+        "downstream G ownership corrected",
+        "diagnostic grid distinguished from material candidates",
+        "corrective exact params and Select075 .75 bound"
+      ],
+      "source_fidelity": {
+        "V4_raw_0b0e5a98": "Exact raw backup plus normalized historical Git equality proven",
+        "DSM_b42326da": "Original replay fingerprint and historical semantic Git source preserved; raw-byte mapping NOT_BYTE_PROVEN",
+        "W1_b6372777": "Original replay receipts preserved; cap-first function AST corroborated in W2-v1/final only; whole-engine equivalence NOT_CLAIMED",
+        "W2v2_fe032cf9": "Fingerprint, preregistered substantive opt-in repair and terminal Git source preserved; raw-byte mapping NOT_BYTE_PROVEN"
+      },
+      "remaining_metadata_registration_blockers": []
+    },
+    {
+      "reviewer": "/root/lifecycle_job3_inventory",
+      "scope": "Job3 domain candidate inventory and exhaustive original catalog dispositions",
+      "verdict": "COMPLETE",
+      "material_or_history_rows": 21,
+      "source_catalogs": 6,
+      "revenue_owner": "Allocation / M",
+      "first_second_revision": "No new successor; explicit controls retained"
+    }
+  ],
+  "guard_source_pins": [
+    {
+      "path": "tools/model_lifecycle_audit.py",
+      "sha256": "02c97a068ddef5bad27baef077575c74bb5d19d4d44c2c06f5482dbc0512509f",
+      "hash_mode": "UTF8_LF"
+    },
+    {
+      "path": "tools/model_version_audit.py",
+      "sha256": "a1ea4ee22e7ef23e7187f4c68348e22c580b69e5701b5862ce10f96a9cc375b5",
+      "hash_mode": "UTF8_LF"
+    }
+  ],
+  "no_strategy_replay": true,
+  "no_new_adoption": true,
+  "scope_limit": "Declared-source completeness with independent materiality/scope review, not arbitrary repository prose discovery."
+}

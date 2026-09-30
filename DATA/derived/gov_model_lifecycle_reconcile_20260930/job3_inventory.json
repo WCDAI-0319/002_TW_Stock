@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "scope": "Job3 Candidate formation after registered Module V2 through completed FRONT_MIDDLE_BACK; read-only research reconstruction, 2017-2025 outcomes only",
+  "status": "INVENTORY_EVIDENCE_NOT_MODEL_REGISTRATION",
+  "source_commit_start": "aee2d0020abf07f080259bbdfcf78237a2d32c39",
+  "source_commit_end": "de36208f",
+  "rows": [
+    {
+      "candidate_id": "INTEGRATED_BASELINE_V1",
+      "task_id": "JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921",
+      "commit": "5be3d6f7",
+      "disposition": "NO_CHANGE_RESEARCH_BASELINE_REFERENCE_NOT_NEW_FREEZE",
+      "primary_owner": "Portfolio / Execution",
+      "affected_modules": [],
+      "definition": "Exactly Job2 frozen COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT; no new Freeze.",
+      "evidence": [
+        "RESULTS/JOB3_ATTRIBUTION_THROUGH_INTEGRATED_BASELINE_20260921.md",
+        "DATA/derived/job3_attribution/integrated_baseline_20260921_v1/job3_attribution_manifest.json"
+      ]
+    },
+    {
+      "candidate_id": "I_125_075",
+      "task_id": "JOB3-THIRD-REVISION-20260922",
+      "commit": "11a151c6",
+      "disposition": "SUPPORTED_RESEARCH_TARGET_NOT_PROMOTED",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "MOPS issuer revenue confirmed 1.25, available-unconfirmed 0.75, missing 1.00; same-day admissible cohort; M+1/10 after-close then next TW open; 2017-2025 PIT proxy.",
+      "evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_I_COUNTERFACTUAL_20260922.md",
+        "DATA/derived/job3_third_revision/i_revenue_candidates_20260922/i_revenue_candidate_manifest.json",
+        "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv"
+      ],
+      "formation_evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_I_COUNTERFACTUAL_20260922.md",
+        "DATA/derived/job3_third_revision/i_revenue_candidates_20260922/i_revenue_candidate_manifest.json",
+        "CODE/research/build_job3_i_revenue_candidates.py"
+      ],
+      "later_validation_evidence": [
+        "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv",
+        "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md"
+      ]
+    },
+    {
+      "candidate_id": "ALLOCATION_034",
+      "task_id": "JOB3-THIRD-REVISION-20260922",
+      "commit": "11a151c6",
+      "disposition": "SUPPORTED_RESEARCH_TARGET_NOT_PROMOTED",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Tier weights MONSTER50_RADAR .4402614228844489, MONSTER50_CORE 1.2844166878772247, RAPID20_RADAR 1.125889572830708, RAPID20_CORE 1.0557994408916025, RAPID20_HIGH_PRECISION 1.093632875516016; max_position_share 1.0.",
+      "evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_ALLOCATION_SIZING_COUNTERFACTUAL_20260922.md",
+        "DATA/derived/job3_third_revision/t3_inputs_20260922/allocation_034.csv.manifest.json"
+      ],
+      "formation_evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_ALLOCATION_SIZING_COUNTERFACTUAL_20260922.md",
+        "DATA/derived/job3_third_revision/t3_inputs_20260922/allocation_034.csv.manifest.json"
+      ],
+      "later_validation_evidence": [
+        "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv"
+      ]
+    },
+    {
+      "candidate_id": "I125_X_ALLOCATION_034",
+      "task_id": "JOB3-CORRECTIVE-FORMAL-0050-VALIDATION-20260923",
+      "commit": "5508e732",
+      "disposition": "MATERIAL_INTEGRATED_ALTERNATIVE_REJECTED_FOR_BASELINE",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Product of I_125_075 and ALLOCATION_034 normalized over same admissible cohort; +NT$156,940 profit sum vs frozen but 4 years below formal 0050, worse MDD/turnover.",
+      "evidence": [
+        "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md",
+        "DATA/derived/job3_corrective_20260923/integrated_inputs/i125_075_x_allocation_034.csv.manifest.json"
+      ]
+    },
+    {
+      "candidate_id": "I140_X_ALLOCATION_034",
+      "task_id": "JOB3-CORRECTIVE-FORMAL-0050-VALIDATION-20260923",
+      "commit": "5508e732",
+      "disposition": "MATERIAL_EXTREME_ALTERNATIVE_REJECTED_FOR_BASELINE",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "I confirmed 1.40, available-unconfirmed .60, missing 1.00 x Allocation-034; strongest raw +NT$211,389 but no interior robustness, 4 years below formal 0050, MDD/turnover worsen.",
+      "evidence": [
+        "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md",
+        "DATA/derived/job3_corrective_20260923/integrated_inputs/i140_060_x_allocation_034.csv.manifest.json"
+      ]
+    },
+    {
+      "candidate_id": "RET20_PRIORITY_ONLY",
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "commit": "5fc96ce0",
+      "disposition": "MATERIAL_RANKING_REFERENCE_NOT_PROMOTED",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Same-date ret20 percentile priority multiplier 0.5 + percentile; cohort-normalized targets on unchanged frozen identities, G, exits and execution. Source builder ID RET20_PRIORITY_ONLY_V1.",
+      "evidence": [
+        "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+        "CODE/research/build_job3_rescue_ret20_priority.py",
+        "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+      ]
+    },
+    {
+      "candidate_id": "RET20_X_ALLOCATION_034",
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "commit": "5fc96ce0",
+      "disposition": "MATERIAL_INTERACTION_TEST_NOT_PROMOTED",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Ret20 multiplier 0.5+same-date percentile times Allocation-034 tier weight, normalized across same-day cohort; builder ID RET20_PRIORITY_X_ALLOCATION_034_V1.",
+      "evidence": [
+        "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+        "CODE/research/build_job3_rescue_ret20_priority.py",
+        "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+      ]
+    },
+    {
+      "candidate_id": "RET20_LIFECYCLE_PLUS_5",
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "commit": "5fc96ce0",
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "primary_owner": "Exit",
+      "affected_modules": [
+        "Exit",
+        "Portfolio / Execution"
+      ],
+      "definition": "Ret20-ranked frozen carrier with winner lifecycle extended +5 observable sessions; 2024 best reachable 25.8825% but 23.3951 pp under 0050 and no durable cross-year witness.",
+      "evidence": [
+        "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+        "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+      ]
+    },
+    {
+      "candidate_id": "RET20_X_REVENUE_STRONG",
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "commit": "5fc96ce0",
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Ret20 multiplier 0.5+same-date percentile times MOPS revenue overlay: confirmed 1.40, available-unconfirmed 0.50, missing 1.00; normalize same-date cohort G-capped targets. 2019 best reachable 15.7904%, 20.3397 pp below 0050.",
+      "evidence": [
+        "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+        "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+        "CODE/research/build_job3_rescue_ret20_revenue.py"
+      ],
+      "later_definition_corroboration": [
+        "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md"
+      ]
+    },
+    {
+      "candidate_id": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG",
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "commit": "5fc96ce0",
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Ret20 multiplier 0.5+same-date percentile x Allocation-034 tier weights x MOPS revenue overlay confirmed 1.40, available-unconfirmed 0.50, missing 1.00; normalize same-date cohort G-capped targets. 2025 best reachable 12.0742%, 25.9781 pp below 0050.",
+      "evidence": [
+        "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+        "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+        "CODE/research/build_job3_rescue_ret20_revenue.py"
+      ],
+      "later_definition_corroboration": [
+        "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md"
+      ]
+    },
+    {
+      "candidate_id": "D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+      "task_id": "JOB3-THIRD-REVISION-RUN1-FULL-RECOVERY-20260923",
+      "commit": "11a151c6",
+      "disposition": "MATERIAL_EXIT_ALTERNATIVE_REJECTED_FOR_PROMOTION_NEIGHBOUR_UNSTABLE",
+      "primary_owner": "Exit",
+      "affected_modules": [
+        "Exit"
+      ],
+      "definition": "On weak or I-unconfirmed non-high-precision frozen identities, D1 close-down or D3 MFE4 failure triggers next-observable-open release. Applied 27,567 exits in 2025; +3.892539 pp 2025, but F2 neighbour negative full-period, execution lots +41.5%, MDD worsened.",
+      "evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+        "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md",
+        "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+      ],
+      "formation_evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+        "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+      ],
+      "later_validation_evidence": [
+        "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md"
+      ]
+    },
+    {
+      "candidate_id": "CONVICTION_V2_FULL",
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "commit": "5fc96ce0",
+      "disposition": "MATERIAL_CONVICTION_ALTERNATIVE_REJECTED_NAV",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Current-source ConvictionScore v2: per-signal-date average-rank percentiles weighted ret20 .5, ret10 .2, vol20 .2, volume_ratio_5_20 .1; m_score=.5+weighted percentile; normalize to G cap over same-date cohort. Target-year 2019/2024/2025 14.7558/22.3474/7.3889%, below ret20 reference.",
+      "evidence": [
+        "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+        "CODE/research/build_job3_rescue_conviction_v2.py",
+        "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+        "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+      ]
+    },
+    {
+      "candidate_id": "RELAX_005__CURRENT_IM",
+      "task_id": "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+      "commit": "09e3e23c",
+      "disposition": "MATERIAL_G_TRADEOFF_ALTERNATIVE_NOT_SELECTED",
+      "primary_owner": "G / Market Safety",
+      "affected_modules": [
+        "G / Market Safety"
+      ],
+      "definition": "Current G ledger with YELLOW/ORANGE exposure caps each +0.05 and RED fixed at zero; current I/M unchanged. Mean return 22.40% versus current 21.91%, but weaker MDD/control-year profile. No G current/frozen change.",
+      "evidence": [
+        "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
+        "DATA/derived/job3_general_solution_20260927/input_manifest.json",
+        "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+      ]
+    },
+    {
+      "candidate_id": "CURRENT_G__IM_POWER_STRONG_120",
+      "task_id": "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+      "commit": "09e3e23c",
+      "disposition": "RESEARCH_PINNED_V1_NOT_FROZEN",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Current G unchanged; positive same-timestamp I×M score power 1.20 then normalize complete cohort target weights; Dynamic Trend20 incumbent. Catalog alias CURRENT__IM_POWER_STRONG_120.",
+      "evidence": [
+        "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
+        "DATA/derived/job3_general_solution_20260927/input_manifest.json",
+        "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+      ]
+    },
+    {
+      "candidate_id": "FRONT_ONLY",
+      "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+      "commit": "de36208f",
+      "disposition": "MATERIAL_ABLATION_SUPPORTED_NOT_FINALIST",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Decision-time RADAR tier-identity score ×0.50 then same-date full-cohort normalization. Standalone +2.07 pp mean 0050 excess vs baseline +0.29 pp; retained in FMB.",
+      "evidence": [
+        "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+        "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+      ]
+    },
+    {
+      "candidate_id": "BACK_ONLY",
+      "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+      "commit": "de36208f",
+      "disposition": "MATERIAL_ABLATION_SUPPORTED_NOT_FINALIST",
+      "primary_owner": "Exit",
+      "affected_modules": [
+        "Exit"
+      ],
+      "definition": "D62-F1-D1-CLOSE-DOWN-NEXTOPEN: I revenue unconfirmed and not high precision; if entry-session close below entry price, exit following observable open. 155,320 applied exits.",
+      "evidence": [
+        "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+        "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+      ]
+    },
+    {
+      "candidate_id": "FRONT_MIDDLE_BACK",
+      "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+      "commit": "de36208f",
+      "disposition": "RETAINED_JOB3_RESEARCH_INCUMBENT_NOT_FROZEN",
+      "primary_owner": "Portfolio / Execution",
+      "affected_modules": [
+        "Allocation / M",
+        "Exit"
+      ],
+      "definition": "FRONT RADAR ×0.50, MIDDLE current G + I×M power 1.20, BACK D62-F1-D1-CLOSE-DOWN-NEXTOPEN restricted to I-revenue-unconfirmed/non-high-precision; unchanged full cohort, next-observable open, zero-cost main matrix, current G.",
+      "evidence": [
+        "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+        "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv",
+        "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+      ]
+    },
+    {
+      "candidate_id": "T86_PRIORITY_ONLY_V1",
+      "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+      "commit": "f63a90a6",
+      "disposition": "CONCRETE_TRUST_RANKING_ALTERNATIVE_REJECTED_NAV",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Trust-strength-20 same-date code percentile only (t86_weight=1); uncovered T86 neutral percentile .5; m_score=.5+priority and G-cap cohort normalization. Trust center conditional AUC .49510 and trust-only NAV broadly below ret20.",
+      "evidence": [
+        "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+        "CODE/research/job3_t86_information_value.py",
+        "CODE/research/run_job3_t86_information_value.py",
+        "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+        "DATA/derived/job3_t86_information_value_20260925/T86_PRIORITY_ONLY_V1.json"
+      ]
+    },
+    {
+      "candidate_id": "RET20_X_T86_PRIORITY_V1",
+      "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+      "commit": "f63a90a6",
+      "disposition": "CONCRETE_TRUST_COMBINED_ALTERNATIVE_REJECTED_NAV",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Priority=.5 ret20 percentile + .5 trust-strength-20 percentile where observed, ret20 fallback when unavailable; m_score=.5+priority and same-date G-cap normalization. Combined NAV improves only 2/8 invested years versus ret20.",
+      "evidence": [
+        "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+        "CODE/research/job3_t86_information_value.py",
+        "CODE/research/run_job3_t86_information_value.py",
+        "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+        "DATA/derived/job3_t86_information_value_20260925/RET20_X_T86_PRIORITY_V1.json"
+      ]
+    },
+    {
+      "candidate_id": "T86_DEALER_PERSISTENCE20_V1",
+      "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+      "commit": "f63a90a6",
+      "disposition": "CONCRETE_DEALER_RANKING_ALTERNATIVE_REJECTED_NAV",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Dealer-persistence-20 same-date code percentile only; missing neutral .5; m_score=.5+priority and same-date G-cap normalization. Diagnostic-led dealer conditional AUC .51870 but dealer-only mean NAV 0.98904 pp/year below ret20.",
+      "evidence": [
+        "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+        "CODE/research/job3_t86_information_value.py",
+        "CODE/research/run_job3_t86_information_value.py",
+        "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+        "DATA/derived/job3_t86_information_value_20260925/T86_DEALER_PERSISTENCE20_V1.json",
+        "DATA/derived/job3_t86_information_value_20260925/DEALER_FOLLOWUP_DECLARATION.md"
+      ]
+    },
+    {
+      "candidate_id": "RET20_X_T86_DEALER_CENTER",
+      "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+      "commit": "f63a90a6",
+      "disposition": "CONCRETE_DEALER_COMBINED_ALTERNATIVE_REJECTED_NAV",
+      "primary_owner": "Allocation / M",
+      "affected_modules": [
+        "Allocation / M"
+      ],
+      "definition": "Priority=.5 ret20 percentile + .5 dealer-persistence-20 percentile where observed, ret20 fallback when unavailable; m_score=.5+priority and same-date G-cap normalization. Mean incremental NAV -0.11693 pp/year; positive only 3/8 years.",
+      "evidence": [
+        "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+        "CODE/research/job3_t86_information_value.py",
+        "CODE/research/run_job3_t86_information_value.py",
+        "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+        "DATA/derived/job3_t86_information_value_20260925/RET20_X_T86_DEALER_CENTER.json",
+        "DATA/derived/job3_t86_information_value_20260925/DEALER_FOLLOWUP_DECLARATION.md"
+      ]
+    }
+  ],
+  "catalog_coverage": [
+    {
+      "path": "DATA/derived/job3_revision/attribution_repair_20260921/repair_candidate_comparison.csv",
+      "identities": {
+        "FROZEN_OBSERVABLE_10D": "CONTROL_EXISTING_FREEZE",
+        "REENTRY_CONFIRM_0D": "CONTROL_ALIAS_OF_FROZEN",
+        "REENTRY_CONFIRM_1D": "REJECTED_PREEXISTING_G_RERISK_DIAGNOSTIC",
+        "REENTRY_CONFIRM_2D": "REJECTED_PREEXISTING_G_RERISK_DIAGNOSTIC",
+        "REENTRY_CONFIRM_3D": "REJECTED_PREEXISTING_G_RERISK_DIAGNOSTIC",
+        "LIQUIDITY_NO_FILTER": "REJECTED_PREEXISTING_LIQUIDITY_DIAGNOSTIC",
+        "LIQUIDITY_OBSERVABLE_5D": "REJECTED_PREEXISTING_LIQUIDITY_DIAGNOSTIC",
+        "LIQUIDITY_OBSERVABLE_20D": "REJECTED_PREEXISTING_LIQUIDITY_DIAGNOSTIC"
+      },
+      "formation_decision": "No revised integrated baseline selected; no new durable successor, per RESULTS/JOB3_REVISION_FINAL_DECISION_PACKAGE_20260921.md and RESULTS/JOB3_SECOND_REVISION_CANDIDATE_COMPARISON_20260922.md."
+    },
+    {
+      "path": "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv",
+      "identities": {
+        "FROZEN_CONTROL": "CONTROL_EXISTING_FREEZE",
+        "I_110_090": "BOUNDED_I_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "I_125_075": "MATERIAL_ROW",
+        "I_140_060": "EXTREME_I_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "ALLOCATION_033": "ADJACENT_ALLOCATION_TESTED_NOT_SELECTED",
+        "ALLOCATION_034": "MATERIAL_ROW",
+        "I110_X_ALLOCATION_034": "BOUNDED_INTEGRATED_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "I125_X_ALLOCATION_034": "MATERIAL_ROW",
+        "I140_X_ALLOCATION_034": "MATERIAL_ROW"
+      }
+    },
+    {
+      "path": "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+      "identities": {
+        "ALLOCATION_034_ONLY": "ALIAS_OF_MATERIAL_ALLOCATION_034",
+        "RET20_PRIORITY_ONLY": "MATERIAL_ROW",
+        "RET20_X_ALLOCATION_034": "MATERIAL_ROW",
+        "RET20_WEAK_TILT": "RANKING_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "RET20_STRONG_TILT": "RANKING_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "RET20_ADD_25": "LEGAL_ADD_SCREEN_REJECTED_FLAT_TO_NEGATIVE",
+        "RET20_ADD_50": "LEGAL_ADD_SCREEN_REJECTED_FLAT_TO_NEGATIVE",
+        "RET20_ADD_100": "LEGAL_ADD_SCREEN_REJECTED_FLAT_TO_NEGATIVE",
+        "RET20_REPLACEMENT_M10": "ROUTING_SCREEN_REJECTED_CHURN_DELEVERAGING",
+        "RET20_REPLACEMENT_M25": "ROUTING_SCREEN_REJECTED_CHURN_DELEVERAGING",
+        "RET20_REPLACEMENT_M50": "ROUTING_SCREEN_REJECTED_CHURN_DELEVERAGING",
+        "RET20_LIFECYCLE_PLUS_5": "MATERIAL_ROW",
+        "RET20_LIFECYCLE_PLUS_10": "LIFECYCLE_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "RET20_LIFECYCLE_PLUS_20": "LIFECYCLE_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "CONVICTION_V2_RET20_RET10": "CONVICTION_FORMULATION_REJECTED_NAV",
+        "CONVICTION_V2_RET20_RET10_VOL20": "CONVICTION_FORMULATION_REJECTED_NAV",
+        "CONVICTION_V2_FULL": "MATERIAL_ROW",
+        "RET20_X_REVENUE_WEAK": "REVENUE_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "RET20_X_REVENUE_CENTER": "REVENUE_NEIGHBOUR_TESTED_NOT_SELECTED",
+        "RET20_X_REVENUE_STRONG": "MATERIAL_ROW",
+        "RET20_X_ALLOCATION_034_X_REVENUE_STRONG": "MATERIAL_ROW",
+        "REVENUE_X_ALLOCATION_034_WEAK": "ALIAS_OF_I110_X_ALLOCATION_034",
+        "REVENUE_X_ALLOCATION_034_CENTER": "ALIAS_OF_I125_X_ALLOCATION_034",
+        "REVENUE_X_ALLOCATION_034_STRONG": "ALIAS_OF_I140_X_ALLOCATION_034"
+      }
+    },
+    {
+      "path": "DATA/derived/job3_general_solution_20260927/candidate_summary.csv",
+      "identities": {
+        "CURRENT__CONVICTION_SCORE_V2_CURRENT_SOURCE": "ALIAS_OF_MATERIAL_CONVICTION_V2_FULL",
+        "CURRENT__CURRENT_IM": "MATCHED_CONTROL",
+        "CURRENT__IM_POWER_STRONG_120": "ALIAS_OF_MATERIAL_CURRENT_G__IM_POWER_STRONG_120",
+        "CURRENT__IM_POWER_WEAK_080": "POWER_NEIGHBOUR_REJECTED_NAV",
+        "CURRENT__LOW_CONVICTION_DOWNWEIGHT_050": "CONVICTION_DOWNWEIGHT_TESTED_NOT_SELECTED",
+        "NO_G_CAP_UPPER_BOUND__CURRENT_IM": "DIAGNOSTIC_ONLY_UNPROMOTABLE_G_REMOVAL",
+        "RELAX_005__CONVICTION_SCORE_V2_CURRENT_SOURCE": "G_TRADEOFF_X_CONVICTION_DIAGNOSTIC",
+        "RELAX_005__CURRENT_IM": "MATERIAL_ROW",
+        "RELAX_005__IM_POWER_STRONG_120": "G_CAP_TRADEOFF_X_PINNED_M_DIAGNOSTIC",
+        "RELAX_005__IM_POWER_STRONG_120__DYNAMIC_TREND20_STRICT_001": "LIFECYCLE_INTERACTION_REJECTED_NEGLIGIBLE_MIXED",
+        "RELAX_005__IM_POWER_WEAK_080": "G_CAP_TRADEOFF_X_WEAK_POWER_DIAGNOSTIC",
+        "RELAX_005__LOW_CONVICTION_DOWNWEIGHT_050": "G_CAP_TRADEOFF_X_DOWNWEIGHT_DIAGNOSTIC",
+        "RELAX_010__CURRENT_IM": "G_CAP_TRADEOFF_TESTED_NOT_SELECTED"
+      }
+    },
+    {
+      "path": "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv",
+      "identities": {
+        "BASE": "MATCHED_CONTROL",
+        "FRONT_ONLY": "MATERIAL_ROW",
+        "MIDDLE_ONLY": "ALIAS_OF_MATERIAL_CURRENT_G__IM_POWER_STRONG_120",
+        "BACK_ONLY": "MATERIAL_ROW",
+        "FRONT_MIDDLE": "FACTORIAL_ABLATION_OF_FINALIST",
+        "MIDDLE_BACK": "FACTORIAL_ABLATION_OF_FINALIST",
+        "FRONT_BACK": "FACTORIAL_ABLATION_OF_FINALIST",
+        "FRONT_MIDDLE_BACK": "MATERIAL_ROW"
+      }
+    },
+    {
+      "path": "DATA/derived/job3_t86_information_value_20260925/annual_comparison.csv",
+      "identities": {
+        "T86_PRIORITY_ONLY_V1": "MATERIAL_ROW",
+        "RET20_X_T86_PRIORITY_V1": "MATERIAL_ROW",
+        "T86_DEALER_PERSISTENCE20_V1": "MATERIAL_ROW",
+        "RET20_X_T86_DEALER_WEAK": "REJECTED_NAV_DEALER_NEIGHBOUR",
+        "RET20_X_T86_DEALER_CENTER": "MATERIAL_ROW",
+        "RET20_X_T86_DEALER_STRONG": "REJECTED_NAV_DEALER_NEIGHBOUR",
+        "FROZEN_EQUAL_M": "EXISTING_FROZEN_CONTROL",
+        "RET20_PRIORITY_ONLY": "ALIAS_OF_MATERIAL_RET20_PRIORITY_ONLY"
+      }
+    }
+  ],
+  "global_notes": [
+    "No new Freeze or production promotion: Job3 corrective decisions retain the Job2 frozen package; FMB is PIT_PROXY_RESEARCH_ONLY.",
+    "Candidate inventory distinguishes source catalog result identities from independent material model versions. Neighbourhood cells remain explicit, not silently omitted.",
+    "G relax 0.05/0.10 and no-G upper bound are G trade-off evidence, not adopted G definition. Power 1.20 changes Allocation/M, not G.",
+    "The FMB seven-cell matrix ablations are not seven independent lifecycle versions; FRONT and BACK effects and pre-pinned MIDDLE are captured, and the completed FMB package is retained.",
+    "T86 source historical timing reconstruction and bounded NAV negatives support no T86 Candidate promotion; no T86-fed historical PIT-certified alternative was formed.",
+    "Prior third-revision R3 F3 had unstable F2 neighbour and no parameter promotion; final FMB uses narrower F1, not F3. See RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md.",
+    "First/second revision formed no new model successor: first revision's delayed-G and liquidity options were pre-existing frozen-policy controls that lost mean benchmark-relative wealth; second revision expressly says NO_NEW_CANDIDATE_PERMITTED. Their eight exact IDs are catalogued for reverse-guard coverage.",
+    "MODEL/ARCHITECTURE.md ?M/Allocation states issuer revenue/profit/financial quality is M_fundamentals; historical information_i name is legacy, not independent I. Thus MOPS revenue and ret20/T86 ranking entries own Allocation / M; no Profit module changes.",
+    "Strong Job3 revenue coefficient pair 1.40/0.50 is corroborated by later RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md; that later report is definition corroboration, not the Job3 formation commit."
+  ]
+}

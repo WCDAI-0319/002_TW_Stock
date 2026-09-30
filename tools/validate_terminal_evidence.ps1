@@ -64,4 +64,12 @@ if (Test-Path -LiteralPath $knowledgeRegistry -PathType Leaf) {
     if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:research_conclusion_regression:$($knowledgeOutput.Trim())" }
 }
 
+$modelPolicy = Join-Path $RepoPath 'CENTRAL/WORKSPACE_POLICY.md'
+$modelAudit = Join-Path $RepoPath 'tools/model_version_audit.py'
+if ((Test-Path -LiteralPath $modelPolicy -PathType Leaf) -or (Test-Path -LiteralPath $modelAudit -PathType Leaf)) {
+    $modelPython = (Get-Command python -ErrorAction Stop).Source
+    $modelOutput = & $modelPython $modelAudit --repo $RepoPath --mode cutover --task-id $TaskId --status $Status --evidence $Evidence 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:model_lifecycle_completeness:$($modelOutput.Trim())" }
+}
+
 'PASS'

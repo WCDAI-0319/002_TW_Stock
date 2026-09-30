@@ -217,6 +217,32 @@ Genesis Backup is required after bootstrap audits and GitHub verification.
 
 ## Audits
 
+<!-- MODEL_LIFECYCLE_COMPLETENESS: V1 -->
+
+Terminal reverse model completeness is mandatory from this lifecycle reconciliation
+forward, including COMPLETE/BLOCKED/FAILED packages. `SKILLS/validation/SKILL.md`
+owns the procedure; `tools/model_version_audit.py` checks the existing terminal
+manifest's `model_lifecycle` declaration against the exact task scope's anchored
+`model_lifecycle_evidence`, exhaustive hashed structured source identities,
+module-local transaction/event bindings, and sequential LATEST predecessor chains.
+Material Candidate/baseline/definition events require registered snapshots; no-event
+claims require machine-checkable source coverage and explicit zero-event counts.
+One primary module owns each Candidate definition; downstream affected modules
+reference that owner. Candidate registration never authorizes Freeze. Historical
+V1/V2 snapshots and pre-activation manifests remain immutable evidence, reconciled
+by the current package rather than rewritten. This activation cannot be silently
+removed or downgraded; terminal verification binds the exact task/report/status,
+and CI checks policy continuity plus changed post-activation terminal packages.
+The semantic review must reconcile materiality classifications with the report;
+hashes alone do not interpret prose. No parallel Candidate registry is permitted.
+Hash-bound formation coverage additionally fixes each original catalog pair's
+classification, event ID and event type; synthetic events cannot mask downgraded
+source declarations. Historical baseline registration preserves proven decision
+authority; new baseline changes require explicit task-scoped research-baseline
+authorization, separately from Freeze. Git-base and untracked-file checks prevent
+new snapshots from bypassing the transaction by changing their declared task ID
+and reject mutation/deletion of existing immutable snapshots.
+
 Rule Audit owns governance/workflow/authority conflict resolution; Workspace Hygiene owns checkpoint/workspace hygiene; `repository_ownership_audit.py` is a deterministic subcheck. Bootstrap requires `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, and final governance/rule audit where applicable.
 
 Unresolved governance conflicts must be visible in `CENTRAL/CURRENT_STATUS.md` or the relevant audit record.

@@ -1,0 +1,199 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Exit",
+  "version": "V4",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {
+      "frozen_exit_identity": "M50_TERMINAL_40BD",
+      "semantics": "Frozen 40-business-day M50 terminal Exit is unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    },
+    "Rapid20": {
+      "frozen_exit_identity": "D46-MAX-T40-20BD",
+      "semantics": "Frozen Rapid20 D46 Max Exit is unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "identity": "JOB2_LIFECYCLE_FREEZE__FROZEN_JOB1_EXIT",
+    "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED",
+    "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY",
+    "representation_migration_only": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "JOB3_THIRD_REVISION_COUNTERFACTUAL_IDENTIFICATION_AND_TARGETED_REPAIR_20260922::D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+      "identity": "D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "MATERIAL_EXIT_ALTERNATIVE_REJECTED_FOR_PROMOTION_NEIGHBOUR_UNSTABLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+      "historical_provenance": {
+        "commit": "11a151c65c28541a4c870d1dd9c84c6505ca6be2",
+        "timestamp": "2026-09-23T19:01:01+08:00",
+        "ancestry_index": 593,
+        "task_id": "JOB3_THIRD_REVISION_COUNTERFACTUAL_IDENTIFICATION_AND_TARGETED_REPAIR_20260922",
+        "effective_job": "JOB3",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_HOLD_EXIT_STATE"
+        ],
+        "Rapid20": [
+          "R20_D46_EXIT"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "exact_definition": "On weak or I-unconfirmed non-high-precision frozen identities, D1 close-down or D3 MFE4 failure triggers next-observable-open release. Applied 27,567 exits in 2025; +3.892539 pp 2025, but F2 neighbour negative full-period, execution lots +41.5%, MDD worsened.",
+        "source_evidence": [
+          "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+          "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md",
+          "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+          "task_id": "JOB3-THIRD-REVISION-RUN1-FULL-RECOVERY-20260923",
+          "commit": "11a151c6",
+          "disposition": "MATERIAL_EXIT_ALTERNATIVE_REJECTED_FOR_PROMOTION_NEIGHBOUR_UNSTABLE",
+          "primary_owner": "Exit",
+          "affected_modules": [
+            "Exit"
+          ],
+          "definition": "On weak or I-unconfirmed non-high-precision frozen identities, D1 close-down or D3 MFE4 failure triggers next-observable-open release. Applied 27,567 exits in 2025; +3.892539 pp 2025, but F2 neighbour negative full-period, execution lots +41.5%, MDD worsened.",
+          "evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+            "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md",
+            "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+          ],
+          "formation_evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+            "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+          ],
+          "later_validation_evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "11a151c65c28541a4c870d1dd9c84c6505ca6be2"
+      }
+    },
+    {
+      "candidate_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924::RET20_LIFECYCLE_PLUS_5",
+      "identity": "RET20_LIFECYCLE_PLUS_5",
+      "lifecycle": "CANDIDATE",
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "RET20_LIFECYCLE_PLUS_5",
+      "historical_provenance": {
+        "commit": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49",
+        "timestamp": "2026-09-25T03:40:39+08:00",
+        "ancestry_index": 599,
+        "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+        "effective_job": "JOB3",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_HOLD_EXIT_STATE"
+        ],
+        "Rapid20": [
+          "R20_D46_EXIT"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "exact_definition": "Ret20-ranked frozen carrier with winner lifecycle extended +5 observable sessions; 2024 best reachable 25.8825% but 23.3951 pp under 0050 and no durable cross-year witness.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_LIFECYCLE_PLUS_5",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+          "primary_owner": "Exit",
+          "affected_modules": [
+            "Exit",
+            "Portfolio / Execution"
+          ],
+          "definition": "Ret20-ranked frozen carrier with winner lifecycle extended +5 observable sessions; 2024 best reachable 25.8825% but 23.3951 pp under 0050 and no durable cross-year witness.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      }
+    }
+  ],
+  "reference_dependencies": {
+    "Monster50": [
+      "M50_HOLD_EXIT_STATE"
+    ],
+    "Rapid20": [
+      "R20_D46_EXIT"
+    ]
+  },
+  "validation": {
+    "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "transaction_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930::H07.0",
+    "event_ids": [
+      "E07.0.008"
+    ],
+    "status": "PASS",
+    "reference_completeness": "PASS",
+    "kind": "HISTORICAL_LIFECYCLE_RECONCILIATION",
+    "historical_event": {
+      "commit": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49",
+      "timestamp": "2026-09-25T03:40:39+08:00",
+      "ancestry_index": 599,
+      "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+      "effective_job": "JOB3",
+      "authority_mode": "GOVERNANCE_REOPEN"
+    },
+    "reconciliation_date": "2026-09-30",
+    "freeze_semantic_identity_unchanged": true,
+    "research_replay_performed": false,
+    "evidence_manifest": "DATA/derived/gov_model_lifecycle_reconcile_20260930/terminal_manifest.json"
+  },
+  "previous_version": "MODEL/modules/Exit/V3/MODULE_VERSION.json",
+  "research_state": {
+    "canonical_research_baseline_at_event": null,
+    "freeze_current_unchanged": true,
+    "baseline_scope": "Historical as of this transaction; later candidates do not replace approved baseline.",
+    "maturity": "PIT_PROXY_RESEARCH_ONLY",
+    "production_authorized": false,
+    "uses_2026_outcomes": false
+  }
+}

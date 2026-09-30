@@ -1,0 +1,2476 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Portfolio / Execution",
+  "version": "V14",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Core": {
+      "current_state_identity": "OBSERVABLE_10D__FIRST_TRADABLE_OPEN_FORCED_EXIT",
+      "semantics": "Stateful daily MTM YEARLY_RESET execution uses the fixed decision-time OBSERVABLE_10D eligibility filter. At G=0 an untradable lot remains separately-accounted locked exposure at last decision-time valuation; it is liquidated only at the first later source-backed tradable open. No target-cap breach, same-day fabricated sale, live-performance claim, or upstream feedback is introduced.",
+      "provenance": [
+        "RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md",
+        "DATA/derived/job2_block_g/final_cross_candidate_review_20260921_v1/cross_candidate_execution_matrix.csv",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "identity": "JOB2_LIFECYCLE_FREEZE__OBSERVABLE_10D__FIRST_TRADABLE_OPEN_FORCED_EXIT",
+    "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED",
+    "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY",
+    "representation_migration_only": false
+  },
+  "candidates": [
+    {
+      "identity": "NO_FILTER",
+      "disposition": "RETAINED_COMPARISON_EVIDENCE",
+      "evidence": "RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md",
+      "candidate_id": "NO_FILTER"
+    },
+    {
+      "identity": "OBSERVABLE_5D",
+      "disposition": "RETAINED_COMPARISON_EVIDENCE",
+      "evidence": "RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md",
+      "candidate_id": "OBSERVABLE_5D"
+    },
+    {
+      "identity": "OBSERVABLE_20D",
+      "disposition": "REJECTED_FOR_FREEZE",
+      "evidence": "RESULTS/JOB2_FINAL_CROSS_CANDIDATE_REVIEW_20260921.md",
+      "candidate_id": "OBSERVABLE_20D"
+    },
+    {
+      "candidate_id": "JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921::INTEGRATED_BASELINE_V1",
+      "identity": "INTEGRATED_BASELINE_V1",
+      "lifecycle": "CANDIDATE",
+      "disposition": "NO_CHANGE_RESEARCH_BASELINE_REFERENCE_NOT_NEW_FREEZE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "INTEGRATED_BASELINE_V1",
+      "historical_provenance": {
+        "commit": "5be3d6f7ca90144bfbfff754c513d3992d8195dd",
+        "timestamp": "2026-09-21T22:40:23+08:00",
+        "ancestry_index": 558,
+        "task_id": "JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921",
+        "effective_job": "JOB3",
+        "authority_mode": "ROADMAP_JOB"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "exact_definition": "Exactly Job2 frozen COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT; no new Freeze.",
+        "source_evidence": [
+          "RESULTS/JOB3_ATTRIBUTION_THROUGH_INTEGRATED_BASELINE_20260921.md",
+          "DATA/derived/job3_attribution/integrated_baseline_20260921_v1/job3_attribution_manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "INTEGRATED_BASELINE_V1",
+          "task_id": "JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921",
+          "commit": "5be3d6f7",
+          "disposition": "NO_CHANGE_RESEARCH_BASELINE_REFERENCE_NOT_NEW_FREEZE",
+          "primary_owner": "Portfolio / Execution",
+          "affected_modules": [],
+          "definition": "Exactly Job2 frozen COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT; no new Freeze.",
+          "evidence": [
+            "RESULTS/JOB3_ATTRIBUTION_THROUGH_INTEGRATED_BASELINE_20260921.md",
+            "DATA/derived/job3_attribution/integrated_baseline_20260921_v1/job3_attribution_manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5be3d6f7ca90144bfbfff754c513d3992d8195dd"
+      }
+    },
+    {
+      "candidate_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924::RET20_LIFECYCLE_PLUS_5",
+      "identity": "RET20_LIFECYCLE_PLUS_5",
+      "lifecycle": "CANDIDATE",
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "RET20_LIFECYCLE_PLUS_5",
+      "historical_provenance": {
+        "commit": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49",
+        "timestamp": "2026-09-25T03:40:39+08:00",
+        "ancestry_index": 599,
+        "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+        "effective_job": "JOB3",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Exit/V4/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925::JOB4_GCOND_ENTRY_DELAY1",
+      "identity": "JOB4_GCOND_ENTRY_DELAY1",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_AFTER_ROBUSTNESS_VALIDATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "JOB4_GCOND_ENTRY_DELAY1",
+      "historical_provenance": {
+        "commit": "1b16d6d61a11fd200584dd75a79fa2bf79f5bb07",
+        "timestamp": "2026-09-26T13:04:27+08:00",
+        "ancestry_index": 644,
+        "task_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_TRANSITION"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_20260925/candidate_registry.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Entry/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926::revenue_center",
+      "identity": "revenue_center",
+      "lifecycle": "CANDIDATE",
+      "disposition": "runner_up",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "revenue_center",
+      "historical_provenance": {
+        "commit": "300ecc7b64d931370539cab76e0573e87afab2dd",
+        "timestamp": "2026-09-26T15:35:36+08:00",
+        "ancestry_index": 657,
+        "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_final_integrated_20260926/candidate_registry_and_rejection_ledger.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V7/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926::revenue_strong",
+      "identity": "revenue_strong",
+      "lifecycle": "CANDIDATE",
+      "disposition": "survivor",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "revenue_strong",
+      "historical_provenance": {
+        "commit": "300ecc7b64d931370539cab76e0573e87afab2dd",
+        "timestamp": "2026-09-26T15:35:36+08:00",
+        "ancestry_index": 657,
+        "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_final_integrated_20260926/candidate_registry_and_rejection_ledger.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V7/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926::exit10",
+      "identity": "exit10",
+      "lifecycle": "CANDIDATE",
+      "disposition": "finalist",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "exit10",
+      "historical_provenance": {
+        "commit": "300ecc7b64d931370539cab76e0573e87afab2dd",
+        "timestamp": "2026-09-26T15:35:36+08:00",
+        "ancestry_index": 657,
+        "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_final_integrated_20260926/candidate_registry_and_rejection_ledger.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Exit/V5/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926::RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+      "identity": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RESEARCH_FINALIST_NOT_FROZEN",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+      "historical_provenance": {
+        "commit": "300ecc7b64d931370539cab76e0573e87afab2dd",
+        "timestamp": "2026-09-26T15:35:36+08:00",
+        "ancestry_index": 657,
+        "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "decision": {
+          "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+          "terminal_outcome": "JOB4_FINAL_MODEL_CANDIDATE__AWAITING_USER_FREEZE",
+          "candidate": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+          "status": "RESEARCH_ONLY_NOT_FROZEN",
+          "uses_2026_outcomes": false,
+          "invested_years": 8,
+          "positive_years_vs_frozen": 7,
+          "mean_effect_vs_frozen_pp": 7.877723352117009,
+          "strongest_year": 2018,
+          "mean_effect_ex_strongest_pp": 5.989917514460964,
+          "all_cap_invariants_pass": true,
+          "maximum_cap_shortfall": 1.6298145055770874e-08,
+          "cap_shortfall_sessions": 0,
+          "market_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+          "benchmark_status": "FORMAL_0050_SOURCE_BACKED__STRATEGY_ACCOUNTING_QUALIFIED",
+          "automatic_freeze": false
+        },
+        "sources": [
+          {
+            "path": "CODE/research/run_job4_final_integrated_search.py",
+            "git_commit": "300ecc7b64d931370539cab76e0573e87afab2dd",
+            "git_blob": "983e8b696f79d3a0b85fa3293a4c343cc8459586",
+            "sha256": "0b8cb280d3acf35859a7dfe481151db41da309d714096791dc04df4c6d86c719",
+            "hash_mode": "UTF8_LF"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_allocation034",
+      "identity": "a1_allocation034",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_allocation034",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_ret20_allocation034",
+      "identity": "a1_ret20_allocation034",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_ret20_allocation034",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_ret20_allocation034_revenue_strong",
+      "identity": "a1_ret20_allocation034_revenue_strong",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_ret20_allocation034_revenue_strong",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_ret20_center",
+      "identity": "a1_ret20_center",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_ret20_center",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_ret20_revenue_strong",
+      "identity": "a1_ret20_revenue_strong",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_ret20_revenue_strong",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_ret20_strong",
+      "identity": "a1_ret20_strong",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_ret20_strong",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::a1_revenue_strong",
+      "identity": "a1_revenue_strong",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "a1_revenue_strong",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/a1_im_candidate_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b1_band10",
+      "identity": "b1_band10",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b1_band10",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b1_band10",
+          "candidate_id": "B1_BAND10",
+          "mean_return": "0.13724101133994332",
+          "profit_sum_ntd": "1235169.1020594898",
+          "positive_years": "7",
+          "worst_year_return": "-0.060697676933921",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "119211836.11356564",
+          "action_count": "66324",
+          "mean_tracking_error": "0.27824579911031433",
+          "missed_target_notional_sum": "658778140.930064",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.3116370978327003",
+          "mean_return_excluding_strongest": "0.11544150052834869",
+          "profit_sum_excluding_strongest_ntd": "923532.0042267896"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b1_band10",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b1_band10",
+            "candidate_id": "B1_BAND10",
+            "mean_return": "0.13724101133994332",
+            "profit_sum_ntd": "1235169.1020594898",
+            "positive_years": "7",
+            "worst_year_return": "-0.060697676933921",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "119211836.11356564",
+            "action_count": "66324",
+            "mean_tracking_error": "0.27824579911031433",
+            "missed_target_notional_sum": "658778140.930064",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.3116370978327003",
+            "mean_return_excluding_strongest": "0.11544150052834869",
+            "profit_sum_excluding_strongest_ntd": "923532.0042267896"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b1_band20",
+      "identity": "b1_band20",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b1_band20",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b1_band20",
+          "candidate_id": "B1_BAND20",
+          "mean_return": "0.10116504501251082",
+          "profit_sum_ntd": "910485.4051125977",
+          "positive_years": "7",
+          "worst_year_return": "-0.0871099541057762",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "77552859.03822179",
+          "action_count": "23751",
+          "mean_tracking_error": "0.44819442991345465",
+          "missed_target_notional_sum": "1040257754.9172776",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2021",
+          "excluded_return": "0.2368946388740962",
+          "mean_return_excluding_strongest": "0.08419884577981265",
+          "profit_sum_excluding_strongest_ntd": "673590.7662385014"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b1_band20",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b1_band20",
+            "candidate_id": "B1_BAND20",
+            "mean_return": "0.10116504501251082",
+            "profit_sum_ntd": "910485.4051125977",
+            "positive_years": "7",
+            "worst_year_return": "-0.0871099541057762",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "77552859.03822179",
+            "action_count": "23751",
+            "mean_tracking_error": "0.44819442991345465",
+            "missed_target_notional_sum": "1040257754.9172776",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2021",
+            "excluded_return": "0.2368946388740962",
+            "mean_return_excluding_strongest": "0.08419884577981265",
+            "profit_sum_excluding_strongest_ntd": "673590.7662385014"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b1_band5",
+      "identity": "b1_band5",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b1_band5",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b1_band5",
+          "candidate_id": "B1_BAND5",
+          "mean_return": "0.1567804258130939",
+          "profit_sum_ntd": "1411023.8323178447",
+          "positive_years": "7",
+          "worst_year_return": "-0.0430160318698306",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "172437645.46530887",
+          "action_count": "165443",
+          "mean_tracking_error": "0.14245820169631546",
+          "missed_target_notional_sum": "340537701.8098599",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.367464011080185",
+          "mean_return_excluding_strongest": "0.1304449776547075",
+          "profit_sum_excluding_strongest_ntd": "1043559.8212376598"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b1_band5",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b1_band5",
+            "candidate_id": "B1_BAND5",
+            "mean_return": "0.1567804258130939",
+            "profit_sum_ntd": "1411023.8323178447",
+            "positive_years": "7",
+            "worst_year_return": "-0.0430160318698306",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "172437645.46530887",
+            "action_count": "165443",
+            "mean_tracking_error": "0.14245820169631546",
+            "missed_target_notional_sum": "340537701.8098599",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.367464011080185",
+            "mean_return_excluding_strongest": "0.1304449776547075",
+            "profit_sum_excluding_strongest_ntd": "1043559.8212376598"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b2_conviction_budget250",
+      "identity": "b2_conviction_budget250",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b2_conviction_budget250",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b2_conviction_budget250",
+          "candidate_id": "B_CONVICTION_BUDGET250",
+          "mean_return": "0.17270075516779673",
+          "profit_sum_ntd": "1554306.796510171",
+          "positive_years": "7",
+          "worst_year_return": "-0.042510542686079",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "228472453.48263687",
+          "action_count": "720544",
+          "mean_tracking_error": "0.029309300719992486",
+          "missed_target_notional_sum": "68752120.6153165",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.4178355901795891",
+          "mean_return_excluding_strongest": "0.14205890079132272",
+          "profit_sum_excluding_strongest_ntd": "1136471.2063305816"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b2_conviction_budget250",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b2_conviction_budget250",
+            "candidate_id": "B_CONVICTION_BUDGET250",
+            "mean_return": "0.17270075516779673",
+            "profit_sum_ntd": "1554306.796510171",
+            "positive_years": "7",
+            "worst_year_return": "-0.042510542686079",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "228472453.48263687",
+            "action_count": "720544",
+            "mean_tracking_error": "0.029309300719992486",
+            "missed_target_notional_sum": "68752120.6153165",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.4178355901795891",
+            "mean_return_excluding_strongest": "0.14205890079132272",
+            "profit_sum_excluding_strongest_ntd": "1136471.2063305816"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b2_deterioration_x_profit_budget250",
+      "identity": "b2_deterioration_x_profit_budget250",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b2_deterioration_x_profit_budget250",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b2_deterioration_x_profit_budget250",
+          "candidate_id": "B_DETERIORATION_X_PROFIT_BUDGET250",
+          "mean_return": "0.17092126801678334",
+          "profit_sum_ntd": "1538291.41215105",
+          "positive_years": "7",
+          "worst_year_return": "-0.0458775770319442",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "224423399.57737797",
+          "action_count": "701000",
+          "mean_tracking_error": "0.03881210167230964",
+          "missed_target_notional_sum": "91404468.84955229",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.4185180386322424",
+          "mean_return_excluding_strongest": "0.13997167168985095",
+          "profit_sum_excluding_strongest_ntd": "1119773.3735188076"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b2_deterioration_x_profit_budget250",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b2_deterioration_x_profit_budget250",
+            "candidate_id": "B_DETERIORATION_X_PROFIT_BUDGET250",
+            "mean_return": "0.17092126801678334",
+            "profit_sum_ntd": "1538291.41215105",
+            "positive_years": "7",
+            "worst_year_return": "-0.0458775770319442",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "224423399.57737797",
+            "action_count": "701000",
+            "mean_tracking_error": "0.03881210167230964",
+            "missed_target_notional_sum": "91404468.84955229",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.4185180386322424",
+            "mean_return_excluding_strongest": "0.13997167168985095",
+            "profit_sum_excluding_strongest_ntd": "1119773.3735188076"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b2_event_budget250",
+      "identity": "b2_event_budget250",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b2_event_budget250",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b2_event_budget250",
+          "candidate_id": "B_EVENT_BUDGET250",
+          "mean_return": "0.17330579129829984",
+          "profit_sum_ntd": "1559752.1216846986",
+          "positive_years": "7",
+          "worst_year_return": "-0.0391121503197235",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "229350117.19513598",
+          "action_count": "724242",
+          "mean_tracking_error": "0.028435531010836377",
+          "missed_target_notional_sum": "66762978.61608118",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.4203796753819735",
+          "mean_return_excluding_strongest": "0.14242155578784063",
+          "profit_sum_excluding_strongest_ntd": "1139372.446302725"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b2_event_budget250",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b2_event_budget250",
+            "candidate_id": "B_EVENT_BUDGET250",
+            "mean_return": "0.17330579129829984",
+            "profit_sum_ntd": "1559752.1216846986",
+            "positive_years": "7",
+            "worst_year_return": "-0.0391121503197235",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "229350117.19513598",
+            "action_count": "724242",
+            "mean_tracking_error": "0.028435531010836377",
+            "missed_target_notional_sum": "66762978.61608118",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.4203796753819735",
+            "mean_return_excluding_strongest": "0.14242155578784063",
+            "profit_sum_excluding_strongest_ntd": "1139372.446302725"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b2_largest_error_budget250",
+      "identity": "b2_largest_error_budget250",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b2_largest_error_budget250",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b2_largest_error_budget250",
+          "candidate_id": "B_LARGEST_ERROR_BUDGET250",
+          "mean_return": "0.17419802070752038",
+          "profit_sum_ntd": "1567782.1863676833",
+          "positive_years": "7",
+          "worst_year_return": "-0.0405597958036464",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "233761003.6814468",
+          "action_count": "722514",
+          "mean_tracking_error": "0.026326276308620236",
+          "missed_target_notional_sum": "61841433.41683347",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.424156652434063",
+          "mean_return_excluding_strongest": "0.14295319174170254",
+          "profit_sum_excluding_strongest_ntd": "1143625.5339336204"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b2_largest_error_budget250",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b2_largest_error_budget250",
+            "candidate_id": "B_LARGEST_ERROR_BUDGET250",
+            "mean_return": "0.17419802070752038",
+            "profit_sum_ntd": "1567782.1863676833",
+            "positive_years": "7",
+            "worst_year_return": "-0.0405597958036464",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "233761003.6814468",
+            "action_count": "722514",
+            "mean_tracking_error": "0.026326276308620236",
+            "missed_target_notional_sum": "61841433.41683347",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.424156652434063",
+            "mean_return_excluding_strongest": "0.14295319174170254",
+            "profit_sum_excluding_strongest_ntd": "1143625.5339336204"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::b2_profit_harvest_budget250",
+      "identity": "b2_profit_harvest_budget250",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_EXECUTION_THROTTLE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "b2_profit_harvest_budget250",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "run_id": "b2_profit_harvest_budget250",
+          "candidate_id": "B_PROFIT_HARVEST_BUDGET250",
+          "mean_return": "0.17243823666093866",
+          "profit_sum_ntd": "1551944.1299484477",
+          "positive_years": "7",
+          "worst_year_return": "-0.0464182224587366",
+          "worst_mdd": "-0.2386362264424296",
+          "turnover_notional": "227615143.55355003",
+          "action_count": "682595",
+          "mean_tracking_error": "0.04151967884691077",
+          "missed_target_notional_sum": "98149761.28814162",
+          "all_cap_invariants_pass": "True",
+          "excluded_year": "2020",
+          "excluded_return": "0.4236380962990345",
+          "mean_return_excluding_strongest": "0.14103825420617672",
+          "profit_sum_excluding_strongest_ntd": "1128306.0336494134"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/b_add_reduce_comparison.csv",
+          "sha256": "0d0ed244356d42e8ec4676995f00bd893688652a4551e2f01c4d380cf620b7da",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "b2_profit_harvest_budget250",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "run_id": "b2_profit_harvest_budget250",
+            "candidate_id": "B_PROFIT_HARVEST_BUDGET250",
+            "mean_return": "0.17243823666093866",
+            "profit_sum_ntd": "1551944.1299484477",
+            "positive_years": "7",
+            "worst_year_return": "-0.0464182224587366",
+            "worst_mdd": "-0.2386362264424296",
+            "turnover_notional": "227615143.55355003",
+            "action_count": "682595",
+            "mean_tracking_error": "0.04151967884691077",
+            "missed_target_notional_sum": "98149761.28814162",
+            "all_cap_invariants_pass": "True",
+            "excluded_year": "2020",
+            "excluded_return": "0.4236380962990345",
+            "mean_return_excluding_strongest": "0.14103825420617672",
+            "profit_sum_excluding_strongest_ntd": "1128306.0336494134"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::c_dynamic_trend20",
+      "identity": "c_dynamic_trend20",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "c_dynamic_trend20",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_lifecycle_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Exit/V6/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::c_fixed_exit10",
+      "identity": "c_fixed_exit10",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "c_fixed_exit10",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_lifecycle_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Exit/V6/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::c_fixed_exit20",
+      "identity": "c_fixed_exit20",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "c_fixed_exit20",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_lifecycle_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Exit/V6/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::c_fixed_exit5",
+      "identity": "c_fixed_exit5",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_LIFECYCLE_OR_IM_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "c_fixed_exit5",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_lifecycle_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Exit/V6/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926::RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+      "identity": "RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RESEARCH_FINALIST_NOT_FROZEN",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+      "historical_provenance": {
+        "commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+        "timestamp": "2026-09-26T20:23:29+08:00",
+        "ancestry_index": 678,
+        "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "decision": {
+          "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+          "terminal": "JOB4_INTEGRATED_FINAL_CANDIDATE__AWAITING_USER_FREEZE",
+          "final_candidate": "RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+          "add_reduce_layer_survived": false,
+          "uses_2026_outcomes": false,
+          "same_rule_all_years": true,
+          "all_cap_invariants_pass": true,
+          "maximum_cap_shortfall": 2.7939677238464355e-09,
+          "year_date_identity_live_features": false,
+          "future_outcome_live_features": false,
+          "status": "RESEARCH_CANDIDATE_NOT_FROZEN",
+          "causal_decomposition": {
+            "baseline_mean_return": 0.14167308461486064,
+            "im_marginal": 0.040984872168833536,
+            "add_reduce_marginal": -0.00845993607617379,
+            "lifecycle_marginal_on_baseline": 0.00904197583516786,
+            "lifecycle_marginal_on_im": 0.01211235541781161,
+            "combined_effect": 0.044704669827458104,
+            "interaction_residual": 0.0031377578996305
+          }
+        },
+        "sources": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927::FRONT_MIDDLE_BACK",
+      "identity": "FRONT_MIDDLE_BACK",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_JOB3_RESEARCH_INCUMBENT_NOT_FROZEN",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "FRONT_MIDDLE_BACK",
+      "historical_provenance": {
+        "commit": "de36208f9b421aed275785c9d10643cea237bcb1",
+        "timestamp": "2026-09-27T15:27:26+08:00",
+        "ancestry_index": 717,
+        "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+        "effective_job": "JOB3",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "exact_definition": "FRONT RADAR ×0.50, MIDDLE current G + I×M power 1.20, BACK D62-F1-D1-CLOSE-DOWN-NEXTOPEN restricted to I-revenue-unconfirmed/non-high-precision; unchanged full cohort, next-observable open, zero-cost main matrix, current G.",
+        "source_evidence": [
+          "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+          "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv",
+          "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "FRONT_MIDDLE_BACK",
+          "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+          "commit": "de36208f",
+          "disposition": "RETAINED_JOB3_RESEARCH_INCUMBENT_NOT_FROZEN",
+          "primary_owner": "Portfolio / Execution",
+          "affected_modules": [
+            "Allocation / M",
+            "Exit"
+          ],
+          "definition": "FRONT RADAR ×0.50, MIDDLE current G + I×M power 1.20, BACK D62-F1-D1-CLOSE-DOWN-NEXTOPEN restricted to I-revenue-unconfirmed/non-high-precision; unchanged full cohort, next-observable open, zero-cost main matrix, current G.",
+          "evidence": [
+            "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+            "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv",
+            "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "de36208f9b421aed275785c9d10643cea237bcb1"
+      }
+    },
+    {
+      "candidate_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927::FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+      "identity": "FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "PRE_EXECUTION_RESEARCH_FINALIST_NOT_FROZEN",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+      "historical_provenance": {
+        "commit": "66de87e8f33b60a1da85832773bd9fc511137415",
+        "timestamp": "2026-09-27T20:30:47+08:00",
+        "ancestry_index": 727,
+        "task_id": "JOB4-PREFLIGHT-G-SEMANTIC-INTEGRATED-ROADMAP-JOB-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_TRANSITION"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "inherited_candidate": "FRONT_MIDDLE_BACK",
+        "G": "CURRENT",
+        "exact_definition": "RADAR .5; inherited Allocation034 and ret20/revenue score raised to 1.2; Dynamic Trend20 plus D62-F1-D1 BACK; Current G unchanged.",
+        "report": {
+          "path": "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
+          "git_commit": "66de87e8f33b60a1da85832773bd9fc511137415",
+          "git_blob": "641621141af3dd1dde9257ab318316e8ef607073",
+          "sha256": "673a56a3b48c578c1b6c9eb62a1224534aa8e19854d09d08413c68d62904b9c2",
+          "hash_mode": "UTF8_LF"
+        },
+        "lineage": {
+          "path": "DATA/derived/job4_preexecution_integration_20260927/exact_lineage_source_manifest.csv",
+          "git_commit": "66de87e8f33b60a1da85832773bd9fc511137415",
+          "git_blob": "8d6dc45cd7c401fd189e159f430c590061db90ab",
+          "sha256": "f8f6bb14b1344ec83db02e2e940efaaf723be2a7545b7d3c0a356293ef22ee0e",
+          "hash_mode": "UTF8_LF"
+        }
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_RET20_011",
+      "identity": "COMPOSITE_RET20_011",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_RET20_011",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_RET20_101",
+      "identity": "COMPOSITE_RET20_101",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_RET20_101",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_RET20_110",
+      "identity": "COMPOSITE_RET20_110",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_RET20_110",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_RET20_111",
+      "identity": "COMPOSITE_RET20_111",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_RET20_111",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_101",
+      "identity": "COMPOSITE_SELECT_101",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_101",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_110",
+      "identity": "COMPOSITE_SELECT_110",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_110",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_111",
+      "identity": "COMPOSITE_SELECT_111",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_111",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::G_CLOSURE__EARLY_RISK_ORANGE90",
+      "identity": "G_CLOSURE__EARLY_RISK_ORANGE90",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_G_RESEARCH_VARIANT",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "G_CLOSURE__EARLY_RISK_ORANGE90",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/G_Market_Safety/V4/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::G_CLOSURE__FALSE_BRAKE_YELLOW75",
+      "identity": "G_CLOSURE__FALSE_BRAKE_YELLOW75",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_G_RESEARCH_VARIANT",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "G_CLOSURE__FALSE_BRAKE_YELLOW75",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/G_Market_Safety/V4/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::RET20_TILT150__GLOBAL",
+      "identity": "RET20_TILT150__GLOBAL",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "RET20_TILT150__GLOBAL",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::RET20_TILT150__GREEN",
+      "identity": "RET20_TILT150__GREEN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "RET20_TILT150__GREEN",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_FMB_MIDDLE130",
+      "identity": "ROBUST_FMB_MIDDLE130",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_FMB_MIDDLE130",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT070_NOCAP",
+      "identity": "ROBUST_SELECT070_NOCAP",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT070_NOCAP",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT110_CAP0125",
+      "identity": "ROBUST_SELECT110_CAP0125",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT110_CAP0125",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT110_SEL070",
+      "identity": "ROBUST_SELECT110_SEL070",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT110_SEL070",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::SELECT075__GLOBAL",
+      "identity": "SELECT075__GLOBAL",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SELECT075__GLOBAL",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::SIZING001__YELLOW_ORANGE",
+      "identity": "SIZING001__YELLOW_ORANGE",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SIZING001__YELLOW_ORANGE",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Sizing/V3/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::ROBUST_SELECT110_SEL070",
+      "identity": "ROBUST_SELECT110_SEL070",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CANONICAL_RESEARCH_BASELINE_AT_EVENT__NOT_FROZEN",
+      "research_role": "HISTORICAL_BASELINE_AT_FORMATION_EVENT",
+      "source_candidate_id": "ROBUST_SELECT110_SEL070",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "canonical_research_baseline_identity": "JOB4_RESEARCH_BASELINE_V2",
+        "definition_parameters": {
+          "select_ret20_percentile": 0.7,
+          "yellow_orange_per_code_ceiling": 0.01,
+          "G": "CURRENT",
+          "FMB": "FRONT.5_MIDDLE1.2_BACK_D62_F1_D1"
+        },
+        "decision_record": {
+          "path": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/decision_record.json",
+          "git_commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+          "git_blob": "67ba255e1b06858652d880dbb069372c11d33e87",
+          "sha256": "a20e0305c7cf88d69dd7255d14497f06427d82c693f4b529287cf9a5e6968646",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_evidence": [
+          "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/decision_record.json"
+        ],
+        "decision": {
+          "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+          "status": "COMPLETE_RESEARCH_DECISION_PACKAGE",
+          "terminal_gate": "JOB4_BASELINE_V2_YELLOW75_SALVAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
+          "primary_objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN",
+          "annual_vector_definition": "exp(mean(log(1+yearly_return_2018_to_2025)))-1; YEARLY_RESET diagnostic, not continuous funded NAV",
+          "canonical_research_baseline": "ROBUST_SELECT110_SEL070_WITH_CURRENT_G",
+          "canonical_baseline_maturity": "PRE_EXECUTION_RESEARCH_BASELINE/PIT_PROXY_RESEARCH_ONLY/NOT_FROZEN",
+          "prior_incumbent_evidence": "FRONT_MIDDLE_BACK",
+          "preferred_g_research_variant": "BASELINE_V2_YELLOW75",
+          "preferred_g_is_not_canonical_baseline": true,
+          "salvage_composite_is_user_gate_alternative_not_auto_adopted": true,
+          "measured_facts": {
+            "fmb_current_geo": 0.2395236532369521,
+            "fmb_yellow75_geo": 0.2473157653530878,
+            "baseline_v2_current_geo": 0.2628294853881737,
+            "baseline_v2_yellow75_geo": 0.2720147425404438,
+            "yellow75_increment_geo": 0.009185257152270088,
+            "yellow75_increment_geo_ex_strongest": 0.0035956756050863903,
+            "yellow75_2022_return_delta": -0.006376830266047802,
+            "yellow75_2022_mdd_delta": -0.0058784168812195114,
+            "best_measured_cube_cell": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "best_measured_cube_geo": 0.2787951489129656,
+            "best_measured_cube_geo_increment_vs_baseline_v2": 0.015965663524791895
+          },
+          "eligible_individuals": [
+            "RET20_TILT150__GREEN",
+            "ROBUST_SELECT110_CAP0125",
+            "COMPOSITE_SELECT_110",
+            "ROBUST_FMB_MIDDLE130",
+            "RET20_TILT150__GLOBAL"
+          ],
+          "governance": {
+            "job4_5_authorized": false,
+            "freeze_authorized": false,
+            "production_promotion_authorized": false,
+            "uses_2026_outcomes": false,
+            "quarantine_archive_deletion_authorized": false
+          },
+          "evidence": [
+            "yellow75_baseline_v2_interaction_annual.csv",
+            "yellow75_baseline_v2_interaction_summary.csv",
+            "salvage_candidate_long_horizon_comparison.csv",
+            "salvage_composite_ablation.csv",
+            "salvage_composite_cell_summary.csv",
+            "jev_survivor_ranking.json"
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::SALVAGE_RET20_GREEN_CURRENT_G",
+      "identity": "SALVAGE_RET20_GREEN_CURRENT_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_SALVAGE_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SALVAGE_RET20_GREEN_CURRENT_G",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_candidate_long_horizon_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V12/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::SALVAGE_MIDDLE130_CURRENT_G",
+      "identity": "SALVAGE_MIDDLE130_CURRENT_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_SALVAGE_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SALVAGE_MIDDLE130_CURRENT_G",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_candidate_long_horizon_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V12/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::SALVAGE_RET20_GLOBAL_CURRENT_G",
+      "identity": "SALVAGE_RET20_GLOBAL_CURRENT_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_SALVAGE_RESEARCH",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SALVAGE_RET20_GLOBAL_CURRENT_G",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_candidate_long_horizon_comparison.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Allocation_M/V12/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::BASELINE_V2_YELLOW75_G",
+      "identity": "BASELINE_V2_YELLOW75_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "YELLOW75_V2_INTEGRATION_TRADEOFF",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BASELINE_V2_YELLOW75_G",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "mask": "001",
+          "candidate_id": "BASELINE_V2_YELLOW75_G",
+          "geometric_return": "0.27201474254044383",
+          "arithmetic_mean_return": "0.28824798896743353",
+          "return2022": "-0.0380502540178343",
+          "mdd2022": "-0.1132362961310218",
+          "worst_mdd": "-0.2207444548081903",
+          "annual_sha256": "74934459816857ab8a0e63fa3da231160c8182e1d076c6dfd380c07ad6475753"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_baseline_v2_salvage.py",
+            "git_commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+            "git_blob": "a26c4467f1abbc5855e3f3aaeee2b507d38a0bb6",
+            "sha256": "6433fd8acde7600fd47a6ef25748a45548e4ebf505205fe31ec5394c2dd97416",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+          "sha256": "96127adc8c49d5b0a8ea854536aa0ffb2e747241f1399d6a8ea427fb96840006",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "BASELINE_V2_YELLOW75_G",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "mask": "001",
+            "candidate_id": "BASELINE_V2_YELLOW75_G",
+            "geometric_return": "0.27201474254044383",
+            "arithmetic_mean_return": "0.28824798896743353",
+            "return2022": "-0.0380502540178343",
+            "mdd2022": "-0.1132362961310218",
+            "worst_mdd": "-0.2207444548081903",
+            "annual_sha256": "74934459816857ab8a0e63fa3da231160c8182e1d076c6dfd380c07ad6475753"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+      "identity": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPOSITE_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "mask": "110",
+          "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+          "geometric_return": "0.26949082294316445",
+          "arithmetic_mean_return": "0.28337648502401297",
+          "return2022": "-0.0285698798645998",
+          "mdd2022": "-0.1049346603143515",
+          "worst_mdd": "-0.2210771469011149",
+          "annual_sha256": "5aae666ae01166979e4d98fe69c7c416450281adc25ae44479ca9d2e0ea03571"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_baseline_v2_salvage.py",
+            "git_commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+            "git_blob": "a26c4467f1abbc5855e3f3aaeee2b507d38a0bb6",
+            "sha256": "6433fd8acde7600fd47a6ef25748a45548e4ebf505205fe31ec5394c2dd97416",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+          "sha256": "96127adc8c49d5b0a8ea854536aa0ffb2e747241f1399d6a8ea427fb96840006",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "mask": "110",
+            "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_CURRENT_G",
+            "geometric_return": "0.26949082294316445",
+            "arithmetic_mean_return": "0.28337648502401297",
+            "return2022": "-0.0285698798645998",
+            "mdd2022": "-0.1049346603143515",
+            "worst_mdd": "-0.2210771469011149",
+            "annual_sha256": "5aae666ae01166979e4d98fe69c7c416450281adc25ae44479ca9d2e0ea03571"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "identity": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPOSITE_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "mask": "111",
+          "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+          "geometric_return": "0.2787951489129656",
+          "arithmetic_mean_return": "0.2952671335085755",
+          "return2022": "-0.0361345932104213",
+          "mdd2022": "-0.111904706414586",
+          "worst_mdd": "-0.2209209818704409",
+          "annual_sha256": "74649ece4ec9c9bc7972b7baf3a774b77cbd75eb538d1ea02b73d6343334adb2"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_baseline_v2_salvage.py",
+            "git_commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+            "git_blob": "a26c4467f1abbc5855e3f3aaeee2b507d38a0bb6",
+            "sha256": "6433fd8acde7600fd47a6ef25748a45548e4ebf505205fe31ec5394c2dd97416",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/salvage_composite_cell_summary.csv",
+          "sha256": "96127adc8c49d5b0a8ea854536aa0ffb2e747241f1399d6a8ea427fb96840006",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "mask": "111",
+            "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "geometric_return": "0.2787951489129656",
+            "arithmetic_mean_return": "0.2952671335085755",
+            "return2022": "-0.0361345932104213",
+            "mdd2022": "-0.111904706414586",
+            "worst_mdd": "-0.2209209818704409",
+            "annual_sha256": "74649ece4ec9c9bc7972b7baf3a774b77cbd75eb538d1ea02b73d6343334adb2"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928::SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "identity": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CANONICAL_RESEARCH_BASELINE_AT_EVENT__NOT_FROZEN",
+      "research_role": "HISTORICAL_BASELINE_AT_FORMATION_EVENT",
+      "source_candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "historical_provenance": {
+        "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+        "timestamp": "2026-09-28T11:15:59+08:00",
+        "ancestry_index": 732,
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "canonical_research_baseline_identity": "JOB4_RESEARCH_BASELINE_V3",
+        "definition_parameters": {
+          "select_ret20_percentile": 0.7,
+          "front_radar": 0.5,
+          "middle_power": 1.3,
+          "green_ret20_tilt": 1.5,
+          "G": "FALSE_BRAKE_YELLOW75",
+          "yellow_orange_per_code_ceiling": 0.01,
+          "lifecycle": "inherited FMB BACK"
+        },
+        "decision_record": {
+          "path": "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/baseline_v3_decision.json",
+          "git_commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+          "git_blob": "de08c494bacc8ee4290e9b9de0c10b5932e0d321",
+          "sha256": "e4b806a9584ded46613ef5049dad2c9d26aa9c344b7d020cb950420daddd1643",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_evidence": [
+          "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/baseline_v3_decision.json"
+        ],
+        "decision": {
+          "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+          "status": "COMPLETE_RESEARCH_DECISION",
+          "adopted_research_baseline": {
+            "id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "baseline_id": "JOB4_RESEARCH_BASELINE_V3",
+            "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+            "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+            "freeze": false,
+            "geometric_2018_2025": 0.2787951489129656
+          },
+          "prior_evidence": [
+            "JOB4_RESEARCH_BASELINE_V2",
+            "FRONT_MIDDLE_BACK"
+          ],
+          "resolver": {
+            "id": "V3_STATE_RESOLVER",
+            "geometric_2018_2025": 0.2792226719871082,
+            "delta_pp": 0.0427523074142621,
+            "disposition": "EXPLORATORY_NOT_MATERIAL_REPLACEMENT"
+          },
+          "best_beta_proxy": {
+            "id": "V3_PLUS_BETA_NON_RED",
+            "geometric_2018_2025": 0.2821250052874037,
+            "delta_pp": 0.3329856374438167,
+            "disposition": "DIAGNOSTIC_UPPER_BOUND_ONLY_NOT_EXECUTABLE"
+          },
+          "benchmark_gap_closure": false,
+          "job4_5_authorized": false,
+          "freeze_authorized": false,
+          "terminal_gate": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
+        }
+      }
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928::V3_STATE_RESOLVER",
+      "identity": "V3_STATE_RESOLVER",
+      "lifecycle": "CANDIDATE",
+      "disposition": "MARGINAL_EXPLORATORY_STATE_RESOLVER",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "V3_STATE_RESOLVER",
+      "historical_provenance": {
+        "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+        "timestamp": "2026-09-28T11:15:59+08:00",
+        "ancestry_index": 732,
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/alpha_beta_resolver_candidates.csv",
+      "reference_dependencies": {
+        "Core": [
+          "EXECUTION_ACCOUNTING",
+          "EXECUTION_TRADING_CALENDAR"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Select/V5/MODULE_VERSION.json"
+    }
+  ],
+  "reference_dependencies": {
+    "Core": [
+      "EXECUTION_ACCOUNTING",
+      "EXECUTION_TRADING_CALENDAR"
+    ]
+  },
+  "validation": {
+    "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "transaction_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930::H17.1",
+    "event_ids": [
+      "E17.1.073"
+    ],
+    "status": "PASS",
+    "reference_completeness": "PASS",
+    "kind": "HISTORICAL_LIFECYCLE_RECONCILIATION",
+    "historical_event": {
+      "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+      "timestamp": "2026-09-28T11:15:59+08:00",
+      "ancestry_index": 732,
+      "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+      "effective_job": "JOB4",
+      "authority_mode": "GOVERNANCE_REOPEN"
+    },
+    "reconciliation_date": "2026-09-30",
+    "freeze_semantic_identity_unchanged": true,
+    "research_replay_performed": false,
+    "evidence_manifest": "DATA/derived/gov_model_lifecycle_reconcile_20260930/terminal_manifest.json"
+  },
+  "previous_version": "MODEL/modules/Portfolio_Execution/V13/MODULE_VERSION.json",
+  "research_state": {
+    "canonical_research_baseline_at_event": {
+      "identity": "JOB4_RESEARCH_BASELINE_V3",
+      "candidate_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928::SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V13/MODULE_VERSION.json",
+      "authority": {
+        "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+        "timestamp": "2026-09-28T11:15:59+08:00",
+        "ancestry_index": 732,
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "status": "CANONICAL_RESEARCH_BASELINE__PIT_PROXY_ONLY__NOT_FROZEN"
+    },
+    "freeze_current_unchanged": true,
+    "baseline_scope": "Historical as of this transaction; later candidates do not replace approved baseline.",
+    "maturity": "PIT_PROXY_RESEARCH_ONLY",
+    "production_authorized": false,
+    "uses_2026_outcomes": false
+  }
+}

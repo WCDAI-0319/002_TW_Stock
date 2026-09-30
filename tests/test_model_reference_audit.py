@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import unittest
@@ -20,11 +21,16 @@ class ModelReferenceAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('PASS', result.stdout)
 
-    def test_latest_owner_points_to_the_lifecycle_freeze_snapshot(self):
+    def test_latest_owner_preserves_the_lifecycle_freeze_in_research_successors(self):
         from tools.model_reference_audit import owner_paths
         owners, issues = owner_paths(ROOT)
         self.assertEqual([], issues)
-        self.assertIn('MODEL/modules/Exit/V2/MODULE_VERSION.json', owners)
+        exits = [path for path in owners if path.startswith('MODEL/modules/Exit/')]
+        self.assertEqual(1, len(exits))
+        latest = json.loads((ROOT / exits[0]).read_text(encoding='utf-8'))
+        frozen = json.loads((ROOT / 'MODEL/modules/Exit/V2/MODULE_VERSION.json').read_text(encoding='utf-8'))
+        self.assertEqual(frozen['freeze'], latest['freeze'])
+        self.assertEqual(frozen['lanes'], latest['lanes'])
 
     def test_freeze_profile_accepts_lifecycle_snapshot_with_explicit_proxy_limitation(self):
         result = self.run_audit('freeze')

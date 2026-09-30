@@ -1,9 +1,15 @@
 import json
+import copy
+import hashlib
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from tools.model_lifecycle_audit import (
+    MARKER, audit_lifecycle, audit_terminal_lifecycle, terminal_scope,
+    latest_chains,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +122,372 @@ class ModelVersionAuditTests(unittest.TestCase):
             result = self.run_audit(repo, 'cutover')
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertIn('REFERENCE_DEPENDENCY_LANES_MISMATCH:Select', result.stdout)
+
+
+class ReverseModelCompletenessTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.write('RESULTS/report.md', 'Task: TASK\nStatus: COMPLETE\n')
+        self.write('DATA/candidates.csv', 'candidate_id,cost,requires_model_version\nA,10,true\nA,25,true\nD,10,false\n')
+        self.v2 = 'MODEL/modules/Sizing/V2/MODULE_VERSION.json'
+        self.v3 = 'MODEL/modules/Sizing/V3/MODULE_VERSION.json'
+        prior = {'schema': 'MODULE_VERSION_V1', 'module': 'Sizing', 'version': 'V2',
+                 'architecture_version': 'TEST', 'lanes': {'Core': {'state': 'FROZEN'}},
+                 'freeze': {'identity': 'PRESERVED'}, 'candidates': [],
+                 'reference_dependencies': {'Core': []},
+                 'validation': {'transaction_id': 'OLD', 'status': 'PASS', 'reference_completeness': 'PASS'}}
+        self.write_json(self.v2, prior)
+        self.current = copy.deepcopy(prior)
+        self.current.update(version='V3', previous_version=self.v2,
+                            candidates=[{'candidate_id': 'A', 'definition': {'size': 0.5}, 'freeze_status': 'NOT_FROZEN'}])
+        self.current['validation'].update(transaction_id='TRANSACTION', task_id='TASK', event_ids=['EVENT'])
+        self.write_json(self.v3, self.current)
+        self.latest(self.v3)
+        self.scope = {'task_id': 'TASK', 'mainline_job': 'JOB4_5', 'status': 'COMPLETE',
+                      'terminal_evidence': 'RESULTS/report.md', 'terminal_manifest': 'DATA/terminal_manifest.json',
+                      'model_lifecycle_evidence': ['DATA/candidates.csv']}
+        self.manifest = {**self.scope, 'model_lifecycle': {
+            'schema_version': 1, 'disposition': 'MODEL_EVENTS_REGISTERED',
+            'evidence_inventory': [{**self.binding('DATA/candidates.csv'), 'format': 'csv', 'identity_column': 'candidate_id', 'materiality_key': 'requires_model_version'}],
+            'source_dispositions': [
+                {'source_path': 'DATA/candidates.csv', 'source_identity': 'A', 'classification': 'MATERIAL_CANDIDATE', 'event_id': 'EVENT'},
+                {'source_path': 'DATA/candidates.csv', 'source_identity': 'D', 'classification': 'DIAGNOSTIC_ONLY', 'reason': 'Nonretained ablation'}],
+            'events': [{'event_id': 'EVENT', 'candidate_id': 'A', 'event_type': 'CANDIDATE_FORMED',
+                        'transaction_id': 'TRANSACTION', 'snapshots': [{'module': 'Sizing', **self.binding(self.v3)}]}],
+            'no_candidate_assertion': None}}
+        self.refresh_coverage()
+
+    def write(self, relative, text):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding='utf-8')
+
+    def write_json(self, relative, obj):
+        self.write(relative, json.dumps(obj))
+
+    def binding(self, relative):
+        raw = (self.root / relative).read_bytes().replace(b'\r\n', b'\n')
+        return {'path': relative, 'sha256': hashlib.sha256(raw).hexdigest(), 'hash_mode': 'UTF8_LF'}
+
+    def latest(self, relative):
+        self.write('MODEL/LATEST_MODEL.md', '| Sizing | `' + relative + '` |\n')
+
+    def errors(self):
+        return audit_terminal_lifecycle(self.root, self.manifest, self.scope)
+
+    def assert_issue(self, expected):
+        self.assertTrue(any(expected in x for x in self.errors()), self.errors())
+
+    def refresh_coverage(self):
+        """Create independent expected-source facts for a legitimate fixture state."""
+        path = 'DATA/formation_coverage.json'
+        block = self.manifest['model_lifecycle']
+        block['evidence_inventory'] = [b for b in block['evidence_inventory'] if b.get('path') != path]
+        block['source_dispositions'] = [r for r in block['source_dispositions'] if r['source_path'] != path]
+        self.scope['model_lifecycle_evidence'] = [p for p in self.scope['model_lifecycle_evidence'] if p != path]
+        types = {e['event_id']: e['event_type'] for e in block['events']}
+        rows = []
+        for index, disposition in enumerate(block['source_dispositions']):
+            eid = disposition.get('event_id')
+            rows.append({'coverage_id': 'C' + str(index), 'source_path': disposition['source_path'],
+                         'source_identity': disposition['source_identity'], 'requires_model_version': eid is not None,
+                         'expected_classification': disposition['classification'], 'expected_event_id': eid,
+                         'expected_event_type': types.get(eid)})
+        self.write_json(path, {'rows': rows})
+        self.scope['model_lifecycle_evidence'].append(path)
+        block['evidence_inventory'].append({**self.binding(path), 'format': 'json', 'records_pointer': '/rows',
+                                           'identity_key': 'coverage_id', 'materiality_key': 'requires_model_version',
+                                           'role': 'FORMATION_COVERAGE'})
+        for row in rows:
+            declaration = {'source_path': path, 'source_identity': row['coverage_id'],
+                           'classification': row['expected_classification']}
+            if row['expected_event_id'] is not None:
+                declaration['event_id'] = row['expected_event_id']
+            else:
+                declaration['reason'] = 'Checked original source classification'
+            block['source_dispositions'].append(declaration)
+
+    def no_event(self):
+        block = self.manifest['model_lifecycle']
+        self.write('DATA/candidates.csv', 'candidate_id,cost,requires_model_version\nA,10,false\nD,10,false\n')
+        block['evidence_inventory'][0].update(self.binding('DATA/candidates.csv'))
+        block.update(disposition='NO_MODEL_EVENT', events=[], no_candidate_assertion={
+            'reason': 'Evidence review only', 'formation_count': 0, 'baseline_change_count': 0,
+            'candidate_definition_change_count': 0})
+        for row in block['source_dispositions']:
+            row.update(classification='REUSED_UNCHANGED', reason='Existing evidence only')
+            row.pop('event_id', None)
+        self.latest(self.v2)
+        (self.root / self.v3).unlink()
+        self.refresh_coverage()
+
+    def install_authority(self):
+        self.write('CENTRAL/WORKSPACE_POLICY.md', MARKER)
+        self.write_json('CENTRAL/ACTIVE_JOB_CONTRACT.json', {
+            'task_id': 'OLD_RESEARCH', 'mainline_job': 'JOB4_5', 'status': 'COMPLETE',
+            'terminal_manifest': 'DATA/old_manifest.json', 'governance_reopen': self.scope})
+        self.write_json('CENTRAL/MAINLINE_AUTHORIZATION.json', {'last_terminal_task_id': 'TASK'})
+        self.write_json(self.scope['terminal_manifest'], self.manifest)
+
+    def git(self, *args):
+        result = subprocess.run(['git', *args], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        return result.stdout.strip()
+
+    def test_registered_candidate_passes_and_preserves_freeze(self):
+        self.assertEqual([], self.errors())
+        self.assertEqual({'identity': 'PRESERVED'}, self.current['freeze'])
+
+    def test_immutable_legacy_v2_identity_fields_and_real_module_names_remain_compatible(self):
+        legacy = json.loads((self.root / self.v2).read_text())
+        legacy['candidates'] = [{'identity': 'OLD_DIAGNOSTIC', 'disposition': 'REJECTED'}]
+        self.write_json(self.v2, legacy)
+        self.current['candidates'].append({'identity': 'OLD_DIAGNOSTIC', 'candidate_id': 'OLD_DIAGNOSTIC', 'disposition': 'REJECTED'})
+        self.write_json(self.v3, self.current)
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        before = (self.root / self.v2).read_bytes()
+        self.assertEqual([], self.errors())
+        self.assertEqual(before, (self.root / self.v2).read_bytes())
+        chains = latest_chains(ROOT)
+        self.assertIn('G / Market Safety', chains)
+        self.assertIn('Portfolio / Execution', chains)
+
+    def test_future_unregistered_candidate_and_omitted_declaration_fail(self):
+        self.current['candidates'] = []
+        self.write_json(self.v3, self.current)
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        self.assert_issue('CANDIDATE_MISSING_FROM_SNAPSHOT')
+        del self.manifest['model_lifecycle']
+        self.assert_issue('MISSING_MODEL_LIFECYCLE_DECLARATION')
+
+    def test_source_identity_omission_or_extra_or_duplicate_fails(self):
+        original = copy.deepcopy(self.manifest)
+        rows = self.manifest['model_lifecycle']['source_dispositions']
+        rows.pop()
+        self.assert_issue('SOURCE_COVERAGE_MISMATCH')
+        self.manifest = copy.deepcopy(original)
+        self.manifest['model_lifecycle']['source_dispositions'][1]['source_identity'] = 'INVENTED'
+        self.assert_issue('SOURCE_COVERAGE_MISMATCH')
+        self.manifest = original
+        self.manifest['model_lifecycle']['source_dispositions'].append(copy.deepcopy(original['model_lifecycle']['source_dispositions'][0]))
+        self.assert_issue('DUPLICATE_SOURCE_DISPOSITION')
+
+    def test_false_no_candidate_assertion_rejects_material_event(self):
+        self.manifest['model_lifecycle']['disposition'] = 'NO_MODEL_EVENT'
+        self.assert_issue('FALSE_NO_CANDIDATE_ASSERTION')
+
+    def test_false_diagnostic_label_cannot_hide_evidenced_candidate(self):
+        self.manifest['model_lifecycle']['source_dispositions'][0].update(
+            classification='DIAGNOSTIC_ONLY', reason='False assertion')
+        self.assert_issue('FALSE_SOURCE_DISPOSITION')
+
+    def test_event_type_mutation_is_rejected_by_independent_coverage(self):
+        self.manifest['model_lifecycle']['events'][0]['event_type'] = 'BASELINE_CHANGED'
+        self.assert_issue('EVENT_TYPE_MISMATCH')
+
+    def test_original_untyped_catalog_cannot_be_downgraded_while_synthetic_event_remains(self):
+        block = self.manifest['model_lifecycle']
+        block['evidence_inventory'][0].pop('materiality_key')
+        original = block['source_dispositions'][0]
+        original.update(classification='DIAGNOSTIC_ONLY', reason='False downgrade')
+        original.pop('event_id')
+        self.assert_issue('SOURCE_EXPECTATION_MISMATCH')
+
+    def test_untyped_catalog_missing_independent_coverage_is_rejected(self):
+        block = self.manifest['model_lifecycle']
+        block['evidence_inventory'][0].pop('materiality_key')
+        coverage = json.loads((self.root / 'DATA/formation_coverage.json').read_text())
+        coverage['rows'].pop()
+        self.write_json('DATA/formation_coverage.json', coverage)
+        block['evidence_inventory'][1].update(self.binding('DATA/formation_coverage.json'))
+        block['source_dispositions'].pop()
+        self.assert_issue('UNTYPED_SOURCE_COVERAGE_MISSING')
+
+    def baseline_event(self):
+        block = self.manifest['model_lifecycle']
+        block['events'][0]['event_type'] = 'BASELINE_CHANGED'
+        block['source_dispositions'][0]['classification'] = 'BASELINE_CHANGE'
+        self.refresh_coverage()
+        self.write_json('DATA/baseline_decision.json', {'approved': True, 'candidate_id': 'A'})
+        block['events'][0]['baseline_authorization_evidence'] = self.binding('DATA/baseline_decision.json')
+
+    def test_new_baseline_requires_explicit_separate_research_authorization(self):
+        self.baseline_event()
+        self.assert_issue('NEW_BASELINE_NOT_AUTHORIZED')
+        self.scope['research_baseline_authorizations'] = [{
+            'event_id': 'EVENT', 'candidate_id': 'A', 'approved': True,
+            'decision_evidence': self.binding('DATA/baseline_decision.json')}]
+        self.assertEqual([], self.errors())
+
+    def test_historical_baseline_requires_matching_provenance_and_bound_decision(self):
+        self.baseline_event()
+        self.current['validation']['kind'] = 'HISTORICAL_LIFECYCLE_RECONCILIATION'
+        provenance = {'commit': 'a' * 40, 'task_id': 'OLD_TASK', 'effective_job': 'JOB4'}
+        self.current['validation']['historical_event'] = provenance
+        self.current['candidates'][0]['historical_provenance'] = dict(provenance)
+        self.current['candidates'][0]['definition']['source_evidence'] = ['DATA/baseline_decision.json']
+        self.write_json(self.v3, self.current)
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        self.assertEqual([], self.errors())
+        self.current['candidates'][0]['historical_provenance']['commit'] = 'b' * 40
+        self.write_json(self.v3, self.current)
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        self.assert_issue('HISTORICAL_BASELINE_PROVENANCE_MISSING')
+
+    def test_no_event_requires_complete_evidence_and_integer_zero_counts(self):
+        self.no_event()
+        self.assertEqual([], self.errors())
+        self.manifest['model_lifecycle']['source_dispositions'].pop()
+        self.assert_issue('SOURCE_COVERAGE_MISMATCH')
+
+    def test_original_catalog_schema_is_immutable_but_typed_formation_evidence_is_required(self):
+        original = (self.root / 'DATA/candidates.csv').read_bytes()
+        self.write('DATA/legacy.csv', 'candidate_id\nA\nD\n')
+        block = self.manifest['model_lifecycle']
+        self.scope['model_lifecycle_evidence'].append('DATA/legacy.csv')
+        block['evidence_inventory'].append({**self.binding('DATA/legacy.csv'), 'format': 'csv', 'identity_column': 'candidate_id'})
+        for row in list(block['source_dispositions'][:2]):
+            block['source_dispositions'].append({**row, 'source_path': 'DATA/legacy.csv'})
+        self.refresh_coverage()
+        self.assertEqual([], self.errors())
+        self.assertEqual(original, (self.root / 'DATA/candidates.csv').read_bytes())
+        for binding in block['evidence_inventory']:
+            binding.pop('materiality_key', None)
+        self.assert_issue('TYPED_FORMATION_EVIDENCE_MISSING')
+
+    def test_snapshot_added_candidate_cannot_hide_behind_another_declared_event(self):
+        self.current['candidates'].append({'candidate_id': 'UNDECLARED', 'definition': {'size': 0.7}})
+        self.write_json(self.v3, self.current)
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        self.assert_issue('UNDECLARED_SNAPSHOT_CANDIDATE_DELTA')
+
+    def test_lying_no_event_cannot_hide_task_snapshot_or_new_material_source(self):
+        saved = copy.deepcopy(self.current)
+        self.no_event()
+        self.write_json(self.v3, saved)
+        self.assert_issue('TASK_SNAPSHOT_NOT_IN_LATEST_LINEAGE')
+
+    def test_evidence_hash_contract_inventory_and_transaction_fail_closed(self):
+        original = copy.deepcopy(self.manifest)
+        self.manifest['model_lifecycle']['evidence_inventory'][0]['sha256'] = '0' * 64
+        self.assert_issue('EVIDENCE_HASH_MISMATCH')
+        self.manifest = copy.deepcopy(original)
+        self.scope['model_lifecycle_evidence'].append('DATA/omitted.csv')
+        self.assert_issue('EVIDENCE_INVENTORY_MISMATCH')
+        self.scope['model_lifecycle_evidence'].pop()
+        self.manifest['model_lifecycle']['events'][0]['transaction_id'] = 'WRONG'
+        self.assert_issue('TRANSACTION_MISMATCH')
+
+    def test_older_event_reachable_from_latest_successor_passes(self):
+        successor = copy.deepcopy(self.current)
+        successor.update(version='V4', previous_version=self.v3)
+        successor['validation'].update(task_id='LATER', transaction_id='LATER', event_ids=['LATER'])
+        path = 'MODEL/modules/Sizing/V4/MODULE_VERSION.json'
+        self.write_json(path, successor)
+        self.latest(path)
+        self.assertEqual([], self.errors())
+
+    def test_stale_latest_and_missing_predecessor_fail(self):
+        self.latest(self.v2)
+        self.assert_issue('TASK_SNAPSHOT_NOT_IN_LATEST_LINEAGE')
+        self.latest(self.v3)
+        self.current.pop('previous_version')
+        self.write_json(self.v3, self.current)
+        self.assert_issue('PREDECESSOR_MISSING')
+
+    def test_primary_owner_reference_cross_module_passes_and_missing_module_fails(self):
+        prior = json.loads((self.root / self.v2).read_text())
+        prior['module'] = 'Portfolio / Execution'
+        p2 = 'MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json'
+        p3 = 'MODEL/modules/Portfolio_Execution/V3/MODULE_VERSION.json'
+        self.write_json(p2, prior)
+        downstream = copy.deepcopy(self.current)
+        downstream.update(module='Portfolio / Execution', previous_version=p2,
+                          candidates=[{'candidate_id': 'A', 'canonical_candidate_snapshot': self.v3}])
+        self.write_json(p3, downstream)
+        self.write('MODEL/LATEST_MODEL.md', f'| Sizing | `{self.v3}` |\n| Portfolio / Execution | `{p3}` |\n')
+        bindings = self.manifest['model_lifecycle']['events'][0]['snapshots']
+        bindings.append({'module': 'Portfolio / Execution', **self.binding(p3)})
+        self.assertEqual([], self.errors())
+        bindings.pop()
+        self.assert_issue('UNDECLARED_SNAPSHOT_CANDIDATE_DELTA')
+
+    def test_bad_owner_reference_and_unauthorized_freeze_change_fail(self):
+        self.current['candidates'][0]['canonical_candidate_snapshot'] = self.v2
+        self.write_json(self.v3, self.current)
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        self.assert_issue('CANDIDATE_OWNER_AMBIGUOUS')
+        self.current['candidates'][0].pop('canonical_candidate_snapshot')
+        self.current['freeze']['identity'] = 'UNAUTHORIZED'
+        self.write_json(self.v3, self.current)
+        self.write_json('CENTRAL/MAINLINE_AUTHORIZATION.json', {'freeze_authorized': False})
+        self.manifest['model_lifecycle']['events'][0]['snapshots'][0].update(self.binding(self.v3))
+        self.assert_issue('UNAUTHORIZED_FREEZE_DELTA')
+
+    def test_json_inventory_and_path_escape_are_checked(self):
+        self.write_json('DATA/observations.json', {'rows': [{'id': 'A', 'formed': True}, {'id': 'D', 'formed': False}]})
+        self.scope['model_lifecycle_evidence'] = ['DATA/observations.json']
+        block = self.manifest['model_lifecycle']
+        block['evidence_inventory'] = [{**self.binding('DATA/observations.json'), 'format': 'json', 'records_pointer': '/rows', 'identity_key': 'id', 'materiality_key': 'formed'}]
+        block['source_dispositions'] = block['source_dispositions'][:2]
+        for row in block['source_dispositions']:
+            row['source_path'] = 'DATA/observations.json'
+        self.refresh_coverage()
+        self.assertEqual([], self.errors())
+        block['evidence_inventory'][0]['path'] = '../outside.json'
+        self.scope['model_lifecycle_evidence'][0] = '../outside.json'
+        self.assert_issue('EVIDENCE_MISSING_OR_OUTSIDE_REPO')
+
+    def test_exact_governance_terminal_scope_not_old_research(self):
+        self.install_authority()
+        self.assertEqual([], audit_lifecycle(self.root, task_id='TASK', status='COMPLETE', evidence='RESULTS/report.md'))
+        self.assertTrue(audit_lifecycle(self.root, task_id='UNKNOWN', status='COMPLETE'))
+        self.assertTrue(audit_lifecycle(self.root, task_id='TASK', status='FAILED'))
+        scope = terminal_scope({'task_id': 'OLD', 'mainline_job': 'JOB4_5', 'governance_reopen': self.scope}, 'TASK')
+        self.assertEqual('TASK', scope['task_id'])
+
+    def test_policy_removal_and_changed_terminal_omission_fail_ci_base(self):
+        self.install_authority()
+        self.git('init')
+        self.git('config', 'user.name', 'Fixture')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('add', '.')
+        self.git('commit', '-m', 'activation fixture')
+        self.write('CENTRAL/WORKSPACE_POLICY.md', 'Marker removed')
+        self.assertIn('LIFECYCLE_POLICY_REMOVED_OR_DOWNGRADED', audit_lifecycle(self.root, base='HEAD'))
+        self.write('CENTRAL/WORKSPACE_POLICY.md', MARKER)
+        other = copy.deepcopy(self.manifest)
+        other['task_id'] = 'OTHER'
+        other.pop('model_lifecycle')
+        other['model_lifecycle_terminal_scope'] = {**self.scope, 'task_id': 'OTHER'}
+        self.write_json('DATA/new/terminal_manifest.json', other)
+        self.git('add', 'DATA/new/terminal_manifest.json')
+        self.assertIn('MISSING_MODEL_LIFECYCLE_DECLARATION', audit_lifecycle(self.root, base='HEAD'))
+
+    def test_git_base_rejects_untracked_snapshot_task_spoof_and_historical_rewrite(self):
+        self.install_authority()
+        self.git('init')
+        self.git('config', 'user.name', 'Fixture')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('add', '.')
+        self.git('commit', '-m', 'known snapshots')
+        successor = copy.deepcopy(self.current)
+        successor.update(version='V4', previous_version=self.v3)
+        successor['validation']['task_id'] = 'FORGED_OTHER_TASK'
+        p4 = 'MODEL/modules/Sizing/V4/MODULE_VERSION.json'
+        self.write_json(p4, successor)
+        self.latest(p4)
+        self.assertTrue(any('NEW_SNAPSHOT_TASK_MISMATCH' in error for error in audit_lifecycle(self.root, base='HEAD')))
+        successor['validation'].pop('task_id')
+        self.write_json(p4, successor)
+        self.assertTrue(any('NEW_SNAPSHOT_TASK_MISMATCH' in error for error in audit_lifecycle(self.root, base='HEAD')))
+        (self.root / p4).unlink()
+        self.latest(self.v3)
+        self.current['candidates'][0]['definition']['size'] = 999
+        self.write_json(self.v3, self.current)
+        self.assertTrue(any('IMMUTABLE_SNAPSHOT_CHANGED' in error for error in audit_lifecycle(self.root, base='HEAD')))
 
 
 if __name__ == '__main__':

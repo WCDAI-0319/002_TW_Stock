@@ -1,0 +1,1115 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Select",
+  "version": "V5",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {
+      "frozen_selector_identities": [
+        "B_PARENT_REFERENCE",
+        "B_SOFT_W0.5_S3.50"
+      ],
+      "semantics": "Frozen JOB80 Select identities, unchanged by Job2. PIT_PROXY_RESEARCH_ONLY limitation remains; no selector or threshold changed.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/Monster50/MONSTER50_CURRENT_DEFINITION.md",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    },
+    "Rapid20": {
+      "frozen_selector_identities": [
+        "D93_8_PARENT_UNCAPPED",
+        "REFINE_S_R0.450_V2.500_D36_ON",
+        "W_V2.100_R0.750_D36_ON"
+      ],
+      "semantics": "Frozen JOB80 Select identities, unchanged by Job2. PIT_PROXY_RESEARCH_ONLY limitation remains; no selector or threshold changed.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/Rapid20/RAPID20_CURRENT_DEFINITION.md",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "identity": "JOB2_LIFECYCLE_FREEZE__FROZEN_JOB1_SELECT",
+    "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED",
+    "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY",
+    "representation_migration_only": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_101",
+      "identity": "COMPOSITE_SELECT_101",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_101",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.75,
+          "ret20_tilt": null,
+          "tilt_scope": "GLOBAL",
+          "tilt_formula": "((1+1.5*(pct-.5))/(1+pct-.5))**1.2",
+          "yellow_orange_per_code_ceiling": null,
+          "fixed_lifecycle_extension": 10
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "COMPOSITE_SELECT_101",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "COMPOSITE_SELECT_101",
+            "mean_return": "0.2726600932369122",
+            "mean_0050_excess": "0.056426427986580596",
+            "delta_vs_fmb": "0.02047090139992471",
+            "positive_years_vs_fmb": "5",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.024138686745753986",
+            "delta_ex_strongest": "0.01229420255473678",
+            "delta_ex2020": "0.01229420255473678",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.01229420255473678",
+            "delta_ex_diagnostic": "0.02805355510113413",
+            "diagnostic_mean_delta": "0.007833145231242344",
+            "return2022": "-0.052307871463505",
+            "delta2022": "-0.0125317004219987",
+            "mdd2022": "-0.1333136240057797",
+            "worst_mdd": "-0.2386362264424296",
+            "mean_turnover": "35644361.02772285",
+            "mean_utilization": "0.7264875632777217",
+            "mean_effective_holdings": "159.933779821824",
+            "mean_leader_capital_day_share": "0.34646530888376603",
+            "bottom_half_pnl_drag_ntd": "-268431.9707253886",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_110",
+      "identity": "COMPOSITE_SELECT_110",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_110",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.75,
+          "ret20_tilt": null,
+          "tilt_scope": "GLOBAL",
+          "tilt_formula": "((1+1.5*(pct-.5))/(1+pct-.5))**1.2",
+          "yellow_orange_per_code_ceiling": 0.01,
+          "fixed_lifecycle_extension": null
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "COMPOSITE_SELECT_110",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "COMPOSITE_SELECT_110",
+            "mean_return": "0.27981671487005694",
+            "mean_0050_excess": "0.06358304961972533",
+            "delta_vs_fmb": "0.027627523033069434",
+            "positive_years_vs_fmb": "7",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.030320979285988807",
+            "delta_ex_strongest": "0.01847649509497157",
+            "delta_ex2020": "0.01847649509497157",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.01847649509497157",
+            "delta_ex_diagnostic": "0.022953546362150613",
+            "diagnostic_mean_delta": "0.03541748415126747",
+            "return2022": "-0.0310622977923141",
+            "delta2022": "0.008713873249192199",
+            "mdd2022": "-0.1095996176929738",
+            "worst_mdd": "-0.2234761516628141",
+            "mean_turnover": "35737239.51613391",
+            "mean_utilization": "0.6883573375758536",
+            "mean_effective_holdings": "142.13946563595556",
+            "mean_leader_capital_day_share": "0.3855881940928546",
+            "bottom_half_pnl_drag_ntd": "-252597.50632021477",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::COMPOSITE_SELECT_111",
+      "identity": "COMPOSITE_SELECT_111",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "COMPOSITE_SELECT_111",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.75,
+          "ret20_tilt": null,
+          "tilt_scope": "GLOBAL",
+          "tilt_formula": "((1+1.5*(pct-.5))/(1+pct-.5))**1.2",
+          "yellow_orange_per_code_ceiling": 0.01,
+          "fixed_lifecycle_extension": 10
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "COMPOSITE_SELECT_111",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "COMPOSITE_SELECT_111",
+            "mean_return": "0.2690467794551512",
+            "mean_0050_excess": "0.05281311420481958",
+            "delta_vs_fmb": "0.016857587618163722",
+            "positive_years_vs_fmb": "6",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.02021571534471008",
+            "delta_ex_strongest": "0.008371231153692885",
+            "delta_ex2020": "0.008371231153692885",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.008371231153692885",
+            "delta_ex_diagnostic": "0.017536293252352293",
+            "diagnostic_mean_delta": "0.015726411561182763",
+            "return2022": "-0.0252892858193121",
+            "delta2022": "0.014486885222194198",
+            "mdd2022": "-0.1128014754571596",
+            "worst_mdd": "-0.2137724079812909",
+            "mean_turnover": "34016610.54968864",
+            "mean_utilization": "0.6955874336058424",
+            "mean_effective_holdings": "161.4400594404076",
+            "mean_leader_capital_day_share": "0.34636606023022626",
+            "bottom_half_pnl_drag_ntd": "-237053.99386091603",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT070_NOCAP",
+      "identity": "ROBUST_SELECT070_NOCAP",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT070_NOCAP",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.7,
+          "yellow_orange_per_code_ceiling": null
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "ROBUST_SELECT070_NOCAP",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "ROBUST_SELECT070_NOCAP",
+            "mean_return": "0.28481337458694733",
+            "mean_0050_excess": "0.0685797093366157",
+            "delta_vs_fmb": "0.032624182749959846",
+            "positive_years_vs_fmb": "7",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.03510578864513701",
+            "delta_ex_strongest": "0.02326130445411983",
+            "delta_ex2020": "0.02326130445411983",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.02326130445411983",
+            "delta_ex_diagnostic": "0.03790712757867663",
+            "diagnostic_mean_delta": "0.023819274702098537",
+            "return2022": "-0.0564647470062407",
+            "delta2022": "-0.0166885759647344",
+            "mdd2022": "-0.1209740240261917",
+            "worst_mdd": "-0.2386362264424296",
+            "mean_turnover": "37456513.552758485",
+            "mean_utilization": "0.7264932436933769",
+            "mean_effective_holdings": "161.50977590015063",
+            "mean_leader_capital_day_share": "0.36515946950051015",
+            "bottom_half_pnl_drag_ntd": "-276348.52360999543",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT110_CAP0125",
+      "identity": "ROBUST_SELECT110_CAP0125",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT110_CAP0125",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.75,
+          "yellow_orange_per_code_ceiling": 0.0125
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "ROBUST_SELECT110_CAP0125",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "ROBUST_SELECT110_CAP0125",
+            "mean_return": "0.28076644376989035",
+            "mean_0050_excess": "0.06453277851955869",
+            "delta_vs_fmb": "0.028577251932902815",
+            "positive_years_vs_fmb": "6",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.030832998799060662",
+            "delta_ex_strongest": "0.01898851460804346",
+            "delta_ex2020": "0.01898851460804346",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.01898851460804346",
+            "delta_ex_diagnostic": "0.024800949100871383",
+            "diagnostic_mean_delta": "0.03487108998628854",
+            "return2022": "-0.0426314268530383",
+            "delta2022": "-0.0028552558115320023",
+            "mdd2022": "-0.1201305760697297",
+            "worst_mdd": "-0.2234761516628132",
+            "mean_turnover": "35773536.69261134",
+            "mean_utilization": "0.6969376100848002",
+            "mean_effective_holdings": "141.4259298398382",
+            "mean_leader_capital_day_share": "0.38487693215706587",
+            "bottom_half_pnl_drag_ntd": "-258001.26276663403",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::ROBUST_SELECT110_SEL070",
+      "identity": "ROBUST_SELECT110_SEL070",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "ROBUST_SELECT110_SEL070",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.7,
+          "yellow_orange_per_code_ceiling": 0.01
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "ROBUST_SELECT110_SEL070",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "ROBUST_SELECT110_SEL070",
+            "mean_return": "0.2766569374583262",
+            "mean_0050_excess": "0.06042327220799457",
+            "delta_vs_fmb": "0.024467745621338712",
+            "positive_years_vs_fmb": "7",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.025986975547993847",
+            "delta_ex_strongest": "0.014142491356976662",
+            "delta_ex2020": "0.014142491356976662",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.014142491356976662",
+            "delta_ex_diagnostic": "0.021536241000791472",
+            "diagnostic_mean_delta": "0.029353586655584112",
+            "return2022": "-0.0316734237517865",
+            "delta2022": "0.008102747289719797",
+            "mdd2022": "-0.1073578792498023",
+            "worst_mdd": "-0.2207424428319534",
+            "mean_turnover": "35677409.376604885",
+            "mean_utilization": "0.6939258753780846",
+            "mean_effective_holdings": "163.05127777313402",
+            "mean_leader_capital_day_share": "0.3632765965432436",
+            "bottom_half_pnl_drag_ntd": "-241079.77820537015",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927::SELECT075__GLOBAL",
+      "identity": "SELECT075__GLOBAL",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF_NOT_ADOPTED_AT_FORMATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "SELECT075__GLOBAL",
+      "historical_provenance": {
+        "commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+        "timestamp": "2026-09-27T23:51:51+08:00",
+        "ancestry_index": 729,
+        "task_id": "JOB4-CORRECTIVE-GCOND-JEV-REOPEN-20260927",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "inherited": "FRONT_MIDDLE_BACK; Current G; corrected shared-cash carrier",
+          "decision_record": {
+            "path": "DATA/derived/job4_corrective_gcond_jev_20260927/decision_record.json",
+            "sha256": "56f79a6c4cf98d9d5ba574c8d617f6c245898852a101d82165ef685ffab3381d",
+            "hash_mode": "UTF8_LF"
+          },
+          "select_ret20_percentile": 0.75,
+          "yellow_orange_per_code_ceiling": null
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_corrective_research.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "462efd495e34de5c052bdb2ff1550a6e93e305fd",
+            "sha256": "a9f000bd526f364f8ecb8de075e2bb6065d3cf41b8dec95bd1855094908135c8",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/job4_corrective_policies.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "cd81c42d072a2d2f7ebf2f9d42804959e80bad07",
+            "sha256": "270d829244c1f8a628a30b6a4d75f3070663e9a6a0a65214aa3061d56d1ab885",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_composites.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "f0a02342b3447f02878308be3095a879dcb5103c",
+            "sha256": "fb45cdb58d00856f130842027943c5bf3bf56d9f8278032c3eda32cd1c8e710a",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/run_job4_corrective_robustness.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "e4c888cb6c7becdd785025341ee828a12c2cd83e",
+            "sha256": "0e5e75ead0d29b4a7b48eb8a785e5df74e45f396df0761946a3dcf467742d774",
+            "hash_mode": "UTF8_LF"
+          },
+          {
+            "path": "CODE/research/build_job4_corrective_g_closure.py",
+            "git_commit": "40fd5e05f0dba19c0e30cd17da328d1a820d8bc3",
+            "git_blob": "2cacbb038fd0e2ae29de488923420b08e05c126f",
+            "sha256": "3dfed702067ab4419ad0b4330426d5026f28a796b27a757c7bc876357658fdef",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_corrective_gcond_jev_20260927/candidate_summary.csv",
+          "sha256": "82ffcf3f42d17c6f4c74cf777e98886d3464857a08acab46c3dcce1564d2cb6e",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "SELECT075__GLOBAL",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "SELECT075__GLOBAL",
+            "mean_return": "0.28876305229867805",
+            "mean_0050_excess": "0.07252938704834641",
+            "delta_vs_fmb": "0.03657386046169055",
+            "positive_years_vs_fmb": "7",
+            "strongest_year": "2020",
+            "excess_ex_strongest": "0.03982919770619726",
+            "delta_ex_strongest": "0.027984713515180077",
+            "delta_ex2020": "0.027984713515180077",
+            "largest_gain_year": "2020",
+            "delta_ex_largest_gain_year": "0.027984713515180077",
+            "delta_ex_diagnostic": "0.04077195129065997",
+            "diagnostic_mean_delta": "0.02957704241340817",
+            "return2022": "-0.0651298343798988",
+            "delta2022": "-0.025353663338392507",
+            "mdd2022": "-0.1301857936213506",
+            "worst_mdd": "-0.2386362264424296",
+            "mean_turnover": "37553154.80468451",
+            "mean_utilization": "0.7264829541073313",
+            "mean_effective_holdings": "140.3674632075306",
+            "mean_leader_capital_day_share": "0.3861683103179841",
+            "bottom_half_pnl_drag_ntd": "-291229.8148587715",
+            "all_cap_invariants_pass": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928::ROBUST_SELECT110_SEL070",
+      "identity": "ROBUST_SELECT110_SEL070",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CANONICAL_RESEARCH_BASELINE_AT_EVENT__NOT_FROZEN",
+      "research_role": "HISTORICAL_BASELINE_AT_FORMATION_EVENT",
+      "source_candidate_id": "ROBUST_SELECT110_SEL070",
+      "historical_provenance": {
+        "commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+        "timestamp": "2026-09-28T07:53:48+08:00",
+        "ancestry_index": 731,
+        "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/gov_model_lifecycle_reconcile_20260930/historical_event_extractions.json",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V11/MODULE_VERSION.json"
+    },
+    {
+      "candidate_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928::V3_STATE_RESOLVER",
+      "identity": "V3_STATE_RESOLVER",
+      "lifecycle": "CANDIDATE",
+      "disposition": "MARGINAL_EXPLORATORY_STATE_RESOLVER",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "V3_STATE_RESOLVER",
+      "historical_provenance": {
+        "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+        "timestamp": "2026-09-28T11:15:59+08:00",
+        "ancestry_index": 732,
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/alpha_beta_resolver_candidates.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "candidate_id": "V3_STATE_RESOLVER",
+          "maturity": "EXACT_SHARED_CASH_ALPHA_REPLAY",
+          "geometric_2018_2025": "0.2792226719871082",
+          "arithmetic_2018_2025": "0.2957336698362857",
+          "matched_delta_geo_vs_v3_pp": "0.04275230741426217",
+          "return2019": "0.1928211650738209",
+          "return2024": "0.2051512579042005",
+          "return2025": "0.1502996877618481",
+          "excess0050_2019": "-0.16847961915530868",
+          "excess0050_2024": "-0.2876249347358897",
+          "excess0050_2025": "-0.23022373633081172",
+          "return2022": "-0.0366120276547141",
+          "mdd2022": "-0.1123446094134793",
+          "worst_annual_mdd": "-0.2215932115175458",
+          "strongest_year": "2020",
+          "geo_ex_strongest": "0.23082553827477476",
+          "geo_ex_weak_years_2019_2024_2025": "0.3409983926707029",
+          "loo_geo_min": "0.23082553827477476",
+          "loo_geo_max": "0.3321044542471485",
+          "loo_geo_json": "{\"2018\": 0.27367735215736166, \"2019\": 0.2920664071329888, \"2020\": 0.23082553827477476, \"2021\": 0.24843491014289126, \"2022\": 0.3321044542471485, \"2023\": 0.27040019365673323, \"2024\": 0.2901695972510109, \"2025\": 0.2987838601681009}",
+          "mean_utilization_alpha": "0.6998060379505401",
+          "mean_idle_cash_alpha": "0.3001939620494599",
+          "mean_beta_budget_weight": "0.0",
+          "mean_leader_capital_day_share_alpha": "0.3679962517651076",
+          "mean_effective_holdings_alpha": "157.01847158537163",
+          "mean_turnover_alpha_ntd": "36034325.87902492",
+          "beta_turnover": "NOT_APPLICABLE",
+          "cap_invariant_alpha": "True"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/run_job4_baseline_v3_state_beta.py",
+            "git_commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+            "git_blob": "87612feecd7dda628fb854cd01fcb28fa105324b",
+            "sha256": "832e0d2eb774ed1c3cb3dd74490d2412b939aca16c2aa854cdbd6a6c5483c63e",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/alpha_beta_resolver_candidates.csv",
+          "sha256": "19710f1d41fca38a40d93c45313ab486464bae025945c7d2c259004a6062d54d",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "V3_STATE_RESOLVER",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "V3_STATE_RESOLVER",
+            "maturity": "EXACT_SHARED_CASH_ALPHA_REPLAY",
+            "geometric_2018_2025": "0.2792226719871082",
+            "arithmetic_2018_2025": "0.2957336698362857",
+            "matched_delta_geo_vs_v3_pp": "0.04275230741426217",
+            "return2019": "0.1928211650738209",
+            "return2024": "0.2051512579042005",
+            "return2025": "0.1502996877618481",
+            "excess0050_2019": "-0.16847961915530868",
+            "excess0050_2024": "-0.2876249347358897",
+            "excess0050_2025": "-0.23022373633081172",
+            "return2022": "-0.0366120276547141",
+            "mdd2022": "-0.1123446094134793",
+            "worst_annual_mdd": "-0.2215932115175458",
+            "strongest_year": "2020",
+            "geo_ex_strongest": "0.23082553827477476",
+            "geo_ex_weak_years_2019_2024_2025": "0.3409983926707029",
+            "loo_geo_min": "0.23082553827477476",
+            "loo_geo_max": "0.3321044542471485",
+            "loo_geo_json": "{\"2018\": 0.27367735215736166, \"2019\": 0.2920664071329888, \"2020\": 0.23082553827477476, \"2021\": 0.24843491014289126, \"2022\": 0.3321044542471485, \"2023\": 0.27040019365673323, \"2024\": 0.2901695972510109, \"2025\": 0.2987838601681009}",
+            "mean_utilization_alpha": "0.6998060379505401",
+            "mean_idle_cash_alpha": "0.3001939620494599",
+            "mean_beta_budget_weight": "0.0",
+            "mean_leader_capital_day_share_alpha": "0.3679962517651076",
+            "mean_effective_holdings_alpha": "157.01847158537163",
+            "mean_turnover_alpha_ntd": "36034325.87902492",
+            "beta_turnover": "NOT_APPLICABLE",
+            "cap_invariant_alpha": "True"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "Exact source/catalog definition; not production Freeze."
+      }
+    }
+  ],
+  "reference_dependencies": {
+    "Monster50": [
+      "M50_CA_ACCOUNTING",
+      "M50_D31_D36_GENERATOR",
+      "M50_DATED_INDUSTRY",
+      "M50_RAW_MARKET_BENCHMARK"
+    ],
+    "Rapid20": [
+      "R20_D32_D36_ENTRY",
+      "R20_LIFECYCLE_CA",
+      "R20_PRIOR_YEAR_THRESHOLDS",
+      "R20_RAW_MARKET_BENCHMARK"
+    ]
+  },
+  "validation": {
+    "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "transaction_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930::H17.1",
+    "event_ids": [
+      "E17.1.073"
+    ],
+    "status": "PASS",
+    "reference_completeness": "PASS",
+    "kind": "HISTORICAL_LIFECYCLE_RECONCILIATION",
+    "historical_event": {
+      "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+      "timestamp": "2026-09-28T11:15:59+08:00",
+      "ancestry_index": 732,
+      "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+      "effective_job": "JOB4",
+      "authority_mode": "GOVERNANCE_REOPEN"
+    },
+    "reconciliation_date": "2026-09-30",
+    "freeze_semantic_identity_unchanged": true,
+    "research_replay_performed": false,
+    "evidence_manifest": "DATA/derived/gov_model_lifecycle_reconcile_20260930/terminal_manifest.json"
+  },
+  "previous_version": "MODEL/modules/Select/V4/MODULE_VERSION.json",
+  "research_state": {
+    "canonical_research_baseline_at_event": {
+      "identity": "JOB4_RESEARCH_BASELINE_V3",
+      "candidate_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928::SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V13/MODULE_VERSION.json",
+      "authority": {
+        "commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+        "timestamp": "2026-09-28T11:15:59+08:00",
+        "ancestry_index": 732,
+        "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_REOPEN"
+      },
+      "status": "CANONICAL_RESEARCH_BASELINE__PIT_PROXY_ONLY__NOT_FROZEN"
+    },
+    "freeze_current_unchanged": true,
+    "baseline_scope": "Historical as of this transaction; later candidates do not replace approved baseline.",
+    "maturity": "PIT_PROXY_RESEARCH_ONLY",
+    "production_authorized": false,
+    "uses_2026_outcomes": false
+  }
+}

@@ -4,10 +4,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 from module_dependency_audit import audit_dependencies
+from model_lifecycle_audit import audit_lifecycle
 
 
 STATE = re.compile(r"<!--\s*MODULE_VERSION_COMPOSITION:\s*([A-Z_]+)\s*-->")
@@ -56,7 +58,7 @@ def _dependency_corrections(repo: Path) -> tuple[dict[tuple[str, str], list[str]
     return corrections, issues
 
 
-def audit(repo: Path, mode: str) -> list[str]:
+def audit(repo: Path, mode: str, **lifecycle_options) -> list[str]:
     latest = repo / "MODEL" / "LATEST_MODEL.md"
     if not latest.exists():
         return ["MISSING_LATEST_MODEL"]
@@ -153,6 +155,7 @@ def audit(repo: Path, mode: str) -> list[str]:
             issues.append(f"MISSING_CUTOVER_MODULE:{module}")
     if not latest_arch or latest_arch.group(1) != architecture_match.group(1):
         issues.append('ARCHITECTURE_VERSION_MISMATCH')
+    issues.extend(audit_lifecycle(repo, **lifecycle_options))
     return issues
 
 
@@ -160,9 +163,15 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", default=".")
     parser.add_argument("--mode", choices=("governance", "cutover"), required=True)
+    parser.add_argument("--manifest", help="Exact repo-relative terminal manifest")
+    parser.add_argument("--task-id")
+    parser.add_argument("--status", choices=("COMPLETE", "BLOCKED", "FAILED"))
+    parser.add_argument("--evidence")
+    parser.add_argument("--base", default=os.environ.get('CI_AUDIT_BASE'))
     args = parser.parse_args()
     repo = Path(args.repo)
-    issues = audit(repo, args.mode)
+    issues = audit(repo, args.mode, manifest_path=args.manifest, task_id=args.task_id,
+                   status=args.status, evidence=args.evidence, base=args.base)
     if issues:
         print("\n".join(issues))
         return 2

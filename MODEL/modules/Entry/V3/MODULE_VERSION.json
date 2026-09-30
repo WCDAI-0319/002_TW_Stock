@@ -1,0 +1,163 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Entry",
+  "version": "V3",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {
+      "frozen_entry_identities": [
+        "B_PARENT_REFERENCE",
+        "B_SOFT_W0.5_S3.50"
+      ],
+      "semantics": "Frozen M50 D31/D36 entry identities are unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    },
+    "Rapid20": {
+      "frozen_entry_identities": [
+        "D93_8_PARENT_UNCAPPED",
+        "REFINE_S_R0.450_V2.500_D36_ON",
+        "W_V2.100_R0.750_D36_ON"
+      ],
+      "semantics": "Frozen R20 D93-8/D32/D36 entry identities are unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "identity": "JOB2_LIFECYCLE_FREEZE__FROZEN_JOB1_ENTRY",
+    "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED",
+    "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY",
+    "representation_migration_only": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925::JOB4_GCOND_ENTRY_DELAY1",
+      "identity": "JOB4_GCOND_ENTRY_DELAY1",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_AFTER_ROBUSTNESS_VALIDATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "JOB4_GCOND_ENTRY_DELAY1",
+      "historical_provenance": {
+        "commit": "1b16d6d61a11fd200584dd75a79fa2bf79f5bb07",
+        "timestamp": "2026-09-26T13:04:27+08:00",
+        "ancestry_index": 644,
+        "task_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
+        "effective_job": "JOB4",
+        "authority_mode": "GOVERNANCE_TRANSITION"
+      },
+      "reconciliation_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+      "reconciled_on": "2026-09-30",
+      "evidence": "DATA/derived/job4_20260925/candidate_registry.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "candidate_id": "JOB4_GCOND_ENTRY_DELAY1",
+          "family": "entry",
+          "definition": "YELLOW-only entries delayed by one additional code-observable open",
+          "comparison": "matched_GLOBAL_ENTRY_DELAY1",
+          "round1_disposition": "survivor",
+          "round2_disposition": "rejected_for_robustness",
+          "validation_disposition": "validated_no_adoption"
+        },
+        "source_implementation": [
+          {
+            "path": "CODE/research/build_job4_g_conditioned_entry.py",
+            "git_commit": "1b16d6d61a11fd200584dd75a79fa2bf79f5bb07",
+            "git_blob": "62a39839b73032e510978da4a52665fa2d8b5d25",
+            "sha256": "cc8acf0760a4c5f08ce4f48b64d2a4cdb1dfc8a2920edfe4495072a23df8e708",
+            "hash_mode": "UTF8_LF"
+          }
+        ],
+        "source_catalog": {
+          "path": "DATA/derived/job4_20260925/candidate_registry.csv",
+          "sha256": "82cc0692904ba4d29b3094cb26fb2697b0ccc9678a9214496e670a855e90d176",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_identity": "JOB4_GCOND_ENTRY_DELAY1",
+        "reproduction_contract": "Checkout the pinned historical commit; select this exact catalog identity using the pinned runner/configuration. Do not substitute the current engine or mix carriers. Original terminal report owns eligibility and outcome; no research is rerun by this migration.",
+        "observed_evidence_rows": [
+          {
+            "candidate_id": "JOB4_GCOND_ENTRY_DELAY1",
+            "family": "entry",
+            "definition": "YELLOW-only entries delayed by one additional code-observable open",
+            "comparison": "matched_GLOBAL_ENTRY_DELAY1",
+            "round1_disposition": "survivor",
+            "round2_disposition": "rejected_for_robustness",
+            "validation_disposition": "validated_no_adoption"
+          }
+        ],
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "YELLOW-only entries delayed by one additional code-observable open"
+      }
+    }
+  ],
+  "reference_dependencies": {
+    "Monster50": [
+      "M50_CA_ACCOUNTING",
+      "M50_D31_D36_GENERATOR",
+      "M50_DATED_INDUSTRY",
+      "M50_RAW_MARKET_BENCHMARK"
+    ],
+    "Rapid20": [
+      "R20_D32_D36_ENTRY",
+      "R20_LIFECYCLE_CA",
+      "R20_PRIOR_YEAR_THRESHOLDS",
+      "R20_RAW_MARKET_BENCHMARK"
+    ]
+  },
+  "validation": {
+    "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "transaction_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930::H09.0",
+    "event_ids": [
+      "E09.0.022"
+    ],
+    "status": "PASS",
+    "reference_completeness": "PASS",
+    "kind": "HISTORICAL_LIFECYCLE_RECONCILIATION",
+    "historical_event": {
+      "commit": "1b16d6d61a11fd200584dd75a79fa2bf79f5bb07",
+      "timestamp": "2026-09-26T13:04:27+08:00",
+      "ancestry_index": 644,
+      "task_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925",
+      "effective_job": "JOB4",
+      "authority_mode": "GOVERNANCE_TRANSITION"
+    },
+    "reconciliation_date": "2026-09-30",
+    "freeze_semantic_identity_unchanged": true,
+    "research_replay_performed": false,
+    "evidence_manifest": "DATA/derived/gov_model_lifecycle_reconcile_20260930/terminal_manifest.json"
+  },
+  "previous_version": "MODEL/modules/Entry/V2/MODULE_VERSION.json",
+  "research_state": {
+    "canonical_research_baseline_at_event": null,
+    "freeze_current_unchanged": true,
+    "baseline_scope": "Historical as of this transaction; later candidates do not replace approved baseline.",
+    "maturity": "PIT_PROXY_RESEARCH_ONLY",
+    "production_authorized": false,
+    "uses_2026_outcomes": false
+  }
+}

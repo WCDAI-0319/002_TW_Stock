@@ -1,0 +1,1127 @@
+{
+  "role": "AUDIT_EXTRACTION_NOT_CANONICAL_CANDIDATE_REGISTRY",
+  "rows": [
+    {
+      "identity": "H2:INTEGRATED_BASELINE_V1",
+      "candidate_id": "INTEGRATED_BASELINE_V1",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Exactly Job2 frozen COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT; no new Freeze.",
+        "source_evidence": [
+          "RESULTS/JOB3_ATTRIBUTION_THROUGH_INTEGRATED_BASELINE_20260921.md",
+          "DATA/derived/job3_attribution/integrated_baseline_20260921_v1/job3_attribution_manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "INTEGRATED_BASELINE_V1",
+          "task_id": "JOB3-ATTRIBUTION-THROUGH-INTEGRATED-BASELINE-20260921",
+          "commit": "5be3d6f7",
+          "disposition": "NO_CHANGE_RESEARCH_BASELINE_REFERENCE_NOT_NEW_FREEZE",
+          "primary_owner": "Portfolio / Execution",
+          "affected_modules": [],
+          "definition": "Exactly Job2 frozen COMPOSITION_027 + LIGHT_SWITCH_015 + EQUAL_SCORE_BASELINE + UNCAPPED_EQUAL_M_BASELINE + OBSERVABLE_10D + FIRST_TRADABLE_OPEN_FORCED_EXIT; no new Freeze.",
+          "evidence": [
+            "RESULTS/JOB3_ATTRIBUTION_THROUGH_INTEGRATED_BASELINE_20260921.md",
+            "DATA/derived/job3_attribution/integrated_baseline_20260921_v1/job3_attribution_manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5be3d6f7ca90144bfbfff754c513d3992d8195dd"
+      },
+      "disposition": "NO_CHANGE_RESEARCH_BASELINE_REFERENCE_NOT_NEW_FREEZE",
+      "historical_event_order": 2
+    },
+    {
+      "identity": "H5:I_125_075",
+      "candidate_id": "I_125_075",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "MOPS issuer revenue confirmed 1.25, available-unconfirmed 0.75, missing 1.00; same-day admissible cohort; M+1/10 after-close then next TW open; 2017-2025 PIT proxy.",
+        "source_evidence": [
+          "RESULTS/JOB3_THIRD_REVISION_I_COUNTERFACTUAL_20260922.md",
+          "DATA/derived/job3_third_revision/i_revenue_candidates_20260922/i_revenue_candidate_manifest.json",
+          "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "I_125_075",
+          "task_id": "JOB3-THIRD-REVISION-20260922",
+          "commit": "11a151c6",
+          "disposition": "SUPPORTED_RESEARCH_TARGET_NOT_PROMOTED",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "MOPS issuer revenue confirmed 1.25, available-unconfirmed 0.75, missing 1.00; same-day admissible cohort; M+1/10 after-close then next TW open; 2017-2025 PIT proxy.",
+          "evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_I_COUNTERFACTUAL_20260922.md",
+            "DATA/derived/job3_third_revision/i_revenue_candidates_20260922/i_revenue_candidate_manifest.json",
+            "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv"
+          ],
+          "formation_evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_I_COUNTERFACTUAL_20260922.md",
+            "DATA/derived/job3_third_revision/i_revenue_candidates_20260922/i_revenue_candidate_manifest.json",
+            "CODE/research/build_job3_i_revenue_candidates.py"
+          ],
+          "later_validation_evidence": [
+            "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv",
+            "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "11a151c65c28541a4c870d1dd9c84c6505ca6be2"
+      },
+      "disposition": "SUPPORTED_RESEARCH_TARGET_NOT_PROMOTED",
+      "historical_event_order": 5
+    },
+    {
+      "identity": "H5:ALLOCATION_034",
+      "candidate_id": "ALLOCATION_034",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Tier weights MONSTER50_RADAR .4402614228844489, MONSTER50_CORE 1.2844166878772247, RAPID20_RADAR 1.125889572830708, RAPID20_CORE 1.0557994408916025, RAPID20_HIGH_PRECISION 1.093632875516016; max_position_share 1.0.",
+        "source_evidence": [
+          "RESULTS/JOB3_THIRD_REVISION_ALLOCATION_SIZING_COUNTERFACTUAL_20260922.md",
+          "DATA/derived/job3_third_revision/t3_inputs_20260922/allocation_034.csv.manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "ALLOCATION_034",
+          "task_id": "JOB3-THIRD-REVISION-20260922",
+          "commit": "11a151c6",
+          "disposition": "SUPPORTED_RESEARCH_TARGET_NOT_PROMOTED",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Tier weights MONSTER50_RADAR .4402614228844489, MONSTER50_CORE 1.2844166878772247, RAPID20_RADAR 1.125889572830708, RAPID20_CORE 1.0557994408916025, RAPID20_HIGH_PRECISION 1.093632875516016; max_position_share 1.0.",
+          "evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_ALLOCATION_SIZING_COUNTERFACTUAL_20260922.md",
+            "DATA/derived/job3_third_revision/t3_inputs_20260922/allocation_034.csv.manifest.json"
+          ],
+          "formation_evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_ALLOCATION_SIZING_COUNTERFACTUAL_20260922.md",
+            "DATA/derived/job3_third_revision/t3_inputs_20260922/allocation_034.csv.manifest.json"
+          ],
+          "later_validation_evidence": [
+            "DATA/derived/job3_corrective_20260923/formal_0050_full_stack_comparison.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "11a151c65c28541a4c870d1dd9c84c6505ca6be2"
+      },
+      "disposition": "SUPPORTED_RESEARCH_TARGET_NOT_PROMOTED",
+      "historical_event_order": 5
+    },
+    {
+      "identity": "H6:I125_X_ALLOCATION_034",
+      "candidate_id": "I125_X_ALLOCATION_034",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Product of I_125_075 and ALLOCATION_034 normalized over same admissible cohort; +NT$156,940 profit sum vs frozen but 4 years below formal 0050, worse MDD/turnover.",
+        "source_evidence": [
+          "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md",
+          "DATA/derived/job3_corrective_20260923/integrated_inputs/i125_075_x_allocation_034.csv.manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "I125_X_ALLOCATION_034",
+          "task_id": "JOB3-CORRECTIVE-FORMAL-0050-VALIDATION-20260923",
+          "commit": "5508e732",
+          "disposition": "MATERIAL_INTEGRATED_ALTERNATIVE_REJECTED_FOR_BASELINE",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Product of I_125_075 and ALLOCATION_034 normalized over same admissible cohort; +NT$156,940 profit sum vs frozen but 4 years below formal 0050, worse MDD/turnover.",
+          "evidence": [
+            "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md",
+            "DATA/derived/job3_corrective_20260923/integrated_inputs/i125_075_x_allocation_034.csv.manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5508e732ed02dc72a96c9ac35ce0acfbeaa99e19"
+      },
+      "disposition": "MATERIAL_INTEGRATED_ALTERNATIVE_REJECTED_FOR_BASELINE",
+      "historical_event_order": 6
+    },
+    {
+      "identity": "H6:I140_X_ALLOCATION_034",
+      "candidate_id": "I140_X_ALLOCATION_034",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "I confirmed 1.40, available-unconfirmed .60, missing 1.00 x Allocation-034; strongest raw +NT$211,389 but no interior robustness, 4 years below formal 0050, MDD/turnover worsen.",
+        "source_evidence": [
+          "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md",
+          "DATA/derived/job3_corrective_20260923/integrated_inputs/i140_060_x_allocation_034.csv.manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "I140_X_ALLOCATION_034",
+          "task_id": "JOB3-CORRECTIVE-FORMAL-0050-VALIDATION-20260923",
+          "commit": "5508e732",
+          "disposition": "MATERIAL_EXTREME_ALTERNATIVE_REJECTED_FOR_BASELINE",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "I confirmed 1.40, available-unconfirmed .60, missing 1.00 x Allocation-034; strongest raw +NT$211,389 but no interior robustness, 4 years below formal 0050, MDD/turnover worsen.",
+          "evidence": [
+            "RESULTS/JOB3_CORRECTIVE_FULL_STACK_0050_VALIDATION_20260923.md",
+            "DATA/derived/job3_corrective_20260923/integrated_inputs/i140_060_x_allocation_034.csv.manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5508e732ed02dc72a96c9ac35ce0acfbeaa99e19"
+      },
+      "disposition": "MATERIAL_EXTREME_ALTERNATIVE_REJECTED_FOR_BASELINE",
+      "historical_event_order": 6
+    },
+    {
+      "identity": "H7:RET20_PRIORITY_ONLY",
+      "candidate_id": "RET20_PRIORITY_ONLY",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Same-date ret20 percentile priority multiplier 0.5 + percentile; cohort-normalized targets on unchanged frozen identities, G, exits and execution. Source builder ID RET20_PRIORITY_ONLY_V1.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "CODE/research/build_job3_rescue_ret20_priority.py",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_PRIORITY_ONLY",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "MATERIAL_RANKING_REFERENCE_NOT_PROMOTED",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Same-date ret20 percentile priority multiplier 0.5 + percentile; cohort-normalized targets on unchanged frozen identities, G, exits and execution. Source builder ID RET20_PRIORITY_ONLY_V1.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "CODE/research/build_job3_rescue_ret20_priority.py",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      },
+      "disposition": "MATERIAL_RANKING_REFERENCE_NOT_PROMOTED",
+      "historical_event_order": 7
+    },
+    {
+      "identity": "H7:RET20_X_ALLOCATION_034",
+      "candidate_id": "RET20_X_ALLOCATION_034",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Ret20 multiplier 0.5+same-date percentile times Allocation-034 tier weight, normalized across same-day cohort; builder ID RET20_PRIORITY_X_ALLOCATION_034_V1.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "CODE/research/build_job3_rescue_ret20_priority.py",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_X_ALLOCATION_034",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "MATERIAL_INTERACTION_TEST_NOT_PROMOTED",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Ret20 multiplier 0.5+same-date percentile times Allocation-034 tier weight, normalized across same-day cohort; builder ID RET20_PRIORITY_X_ALLOCATION_034_V1.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "CODE/research/build_job3_rescue_ret20_priority.py",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      },
+      "disposition": "MATERIAL_INTERACTION_TEST_NOT_PROMOTED",
+      "historical_event_order": 7
+    },
+    {
+      "identity": "H7:RET20_LIFECYCLE_PLUS_5",
+      "candidate_id": "RET20_LIFECYCLE_PLUS_5",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Ret20-ranked frozen carrier with winner lifecycle extended +5 observable sessions; 2024 best reachable 25.8825% but 23.3951 pp under 0050 and no durable cross-year witness.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_LIFECYCLE_PLUS_5",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+          "primary_owner": "Exit",
+          "affected_modules": [
+            "Exit",
+            "Portfolio / Execution"
+          ],
+          "definition": "Ret20-ranked frozen carrier with winner lifecycle extended +5 observable sessions; 2024 best reachable 25.8825% but 23.3951 pp under 0050 and no durable cross-year witness.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      },
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "historical_event_order": 7
+    },
+    {
+      "identity": "H7:RET20_X_REVENUE_STRONG",
+      "candidate_id": "RET20_X_REVENUE_STRONG",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Ret20 multiplier 0.5+same-date percentile times MOPS revenue overlay: confirmed 1.40, available-unconfirmed 0.50, missing 1.00; normalize same-date cohort G-capped targets. 2019 best reachable 15.7904%, 20.3397 pp below 0050.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+          "CODE/research/build_job3_rescue_ret20_revenue.py"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_X_REVENUE_STRONG",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Ret20 multiplier 0.5+same-date percentile times MOPS revenue overlay: confirmed 1.40, available-unconfirmed 0.50, missing 1.00; normalize same-date cohort G-capped targets. 2019 best reachable 15.7904%, 20.3397 pp below 0050.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+            "CODE/research/build_job3_rescue_ret20_revenue.py"
+          ],
+          "later_definition_corroboration": [
+            "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      },
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "historical_event_order": 7
+    },
+    {
+      "identity": "H7:RET20_X_ALLOCATION_034_X_REVENUE_STRONG",
+      "candidate_id": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Ret20 multiplier 0.5+same-date percentile x Allocation-034 tier weights x MOPS revenue overlay confirmed 1.40, available-unconfirmed 0.50, missing 1.00; normalize same-date cohort G-capped targets. 2025 best reachable 12.0742%, 25.9781 pp below 0050.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+          "CODE/research/build_job3_rescue_ret20_revenue.py"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Ret20 multiplier 0.5+same-date percentile x Allocation-034 tier weights x MOPS revenue overlay confirmed 1.40, available-unconfirmed 0.50, missing 1.00; normalize same-date cohort G-capped targets. 2025 best reachable 12.0742%, 25.9781 pp below 0050.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+            "CODE/research/build_job3_rescue_ret20_revenue.py"
+          ],
+          "later_definition_corroboration": [
+            "RESULTS/JOB4_FINAL_INTEGRATED_MODEL_SEARCH_20260926.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      },
+      "disposition": "TARGET_YEAR_WITNESS_REJECTED_FOR_DURABLE_RESCUE",
+      "historical_event_order": 7
+    },
+    {
+      "identity": "H5:D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+      "candidate_id": "D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "On weak or I-unconfirmed non-high-precision frozen identities, D1 close-down or D3 MFE4 failure triggers next-observable-open release. Applied 27,567 exits in 2025; +3.892539 pp 2025, but F2 neighbour negative full-period, execution lots +41.5%, MDD worsened.",
+        "source_evidence": [
+          "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+          "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md",
+          "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "D62-F3-D1-DOWN-OR-D3-MFE4-NEXTOPEN",
+          "task_id": "JOB3-THIRD-REVISION-RUN1-FULL-RECOVERY-20260923",
+          "commit": "11a151c6",
+          "disposition": "MATERIAL_EXIT_ALTERNATIVE_REJECTED_FOR_PROMOTION_NEIGHBOUR_UNSTABLE",
+          "primary_owner": "Exit",
+          "affected_modules": [
+            "Exit"
+          ],
+          "definition": "On weak or I-unconfirmed non-high-precision frozen identities, D1 close-down or D3 MFE4 failure triggers next-observable-open release. Applied 27,567 exits in 2025; +3.892539 pp 2025, but F2 neighbour negative full-period, execution lots +41.5%, MDD worsened.",
+          "evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+            "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md",
+            "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+          ],
+          "formation_evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_ENTRY_EXIT_COUNTERFACTUAL_20260922.md",
+            "DATA/derived/job3_third_revision/r3_weak_unconfirmed_d62f3_2025_pre_liquidity.csv.manifest.json"
+          ],
+          "later_validation_evidence": [
+            "RESULTS/JOB3_THIRD_REVISION_RUN1_TRANSFER_VALIDATION_20260923.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "11a151c65c28541a4c870d1dd9c84c6505ca6be2"
+      },
+      "disposition": "MATERIAL_EXIT_ALTERNATIVE_REJECTED_FOR_PROMOTION_NEIGHBOUR_UNSTABLE",
+      "historical_event_order": 5
+    },
+    {
+      "identity": "H7:CONVICTION_V2_FULL",
+      "candidate_id": "CONVICTION_V2_FULL",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Current-source ConvictionScore v2: per-signal-date average-rank percentiles weighted ret20 .5, ret10 .2, vol20 .2, volume_ratio_5_20 .1; m_score=.5+weighted percentile; normalize to G cap over same-date cohort. Target-year 2019/2024/2025 14.7558/22.3474/7.3889%, below ret20 reference.",
+        "source_evidence": [
+          "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+          "CODE/research/build_job3_rescue_conviction_v2.py",
+          "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+          "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "CONVICTION_V2_FULL",
+          "task_id": "JOB3-RESCUE-ENVELOPE-ARCHITECTURE-20260924",
+          "commit": "5fc96ce0",
+          "disposition": "MATERIAL_CONVICTION_ALTERNATIVE_REJECTED_NAV",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Current-source ConvictionScore v2: per-signal-date average-rank percentiles weighted ret20 .5, ret10 .2, vol20 .2, volume_ratio_5_20 .1; m_score=.5+weighted percentile; normalize to G cap over same-date cohort. Target-year 2019/2024/2025 14.7558/22.3474/7.3889%, below ret20 reference.",
+          "evidence": [
+            "RESULTS/JOB3_RESCUE_EXHAUSTIVE_REACHABLE_ENVELOPE_20260925.md",
+            "CODE/research/build_job3_rescue_conviction_v2.py",
+            "DATA/derived/job3_rescue_20260924/rescue_candidate_registry_20260925.csv",
+            "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "5fc96ce04ac9cc7cf283b62a7135483e7bb98a49"
+      },
+      "disposition": "MATERIAL_CONVICTION_ALTERNATIVE_REJECTED_NAV",
+      "historical_event_order": 7
+    },
+    {
+      "identity": "H12:RELAX_005__CURRENT_IM",
+      "candidate_id": "RELAX_005__CURRENT_IM",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Current G ledger with YELLOW/ORANGE exposure caps each +0.05 and RED fixed at zero; current I/M unchanged. Mean return 22.40% versus current 21.91%, but weaker MDD/control-year profile. No G current/frozen change.",
+        "source_evidence": [
+          "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
+          "DATA/derived/job3_general_solution_20260927/input_manifest.json",
+          "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RELAX_005__CURRENT_IM",
+          "task_id": "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+          "commit": "09e3e23c",
+          "disposition": "MATERIAL_G_TRADEOFF_ALTERNATIVE_NOT_SELECTED",
+          "primary_owner": "G / Market Safety",
+          "affected_modules": [
+            "G / Market Safety"
+          ],
+          "definition": "Current G ledger with YELLOW/ORANGE exposure caps each +0.05 and RED fixed at zero; current I/M unchanged. Mean return 22.40% versus current 21.91%, but weaker MDD/control-year profile. No G current/frozen change.",
+          "evidence": [
+            "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
+            "DATA/derived/job3_general_solution_20260927/input_manifest.json",
+            "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "09e3e23cdaa41cb9984db7808f3cc6b1653454bb"
+      },
+      "disposition": "MATERIAL_G_TRADEOFF_ALTERNATIVE_NOT_SELECTED",
+      "historical_event_order": 12
+    },
+    {
+      "identity": "H12:CURRENT_G__IM_POWER_STRONG_120",
+      "candidate_id": "CURRENT_G__IM_POWER_STRONG_120",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Current G unchanged; positive same-timestamp I×M score power 1.20 then normalize complete cohort target weights; Dynamic Trend20 incumbent. Catalog alias CURRENT__IM_POWER_STRONG_120.",
+        "source_evidence": [
+          "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
+          "DATA/derived/job3_general_solution_20260927/input_manifest.json",
+          "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+        ],
+        "domain_review_record": {
+          "candidate_id": "CURRENT_G__IM_POWER_STRONG_120",
+          "task_id": "JOB3-GENERAL-SOLUTION-GXM-CONCENTRATION-20260927",
+          "commit": "09e3e23c",
+          "disposition": "RESEARCH_PINNED_V1_NOT_FROZEN",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Current G unchanged; positive same-timestamp I×M score power 1.20 then normalize complete cohort target weights; Dynamic Trend20 incumbent. Catalog alias CURRENT__IM_POWER_STRONG_120.",
+          "evidence": [
+            "RESULTS/JOB3_GENERAL_SOLUTION_GXM_CONCENTRATION_20260927.md",
+            "DATA/derived/job3_general_solution_20260927/input_manifest.json",
+            "DATA/derived/job3_general_solution_20260927/candidate_summary.csv"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "09e3e23cdaa41cb9984db7808f3cc6b1653454bb"
+      },
+      "disposition": "RESEARCH_PINNED_V1_NOT_FROZEN",
+      "historical_event_order": 12
+    },
+    {
+      "identity": "H13:FRONT_ONLY",
+      "candidate_id": "FRONT_ONLY",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Decision-time RADAR tier-identity score ×0.50 then same-date full-cohort normalization. Standalone +2.07 pp mean 0050 excess vs baseline +0.29 pp; retained in FMB.",
+        "source_evidence": [
+          "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+          "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "FRONT_ONLY",
+          "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+          "commit": "de36208f",
+          "disposition": "MATERIAL_ABLATION_SUPPORTED_NOT_FINALIST",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Decision-time RADAR tier-identity score ×0.50 then same-date full-cohort normalization. Standalone +2.07 pp mean 0050 excess vs baseline +0.29 pp; retained in FMB.",
+          "evidence": [
+            "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+            "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "de36208f9b421aed275785c9d10643cea237bcb1"
+      },
+      "disposition": "MATERIAL_ABLATION_SUPPORTED_NOT_FINALIST",
+      "historical_event_order": 13
+    },
+    {
+      "identity": "H13:BACK_ONLY",
+      "candidate_id": "BACK_ONLY",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "D62-F1-D1-CLOSE-DOWN-NEXTOPEN: I revenue unconfirmed and not high precision; if entry-session close below entry price, exit following observable open. 155,320 applied exits.",
+        "source_evidence": [
+          "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+          "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "BACK_ONLY",
+          "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+          "commit": "de36208f",
+          "disposition": "MATERIAL_ABLATION_SUPPORTED_NOT_FINALIST",
+          "primary_owner": "Exit",
+          "affected_modules": [
+            "Exit"
+          ],
+          "definition": "D62-F1-D1-CLOSE-DOWN-NEXTOPEN: I revenue unconfirmed and not high precision; if entry-session close below entry price, exit following observable open. 155,320 applied exits.",
+          "evidence": [
+            "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+            "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "de36208f9b421aed275785c9d10643cea237bcb1"
+      },
+      "disposition": "MATERIAL_ABLATION_SUPPORTED_NOT_FINALIST",
+      "historical_event_order": 13
+    },
+    {
+      "identity": "H13:FRONT_MIDDLE_BACK",
+      "candidate_id": "FRONT_MIDDLE_BACK",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "FRONT RADAR ×0.50, MIDDLE current G + I×M power 1.20, BACK D62-F1-D1-CLOSE-DOWN-NEXTOPEN restricted to I-revenue-unconfirmed/non-high-precision; unchanged full cohort, next-observable open, zero-cost main matrix, current G.",
+        "source_evidence": [
+          "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+          "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv",
+          "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "FRONT_MIDDLE_BACK",
+          "task_id": "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927",
+          "commit": "de36208f",
+          "disposition": "RETAINED_JOB3_RESEARCH_INCUMBENT_NOT_FROZEN",
+          "primary_owner": "Portfolio / Execution",
+          "affected_modules": [
+            "Allocation / M",
+            "Exit"
+          ],
+          "definition": "FRONT RADAR ×0.50, MIDDLE current G + I×M power 1.20, BACK D62-F1-D1-CLOSE-DOWN-NEXTOPEN restricted to I-revenue-unconfirmed/non-high-precision; unchanged full cohort, next-observable open, zero-cost main matrix, current G.",
+          "evidence": [
+            "RESULTS/JOB3_LOSER_DILUTION_THREE_STAGE_CONTINUATION_20260927.md",
+            "DATA/derived/job3_loser_dilution_three_stage_20260927/matched_seven_cell_summary.csv",
+            "DATA/derived/job3_loser_dilution_three_stage_20260927/three_stage_lineage_manifest.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "de36208f9b421aed275785c9d10643cea237bcb1"
+      },
+      "disposition": "RETAINED_JOB3_RESEARCH_INCUMBENT_NOT_FROZEN",
+      "historical_event_order": 13
+    },
+    {
+      "identity": "H8:T86_PRIORITY_ONLY_V1",
+      "candidate_id": "T86_PRIORITY_ONLY_V1",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Trust-strength-20 same-date code percentile only (t86_weight=1); uncovered T86 neutral percentile .5; m_score=.5+priority and G-cap cohort normalization. Trust center conditional AUC .49510 and trust-only NAV broadly below ret20.",
+        "source_evidence": [
+          "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+          "CODE/research/job3_t86_information_value.py",
+          "CODE/research/run_job3_t86_information_value.py",
+          "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+          "DATA/derived/job3_t86_information_value_20260925/T86_PRIORITY_ONLY_V1.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "T86_PRIORITY_ONLY_V1",
+          "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+          "commit": "f63a90a6",
+          "disposition": "CONCRETE_TRUST_RANKING_ALTERNATIVE_REJECTED_NAV",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Trust-strength-20 same-date code percentile only (t86_weight=1); uncovered T86 neutral percentile .5; m_score=.5+priority and G-cap cohort normalization. Trust center conditional AUC .49510 and trust-only NAV broadly below ret20.",
+          "evidence": [
+            "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+            "CODE/research/job3_t86_information_value.py",
+            "CODE/research/run_job3_t86_information_value.py",
+            "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+            "DATA/derived/job3_t86_information_value_20260925/T86_PRIORITY_ONLY_V1.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "f63a90a60fede7b7644df5eb449d3c46af970788"
+      },
+      "disposition": "CONCRETE_TRUST_RANKING_ALTERNATIVE_REJECTED_NAV",
+      "historical_event_order": 8
+    },
+    {
+      "identity": "H8:RET20_X_T86_PRIORITY_V1",
+      "candidate_id": "RET20_X_T86_PRIORITY_V1",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Priority=.5 ret20 percentile + .5 trust-strength-20 percentile where observed, ret20 fallback when unavailable; m_score=.5+priority and same-date G-cap normalization. Combined NAV improves only 2/8 invested years versus ret20.",
+        "source_evidence": [
+          "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+          "CODE/research/job3_t86_information_value.py",
+          "CODE/research/run_job3_t86_information_value.py",
+          "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+          "DATA/derived/job3_t86_information_value_20260925/RET20_X_T86_PRIORITY_V1.json"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_X_T86_PRIORITY_V1",
+          "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+          "commit": "f63a90a6",
+          "disposition": "CONCRETE_TRUST_COMBINED_ALTERNATIVE_REJECTED_NAV",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Priority=.5 ret20 percentile + .5 trust-strength-20 percentile where observed, ret20 fallback when unavailable; m_score=.5+priority and same-date G-cap normalization. Combined NAV improves only 2/8 invested years versus ret20.",
+          "evidence": [
+            "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+            "CODE/research/job3_t86_information_value.py",
+            "CODE/research/run_job3_t86_information_value.py",
+            "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+            "DATA/derived/job3_t86_information_value_20260925/RET20_X_T86_PRIORITY_V1.json"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "f63a90a60fede7b7644df5eb449d3c46af970788"
+      },
+      "disposition": "CONCRETE_TRUST_COMBINED_ALTERNATIVE_REJECTED_NAV",
+      "historical_event_order": 8
+    },
+    {
+      "identity": "H8:T86_DEALER_PERSISTENCE20_V1",
+      "candidate_id": "T86_DEALER_PERSISTENCE20_V1",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Dealer-persistence-20 same-date code percentile only; missing neutral .5; m_score=.5+priority and same-date G-cap normalization. Diagnostic-led dealer conditional AUC .51870 but dealer-only mean NAV 0.98904 pp/year below ret20.",
+        "source_evidence": [
+          "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+          "CODE/research/job3_t86_information_value.py",
+          "CODE/research/run_job3_t86_information_value.py",
+          "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+          "DATA/derived/job3_t86_information_value_20260925/T86_DEALER_PERSISTENCE20_V1.json",
+          "DATA/derived/job3_t86_information_value_20260925/DEALER_FOLLOWUP_DECLARATION.md"
+        ],
+        "domain_review_record": {
+          "candidate_id": "T86_DEALER_PERSISTENCE20_V1",
+          "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+          "commit": "f63a90a6",
+          "disposition": "CONCRETE_DEALER_RANKING_ALTERNATIVE_REJECTED_NAV",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Dealer-persistence-20 same-date code percentile only; missing neutral .5; m_score=.5+priority and same-date G-cap normalization. Diagnostic-led dealer conditional AUC .51870 but dealer-only mean NAV 0.98904 pp/year below ret20.",
+          "evidence": [
+            "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+            "CODE/research/job3_t86_information_value.py",
+            "CODE/research/run_job3_t86_information_value.py",
+            "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+            "DATA/derived/job3_t86_information_value_20260925/T86_DEALER_PERSISTENCE20_V1.json",
+            "DATA/derived/job3_t86_information_value_20260925/DEALER_FOLLOWUP_DECLARATION.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "f63a90a60fede7b7644df5eb449d3c46af970788"
+      },
+      "disposition": "CONCRETE_DEALER_RANKING_ALTERNATIVE_REJECTED_NAV",
+      "historical_event_order": 8
+    },
+    {
+      "identity": "H8:RET20_X_T86_DEALER_CENTER",
+      "candidate_id": "RET20_X_T86_DEALER_CENTER",
+      "requires_model_version": true,
+      "definition": {
+        "exact_definition": "Priority=.5 ret20 percentile + .5 dealer-persistence-20 percentile where observed, ret20 fallback when unavailable; m_score=.5+priority and same-date G-cap normalization. Mean incremental NAV -0.11693 pp/year; positive only 3/8 years.",
+        "source_evidence": [
+          "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+          "CODE/research/job3_t86_information_value.py",
+          "CODE/research/run_job3_t86_information_value.py",
+          "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+          "DATA/derived/job3_t86_information_value_20260925/RET20_X_T86_DEALER_CENTER.json",
+          "DATA/derived/job3_t86_information_value_20260925/DEALER_FOLLOWUP_DECLARATION.md"
+        ],
+        "domain_review_record": {
+          "candidate_id": "RET20_X_T86_DEALER_CENTER",
+          "task_id": "JOB3-T86-INFORMATION-VALUE-TEST-20260925",
+          "commit": "f63a90a6",
+          "disposition": "CONCRETE_DEALER_COMBINED_ALTERNATIVE_REJECTED_NAV",
+          "primary_owner": "Allocation / M",
+          "affected_modules": [
+            "Allocation / M"
+          ],
+          "definition": "Priority=.5 ret20 percentile + .5 dealer-persistence-20 percentile where observed, ret20 fallback when unavailable; m_score=.5+priority and same-date G-cap normalization. Mean incremental NAV -0.11693 pp/year; positive only 3/8 years.",
+          "evidence": [
+            "RESULTS/JOB3_T86_INFORMATION_VALUE_TEST_20260925.md",
+            "CODE/research/job3_t86_information_value.py",
+            "CODE/research/run_job3_t86_information_value.py",
+            "DATA/derived/job3_t86_information_value_20260925/input_manifest.json",
+            "DATA/derived/job3_t86_information_value_20260925/RET20_X_T86_DEALER_CENTER.json",
+            "DATA/derived/job3_t86_information_value_20260925/DEALER_FOLLOWUP_DECLARATION.md"
+          ]
+        },
+        "domain_inventory": {
+          "path": "DATA/derived/gov_model_lifecycle_reconcile_20260930/job3_inventory.json",
+          "sha256": "f1f8228ccf05311b62704bccf8d2be7f45b8ee46ab5a7216dc07e79b98a8c749",
+          "hash_mode": "UTF8_LF"
+        },
+        "reproduction_revision": "f63a90a60fede7b7644df5eb449d3c46af970788"
+      },
+      "disposition": "CONCRETE_DEALER_COMBINED_ALTERNATIVE_REJECTED_NAV",
+      "historical_event_order": 8
+    },
+    {
+      "identity": "H10:RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+      "candidate_id": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+      "requires_model_version": true,
+      "definition": {
+        "decision": {
+          "task_id": "JOB4-FINAL-INTEGRATED-MODEL-SEARCH-20260926",
+          "terminal_outcome": "JOB4_FINAL_MODEL_CANDIDATE__AWAITING_USER_FREEZE",
+          "candidate": "RET20_X_ALLOCATION_034_X_REVENUE_STRONG__EXIT_PLUS_10",
+          "status": "RESEARCH_ONLY_NOT_FROZEN",
+          "uses_2026_outcomes": false,
+          "invested_years": 8,
+          "positive_years_vs_frozen": 7,
+          "mean_effect_vs_frozen_pp": 7.877723352117009,
+          "strongest_year": 2018,
+          "mean_effect_ex_strongest_pp": 5.989917514460964,
+          "all_cap_invariants_pass": true,
+          "maximum_cap_shortfall": 1.6298145055770874e-08,
+          "cap_shortfall_sessions": 0,
+          "market_pit_status": "PIT_PROXY_RESEARCH_ONLY",
+          "benchmark_status": "FORMAL_0050_SOURCE_BACKED__STRATEGY_ACCOUNTING_QUALIFIED",
+          "automatic_freeze": false
+        },
+        "sources": [
+          {
+            "path": "CODE/research/run_job4_final_integrated_search.py",
+            "git_commit": "300ecc7b64d931370539cab76e0573e87afab2dd",
+            "git_blob": "983e8b696f79d3a0b85fa3293a4c343cc8459586",
+            "sha256": "0b8cb280d3acf35859a7dfe481151db41da309d714096791dc04df4c6d86c719",
+            "hash_mode": "UTF8_LF"
+          }
+        ]
+      },
+      "disposition": "RESEARCH_FINALIST_NOT_FROZEN",
+      "historical_event_order": 10
+    },
+    {
+      "identity": "H11:RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+      "candidate_id": "RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+      "requires_model_version": true,
+      "definition": {
+        "decision": {
+          "task_id": "JOB4-IM-ADDREDUCE-LIFECYCLE-OPTIMIZATION-20260926",
+          "terminal": "JOB4_INTEGRATED_FINAL_CANDIDATE__AWAITING_USER_FREEZE",
+          "final_candidate": "RET20_M_X_ALLOCATION034_M_X_REVENUE_I__DYNAMIC_PRIOR_CLOSE_TREND20__EXACT_TARGET",
+          "add_reduce_layer_survived": false,
+          "uses_2026_outcomes": false,
+          "same_rule_all_years": true,
+          "all_cap_invariants_pass": true,
+          "maximum_cap_shortfall": 2.7939677238464355e-09,
+          "year_date_identity_live_features": false,
+          "future_outcome_live_features": false,
+          "status": "RESEARCH_CANDIDATE_NOT_FROZEN",
+          "causal_decomposition": {
+            "baseline_mean_return": 0.14167308461486064,
+            "im_marginal": 0.040984872168833536,
+            "add_reduce_marginal": -0.00845993607617379,
+            "lifecycle_marginal_on_baseline": 0.00904197583516786,
+            "lifecycle_marginal_on_im": 0.01211235541781161,
+            "combined_effect": 0.044704669827458104,
+            "interaction_residual": 0.0031377578996305
+          }
+        },
+        "sources": [
+          {
+            "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+            "git_commit": "ae1d0e85c23b81760c619ae55ac354cb6fb2d9b1",
+            "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686",
+            "sha256": "f8ca0891e32718e94a91269d797860e19b5aa503178ccb39d539291f84f3dcfd",
+            "hash_mode": "UTF8_LF"
+          }
+        ]
+      },
+      "disposition": "RESEARCH_FINALIST_NOT_FROZEN",
+      "historical_event_order": 11
+    },
+    {
+      "identity": "H14:FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+      "candidate_id": "FRONT_MIDDLE_BACK_WITH_CURRENT_G",
+      "requires_model_version": true,
+      "definition": {
+        "inherited_candidate": "FRONT_MIDDLE_BACK",
+        "G": "CURRENT",
+        "exact_definition": "RADAR .5; inherited Allocation034 and ret20/revenue score raised to 1.2; Dynamic Trend20 plus D62-F1-D1 BACK; Current G unchanged.",
+        "report": {
+          "path": "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
+          "git_commit": "66de87e8f33b60a1da85832773bd9fc511137415",
+          "git_blob": "641621141af3dd1dde9257ab318316e8ef607073",
+          "sha256": "673a56a3b48c578c1b6c9eb62a1224534aa8e19854d09d08413c68d62904b9c2",
+          "hash_mode": "UTF8_LF"
+        },
+        "lineage": {
+          "path": "DATA/derived/job4_preexecution_integration_20260927/exact_lineage_source_manifest.csv",
+          "git_commit": "66de87e8f33b60a1da85832773bd9fc511137415",
+          "git_blob": "8d6dc45cd7c401fd189e159f430c590061db90ab",
+          "sha256": "f8f6bb14b1344ec83db02e2e940efaaf723be2a7545b7d3c0a356293ef22ee0e",
+          "hash_mode": "UTF8_LF"
+        }
+      },
+      "disposition": "PRE_EXECUTION_RESEARCH_FINALIST_NOT_FROZEN",
+      "historical_event_order": 14
+    },
+    {
+      "identity": "H16:ROBUST_SELECT110_SEL070",
+      "candidate_id": "ROBUST_SELECT110_SEL070",
+      "requires_model_version": true,
+      "definition": {
+        "canonical_research_baseline_identity": "JOB4_RESEARCH_BASELINE_V2",
+        "definition_parameters": {
+          "select_ret20_percentile": 0.7,
+          "yellow_orange_per_code_ceiling": 0.01,
+          "G": "CURRENT",
+          "FMB": "FRONT.5_MIDDLE1.2_BACK_D62_F1_D1"
+        },
+        "decision_record": {
+          "path": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/decision_record.json",
+          "git_commit": "a6c7147c5b3c7edc28ee197a05c25fe6c120b558",
+          "git_blob": "67ba255e1b06858652d880dbb069372c11d33e87",
+          "sha256": "a20e0305c7cf88d69dd7255d14497f06427d82c693f4b529287cf9a5e6968646",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_evidence": [
+          "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/decision_record.json"
+        ],
+        "decision": {
+          "task_id": "JOB4-BASELINE-V2-YELLOW75-INTERACTION-20260928",
+          "status": "COMPLETE_RESEARCH_DECISION_PACKAGE",
+          "terminal_gate": "JOB4_BASELINE_V2_YELLOW75_SALVAGE_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5",
+          "primary_objective": "MAXIMIZE_LONG_HORIZON_GEOMETRIC_RETURN",
+          "annual_vector_definition": "exp(mean(log(1+yearly_return_2018_to_2025)))-1; YEARLY_RESET diagnostic, not continuous funded NAV",
+          "canonical_research_baseline": "ROBUST_SELECT110_SEL070_WITH_CURRENT_G",
+          "canonical_baseline_maturity": "PRE_EXECUTION_RESEARCH_BASELINE/PIT_PROXY_RESEARCH_ONLY/NOT_FROZEN",
+          "prior_incumbent_evidence": "FRONT_MIDDLE_BACK",
+          "preferred_g_research_variant": "BASELINE_V2_YELLOW75",
+          "preferred_g_is_not_canonical_baseline": true,
+          "salvage_composite_is_user_gate_alternative_not_auto_adopted": true,
+          "measured_facts": {
+            "fmb_current_geo": 0.2395236532369521,
+            "fmb_yellow75_geo": 0.2473157653530878,
+            "baseline_v2_current_geo": 0.2628294853881737,
+            "baseline_v2_yellow75_geo": 0.2720147425404438,
+            "yellow75_increment_geo": 0.009185257152270088,
+            "yellow75_increment_geo_ex_strongest": 0.0035956756050863903,
+            "yellow75_2022_return_delta": -0.006376830266047802,
+            "yellow75_2022_mdd_delta": -0.0058784168812195114,
+            "best_measured_cube_cell": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "best_measured_cube_geo": 0.2787951489129656,
+            "best_measured_cube_geo_increment_vs_baseline_v2": 0.015965663524791895
+          },
+          "eligible_individuals": [
+            "RET20_TILT150__GREEN",
+            "ROBUST_SELECT110_CAP0125",
+            "COMPOSITE_SELECT_110",
+            "ROBUST_FMB_MIDDLE130",
+            "RET20_TILT150__GLOBAL"
+          ],
+          "governance": {
+            "job4_5_authorized": false,
+            "freeze_authorized": false,
+            "production_promotion_authorized": false,
+            "uses_2026_outcomes": false,
+            "quarantine_archive_deletion_authorized": false
+          },
+          "evidence": [
+            "yellow75_baseline_v2_interaction_annual.csv",
+            "yellow75_baseline_v2_interaction_summary.csv",
+            "salvage_candidate_long_horizon_comparison.csv",
+            "salvage_composite_ablation.csv",
+            "salvage_composite_cell_summary.csv",
+            "jev_survivor_ranking.json"
+          ]
+        }
+      },
+      "disposition": "CANONICAL_RESEARCH_BASELINE_AT_EVENT__NOT_FROZEN",
+      "historical_event_order": 16
+    },
+    {
+      "identity": "H17:SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+      "requires_model_version": true,
+      "definition": {
+        "canonical_research_baseline_identity": "JOB4_RESEARCH_BASELINE_V3",
+        "definition_parameters": {
+          "select_ret20_percentile": 0.7,
+          "front_radar": 0.5,
+          "middle_power": 1.3,
+          "green_ret20_tilt": 1.5,
+          "G": "FALSE_BRAKE_YELLOW75",
+          "yellow_orange_per_code_ceiling": 0.01,
+          "lifecycle": "inherited FMB BACK"
+        },
+        "decision_record": {
+          "path": "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/baseline_v3_decision.json",
+          "git_commit": "88bcfc5ea740a47278e085af72e1b00a29ea1397",
+          "git_blob": "de08c494bacc8ee4290e9b9de0c10b5932e0d321",
+          "sha256": "e4b806a9584ded46613ef5049dad2c9d26aa9c344b7d020cb950420daddd1643",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_evidence": [
+          "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/baseline_v3_decision.json"
+        ],
+        "decision": {
+          "task_id": "JOB4-BASELINE-V3-STATE-BETA-RESOLVER-20260928",
+          "status": "COMPLETE_RESEARCH_DECISION",
+          "adopted_research_baseline": {
+            "id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+            "baseline_id": "JOB4_RESEARCH_BASELINE_V3",
+            "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+            "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+            "freeze": false,
+            "geometric_2018_2025": 0.2787951489129656
+          },
+          "prior_evidence": [
+            "JOB4_RESEARCH_BASELINE_V2",
+            "FRONT_MIDDLE_BACK"
+          ],
+          "resolver": {
+            "id": "V3_STATE_RESOLVER",
+            "geometric_2018_2025": 0.2792226719871082,
+            "delta_pp": 0.0427523074142621,
+            "disposition": "EXPLORATORY_NOT_MATERIAL_REPLACEMENT"
+          },
+          "best_beta_proxy": {
+            "id": "V3_PLUS_BETA_NON_RED",
+            "geometric_2018_2025": 0.2821250052874037,
+            "delta_pp": 0.3329856374438167,
+            "disposition": "DIAGNOSTIC_UPPER_BOUND_ONLY_NOT_EXECUTABLE"
+          },
+          "benchmark_gap_closure": false,
+          "job4_5_authorized": false,
+          "freeze_authorized": false,
+          "terminal_gate": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER_COMPLETE__AWAITING_USER_DECISION_FOR_JOB4_5"
+        }
+      },
+      "disposition": "CANONICAL_RESEARCH_BASELINE_AT_EVENT__NOT_FROZEN",
+      "historical_event_order": 17
+    },
+    {
+      "identity": "H20:TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "requires_model_version": true,
+      "definition": {
+        "canonical_research_baseline_identity": "JOB4_RESEARCH_BASELINE_V4",
+        "definition_parameters": {
+          "inherited": "V3_SELECT075_REPLACEMENT",
+          "tier_mode": "I_X_TIER",
+          "repeat_schedule": "DIMINISHING_050_025",
+          "source": [
+            {
+              "path": "CODE/research/run_job4_capital_priority.py",
+              "git_commit": "a5a95043563f4e6c39015c4e01d3f6c91403c744",
+              "git_blob": "1eb103b1827c5e5dfc01b94898535def30277f50",
+              "sha256": "557447ae79b808719aabc905d989d2c0529a49aa64d8fc585c594823e0c6b537",
+              "hash_mode": "UTF8_LF"
+            }
+          ]
+        },
+        "decision_record": {
+          "path": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+          "git_commit": "a5a95043563f4e6c39015c4e01d3f6c91403c744",
+          "git_blob": "00be02af6f8900f596cc64fca211eba012a395a6",
+          "sha256": "78d7c2ba1b7eccc73aeb89b3637f179d2ecea1d160ac933022d783d01ef9b3e1",
+          "hash_mode": "UTF8_LF"
+        },
+        "source_evidence": [
+          "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json"
+        ],
+        "decision": {
+          "schema_version": 1,
+          "task_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929",
+          "status": "ADOPTED_RESEARCH_BASELINE_ONLY",
+          "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+          "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+          "inherits_reference": "V3_SELECT075_REPLACEMENT",
+          "prior_canonical_baseline": "JOB4_RESEARCH_BASELINE_V3",
+          "authority": "USER_AUTHORIZED_AUTONOMY_ENVELOPE_2026-09-29",
+          "source_task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928",
+          "source_evidence": "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md",
+          "jev_terminal_ranking": "DATA/derived/job4_v3_capital_priority_coverage_20260928/jev_lifecycle_checkpoints.json#CANDIDATE_TRIAGE",
+          "deterministic_replay": {
+            "geometric_2018_2025": 0.2948723474071392,
+            "delta_2024_vs_select075_pp": 2.1990796911873804,
+            "delta_2025_vs_select075_pp": 1.4899887954101994,
+            "delta_2019_holdout_vs_select075_pp": 0.2148968734487305,
+            "mdd_2022": -0.110722484787838,
+            "worst_annual_mdd": -0.2257055811073005,
+            "loyo_matched_delta_min_pp": 0.9994743063407974,
+            "cap_invariants_pass": true,
+            "red_safety_pass": true,
+            "accounting_max_close_exposure_reconciliation_ntd": 1.6298145055770874e-09
+          },
+          "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+          "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+          "freeze_status": "NOT_FROZEN",
+          "production_status": "NOT_PROMOTED",
+          "2026_outcomes_used": false,
+          "limits": [
+            "Historical proxy-PIT evidence is not formal source/PIT certification",
+            "Zero-cost exact-target replay has no certified transaction costs, slippage or fill",
+            "Selection on known years is not independent out-of-sample validation",
+            "2019 benchmark gap remains unresolved",
+            "Worst annual MDD modestly worsens versus Select075"
+          ]
+        }
+      },
+      "disposition": "CANONICAL_RESEARCH_BASELINE_AT_EVENT__NOT_FROZEN",
+      "historical_event_order": 20
+    }
+  ]
+}

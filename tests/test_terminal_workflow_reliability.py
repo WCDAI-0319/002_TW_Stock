@@ -7,6 +7,7 @@ from pathlib import Path
 
 from tools.remote_governance_verification import resolve_auth_token
 from tests.test_jev_checkpoints import complete_manifest
+from tests import test_model_version_audit as model_fixtures
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -145,6 +146,30 @@ class TerminalWorkflowReliabilityTests(unittest.TestCase):
 
         self.assertIn("if (-not $TestMode)", source)
         self.assertNotIn('if ($Status -eq "COMPLETE" -and -not $TestMode)', source)
+
+    def test_terminal_model_reverse_guard_checks_exact_nested_task_and_missing_candidate_declaration(self):
+        fixture = model_fixtures.ReverseModelCompletenessTests('test_registered_candidate_passes_and_preserves_freeze')
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        fixture.install_authority()
+        fixture.write('MODEL/ARCHITECTURE.md',
+                      'Architecture Version: `TEST`\n<!-- FUNCTIONAL_MODULE_LANES: {"Sizing":["Core"]} -->\n')
+        fixture.write('MODEL/LATEST_MODEL.md', '<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->\n'
+                      '<!-- ARCHITECTURE_VERSION: TEST -->\n| Sizing | `' + fixture.v3 + '` |\n')
+        fixture.write('DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv', 'dependency_id,role,consumer_scopes\n')
+        (fixture.root / 'tools').mkdir()
+        for name in ('model_version_audit.py', 'model_lifecycle_audit.py', 'module_dependency_audit.py'):
+            shutil.copy2(ROOT / 'tools' / name, fixture.root / 'tools' / name)
+        command = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(TERMINAL_EVIDENCE),
+                   '-RepoPath', str(fixture.root), '-Evidence', 'RESULTS/report.md', '-TaskId', 'TASK', '-Status', 'COMPLETE']
+        valid = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(0, valid.returncode, valid.stdout + valid.stderr)
+        fixture.manifest.pop('model_lifecycle')
+        fixture.write_json(fixture.scope['terminal_manifest'], fixture.manifest)
+        missing = subprocess.run(command, capture_output=True, text=True)
+        self.assertNotEqual(0, missing.returncode)
+        self.assertIn('NOT_TERMINAL:model_lifecycle_completeness', missing.stdout + missing.stderr)
+        self.assertIn('MISSING_MODEL_LIFECYCLE_DECLARATION', missing.stdout + missing.stderr)
 
 
 class FinalizerArchitectureReviewStateTests(unittest.TestCase):

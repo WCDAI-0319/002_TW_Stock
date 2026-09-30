@@ -1,0 +1,42 @@
+{
+  "task_id": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+  "verification_kind": "OBSERVED_LOCAL_EXECUTION",
+  "strategy_replays": 0,
+  "results": [
+    {
+      "command": "python -m unittest tests.test_model_version_audit tests.test_model_reference_audit tests.test_module_dependency_audit tests.test_terminal_workflow_reliability",
+      "status": "PASS",
+      "tests": 58,
+      "elapsed_seconds": 18.535
+    },
+    {
+      "command": "python tools/model_reference_audit.py --profile candidate",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/model_version_audit.py --mode cutover --base 58cc61e26c8f19de376386d1bb0d6c5d850c2dcc",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/model_version_audit.py --mode governance",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/research_conclusion_regression_audit.py",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/repository_ownership_audit.py",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/governance_contract_audit.py",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/workflow_policy_projection.py",
+      "status": "PASS"
+    }
+  ],
+  "resolved_test_regression": "One legacy model-reference test hardcoded latest Exit V2. Replaced with stronger invariant: latest Exit preserves V2 freeze and lane semantics, allowing lawful Candidate versions. No guard was relaxed."
+}
