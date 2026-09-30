@@ -84,7 +84,9 @@ Scope limit: this is deterministic completeness for the independently reviewed d
 
 ## W6 - validation and evidence preservation
 
-Local model/terminal/reference/dependency tests: 58 passed. Candidate-profile, governance/cutover model, repository ownership, governance contract, workflow projection and research-conclusion non-regression audits passed. Metadata post-check validates all successor freeze/lanes/dependencies, historical Git pins, preserved original catalogs/registry/architecture/Freeze and 15 pre-mutation backups. No strategy replay was run. A stale test requiring latest Exit V2 was corrected to verify the invariant that every successor preserves the exact V2 frozen lane and Freeze.
+Local model/terminal/reference/dependency tests: 58 passed. Candidate-profile, governance/cutover model, repository ownership, governance contract, workflow projection and research-conclusion non-regression audits passed. Metadata post-check validates all successor freeze/lanes/dependencies, historical Git pins, preserved original catalogs/registry/architecture/Freeze and 16 pre-mutation backups. No strategy replay was run. A stale test requiring latest Exit V2 was corrected to verify the invariant that every successor preserves the exact V2 frozen lane and Freeze.
+
+The initial pushed SHA `2efa9919` failed two Jev governance tests: one hardcoded the previous GOVWF1 token and one exposed a missing preserved-research decision marker. The current scope marker and dynamic exact-scope token assertion were repaired without changing a model snapshot; 15 Jev and 42 additional governance tests then passed. A fresh exact-SHA remote success is still mandatory.
 
 Detailed receipts: `metadata_postcheck.json`, `local_validation.json`, `independent_review.json` and `terminal_manifest.json` under `DATA/derived/gov_model_lifecycle_reconcile_20260930/`. The fixed original performance evidence and registry are unchanged. Research PIT/cost/lot-identity limitations are inherited, not certified by this metadata task.
 

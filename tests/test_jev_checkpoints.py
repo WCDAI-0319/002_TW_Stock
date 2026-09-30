@@ -247,8 +247,10 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertFalse(authorization["uses_2026_outcomes"])
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
-        expected_token = ("GOVWF1" if contract.get("governance_reopen", {}).get("status") == "COMPLETE"
-                          else contract["terminal_status_sync_token"])
+        reopen = contract.get("governance_reopen", {})
+        terminal_scope = reopen if reopen.get("status") == "COMPLETE" else contract
+        expected_token = terminal_scope["terminal_status_sync_token"]
+        self.assertTrue(expected_token)
         self.assertIn(expected_token, current.split("## Next Gate", 1)[1])
         self.assertIn(contract["task_id"], current)
         if contract["status"] == "COMPLETE":

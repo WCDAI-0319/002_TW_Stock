@@ -36,7 +36,34 @@
     {
       "command": "python tools/workflow_policy_projection.py",
       "status": "PASS"
+    },
+    {
+      "command": "python -m unittest tests.test_jev_checkpoints",
+      "status": "PASS",
+      "tests": 15
+    },
+    {
+      "command": "python -m unittest tests.test_research_conclusion_regression tests.test_research_knowledge_ownership tests.test_repository_ownership_audit tests.test_jev_adapter tests.test_jev_delegation tests.test_workflow_policy_projection tests.test_work_unit_router tests.test_skill_router_architecture_review.SkillRouterTests tests.test_governance_contract_audit",
+      "status": "PASS",
+      "tests": 42
     }
   ],
-  "resolved_test_regression": "One legacy model-reference test hardcoded latest Exit V2. Replaced with stronger invariant: latest Exit preserves V2 freeze and lane semantics, allowing lawful Candidate versions. No guard was relaxed."
+  "resolved_test_regression": "One legacy model-reference test hardcoded latest Exit V2. Replaced with stronger invariant: latest Exit preserves V2 freeze and lane semantics, allowing lawful Candidate versions. No guard was relaxed.",
+  "remote_ci_repair": {
+    "failed_sha": "2efa99196b8a59a1f1a074d53b1492dd2a68ee38",
+    "run_id": 36707171298,
+    "failed_tests": [
+      "test_job4_or_job45_keeps_freeze_and_2026_closed",
+      "test_job4_or_job45_preserves_completed_job3_incumbent"
+    ],
+    "causes": [
+      "Test hardcoded previous governance token GOVWF1",
+      "Current governance scope missing explicit preserved research_decision marker"
+    ],
+    "repairs": [
+      "Select token from exact COMPLETE scope instead of old literal",
+      "Set research_decision=PRESERVED_PENDING_USER_DECISION; preserve prior research contract"
+    ],
+    "model_snapshots_changed": false
+  }
 }

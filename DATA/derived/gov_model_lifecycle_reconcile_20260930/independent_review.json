@@ -55,6 +55,19 @@
       "source_catalogs": 6,
       "revenue_owner": "Allocation / M",
       "first_second_revision": "No new successor; explicit controls retained"
+    },
+    {
+      "reviewer": "/root/terminal_governance_reviewer",
+      "scope": "Post-CI narrow governance compatibility repair",
+      "verdict": "ACCEPTABLE",
+      "findings": [
+        "PRESERVED_PENDING_USER_DECISION retains existing research decision without authorizing baseline adoption",
+        "Freeze and 2026 remain closed",
+        "Test derives GOVMOD1 from current COMPLETE governance scope and still asserts Next Gate binding",
+        "No snapshot, model or reverse guard changed"
+      ],
+      "remaining_blockers": [],
+      "exact_sha_ci": "Parent must verify repaired commit before ACK"
     }
   ],
   "guard_source_pins": [
