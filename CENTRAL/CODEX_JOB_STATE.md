@@ -1,11 +1,11 @@
 status: READY
-task_id: GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930
+task_id: GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: e7cc59a6e23a19a6a3cee33980b05024f7357c1c
+input_hash_or_blob: 71e14adc409a8d78171eff31002694d79c04f568
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: c5ff3aed2138df194506a8946adcc24493f3528a
-dispatch_parent_commit: 568a333be71904d710d08963789386eb1b64e5a0
+dispatch_parent_commit: a215406f8f026818fb424a7e79df1c518248ebe1
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -13,6 +13,7 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 task_class: governance_repair
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVAUTO1
-ingress: DATA/Download/GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930.md
+terminal_status_sync_token: GOVAUTO2
+ingress: DATA/Download/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md
 execution_scope: ROADMAP_JOB
+supersedes_task_id: GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930
