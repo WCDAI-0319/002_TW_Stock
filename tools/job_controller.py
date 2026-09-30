@@ -209,7 +209,12 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         and evidence.get('material_return_degradation')):
         return result('USER_GATE','MATERIAL_RETURN_SACRIFICE')
     if not authority.get('job_active'):
-        return result('JOB_COMPLETE','JOB_NOT_ACTIVE')
+        job_status=authority['pointer'].get('job_status')
+        if job_status=='COMPLETE':
+            return result('JOB_COMPLETE','RECORDED_JOB_COMPLETE')
+        if job_status=='BLOCKED':
+            return result('USER_GATE','BLOCKED_JOB_REARM_REQUIRES_USER')
+        return result('REJECT_CONFLICT','JOB_ACTIVITY_POINTER_MISMATCH')
     exhausted=evidence.get('serious_paths_exhausted') is True
     if exhausted or evidence.get('job_objective_satisfied'):
         review=evidence.get('jev_completion_review',{})

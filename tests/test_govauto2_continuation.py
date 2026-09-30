@@ -165,7 +165,13 @@ class ContinuationTests(unittest.TestCase):
 
     def test_terminal_job_never_silently_reactivates(self):
         authority=copy.deepcopy(self.authority);authority['job_active']=False
+        authority['pointer']['job_status']='COMPLETE'
         self.assertEqual('JOB_COMPLETE',self.decide(authority=authority)['action'])
+
+    def test_blocked_job_is_not_misreported_as_completed(self):
+        authority=copy.deepcopy(self.authority);authority['job_active']=False
+        authority['pointer']['job_status']='BLOCKED'
+        self.assertEqual('USER_GATE',self.decide(authority=authority)['action'])
 
     def test_manual_and_supervisor_permission_equivalence(self):
         self.assertEqual(self.decide(evidence={'entry':'manual'}),self.decide(evidence={'entry':'OpenClaw'}))
