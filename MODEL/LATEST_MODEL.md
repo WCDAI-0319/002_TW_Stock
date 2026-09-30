@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V6/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V9/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V7/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V10/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V14/MODULE_VERSION.json` |
-| G / Market Safety | `MODEL/modules/G_Market_Safety/V4/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V15/MODULE_VERSION.json` |
+| G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V22/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V9/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V23/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V10/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -52,3 +52,5 @@ Later execution Pareto, routine A10, strict DSM, W2 conditional-K, integrated K1
 The Job2 Freeze and all frozen lane definitions are unchanged. Crash and Recovery stay V2 because no new functional Candidate was formed there. G-conditioned downstream actions are not new G definitions. The pre-lock Job4.5 STOPs create no version. Actual ancestry includes Job4 -> Job3 -> Job4 -> Job4.5.
 
 Reconciliation evidence: `RESULTS/GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930.md`; timeline `DATA/derived/gov_model_lifecycle_reconcile_20260930/reconciliation_timeline.json`. These are audit evidence, not a second registry.
+
+The seven updated latest pointers above are representation-only reference-ownership successors. Historical hash, fingerprint, source and commit detail removed from their current representation remains recoverable through `DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json` and each immutable predecessor snapshot. Candidate identities, definitions, dependencies, Freeze and the V4 research baseline are unchanged.

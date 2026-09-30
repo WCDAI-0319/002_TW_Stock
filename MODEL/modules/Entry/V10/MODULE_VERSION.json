@@ -1,0 +1,1150 @@
+{
+  "schema": "MODULE_VERSION_V1",
+  "module": "Entry",
+  "version": "V10",
+  "architecture_version": "ARCH-V1-RECOVERED-20260918",
+  "lanes": {
+    "Monster50": {
+      "frozen_entry_identities": [
+        "B_PARENT_REFERENCE",
+        "B_SOFT_W0.5_S3.50"
+      ],
+      "semantics": "Frozen M50 D31/D36 entry identities are unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    },
+    "Rapid20": {
+      "frozen_entry_identities": [
+        "D93_8_PARENT_UNCAPPED",
+        "REFINE_S_R0.450_V2.500_D36_ON",
+        "W_V2.100_R0.750_D36_ON"
+      ],
+      "semantics": "Frozen R20 D93-8/D32/D36 entry identities are unchanged. PIT_PROXY_RESEARCH_ONLY limitation remains.",
+      "provenance": [
+        "MODEL/JOB1_RESEARCH_FREEZE.yaml",
+        "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml",
+        "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml"
+      ]
+    }
+  },
+  "freeze": {
+    "owner": "MODEL/JOB2_LIFECYCLE_FREEZE_20260921.yaml",
+    "identity": "JOB2_LIFECYCLE_FREEZE__FROZEN_JOB1_ENTRY",
+    "status": "LIFECYCLE_FROZEN__NOT_PIT_CERTIFIED__2026_SEALED",
+    "research_pit_limitation": "PIT_PROXY_RESEARCH_ONLY",
+    "representation_migration_only": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925::JOB4_GCOND_ENTRY_DELAY1",
+      "identity": "JOB4_GCOND_ENTRY_DELAY1",
+      "lifecycle": "CANDIDATE",
+      "disposition": "REJECTED_AFTER_ROBUSTNESS_VALIDATION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "JOB4_GCOND_ENTRY_DELAY1",
+      "evidence": "DATA/derived/job4_20260925/candidate_registry.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "definition": {
+        "parameters_or_exact_catalog_record": {
+          "candidate_id": "JOB4_GCOND_ENTRY_DELAY1",
+          "family": "entry",
+          "definition": "YELLOW-only entries delayed by one additional code-observable open",
+          "comparison": "matched_GLOBAL_ENTRY_DELAY1",
+          "round1_disposition": "survivor",
+          "round2_disposition": "rejected_for_robustness",
+          "validation_disposition": "validated_no_adoption"
+        },
+        "source_identity": "JOB4_GCOND_ENTRY_DELAY1",
+        "data_trust": "PIT_PROXY_RESEARCH_ONLY",
+        "uses_2026_outcomes": false,
+        "semantics": "YELLOW-only entries delayed by one additional code-observable open",
+        "source_catalog_pointer": "DATA/derived/job4_20260925/candidate_registry.csv",
+        "implementation_pointers": [
+          "CODE/research/build_job4_g_conditioned_entry.py"
+        ]
+      },
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4-G-CONDITIONED-RECURSIVE-OPTIMIZATION-20260925::JOB4_GCOND_ENTRY_DELAY1"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90",
+      "identity": "A10_Q90",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_OR_DOMINATED_RESEARCH_ALTERNATIVE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "A10_Q90",
+      "evidence": "DATA/derived/job45_action10_reopen_20260929/research_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10",
+      "identity": "A10_Q90_D10",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_OR_DOMINATED_RESEARCH_ALTERNATIVE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "A10_Q90_D10",
+      "evidence": "DATA/derived/job45_action10_reopen_20260929/research_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10_ADV25",
+      "identity": "A10_Q90_D10_ADV25",
+      "lifecycle": "CANDIDATE",
+      "disposition": "UNIQUE_ROUTINE_ACTION10_RESEARCH_FINALIST",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "A10_Q90_D10_ADV25",
+      "evidence": "DATA/derived/job45_action10_reopen_20260929/research_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10_ADV25"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10_ROUTE_CONVICTION",
+      "identity": "A10_Q90_D10_ROUTE_CONVICTION",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_OR_DOMINATED_RESEARCH_ALTERNATIVE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "A10_Q90_D10_ROUTE_CONVICTION",
+      "evidence": "DATA/derived/job45_action10_reopen_20260929/research_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10_ROUTE_CONVICTION"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+      "identity": "A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_OR_DOMINATED_RESEARCH_ALTERNATIVE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+      "evidence": "DATA/derived/job45_action10_reopen_20260929/research_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_Q90_D10_ROUTE_CONVICTION_ADV25"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_ROUTE_CONVICTION",
+      "identity": "A10_ROUTE_CONVICTION",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_OR_DOMINATED_RESEARCH_ALTERNATIVE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "A10_ROUTE_CONVICTION",
+      "evidence": "DATA/derived/job45_action10_reopen_20260929/research_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929::A10_ROUTE_CONVICTION"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K1",
+      "identity": "DSM_K1",
+      "lifecycle": "CANDIDATE",
+      "disposition": "HIGHEST_WEALTH_RESEARCH_FINALIST",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K1",
+      "evidence": "DATA/derived/job45_dynamic_state_machine_20260929/candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V20/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K1"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K3",
+      "identity": "DSM_K3",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K3",
+      "evidence": "DATA/derived/job45_dynamic_state_machine_20260929/candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V20/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K3"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K5",
+      "identity": "DSM_K5",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K5",
+      "evidence": "DATA/derived/job45_dynamic_state_machine_20260929/candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V20/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K5"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K5_GSCALED",
+      "identity": "DSM_K5_GSCALED",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_RESEARCH_TRADEOFF",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K5_GSCALED",
+      "evidence": "DATA/derived/job45_dynamic_state_machine_20260929/candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V20/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929::DSM_K5_GSCALED"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K10_CAPFIRST_V2",
+      "identity": "DSM_K10_CAPFIRST_V2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CAPFIRST_REPAIRED_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K10_CAPFIRST_V2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K10_CAPFIRST_V2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K1_CAPFIRST_V2",
+      "identity": "DSM_K1_CAPFIRST_V2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CAPFIRST_REPAIRED_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K1_CAPFIRST_V2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K1_CAPFIRST_V2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K3_CAPFIRST_V2",
+      "identity": "DSM_K3_CAPFIRST_V2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CAPFIRST_REPAIRED_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K3_CAPFIRST_V2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K3_CAPFIRST_V2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K3_POWER125",
+      "identity": "DSM_K3_POWER125",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CAPFIRST_REPAIRED_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K3_POWER125",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K3_POWER125"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K5_CAPFIRST_V2",
+      "identity": "DSM_K5_CAPFIRST_V2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CAPFIRST_REPAIRED_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K5_CAPFIRST_V2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K5_CAPFIRST_V2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K8_CAPFIRST_V2",
+      "identity": "DSM_K8_CAPFIRST_V2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CAPFIRST_REPAIRED_RESEARCH_CANDIDATE",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DSM_K8_CAPFIRST_V2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w1_repair_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::DSM_K8_CAPFIRST_V2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_EXPOSURE_DOWN_WEAK90",
+      "identity": "W2_EXPOSURE_DOWN_WEAK90",
+      "lifecycle": "CANDIDATE",
+      "disposition": "INTERACTION_RESEARCH_ONLY_NOT_G_REDEFINITION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "W2_EXPOSURE_DOWN_WEAK90",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w2_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V22/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_EXPOSURE_DOWN_WEAK90"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_INTEGRATED_K2_HOLD05",
+      "identity": "W2_INTEGRATED_K2_HOLD05",
+      "lifecycle": "CANDIDATE",
+      "disposition": "INTERACTION_RESEARCH_ONLY_NOT_G_REDEFINITION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "W2_INTEGRATED_K2_HOLD05",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w2_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V22/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_INTEGRATED_K2_HOLD05"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_K_DOWN_WEAK2",
+      "identity": "W2_K_DOWN_WEAK2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "INTERACTION_RESEARCH_ONLY_NOT_G_REDEFINITION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "W2_K_DOWN_WEAK2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w2_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V22/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_K_DOWN_WEAK2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_K_FASTDOWN_WEAK2",
+      "identity": "W2_K_FASTDOWN_WEAK2",
+      "lifecycle": "CANDIDATE",
+      "disposition": "INTERACTION_RESEARCH_ONLY_NOT_G_REDEFINITION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "W2_K_FASTDOWN_WEAK2",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w2_candidate_catalog.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V22/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_K_FASTDOWN_WEAK2"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+      "identity": "W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+      "lifecycle": "CANDIDATE",
+      "disposition": "CONDITIONAL_K_RESEARCH_FINALIST_NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V23/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_K_RECENTDOWN5_WEAK2_CONTRACT"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_INTEGRATED_RECENTDOWN5",
+      "identity": "W2_INTEGRATED_RECENTDOWN5",
+      "lifecycle": "CANDIDATE",
+      "disposition": "RETAINED_CONTRACT_CORRECTED_INTERACTION",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "W2_INTEGRATED_RECENTDOWN5",
+      "evidence": "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V23/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929::W2_INTEGRATED_RECENTDOWN5"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_K1_MAIN",
+      "identity": "BRIDGE_K1_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_K1_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_K1_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::DEDUP_K1_MAIN",
+      "identity": "DEDUP_K1_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DEDUP_K1_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::DEDUP_K1_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::DEDUP_INT_K1_MAIN",
+      "identity": "DEDUP_INT_K1_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "DEDUP_INT_K1_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::DEDUP_INT_K1_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_K3_MAIN",
+      "identity": "BRIDGE_K3_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_K3_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_K3_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_MAIN",
+      "identity": "BRIDGE_SOFT_SAFE_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_SOFT_SAFE_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_STRICT_ACT",
+      "identity": "BRIDGE_SOFT_SAFE_STRICT_ACT",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_SOFT_SAFE_STRICT_ACT",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_STRICT_ACT"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_FORCED_ACT",
+      "identity": "BRIDGE_SOFT_SAFE_FORCED_ACT",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_SOFT_SAFE_FORCED_ACT",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_FORCED_ACT"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY",
+      "identity": "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_K1_V3_MAIN",
+      "identity": "BRIDGE_K1_V3_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_K1_V3_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_K1_V3_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::NO_REPEAT_K1_MAIN",
+      "identity": "NO_REPEAT_K1_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "NO_REPEAT_K1_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::NO_REPEAT_K1_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_V3_MAIN",
+      "identity": "BRIDGE_SOFT_V3_MAIN",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_SOFT_V3_MAIN",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_V3_MAIN"
+      }
+    },
+    {
+      "candidate_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_NO_REPEAT_FULL",
+      "identity": "BRIDGE_SOFT_SAFE_NO_REPEAT_FULL",
+      "lifecycle": "CANDIDATE",
+      "disposition": "COMPLETED_GUARDS_PASS__NOT_ADOPTED",
+      "research_role": "HISTORICAL_RESEARCH_CANDIDATE",
+      "source_candidate_id": "BRIDGE_SOFT_SAFE_NO_REPEAT_FULL",
+      "evidence": "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+      "reference_dependencies": {
+        "Monster50": [
+          "M50_CA_ACCOUNTING",
+          "M50_D31_D36_GENERATOR",
+          "M50_DATED_INDUSTRY",
+          "M50_RAW_MARKET_BENCHMARK"
+        ],
+        "Rapid20": [
+          "R20_D32_D36_ENTRY",
+          "R20_LIFECYCLE_CA",
+          "R20_PRIOR_YEAR_THRESHOLDS",
+          "R20_RAW_MARKET_BENCHMARK"
+        ]
+      },
+      "uses_2026_outcomes": false,
+      "freeze_authorized": false,
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+      "provenance_ref": {
+        "manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+        "entry_key": "Entry::JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930::BRIDGE_SOFT_SAFE_NO_REPEAT_FULL"
+      }
+    }
+  ],
+  "reference_dependencies": {
+    "Monster50": [
+      "M50_CA_ACCOUNTING",
+      "M50_D31_D36_GENERATOR",
+      "M50_DATED_INDUSTRY",
+      "M50_RAW_MARKET_BENCHMARK"
+    ],
+    "Rapid20": [
+      "R20_D32_D36_ENTRY",
+      "R20_LIFECYCLE_CA",
+      "R20_PRIOR_YEAR_THRESHOLDS",
+      "R20_RAW_MARKET_BENCHMARK"
+    ]
+  },
+  "validation": {
+    "task_id": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+    "transaction_id": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930::REFERENCE_OWNERSHIP_SLIM",
+    "event_ids": [],
+    "status": "PASS",
+    "reference_completeness": "PASS",
+    "kind": "REFERENCE_OWNERSHIP_SLIM_ONLY",
+    "representation_migration_only": true,
+    "freeze_semantic_identity_unchanged": true,
+    "research_replay_performed": false,
+    "provenance_manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json"
+  },
+  "previous_version": "MODEL/modules/Entry/V9/MODULE_VERSION.json",
+  "research_state": {
+    "canonical_research_baseline_at_event": {
+      "identity": "JOB4_RESEARCH_BASELINE_V4",
+      "candidate_id": "JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929::TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "canonical_candidate_snapshot": "MODEL/modules/Portfolio_Execution/V17/MODULE_VERSION.json",
+      "status": "CANONICAL_RESEARCH_BASELINE__PIT_PROXY_ONLY__NOT_FROZEN"
+    },
+    "freeze_current_unchanged": true,
+    "baseline_scope": "Historical as of this transaction; later candidates do not replace approved baseline.",
+    "maturity": "PIT_PROXY_RESEARCH_ONLY",
+    "production_authorized": false,
+    "uses_2026_outcomes": false
+  }
+}

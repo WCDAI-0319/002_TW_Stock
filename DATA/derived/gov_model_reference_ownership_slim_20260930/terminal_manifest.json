@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+  "mainline_job": "JOB4_5",
+  "status": "COMPLETE",
+  "terminal_evidence": "RESULTS/GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930.md",
+  "terminal_status_sync_token": "GOVREF1",
+  "model_lifecycle_terminal_scope": {
+    "task_id": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+    "status": "COMPLETE",
+    "mainline_job": "JOB4_5",
+    "execution_scope": "ROADMAP_JOB",
+    "scope": "MODEL reference ownership representation-only slim; no new research",
+    "reserved_gates": [
+      "freeze_or_production",
+      "job_transition",
+      "2026_outcomes",
+      "hard_guard_relaxation",
+      "new_paid_access_or_credential",
+      "unique_evidence_deletion",
+      "irreversible_action",
+      "unresolved_material_strategy_choice",
+      "ASTRA_XHIGH",
+      "ASTRA_MAX",
+      "PRO",
+      "research_baseline_adoption"
+    ],
+    "scenario_inventory": [
+      {
+        "scenario": "reference_classification",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Classify current latest MODEL reference/detail by canonical owner",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "unique_reference_extraction",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Preserve historical provenance/hash/fingerprint detail in DATA before slimming",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "successor_representation_migration",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Create one complete next snapshot per affected Module; preserve Candidate/Freeze/parameters/dependencies",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "latest_composition_sync",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Point only to validated slim successor snapshots",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "reference_ownership_guard",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Reject current MODEL duplication of DATA-owned provenance",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "reference_compliance_audit",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Verify exact dependencies, identities, pointers and no semantic change",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "reserved_actions",
+        "classification": "RESERVED_USER_DECISION",
+        "actor": "User",
+        "permitted_scope": "Not authorized by this transaction",
+        "guards": "Explicit task-bound authority required",
+        "evidence": "New durable user authorization",
+        "rollback": "Do not act",
+        "escalation": "freeze_or_production;job_transition;2026_outcomes;hard_guard_relaxation;new_paid_access_or_credential;unique_evidence_deletion;irreversible_action;unresolved_material_strategy_choice;ASTRA_XHIGH;ASTRA_MAX;PRO;research_baseline_adoption"
+      }
+    ],
+    "prior_governance_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "prior_governance_evidence": "RESULTS/GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930.md",
+    "terminal_status_sync_token": "GOVREF1",
+    "terminal_evidence": "RESULTS/GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930.md",
+    "terminal_manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/terminal_manifest.json",
+    "backup_manifest": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+    "model_lifecycle_evidence": [
+      "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+      "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json"
+    ],
+    "terminal_outcome": "REFERENCE_OWNERSHIP_SLIM_ONLY__NO_RESEARCH_CHANGE",
+    "research_decision": "PRESERVED_PENDING_USER_DECISION"
+  },
+  "uses_2026_outcomes": false,
+  "research_replay_performed": false,
+  "research_baseline_adopted": false,
+  "freeze_authorized": false,
+  "job_transition_authorized": false,
+  "model_lifecycle": {
+    "schema_version": 1,
+    "disposition": "NO_MODEL_EVENT",
+    "evidence_inventory": [
+      {
+        "path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "sha256": "e07cb9e1596f9f3db8ffa2f5126f478f8ef88da48da5ae95331ea7a3d87127dc",
+        "hash_mode": "RAW_BYTES",
+        "format": "json",
+        "identity_key": "record_id",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "sha256": "5b47cd0453ee4cb678a6d3b1c834eebaa22c62dfe379c42bf72a3b7c2a1d4e7a",
+        "hash_mode": "RAW_BYTES",
+        "format": "json",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
+      }
+    ],
+    "source_dispositions": [
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "SELECT_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "ENTRY_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "EXIT_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "G_MARKET_SAFETY_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "ALLOCATION_M_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "SIZING_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+        "source_identity": "PORTFOLIO_EXECUTION_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_SELECT_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_ENTRY_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_EXIT_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_G_MARKET_SAFETY_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_ALLOCATION_M_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_SIZING_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      },
+      {
+        "source_path": "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json",
+        "source_identity": "COVER_PORTFOLIO_EXECUTION_REFERENCE_SLIM",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Representation-only MODEL reference ownership; no Candidate event."
+      }
+    ],
+    "events": [],
+    "no_candidate_assertion": {
+      "formation_count": 0,
+      "baseline_change_count": 0,
+      "candidate_definition_change_count": 0,
+      "reason": "Only reference/provenance representation changed; exact source-to-successor parity verified."
+    }
+  },
+  "reference_ownership": {
+    "before_after_composition": [
+      {
+        "module": "Select",
+        "before_snapshot": "MODEL/modules/Select/V6/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Select/V7/MODULE_VERSION.json",
+        "candidate_count_before": 10,
+        "candidate_count_after": 10,
+        "candidate_identity_sha256_before": "e560c2bb26280cca144ea503ac72a916111841fff9f810e1087a0d1006a6c257",
+        "candidate_identity_sha256_after": "e560c2bb26280cca144ea503ac72a916111841fff9f810e1087a0d1006a6c257",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 466,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Entry",
+        "before_snapshot": "MODEL/modules/Entry/V9/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Entry/V10/MODULE_VERSION.json",
+        "candidate_count_before": 35,
+        "candidate_count_after": 35,
+        "candidate_identity_sha256_before": "3c36144f133d81b84c650fe217f1438e9f54e51b6d6a7c3336ec6efa89207c83",
+        "candidate_identity_sha256_after": "3c36144f133d81b84c650fe217f1438e9f54e51b6d6a7c3336ec6efa89207c83",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 268,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Profit",
+        "before_snapshot": "MODEL/modules/Profit/V2/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Profit/V2/MODULE_VERSION.json",
+        "candidate_count_before": 0,
+        "candidate_count_after": 0,
+        "candidate_identity_sha256_before": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_identity_sha256_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 0,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Exit",
+        "before_snapshot": "MODEL/modules/Exit/V14/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Exit/V15/MODULE_VERSION.json",
+        "candidate_count_before": 52,
+        "candidate_count_after": 52,
+        "candidate_identity_sha256_before": "62547a966ca3b5bf68fbd63f2c6f98bc4f3e5fe34175db52763ec1c22067bc27",
+        "candidate_identity_sha256_after": "62547a966ca3b5bf68fbd63f2c6f98bc4f3e5fe34175db52763ec1c22067bc27",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 467,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "G / Market Safety",
+        "before_snapshot": "MODEL/modules/G_Market_Safety/V4/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json",
+        "candidate_count_before": 4,
+        "candidate_count_after": 4,
+        "candidate_identity_sha256_before": "a9e78e96dc453a93e0691036e1e68ecad060ccd6d0df05aa9164337c9f5585a5",
+        "candidate_identity_sha256_after": "a9e78e96dc453a93e0691036e1e68ecad060ccd6d0df05aa9164337c9f5585a5",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 123,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Crash",
+        "before_snapshot": "MODEL/modules/Crash/V2/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Crash/V2/MODULE_VERSION.json",
+        "candidate_count_before": 1,
+        "candidate_count_after": 1,
+        "candidate_identity_sha256_before": "4bbe6d8a56b9706a4bac3b7b0d51e93322e85c1e15c3534de455db9fedd5fb26",
+        "candidate_identity_sha256_after": "4bbe6d8a56b9706a4bac3b7b0d51e93322e85c1e15c3534de455db9fedd5fb26",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 0,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Recovery",
+        "before_snapshot": "MODEL/modules/Recovery/V2/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Recovery/V2/MODULE_VERSION.json",
+        "candidate_count_before": 1,
+        "candidate_count_after": 1,
+        "candidate_identity_sha256_before": "830df18aa8a79b082f23e17ccb2a92c8e0ab2ac360915dfdd1a72c9260a9f485",
+        "candidate_identity_sha256_after": "830df18aa8a79b082f23e17ccb2a92c8e0ab2ac360915dfdd1a72c9260a9f485",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 0,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Allocation / M",
+        "before_snapshot": "MODEL/modules/Allocation_M/V22/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+        "candidate_count_before": 86,
+        "candidate_count_after": 86,
+        "candidate_identity_sha256_before": "c873b19b056851806f4dba226768e52371506a47c66986ed36d629e44d29c2c8",
+        "candidate_identity_sha256_after": "c873b19b056851806f4dba226768e52371506a47c66986ed36d629e44d29c2c8",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 1604,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Sizing",
+        "before_snapshot": "MODEL/modules/Sizing/V9/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+        "candidate_count_before": 36,
+        "candidate_count_after": 36,
+        "candidate_identity_sha256_before": "8270d544cd0cc2fb01fba0089419a1aa1091c9eeeed60d243a1bf28aa3e8cc48",
+        "candidate_identity_sha256_after": "8270d544cd0cc2fb01fba0089419a1aa1091c9eeeed60d243a1bf28aa3e8cc48",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 306,
+        "forbidden_fields_after": 0
+      },
+      {
+        "module": "Portfolio / Execution",
+        "before_snapshot": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+        "after_snapshot": "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json",
+        "candidate_count_before": 110,
+        "candidate_count_after": 110,
+        "candidate_identity_sha256_before": "3abd1b88e3e61fbfa1b1aabf85b5da9708927c094aa253c875eef2c96a8ef386",
+        "candidate_identity_sha256_after": "3abd1b88e3e61fbfa1b1aabf85b5da9708927c094aa253c875eef2c96a8ef386",
+        "freeze_equal": true,
+        "lanes_equal": true,
+        "disposition_equal": true,
+        "research_role_equal": true,
+        "reference_dependencies_equal": true,
+        "forbidden_fields_before": 2742,
+        "forbidden_fields_after": 0
+      }
+    ],
+    "latest_candidate_count": 335,
+    "affected_module_count": 7,
+    "extracted_candidate_entries": 329,
+    "extracted_fragments": 1645,
+    "forbidden_fields_before": 5976,
+    "forbidden_fields_after": 0,
+    "identity_checks": {
+      "FRONT_MIDDLE_BACK": true,
+      "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT": true,
+      "V3_SELECT075_REPLACEMENT": true,
+      "A10_Q90_D10_ADV25": true,
+      "DSM_K1": true,
+      "W2_K_RECENTDOWN5_WEAK2_CONTRACT": true,
+      "BRIDGE_K1_MAIN": true,
+      "BRIDGE_K1_V3_MAIN": true,
+      "BRIDGE_K3_MAIN": true,
+      "BRIDGE_SOFT_SAFE_MAIN": true,
+      "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY": true,
+      "NO_REPEAT_K1_MAIN": true,
+      "JOB4_RESEARCH_BASELINE_V4": true
+    },
+    "provenance_manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json",
+    "provenance_manifest_sha256": "376586316c91e329c0bc34a3aebbd9e9c414be484b34cdfc44caa06e23d35cb1",
+    "inventory": "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_inventory.json",
+    "inventory_sha256": "32f96613ddbdc3d3ee497ce9bb8a25877cb7c605c48df2421e7e69be46be1612",
+    "inventory_summary": {
+      "records": 5332,
+      "by_classification": {
+        "HISTORICAL_POINTER": 671,
+        "DATA_OWNED": 1649,
+        "CODE_POINTER": 414,
+        "MODEL_OWNED": 2565,
+        "RESULT_POINTER": 33
+      },
+      "by_state": {
+        "EXTRACTED_TO_DATA": 1645,
+        "RETAINED_CURRENT": 2315,
+        "CURRENT_STABLE_POINTER": 1372
+      },
+      "unresolved_current_pointers": 0,
+      "affected_modules": 7,
+      "candidate_entries": 329
+    },
+    "zero_loss_check": "Exact deterministic extraction from immutable predecessor plus complete successor object/manifest parity"
+  },
+  "backup_manifest": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+  "backup_manifest_sha256": "de88204c1c52cb10b646483bab881f485e4df0ebd7c11b3c345d0a8ce87a22d7",
+  "jev_checkpoint_manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/jev_lifecycle_checkpoints.json",
+  "jev_checkpoint_sha256": "c37fb929f3338ce76707091d8933012399674c7cfb7f1f7af5a128e54a3c6252",
+  "verification": {
+    "local": "PASS",
+    "exact_sha_ci": "TO_BE_VERIFIED_BY_FINALIZER",
+    "dispatch_ack": "TO_BE_PUBLISHED_BY_FINALIZER",
+    "focused_unittest_count": 77,
+    "model_version_cutover": "PASS",
+    "module_dependency_all_10": "PASS",
+    "model_reference_candidate": "PASS",
+    "reference_ownership_guard": "PASS",
+    "governance_contract": "PASS",
+    "repository_ownership": "PASS",
+    "jev_checkpoint_audit": "PASS",
+    "terminal_evidence": "PASS"
+  },
+  "reserved_next_gate": "PRESERVE_V4_PENDING_USER_RESEARCH_DECISION"
+}

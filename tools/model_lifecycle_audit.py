@@ -27,6 +27,20 @@ class Invalid(ValueError):
     pass
 
 
+REFERENCE_PROVENANCE_MANIFEST = 'DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json'
+
+
+def validate_reference_successor(root, before, after, relative):
+    """Import the migration guard only for its tagged successors."""
+    try:
+        from model_reference_ownership_audit import validate_successor
+    except ModuleNotFoundError as error:
+        if error.name != 'model_reference_ownership_audit':
+            raise
+        from tools.model_reference_ownership_audit import validate_successor
+    return validate_successor(root, before, after, relative, read_json(root, REFERENCE_PROVENANCE_MANIFEST))
+
+
 def require(condition, code):
     if not condition:
         raise Invalid(code)
@@ -332,11 +346,16 @@ def audit_terminal_lifecycle(root, manifest, scope):
                 after_candidates = {c['candidate_id']: c for c in current_snapshot['candidates']}
                 changed_candidates = {cid for cid in before_candidates.keys() | after_candidates.keys()
                                       if before_candidates.get(cid) != after_candidates.get(cid)}
-                require(all((relative, cid) in declared_candidate_bindings for cid in changed_candidates),
-                        'LIFECYCLE_UNDECLARED_SNAPSHOT_CANDIDATE_DELTA:' + relative)
-                if not observed:
-                    require(all(current_snapshot[key] == prior_snapshot[key] for key in ('lanes', 'freeze', 'candidates')),
-                            'LIFECYCLE_FALSE_NO_EVENT_SNAPSHOT_DELTA:' + relative)
+                if validation.get('kind') == 'REFERENCE_OWNERSHIP_SLIM_ONLY':
+                    require(not observed, 'LIFECYCLE_REPRESENTATION_HAS_EVENTS:' + relative)
+                    require(not validate_reference_successor(root, prior_snapshot, current_snapshot, relative),
+                            'LIFECYCLE_REPRESENTATION_PARITY_FAILED:' + relative)
+                else:
+                    require(all((relative, cid) in declared_candidate_bindings for cid in changed_candidates),
+                            'LIFECYCLE_UNDECLARED_SNAPSHOT_CANDIDATE_DELTA:' + relative)
+                    if not observed:
+                        require(all(current_snapshot[key] == prior_snapshot[key] for key in ('lanes', 'freeze', 'candidates')),
+                                'LIFECYCLE_FALSE_NO_EVENT_SNAPSHOT_DELTA:' + relative)
         require(observed_task_events == set(ids), 'LIFECYCLE_SNAPSHOT_EVENT_COVERAGE_MISMATCH')
         if disposition == 'NO_MODEL_EVENT':
             assertion = block.get('no_candidate_assertion')
@@ -433,8 +452,14 @@ def audit_snapshot_changes(root, base, task_id):
         obj = snapshot(root, relative)
         validation = obj['validation']
         require(validation.get('task_id') == task_id, 'LIFECYCLE_NEW_SNAPSHOT_TASK_MISMATCH:' + relative)
-        require(isinstance(validation.get('event_ids'), list) and validation['event_ids']
-                and all(string(eid) for eid in validation['event_ids']), 'LIFECYCLE_NEW_SNAPSHOT_EVENTS_MISSING:' + relative)
+        if validation.get('kind') == 'REFERENCE_OWNERSHIP_SLIM_ONLY':
+            require(validation.get('event_ids') == [], 'LIFECYCLE_REPRESENTATION_EVENTS_INVALID:' + relative)
+            before = snapshot(root, obj.get('previous_version'))
+            require(not validate_reference_successor(root, before, obj, relative),
+                    'LIFECYCLE_REPRESENTATION_PARITY_FAILED:' + relative)
+        else:
+            require(isinstance(validation.get('event_ids'), list) and validation['event_ids']
+                    and all(string(eid) for eid in validation['event_ids']), 'LIFECYCLE_NEW_SNAPSHOT_EVENTS_MISSING:' + relative)
 
 
 def audit_lifecycle(root, *, task_id=None, status=None, evidence=None, manifest_path=None, base=None):

@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+  "checkpoints": [
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "949de6b0b2d822234619f6e33f653d2299c0a5de9b7c3c45c78fbe99df64d030"
+      },
+      "input_fingerprint": "949de6b0b2d822234619f6e33f653d2299c0a5de9b7c3c45c78fbe99df64d030",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7d407925afd6aafc8f1908459cff04f25456742358c17fec336db5b4cfbe65bb"
+      },
+      "input_fingerprint": "7d407925afd6aafc8f1908459cff04f25456742358c17fec336db5b4cfbe65bb",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4d90f434d1b9f20c183d4de9a3329d534a5d6189db7a20a4b379daf6a3767ef3"
+      },
+      "input_fingerprint": "4d90f434d1b9f20c183d4de9a3329d534a5d6189db7a20a4b379daf6a3767ef3",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7846e56fba2978059b734f81c6dfc92f0d9fde2b39a50deccbc2fad0c64dabca"
+      },
+      "input_fingerprint": "7846e56fba2978059b734f81c6dfc92f0d9fde2b39a50deccbc2fad0c64dabca",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c5ea6bae1240c9d67c4d7d9886a7d7d0a95a16c5479a93a4a9680af2a4c0c971"
+      },
+      "input_fingerprint": "c5ea6bae1240c9d67c4d7d9886a7d7d0a95a16c5479a93a4a9680af2a4c0c971",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "55ab880fcf2c507c363bba2d331d44b08a9321d750ab931529fe32873fcb27f2"
+      },
+      "input_fingerprint": "55ab880fcf2c507c363bba2d331d44b08a9321d750ab931529fe32873fcb27f2",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f22c65a6b9d0d2f6945b844087b60d41b053e350cffd0eacf422202ebb8f2259"
+      },
+      "input_fingerprint": "f22c65a6b9d0d2f6945b844087b60d41b053e350cffd0eacf422202ebb8f2259",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ddd7fa8416ae9ebb1b7aadf3690297d0f7218d4a46635ceb537ab923b5e11b52"
+      },
+      "input_fingerprint": "ddd7fa8416ae9ebb1b7aadf3690297d0f7218d4a46635ceb537ab923b5e11b52",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c33ddf0ff8c63bd46abdd1cc2bb59ecd1052883bef2e68e0cf047a9666c02890"
+      },
+      "input_fingerprint": "c33ddf0ff8c63bd46abdd1cc2bb59ecd1052883bef2e68e0cf047a9666c02890",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+        "focus": "reference ownership and exact parity"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5ba90cbc75ffe154c591324b467bb8a3bc2d9fc609a66fe767d2f22615b5276a"
+      },
+      "input_fingerprint": "5ba90cbc75ffe154c591324b467bb8a3bc2d9fc609a66fe767d2f22615b5276a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "scope": "representation-only MODEL reference ownership",
+        "affected_modules": 7,
+        "candidate_entries": 329,
+        "candidate_or_baseline_change": false,
+        "freeze_change": false,
+        "research_replay": false,
+        "uses_2026_outcomes": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "PROMOTION_BLOCKED",
+    "alpha_effect_evidence_strength": "Matched historical research-proxy NAV only; no independent forward validation.",
+    "cross_year_regime_robustness": "Full 2017-2025 chain and weak/positive year panels are retained; no 2026 outcomes.",
+    "strongest_year_dependence": "Strongest-year-excluded geometry and top-code concentration are reported separately.",
+    "interaction_coverage_and_unresolved_interactions": "Score ownership, dedup, pool, soft K, G, replacement, repeat, and Exit ablations; exact D72/ADDON identities unavailable.",
+    "parameter_neighborhood_stability": "Fixed K controls and 5/10/25-bps serious-survivor costs; no broad parameter-optimum claim.",
+    "concentration_utilization_and_structural_side_effects": "Funded holdings, top-code PnL, cash split, G cap and Action10 distributions are measured.",
+    "downside_and_mdd_behavior": "Annual return and MDD, including weak years, remain decision caveats.",
+    "turnover_cost_and_execution_sensitivity": "Action10 is strict total; research costs assumed and fills/lot sizing uncalibrated.",
+    "benchmark_dependence": "Formal 0050 is a research benchmark with known source/execution limitations.",
+    "hindsight_and_leakage_risk": "No 2026 outcome or calendar-year live rule; historical selection is not a holdout.",
+    "candidate_uniqueness_vs_alternatives": "Highest guarded wealth is ranked within a bounded tested catalog only.",
+    "reproducibility_and_lineage_state": "Fixed V4 pin, bridge parity, per-cell source fingerprints, and evidence hashes retained; exact-SHA CI is a terminal gate.",
+    "unresolved_material_paths": "Exact Run1 lot identity/ADDON, independent I feed, PIT source certification, calibrated execution and user baseline choice."
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": true,
+    "replay_verified": true,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "Original Run1 source SHA, fixed V4 source fingerprint and candidate frame/engine hashes pinned.",
+    "decision_time_availability": "Current carrier is historical PIT proxy; no inaccessible I/news feed is imputed.",
+    "legacy_engine_or_semantic_incompatibility": "Original accepted-identity D72/D57 cannot be called equivalent to pooled-code current Exit/ADDON.",
+    "missing_source_bytes_or_coverage": "Exact accepted identity/lot sidecar and current independent information feed absent.",
+    "gap_impact_classification": {
+      "exact_D72_ADDON_lot_identity": "MATERIAL_TO_INTERPRETATION",
+      "independent_I_feed": "MATERIAL_TO_INTERPRETATION",
+      "PIT_and_execution_certification": "BLOCKING_PROMOTION",
+      "sealed_2026_holdout": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "readiness_provenance": "Inherited research readiness only; this task checks MODEL reference representation and does not replay, certify PIT or restore source bytes.",
+  "plausible_next_step": true,
+  "next_runtime_recommendation": {
+    "next_task_type": "User-selected Job4.5 research decision or a separately authorized source/architecture validation task",
+    "gpt_coordinator_model_class": "GPT-6 Sol for ordinary governance; GPT-6 Astra for architecture integration",
+    "gpt_reasoning_level": "High",
+    "codex_execution_profile": "SOL_HIGH or ASTRA_HIGH according to future scope",
+    "rationale": "V4 remains the research baseline; this provenance migration creates no strategy decision.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "MODEL/LATEST_MODEL.md",
+      "DATA/derived/gov_model_reference_ownership_slim_20260930/terminal_manifest.json"
+    ],
+    "cold_paths_to_avoid": [
+      "unrelated HISTORY and RESULTS",
+      "2026 strategy outcomes",
+      "full raw archives"
+    ],
+    "expected_workload": "Only the next explicitly authorized bounded work unit",
+    "escalation_condition": "Reserved user decision, changed semantic dependency or unresolved provenance loss",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "TERMINAL_UNRESOLVED_RISK"
+    ],
+    "supporting_evidence_hashes": {
+      "reference_provenance_manifest.json": "376586316c91e329c0bc34a3aebbd9e9c414be484b34cdfc44caa06e23d35cb1",
+      "reference_inventory.json": "32f96613ddbdc3d3ee497ce9bb8a25877cb7c605c48df2421e7e69be46be1612"
+    },
+    "advisory_only": true
+  },
+  "secret_values_logged": false
+}

@@ -25,6 +25,7 @@ REQUIRED_VERSION_KEYS = {
     "reference_dependencies", "validation", "architecture_version",
 }
 REQUIRED_VALIDATION_KEYS = {"transaction_id", "reference_completeness", "status"}
+REFERENCE_PROVENANCE_MANIFEST = "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json"
 
 
 def _dependency_corrections(repo: Path) -> tuple[dict[tuple[str, str], list[str]], list[str]]:
@@ -156,6 +157,14 @@ def audit(repo: Path, mode: str, **lifecycle_options) -> list[str]:
     if not latest_arch or latest_arch.group(1) != architecture_match.group(1):
         issues.append('ARCHITECTURE_VERSION_MISMATCH')
     issues.extend(audit_lifecycle(repo, **lifecycle_options))
+    if (repo / REFERENCE_PROVENANCE_MANIFEST).is_file():
+        try:
+            from model_reference_ownership_audit import audit as audit_reference_ownership
+        except ModuleNotFoundError as error:
+            if error.name != "model_reference_ownership_audit":
+                raise
+            from tools.model_reference_ownership_audit import audit as audit_reference_ownership
+        issues.extend(audit_reference_ownership(repo))
     return issues
 
 
