@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
