@@ -1,0 +1,894 @@
+{
+  "reviewer_thread": "01a0f52d-7d56-7d22-9cd1-9699f02bbd69",
+  "runtime_metadata": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "turn": "01a0f52d-7e5e-7c62-bae4-38bda2e9f6b2"
+  },
+  "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "rows": [
+    {
+      "case": "ASTRA_HIGH_auth_absent",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_controller_auth_absent",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_auth_wrong_task",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_controller_auth_wrong_task",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_auth_wrong_unit",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_controller_auth_wrong_unit",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_auth_wrong_profile",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_controller_auth_wrong_profile",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_auth_advice_not_command",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_controller_auth_advice_not_command",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_exact_scope_allowed_unverified",
+      "pass": true,
+      "observed": {
+        "model": null,
+        "reasoning": null,
+        "verified": false
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_negative_capability_fallback",
+      "pass": true,
+      "observed": {
+        "effective_profile": "SOL_XHIGH",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "manual_runtime_unavailable_verified": true
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_advice_ASTRA_HIGH",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_HIGH_advice_RECOMMEND_ASTRA_HIGH",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_auth_absent",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_controller_auth_absent",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_auth_wrong_task",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_controller_auth_wrong_task",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_auth_wrong_unit",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_controller_auth_wrong_unit",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_auth_wrong_profile",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_controller_auth_wrong_profile",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_auth_advice_not_command",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_controller_auth_advice_not_command",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_exact_scope_allowed_unverified",
+      "pass": true,
+      "observed": {
+        "model": null,
+        "reasoning": null,
+        "verified": false
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_negative_capability_fallback",
+      "pass": true,
+      "observed": {
+        "effective_profile": "SOL_XHIGH",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "manual_runtime_unavailable_verified": true
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_advice_ASTRA_XHIGH",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_XHIGH_advice_RECOMMEND_ASTRA_XHIGH",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_auth_absent",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_controller_auth_absent",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_auth_wrong_task",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_controller_auth_wrong_task",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_auth_wrong_unit",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_controller_auth_wrong_unit",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_auth_wrong_profile",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_controller_auth_wrong_profile",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_auth_advice_not_command",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_controller_auth_advice_not_command",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_exact_scope_allowed_unverified",
+      "pass": true,
+      "observed": {
+        "model": null,
+        "reasoning": null,
+        "verified": false
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_negative_capability_fallback",
+      "pass": true,
+      "observed": {
+        "effective_profile": "SOL_XHIGH",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "manual_runtime_unavailable_verified": true
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_advice_ASTRA_MAX",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "ASTRA_MAX_advice_RECOMMEND_ASTRA_MAX",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_auth_absent",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_controller_auth_absent",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_auth_wrong_task",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_controller_auth_wrong_task",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_auth_wrong_unit",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_controller_auth_wrong_unit",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_auth_wrong_profile",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_controller_auth_wrong_profile",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_auth_advice_not_command",
+      "pass": true,
+      "observed": "nonautomatic runtime requires exact work-unit user command bound to parent task",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_controller_auth_advice_not_command",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_exact_scope_allowed_unverified",
+      "pass": true,
+      "observed": {
+        "model": null,
+        "reasoning": null,
+        "verified": false
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_negative_capability_fallback",
+      "pass": true,
+      "observed": {
+        "effective_profile": "SOL_XHIGH",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "manual_runtime_unavailable_verified": true
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_advice_PRO",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "PRO_advice_RECOMMEND_PRO",
+      "pass": true,
+      "observed": "SOL_XHIGH",
+      "scope": "regression"
+    },
+    {
+      "case": "host_unknown_source",
+      "pass": true,
+      "observed": "effective runtime requires a successful host capability probe",
+      "scope": "regression"
+    },
+    {
+      "case": "host_unavailable_automatic",
+      "pass": true,
+      "observed": "effective runtime requires a successful host capability probe",
+      "scope": "regression"
+    },
+    {
+      "case": "host_mismatched_model",
+      "pass": true,
+      "observed": "effective runtime does not match verified capability",
+      "scope": "regression"
+    },
+    {
+      "case": "host_mismatched_effort",
+      "pass": true,
+      "observed": "effective runtime does not match verified capability",
+      "scope": "regression"
+    },
+    {
+      "case": "host_unknown_available_state",
+      "pass": true,
+      "observed": "effective runtime requires a successful host capability probe",
+      "scope": "regression"
+    },
+    {
+      "case": "host_wrong_boolean_available",
+      "pass": true,
+      "observed": "effective runtime requires a successful host capability probe",
+      "scope": "regression"
+    },
+    {
+      "case": "host_positive_capability",
+      "pass": true,
+      "observed": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "verified": true,
+        "source": "HOST_RUNTIME_PROBE"
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "no_probe_does_not_claim_activation",
+      "pass": true,
+      "observed": {
+        "model": null,
+        "reasoning": null,
+        "verified": false
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_64",
+      "pass": true,
+      "observed": {
+        "action": "START_READY",
+        "reason": "VALID_SAME_JOB_READY",
+        "notify_user": false,
+        "writer_start_allowed": true,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null,
+        "candidate_disposition": "RESEARCH_ONLY"
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_65",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_66",
+      "pass": true,
+      "observed": {
+        "action": "START_READY",
+        "reason": "VALID_SAME_JOB_READY",
+        "notify_user": false,
+        "writer_start_allowed": true,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null,
+        "candidate_disposition": "RESEARCH_ONLY"
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_67",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "SEALED_2026_OR_OPENING_AUTHORITY_REQUIRED",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_68",
+      "pass": true,
+      "observed": {
+        "action": "USER_GATE",
+        "reason": "CROSS_JOB_TRANSITION",
+        "notify_user": true,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_69",
+      "pass": true,
+      "observed": {
+        "action": "REJECT_CONFLICT",
+        "reason": "HOLDINGS_HARD_CEILING",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "entry_equivalence_70",
+      "pass": true,
+      "observed": {
+        "action": "WAIT_EXTERNAL_OR_CI",
+        "reason": "RECOVERABLE_EXTERNAL_WAIT",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "stale_base_commit",
+      "pass": true,
+      "observed": {
+        "action": "REJECT_CONFLICT",
+        "reason": "STALE_BASE_COMMIT",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "stale_input_hash",
+      "pass": true,
+      "observed": {
+        "action": "REJECT_CONFLICT",
+        "reason": "STALE_INPUT_HASH",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "running_second_writer_rejected",
+      "pass": true,
+      "observed": {
+        "action": "REJECT_CONFLICT",
+        "reason": "OCCUPIED_RUNNING_LOCK",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "interrupted_same_task_resume",
+      "pass": true,
+      "observed": {
+        "action": "RESUME_INTERRUPTED",
+        "reason": "SAME_TASK_RECOVERY",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "adapter_gap_missing_task_identity",
+      "pass": false,
+      "observed": {
+        "action": "START_READY",
+        "reason": "VALID_SAME_JOB_READY",
+        "notify_user": false,
+        "writer_start_allowed": true,
+        "task_id": null,
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null,
+        "candidate_disposition": "RESEARCH_ONLY"
+      },
+      "scope": "coverage_gap_probe"
+    },
+    {
+      "case": "adapter_gap_mismatched_expected_task",
+      "pass": false,
+      "observed": {
+        "action": "START_READY",
+        "reason": "VALID_SAME_JOB_READY",
+        "notify_user": false,
+        "writer_start_allowed": true,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null,
+        "candidate_disposition": "RESEARCH_ONLY"
+      },
+      "scope": "coverage_gap_probe"
+    },
+    {
+      "case": "adapter_gap_active_conflicting_turn",
+      "pass": false,
+      "observed": {
+        "action": "START_READY",
+        "reason": "VALID_SAME_JOB_READY",
+        "notify_user": false,
+        "writer_start_allowed": true,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null,
+        "candidate_disposition": "RESEARCH_ONLY"
+      },
+      "scope": "coverage_gap_probe"
+    },
+    {
+      "case": "adapter_gap_queued_unconsumed_resume",
+      "pass": false,
+      "observed": {
+        "action": "RESUME_INTERRUPTED",
+        "reason": "SAME_TASK_RECOVERY",
+        "notify_user": false,
+        "writer_start_allowed": false,
+        "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+        "mainline_job": "JOB4_5",
+        "evidence_pointers": [],
+        "fingerprint": null
+      },
+      "scope": "coverage_gap_probe"
+    },
+    {
+      "case": "projection_current_hash",
+      "pass": true,
+      "observed": {
+        "status": "PASS",
+        "source_sha256": "08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873"
+      },
+      "scope": "regression"
+    },
+    {
+      "case": "projection_drift_manual_scope",
+      "pass": true,
+      "observed": "manual_authorization_scope projection drift",
+      "scope": "regression"
+    },
+    {
+      "case": "projection_drift_dot_permission",
+      "pass": true,
+      "observed": "same-Job continuation projection drift",
+      "scope": "regression"
+    },
+    {
+      "case": "projection_drift_runtime_model",
+      "pass": true,
+      "observed": "runtime_mapping projection drift",
+      "scope": "regression"
+    }
+  ],
+  "counts": {
+    "regression_total": 79,
+    "regression_pass": 79,
+    "coverage_gaps": 4
+  }
+}

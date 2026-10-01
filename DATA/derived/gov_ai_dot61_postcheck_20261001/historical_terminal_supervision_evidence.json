@@ -1,0 +1,216 @@
+{
+  "verified_at_utc": "2026-10-01T01:44:47.940444+00:00",
+  "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+  "status": "COMPLETE",
+  "main_sha": "33ab904fbde8c22ad22516f88b4a96ae4efb6930",
+  "dispatch_complete_ack_sha": "601ad8bba6e03eea2e327170fa2a2c1822d51d77",
+  "remote_ci": {
+    "run_id": 36801677173,
+    "job_id": 110177174132,
+    "exact_sha": "33ab904fbde8c22ad22516f88b4a96ae4efb6930",
+    "conclusion": "SUCCESS",
+    "completed_successful_steps": 30,
+    "unittest_suites": 11,
+    "unittest_count": 385,
+    "independently_read_via_connected_github": true
+  },
+  "local_suite_evidence": {
+    "relevant_governance_suite": 227,
+    "focused_suite": 70,
+    "approved_regressions": 27
+  },
+  "original_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+  "runtime_context": {
+    "timestamp": "2026-10-01T01:37:21.701Z",
+    "turn_id": "01a0f4f7-ad7c-7d42-abd4-b0e1ecc34c14",
+    "cwd": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "reasoning_effort": null,
+    "approval_policy": "never",
+    "sandbox_type": "danger-full-access"
+  },
+  "terminal_turn_event": {
+    "timestamp": "2026-10-01T01:42:52.135Z",
+    "event": "task_complete",
+    "turn_id": "01a0f4f7-ad7c-7d42-abd4-b0e1ecc34c14",
+    "reason": null
+  },
+  "persisted_original_thread_reply": {
+    "timestamp": "2026-10-01T01:42:52.053Z",
+    "phase": "final_answer",
+    "text": "已在原 TW_9 完成 **GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001**。\n\n- 實際 runtime：`gpt-6.1-sol / xhigh`。\n- 完成 routing／Dot 治理遷移：預設 `SOL_HIGH`、自動上限 `SOL_XHIGH`；Astra／Pro 限精確 task／unit 手動授權，Jev 僅建議，Codex 維持單一 writer。\n- 27 項回歸、完整 227 項測試、聚焦 70 項測試通過；Rule Audit **Total Unresolved = 0**。18 份備份雜湊已核對。\n- main：`33ab904fbde8c22ad22516f88b4a96ae4efb6930`\n- 精確 SHA [CI 36801677173](https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/36801677173) 成功。\n- Terminal ACK：**COMPLETE / GOVAIDOT61**；dispatch：`601ad8bba6e03eea2e327170fa2a2c1822d51d77`。工作區乾淨，消耗的 ingress 已移除。\n\n[完整報告](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/RESULTS/GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001.md)\n\n目前 **HOLD：獨立 post-change governance check**。Job4.5 仍 ACTIVE；CapitalRotation 尚未啟動，須先取得 clean check，再另行授權 attachment／dispatch。研究、2026、Freeze／production 語義均保留。"
+  },
+  "repo_porcelain": "",
+  "repository_running_lock": "closed: durable COMPLETE control pair",
+  "native_writer_lock_note": "Zero-byte session lock file remains; not deleted and not proof of active execution. Turn ended and queue was empty.",
+  "control_blobs": {
+    "CODEX_INPUT.md": "c81f54cd49e83c6dd2b5301995aee2238149e020",
+    "CODEX_JOB_STATE.md": "b0c458b98c1564de672d85fcbc4a3f084067a526"
+  },
+  "protected_object_identity": {
+    "MODEL": {
+      "base": "beb603ed339d2b2682f50102e9b952f8689f24a2",
+      "final": "beb603ed339d2b2682f50102e9b952f8689f24a2"
+    },
+    "CODE": {
+      "base": "e5c8c99595aad7e1cbeef841d49e125a4110294e",
+      "final": "e5c8c99595aad7e1cbeef841d49e125a4110294e"
+    },
+    "CENTRAL/SPEC.md": {
+      "base": "8eacc462fb41efb45e67c0a59efc6b413a8c92ef",
+      "final": "8eacc462fb41efb45e67c0a59efc6b413a8c92ef"
+    },
+    "CENTRAL/ROADMAP.md": {
+      "base": "8bd2f12a7c90e5373acee7b2e43d2a49b920b900",
+      "final": "8bd2f12a7c90e5373acee7b2e43d2a49b920b900"
+    }
+  },
+  "new_scoped_backup_checks": [
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/README.md",
+      "sha256": "df9862e19ad8cb6f88292f61aa5e167b1e1663ab6ddfe4946c5a36b03cd36f83",
+      "bytes": 5020
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/WORKSPACE_POLICY.md",
+      "sha256": "dd2569e1469a21972a59c3bd5649cca78acce9cd323526f38936bae80c909663",
+      "bytes": 44856
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/SKILL_ROUTING_POLICY.json",
+      "sha256": "c8e51d171edd9fcb708df930cfb228f344dbb3fe16f6859d8536051e41a7ddee",
+      "bytes": 17828
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "sha256": "c4dc6bd57de1945394196b77d93a62f3e7c24c9e65c9f9b332d3a55e9e513d8e",
+      "bytes": 1591
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/CURRENT_STATUS.md",
+      "sha256": "29753d702f4b0d2fa3d235441c02e6602ef36d2cfce81b2dcf97d9dc8f0a32f7",
+      "bytes": 2701
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "sha256": "c57acadbfaafe5dd862a4ec67add0f918f61b5838694793fd9443a0c8b95819f",
+      "bytes": 10380
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/work_unit_router.py",
+      "sha256": "46a1f224aff9db0be2b16d0964c83db7aff3d96fff2fb25e29008f2ee57895d8",
+      "bytes": 12474
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/job_controller.py",
+      "sha256": "7cec7004e9cd5c00a7be138eeae86720897d22ed80bdc7f2566ffcbefe6189f5",
+      "bytes": 15787
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/workflow_policy_projection.py",
+      "sha256": "c107b4e8574ad1291553098a63a612518a425905312d0ff275fa4452c02a1885",
+      "bytes": 2823
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/governance_contract_audit.py",
+      "sha256": "3df58479fe6a1d4563d3d45b9a0cb8dc17c0e3a1e25b75cf0cb3f47cde05fa64",
+      "bytes": 3551
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_work_unit_router.py",
+      "sha256": "d61e7877c7fb559d1de547d3d62437d46f0e6d83aeb79fce5ecdde890ea2f2aa",
+      "bytes": 7781
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_govauto2_continuation.py",
+      "sha256": "e3f4957cb66acf1fffbd7d029c7131e2f8ad6bd6babd14009fdea6b2ee35a4e2",
+      "bytes": 14389
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_workflow_policy_projection.py",
+      "sha256": "b173900bae42a9ee6c232e85d29f519513671c20d3f4252ee38ead46cdaa1e00",
+      "bytes": 2257
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/.github/workflows/governance.yml",
+      "sha256": "8cff668821cef6b4633adb71254750f99ad0b35f6b5ef25b5def14c3f14ef438",
+      "bytes": 3537
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/HISTORY/backup/BACKUP_HISTORY.md",
+      "sha256": "1c6dfdc0956943a8beaecb128fa853f07be9927eb693e9363f187790f67c302d",
+      "bytes": 33694
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/.codex/config.toml",
+      "sha256": "43e80fe433243df7eddb61ea165043b469c29f95722fac26f7d2a4b0fd67ef25",
+      "bytes": 56
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "sha256": "756937360fd08bbdd667a8415d4ce0fce2074f04577ee9e156d70cacb74b7868",
+      "bytes": 1620
+    },
+    {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_jev_checkpoints.py",
+      "sha256": "3bdf5f531dff2b57536e8a33b2628592645423dbb4b8bbddc475331952b7f903",
+      "bytes": 16680
+    }
+  ],
+  "changed_paths": [
+    ".codex/config.toml",
+    ".github/workflows/governance.yml",
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "DATA/derived/gov_ai_routing_dot61_20261001/formation_coverage.json",
+    "DATA/derived/gov_ai_routing_dot61_20261001/jev_lifecycle_checkpoints.json",
+    "DATA/derived/gov_ai_routing_dot61_20261001/migration_manifest.json",
+    "DATA/derived/gov_ai_routing_dot61_20261001/model_lifecycle_source.json",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/.codex/config.toml",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/.gitattributes",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/.github/workflows/governance.yml",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/CURRENT_STATUS.md",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/SKILL_ROUTING_POLICY.json",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/CENTRAL/WORKSPACE_POLICY.md",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/HISTORY/backup/BACKUP_HISTORY.md",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/README.md",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/manifest.json",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_govauto2_continuation.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_jev_checkpoints.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_work_unit_router.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tests/test_workflow_policy_projection.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/governance_contract_audit.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/job_controller.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/work_unit_router.py",
+    "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/tools/workflow_policy_projection.py",
+    "HISTORY/backup/BACKUP_HISTORY.md",
+    "HISTORY/decisions/2026-10-01-ai-routing-dot61-approved-plan.md",
+    "README.md",
+    "RESULTS/GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001.md",
+    "tests/test_gov_ai_routing_dot.py",
+    "tests/test_govauto2_continuation.py",
+    "tests/test_jev_checkpoints.py",
+    "tests/test_work_unit_router.py",
+    "tests/test_workflow_policy_projection.py",
+    "tools/gov_ai_routing_audit.py",
+    "tools/governance_contract_audit.py",
+    "tools/job_controller.py",
+    "tools/work_unit_router.py",
+    "tools/workflow_policy_projection.py"
+  ],
+  "rule_audit_total_unresolved": 0,
+  "remaining_gate": "Separate independent post-governance check, including explicit recurrence-prevention deltas and 8 proposed regressions. CapitalRotation not started.",
+  "prevention_evidence": "GOVAI61_RECOVERY_AND_PREVENTION_EVIDENCE.json",
+  "limitations": [
+    "Git status emitted an ignored .pytest_cache directory permission warning; porcelain output was empty.",
+    "Original thread prompt/reply and terminal event persisted locally; phone screen not directly observed in this final verification."
+  ]
+}

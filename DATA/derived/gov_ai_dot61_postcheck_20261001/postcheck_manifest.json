@@ -1,0 +1,2261 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "status": "COMPLETE",
+  "audit_verdict": "NG_HOLD",
+  "mainline_job": "JOB4_5",
+  "base_main_sha": "33ab904fbde8c22ad22516f88b4a96ae4efb6930",
+  "dispatch_input_blob": "88c0fa202146376ac242210fc344c29017f427e5",
+  "ingress_blob": "9ec222dc2e51993541159706ba26c334616f170e",
+  "ready_dispatch_sha": "1e3a27f5be79ad272bae89ed779393d3aaa55938",
+  "running_dispatch_sha": "b305325fc6b9228944ae2478cccbb5eb6db60c85",
+  "prior_ack": "601ad8bba6e03eea2e327170fa2a2c1822d51d77",
+  "terminal_status_sync_token": "GOVAIDOT61CHECK",
+  "recorded_at": "2026-10-01T02:10:56.321393+00:00",
+  "actual_runtime": {
+    "thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+    "turn_id": "01a0f52b-dd3f-7fa3-98fb-ba2a557f7c70",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "source": "LOCAL_CURRENT_TURN_CONTEXT",
+    "sandbox_policy": "danger-full-access",
+    "approval_policy": "never",
+    "settings_changed": false
+  },
+  "independent_reviewer": {
+    "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/review_record.json",
+    "sha256": "d50a36fc7b805196bd90d721619ab03b7f7a58832187d9f28c4e103eac8c35dc",
+    "actual_runtime": {
+      "thread_id": "01a0f52d-7d56-7d22-9cd1-9699f02bbd69",
+      "turn_id": "01a0f52d-7e5e-7c62-bae4-38bda2e9f6b2",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "source": "OWN_LOCAL_TURN_CONTEXT",
+      "source_line": 8,
+      "rollout": "C:/Users/User/.codex/sessions/2026/10/01/rollout-2026-10-01T09-56-34-01a0f52d-7d56-7d22-9cd1-9699f02bbd69.jsonl"
+    },
+    "completed_report": {
+      "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_report.md",
+      "sha256": "92aec995072e7010bd979e0b0832f614d860f0bc74076ac4ab886ab8599a9bc6",
+      "hash_mode": "RAW_BYTES",
+      "source_rollout_line": 174,
+      "source_message_utf8_with_final_newline_sha256": "d85d076179c3040a7f02c8ba12eaa3d4027c10290dbce6666a209925920c2d19",
+      "canonicalization": "UTF8_LF_TRAILING_LINE_SPACE_REMOVED; original message remains in source rollout"
+    },
+    "final_package_consistency_review": {
+      "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/semantic_consistency_review.md",
+      "sha256": "937066093c64a5c45e69315ca449ea1b4286e2db9e6170c4cdb1cfeb4b589f3f",
+      "hash_mode": "RAW_BYTES",
+      "source_rollout_line": 219,
+      "verdict": "PASS_CONSISTENCY_ONLY_NG_HOLD_REMAINS",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "01a0f53e-a974-72b2-a3e3-6ae90e5ce86d",
+      "source_turn_context_line": 179
+    }
+  },
+  "case_findings": [
+    {
+      "case": 1,
+      "status": "FAIL",
+      "finding": "Dirty bound actual Git checkout / clean staging is accepted by normal preflight",
+      "finding_ids": [
+        "R1"
+      ],
+      "minimum_delta": "Bind actual checkout identity and read-only readiness before READY/launch; retain post-READY CAS"
+    },
+    {
+      "case": 2,
+      "status": "FAIL",
+      "finding": "Finalizer completes local fixture while orphan untracked backup remains",
+      "finding_ids": [
+        "R2"
+      ],
+      "minimum_delta": "Actual target handoff-readiness gate plus classification and evidence preservation before final publication"
+    },
+    {
+      "case": 3,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Per-row reference/provenance requirements exist only as procedure",
+      "finding_ids": [
+        "R3"
+      ],
+      "minimum_delta": "Allowlisted row-level owner/reference/provenance/uniqueness guard; stop ambiguous rows, allow independent authorized rows"
+    },
+    {
+      "case": 4,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Historical 25-file hashes pass; future mismatch success/MOVE prevention has no callable",
+      "finding_ids": [
+        "R3"
+      ],
+      "minimum_delta": "Require complete inventory equality and source/destination/rollback byte hashes before movement or success claims"
+    },
+    {
+      "case": 5,
+      "status": "FAIL",
+      "finding": "Normal happy path is exact and one-lock; rejected RUNNING push falsely returns EXECUTE with remote READY",
+      "finding_ids": [
+        "R4"
+      ],
+      "minimum_delta": "Check each native Git exit; verify exact fresh acquired task/input/base/thread RUNNING before EXECUTE"
+    },
+    {
+      "case": 6,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "No idle-session/released-writer/same-thread queue adapter",
+      "finding_ids": [
+        "R5"
+      ],
+      "minimum_delta": "Original UUID writer-state and consumed-delivery checks through documented queue; no second executor"
+    },
+    {
+      "case": 7,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Boolean recovery_verified does not bind consumption/runtime/tool activity; same-lock INTERRUPTED helper exists",
+      "finding_ids": [
+        "R5"
+      ],
+      "minimum_delta": "Bind execution/resume claims to consumed exact delivery and current turn; persist genuine transport wait"
+    },
+    {
+      "case": 8,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Existing stale-base/control/dirtiness/TEMPORARY guards pass; native active-turn and task adapter identity are absent",
+      "finding_ids": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "minimum_delta": "Verify exact task/host-turn identity at adapter boundary; preserve all existing STOP gates"
+    }
+  ],
+  "unresolved_finding_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "rule_audit": {
+    "Semantic Conflicts": 0,
+    "Logic Conflicts": 3,
+    "AGENTS Conflicts": 0,
+    "WORKSPACE_POLICY Conflicts": 0,
+    "README Responsibility Violations": 0,
+    "Rule/Authority Duplications": 0,
+    "Responsibility Overlaps": 0,
+    "Legacy Residues": 0,
+    "Wrong-location Artifacts": 0,
+    "Version/Generation Conflicts": 0,
+    "Dead/Stale References": 0,
+    "Missing Registrations/Documentation": 3,
+    "Orphan/Redundant Artifacts": 0,
+    "Unexpected Conflicts": 0,
+    "Navigation/Signpost Violations": 0,
+    "Repairs Applied": 0,
+    "User Decisions Required": 1,
+    "Total Unresolved": 6,
+    "Status": "NG"
+  },
+  "verification": {
+    "fresh_governance_suite": {
+      "status": "PASS",
+      "tests": 240,
+      "seconds": 167.511
+    },
+    "independent_negative_regressions": {
+      "regression_total": 79,
+      "regression_pass": 79,
+      "coverage_gaps": 4
+    },
+    "operational_fixture_rows": 8,
+    "procedural_assessment_rows": 6,
+    "local_terminal_audits": "PASS",
+    "exact_main_sha_ci": "REQUIRED_BY_FINALIZER",
+    "terminal_ack": "REQUIRED_BY_FINALIZER",
+    "workflow_projection_hash": "08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873",
+    "protected_objects_against_audited_and_original_base": "PASS",
+    "backup_restore_hashes": "PASS_ALL_5",
+    "research_conclusion_and_terminal_evidence": "PASS",
+    "post_sync_focused_suite": {
+      "status": "PASS",
+      "tests": 71,
+      "seconds": 0.882
+    },
+    "canonical_source_copy_raw_bytes_preservation": "SCOPED_DATA_GITATTRIBUTES_TEXT_DISABLED",
+    "source_copy_line_ending_handling": "CRLF raw evidence retained; scoped cr-at-eol with default whitespace checks preserved",
+    "independent_report_source_classification_consistency": "PASS_CONSISTENCY_WITH_SIX_UNRESOLVED_FINDINGS"
+  },
+  "backup": {
+    "manifest": "HISTORY/backup/2026-10-01-gov-ai-dot61-postcheck/manifest.json",
+    "files_verified": 5,
+    "hash_mode": "RAW_BYTES"
+  },
+  "external_source_copies": [
+    {
+      "source": "C:\\Users\\User\\AppData\\Local\\Temp\\twstock-postcheck-review-01a0f52d\\routing_negative_cases.py",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_cases.py",
+      "sha256": "6caf440d27d6595a6ff1c5e0cf725c26a90cd183ec4dbbc934692aec2fb611ef",
+      "hash_mode": "RAW_BYTES",
+      "source_raw_sha256": "4edc6d96397c228878a6045c85f0465eb3023a5f9caccb9935358191cb205f04",
+      "canonicalization": "EXTRA_BLANK_EOF_REMOVED; original external source bytes unchanged"
+    },
+    {
+      "source": "C:\\Users\\User\\AppData\\Local\\Temp\\twstock-postcheck-review-01a0f52d\\routing_negative_results.json",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "sha256": "9d56ead3c7f94551bb2f91f04c492b29a6247ec5233f56495a91aef426a07504",
+      "hash_mode": "RAW_BYTES"
+    },
+    {
+      "source": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\postcheck_fixture_checks.py",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixture_checks.py",
+      "sha256": "86842f2f50796e79fe5f76cfee4df6d0c75fed1e4a15549a4950ec28061b4590",
+      "hash_mode": "RAW_BYTES"
+    },
+    {
+      "source": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\postcheck_fixtures.json",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixture_raw_results.json",
+      "sha256": "0ef665df1f282cdb84b0e3345bc4555688fc8377bdcb001836df70a412b57f2d",
+      "hash_mode": "RAW_BYTES"
+    },
+    {
+      "source": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\postcheck_movement_verification.json",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/movement_verification.json",
+      "sha256": "59df2ad5b52389a7e7ca89b44fde83ab229763b92374531de6502975eaa0d4e8",
+      "hash_mode": "RAW_BYTES"
+    },
+    {
+      "source": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\task\\GOVAI61_RECOVERY_AND_PREVENTION_EVIDENCE.json",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/historical_recovery_evidence.json",
+      "sha256": "ece5e452832b3fecbf78f8769a0a3e0f688213af70f510924fb7ca8d9c082949",
+      "hash_mode": "RAW_BYTES"
+    },
+    {
+      "source": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\task\\TW9_GOVAI61_TERMINAL_SUPERVISION_EVIDENCE.json",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/historical_terminal_supervision_evidence.json",
+      "sha256": "3ee5b7bbb50f5c841dd23b1ccd169dfc642f4a45288d23f5008b82431ca97e01",
+      "hash_mode": "RAW_BYTES"
+    },
+    {
+      "source": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\task\\preserved_backups\\govauto2-preflight-remediation-20261001\\movement_manifest.json",
+      "canonical_copy": "DATA/derived/gov_ai_dot61_postcheck_20261001/historical_movement_manifest.json",
+      "sha256": "0538e77c0f440eff061e9f418aa4f9442f60cef297ba67a2487baa184c1a8c83",
+      "hash_mode": "RAW_BYTES"
+    }
+  ],
+  "jev_checkpoint_manifest": "DATA/derived/gov_ai_dot61_postcheck_20261001/jev_lifecycle_checkpoints.json",
+  "jev_checkpoint_sha256": "8fed8229f607a3251be2cf48451830af2a5a7b2b023827462a2f51b5658212f1",
+  "registry_sha256": "2cf04a6b350b0253970246bcf4bc9d5cd8f257f3cdbd82284e7d5a4c32d795ea",
+  "inherited_conclusions": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Within the corrected full-cohort carrier, wholesale leader absence is not the primary unresolved mechanism. Signaled leader funded coverage is substantial (532/532, 486/486, 430/430 codes); capital dilution/routing and lifecycle remain material. This does not prove full rejected-universe coverage."
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Matched FMB raises invested-year mean return 21.91% to 25.22%, reduces effective holdings 503 to 331 and diagnostic loser capital-days by 3.79%; effects are mostly additive. Benchmark gaps remain; 2022 worsens and 10/25-bps mean excess is negative."
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Prior ret20 x Allocation-034 x revenue-strength plus fixed winner extension improves older-engine mean return by 7.8777 pp (7/8 invested years). Corrected carrier already contains ret20/034/revenue and Dynamic Trend20; old gains cannot be added again or transferred without matched reconciliation."
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Prior conditioned Allocation, Select and lifecycle gains are inferior to matched GLOBAL versions; Yellow Entry delay has positive mean premium but fails year and neighboring-state robustness. These are scope-specific tested falsifications. Profit-specific matched study was open in that original experiment, not an assertion about later corrective work."
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Relaxation/no-G diagnostic transforms improve mean return but worsen downside. Matched FMB no-G has about -12.83% in 2022 and -32.50% worst annual MDD. Transforms are not source-rescued G challengers; Current G is not presumed final or complete."
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Official source presence differs from valid risk coverage. Incumbent SLOOS already uses the initial-release archives; 36 raw releases yield 21 valid risks after warmup from 2020-11-10. Later same-or-later panel is not an earlier-coverage rescue and cannot replace strictly-next-session timing. Breadth, older HY, CAPE/AAII vintages and FINRA timing remain gaps."
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "A reproducible 2017-2025 yearly-reset 0050 total-return research comparison exists; the blanket unavailable claim was superseded. Source/proxy limitations remain; availability is not PIT certification."
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted corrected-carrier ROBUST_SELECT110_SEL070 with Current G as research Baseline V2; FMB remains prior incumbent evidence. Matched 2018-2025 YEARLY_RESET 2x2 gives Baseline V2 plus Yellow75 +0.9185 pp geometric annual equivalent versus Current G, with a 2022 return/MDD tradeoff and no material worst-annual-MDD shift. Yellow75 is the preferred G research variant, not silently merged into the canonical baseline. Reuse-first salvage found a bounded GREEN Ret20 tilt plus Middle1.3 plus Yellow75 composite at 27.8795% geometric versus 26.2829% for Baseline V2, with positive strongest-gain-year exclusion, but it remains a research alternative awaiting user decision. Broad G-conditioned full-strategy specialization remains unsupported; localized G-conditioned sizing/risk effects can add value. No production, Freeze or Job4.5 authority follows."
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G as canonical Job4 research Baseline V3 (27.8795% geometric annual equivalent, 2018-2025 YEARLY_RESET), not production Freeze. Baseline V2 and FMB remain prior evidence. A single signal-date revenue-quality state resolver replayed in the corrected shared-cash engine reaches 27.9223% (+0.0428 pp) and modestly improves 2019/2024, but loses slightly in 2025 and leaves large 0050 gaps; this is not a material replacement for V3. Official 0050 open/close and source hashes reconcile, but five split-halt sessions and unresolved distribution payment-date cash/tradability accounting prevent executable same-wallet sleeve certification. GREEN, GREEN+YELLOW and NON_RED residual beta scopes are DIAGNOSTIC_UPPER_BOUND_ONLY, not promotable candidates. Live Jev advised state and candidate priority, without override authority. 2026 remains sealed; Job4.5, Freeze and production are not authorized."
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On exact V3 and the corrected 2018-2025 YEARLY_RESET shared-cash carrier, the nonduplicative global Select .75 replacement improves 2024 by 1.4198 pp and 2025 by 1.1186 pp versus V3 and increases geometric annual equivalent from 27.8795% to 28.3304%. Its matched leave-one-year-out geometric delta stays positive (minimum +0.2390 pp), but 2019 holdout falls 0.5043 pp, 2022 and worst annual MDD worsen modestly, and large 0050 gaps remain. Close-to-close attribution places most 2024 gain in the fixed strong state but most 2025 gain outside it; this global selector is a provisional research variant, not an adopted replacement of canonical V3 or a production/Freeze decision. CAP0125 global/strong-state, SIZING001 strong-state and non-GREEN Ret20 quality extension fail the common-direction or long-horizon tests. Jev ranked the selector advisory-only after deterministic guards. 2019-specific repair is deferred and unresolved; Job4.5, Freeze, production and 2026 remain unauthorized."
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the corrected carrier with fixed Current G and FMB, GLOBAL ret20 Select .70 plus a 1% tradable-target ceiling only in YELLOW/ORANGE raises 2018-2025 mean return by 2.4468 pp. The .65/.70/.75 neighborhood is positive, but .80 reverses negative. 2022 return improves while MDD worsens; large 2019/2024/2025 benchmark deficits remain. This is a bounded historical research tradeoff, not CLEAR_ROBUST_WIN or production readiness."
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "FRONT, MIDDLE, BACK, their matched seven-cell combination, generic Select/Allocation/Sizing/CAP/lifecycle/Add-Reduce/G conditioning and V3 strong-market CAP/Sizing remain closed research knowledge. Exact coverage found native tier/I capital priority and I-confirmed same-lane repeat target promotion had only cheap screens or order code, not corrected-carrier V3 full NAV. Signal-close batch-safe repeat classification corrects 1,150 inherited false repeat rows, including 242 selected rows; old entry-ordered candidate outputs are superseded exploratory evidence. On the same Select075 reference, corrected inherited I_ONLY and I_X_TIER priority, DIMINISHING_050_025 repeat priority, and their bounded I_X_TIER plus repeat interaction improve both 2024 and 2025, 2018-2025 geometry and every matched leave-one-year-out comparison. The combined challenger reaches 29.4872% geometric versus Select075 28.3304% and canonical V3 27.8795%, with +2.1991/+1.4900 pp in 2024/2025 versus Select075, +0.2149 pp on non-target 2019 holdout, improved 2022 return/MDD and unchanged worst-drawdown year/negative-year regime. Worst annual MDD nevertheless worsens 0.2314 pp versus Select075; 2024/2025 interaction terms are negative, so component gains are not additive. Pre-order target-weight quantiles are separately reconstructed and daily capital reconciled; they are not close-marked executed weights. Pure tier priority and second-only repeat promotion do not improve both target years. Combined and surviving standalone mechanisms are research-only challengers, not canonical adoption, production, Freeze or Job4.5 authorization. No 1% single-stock hard rule was imposed by the user; inherited conditional YELLOW/ORANGE 1% replay ceiling is an existing candidate execution setting, not a global policy."
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Under the user's explicit single-KPI correction, Job4.5 terminal selection is determined only after deterministic Action10 filtering, then by maximum full 2017-2025 same-chain compounded terminal wealth at the central 10-bps research convention. Fixed JOB4_RESEARCH_BASELINE_V4 and continuous fractional-equivalent shared-cash/G/RED/no-leverage accounting were preserved. A complete 16-cell pool/routing/early-exit/replacement interaction matrix plus 15 integrated variants produced 31 lawful primary candidates. A10_Q90_D10_ADV25 is the unique winner within 1e-12 at 5.37205626623512x terminal wealth and 20.538762381827302% geometric return, with maximum 10 routine actions per day and zero days above ten; separately labeled mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions. It remains first among six serious survivors at 5/10/25 bps. Earlier multi-objective Pareto evidence and execution-risk cautions remain retained, but that Pareto set no longer owns terminal selection. The result is PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN; production fills/capacity/calibrated costs, Job5/6 and 2026 remain outside authority."
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the fixed-V4 2017-2025 yearly-reset research carrier at 10 bps, the corrected cap-first strict-total-Action10 replay verifies fixed base K1 through K10, rather than rejecting K8/K10 as a holdings-count violation. K1 remains the highest-wealth fixed-base DSM cell at 70.838978x (60.5409% nine-year geometric annual equivalent). Only the three tested K5/K8/K10 breadth-expansion cells are invalid because inherited mandatory lifecycle reductions require more than ten total daily actions. The prior blanket K8/K10 rejection and 2022-only activation statement were overbroad. Original Run1 code now source-verifies the exact D72 base-D5 and weak-repeat guarded-D3 predicates; those original accepted-identity/lot exits and BALANCED_ADDON identities remain unavailable for faithful current pooled-code NAV transfer. K1 has no funded WEAK exit and remains concentrated in 2021/2024/2025. All findings are PIT-proxy research only, with no baseline replacement, Freeze or production authority."
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Among the bounded year-agnostic G x DSM interactions on corrected fixed-V4 strict-total-Action10 research replays, the preregistered recent-five-trading-session G-downgrade plus current stock-specific loss-and-score-deterioration conditional K2 rule with non-STRONG excess-slot contraction has the highest 2017-2025 same-chain 10-bps wealth, 72.246382x (60.8922% nine-year geometric annual equivalent), versus K1 70.838978x. It passes G/RED, total Action10, shared-cash and accounting guards at 5/10/25 bps, improves 2019 positive return, reduces 2020/2022 losses, and improves worst annual MDD. Its fourteen expansion-trigger days create 200 later days with two PIT-STRONG protected holdings above desired K1; there is one non-STRONG excess-slot contraction. It still loses in 2020/2022 and depends heavily on 2021 plus concentrated 2024/2025 names. The integrated tighter-hold rule is lower-wealth. This is a PIT-proxy research finalist, not a replacement of canonical V4, Freeze, or production validation."
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The 2017-2025 fixed-V4 PIT-proxy integrated research envelope source-verifies original Run1 D72 D5/guarded-D3 but cannot transfer exact accepted-identity/lot Exit or BALANCED_ADDON NAV to the pooled-code wallet. In the proposed noncanonical ownership bridge independent I is neutral because no verified information feed exists; revenue is M fundamental, and the behavior-preserving bridge matches legacy identities, ranks, orders, targets and NAV. At 10 bps four K1 score cells tie at 72.246382x within numerical tolerance, but strongest-year exclusion, weak years and top-code concentration prevent robust 50%-CAGR or baseline-adoption claims. A strict no-main activation pool has zero overlapping source support and zero funded orders; forced activation is worse. The guarded soft-K main genuinely funds up to 12 names on 55 sessions above ten holdings while obeying at most ten total daily actions, yet returns 14.687992x. Nineteen primary cells pass hard guards, seven specific expansion/Exit-mixed paths fail Action10/G/lifecycle, and eight serious-survivor 5/25-bps cost cells pass. Fixed V4 remains canonical PIT-proxy research baseline; there is no Freeze, production, Job5/6 or 2026 authority."
+    }
+  ],
+  "path_claims": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "FULL_COHORT_LEADER_CAPTURE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "IM_POWER_120",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "FMB_IS_PRODUCTION_READY",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "MATCHED_FMB_SEVEN_CELL",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "RET20_X_ALLOCATION034_X_REVENUE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "FIXED_WINNER_EXTENSION_10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "GREEN_RET20_POWER2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "YELLOW_SELECT_RET20_075",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "GREEN_LIFECYCLE_PLUS5",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "YELLOW_ENTRY_DELAY1_ROBUST_WIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "NO_G_AS_ROBUST_SAFE_WINNER",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "RELAX_005",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "RELAX_010",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "path_id": "FORMAL_0050_REFERENCE_UNAVAILABLE",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "path_id": "FORMAL_0050_YEARLY_RESET_REFERENCE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "BASELINE_V2_CURRENT_G_USER_ADOPTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "V3_USER_RESEARCH_BASELINE_ADOPTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_CAP0125_GLOBAL",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_CAP0125_STRONG_STATE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_SIZING001_STRONG_STATE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_QUALITY_RET20_NON_GREEN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_SELECT075_REPLACEMENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "SELECT080_AS_ROBUST_NEIGHBOR",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_ONLY_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_X_TIER_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "EXACT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BAND05",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BAND10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET050_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET200_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_EVENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_DETERIORATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_PROFIT_HARVEST",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_OPPORTUNISTIC",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ADV05",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_B10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_B50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_D10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_D50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ROUTE_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_DETERIORATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_EVENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K8_CAPFIRST_V2",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K10_CAPFIRST_V2",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K5_EXP12_CAPFIRST_V2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K8_EXP15_CAPFIRST_V2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K10_EXP15_CAPFIRST_V2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K1_CONTROL",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_EXPOSURE_DOWN_WEAK90",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_ORANGE2",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_DOWN_WEAK2",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_ORANGE2_CONTRACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_DOWN_WEAK2_CONTRACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_HOLD_RECENTDOWN5_05",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_INTEGRATED_RECENTDOWN5",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_K1_V3_MAIN",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "DEDUP_INT_K1_MAIN",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "NO_REPEAT_K1_MAIN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_V3_MAIN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_STRICT_ACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_FORCED_ACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_MAIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STRICT_ACT",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_FORCED_ACT",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_NO_EARLY_EXIT",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STAGED_MAIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STAGED_CONTRACT_MAIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STAGED_CONTRACT_DIAGNOSTIC",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    }
+  ],
+  "protected_base_git_objects": {
+    "MODEL": "beb603ed339d2b2682f50102e9b952f8689f24a2",
+    "CODE": "e5c8c99595aad7e1cbeef841d49e125a4110294e",
+    "CENTRAL/SPEC.md": "8eacc462fb41efb45e67c0a59efc6b413a8c92ef",
+    "CENTRAL/ROADMAP.md": "8bd2f12a7c90e5373acee7b2e43d2a49b920b900",
+    "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json": "ccb1565fd2ec5cd7c9096468badce3d39154d7ae"
+  },
+  "preserved": {
+    "baseline": "JOB4_RESEARCH_BASELINE_V4",
+    "MODEL_CODE_SPEC_ROADMAP_registry_changed_paths": [],
+    "existing_results_or_historical_evidence_modified": false,
+    "strategy_replayed": false,
+    "2026_outcome_access": false,
+    "security_or_source_access_expanded": false,
+    "job_transition": false,
+    "freeze_or_production": false
+  },
+  "model_lifecycle": {
+    "schema_version": 1,
+    "disposition": "NO_MODEL_EVENT",
+    "evidence_inventory": [
+      {
+        "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+        "sha256": "753463df300cd1c527be7d1fdb9cee4005045ed11e076c7d1fd902564f62f4d6",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "record_id",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "sha256": "bae23b1160beead0cf84f21f34c0e2ff01c458fa7b3d941e20b3c257c3801c37",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/rows",
+        "identity_key": "case"
+      },
+      {
+        "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "sha256": "347f0a770d75a1bba3d34d61162d51ec4586ed6f55735a6001a6e162e7dceeed",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/rows",
+        "identity_key": "fixture_id"
+      },
+      {
+        "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "sha256": "9e34aa5c7dd3f9b3fca8b45e4c71af51eada676cc688132b4d63e8a02f48a1d5",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/rows",
+        "identity_key": "fixture_id"
+      },
+      {
+        "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "sha256": "925ed9e78eba545b2b1697dd008e746d9348111c83641705d5e849025aad3082",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/rows",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
+      }
+    ],
+    "source_dispositions": [
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+        "source_identity": "INDEPENDENT_AUDIT",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+        "source_identity": "TERMINAL_SYNC",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+        "source_identity": "PRESERVED_RESEARCH",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_controller_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_controller_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_controller_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_controller_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_controller_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_exact_scope_allowed_unverified",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_negative_capability_fallback",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_advice_ASTRA_HIGH",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_HIGH_advice_RECOMMEND_ASTRA_HIGH",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_controller_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_controller_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_controller_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_controller_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_controller_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_exact_scope_allowed_unverified",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_negative_capability_fallback",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_advice_ASTRA_XHIGH",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_XHIGH_advice_RECOMMEND_ASTRA_XHIGH",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_controller_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_controller_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_controller_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_controller_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_controller_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_exact_scope_allowed_unverified",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_negative_capability_fallback",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_advice_ASTRA_MAX",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "ASTRA_MAX_advice_RECOMMEND_ASTRA_MAX",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_controller_auth_absent",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_controller_auth_wrong_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_controller_auth_wrong_unit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_controller_auth_wrong_profile",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_controller_auth_advice_not_command",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_exact_scope_allowed_unverified",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_negative_capability_fallback",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_advice_PRO",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "PRO_advice_RECOMMEND_PRO",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_unknown_source",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_unavailable_automatic",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_mismatched_model",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_mismatched_effort",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_unknown_available_state",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_wrong_boolean_available",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "host_positive_capability",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "no_probe_does_not_claim_activation",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_64",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_65",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_66",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_67",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_68",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_69",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "entry_equivalence_70",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "stale_base_commit",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "stale_input_hash",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "running_second_writer_rejected",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "interrupted_same_task_resume",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "adapter_gap_missing_task_identity",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "adapter_gap_mismatched_expected_task",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "adapter_gap_active_conflicting_turn",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "adapter_gap_queued_unconsumed_resume",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "projection_current_hash",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "projection_drift_manual_scope",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "projection_drift_dot_permission",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+        "source_identity": "projection_drift_runtime_model",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O1",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O2",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O3",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O4",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O5",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O6",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O7",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+        "source_identity": "O8",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "source_identity": "P1",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "source_identity": "P2",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "source_identity": "P3",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "source_identity": "P4",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "source_identity": "P5",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+        "source_identity": "P6",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Governance-only audit fixture or metadata; no strategy definition/formation/baseline change"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C1",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C2",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C3",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C4",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C5",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C6",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C7",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C8",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C9",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C10",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C11",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C12",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C13",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C14",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C15",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C16",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C17",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C18",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C19",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C20",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C21",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C22",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C23",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C24",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C25",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C26",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C27",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C28",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C29",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C30",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C31",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C32",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C33",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C34",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C35",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C36",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C37",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C38",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C39",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C40",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C41",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C42",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C43",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C44",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C45",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C46",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C47",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C48",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C49",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C50",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C51",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C52",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C53",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C54",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C55",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C56",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C57",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C58",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C59",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C60",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C61",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C62",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C63",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C64",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C65",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C66",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C67",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C68",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C69",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C70",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C71",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C72",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C73",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C74",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C75",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C76",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C77",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C78",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C79",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C80",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C81",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C82",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C83",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C84",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C85",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C86",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C87",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C88",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C89",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C90",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C91",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C92",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C93",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C94",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C95",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C96",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C97",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C98",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C99",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      },
+      {
+        "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json",
+        "source_identity": "C100",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Exact typed nonmaterial audit-output coverage"
+      }
+    ],
+    "events": [],
+    "no_candidate_assertion": {
+      "reason": "Read-only audit fixtures and thin terminal metadata only; no model/research event",
+      "formation_count": 0,
+      "baseline_change_count": 0,
+      "candidate_definition_change_count": 0
+    }
+  },
+  "model_lifecycle_terminal_scope": {
+    "schema_version": 3,
+    "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "active_job": "JOB4_5",
+    "mainline_job": "JOB4_5",
+    "status": "COMPLETE",
+    "job_status": "ACTIVE",
+    "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+    "current_task": {
+      "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+      "dispatch_input_blob": "88c0fa202146376ac242210fc344c29017f427e5",
+      "execution_scope": "ROADMAP_JOB",
+      "authority_mode": "GOVERNANCE_REOPEN",
+      "terminal_status_sync_token": "GOVAIDOT61CHECK",
+      "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+      "execution_checkout": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+      "execution_profile": "SOL_XHIGH",
+      "runtime_model": "gpt-6.1-sol",
+      "runtime_reasoning_effort": "xhigh"
+    },
+    "authorization_reference": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "spec_reference": "CENTRAL/SPEC.md",
+    "roadmap_reference": "CENTRAL/ROADMAP.md",
+    "roadmap_section": "Job 4.5 - Action / Turnover / Execution Efficiency",
+    "base_commit": "33ab904fbde8c22ad22516f88b4a96ae4efb6930",
+    "uses_2026_outcomes": false,
+    "prior_terminal_reference": {
+      "path": "HISTORY/backup/2026-10-01-gov-ai-dot61-postcheck/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "sha256": "a319b2970b17838474390e432a740d884f94a63d7271f25e8cb3c43838544619"
+    },
+    "terminal_evidence": "RESULTS/GOV-AI-DOT61-POSTCHECK-20261001.md",
+    "terminal_manifest": "DATA/derived/gov_ai_dot61_postcheck_20261001/postcheck_manifest.json",
+    "model_lifecycle_evidence": [
+      "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+      "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json"
+    ],
+    "last_terminal_task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+    "last_terminal_task_status": "COMPLETE"
+  },
+  "next_gate": {
+    "status": "HOLD",
+    "gate": "USER_AUTHORIZATION_FOR_BOUNDED_RECURRENCE_REMEDIATION_THEN_FRESH_INDEPENDENT_CHECK",
+    "CapitalRotation_prerequisites": [
+      "resolved material recurrence risks",
+      "clean independent check",
+      "later authorized attachment/dispatch"
+    ],
+    "next_READY_published": false
+  },
+  "terminal_evidence": "RESULTS/GOV-AI-DOT61-POSTCHECK-20261001.md",
+  "workspace_inventory": "DATA/derived/gov_ai_dot61_postcheck_20261001/workspace_inventory.json",
+  "changed_existing_file_hashes": [
+    {
+      "path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "before_raw_backup_sha256": "a319b2970b17838474390e432a740d884f94a63d7271f25e8cb3c43838544619",
+      "after_utf8_lf_sha256": "b38dc8fc76cdd3aac7f702071e8729a465e01c199dd8289498f093cdba698175",
+      "finalizer_owned_cadence": false
+    },
+    {
+      "path": "CENTRAL/CURRENT_STATUS.md",
+      "before_raw_backup_sha256": "c6335a3c7a7b568bbb1201d22abf6c3d9534be1da1c244c759c8cc06f3674fcc",
+      "after_utf8_lf_sha256": "89f64bef2c5b1fdeffd5b7d77c54a4a2f6b977942c2765df5431d9a74c807eee",
+      "finalizer_owned_cadence": false
+    },
+    {
+      "path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "before_raw_backup_sha256": "7e5a8a94c068f6c0c31eb02cbb5906c6a78288a829c991bf546ab2036dbadae7",
+      "after_utf8_lf_sha256": "6d47cb348f3d3d643d09b7d35059006904214b19b79d614f48be15e8366e84cd",
+      "finalizer_owned_cadence": false
+    },
+    {
+      "path": "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "before_raw_backup_sha256": "f18d5705d837d2068d2d70a68ca85e19173891e7e448e38264e811f923816bda",
+      "after_utf8_lf_sha256": "dd8e563ac463bcd4c16ef463e1be755dcf3fd443d24caaab51132fb9f26f5c5c",
+      "finalizer_owned_cadence": true
+    },
+    {
+      "path": "HISTORY/backup/BACKUP_HISTORY.md",
+      "before_raw_backup_sha256": "a94c9be772f4662c8056ac88baa4eb696bbdb7dab7542f64bd427b2a10eb35d9",
+      "after_utf8_lf_sha256": "76d60cefdf943680e6b04f4960ac90e74f6b3e0b7d4dbd073b5af88cf8bdf1e6",
+      "finalizer_owned_cadence": false
+    }
+  ]
+}

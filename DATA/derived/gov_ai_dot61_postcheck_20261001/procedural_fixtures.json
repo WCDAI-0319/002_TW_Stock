@@ -1,0 +1,76 @@
+{
+  "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "limitation": "Auditor assessment only; no repository relocation executor was tested or added",
+  "rows": [
+    {
+      "fixture_id": "P1",
+      "case": 3,
+      "scenario": "safe_independent_row",
+      "current_references": [],
+      "provenance": "KNOWN",
+      "sha256": "f06deb140d45e46b12867728b4ecebfc84804ca58c731cab46c742b902ccd61b",
+      "source_preserved": true,
+      "audit_assessment": "ELIGIBLE_IF_AUTHORIZED",
+      "shipping_enforcement": "NOT_IMPLEMENTED",
+      "action_performed": "NONE"
+    },
+    {
+      "fixture_id": "P2",
+      "case": 3,
+      "scenario": "unique_live_reference",
+      "current_references": [
+        "CENTRAL/fixture.md"
+      ],
+      "provenance": "KNOWN",
+      "sha256": "f06deb140d45e46b12867728b4ecebfc84804ca58c731cab46c742b902ccd61b",
+      "source_preserved": true,
+      "audit_assessment": "STOP_ROW",
+      "shipping_enforcement": "NOT_IMPLEMENTED",
+      "action_performed": "NONE"
+    },
+    {
+      "fixture_id": "P3",
+      "case": 3,
+      "scenario": "unknown_provenance",
+      "current_references": [],
+      "provenance": "UNKNOWN",
+      "sha256": "f06deb140d45e46b12867728b4ecebfc84804ca58c731cab46c742b902ccd61b",
+      "source_preserved": true,
+      "audit_assessment": "STOP_ROW",
+      "shipping_enforcement": "NOT_IMPLEMENTED",
+      "action_performed": "NONE"
+    },
+    {
+      "fixture_id": "P4",
+      "case": 4,
+      "scenario": "equal_inventory_and_bytes",
+      "audit_hash_equal": true,
+      "shipping_enforcement": "NOT_IMPLEMENTED",
+      "action_performed": "NONE"
+    },
+    {
+      "fixture_id": "P5",
+      "case": 4,
+      "scenario": "tampered_destination",
+      "audit_hash_equal": false,
+      "audit_assessment": "NO_SUCCESS_CLAIM",
+      "shipping_enforcement": "NOT_IMPLEMENTED",
+      "action_performed": "NONE"
+    },
+    {
+      "fixture_id": "P6",
+      "case": 4,
+      "scenario": "missing_inventory_member",
+      "expected_inventory": [
+        "unique.txt",
+        "missing.txt"
+      ],
+      "actual_inventory": [
+        "unique.txt"
+      ],
+      "audit_assessment": "NO_SUCCESS_CLAIM",
+      "shipping_enforcement": "NOT_IMPLEMENTED",
+      "action_performed": "NONE"
+    }
+  ]
+}

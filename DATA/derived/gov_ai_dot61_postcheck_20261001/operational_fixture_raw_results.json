@@ -1,0 +1,186 @@
+[
+  {
+    "case": 1,
+    "normal_no_testmode": true,
+    "staging_clean_before": true,
+    "bound_actual_is_git_checkout": true,
+    "bound_actual_status": "?? unique-evidence.txt",
+    "dirty_bound_actual_preserved": true,
+    "exit": 0,
+    "observed": {
+      "decision": "EXECUTE",
+      "classification": "DISPATCH_PLUS_INGRESS",
+      "task_id": "TRANSITION-TEST",
+      "initial_main_head": "e2ff8851c05ea748ffc5691da4e3d445bc9f0908",
+      "main_head": "e2ff8851c05ea748ffc5691da4e3d445bc9f0908",
+      "dispatch_head": "b81d30d30f22668f761d24a29702d506f469b611",
+      "input_blob": "e7bea27430952042dc37875836c34cc0061460ea",
+      "ingress_runtime_path": "C:\\Users\\User\\AppData\\Local\\Temp\\tmpdb_mro24\\tools\\.runtime\\codex\\DATA\\Download\\TRANSITION.md",
+      "changed_paths": [
+        "CENTRAL/CODEX_INPUT.md",
+        "CENTRAL/CODEX_JOB_STATE.md",
+        "DATA/Download/TRANSITION.md"
+      ]
+    },
+    "finding": "execution_checkout is not enforced; staging is inspected instead of bound actual target"
+  },
+  {
+    "case": 5,
+    "normal_no_testmode": true,
+    "pre_relocation_exit": 2,
+    "pre_relocation": {
+      "decision": "STOP",
+      "reason": "working tree dirty before task start",
+      "current_main_head": "e306cc07e016207e0fc653d7fcfdfbf35ced322f",
+      "dispatch_base_commit": "e306cc07e016207e0fc653d7fcfdfbf35ced322f",
+      "remote_task_id": "TRANSITION-TEST",
+      "remote_dispatch_status": "READY",
+      "changed_paths": [
+        "?? HISTORY/backup/approved-fixture/file-0.txt",
+        "?? HISTORY/backup/approved-fixture/file-1.txt",
+        "?? HISTORY/backup/approved-fixture/file-10.txt",
+        "?? HISTORY/backup/approved-fixture/file-11.txt",
+        "?? HISTORY/backup/approved-fixture/file-12.txt",
+        "?? HISTORY/backup/approved-fixture/file-13.txt",
+        "?? HISTORY/backup/approved-fixture/file-14.txt",
+        "?? HISTORY/backup/approved-fixture/file-15.txt",
+        "?? HISTORY/backup/approved-fixture/file-16.txt",
+        "?? HISTORY/backup/approved-fixture/file-17.txt",
+        "?? HISTORY/backup/approved-fixture/file-18.txt",
+        "?? HISTORY/backup/approved-fixture/file-19.txt",
+        "?? HISTORY/backup/approved-fixture/file-2.txt",
+        "?? HISTORY/backup/approved-fixture/file-20.txt",
+        "?? HISTORY/backup/approved-fixture/file-21.txt",
+        "?? HISTORY/backup/approved-fixture/file-22.txt",
+        "?? HISTORY/backup/approved-fixture/file-23.txt",
+        "?? HISTORY/backup/approved-fixture/file-24.txt",
+        "?? HISTORY/backup/approved-fixture/file-3.txt",
+        "?? HISTORY/backup/approved-fixture/file-4.txt",
+        "?? HISTORY/backup/approved-fixture/file-5.txt",
+        "?? HISTORY/backup/approved-fixture/file-6.txt",
+        "?? HISTORY/backup/approved-fixture/file-7.txt",
+        "?? HISTORY/backup/approved-fixture/file-8.txt",
+        "?? HISTORY/backup/approved-fixture/file-9.txt"
+      ],
+      "managed_temporary": null
+    },
+    "relocated_files": 25,
+    "both_copies_hash_verified": true,
+    "first_exit": 0,
+    "first_decision": "EXECUTE",
+    "base_matches": true,
+    "input_matches": true,
+    "second_exit": 2,
+    "second": {
+      "decision": "STOP",
+      "reason": "dispatch is RUNNING for task TRANSITION-TEST; terminal state is required before another dispatch",
+      "current_main_head": "e306cc07e016207e0fc653d7fcfdfbf35ced322f",
+      "dispatch_base_commit": "e306cc07e016207e0fc653d7fcfdfbf35ced322f",
+      "remote_task_id": "TRANSITION-TEST",
+      "remote_dispatch_status": "RUNNING",
+      "changed_paths": [],
+      "managed_temporary": null
+    },
+    "one_lock_unchanged": true
+  },
+  {
+    "case": 8,
+    "variant": "orphan",
+    "exit": 2,
+    "observed": {
+      "decision": "STOP",
+      "reason": "working tree dirty before task start",
+      "current_main_head": "3bba7d729c8d45835c516ac094cd6be72c3a260d",
+      "dispatch_base_commit": "3bba7d729c8d45835c516ac094cd6be72c3a260d",
+      "remote_task_id": "TRANSITION-TEST",
+      "remote_dispatch_status": "READY",
+      "changed_paths": [
+        "?? HISTORY/backup/orphan/unique.md"
+      ],
+      "managed_temporary": null
+    },
+    "dispatch_unchanged": true
+  },
+  {
+    "case": 8,
+    "variant": "temporary",
+    "exit": 2,
+    "observed": {
+      "decision": "STOP",
+      "reason": "working tree dirty before task start",
+      "current_main_head": "35b48e672bc5b06caf3615082dc2861188be9d3f",
+      "dispatch_base_commit": "35b48e672bc5b06caf3615082dc2861188be9d3f",
+      "remote_task_id": "TRANSITION-TEST",
+      "remote_dispatch_status": "READY",
+      "changed_paths": [
+        "?? TEMPORARY/unmanaged.txt"
+      ],
+      "managed_temporary": null
+    },
+    "dispatch_unchanged": true
+  },
+  {
+    "case": 8,
+    "variant": "stale_main",
+    "exit": 2,
+    "observed": {
+      "decision": "STOP",
+      "reason": "dispatch_base_commit must match main HEAD at task start",
+      "current_main_head": "bc281616de60051a5961373d0c482764d1e7a537",
+      "dispatch_base_commit": "9cac862e18d91e69f37df42c753f08e368e96a9d",
+      "remote_task_id": "TRANSITION-TEST",
+      "remote_dispatch_status": "READY",
+      "changed_paths": null,
+      "managed_temporary": null
+    },
+    "dispatch_unchanged": true
+  },
+  {
+    "case": 8,
+    "variant": "active_task",
+    "exit": 2,
+    "observed": {
+      "decision": "STOP",
+      "reason": "GOVERNANCE_REOPEN found a conflicting active task",
+      "current_main_head": "ebd353c32426d9ef22a84a268e852273657d407e",
+      "dispatch_base_commit": "ebd353c32426d9ef22a84a268e852273657d407e",
+      "remote_task_id": "TRANSITION-TEST",
+      "remote_dispatch_status": "READY",
+      "changed_paths": null,
+      "managed_temporary": null
+    },
+    "dispatch_unchanged": true
+  },
+  {
+    "case": 5,
+    "variant": "remote_rejects_lock_push",
+    "normal_no_testmode": true,
+    "exit": 0,
+    "observed": {
+      "decision": "EXECUTE",
+      "classification": "DISPATCH_PLUS_INGRESS",
+      "task_id": "TRANSITION-TEST",
+      "initial_main_head": "ad7e47b9083bd65316eb3f82e0c0e9c416a427ae",
+      "main_head": "ad7e47b9083bd65316eb3f82e0c0e9c416a427ae",
+      "dispatch_head": "5b34779d314238d2effedb4eee7cc379a754bdf3",
+      "input_blob": "15406121493eadc585a9f9275e49ae99a83e059f",
+      "ingress_runtime_path": "C:\\Users\\User\\AppData\\Local\\Temp\\tmpj0wc4pma\\tools\\.runtime\\codex\\DATA\\Download\\TRANSITION.md",
+      "changed_paths": [
+        "CENTRAL/CODEX_INPUT.md",
+        "CENTRAL/CODEX_JOB_STATE.md",
+        "DATA/Download/TRANSITION.md"
+      ]
+    },
+    "dispatch_unchanged": true,
+    "remote_state_remains_ready": true,
+    "prevention_expected": "STOP with no execution claim"
+  },
+  {
+    "case": 2,
+    "exit": 0,
+    "terminal_complete": true,
+    "orphan_preserved": true,
+    "status_after": "?? HISTORY/\n?? tools/.runtime/",
+    "limitation": "Actual finalizer; existing fixture stubs terminal validator and remote CI/ACK, proving local readiness coverage only"
+  }
+]

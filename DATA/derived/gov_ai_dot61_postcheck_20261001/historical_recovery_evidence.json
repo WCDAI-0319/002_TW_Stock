@@ -1,0 +1,69 @@
+{
+  "recovery_status": "HYGIENE_REMEDIATED_NORMAL_PREFLIGHT_EXECUTE_ORIGINAL_TW9_ACTIVE",
+  "original_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+  "runtime": {
+    "timestamp": "2026-10-01T00:57:48.042Z",
+    "turn_id": "01a0f4f7-ad7c-7d42-abd4-b0e1ecc34c14",
+    "cwd": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "reasoning_effort": null,
+    "approval_policy": "never",
+    "sandbox_type": "danger-full-access"
+  },
+  "running_dispatch_sha": "7cef854f22561d49df26a82cac8344b472ca1650",
+  "queue_message_id": "01a0f4f7-935b-79f0-8fc4-0dc338648fa0",
+  "queue_consumed": true,
+  "new_turn_id": "01a0f4f7-ad7c-7d42-abd4-b0e1ecc34c14",
+  "main_at_recovery": "7f3f9d9d170c41fbf7e23b7631f55c3251690d19",
+  "preflight_decision": "EXECUTE",
+  "preflight_exit": 0,
+  "movement_manifest": ".\\preserved_backups\\govauto2-preflight-remediation-20261001\\movement_manifest.json",
+  "files_preserved": 25,
+  "bytes_preserved": 282570,
+  "destination": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\task\\preserved_backups\\govauto2-preflight-remediation-20261001\\relocated\\2026-10-01-005018-gov-autonomous-job-v2",
+  "rollback": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\task\\preserved_backups\\govauto2-preflight-remediation-20261001\\rollback\\2026-10-01-005018-gov-autonomous-job-v2",
+  "all_source_destination_rollback_hashes_equal": true,
+  "canonical_changes_by_coordinator": [],
+  "governance_task_complete": false,
+  "findings": [
+    {
+      "finding": "Default is an in-repo HISTORY/backup directory. The early original-GOVAUTO2 PRE_CHANGE_COPY manifest stayed PENDING and untracked while its later canonical task used a different isolated backup. Some historical bytes differ from the canonical backup, so relocation preserved every file rather than assuming redundancy.",
+      "source": "SKILLS/backup/SKILL.md:14"
+    },
+    {
+      "finding": "Correctly rejects untracked actual-checkout backup files. Existing STOP guard must remain unchanged.",
+      "source": "tools/do_job_preflight.ps1:129-138"
+    },
+    {
+      "finding": "READY preparation verified a clean isolated clone, while the actual TW9 manual entry ran the original desktop checkout. Dispatch validation is control integrity, not proof of target-checkout readiness; checkout identity/readiness was not durably bound.",
+      "source": "prepare_govai61_dispatch.py:15-19 and CODEX_INPUT recovery section"
+    },
+    {
+      "finding": "Finalizer checks staged changes, remote SHA, terminal evidence and CI/ACK, but has no matching actual-checkout untracked-artifact readiness gate before COMPLETE. Thus correct prior remote completion coexisted with a local blocker for the next job.",
+      "source": "tools/finalize_dispatch.ps1:94,109,119 and tools/ack_dispatch.ps1"
+    },
+    {
+      "finding": "Task completion/empty queue/process arguments do not prove a thread writer is released. Resume rejected an existing idle writer; documented queue addressed that same writer and automatically started the exact original thread with verified model/effort.",
+      "source": "Native CLI resume and queue runtime evidence"
+    }
+  ],
+  "proposed_post_governance_deltas": [
+    "Bind the actual execution checkout identity and run a read-only readiness check immediately before READY and again before launch; retain normal preflight CAS after READY. Full normal preflight cannot itself be run before READY because it acquires RUNNING.",
+    "Keep pre-lock/aborted-attempt local snapshots outside the checkout with hashed external manifests. Keep canonical task backups only after RUNNING and include them in the terminal commit; do not silently replace the current repository backup policy.",
+    "Before terminal COMPLETE/ACK, verify the actual target checkout has no generated task-owned untracked artifacts that would block the next normal preflight, using equivalent existing managed-TEMPORARY/runtime handling. Classify and preserve evidence instead of ignoring/deleting it.",
+    "Distinguish active turn, idle session-held writer and released writer. Route an idle existing writer through documented same-thread queue; require consumed message, exact original turn/runtime and local tool activity before reporting execution."
+  ],
+  "proposed_regressions": [
+    "Dirty actual checkout plus clean staging clone must fail READY-readiness without touching authority or publishing a RUNNING lock.",
+    "An untracked orphan backup at finalization must prevent the local-readiness gate from claiming clean; no gitignore or automatic deletion.",
+    "A unique live reference or unknown provenance must stop relocation; other authorized safe rows may continue.",
+    "Hash or inventory mismatch must stop MOVE/success claims; all 25 destination and rollback bytes must match the source.",
+    "Normal preflight after approved relocation returns EXECUTE for the exact input/base and only the one RUNNING CAS lock.",
+    "Idle writer resume conflict must not trigger a second executor; one same-thread queue produces the original UUID, persisted prompt/reply and expected gpt-6.1-sol/xhigh.",
+    "Queued-but-not-consumed or runtime mismatch must not be reported as execution; a real unavailable transport wait must be persisted INTERRUPTED on the same lock.",
+    "Changed remote main/control base, active conflicting turn, unmanaged TEMPORARY or unrelated dirtiness remain fail-closed."
+  ],
+  "structural_changes_implemented": false,
+  "next_gate": "Independent post-AI/Dot governance check; no CapitalRotation before clean gate and its own approved attachment/dispatch"
+}

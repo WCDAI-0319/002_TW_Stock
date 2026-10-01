@@ -1,0 +1,905 @@
+{
+  "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "rows": [
+    {
+      "coverage_id": "C1",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+      "source_identity": "INDEPENDENT_AUDIT",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C2",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+      "source_identity": "TERMINAL_SYNC",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C3",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
+      "source_identity": "PRESERVED_RESEARCH",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C4",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C5",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_controller_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C6",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C7",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_controller_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C8",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C9",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_controller_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C10",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C11",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_controller_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C12",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C13",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_controller_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C14",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_exact_scope_allowed_unverified",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C15",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_negative_capability_fallback",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C16",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_advice_ASTRA_HIGH",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C17",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_HIGH_advice_RECOMMEND_ASTRA_HIGH",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C18",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C19",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_controller_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C20",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C21",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_controller_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C22",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C23",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_controller_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C24",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C25",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_controller_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C26",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C27",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_controller_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C28",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_exact_scope_allowed_unverified",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C29",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_negative_capability_fallback",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C30",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_advice_ASTRA_XHIGH",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C31",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_XHIGH_advice_RECOMMEND_ASTRA_XHIGH",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C32",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C33",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_controller_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C34",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C35",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_controller_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C36",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C37",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_controller_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C38",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C39",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_controller_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C40",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C41",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_controller_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C42",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_exact_scope_allowed_unverified",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C43",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_negative_capability_fallback",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C44",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_advice_ASTRA_MAX",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C45",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "ASTRA_MAX_advice_RECOMMEND_ASTRA_MAX",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C46",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C47",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_controller_auth_absent",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C48",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C49",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_controller_auth_wrong_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C50",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C51",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_controller_auth_wrong_unit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C52",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C53",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_controller_auth_wrong_profile",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C54",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C55",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_controller_auth_advice_not_command",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C56",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_exact_scope_allowed_unverified",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C57",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_negative_capability_fallback",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C58",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_advice_PRO",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C59",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "PRO_advice_RECOMMEND_PRO",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C60",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_unknown_source",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C61",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_unavailable_automatic",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C62",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_mismatched_model",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C63",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_mismatched_effort",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C64",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_unknown_available_state",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C65",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_wrong_boolean_available",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C66",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "host_positive_capability",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C67",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "no_probe_does_not_claim_activation",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C68",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_64",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C69",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_65",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C70",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_66",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C71",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_67",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C72",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_68",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C73",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_69",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C74",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "entry_equivalence_70",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C75",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "stale_base_commit",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C76",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "stale_input_hash",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C77",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "running_second_writer_rejected",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C78",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "interrupted_same_task_resume",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C79",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "adapter_gap_missing_task_identity",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C80",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "adapter_gap_mismatched_expected_task",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C81",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "adapter_gap_active_conflicting_turn",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C82",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "adapter_gap_queued_unconsumed_resume",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C83",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "projection_current_hash",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C84",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "projection_drift_manual_scope",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C85",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "projection_drift_dot_permission",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C86",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
+      "source_identity": "projection_drift_runtime_model",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C87",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O1",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C88",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O2",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C89",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O3",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C90",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O4",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C91",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O5",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C92",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O6",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C93",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O7",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C94",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
+      "source_identity": "O8",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C95",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "source_identity": "P1",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C96",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "source_identity": "P2",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C97",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "source_identity": "P3",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C98",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "source_identity": "P4",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C99",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "source_identity": "P5",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "C100",
+      "source_path": "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
+      "source_identity": "P6",
+      "requires_model_version": false,
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    }
+  ]
+}

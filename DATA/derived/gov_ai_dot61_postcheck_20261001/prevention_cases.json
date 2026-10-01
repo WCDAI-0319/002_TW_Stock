@@ -1,0 +1,81 @@
+{
+  "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "status": "NG",
+  "clean_research_gate": false,
+  "cases": [
+    {
+      "case": 1,
+      "status": "FAIL",
+      "finding": "Dirty bound actual Git checkout / clean staging is accepted by normal preflight",
+      "finding_ids": [
+        "R1"
+      ],
+      "minimum_delta": "Bind actual checkout identity and read-only readiness before READY/launch; retain post-READY CAS"
+    },
+    {
+      "case": 2,
+      "status": "FAIL",
+      "finding": "Finalizer completes local fixture while orphan untracked backup remains",
+      "finding_ids": [
+        "R2"
+      ],
+      "minimum_delta": "Actual target handoff-readiness gate plus classification and evidence preservation before final publication"
+    },
+    {
+      "case": 3,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Per-row reference/provenance requirements exist only as procedure",
+      "finding_ids": [
+        "R3"
+      ],
+      "minimum_delta": "Allowlisted row-level owner/reference/provenance/uniqueness guard; stop ambiguous rows, allow independent authorized rows"
+    },
+    {
+      "case": 4,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Historical 25-file hashes pass; future mismatch success/MOVE prevention has no callable",
+      "finding_ids": [
+        "R3"
+      ],
+      "minimum_delta": "Require complete inventory equality and source/destination/rollback byte hashes before movement or success claims"
+    },
+    {
+      "case": 5,
+      "status": "FAIL",
+      "finding": "Normal happy path is exact and one-lock; rejected RUNNING push falsely returns EXECUTE with remote READY",
+      "finding_ids": [
+        "R4"
+      ],
+      "minimum_delta": "Check each native Git exit; verify exact fresh acquired task/input/base/thread RUNNING before EXECUTE"
+    },
+    {
+      "case": 6,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "No idle-session/released-writer/same-thread queue adapter",
+      "finding_ids": [
+        "R5"
+      ],
+      "minimum_delta": "Original UUID writer-state and consumed-delivery checks through documented queue; no second executor"
+    },
+    {
+      "case": 7,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Boolean recovery_verified does not bind consumption/runtime/tool activity; same-lock INTERRUPTED helper exists",
+      "finding_ids": [
+        "R5"
+      ],
+      "minimum_delta": "Bind execution/resume claims to consumed exact delivery and current turn; persist genuine transport wait"
+    },
+    {
+      "case": 8,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Existing stale-base/control/dirtiness/TEMPORARY guards pass; native active-turn and task adapter identity are absent",
+      "finding_ids": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "minimum_delta": "Verify exact task/host-turn identity at adapter boundary; preserve all existing STOP gates"
+    }
+  ]
+}
