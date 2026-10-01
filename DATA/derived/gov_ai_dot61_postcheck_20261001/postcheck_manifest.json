@@ -52,6 +52,17 @@
       "effort": "xhigh",
       "turn_id": "01a0f53e-a974-72b2-a3e3-6ae90e5ce86d",
       "source_turn_context_line": 179
+    },
+    "legacy_anchor_correction_review": {
+      "path": "DATA/derived/gov_ai_dot61_postcheck_20261001/semantic_correction_review.md",
+      "sha256": "381a20617ebbfbd52bf7e8272a9e0f234eb158845337fc89b1935f0bcda2cfe2",
+      "hash_mode": "RAW_BYTES",
+      "source_rollout_line": 247,
+      "verdict": "PASS_CONSISTENCY_ONLY_NG_HOLD_REMAINS",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "01a0f549-db91-7a21-bdf5-7e267ad4e919",
+      "source_turn_context_line": 224
     }
   },
   "case_findings": [
@@ -186,7 +197,12 @@
     },
     "canonical_source_copy_raw_bytes_preservation": "SCOPED_DATA_GITATTRIBUTES_TEXT_DISABLED",
     "source_copy_line_ending_handling": "CRLF raw evidence retained; scoped cr-at-eol with default whitespace checks preserved",
-    "independent_report_source_classification_consistency": "PASS_CONSISTENCY_WITH_SIX_UNRESOLVED_FINDINGS"
+    "independent_report_source_classification_consistency": "PASS_CONSISTENCY_WITH_SIX_UNRESOLVED_FINDINGS",
+    "after_terminal_sync_and_legacy_anchor_correction": {
+      "status": "PASS",
+      "tests": 240,
+      "seconds": 166.621
+    }
   },
   "backup": {
     "manifest": "HISTORY/backup/2026-10-01-gov-ai-dot61-postcheck/manifest.json",
@@ -2199,8 +2215,8 @@
     "base_commit": "33ab904fbde8c22ad22516f88b4a96ae4efb6930",
     "uses_2026_outcomes": false,
     "prior_terminal_reference": {
-      "path": "HISTORY/backup/2026-10-01-gov-ai-dot61-postcheck/CENTRAL/ACTIVE_JOB_CONTRACT.json",
-      "sha256": "a319b2970b17838474390e432a740d884f94a63d7271f25e8cb3c43838544619"
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
     },
     "terminal_evidence": "RESULTS/GOV-AI-DOT61-POSTCHECK-20261001.md",
     "terminal_manifest": "DATA/derived/gov_ai_dot61_postcheck_20261001/postcheck_manifest.json",
@@ -2230,7 +2246,7 @@
     {
       "path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
       "before_raw_backup_sha256": "a319b2970b17838474390e432a740d884f94a63d7271f25e8cb3c43838544619",
-      "after_utf8_lf_sha256": "b38dc8fc76cdd3aac7f702071e8729a465e01c199dd8289498f093cdba698175",
+      "after_utf8_lf_sha256": "fcfbfc904b0872a77f8a77ccd463f6cb986b936a48ffe45ffa07d5abbf53ba5d",
       "finalizer_owned_cadence": false
     },
     {
@@ -2257,5 +2273,14 @@
       "after_utf8_lf_sha256": "76d60cefdf943680e6b04f4960ac90e74f6b3e0b7d4dbd073b5af88cf8bdf1e6",
       "finalizer_owned_cadence": false
     }
-  ]
+  ],
+  "ci_package_correction": {
+    "failed_run": 36805313839,
+    "failed_main_sha": "ef8780693a2fb6b31e15701e5b9119a4d198710d",
+    "failed_test": "tests.test_jev_checkpoints.JevCheckpointTests.test_job4_or_job45_preserves_completed_job3_incumbent",
+    "cause": "Audit terminal synchronization mistakenly rebound existing legacy terminal-reference anchor to prior thin-contract backup; legacy preservation test correctly rejected it",
+    "minimum_repair": "Restore exact pre-audit legacy terminal anchor; preserve new audit backup separately in its manifest; no test or schema/tool behavior changed",
+    "same_task_input_lock": true,
+    "full_local_reverification": "240_TESTS_PASS_AFTER_REPAIR"
+  }
 }
