@@ -1,0 +1,83 @@
+TW_Stock Repository / GitHub Slimming Plan
+Date: 2026-10-02
+Task authority: explicit user instruction
+Mode: ONE CONTINUOUS TASK — do not split into staged dispatches.
+
+PURPOSE
+Reduce repository working-tree bloat and GitHub/Git history bloat without changing research/model truth, current authority, frozen evidence semantics, or active model behavior. Preserve only canonical current artifacts and necessary unique evidence.
+
+MANDATORY EXECUTION ORDER
+1. PRE-SLIM EXTERNAL SNAPSHOT
+   - Before destructive cleanup, create and verify one external full rollback snapshot outside the repo/Git history.
+   - Record exact source HEAD/ref set, hashes, size, restore/readback verification, and snapshot location in task evidence.
+   - This external snapshot is crash protection, not a second in-repo canonical artifact.
+
+2. CI / RECOVERY SPARSE-CHECKOUT VALIDATION
+   - Prove the repository can be recovered and validated from the intended minimal canonical surface rather than relying on accidental old files.
+   - Run the relevant existing CI/governance checks from a fresh sparse/minimal checkout or equivalent clean clone.
+   - Do not invent a new checker.
+
+3. HISTORY/BACKUP CLEANUP
+   - Remove pre-existing obsolete backups under HISTORY/backup/** after the external snapshot is verified.
+   - The task-owned current rollback snapshot required by the selected backup procedure may remain as the single current rollback copy/index if policy requires it; old backup generations are not retained.
+   - Do not preserve duplicates merely because they are in backup/history.
+
+4. WHOLE-REPO DEDUPE + RETIRED-ARCHITECTURE CLEANUP
+   - Enforce the Single Canonical Artifact Rule:
+     * one logical artifact => exactly one canonical physical repo copy;
+     * every other consumer must reference the canonical artifact;
+     * copy-as-dependency is prohibited.
+   - Remove duplicate documents/data/model artifacts where one canonical owner exists.
+   - Remove retired architecture leftovers when they are retired, have no live reference/authority role, and are not unique required evidence.
+   - Repair references to canonical paths instead of copying files.
+   - Do not create replacement duplicate registries/checkers/controllers.
+
+5. VALIDATION CHECKPOINT 1
+   - Invoke existing SKILLS/validation/SKILL.md.
+   - Run its complete applicable model lifecycle/reference/dependency/ownership/LATEST/snapshot checks and major regressions.
+   - Also run selected workspace-hygiene/rule-audit/cleanup/backup checks.
+   - CHECKPOINT 1 IS NOT A STOP POINT. Repair task-owned defects and continue in the same RUNNING task.
+
+6. LOW-VALUE / REBUILDABLE OLD-ARTIFACT PRUNING
+   - Remove low-value old artifacts, superseded diagnostics, rebuildable derived outputs, obsolete task byproducts and other noncanonical residue that is not needed for current recovery, live references, unique provenance/evidence, or reproducibility.
+   - Preserve unique evidence that current canonical references still require.
+   - DATA/Download is gpt-dispatch ingress only; never use it as cleanup trash/staging.
+   - Deletion crash protection uses an ignored temporary quarantine outside canonical repo truth, then purge after verification.
+
+7. GITHUB / GIT HISTORY SLIMMING
+   - Perform permanent history slimming only after Checkpoint 1 passes.
+   - Use a fresh external mirror/clone for history analysis/rewrite; do not destructively rewrite the active task-control checkout in place.
+   - Preserve current canonical main content/semantics and the gpt-dispatch control plane; do not rewrite/erase the active RUNNING lock/control pair.
+   - Remove historical blobs/paths corresponding to obsolete backups, duplicates, retired artifacts, and other approved cleanup targets so GitHub repository history no longer carries avoidable bloat.
+   - Produce old->new commit/ref mapping and before/after repository size/object statistics.
+   - Force-update only the refs explicitly in scope after validating the rewritten mirror.
+   - Re-fetch canonical remote state after publication and prove the expected current tree survived unchanged except for the authorized slimming delta.
+
+8. VALIDATION CHECKPOINT 2
+   - Run after GitHub history slimming and remote re-fetch.
+   - Invoke the same existing SKILLS/validation/SKILL.md full applicable checks; no new checker.
+   - Repeat workspace-hygiene/rule-audit/cleanup/backup/CI checks on the actual post-rewrite canonical state.
+   - Verify no dangling references, duplicate canonical artifacts, stale LATEST/model snapshot references, broken dependencies, ownership ambiguity, or missing unique evidence.
+   - CHECKPOINT 2 IS NOT A SEPARATE DISPATCH. Repair task-owned issues and finish this same task.
+
+9. TERMINAL PACKAGE
+   - Report working-tree size/file-count reduction, Git object/history reduction, removed categories, retained canonical owners, rewrite mapping, checkpoint1/checkpoint2 evidence, unresolved items, and rollback/recovery evidence.
+   - COMPLETE only if the final remote canonical repo passes all required checks.
+   - Publish matching terminal status sync/ACK using the existing lifecycle. No follow-on research READY.
+
+CONTINUOUS-EXECUTION RULE
+- This is one ROADMAP_JOB task from lock acquisition to terminal state.
+- Internal steps/checkpoints are sequencing only; they do not authorize returning a progress-only response, asking for Continue, or creating another dispatch.
+- Continue automatically across all steps once RUNNING.
+- Stop only for a genuine unrepairable blocker, reserved user decision outside this authority, or unavailable external dependency that cannot be resolved inside the task.
+- Ordinary cleanup discoveries, task-owned reference repairs, checkpoint failures, history-rewrite mechanics, backup cleanup, or duration are not reasons to split the task.
+
+HARD BOUNDARIES
+- Preserve research/model conclusions and current model behavior; no research optimization or parameter tuning.
+- Keep current Roadmap authority at JOB4_5; do not reopen Job4 or dispatch Capital Rotation here.
+- Preserve V4/current Candidate/Freeze truth, KPI/G semantics, <=15 holdings constraint and historical evidence meaning.
+- 2026 remains sealed.
+- No Job5/Job6, Freeze, production promotion, new source adoption, or paid credential/access work.
+- No new checker: checkpoint validation must use SKILLS/validation/SKILL.md and its existing owned audits.
+- No second cleanup architecture or parallel registry.
+- Single Canonical Artifact Rule is a governance requirement of this task and must be reflected in the final canonical governance owner without duplicating the rule across files.
