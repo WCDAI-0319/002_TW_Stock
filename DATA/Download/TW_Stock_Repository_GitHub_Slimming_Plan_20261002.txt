@@ -10,6 +10,17 @@ Date: 2026-10-02
 Task authority: explicit user instruction
 Mode: ONE CONTINUOUS TASK — do not split into staged dispatches.
 
+DISPATCH PUBLICATION CONTRACT HARDENING
+This task also implements one persistent governance correction in the canonical WHEN owner, CENTRAL/WORKSPACE_POLICY.md, so future chat/session changes do not recreate malformed READY dispatches.
+Required rule, without creating a second controller/checker:
+- Before publishing READY, the coordinator must derive the dispatch contract from the exact dispatch_base_commit, not chat memory.
+- Declare scope_paths before Skill selection. Derive the complete required project Skill set from task_class + path_skill_requirements using the existing canonical routing policy/router. use_skills and required_skills must match that derived set exactly; do not hand-add an otherwise irrelevant project Skill. Task-specific needs are expressed through truthful scope/path ownership, not by bypassing routing.
+- For GOVERNANCE_REOPEN / GOVERNANCE_TRANSITION, the declared ingress must carry the exact task-bound USER_AUTHORIZED_* metadata required by preflight and match the READY pair.
+- Stable runtime level/profile must come from CENTRAL/AI_RUNTIME_LEVELS.json, and READY must bind executor_thread_id + execution_checkout to the intended executor identity before publication.
+- CODEX_INPUT/CODEX_JOB_STATE must be re-read from remote after final write; pair fields must match and CODEX_JOB_STATE.input_hash_or_blob must equal the final CODEX_INPUT blob.
+- READY publication is forbidden if any of the above cannot be derived/validated from canonical repo truth. Fail before handing the task to Codex rather than using Codex preflight as the first dispatch-construction validator.
+- Keep this rule only in the canonical workflow owner and checked projection as needed; do not duplicate it across README/AGENTS/Skills.
+
 PURPOSE
 Reduce repository working-tree bloat and GitHub/Git history bloat without changing research/model truth, current authority, frozen evidence semantics, or active model behavior. Preserve only canonical current artifacts and necessary unique evidence.
 
