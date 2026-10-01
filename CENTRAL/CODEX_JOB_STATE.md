@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: PENDING
+executor_note: USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION; FAILED_ACK_BLOCKED_EXISTING_CI: tests/test_jev_checkpoints.py:249 requires COMPLETE and :295 allows only ACTIVE/COMPLETE. Test changes are outside the authorized terminal-housekeeping-only scope; await coordinator/user decision. Cancellation remains in force: no resume, research, new READY or next task.
 task_id: GOV-EXACT-REF-PUBLICATION-GUARDS-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -24,7 +26,5 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 974e3f1a77d095b071c89240b937d515192dd78b
 running_input_blob: 636d542ec7a9d99599486fa54b841e9aa9152fe9
