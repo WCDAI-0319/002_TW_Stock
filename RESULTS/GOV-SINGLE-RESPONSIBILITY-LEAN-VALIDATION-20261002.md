@@ -35,3 +35,7 @@ CapitalRotation remains HOLD; no research or follow-on READY. V4, strategy/Candi
 ## Scoped rule audit
 
 All named conflict categories and User Decisions Required: 0; Total Unresolved: 0; Status: PASS. The complete counts and same-task repairs are in the terminal manifest. No unrelated research gate was cleared.
+
+## Exact-main CI fixture correction
+
+CI36914843777 at 3aae9c7eb05e375c9e2df33b7b0a28c7a74dd375 passed 46 universal tests, governance major and raw rollback checks, but failed 2 router integration fixtures requiring host-installed global implement. Disposable fixtures now supply all 3 supporting method files through supported project-local precedence; a fresh empty-global-root regression reproduces the original missing-method defect and passes after the fix. No production guard, installed Skill, host setting or permission changed. Corrected selected responsibility suite: 49/49 PASS. Exact retry-SHA CI and matching ACK remain required.

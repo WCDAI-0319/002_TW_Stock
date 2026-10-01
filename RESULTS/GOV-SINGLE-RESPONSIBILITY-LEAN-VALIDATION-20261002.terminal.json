@@ -961,6 +961,9 @@
     "universal_integrity": {
       "passed": 46,
       "seconds": 145.791
+    },
+    "corrected_responsibility_suite": {
+      "passed": 49
     }
   },
   "scoped_rule_audit": {
@@ -1013,7 +1016,7 @@
     "SKILLS/workspace-hygiene/SKILL.md": "edcfee977af0411b6236789717ee952b90522888c15b0bd289ac9e21554fc94b",
     "tests/test_govauto2_continuation.py": "2b80a1a44b4e01b330e62732e417c1a9f77feab72867abd9ad5abf60658f57b3",
     "tests/test_job_scoped_controller.py": "8403c32dafbe3aeec964db2cb0062048d18efe32acc40e5b4d47ea1a4a7ff40f",
-    "tests/test_skill_router_architecture_review.py": "299ac675afb69a90dfaf818b71016c654eff183682ba401e9109fcc78803deeb",
+    "tests/test_skill_router_architecture_review.py": "2879d14a8398912adbe7cf3696044acd364d3d2e0895d16ab9ee82ca69ed3158",
     "tests/test_terminal_workflow_reliability.py": "05f1b02d809dc49999712b5f95e9126d956d26ea377472aa0e0ce7fd7584e156",
     "tools/ack_dispatch.ps1": "97d5f5763d6628457d2cc40b96eae2f4058a33034db27718b48bf6eea2a58819",
     "tools/finalize_dispatch.ps1": "b61267d200ab7d843670f1f27fd20f70f2dace72868154c0f07e27f051fdf7ed",
@@ -1085,6 +1088,13 @@
       "test": "selected guard text plus workflow_policy_projection and responsibility_audit",
       "source_owner": "CENTRAL/WORKSPACE_POLICY.md",
       "classification": "same correction as policy WHEN uniqueness"
+    },
+    {
+      "finding": "CI fixture host-installed global method dependency",
+      "test": "PreflightSkillRouterIntegrationTests.test_fixture_resolves_methods_without_any_host_global_installation",
+      "red_observed": true,
+      "green": true,
+      "production_changed": false
     }
   ],
   "rulings": [
@@ -1147,7 +1157,7 @@
             "id": "workspace_disposition",
             "status": "PASS",
             "evidence_path": "RESULTS/GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002.md",
-            "evidence_sha256": "3981d53c4408a14f01c94d816d3e71d4481f993f12d4c38005682ceb6c4aa121",
+            "evidence_sha256": "685ffbcbef76d53e44bd8c81489a9a6ade632fe97a62aca5e993ed0b811bc1dd",
             "detail": "Original checkout and origin identity verified; only 68 explicitly task-bound paths staged; no unknown change. Finalizer rechecks actual handoff."
           }
         ]
@@ -1195,11 +1205,11 @@
               "tests.test_skill_router_architecture_review"
             ],
             "exit_code": 0,
-            "output_sha256": "a066f58d134e2c4034976fe9379eb282f3e41848b368316cd18714c905bf70b0",
+            "output_sha256": "377309197ba346338a02a9364635ea9c4ab68663fe460b20eeb32999303b9358",
             "source_hashes": {
               "tests/test_lean_validation.py": "7d222ba34d68e2aecbe8ef0148bd3dc774247ee49a825947af42bb709115cd0c",
               "tests/test_workflow_policy_projection.py": "29671d8fea4e5c6eb38f4996c07d623e1cb73149298e5031e420af03164efe55",
-              "tests/test_skill_router_architecture_review.py": "299ac675afb69a90dfaf818b71016c654eff183682ba401e9109fcc78803deeb"
+              "tests/test_skill_router_architecture_review.py": "2879d14a8398912adbe7cf3696044acd364d3d2e0895d16ab9ee82ca69ed3158"
             }
           },
           {
@@ -1254,7 +1264,7 @@
             "id": "scoped_rule_audit",
             "status": "PASS",
             "evidence_path": "RESULTS/GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002.md",
-            "evidence_sha256": "3981d53c4408a14f01c94d816d3e71d4481f993f12d4c38005682ceb6c4aa121",
+            "evidence_sha256": "685ffbcbef76d53e44bd8c81489a9a6ade632fe97a62aca5e993ed0b811bc1dd",
             "detail": "All changed WHEN/HOW/lifecycle owners and top-level metadata inspected; one independent review retained, four Important findings corrected with RED-to-GREEN. All named conflict counts zero, Total Unresolved=0. Protected Git delta zero."
           }
         ]
@@ -1285,7 +1295,7 @@
             "id": "backup_scope_and_rollback",
             "status": "PASS",
             "evidence_path": "RESULTS/GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002.md",
-            "evidence_sha256": "3981d53c4408a14f01c94d816d3e71d4481f993f12d4c38005682ceb6c4aa121",
+            "evidence_sha256": "685ffbcbef76d53e44bd8c81489a9a6ade632fe97a62aca5e993ed0b811bc1dd",
             "detail": "31 original files, 307419 bytes preserved before mutation in one extended scoped snapshot; source/input/base/hash/coverage and staged Git raw-byte readback PASS; legacy anchor unchanged."
           }
         ]
@@ -1293,5 +1303,14 @@
     ],
     "supporting_methods": []
   },
-  "formal_skill_checks": "PASS_FINAL_SOURCES_AFTER_REVIEW_CORRECTIONS"
+  "formal_skill_checks": "PASS_FINAL_SOURCES_AFTER_REVIEW_CORRECTIONS",
+  "ci_attempts": [
+    {
+      "sha": "3aae9c7eb05e375c9e2df33b7b0a28c7a74dd375",
+      "run_id": 36914843777,
+      "conclusion": "failure",
+      "cause": "Two integration fixtures required global implement installed on host; production STOP was correct",
+      "correction": "Fixture-only local supporting methods, empty-global-root RED-to-GREEN; no production change"
+    }
+  ]
 }

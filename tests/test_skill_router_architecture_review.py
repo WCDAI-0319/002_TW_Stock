@@ -241,6 +241,13 @@ class ArchitectureReviewTriggerTests(unittest.TestCase):
 
 
 class PreflightSkillRouterIntegrationTests(unittest.TestCase):
+    def test_fixture_resolves_methods_without_any_host_global_installation(self):
+        from tools.skill_router import resolve_skill_chain,load_policy
+        temporary, repo, base = self._fixture(ArchitectureReviewTriggerTests._state())
+        with temporary, tempfile.TemporaryDirectory() as empty_global:
+            chain=resolve_skill_chain({'task_class':'code_workflow'},load_policy(POLICY_PATH),repo,Path(empty_global))
+            self.assertEqual(['SKILLS/implement/SKILL.md','SKILLS/tdd/SKILL.md','SKILLS/code-review/SKILL.md'],[s.record for s in chain])
+
     def _git(self, repo: Path, *args: str) -> str:
         result = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True)
         if result.returncode:
@@ -270,6 +277,12 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
         )
         (repo / "tools").mkdir()
         shutil.copy2(ROOT / "tools" / "skill_router.py", repo / "tools" / "skill_router.py")
+        # Host installation is not test authority. Exercise the supported exact
+        # project-local method precedence with disposable fixture-only sources.
+        for name in ('implement','tdd','code-review'):
+            method=repo/'SKILLS'/name/'SKILL.md'
+            method.parent.mkdir(parents=True)
+            method.write_text('# '+name+'\nDisposable supporting-method fixture.\n',encoding='utf-8')
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text("status: COMPLETE\n", encoding="utf-8")
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text("status: COMPLETE\n", encoding="utf-8")
         self._git(repo, "add", "-A")
@@ -331,7 +344,7 @@ class PreflightSkillRouterIntegrationTests(unittest.TestCase):
             self._git(repo, "fetch", "origin", "gpt-dispatch")
             locked = self._git(repo, "show", "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md")
             self.assertIn("skill_route_class: code_workflow", locked)
-            self.assertIn("resolved_skill_chain: global:implement|global:tdd|global:code-review", locked)
+            self.assertIn("resolved_skill_chain: SKILLS/implement/SKILL.md|SKILLS/tdd/SKILL.md|SKILLS/code-review/SKILL.md", locked)
 
     def test_unreviewed_baseline_marks_due_and_allows_a_non_review_lock(self):
         temporary, repo, base = self._fixture(
