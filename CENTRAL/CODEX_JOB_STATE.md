@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-REPO-GITHUB-SLIMMING-20261002
 task_class: repository_cleanup
 target_repo: WCDAI-0319/002_TW_Stock
@@ -24,9 +24,13 @@ executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 7a2d159cad5afd4ddcda7c8d4be998515d1ef994
-skill_route_class: repository_cleanup
-resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/cleanup/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/data/SKILL.md
-governance_stage_bundle: workspace-hygiene>rule_audit>backup>cleanup>validation>data>cleanup>history-rewrite>validation>data>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
 scope_paths: MODEL/**, CODE/**, DATA/**, HISTORY/**, RESULTS/**, docs/**, CENTRAL/**, SKILLS/**, tools/**, tests/**, .github/**, README.md, AGENTS.md
 
+skill_route_class: repository_cleanup
+resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/cleanup/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/data/SKILL.md
+governance_stage_bundle: workspace-hygiene>rule_audit>backup>cleanup>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: ccd22f4375d3233f2261aa22a47f4a7837e0317e
+running_input_blob: 7a2d159cad5afd4ddcda7c8d4be998515d1ef994
