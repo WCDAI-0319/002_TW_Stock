@@ -90,6 +90,25 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual('PUBLISH_NEXT_SAME_JOB_READY',result['action'])
         self.assertEqual('NEXT',result['next_action']['task_id'])
 
+    def test_governance_terminals_cannot_automatically_chain(self):
+        for status in ('COMPLETE','BLOCKED','FAILED'):
+            for entry in ('manual','DOT'):
+                with self.subTest(status=status,entry=entry):
+                    self.state.update(status=status,task_id='GOV-ONE-SHOT',task_class='repository_cleanup')
+                    result=self.decide(evidence={'entry':entry,'next_actions':[{'task_id':'GOV-NEXT'}]})
+                    self.assertEqual('USER_GATE',result['action'])
+                    self.assertEqual('NEW_GOVERNANCE_TASK_REQUIRES_EXPLICIT_USER_COMMAND',result['reason'])
+                    self.assertFalse(result['writer_start_allowed'])
+
+    def test_research_continuation_does_not_authorize_governance_expansion(self):
+        self.assertEqual('USER_GATE',self.terminal(next_actions=[{'task_id':'GOV-NEW','task_class':'governance_repair'}])['action'])
+        self.state.update(status='RUNNING',executor_status='ACTIVE')
+        self.assertEqual('PROPOSED_SCOPE_EXPANSION',self.decide(evidence={'scope_expansion':True})['reason'])
+
+    def test_capability_backlog_does_not_block_existing_lawful_research(self):
+        for finding in ('HARDENING','CAPABILITY_GAP','EVIDENCE_ONLY','BACKLOG'):
+            self.assertEqual('START_READY',self.decide(evidence={'finding_severity':finding,'host_observability_unavailable':True})['action'])
+
     def terminal(self, **changes):
         self.state['status']='COMPLETE'
         evidence={'next_actions':[{'task_id':'NEXT','job':'JOB4_5','fingerprint':'f1','goal':'Validate chain','acceptance':'Matched proof','prerequisites_met':True}],

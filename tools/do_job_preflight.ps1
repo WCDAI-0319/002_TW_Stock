@@ -96,13 +96,13 @@ function Save-RunningPublishFailure([string]$TaskId, [string]$InputBlob, [string
     $failure | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $failurePath -Encoding UTF8
     try {
         if (-not $script:expectedRunningHead -or -not $inbox.executor_thread_id -or -not $inbox.execution_checkout) { throw 'no complete owned publication identity' }
-        if ($DispatchBranch -ne 'gpt-dispatch' -or $Branch -ne 'main') { throw 'unsupported activity-helper branch; preserve evidence and HOLD' }
+        if ($DispatchBranch -cne 'gpt-dispatch' -or $Branch -cne 'main') { throw 'unsupported activity-helper branch; preserve evidence and HOLD' }
         Invoke-CheckedGit fetch origin $DispatchBranch
         if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim() -ne $script:expectedRunningHead) { throw 'published RUNNING ref changed; no activity write' }
         if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim() -ne $InputBlob) { throw 'published input changed; no activity write' }
         $owned = @(Invoke-CheckedGit show "origin/$DispatchBranch`:$StatePath")
         $required = @('status: RUNNING', "task_id: $TaskId", "running_input_blob: $InputBlob", "running_main_base: $MainBase", "executor_thread_id: $($inbox.executor_thread_id)", "execution_checkout: $($inbox.execution_checkout)")
-        foreach ($line in $required) { if (@($owned | Where-Object { $_ -eq $line }).Count -ne 1) { throw "published ownership mismatch: $line" } }
+        foreach ($line in $required) { if (@($owned | Where-Object { $_ -ceq $line }).Count -ne 1) { throw "published ownership mismatch: $line" } }
         if ((Invoke-CheckedGit rev-parse "$($script:expectedRunningHead)^" ).Trim() -ne $dispatchHead) { throw 'published parent changed; no activity write' }
         $receipt = @(& (Join-Path $PSScriptRoot 'set_executor_status.ps1') -Action INTERRUPT -TaskId $TaskId -InputBlob $InputBlob -Reason "preflight STOP before EXECUTE: $FailureReason" -RepoPath $RepoPath -ExpectedDispatchHead $script:expectedRunningHead -ExpectedThreadId $inbox.executor_thread_id -ExpectedMainBase $MainBase -PassThru) | Where-Object { $_ -is [pscustomobject] -and $_.verified -eq $true }
         if (@($receipt).Count -ne 1 -or $receipt.executor_status -ne 'INTERRUPTED') { throw 'activity helper has no verified interruption receipt' }
@@ -112,7 +112,7 @@ function Save-RunningPublishFailure([string]$TaskId, [string]$InputBlob, [string
             (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim() -ne $InputBlob) { throw 'interruption receipt/ref/input not confirmed' }
         $durable = @(Invoke-CheckedGit show "origin/$DispatchBranch`:$StatePath")
         foreach ($line in ($required + @('executor_status: INTERRUPTED', "executor_checkpoint: $($receipt.checkpoint)"))) {
-            if (@($durable | Where-Object { $_ -eq $line }).Count -ne 1) { throw "interruption durable mismatch: $line" }
+            if (@($durable | Where-Object { $_ -ceq $line }).Count -ne 1) { throw "interruption durable mismatch: $line" }
         }
         $failure.interruption = @{outcome='VERIFIED_INTERRUPTED'; dispatch_head=$receipt.dispatch_head; checkpoint=$receipt.checkpoint}
     } catch {
@@ -151,17 +151,18 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
         Invoke-CheckedGit -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
         $script:expectedRunningHead = (Invoke-CheckedGit -C $work rev-parse HEAD).Trim()
         if ((Invoke-CheckedGit -C $work rev-parse 'HEAD^').Trim() -ne $dispatchHead) { throw 'RUNNING parent changed before publication' }
-        Invoke-CheckedGit -C $work push origin "HEAD:refs/heads/$DispatchBranch" | Out-Null
+        . (Join-Path $PSScriptRoot 'exact_git_push.ps1')
+        Invoke-ExactGitPush $work $script:expectedRunningHead $dispatchHead "refs/heads/$DispatchBranch" | Out-Null
         Invoke-CheckedGit fetch origin $DispatchBranch
         if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim() -ne $script:expectedRunningHead) {
             throw 'published RUNNING transaction changed before verification'
         }
         $durable = @(Invoke-CheckedGit show "origin/$DispatchBranch`:$StatePath")
         foreach ($required in @("status: RUNNING", "task_id: $TaskId", "running_input_blob: $InputBlob", "running_main_base: $MainBase")) {
-            if (@($durable | Where-Object { $_ -eq $required }).Count -ne 1) { throw "durable RUNNING identity mismatch: $required" }
+            if (@($durable | Where-Object { $_ -ceq $required }).Count -ne 1) { throw "durable RUNNING identity mismatch: $required" }
         }
         foreach ($field in @('executor_thread_id','execution_checkout')) {
-            if ($inbox[$field] -and @($durable | Where-Object { $_ -eq "$field`: $($inbox[$field])" }).Count -ne 1) {
+            if ($inbox[$field] -and @($durable | Where-Object { $_ -ceq "$field`: $($inbox[$field])" }).Count -ne 1) {
                 throw "durable RUNNING ownership mismatch: $field"
             }
         }
@@ -179,7 +180,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
 
 if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
 $currentBranch = (Invoke-CheckedGit branch --show-current).Trim()
-if ($currentBranch -ne $Branch) { Stop-Preflight "branch mismatch: expected $Branch, got $currentBranch" }
+if ($currentBranch -cne $Branch) { Stop-Preflight "branch mismatch: expected $Branch, got $currentBranch" }
 if ([string]::IsNullOrWhiteSpace($BeforeHead)) { $BeforeHead = (Invoke-CheckedGit rev-parse HEAD).Trim() }
 Invoke-CheckedGit fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
@@ -271,7 +272,7 @@ function Test-RoadmapNextPhase([string]$RoadmapFile, [string]$FromJob, [string]$
 
 if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
-if ($inbox.task_id -ne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $remoteInboxBlob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
+if ($inbox.task_id -cne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $remoteInboxBlob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
 $executionScope = if ([string]::IsNullOrWhiteSpace($inbox.execution_scope)) { 'TASK' } else { $inbox.execution_scope.ToUpperInvariant() }
 if ($executionScope -notin @('TASK', 'ROADMAP_JOB')) { Stop-Preflight "unsupported execution_scope: $executionScope" $ChangedPaths }
 if (Test-Path $knownBlockersPath) {

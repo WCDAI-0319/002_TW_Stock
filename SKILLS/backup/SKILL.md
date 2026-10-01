@@ -20,6 +20,4 @@ Do not trigger this skill for ordinary strategy research, ordinary candidate/mod
 
 Backup verifies that every listed source can be restored byte-for-byte. Governance meaning, audit PASS, and cleanup disposition belong to rule_audit and cleanup; backup reports coverage and rollback only.
 
-Current pre-lock/aborted external snapshots and canonical post-lock backups are distinct. `tools/relocation_validation.py` may verify full byte inventories and restore reachability for an explicitly approved external row; it grants no movement authority and never changes canonical backup ownership. Final handoff requires committed task-owned backups with exact task/input-bound stage scope, not untracked orphan copies.
-
-`CENTRAL/WORKSPACE_POLICY.md` owns when backup is required. This skill owns the default procedure.
+Current pre-lock/aborted external snapshots and canonical post-lock backups remain distinct. A validator grants no movement authority. For approved redundant-backup deduplication, exact retained bytes and a pinned Git rollback may replace another physical copy; retain the row inventory and raw-byte verification. Other governance edits keep the scoped originals and manifest.

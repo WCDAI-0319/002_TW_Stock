@@ -178,6 +178,8 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         return result('REJECT_CONFLICT','TASK_IDENTITY_MISSING')
     if state.get('expected_task_id',task_id)!=task_id:
         return result('REJECT_CONFLICT','TASK_IDENTITY_MISMATCH')
+    if evidence.get('scope_expansion'):
+        return result('USER_GATE','PROPOSED_SCOPE_EXPANSION')
     if evidence.get('active_conflicting_turn') or evidence.get('stale_host_turn') or evidence.get('stale_control'):
         return result('REJECT_CONFLICT','STALE_OR_CONFLICTING_HOST_CONTROL')
     for name in ('base_commit','input_hash'):
@@ -299,6 +301,13 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         return disposition('START_READY','VALID_SAME_JOB_READY')
     if state.get('status') not in {'COMPLETE','BLOCKED','FAILED'}:
         return result('REJECT_CONFLICT','UNKNOWN_TASK_STATE')
+    governance_classes = {'governance_audit','governance_repair','repository_cleanup',
+                          'architecture_cleanup','architecture_review'}
+    if task_id.startswith('GOV-') or state.get('task_class') in governance_classes:
+        return result('USER_GATE','NEW_GOVERNANCE_TASK_REQUIRES_EXPLICIT_USER_COMMAND')
+    if any(isinstance(a, Mapping) and (str(a.get('task_id','')).startswith('GOV-')
+            or a.get('task_class') in governance_classes) for a in evidence.get('next_actions',[])):
+        return result('USER_GATE','PROPOSED_SCOPE_EXPANSION')
     lawful=lawful_next_actions(state,authority,evidence.get('next_actions',[]),evidence.get('seen_fingerprints',[]))
     if not lawful:
         return result('REJECT_CONFLICT','NO_VERIFIED_LAWFUL_NEXT_ACTION')

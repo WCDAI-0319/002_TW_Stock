@@ -46,12 +46,18 @@ def managed_temporary(root):
     return names|{'TEMPORARY/MANIFEST.csv'} if names else set()
 
 
-def assess(repo, checkout, target_repo, base=None, *, phase='pre-ready', evidence=None, task_id=None, allowed_staged_paths=()):
+def assess_identity(repo, checkout, target_repo):
+    """Bind the caller's actual checkout and origin without requiring a clean task."""
     root=literal_directory(str(repo)); actual=literal_directory(checkout)
     if root!=actual: raise ValueError('EXECUTION_CHECKOUT_MISMATCH')
     if literal_directory(git(root,'rev-parse','--show-toplevel'))!=root: raise ValueError('CHECKOUT_NOT_REPO_ROOT')
     if not target_repo or repo_identity(git(root,'remote','get-url','origin'))!=repo_identity(target_repo):
         raise ValueError('TARGET_REPO_MISMATCH')
+    return root
+
+
+def assess(repo, checkout, target_repo, base=None, *, phase='pre-ready', evidence=None, task_id=None, allowed_staged_paths=()):
+    root=assess_identity(repo,checkout,target_repo)
     head=git(root,'rev-parse','HEAD')
     if phase!='handoff':
         if not base or not re.fullmatch('[0-9a-f]{40}',base) or head!=base: raise ValueError('CHECKOUT_BASE_MISMATCH')
@@ -94,6 +100,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo',required=True); parser.add_argument('--checkout',required=True)
     parser.add_argument('--target-repo',required=True); parser.add_argument('--base')
+    parser.add_argument('--identity-only',action='store_true')
     parser.add_argument('--phase',choices=['pre-ready','preflight','handoff'],default='pre-ready')
     parser.add_argument('--evidence'); parser.add_argument('--task-id')
     parser.add_argument('--stage-manifest')
@@ -101,6 +108,10 @@ def main():
     parser.add_argument('--allowed-staged-path',action='append',default=[])
     args=parser.parse_args()
     try:
+        if args.identity_only:
+            root=assess_identity(args.repo,args.checkout,args.target_repo)
+            print(json.dumps({'decision':'PASS','checkout':str(root),'mutation_performed':False}))
+            return 0
         allowed=set(args.allowed_staged_path)
         if args.evidence: allowed.add(args.evidence)
         if args.stage_manifest:

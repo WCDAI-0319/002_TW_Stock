@@ -1,16 +1,14 @@
 # Current Status
 
 mainline_status: `JOB4_5_ACTIVE_ENVELOPE__V4_RESEARCH_BASELINE`
-governance_status: `GOV_EXACT_REF_GUARDS__FAILED__USER_CANCELLED`
+governance_status: `GOV_RECONCILIATION_COMPLETE__RESEARCH_ELIGIBLE_FOR_SEPARATE_DISPATCH`
 job_status: `JOB4_5__ACTIVE`
-terminal_status_sync_token: `GOVEXACTREFGUARDS`
+terminal_status_sync_token: `GOVRECONCILECLEANUP`
 
-`GOV-EXACT-REF-PUBLICATION-GUARDS-20261001` is unfinished and FAILED: `USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION`. It must not be treated as PASS or COMPLETE. Uncommitted implementation and byproducts were discarded.
+`GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001` completed the approved one-shot reconciliation and exact-row retention cleanup. Required local verification and one independent review passed; terminal publication is subject to the existing exact-main-SHA CI and matching ACK.
 
-Research gates and prior findings remain unchanged; CapitalRotation remains HOLD. No research or next governance task is started.
-
-Evidence: `RESULTS/GOV-EXACT-REF-PUBLICATION-GUARDS-20261001.md`.
+Job4.5 remains ACTIVE; fixed V4 remains the PIT-proxy research baseline. Model, research conclusions, KPI/G rules and <=15 holdings are unchanged. 2026 is sealed; Job5/6, Freeze and production remain unauthorized.
 
 ## Next Gate
 
-`GOVEXACTREFGUARDS`: STOP after FAILED ACK; await coordinator dispatch. Do not resume the cancelled task, start reconciliation, publish READY or reassess/clear research gates.
+`GOVRECONCILECLEANUP`: research is eligible only for a later separate, explicitly authorized formal dispatch after terminal CI/ACK. No research or next READY is started here. A governance terminal cannot automatically create another governance task. Unsupported automatic writer activation remains unverified and is not an ownership certificate or a default research HOLD.

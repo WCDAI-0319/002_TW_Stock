@@ -197,6 +197,7 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
         central.mkdir()
         results.mkdir()
         shutil.copy2(FINALIZER, tools / "finalize_dispatch.ps1")
+        shutil.copy2(ROOT / "tools/exact_git_push.ps1", tools / "exact_git_push.ps1")
         shutil.copy2(ROOT / 'tools/execution_readiness.py', tools / 'execution_readiness.py')
         shutil.copy2(ROOT / "tools" / "skill_router.py", tools / "skill_router.py")
         (tools / "validate_terminal_evidence.ps1").write_text("'PASS'\n", encoding="utf-8")
@@ -238,13 +239,15 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
         input_text = (
             "status: READY\n"
             f"task_id: {self.task_id}\n"
+            f"executor_thread_id: FINALIZER-FIXTURE\ndispatch_base_commit: {base}\n"
             f"execution_checkout: {root.as_posix()}\n"
             f"target_repo: {(root.parent/'origin.git').as_posix()}\n"
             "task_class: architecture_review\n"
             "mainline_job: JOB2\n"
         )
         (central / "CODEX_INPUT.md").write_text(input_text, encoding="utf-8")
-        state_text = "status: RUNNING\n" + f"task_id: {self.task_id}\n"
+        blob = self._git(root,'hash-object','CENTRAL/CODEX_INPUT.md')
+        state_text = input_text.replace('status: READY','status: RUNNING') + f"running_main_base: {base}\nrunning_input_blob: {blob}\n"
         if include_route_metadata:
             state_text += "skill_route_class: architecture_review\nresolved_skill_chain: global:improve-codebase-architecture\n"
         (central / "CODEX_JOB_STATE.md").write_text(state_text, encoding="utf-8")

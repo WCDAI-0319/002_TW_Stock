@@ -6,7 +6,8 @@ param(
 )
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-Set-Location $root
+Set-Location -LiteralPath $root
+. (Join-Path $PSScriptRoot 'exact_git_push.ps1')
 
 function Get-DispatchValue([string[]]$Lines, [string]$Name) {
     $matches = @($Lines | Select-String ("^{0}:\s*(.+)$" -f [regex]::Escape($Name)))
@@ -36,9 +37,11 @@ function Resolve-PythonExecutable {
 
 # This is the only final-main-push path: validate all terminal evidence before
 # staging or pushing, then verify the exact pushed SHA before ACK.
-git fetch origin main gpt-dispatch
+Invoke-PublicationGit fetch origin main gpt-dispatch
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:control_fetch_failed' }
-$dispatchInput = git show origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md
+$expectedMainOld = (Invoke-PublicationGit rev-parse origin/main).Trim()
+$validatedDispatchHead = (Invoke-PublicationGit rev-parse origin/gpt-dispatch).Trim()
+$dispatchInput = Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:control_read_failed' }
 $tokenMatch = @($dispatchInput | Select-String '^terminal_status_sync_token:\s*(.+)$')
 $token = if ($tokenMatch.Count -eq 1) { $tokenMatch[0].Matches[0].Groups[1].Value.Trim() } else { '' }
@@ -54,14 +57,23 @@ if ($Status -eq 'BLOCKED' -and $executionScope -eq 'ROADMAP_JOB') {
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete' }
 }
 
-if ((Get-DispatchValue $dispatchInput 'task_id') -ne $TaskId) { throw 'NOT_TERMINAL:task_identity_mismatch' }
-$freshInputBlob = (git rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
+if ((Get-DispatchValue $dispatchInput 'task_id') -cne $TaskId) { throw 'NOT_TERMINAL:task_identity_mismatch' }
+$freshInputBlob = (Invoke-PublicationGit rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
 if ($LASTEXITCODE -ne 0 -or $freshInputBlob -ne $InputBlob) { throw 'NOT_TERMINAL:input_identity_mismatch' }
 
 $skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
 $skillRoutingPolicy = Join-Path $root 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $root 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
-$runningState = @(git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
+$runningState = @(Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
+if ((Get-DispatchValue $runningState 'status') -cne 'RUNNING' -or
+    (Get-DispatchValue $runningState 'task_id') -cne $TaskId -or
+    (Get-DispatchValue $runningState 'running_input_blob') -cne $InputBlob) { throw 'NOT_TERMINAL:exact_running_identity_mismatch' }
+foreach ($key in @('executor_thread_id','execution_checkout','target_repo','dispatch_base_commit')) {
+    $owned = Get-DispatchValue $dispatchInput $key
+    if (-not $owned -or (Get-DispatchValue $runningState $key) -cne $owned) { throw "NOT_TERMINAL:exact_running_owner_mismatch:$key" }
+}
+if ((Get-DispatchValue $runningState 'running_main_base') -cne (Get-DispatchValue $dispatchInput 'dispatch_base_commit')) { throw 'NOT_TERMINAL:exact_running_base_mismatch' }
+
 $taskClass = Get-DispatchValue $dispatchInput 'task_class'
 $recordedRouteClass = Get-DispatchValue $runningState 'skill_route_class'
 $recordedSkillChain = Get-DispatchValue $runningState 'resolved_skill_chain'
@@ -108,48 +120,52 @@ if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -Litera
     $routerOutput = (& $python $skillRouter terminal --input (Join-Path $root 'tools/.runtime/codex/CODEX_INPUT.md') --policy $skillRoutingPolicy --state $architectureReviewState --status $Status @dueArguments 2>&1 | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:architecture_review_state_update_failed:$routerOutput" }
     $routerTransition = $routerOutput | ConvertFrom-Json
-    git add -- $architectureReviewState
+    Invoke-PublicationGit add -- $architectureReviewState
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_state_stage_failed' }
 }
 
-git add -- $Evidence
+Invoke-PublicationGit add -- $Evidence
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:evidence_stage_failed' }
 Assert-HandoffReadiness
 git diff --cached --quiet
 if ($LASTEXITCODE -notin @(0,1)) { throw 'NOT_TERMINAL:staged_diff_failed' }
 if ($LASTEXITCODE -ne 0) {
-    git commit -m "terminal evidence $TaskId $Status"
+    Invoke-PublicationGit commit -m "terminal evidence $TaskId $Status"
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:evidence_commit_failed' }
-    git push origin main
+    $literalMain = (Invoke-PublicationGit rev-parse HEAD).Trim()
+    Invoke-ExactGitPush $root $literalMain $expectedMainOld 'refs/heads/main'
+    $expectedMainOld = $literalMain
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:main_push_failed' }
 }
 
 if ($routerTransition -and $routerTransition.review_completed -and -not $reviewStateAlreadyBound) {
-    $reviewEvidenceSha = (git rev-parse HEAD).Trim()
+    $reviewEvidenceSha = (Invoke-PublicationGit rev-parse HEAD).Trim()
     $python = Resolve-PythonExecutable
     $routerOutput = (& $python $skillRouter bind-review-sha --state $architectureReviewState --task-id $TaskId --main-sha $reviewEvidenceSha 2>&1 | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:architecture_review_sha_bind_failed:$routerOutput" }
-    git add -- $architectureReviewState
+    Invoke-PublicationGit add -- $architectureReviewState
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_sha_stage_failed' }
     git diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
-        git commit -m "record architecture review state $TaskId"
+        Invoke-PublicationGit commit -m "record architecture review state $TaskId"
         if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_sha_commit_failed' }
-        git push origin main
+        $literalMain = (Invoke-PublicationGit rev-parse HEAD).Trim()
+        Invoke-ExactGitPush $root $literalMain $expectedMainOld 'refs/heads/main'
+        $expectedMainOld = $literalMain
         if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:architecture_review_sha_push_failed' }
     }
 }
 
-git fetch origin main gpt-dispatch
+Invoke-PublicationGit fetch origin main gpt-dispatch
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:remote_fetch_failed' }
-if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw 'NOT_TERMINAL:main_remote_verify_failed' }
+if ((Invoke-PublicationGit rev-parse HEAD) -ne (Invoke-PublicationGit rev-parse origin/main)) { throw 'NOT_TERMINAL:main_remote_verify_failed' }
 Assert-HandoffReadiness
 
 & (Join-Path $PSScriptRoot 'ack_dispatch.ps1') -TaskId $TaskId -Status $Status -InputBlob $InputBlob -BlockerEvidence $(if ($Status -ne 'COMPLETE') { $Evidence } else { $null })
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_failed' }
 
-git fetch origin gpt-dispatch
+Invoke-PublicationGit fetch origin gpt-dispatch
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_fetch_failed' }
-$state = [string](git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
+$state = [string](Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
 if ($state -notmatch "status: $Status") { throw 'NOT_TERMINAL:ack_remote_verify_failed' }
 'TERMINAL:' + $Status

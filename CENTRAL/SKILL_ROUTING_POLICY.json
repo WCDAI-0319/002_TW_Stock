@@ -401,7 +401,7 @@
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873",
+    "sha256": "ffc9710e07bab451426091b343ea9ecd4f0a0f82aaae6d7300d26d39f2d7a3a1",
     "contract": {
       "automatic_profiles": [
         "LUNA_LOW",
@@ -495,7 +495,10 @@
         "supervisor_role": "SUPERVISOR",
         "current_actor": "DOT",
         "canonical_executor": "CODEX_SINGLE_WRITER",
-        "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC"
+        "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC",
+        "governance_terminal_requires_new_user_command": true,
+        "governance_next_ready_auto_publish": false,
+        "capability_gap_blocks_research": false
       },
       "automatic_ceiling": "SOL_XHIGH",
       "runtime_mapping": {
@@ -627,6 +630,9 @@
     "supervisor_role": "SUPERVISOR",
     "current_actor": "DOT",
     "canonical_executor": "CODEX_SINGLE_WRITER",
-    "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC"
+    "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC",
+    "governance_terminal_requires_new_user_command": true,
+    "governance_next_ready_auto_publish": false,
+    "capability_gap_blocks_research": false
   }
 }

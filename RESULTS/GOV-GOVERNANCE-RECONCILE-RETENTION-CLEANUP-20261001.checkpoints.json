@@ -1,0 +1,339 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001",
+  "plausible_next_step": false,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1e90bf2ce576d62ff2a116b3b1562a164e972b51381d1dbbce686b99385d4d2f"
+      },
+      "input_fingerprint": "1e90bf2ce576d62ff2a116b3b1562a164e972b51381d1dbbce686b99385d4d2f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8b0073ed642146eae03a1010ab1576b5c8841405d77409af33a6c4eb39568bcd"
+      },
+      "input_fingerprint": "8b0073ed642146eae03a1010ab1576b5c8841405d77409af33a6c4eb39568bcd",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "289a8f1e0ef886db3843912a3cd83fdc5711b83317003667f78d2861695c2115"
+      },
+      "input_fingerprint": "289a8f1e0ef886db3843912a3cd83fdc5711b83317003667f78d2861695c2115",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5e784d42cef8019a90ccd3ad760345daf5c68a3a4de5393f52eacf2e9a378cd6"
+      },
+      "input_fingerprint": "5e784d42cef8019a90ccd3ad760345daf5c68a3a4de5393f52eacf2e9a378cd6",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "996bf639442d66c877430fbe179ede1265f7977a70e1a31ca9fe5693c22121db"
+      },
+      "input_fingerprint": "996bf639442d66c877430fbe179ede1265f7977a70e1a31ca9fe5693c22121db",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "61d103f9a6050bc8cc25b0be9eb9252b8bc9a4142f1330c9b09cf45f27a34a24"
+      },
+      "input_fingerprint": "61d103f9a6050bc8cc25b0be9eb9252b8bc9a4142f1330c9b09cf45f27a34a24",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a8253fd4f3a38a3d4fa093107108510996432f4bb04f493885635f05e810f39c"
+      },
+      "input_fingerprint": "a8253fd4f3a38a3d4fa093107108510996432f4bb04f493885635f05e810f39c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "b2dea1227207f40813ba4b81329884ba7f93c0733731d1bdf969079a4c5e38f1"
+      },
+      "input_fingerprint": "b2dea1227207f40813ba4b81329884ba7f93c0733731d1bdf969079a4c5e38f1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4e35a3a3e36d27685640593dbc42d64f33f98bc02fe3483cfb290498d7bffd4a"
+      },
+      "input_fingerprint": "4e35a3a3e36d27685640593dbc42d64f33f98bc02fe3483cfb290498d7bffd4a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8569bdacda2ebdb17b98fe156e71ac5b3b8ec239958478b6f0aae7fae7690825"
+      },
+      "input_fingerprint": "8569bdacda2ebdb17b98fe156e71ac5b3b8ec239958478b6f0aae7fae7690825",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "Approved one-shot reconciliation; exact manifest rows and deterministic in-scope guards",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "97a9262ed486bd1c750d66725f08ff8ad53740ed39bd01afb15c2dfba540704f"
+      },
+      "input_fingerprint": "97a9262ed486bd1c750d66725f08ff8ad53740ed39bd01afb15c2dfba540704f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "user_authorized_one_shot": true,
+        "unique_evidence_deletion": false,
+        "follow_on_governance_authorized": false,
+        "research_started": false
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "cross_year_regime_robustness": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "strongest_year_dependence": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "interaction_coverage_and_unresolved_interactions": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "parameter_neighborhood_stability": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "concentration_utilization_and_structural_side_effects": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "downside_and_mdd_behavior": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "turnover_cost_and_execution_sensitivity": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "benchmark_dependence": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "hindsight_and_leakage_risk": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "candidate_uniqueness_vs_alternatives": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "reproducibility_and_lineage_state": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained",
+    "unresolved_material_paths": "NOT_REASSESSED_GOVERNANCE_ONLY; protected current research authority retained"
+  },
+  "data_readiness": {
+    "definition_complete": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "reference_complete": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "bytes_present": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "rebuildable": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "replay_verified": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "pit_certified": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "restore_tested": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "source_provenance_integrity": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "decision_time_availability": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "legacy_engine_or_semantic_incompatibility": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "missing_source_bytes_or_coverage": "NOT_REASSESSED_GOVERNANCE_ONLY; no PIT/source or research alteration",
+    "gap_impact_classification": {}
+  },
+  "formation_coverage": [
+    {
+      "coverage_id": "POLICY_AND_CONTINUATION_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.source.json",
+      "source_identity": "POLICY_AND_CONTINUATION",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "VERIFIED_PUBLICATION_CORRECTNESS_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.source.json",
+      "source_identity": "VERIFIED_PUBLICATION_CORRECTNESS",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "RETENTION_DUPLICATES_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.source.json",
+      "source_identity": "RETENTION_DUPLICATES",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "TASK_CONTROL_SYNC_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.source.json",
+      "source_identity": "TASK_CONTROL_SYNC",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    }
+  ]
+}

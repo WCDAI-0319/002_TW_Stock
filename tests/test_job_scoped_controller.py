@@ -144,6 +144,7 @@ All presently authorized paths are either exhausted or need unavailable external
             (root / "RESULTS").mkdir()
             (root / "tools").mkdir()
             shutil.copy2(ROOT / "tools" / "finalize_dispatch.ps1", root / "tools" / "finalize_dispatch.ps1")
+            shutil.copy2(ROOT / "tools" / "exact_git_push.ps1", root / "tools" / "exact_git_push.ps1")
             shutil.copy2(ROOT / "tools" / "job_controller.py", root / "tools" / "job_controller.py")
             (root / "tools" / "validate_terminal_evidence.ps1").write_text("'PASS'\n", encoding="utf-8")
             (root / "RESULTS" / "evidence.md").write_text("TASK\nBLOCKED\n", encoding="utf-8")
