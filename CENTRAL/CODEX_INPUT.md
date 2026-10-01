@@ -32,13 +32,13 @@ authority:
 The user explicitly authorizes this one governance repair. Responsibility uniqueness, trigger uniqueness, Skill-first procedure ownership, minimum reads/tokens, clear responsibility cuts, and semantic consistency are mandatory design constraints.
 
 target:
-Refactor the active execution/terminal validation chain as defined by the ingress. Build the trigger-ownership interaction matrix first, then remove unconditional domain post-checks from the global terminal/CI path and make domain validation skill/profile-driven. Repair Rule Audit so trigger conflicts and redundant/no-op validation cannot pass unnoticed.
+Refactor the active execution/terminal chain to one simple responsibility model: WORKSPACE_POLICY solely decides WHEN Skills are required; each selected Skill solely owns HOW, including its post-checks and major-node/full checks; generic lifecycle code only verifies universal task/lock/SHA/ACK integrity and that required Skills were selected and completed. Remove conflicting unconditional domain checks and repair Rule Audit so duplicate WHEN/HOW ownership cannot pass unnoticed.
 
 boundaries:
 Governance/workflow architecture only. Preserve CAS/single-writer/exact SHA/ACK, retry/MISS_MODEL/runtime levels/Jev boundaries, Job4.5/V4, MODEL/DATA/research truth, 2026 seal and all user gates. No follow-on governance READY.
 
 completion:
-One task. Produce a single-owner responsibility/trigger matrix, minimal universal gate, profile-driven domain validation, verification-only lightweight path, scoped read behavior, Rule Audit trigger-conflict detection, focused regressions and one independent terminal review. The current task may cross the legacy terminal path once while replacing it. Exact-main CI and matching COMPLETE ACK remain required.
+One task. WORKSPACE_POLICY must become the sole Skill-trigger owner; Skills must own their complete procedures; generic terminal/finalizer/CI must contain only universal lifecycle integrity plus selected-Skill receipt enforcement; required-Skill omission must fail closed; reads must remain minimal/selected-Skill-only; Rule Audit must detect duplicate or conflicting WHEN/HOW ownership. Run focused regressions and one focused independent terminal review. The current task may cross the legacy heavy terminal path once while replacing it. Exact-main CI and matching COMPLETE ACK remain required.
 
 recovery:
 Incremental read only. Do not perform broad repository scans unless the selected skill and exact active question require them. Critical defects in this refactor may be repaired within the same task; unrelated findings are EVIDENCE_ONLY and nonblocking.
