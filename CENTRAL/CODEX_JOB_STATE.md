@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Waiting external exact-main governance CI 36926072788 for ccd22f4375d3233f2261aa22a47f4a7837e0317e before matching COMPLETE ACK
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: ccd22f4375d3233f2261aa22a47f4a7837e0317e
 task_id: GOV-PRIOR-JOB-REOPEN-PATH-20261002
 task_class: governance_repair
