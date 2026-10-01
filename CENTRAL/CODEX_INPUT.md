@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002
 task_class: governance_audit
 target_repo: WCDAI-0319/002_TW_Stock

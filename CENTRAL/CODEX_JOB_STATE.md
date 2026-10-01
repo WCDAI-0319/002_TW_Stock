@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 8b69268780bd47aa244b14b13c47b402528d9339
+status: COMPLETE
 task_id: GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002
 task_class: governance_audit
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,5 +28,3 @@ skill_route_class: governance_audit
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit
 execution_scope: ROADMAP_JOB
-running_main_base: 1b8ff48b2c24373ceceadc5ed8a8f0e6b4215bfe
-running_input_blob: 4a763b6c73940def4a97d69b3dcd77fe16e58fbe
