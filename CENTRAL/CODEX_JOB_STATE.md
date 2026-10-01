@@ -14,6 +14,7 @@ uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVRETRYBUDGET2
 ingress: DATA/Download/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.md
+recommended_level: LEVEL_4
 recommended_profile: SOL_XHIGH
 recommended_profile_reason: governance_repair complexity; advisory only
 execution_profile: SOL_HIGH
@@ -22,4 +23,4 @@ runtime_reasoning_effort: high
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 307808a7059865cb99c1f07980ce013390c66e27
+input_hash_or_blob: 8b242cd2eb739ae6f2f01364b589d23a50aab01f
