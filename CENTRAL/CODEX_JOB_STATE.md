@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: WAIT_EXACT_MAIN_GOVERNANCE_CI_36917270306
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: e50450b610793ddb2e52de6325cd05630fb495e2
 task_id: GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002
 task_class: governance_repair
