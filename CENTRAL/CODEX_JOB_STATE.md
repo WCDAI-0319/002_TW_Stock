@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Waiting for exact-main governance CI 36895250867 before terminal ACK; no user decision or additional task authorized
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 8b69268780bd47aa244b14b13c47b402528d9339
 task_id: GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002
 task_class: governance_audit
