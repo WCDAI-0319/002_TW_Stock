@@ -1,3 +1,11 @@
+status: USER_AUTHORIZED_REOPEN
+task_id: GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001
+authority_mode: GOVERNANCE_REOPEN
+reopen_job: JOB4_5
+mainline_job: JOB4_5
+execution_scope: ROADMAP_JOB
+uses_2026_outcomes: false
+
 # GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001
 
 ## User authorization
