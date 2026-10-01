@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 7f3f9d9d170c41fbf7e23b7631f55c3251690d19
+status: COMPLETE
 task_id: GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 71e14adc409a8d78171eff31002694d79c04f568
@@ -24,5 +21,3 @@ resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.
 architecture_review_triggers: roadmap_phase
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: c5ff3aed2138df194506a8946adcc24493f3528a
-running_input_blob: 71e14adc409a8d78171eff31002694d79c04f568
