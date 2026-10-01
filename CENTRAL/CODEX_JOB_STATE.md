@@ -1,6 +1,6 @@
 status: READY
-task_id: GOV-RECOVERY-GUARDS-INDEPENDENT-CHECK-20261001
-task_class: governance_audit
+task_id: GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001
+task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee
@@ -12,12 +12,12 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVRECOVERYCHECK
-ingress: DATA/Download/GOV-RECOVERY-GUARDS-INDEPENDENT-CHECK-20261001.md
+terminal_status_sync_token: GOVRECOVERYACCEPT
+ingress: DATA/Download/GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001.md
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: cdda6412ba29c85905d82ae0a9771cb6c0aa850b
+input_hash_or_blob: f61d8396a8d1f299adb229e303bbcfd4c6d8d8da
