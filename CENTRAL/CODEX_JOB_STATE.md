@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main-SHA governance CI run36793102004 is pending; finalizer main push succeeded, COMPLETE ACK remains gated on this external result.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 7f3f9d9d170c41fbf7e23b7631f55c3251690d19
 task_id: GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930
 input_path: CENTRAL/CODEX_INPUT.md
