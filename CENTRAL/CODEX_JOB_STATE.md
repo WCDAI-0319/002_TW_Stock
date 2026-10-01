@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Exact pushed-main governance CI 36821343462 pending; no terminal ACK yet
+executor_checkpoint: 974e3f1a77d095b071c89240b937d515192dd78b
 task_id: GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -24,7 +27,5 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee
 running_input_blob: f61d8396a8d1f299adb229e303bbcfd4c6d8d8da
