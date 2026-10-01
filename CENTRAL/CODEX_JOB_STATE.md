@@ -20,8 +20,10 @@ recommended_profile_reason: destructive whole-repo cleanup plus Git history rewr
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
+executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
+execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 9f74c24705807967d8913e7e46a56e9220d34643
+input_hash_or_blob: 19125b008cf685df9830c8c758d1114563e61062
 skill_route_class: repository_cleanup
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/cleanup/SKILL.md|SKILLS/validation/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>cleanup>validation>cleanup>history-rewrite>validation>rule_audit>workspace-hygiene
