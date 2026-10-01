@@ -14,9 +14,9 @@ uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVRETRYBUDGET2
 ingress: DATA/Download/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.md
-execution_profile: SOL_XHIGH
+execution_profile: SOL_HIGH
 runtime_model: gpt-6.1-sol
-runtime_reasoning_effort: xhigh
+runtime_reasoning_effort: high
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md
@@ -25,16 +25,16 @@ required_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, 
 # Bounded automatic retry by work/root-cause/path
 
 authority:
-The user explicitly authorizes this one governance repair. For the same work unit, same normalized failure/root cause, and same retry path, allow at most two automatic retries after the initial failure. After retry #2 fails, retry #3 on that same path is forbidden.
+The user explicitly authorizes this one governance repair. For the same work unit, same normalized failure/root cause, and same retry path, allow at most two automatic retries after the initial failure. After retry #2 fails, retry #3 on that same path is forbidden. The user also explicitly authorizes SOL_HIGH as sufficient to bootstrap and execute this repair; an XHigh recommendation is not an execution-permission gate.
 
 target:
-Implement the attached ingress exactly. Make the retry budget durable across Continue/resume/restart and shared across equivalent executor/supervisor/work-unit callers. After exhaustion, either use a genuinely different already-authorized in-envelope path or report an evidence-backed blocker containing cause, all attempts/results, and available options. Prevent cosmetic relabeling, wrapper changes, agent/thread changes, or A->B->A cycling from resetting an exhausted same-root path.
+Implement the attached ingress exactly. Make the retry budget durable across Continue/resume/restart and shared across equivalent executor/supervisor/work-unit callers. After exhaustion, either use a genuinely different already-authorized in-envelope path or report an evidence-backed blocker containing cause, all attempts/results, and available options. Prevent cosmetic relabeling, wrapper changes, agent/thread changes, or A->B->A cycling from resetting an exhausted same-root path. Also simplify automatic runtime routing so SOL_XHIGH is a recommendation/automatic escalation rather than a user/preflight gate, and perform the bounded adjacent single-owner governance audit defined in ingress.
 
 boundaries:
 Governance only. No research/model/baseline/KPI/G/holdings/2026/Freeze/production/Job transition change. Do not create a new generic orchestration framework or follow-on governance READY. Jev is advisory only and cannot bypass the deterministic retry ceiling. A materially changed root cause, genuinely different mechanism/path, new causal evidence/input, or explicit user reopen may establish a new retry tuple.
 
 completion:
-Update canonical policy plus the smallest necessary machine projection/runtime guard and focused tests. Verify initial + two retries allowed; third same-path retry rejected; persistence across resume/restart; no alias/rename bypass; A->B->A exhaustion persistence; lawful new-root/new-path progress; complete blocker reporting; relevant existing regression suites; exactly one independent terminal review; exact-main CI and matching COMPLETE ACK. Preserve Job4.5/V4 and all protected research boundaries.
+Update canonical policy plus the smallest necessary machine projection/runtime guard and focused tests. Verify initial + two retries allowed; third same-path retry rejected; persistence across resume/restart; no alias/rename bypass; A->B->A exhaustion persistence; lawful new-root/new-path progress; complete blocker reporting; SOL_HIGH execution is not rejected solely because governance_repair recommends XHigh; policy -> projection -> runtime has no conflicting manually maintained duplicate owner in the touched chain; relevant existing regression suites; exactly one independent terminal review; exact-main CI and matching COMPLETE ACK. Preserve Job4.5/V4 and all protected research boundaries.
 
 recovery:
-Use incremental read and exact current authority. If a genuine reserved user decision is encountered, report it without broadening scope. Critical defects in this retry guard may be repaired within the same task; noncritical hardening/capability findings remain BACKLOG/EVIDENCE_ONLY.
+Use incremental read and exact current authority. This dispatch-level SOL_HIGH selection is an explicit user-authorized bootstrap override for this task and must not be rejected merely because the current policy floor recommends SOL_XHIGH. If a genuine reserved user decision is encountered, report it without broadening scope. Critical defects in this retry/runtime-routing guard may be repaired within the same task; noncritical or unrelated duplication/hardening/capability findings remain BACKLOG/EVIDENCE_ONLY and do not spawn another governance task.
