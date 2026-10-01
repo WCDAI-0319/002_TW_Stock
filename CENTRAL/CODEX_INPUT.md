@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-PRIOR-JOB-REOPEN-PATH-20261002
-task_class: governance_repair
+status: READY
+task_id: GOV-REPO-GITHUB-SLIMMING-20261002
+task_class: repository_cleanup
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: e50450b610793ddb2e52de6325cd05630fb495e2
-dispatch_parent_commit: 78ba902d6196486b8334671e30c5501e9230792a
+dispatch_base_commit: ccd22f4375d3233f2261aa22a47f4a7837e0317e
+dispatch_parent_commit: 3f845c361135b575c8613a2a1f0fee16e5240f40
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -12,33 +12,35 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVPRIORJOBREOPEN
-ingress: DATA/Download/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md
+terminal_status_sync_token: REPOSLIM20261002
+ingress: DATA/Download/TW_Stock_Repository_GitHub_Slimming_Plan_20261002.txt
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: bounded governance authority-path repair
+recommended_profile_reason: destructive whole-repo cleanup plus Git history rewrite and cross-owner canonical-reference validation
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
-executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
-execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md
-required_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md
+use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/validation/SKILL.md
+required_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/validation/SKILL.md
+additional_skills: SKILLS/validation/SKILL.md
 
-# Prior-Job Reopen Path Repair
+# Repository / GitHub Slimming — One Continuous Task
 
 authority:
-User explicitly decided current Capital Rotation/model-tuning work must return from Job4.5 to Job4. This task repairs only the missing lawful authority path; it does not run research.
+User explicitly authorizes the complete repository/GitHub slimming plan in the named ingress as ONE task. Do not split it into staged dispatches or stop at internal checkpoints.
 
 target:
-Extend the existing governance flow minimally so an explicitly user-authorized reopen of the immediately previous Roadmap Job can pass fail-closed checks. Preserve same-Job reopen and normal forward transition semantics. No new lifecycle state/controller.
+Execute the ingress in its exact order from pre-slim rollback protection through post-history-rewrite Validation Checkpoint 2 and terminal publication. Enforce one canonical physical repo copy per logical artifact; repair consumers to references rather than copy-as-dependency.
+
+continuous_execution:
+After acquiring the durable RUNNING lock, continue automatically through every internal step. Checkpoint 1 and Checkpoint 2 are validation gates inside this same task, not user gates or terminal boundaries. Repair task-owned findings and continue. Do not return progress-only, ask for Continue, or publish a follow-on cleanup READY.
+
+history_rewrite_safety:
+Git history slimming is authorized in this task. Perform destructive history analysis/rewrite in a fresh external mirror/clone, not in-place on the active control checkout. Preserve the gpt-dispatch RUNNING control pair and re-fetch/validate canonical remote main after publication. Record old->new commit/ref maps and before/after object/size evidence.
 
 boundaries:
-Governance/tooling/tests only. Preserve all research/model/data truth, V4, KPI, G, <=15 holdings, 2026 seal, Freeze/production and Job5/6 gates. Do not publish Capital Rotation research READY here. Do not perform file/repo slimming.
+No research/model tuning. Current Roadmap authority remains JOB4_5. Do not reopen Job4 or run Capital Rotation. Preserve V4/current research truth, KPI/G semantics, <=15 holdings, 2026 seal, Freeze/production and Job5/6 gates. DATA/Download is ingress only, never cleanup trash. Use ignored temporary quarantine for deletion crash protection. Do not create a new checker; both model checkpoints must invoke existing SKILLS/validation/SKILL.md complete applicable checks.
 
 completion:
-Focused implementation and regression proving Job4.5 -> Job4 explicit prior-Job reopen is lawful only with exact user-bound metadata while invalid/non-adjacent/stale/reserved cases fail closed. One focused independent review, selected governance CI and matching COMPLETE ACK.
-
-recovery:
-Incremental read only. Use exact current authority and directly coupled tooling/tests. Do not broaden to unrelated governance.
+Complete only when the final canonical remote repo has passed the ingress-required cleanup checks, Validation Checkpoint 1, Git/GitHub history slimming, remote re-fetch, Validation Checkpoint 2, rule/workspace/backup/cleanup/CI checks, and a matching terminal status sync/ACK. Terminal evidence must quantify tree/history reduction and prove no dangling canonical model/data/reference ownership. No automatic research READY.
