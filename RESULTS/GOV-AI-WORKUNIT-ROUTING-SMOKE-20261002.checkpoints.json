@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+  "plausible_next_step": false,
+  "checkpoints": [
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the deterministically lawful runtime matching for this two-unit read-only smoke plan",
+        "choices": {
+          "REUSE_HIGH_SPAWN_LOW": "Reuse matching completed Sol/xhigh context for semantic unit and spawn independent Luna/low mechanical worker",
+          "CAPABILITY_HOLD": "If required runtime/child execution is unavailable, report exact capability blocker; no substitute PASS"
+        },
+        "work_units": [
+          {
+            "id": "SMOKE_MECHANICAL",
+            "type": "mechanical",
+            "domain": "mechanical_mapping_inventory"
+          },
+          {
+            "id": "SMOKE_SEMANTIC",
+            "type": "hard_causal",
+            "domain": "retry_runtime_governance"
+          }
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "bfc8a7533897ff7f7900c922987be4dd22690f5c0ac4479d5b3b9f20ba6488d7"
+      },
+      "input_fingerprint": "bfc8a7533897ff7f7900c922987be4dd22690f5c0ac4479d5b3b9f20ba6488d7",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_single_writer": true,
+        "available_reuse_high": "/root/exactref_independent_reviewer",
+        "low_matching_reuse_count": 0,
+        "read_only_parallel": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Aggregate the two already finalized work-unit routes; individual unit checkpoints remain in the routing manifest"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "94939ff609fb8689269a6c0595303120bf8c5e50a17ee6515ac986484ffd09bb"
+      },
+      "input_fingerprint": "94939ff609fb8689269a6c0595303120bf8c5e50a17ee6515ac986484ffd09bb",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "mechanical_level": "LEVEL_1",
+        "semantic_level": "LEVEL_4",
+        "actual_native_runtime_verified": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "beb5a8227c0e86171c33773d5faaaa83f61e1f1983e5c5db50c2d613243e2785"
+      },
+      "input_fingerprint": "beb5a8227c0e86171c33773d5faaaa83f61e1f1983e5c5db50c2d613243e2785",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "33ae51ff6561163fcdbdd01f03c6506d5460aa87b48f91fa426a21bc64814128"
+      },
+      "input_fingerprint": "33ae51ff6561163fcdbdd01f03c6506d5460aa87b48f91fa426a21bc64814128",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "5525567150836cf8cad39a175d4d5d7c0f9bad308143bd4ec8956abc16186173"
+      },
+      "input_fingerprint": "5525567150836cf8cad39a175d4d5d7c0f9bad308143bd4ec8956abc16186173",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3d0e32ae8ef8b2dd6645303832e9b37d79905a250b4d9481c6575ea2766d7b31"
+      },
+      "input_fingerprint": "3d0e32ae8ef8b2dd6645303832e9b37d79905a250b4d9481c6575ea2766d7b31",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "779ae13a203f7bc139e8547a5e7b7ab00d462aa0e1df2e82bb727688e9e5808d"
+      },
+      "input_fingerprint": "779ae13a203f7bc139e8547a5e7b7ab00d462aa0e1df2e82bb727688e9e5808d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "86f67fbe3f00076d6ae60367ae14bf72925066e13345fb1fc3003d210a37c045"
+      },
+      "input_fingerprint": "86f67fbe3f00076d6ae60367ae14bf72925066e13345fb1fc3003d210a37c045",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f97f6d64945b8a17108928fa64da303f4477b25a755efe27c5b4980859594da3"
+      },
+      "input_fingerprint": "f97f6d64945b8a17108928fa64da303f4477b25a755efe27c5b4980859594da3",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "394f52d857c6fa9ee7edddf7636d419b4eb3ba535c3416194ef8ab741fa00ed9"
+      },
+      "input_fingerprint": "394f52d857c6fa9ee7edddf7636d419b4eb3ba535c3416194ef8ab741fa00ed9",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+        "scope": "Read-only routing smoke and required terminal metadata only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "cf2b3f9a929bfa4b91ee86079430e20966cecd1666e5c1c11db2e928c9cfe31d"
+      },
+      "input_fingerprint": "cf2b3f9a929bfa4b91ee86079430e20966cecd1666e5c1c11db2e928c9cfe31d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "read_only_workers": true,
+        "actual_two_runtime_execution_verified": true,
+        "source_changes": false,
+        "no_follow_on_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "cross_year_regime_robustness": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "strongest_year_dependence": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "interaction_coverage_and_unresolved_interactions": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "parameter_neighborhood_stability": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "concentration_utilization_and_structural_side_effects": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "downside_and_mdd_behavior": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "turnover_cost_and_execution_sensitivity": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "benchmark_dependence": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "hindsight_and_leakage_risk": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "candidate_uniqueness_vs_alternatives": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "reproducibility_and_lineage_state": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "unresolved_material_paths": "NOT_REASSESSED_VERIFICATION_ONLY"
+  },
+  "data_readiness": {
+    "definition_complete": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "reference_complete": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "bytes_present": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "rebuildable": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "replay_verified": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "pit_certified": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "restore_tested": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "source_provenance_integrity": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "decision_time_availability": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "legacy_engine_or_semantic_incompatibility": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "missing_source_bytes_or_coverage": "NOT_REASSESSED_VERIFICATION_ONLY",
+    "gap_impact_classification": {}
+  },
+  "formation_coverage": [
+    {
+      "coverage_id": "NORMALIZED_WORK_UNIT_PLAN_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002.source.json",
+      "source_identity": "NORMALIZED_WORK_UNIT_PLAN",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "ACTUAL_DELEGATED_RUNTIME_EXECUTION_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002.source.json",
+      "source_identity": "ACTUAL_DELEGATED_RUNTIME_EXECUTION",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "RETRY_MISS_MODEL_SEMANTIC_SMOKE_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002.source.json",
+      "source_identity": "RETRY_MISS_MODEL_SEMANTIC_SMOKE",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    }
+  ]
+}
