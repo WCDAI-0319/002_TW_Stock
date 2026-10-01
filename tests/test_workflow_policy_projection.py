@@ -17,10 +17,10 @@ class WorkflowProjectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "CENTRAL").mkdir()
-            for name in ("WORKSPACE_POLICY.md", "SKILL_ROUTING_POLICY.json"):
+            for name in ("WORKSPACE_POLICY.md", "SKILL_ROUTING_POLICY.json", "AI_RUNTIME_LEVELS.json"):
                 (root / "CENTRAL" / name).write_bytes((ROOT / "CENTRAL" / name).read_bytes())
             policy = root / "CENTRAL" / "WORKSPACE_POLICY.md"
-            policy.write_text(policy.read_text(encoding="utf-8").replace('"LUNA_LOW"', '"LUNA_MEDIUM"', 1), encoding="utf-8")
+            policy.write_text(policy.read_text(encoding="utf-8").replace('"LEVEL_1"', '"LEVEL_2"', 1), encoding="utf-8")
             with self.assertRaisesRegex(ProjectionError, "fingerprint drift"):
                 verify(root)
             policy.write_bytes((ROOT / "CENTRAL" / "WORKSPACE_POLICY.md").read_bytes())
@@ -45,7 +45,7 @@ class WorkflowProjectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / 'CENTRAL').mkdir()
-            for name in ('WORKSPACE_POLICY.md', 'SKILL_ROUTING_POLICY.json'):
+            for name in ('WORKSPACE_POLICY.md', 'SKILL_ROUTING_POLICY.json', 'AI_RUNTIME_LEVELS.json'):
                 (root / 'CENTRAL' / name).write_bytes((ROOT / 'CENTRAL' / name).read_bytes())
             route = root / 'CENTRAL/SKILL_ROUTING_POLICY.json'
             original = json.loads(route.read_text(encoding='utf-8'))

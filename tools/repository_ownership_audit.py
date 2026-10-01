@@ -15,6 +15,7 @@ CENTRAL_ALLOWED = {
     "OPEN_PROBLEMS.md",
     "ROADMAP.md",
     "SKILL_ROUTING_POLICY.json",
+    "AI_RUNTIME_LEVELS.json",
     "SPEC.md",
     "ARCHITECTURE_REVIEW_STATE.json",
     "ACTIVE_JOB_CONTRACT.json",

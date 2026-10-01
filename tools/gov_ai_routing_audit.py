@@ -58,15 +58,17 @@ def audit(root: Path):
     policy = json.loads((root / 'CENTRAL/SKILL_ROUTING_POLICY.json').read_text(encoding='utf-8'))
     import tomllib
     runtime_default = tomllib.loads((root / '.codex/config.toml').read_text(encoding='utf-8'))
-    if runtime_default.get('model') != 'gpt-6.1-sol' or runtime_default.get('model_reasoning_effort') != 'high':
-        raise ValueError('ordinary Sol High repo runtime default drift')
+    # Operator launch preferences are evidence, not another routing authority.
+    # A mapping migration must not require rewriting task semantics/config.
+    if not runtime_default.get('model') or not runtime_default.get('model_reasoning_effort'):
+        raise ValueError('repo launch preferences missing; no runtime activation inferred')
     continuation = policy['continuation']
     if (continuation.get('supervisor_role') != 'SUPERVISOR'
             or continuation.get('current_actor') != 'DOT'
             or continuation.get('canonical_executor') != 'CODEX_SINGLE_WRITER'
             or continuation.get('permission_layer') != 'VENDOR_INDEPENDENT_DETERMINISTIC'):
         raise ValueError('supervisor ownership/projection drift')
-    if (policy['jev_advisory'].get('automatic_runtime_ceiling') != 'SOL_XHIGH'
+    if (policy['jev_advisory'].get('automatic_runtime_ceiling') != policy['work_unit_routing']['automatic_ceiling']
             or policy['jev_advisory'].get('manual_runtime_effect') != 'RECOMMENDATION_ONLY'):
         raise ValueError('Jev runtime advisory drift')
     for relative in ('README.md', 'AGENTS.md', 'CENTRAL/WORKSPACE_POLICY.md',

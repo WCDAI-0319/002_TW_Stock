@@ -5,39 +5,41 @@
   "mainline_job": "JOB4_5",
   "status": "COMPLETE",
   "job_status": "ACTIVE",
-  "task_id": "GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001",
+  "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
   "current_task": {
-    "task_id": "GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001",
-    "dispatch_input_blob": "44b888b7e9738829df8bddc69b188e31004e7625",
+    "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+    "dispatch_input_blob": "718a66f4aee3d58f91a969552957d01b8b2593af",
     "execution_scope": "ROADMAP_JOB",
     "authority_mode": "GOVERNANCE_REOPEN",
-    "terminal_status_sync_token": "GOVRECONCILECLEANUP",
+    "terminal_status_sync_token": "GOVRETRYBUDGET2",
     "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
     "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
     "execution_profile": "SOL_XHIGH",
     "runtime_model": "gpt-6.1-sol",
     "runtime_reasoning_effort": "xhigh",
-    "task_class": "repository_cleanup",
+    "task_class": "governance_repair",
     "status": "COMPLETE",
-    "ingress_blob": "516e4c5df40c9f19d748e68a2ccab12219b1f9e5",
-    "terminal_evidence": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.md"
+    "ingress_blob": "b5be889993d0287fa020b8368792f4dd24a1e7f7",
+    "terminal_evidence": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.md",
+    "recommended_level": "LEVEL_4",
+    "recommended_runtime_display": "GPT-6.1 Sol / XHigh"
   },
   "authorization_reference": "CENTRAL/MAINLINE_AUTHORIZATION.json",
   "spec_reference": "CENTRAL/SPEC.md",
   "roadmap_reference": "CENTRAL/ROADMAP.md",
   "roadmap_section": "Job 4.5 - Action / Turnover / Execution Efficiency",
-  "base_commit": "6c37f408baf1846d7003bda6a41d7bf260ac8749",
+  "base_commit": "db7a66de0de5116eef1da47def23b4403773bd04",
   "uses_2026_outcomes": false,
   "prior_terminal_reference": {
     "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
   },
-  "terminal_evidence": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.md",
-  "terminal_manifest": "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.terminal.json",
+  "terminal_evidence": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.md",
+  "terminal_manifest": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.terminal.json",
   "model_lifecycle_evidence": [
-    "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.source.json",
-    "RESULTS/GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001.checkpoints.json"
+    "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.source.json",
+    "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.checkpoints.json"
   ],
-  "last_terminal_task_id": "GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001",
+  "last_terminal_task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
   "last_terminal_task_status": "COMPLETE"
 }

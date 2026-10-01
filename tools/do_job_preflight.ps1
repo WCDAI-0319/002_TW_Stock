@@ -18,7 +18,9 @@ Set-Location -LiteralPath $RepoPath
 
 function Stop-Preflight([string]$Reason, [string[]]$Paths = @()) {
     $head = (git rev-parse HEAD 2>$null).Trim()
-    [pscustomobject]@{ decision = "STOP"; reason = $Reason; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; remote_task_id = $script:remoteTaskId; remote_dispatch_status = $script:remoteDispatchStatus; changed_paths = @($Paths); managed_temporary = $script:managedTemporaryDiagnostic } | ConvertTo-Json -Compress -Depth 4
+    $blockers = @($Reason)
+    if ($script:runtimeBlocker -and $Reason -ne 'MISS_MODEL') { $blockers = @('MISS_MODEL', $Reason); $Reason = 'MISS_MODEL; ' + $Reason }
+    [pscustomobject]@{ decision = "STOP"; reason = $Reason; blockers = $blockers; runtime_check = $script:runtimeCheck; retry_budget_consumed = 0; current_main_head = $head; dispatch_base_commit = $script:dispatchBase; remote_task_id = $script:remoteTaskId; remote_dispatch_status = $script:remoteDispatchStatus; changed_paths = @($Paths); managed_temporary = $script:managedTemporaryDiagnostic } | ConvertTo-Json -Compress -Depth 8
     exit 2
 }
 
@@ -199,6 +201,24 @@ $script:remoteTaskId = $state.task_id
 $script:remoteDispatchStatus = $state.status
 $script:dispatchBase = $state.dispatch_base_commit
 if ([string]::IsNullOrWhiteSpace($inbox.task_id) -or $inbox.task_id -notmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$') { Stop-Preflight 'task identity missing or invalid' }
+
+# A selected stable LEVEL is a fresh native runtime configuration check. Legacy
+# advisory profile recommendations confer neither mismatch nor manual gates.
+if ($inbox.recommended_level) {
+    if ($state.recommended_level -cne $inbox.recommended_level) { Stop-Preflight 'stable runtime level pair mismatch' }
+    $runtimeChecker = Join-Path $PSScriptRoot 'runtime_levels.py'
+    try {
+        $runtimePython = Get-Command python -ErrorAction Stop
+        $runtimeOutput = (& $runtimePython.Source -B $runtimeChecker --repo $RepoPath --level $inbox.recommended_level --thread $inbox.executor_thread_id 2>&1 | Out-String).Trim()
+        $runtimeExit = $LASTEXITCODE
+        $script:runtimeCheck = $runtimeOutput | ConvertFrom-Json -ErrorAction Stop
+        $script:runtimeBlocker = $runtimeExit -ne 0 -or $script:runtimeCheck.status -cne 'PASS'
+        $script:runtimeDisplayStale = $inbox.recommended_runtime_display -cne $script:runtimeCheck.recommended_runtime_display
+    } catch {
+        $script:runtimeBlocker = $true
+        $script:runtimeCheck = @{status='MISS_MODEL'; reason=$_.Exception.Message; retry_budget_consumed=0}
+    }
+}
 
 if (-not $TestMode -or $inbox.execution_checkout) {
     foreach ($field in @('execution_checkout','executor_thread_id','target_repo')) {
@@ -494,6 +514,7 @@ if (-not $TestMode -or $inbox.execution_checkout) {
     $readinessOutput = (& $python (Join-Path $PSScriptRoot 'execution_readiness.py') --repo $RepoPath --checkout $inbox.execution_checkout --target-repo $inbox.target_repo --base $dispatchBase --phase preflight --task-id $inbox.task_id 2>&1 | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) { Stop-Preflight "actual checkout readiness failed: $readinessOutput" }
 }
+if ($script:runtimeBlocker) { Stop-Preflight 'MISS_MODEL' $ChangedPaths }
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob $executionScope $routeClass $resolvedChain $reviewTriggers $governanceStages } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
 try {
     Invoke-CheckedGit fetch origin $DispatchBranch
@@ -505,4 +526,4 @@ try {
 }
 $hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "DISPATCH_PLUS_INGRESS" } else { "DISPATCH_ONLY" }
-[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress
+[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; runtime_check = $script:runtimeCheck; stale_dispatch_runtime_display = $script:runtimeDisplayStale; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress -Depth 8

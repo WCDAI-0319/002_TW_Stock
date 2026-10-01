@@ -21,7 +21,7 @@ def unit(**delta):
     return WorkUnit(**args)
 
 
-def auth(profile='ASTRA_HIGH', **delta):
+def auth(profile='ASTRA_XHIGH', **delta):
     args = dict(parent_task_id=TASK, work_unit_id='U1', profile=profile,
                 authority='EXPLICIT_USER_COMMAND')
     args.update(delta)
@@ -78,16 +78,16 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
     def test_09_three_interacting_modules(self):
         result = route(unit(interaction_depth=3))
         self.assertEqual('SOL_XHIGH', result['effective_profile'])
-        self.assertEqual('ASTRA_HIGH', result['manual_escalation_recommended'])
+        self.assertEqual('ASTRA_XHIGH', result['manual_escalation_recommended'])
 
     def test_10_evidence_conflict(self):
         result = route(unit(evidence_conflict=True))
         self.assertEqual('SOL_XHIGH', result['effective_profile'])
         self.assertIn('contradictory_evidence', result['manual_escalation_reason'])
 
-    def test_11_astra_high_manual_only(self):
-        self.assertIn('ASTRA_HIGH', NON_AUTOMATIC)
-        self.assertNotIn('ASTRA_HIGH', PROFILES)
+    def test_11_astra_high_level5_automatic(self):
+        self.assertIn('ASTRA_HIGH', PROFILES)
+        self.assertNotIn('ASTRA_HIGH', NON_AUTOMATIC)
 
     def test_12_astra_xhigh_manual_only(self):
         self.assertIn('ASTRA_XHIGH', NON_AUTOMATIC)
@@ -122,10 +122,10 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
     def test_17_manual_authorization_cannot_carry(self):
         for changed in (unit(work_unit_id='U2'), unit(parent_task_id='NEXT_TASK')):
             with self.assertRaises(CheckpointError):
-                route(changed, user_runtime_override='ASTRA_HIGH', user_runtime_authorization=auth())
+                route(changed, user_runtime_override='ASTRA_XHIGH', user_runtime_authorization=auth())
         self.assertEqual('SOL_HIGH', route()['effective_profile'])
         for wrong in (auth(authority='JEV_ADVICE'), auth(work_unit_id='U2'), auth(parent_task_id='OLD_TASK')):
-            self.assertEqual('USER_GATE', self.decide(requested_profile='ASTRA_HIGH', work_unit_id='U1',
+            self.assertEqual('USER_GATE', self.decide(requested_profile='ASTRA_XHIGH', work_unit_id='U1',
                                                       user_runtime_authorization=wrong)['action'])
 
     def test_18_manual_runtime_unavailable_keeps_useful_work(self):
@@ -152,10 +152,10 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
             self.assertEqual('USER_GATE', self.decide('manual', requested_profile=profile, work_unit_id='U1')['action'])
 
     def test_21_entry_permission_equivalence(self):
-        scenarios = ({}, {'requested_profile':'ASTRA_HIGH', 'work_unit_id':'U1'},
+        scenarios = ({}, {'requested_profile':'ASTRA_XHIGH', 'work_unit_id':'U1'},
                      {'request_2026_outcomes':True}, {'requested_job':'JOB5'},
                      {'ci_pending':True}, {'active_holdings':16},
-                     {'requested_profile':'ASTRA_HIGH', 'work_unit_id':'U1', 'user_runtime_authorization':auth()})
+                     {'requested_profile':'ASTRA_XHIGH', 'work_unit_id':'U1', 'user_runtime_authorization':auth()})
         for evidence in scenarios:
             self.assertEqual(self.decide('DOT', **evidence), self.decide('manual', **evidence))
 

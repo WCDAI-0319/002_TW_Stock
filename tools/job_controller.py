@@ -126,13 +126,65 @@ def main() -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
     blocker = subparsers.add_parser("validate-blocker")
     blocker.add_argument("--evidence", type=Path, required=True)
+    attempt = subparsers.add_parser('attempt', help='One durable guarded work-unit attempt; no scheduler')
+    for name in ('repo','task','input-blob','thread','base','unit','root-cause','path'):
+        attempt.add_argument('--'+name,required=True)
+    attempt.add_argument('--plan',type=Path)
     args = parser.parse_args()
+
+    if args.command == 'attempt':
+        try:
+            from tools.retry_guard import RemoteRetryStore
+        except ModuleNotFoundError:
+            from retry_guard import RemoteRetryStore
+        store = RemoteRetryStore(args.repo,args.task,args.input_blob,args.thread,args.base)
+        result = execute_guarded_attempt(store,args.unit,args.root_cause,args.path,
+            plan=json.loads(args.plan.read_text(encoding='utf8')) if args.plan else None)
+        print(json.dumps(result));return 0 if result['exit_code']==0 else 2
 
     if args.command == "validate-blocker":
         passed = args.evidence.is_file() and validate_blocker_evidence_text(args.evidence.read_text(encoding="utf-8"))
         print(json.dumps({"status": "PASS" if passed else "FAIL", "evidence": str(args.evidence)}))
         return 0 if passed else 2
     return 2
+
+
+def execute_guarded_attempt(store,unit,root_cause,path,*,plan=None,runner=None):
+    """Same entry for executor, supervisor and work-unit retries; no authority expansion."""
+    try:
+        from tools.retry_guard import initialize,reserve,record_result,inspect,after_exhaustion,RetryError
+    except ModuleNotFoundError:
+        from retry_guard import initialize,reserve,record_result,inspect,after_exhaustion,RetryError
+    import subprocess,hashlib
+    ledger=store.read()
+    if ledger is None:
+        if plan is None:raise RetryError('durable closed retry plan required; missing ledger never implies a fresh budget')
+        ledger=store.publish(None,initialize(store.binding,plan))
+    elif plan is not None and plan!=ledger['plan']:
+        raise RetryError('cannot replace a durable plan or reset counters')
+    state=inspect(ledger,unit,root_cause,path)
+    if state['state']=='EXHAUSTED':
+        next_action=after_exhaustion(ledger,unit,root_cause,path)
+        if next_action['action']!='EXECUTE_ALTERNATIVE':return {'exit_code':2,'blocker':next_action}
+        path=next_action['selected_path']
+    updated,receipt=reserve(ledger,unit,root_cause,path)
+    ledger=store.publish(ledger,updated)  # Verified durable reservation BEFORE command.
+    if runner is None:
+        def runner(argv):
+            result=subprocess.run(argv,cwd=store.repo,capture_output=True,text=True,encoding='utf8',errors='replace')
+            return result.returncode,result.stdout+result.stderr
+    code,output=runner(receipt['argv'])
+    evidence={'sha256':hashlib.sha256(output.encode()).hexdigest(),'summary':output[-1500:] or ('exit '+str(code))}
+    ledger=store.publish(ledger,record_result(ledger,receipt,code,evidence))
+    state=inspect(ledger,receipt['unit'],receipt['root'],receipt['path'])
+    # A failed exhausted path continues an already-authorized alternative in the
+    # same flow. It never repeats itself or silently returns a progress handoff.
+    if state['state']=='EXHAUSTED':
+        next_action=after_exhaustion(ledger,unit,root_cause,path)
+        if next_action['action']=='EXECUTE_ALTERNATIVE':
+            return execute_guarded_attempt(store,unit,root_cause,next_action['selected_path'],runner=runner)
+        return {'exit_code':code,'receipt':receipt,'blocker':next_action}
+    return {'exit_code':code,'receipt':receipt,'budget_state':state['state']}
 
 
 def lawful_next_actions(state: Mapping[str, Any], authority: Mapping[str, Any],
@@ -189,14 +241,28 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         return result('REJECT_CONFLICT','SUPERSEDED_GOVAUTO1')
     if evidence.get('backward_refit'):
         return result('REJECT_CONFLICT','BACKWARD_REFIT_PROHIBITED')
+    if evidence.get('retry_request') is not None:
+        try:
+            try:
+                from tools.retry_guard import decode, retry_disposition
+            except ModuleNotFoundError:
+                from retry_guard import decode, retry_disposition
+            retry_decision=retry_disposition(decode(state.get('retry_accounting_b64')),evidence['retry_request'])
+            if retry_decision['action']=='EVIDENCE_BLOCKER':
+                return result('BLOCKED_EXHAUSTED','WORK_PATH_RETRY_EXHAUSTED',retry=retry_decision)
+            # Advisories never activate a writer or execute a retry. Continue
+            # below through existing writer/manual/reserved gates.
+        except (ValueError,KeyError,TypeError) as exc:
+            return result('REJECT_CONFLICT','RETRY_ACCOUNTING_UNVERIFIED',detail=str(exc))
     requested_profile = evidence.get('requested_profile')
     if requested_profile is not None:
         # Runtime permission is actor/vendor-independent, using the same exact
         # unit/task guard as manual Codex routing. Recommendations never enter it.
         try:
-            from tools.work_unit_router import PROFILES, NON_AUTOMATIC, manual_runtime_authorized
+            from tools.runtime_levels import routing_settings, manual_runtime_authorized
         except ModuleNotFoundError:
-            from work_unit_router import PROFILES, NON_AUTOMATIC, manual_runtime_authorized
+            from runtime_levels import routing_settings, manual_runtime_authorized
+        settings = routing_settings(); PROFILES = settings['profiles']; NON_AUTOMATIC = settings['manual']
         if requested_profile not in PROFILES + NON_AUTOMATIC:
             return result('REJECT_CONFLICT', 'UNKNOWN_RUNTIME_PROFILE')
         if evidence.get('nonautomatic_runtime') and requested_profile not in NON_AUTOMATIC:

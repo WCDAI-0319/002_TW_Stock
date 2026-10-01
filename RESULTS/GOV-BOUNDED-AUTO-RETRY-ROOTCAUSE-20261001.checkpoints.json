@@ -1,0 +1,383 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+  "plausible_next_step": false,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "47d143d22145d60c34d4722f85c615945dcf1e8210b449ead07c532594ccff7f"
+      },
+      "input_fingerprint": "47d143d22145d60c34d4722f85c615945dcf1e8210b449ead07c532594ccff7f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c5462018376007930b8727f30fd2bc35e2cb1cdc3e77270edb2042d530659416"
+      },
+      "input_fingerprint": "c5462018376007930b8727f30fd2bc35e2cb1cdc3e77270edb2042d530659416",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "dfdcbb347f911a71be5e97bd10da864d2815f01308fb284f2c3494c36177110d"
+      },
+      "input_fingerprint": "dfdcbb347f911a71be5e97bd10da864d2815f01308fb284f2c3494c36177110d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a881b461ba1cb317476b9077a66c320556e59a4c6bc63d49db8d2cc1bc7272ec"
+      },
+      "input_fingerprint": "a881b461ba1cb317476b9077a66c320556e59a4c6bc63d49db8d2cc1bc7272ec",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "eda358f648aec962806696b923bf2aa74df51bdb32cbd8e64e1426e639f26f37"
+      },
+      "input_fingerprint": "eda358f648aec962806696b923bf2aa74df51bdb32cbd8e64e1426e639f26f37",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6f561464645a49d7f74c47316422f287457116e6298857615137f5aaa8bd3c4a"
+      },
+      "input_fingerprint": "6f561464645a49d7f74c47316422f287457116e6298857615137f5aaa8bd3c4a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "f1fbb9531d87b1890c2e738f4888a49e2ca46a74376db319e09cd872893ad579"
+      },
+      "input_fingerprint": "f1fbb9531d87b1890c2e738f4888a49e2ca46a74376db319e09cd872893ad579",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7d1b61bd5267183eb3fa87df5a146888f81f2933234241395b87e0d9f0f1f99a"
+      },
+      "input_fingerprint": "7d1b61bd5267183eb3fa87df5a146888f81f2933234241395b87e0d9f0f1f99a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "09e33b6a77f7f5b12596fbf4263f1be40e145c2bf54e05796ef7391954ab2091"
+      },
+      "input_fingerprint": "09e33b6a77f7f5b12596fbf4263f1be40e145c2bf54e05796ef7391954ab2091",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "798035024f28c1eaa81942323b968359e84f32f390b3913fa0e71e617e2f8144"
+      },
+      "input_fingerprint": "798035024f28c1eaa81942323b968359e84f32f390b3913fa0e71e617e2f8144",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+        "scope": "bounded retry/runtime-level governance only"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0174a2a601ef02cd25853809bad098e8c9a754096ac95a56f6f770f42707fddb"
+      },
+      "input_fingerprint": "0174a2a601ef02cd25853809bad098e8c9a754096ac95a56f6f770f42707fddb",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "root_writer_only": true,
+        "research_started": false,
+        "follow_on_governance_ready": false,
+        "retry_ceiling_from_policy": 2,
+        "level_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "cross_year_regime_robustness": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "strongest_year_dependence": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "interaction_coverage_and_unresolved_interactions": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "parameter_neighborhood_stability": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "concentration_utilization_and_structural_side_effects": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "downside_and_mdd_behavior": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "turnover_cost_and_execution_sensitivity": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "benchmark_dependence": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "hindsight_and_leakage_risk": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "candidate_uniqueness_vs_alternatives": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "reproducibility_and_lineage_state": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "unresolved_material_paths": "NOT_REASSESSED_GOVERNANCE_ONLY"
+  },
+  "data_readiness": {
+    "definition_complete": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "reference_complete": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "bytes_present": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "rebuildable": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "replay_verified": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "pit_certified": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "restore_tested": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "source_provenance_integrity": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "decision_time_availability": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "legacy_engine_or_semantic_incompatibility": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "missing_source_bytes_or_coverage": "NOT_REASSESSED_GOVERNANCE_ONLY",
+    "gap_impact_classification": {}
+  },
+  "formation_coverage": [
+    {
+      "coverage_id": "BOUNDED_RETRY_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.source.json",
+      "source_identity": "BOUNDED_RETRY",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "STABLE_RUNTIME_LEVELS_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.source.json",
+      "source_identity": "STABLE_RUNTIME_LEVELS",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "ADJACENT_OWNER_AUDIT_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.source.json",
+      "source_identity": "ADJACENT_OWNER_AUDIT",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    },
+    {
+      "coverage_id": "TASK_CONTROL_SYNC_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.source.json",
+      "source_identity": "TASK_CONTROL_SYNC",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    }
+  ]
+}

@@ -92,7 +92,8 @@
       "LUNA_LOW",
       "LUNA_MEDIUM",
       "SOL_HIGH",
-      "SOL_XHIGH"
+      "SOL_XHIGH",
+      "ASTRA_HIGH"
     ],
     "task_floors": {
       "mechanical": "LUNA_LOW",
@@ -113,7 +114,7 @@
     "escalation": {
       "semantic_ambiguity_or_governance_risk": "SOL_XHIGH",
       "three_or_more_interacting_modules_or_evidence_conflict_or_architecture_complexity": "SOL_XHIGH",
-      "manual_escalation": "RECOMMEND_ASTRA_HIGH_XHIGH_MAX_OR_PRO_WITH_REASON__NO_ACTIVATION_WITHOUT_EXACT_USER_COMMAND"
+      "manual_escalation": "RECOMMEND_ONLY_ABOVE_LEVEL_5__EXACT_TASK_UNIT_USER_COMMAND"
     },
     "fallback": "jev_unavailable_or_invalid_choice_uses_deterministic_floor",
     "user_override": "Manual-only profiles require exact parent_task_id AND work_unit_id/profile EXPLICIT_USER_COMMAND. No inherited authorization; actor and Jev advice confer none. Record actual host-verified runtime.",
@@ -154,12 +155,11 @@
       "destructive_cleanup"
     ],
     "nonautomatic_profiles": [
-      "ASTRA_HIGH",
       "ASTRA_XHIGH",
       "ASTRA_MAX",
       "PRO"
     ],
-    "automatic_ceiling": "SOL_XHIGH",
+    "automatic_ceiling": "ASTRA_HIGH",
     "runtime_mapping": {
       "LUNA_LOW": [
         "gpt-6-luna",
@@ -195,7 +195,23 @@
       "work_unit_id",
       "profile",
       "EXPLICIT_USER_COMMAND"
-    ]
+    ],
+    "task_levels": {
+      "mechanical": "LEVEL_1",
+      "fixed_replay": "LEVEL_2",
+      "bounded_semantic": "LEVEL_3",
+      "ordinary_research": "LEVEL_3",
+      "implementation": "LEVEL_3",
+      "bug_fix": "LEVEL_3",
+      "causal_reconciliation": "LEVEL_3",
+      "hard_causal": "LEVEL_4",
+      "pit_semantics": "LEVEL_4",
+      "cross_module_transfer": "LEVEL_4",
+      "governance_repair": "LEVEL_4",
+      "architecture": "LEVEL_4",
+      "architecture_ceiling": "LEVEL_4",
+      "terminal_integration": "LEVEL_4"
+    }
   },
   "jev_advisory": {
     "role": "typed_bounded_decision_and_advisory_under_workspace_policy",
@@ -396,25 +412,21 @@
       "DECIDE_WITH_GUARDS",
       "ADVISE_ONLY"
     ],
-    "automatic_runtime_ceiling": "SOL_XHIGH",
-    "manual_runtime_effect": "RECOMMENDATION_ONLY"
+    "automatic_runtime_ceiling": "ASTRA_HIGH",
+    "manual_runtime_effect": "RECOMMENDATION_ONLY",
+    "gpt_runtime_default": {
+      "level": "LEVEL_3",
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "display": "GPT-6.1 Sol / High",
+      "automatic": true
+    }
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "ffc9710e07bab451426091b343ea9ecd4f0a0f82aaae6d7300d26d39f2d7a3a1",
+    "sha256": "1fd82489f7a6604759f2c98dfacd610540b335873062dc63320ff76fbaba53e3",
     "contract": {
-      "automatic_profiles": [
-        "LUNA_LOW",
-        "LUNA_MEDIUM",
-        "SOL_HIGH",
-        "SOL_XHIGH"
-      ],
-      "nonautomatic_profiles": [
-        "ASTRA_HIGH",
-        "ASTRA_XHIGH",
-        "ASTRA_MAX",
-        "PRO"
-      ],
       "skill_bundles": {
         "governance_audit": [
           "workspace-hygiene",
@@ -457,15 +469,12 @@
         "unique_evidence_deletion",
         "irreversible_action",
         "unresolved_material_strategy_choice",
-        "ASTRA_HIGH",
-        "ASTRA_XHIGH",
-        "ASTRA_MAX",
-        "PRO",
         "primary_kpi_change",
         "g_material_defense_tradeoff",
         "job_floor_after_exhaustion",
         "annual_deficit_after_exhaustion",
-        "jackpot_material_tradeoff"
+        "jackpot_material_tradeoff",
+        "nonautomatic_runtime_activation"
       ],
       "continuation": {
         "authority": "COMPOSED_CANONICAL",
@@ -500,60 +509,51 @@
         "governance_next_ready_auto_publish": false,
         "capability_gap_blocks_research": false
       },
-      "automatic_ceiling": "SOL_XHIGH",
-      "runtime_mapping": {
-        "LUNA_LOW": [
-          "gpt-6-luna",
-          "low"
-        ],
-        "LUNA_MEDIUM": [
-          "gpt-6-luna",
-          "medium"
-        ],
-        "SOL_HIGH": [
-          "gpt-6.1-sol",
-          "high"
-        ],
-        "SOL_XHIGH": [
-          "gpt-6.1-sol",
-          "xhigh"
-        ],
-        "ASTRA_HIGH": [
-          "gpt-6-astra",
-          "high"
-        ],
-        "ASTRA_XHIGH": [
-          "gpt-6-astra",
-          "xhigh"
-        ],
-        "ASTRA_MAX": [
-          "gpt-6-astra",
-          "max"
-        ]
-      },
-      "task_floors": {
-        "mechanical": "LUNA_LOW",
-        "fixed_replay": "LUNA_MEDIUM",
-        "bounded_semantic": "SOL_HIGH",
-        "ordinary_research": "SOL_HIGH",
-        "implementation": "SOL_HIGH",
-        "bug_fix": "SOL_HIGH",
-        "causal_reconciliation": "SOL_HIGH",
-        "hard_causal": "SOL_XHIGH",
-        "pit_semantics": "SOL_XHIGH",
-        "cross_module_transfer": "SOL_XHIGH",
-        "governance_repair": "SOL_XHIGH",
-        "architecture": "SOL_XHIGH",
-        "architecture_ceiling": "SOL_XHIGH",
-        "terminal_integration": "SOL_XHIGH"
-      },
       "manual_authorization_scope": [
         "parent_task_id",
         "work_unit_id",
         "profile",
         "EXPLICIT_USER_COMMAND"
-      ]
-    }
+      ],
+      "task_levels": {
+        "mechanical": "LEVEL_1",
+        "fixed_replay": "LEVEL_2",
+        "bounded_semantic": "LEVEL_3",
+        "ordinary_research": "LEVEL_3",
+        "implementation": "LEVEL_3",
+        "bug_fix": "LEVEL_3",
+        "causal_reconciliation": "LEVEL_3",
+        "hard_causal": "LEVEL_4",
+        "pit_semantics": "LEVEL_4",
+        "cross_module_transfer": "LEVEL_4",
+        "governance_repair": "LEVEL_4",
+        "architecture": "LEVEL_4",
+        "architecture_ceiling": "LEVEL_4",
+        "terminal_integration": "LEVEL_4"
+      },
+      "runtime_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json",
+      "automatic_levels": [
+        "LEVEL_1",
+        "LEVEL_2",
+        "LEVEL_3",
+        "LEVEL_4",
+        "LEVEL_5"
+      ],
+      "automatic_ceiling_level": "LEVEL_5",
+      "escalation_level": "LEVEL_4",
+      "retry_accounting": {
+        "automatic_retries": 2,
+        "identity": [
+          "work_unit",
+          "normalized_root_cause",
+          "retry_path"
+        ],
+        "owner": "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md",
+        "exhausted_action": "AUTHORIZED_ALTERNATIVE_ELSE_EVIDENCE_BLOCKER"
+      }
+    },
+    "runtime_mapping_source": "CENTRAL/AI_RUNTIME_LEVELS.json",
+    "runtime_mapping_sha256": "0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277"
   },
   "governance_skill_bundles": {
     "governance_audit": [
@@ -592,15 +592,15 @@
     "unique_evidence_deletion",
     "irreversible_action",
     "unresolved_material_strategy_choice",
-    "ASTRA_HIGH",
-    "ASTRA_XHIGH",
-    "ASTRA_MAX",
-    "PRO",
     "primary_kpi_change",
     "g_material_defense_tradeoff",
     "job_floor_after_exhaustion",
     "annual_deficit_after_exhaustion",
-    "jackpot_material_tradeoff"
+    "jackpot_material_tradeoff",
+    "nonautomatic_runtime_activation",
+    "ASTRA_XHIGH",
+    "ASTRA_MAX",
+    "PRO"
   ],
   "continuation": {
     "authority": "COMPOSED_CANONICAL",
@@ -634,5 +634,15 @@
     "governance_terminal_requires_new_user_command": true,
     "governance_next_ready_auto_publish": false,
     "capability_gap_blocks_research": false
+  },
+  "retry_accounting": {
+    "automatic_retries": 2,
+    "identity": [
+      "work_unit",
+      "normalized_root_cause",
+      "retry_path"
+    ],
+    "owner": "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md",
+    "exhausted_action": "AUTHORIZED_ALTERNATIVE_ELSE_EVIDENCE_BLOCKER"
   }
 }

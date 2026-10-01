@@ -1,0 +1,707 @@
+{
+  "task_id": "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+  "created_utc": "2026-10-01T15:55:57.852983+00:00",
+  "reviewer": {
+    "turn_id": "01a0f805-575c-70c3-ba1e-d965403897f9",
+    "cwd": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "approval_policy": "never",
+    "sandbox_policy": {
+      "type": "danger-full-access"
+    },
+    "thread_id": "01a0f63f-5679-7010-b74d-1e6f7feb19fd",
+    "source": "actual native session_meta + latest turn_context",
+    "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T14-55-41-01a0f63f-5679-7010-b74d-1e6f7feb19fd.jsonl",
+    "writer_ownership_certified": false,
+    "metadata_sha256": "64a84d45f5a56518abb666ff73a1836d8407b8c70f89f085495eca62c8a11e2d"
+  },
+  "bound_task": {
+    "base": "db7a66de0de5116eef1da47def23b4403773bd04",
+    "input": "718a66f4aee3d58f91a969552957d01b8b2593af",
+    "ingress": "b5be889993d0287fa020b8368792f4dd24a1e7f7",
+    "initial_running": "5a1e49c8a6ff00205f50881ded2f204903592795"
+  },
+  "verdict": "SCOPED_IMPLEMENTATION_PASS",
+  "critical_remaining": 0,
+  "rule_conflicts_remaining_in_reviewed_scope": 0,
+  "source_bindings": [
+    {
+      "path": "tools/retry_guard.py",
+      "bytes": 19488,
+      "raw_sha256": "287050a3ed171941d92c556208159d986c5978bb1cfc4b2fb2a8b19208269299",
+      "lf_sha256": "287050a3ed171941d92c556208159d986c5978bb1cfc4b2fb2a8b19208269299"
+    },
+    {
+      "path": "tools/runtime_levels.py",
+      "bytes": 5479,
+      "raw_sha256": "30e43227da523cc67ca28b2e0ec88445eb4f745b25de0d3c77068c792586ceb8",
+      "lf_sha256": "30e43227da523cc67ca28b2e0ec88445eb4f745b25de0d3c77068c792586ceb8"
+    },
+    {
+      "path": "tools/job_controller.py",
+      "bytes": 23211,
+      "raw_sha256": "8b8d4754973c18e00b75a0394f63ff7b4f83953809934a404202ba72a61576da",
+      "lf_sha256": "484a6e8136b4d2300e9fcef10fa856380dfe5fff575f510d75137c00c50768a7"
+    },
+    {
+      "path": "tools/work_unit_router.py",
+      "bytes": 17288,
+      "raw_sha256": "09017e3aba1c1e146e7b2e18720b4791adf83d799ace1f54d58329b276ae9ebc",
+      "lf_sha256": "fed65619982cd915a8efd629ca1fdc90553fd46619d7fb79f83478f1763f5e83"
+    },
+    {
+      "path": "tools/workflow_policy_projection.py",
+      "bytes": 5265,
+      "raw_sha256": "2bb7f3e5448b30baac01474475dc9734bc7e4280ff5d76d81163d652625e24da",
+      "lf_sha256": "2bb7f3e5448b30baac01474475dc9734bc7e4280ff5d76d81163d652625e24da"
+    },
+    {
+      "path": "tools/set_executor_status.ps1",
+      "bytes": 11833,
+      "raw_sha256": "048297efc5a317443ecf815c2f42e98a2ef58e386f9517faae884defb2ebd592",
+      "lf_sha256": "048297efc5a317443ecf815c2f42e98a2ef58e386f9517faae884defb2ebd592"
+    },
+    {
+      "path": "tools/do_job_preflight.ps1",
+      "bytes": 37179,
+      "raw_sha256": "9e05731330a7d14a7063ad7645d3b928e3ea71b7724bcc836ef95a50e8cb8b63",
+      "lf_sha256": "9e05731330a7d14a7063ad7645d3b928e3ea71b7724bcc836ef95a50e8cb8b63"
+    },
+    {
+      "path": "tools/gov_ai_routing_audit.py",
+      "bytes": 5418,
+      "raw_sha256": "672e0310e418fb1795c3c9392ea4f1c26e9d730d00009989d19adc9d22e6abab",
+      "lf_sha256": "66a5d9feba5b141342aaa2c0a4bcf99fc980828b26ef30bf95bd0df11c57ee2f"
+    },
+    {
+      "path": "tools/governance_contract_audit.py",
+      "bytes": 4199,
+      "raw_sha256": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
+      "lf_sha256": "3d1a4cd73c6395d585054bb6a6694fed2093a6b736a48650264c09ae9eaf4c95"
+    },
+    {
+      "path": "tools/repository_ownership_audit.py",
+      "bytes": 1932,
+      "raw_sha256": "63f48fdb99e4cff362a5a5c1d5fa80922a469aeabb29a468247b25cd348f65f5",
+      "lf_sha256": "e055ed6a141766ff12878f98638c8f2a7a72473bbcf5862f7e75312ab23fe14d"
+    },
+    {
+      "path": "CENTRAL/WORKSPACE_POLICY.md",
+      "bytes": 55278,
+      "raw_sha256": "9dd7173c49e4a7b31d2b562ab97eba38e666a4619647bcb8bcb950e54163ace0",
+      "lf_sha256": "fa4e337b3e6023fac5e6c5b27b09c702b837f129684a58a55dedcc57e6bac6fb"
+    },
+    {
+      "path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "bytes": 22181,
+      "raw_sha256": "88fac71f9939550b2a52629f5ffa211400f0000ab70761331aaf9850f2858a32",
+      "lf_sha256": "6899d507703f7658f23674995d3e482a025b9d1000dd525fcdda055bc18da0db"
+    },
+    {
+      "path": "CENTRAL/AI_RUNTIME_LEVELS.json",
+      "bytes": 1055,
+      "raw_sha256": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+      "lf_sha256": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5125,
+      "raw_sha256": "0a66b41c8e6b9022de664ce7a6c925a06a22198b143f4ddc30266373d7c00e96",
+      "lf_sha256": "d7b10ba365c093088122f57092f95179e2be3a12916f654cf450ef91f214c9d7"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2827,
+      "raw_sha256": "9545f5ad41eb2638468498c71aeb70227e1fd59f34c1611e4c267c94b2b703d5",
+      "lf_sha256": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac"
+    },
+    {
+      "path": ".github/workflows/governance.yml",
+      "bytes": 4341,
+      "raw_sha256": "2f9de9c6a1ecf2d9aac488eee95cfad43dc77af31246fa3b97f5c03c5e79acb9",
+      "lf_sha256": "fd3e01646f5b836787f18a5e904fc1914d5f2709322df477e64508be387f0182"
+    },
+    {
+      "path": "tests/test_bounded_retry_routing.py",
+      "bytes": 30440,
+      "raw_sha256": "74549c9cbbfde5a64d4f00d91253aed9ec4afe1ec6fceb1fa94e62a2436263ec",
+      "lf_sha256": "74549c9cbbfde5a64d4f00d91253aed9ec4afe1ec6fceb1fa94e62a2436263ec"
+    },
+    {
+      "path": "tests/test_work_unit_router.py",
+      "bytes": 7930,
+      "raw_sha256": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
+      "lf_sha256": "40b755e9dd10616d3c55e5031fee341e96e9579f435b0a81b7df90fe29f68e2e"
+    },
+    {
+      "path": "tests/test_workflow_policy_projection.py",
+      "bytes": 3357,
+      "raw_sha256": "b7998b2f32c77f035d7cb998bf00f196703a05125d2e3e16493e2d3ae114f5ac",
+      "lf_sha256": "29671d8fea4e5c6eb38f4996c07d623e1cb73149298e5031e420af03164efe55"
+    },
+    {
+      "path": "tests/test_gov_ai_routing_dot.py",
+      "bytes": 11881,
+      "raw_sha256": "6ec051d44ab17ce98e9662c039931df4928d996feb0f57515c9fa5e50c991e39",
+      "lf_sha256": "a225a42e842c60c13c92094062198e26d0fb4a5a8c457c023fe35f1f5de726c4"
+    },
+    {
+      "path": "tests/test_governance_contract_audit.py",
+      "bytes": 1198,
+      "raw_sha256": "e626dc5ff8f0df1579bfecdc1f89ddf0b49e05c2c227af78d62cc739ef741e40",
+      "lf_sha256": "e626dc5ff8f0df1579bfecdc1f89ddf0b49e05c2c227af78d62cc739ef741e40"
+    }
+  ],
+  "source_drift_during_review": [
+    {
+      "path": "tools/retry_guard.py",
+      "initial_raw_sha256": "18fe713098d6eb71922701b5cd8efb782282b8b6c44ad6d698c4f6d54f763fd4",
+      "final_raw_sha256": "287050a3ed171941d92c556208159d986c5978bb1cfc4b2fb2a8b19208269299"
+    },
+    {
+      "path": "tools/do_job_preflight.ps1",
+      "initial_raw_sha256": "badd6042a3c53b5f7eea2b745cfb92d8cab5edc7a4362313e5dbe934a44e4a25",
+      "final_raw_sha256": "9e05731330a7d14a7063ad7645d3b928e3ea71b7724bcc836ef95a50e8cb8b63"
+    },
+    {
+      "path": "tests/test_bounded_retry_routing.py",
+      "initial_raw_sha256": "f6dac6cbc540e16f00f606b6a8582560b85e2290f099a416a9677b2e630d8836",
+      "final_raw_sha256": "74549c9cbbfde5a64d4f00d91253aed9ec4afe1ec6fceb1fa94e62a2436263ec"
+    }
+  ],
+  "drift_during_final_receipt": false,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "tools/governance_contract_audit.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS\", \"source_sha256\": \"1fd82489f7a6604759f2c98dfacd610540b335873062dc63320ff76fbaba53e3\", \"runtime_mapping_sha256\": \"0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS\", \"total_unresolved\": 0, \"workflow_projection_sha256\": \"1fd82489f7a6604759f2c98dfacd610540b335873062dc63320ff76fbaba53e3\", \"changed_paths\": []}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "tools/repository_ownership_audit.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"violations\": []\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "db7a66de0de5116eef1da47def23b4403773bd04",
+        "--",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "MODEL",
+        "DATA",
+        "CODE",
+        "SKILLS"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "MODEL",
+        "DATA",
+        "CODE",
+        "SKILLS"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "independent_cases": {
+    "pure": 31,
+    "pure_pass": 31,
+    "native": 6,
+    "fresh_process_cli": 4,
+    "normal_preflight": 2,
+    "synthetic_journal_fixtures_are_not_actual_native_runtime_certificates": true
+  },
+  "suite_receipts": [
+    {
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-initial.log",
+      "tests": 123,
+      "seconds": 169.926,
+      "pass": true,
+      "binding": "initial/intermediate source"
+    },
+    {
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-final.log",
+      "tests": 72,
+      "seconds": 54.665,
+      "pass": true,
+      "binding": "initial/intermediate source"
+    },
+    {
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-last-delta.log",
+      "tests": 32,
+      "seconds": 49.03,
+      "pass": true,
+      "binding": "final scope / final prefix delta respectively"
+    },
+    {
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-final-prefix.log",
+      "tests": 3,
+      "seconds": 0.006,
+      "pass": true,
+      "binding": "final scope / final prefix delta respectively"
+    }
+  ],
+  "protected_unchanged": [
+    {
+      "path": "tools/execution_readiness.py",
+      "raw_sha256": "2df159b9f7357cd9375a999d5e41d44c530a6dd9176c03a8fd90c5923add8765",
+      "base_lf_sha256": "2df159b9f7357cd9375a999d5e41d44c530a6dd9176c03a8fd90c5923add8765",
+      "current_lf_sha256": "2df159b9f7357cd9375a999d5e41d44c530a6dd9176c03a8fd90c5923add8765",
+      "unchanged": true
+    },
+    {
+      "path": "tools/host_execution_evidence.py",
+      "raw_sha256": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2",
+      "base_lf_sha256": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2",
+      "current_lf_sha256": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2",
+      "unchanged": true
+    },
+    {
+      "path": "tools/relocation_validation.py",
+      "raw_sha256": "dc9c0f46c3f08a153d66c5276f0b17ec30e961dfbd46870f20ad0c8a6b5998e0",
+      "base_lf_sha256": "dc9c0f46c3f08a153d66c5276f0b17ec30e961dfbd46870f20ad0c8a6b5998e0",
+      "current_lf_sha256": "dc9c0f46c3f08a153d66c5276f0b17ec30e961dfbd46870f20ad0c8a6b5998e0",
+      "unchanged": true
+    },
+    {
+      "path": "tools/exact_git_push.ps1",
+      "raw_sha256": "6a02e3105d8d61cd332c3ce52d6f664ed842fc748aedc93acdba3bdc5c15dee5",
+      "base_lf_sha256": "6a02e3105d8d61cd332c3ce52d6f664ed842fc748aedc93acdba3bdc5c15dee5",
+      "current_lf_sha256": "6a02e3105d8d61cd332c3ce52d6f664ed842fc748aedc93acdba3bdc5c15dee5",
+      "unchanged": true
+    },
+    {
+      "path": "tools/ack_dispatch.ps1",
+      "raw_sha256": "1cd5641f956588758ba824dac85f01e9ab643effea1d90b58ee0064003688659",
+      "base_lf_sha256": "1cd5641f956588758ba824dac85f01e9ab643effea1d90b58ee0064003688659",
+      "current_lf_sha256": "1cd5641f956588758ba824dac85f01e9ab643effea1d90b58ee0064003688659",
+      "unchanged": true
+    },
+    {
+      "path": "tools/finalize_dispatch.ps1",
+      "raw_sha256": "6b574b202e8a4b09d4be99b8470f3bede0d76e21749e06016865fb48008b3b6c",
+      "base_lf_sha256": "6b574b202e8a4b09d4be99b8470f3bede0d76e21749e06016865fb48008b3b6c",
+      "current_lf_sha256": "6b574b202e8a4b09d4be99b8470f3bede0d76e21749e06016865fb48008b3b6c",
+      "unchanged": true
+    },
+    {
+      "path": "CENTRAL/SPEC.md",
+      "raw_sha256": "7dd670346d7a7dbc771c24207c19dcbb5faf71a22350b70ca29e2ec6bb12ae9a",
+      "base_lf_sha256": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+      "current_lf_sha256": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+      "unchanged": true
+    },
+    {
+      "path": "CENTRAL/ROADMAP.md",
+      "raw_sha256": "5c9a0cca00ba7553cc56ca7f56afcb568bc9b5a28bdce9a5f63ded8624c800a5",
+      "base_lf_sha256": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+      "current_lf_sha256": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+      "unchanged": true
+    }
+  ],
+  "backup": {
+    "manifest": "HISTORY/backup/2026-10-01T22-24-44+08-00-bounded-auto-retry/manifest.json",
+    "manifest_sha256": "454addba8fa59ec70f52bc681a3284adcff57bf69efa26327925b60975d67b0d",
+    "files": 20,
+    "bytes": 251304,
+    "all_verified": true,
+    "rows": [
+      {
+        "source": "CENTRAL/WORKSPACE_POLICY.md",
+        "bytes": 52968,
+        "sha256": "b1e49c917e846c8c35b90069e25d5cfa090744737d6160a8c7d692c5e61a93e6",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "bytes": 21305,
+        "sha256": "47b7a95ef37257cb0d71cd4dbe03ec1e6843244a71ebe0f4790cd931820810a3",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "bytes": 2103,
+        "sha256": "aea2cb35f41a20c08cdfc9d97b5006749b4a3e8ef48fb605b1ca5eeb7e3210dc",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "bytes": 11511,
+        "sha256": "389eccec4e647de65574083f2c9db4dc705c118e2b5f62c7c091e9817ba9b483",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "CENTRAL/CURRENT_STATUS.md",
+        "bytes": 1150,
+        "sha256": "c9736621e90ffbc0c5f1f7f0c7873a9c6861f134ddf70aedbcfa4d5a127860c7",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "bytes": 1935,
+        "sha256": "b174bbcb44bd123d887afc7f937b858d6f4030f6857589cc150fd4fd680ddb1a",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/work_unit_router.py",
+        "bytes": 15889,
+        "sha256": "20f421c74b32988af0b66c5baec61d1c163cd32cc3c57a4fa7f8ae56c0d8de0c",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/workflow_policy_projection.py",
+        "bytes": 3703,
+        "sha256": "6698af59b8f245db5b14a7e238a6b58c17f29bf69b90ca945a4d22b4c310d829",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/job_controller.py",
+        "bytes": 18759,
+        "sha256": "9845c3883b3e44c003432af87f959dd0f14479dc7ca894a82fe6e4f00abe420b",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/gov_ai_routing_audit.py",
+        "bytes": 5130,
+        "sha256": "ec9ae24cad5c37fefb2fd7a1ce5f22c1e2d415d55901cc8e282d4a645d24c47c",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/do_job_preflight.ps1",
+        "bytes": 35603,
+        "sha256": "847c35ab030ad046c010845cc3bd61578a067db87e342e327bcdedff531bc2ab",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/set_executor_status.ps1",
+        "bytes": 8844,
+        "sha256": "be10ae87f1bda55460be708e3f24e98f91477d25dd1430b04cdcf0dd295f37fa",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tests/test_work_unit_router.py",
+        "bytes": 7814,
+        "sha256": "8ed1cbf54abe335adde0c6e941962892185f4866e800728496f00471b628e22c",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tests/test_gov_ai_routing_dot.py",
+        "bytes": 11663,
+        "sha256": "508710a9198475c6833a32dd65fc58e502e417061ae4c49f0ea265db97d635dc",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tests/test_workflow_policy_projection.py",
+        "bytes": 3248,
+        "sha256": "da86db79d261f2ce94f8093e05ef551445058340be867e4c3fa4574a9afc161b",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": ".github/workflows/governance.yml",
+        "bytes": 4256,
+        "sha256": "b9c0c53d7c98c0b4e1171fda62f0b746c0678fe25fd24b3d518ced1cd55aa8f9",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "HISTORY/backup/BACKUP_HISTORY.md",
+        "bytes": 34983,
+        "sha256": "21954c3251b49ad8005f5483a736a5bfa5899a7088a88e752e4a36678314ec49",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "README.md",
+        "bytes": 4973,
+        "sha256": "d59bb2322f5a37989346b95c93d5a438969fe53b97076d40f34263e1a5d89c47",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/repository_ownership_audit.py",
+        "bytes": 1903,
+        "sha256": "c1d43b93e29f503107041af8b13d995ba0552c05007db7e9a73b4cfc3ed76ea5",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      },
+      {
+        "source": "tools/governance_contract_audit.py",
+        "bytes": 3564,
+        "sha256": "41980a83a4216d0b3ce51521f2927ee874181a5c67a6644babbb0e180ce8d010",
+        "manifest_hash_match": true,
+        "manifest_bytes_match": true,
+        "canonical_base_lf_equivalent": true
+      }
+    ],
+    "attributes": "* -text\n"
+  },
+  "evidence_files": [
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\cli-final-exact.log",
+      "bytes": 1033,
+      "sha256": "553861b4375ac9708e892dd4299bb590f51fb31d25e8f7fe0007d83c43655cba"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\cli-final.log",
+      "bytes": 1033,
+      "sha256": "ebee57a9fe4128d61d73367ec54e9ddafd673033f39af37646fdbea120967fae"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\cli-final2.log",
+      "bytes": 1033,
+      "sha256": "7ee888be2e4b7ed4f2137fbd664985a8c91cae91aa3c442237437515b7742430"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\cli-results.json",
+      "bytes": 9573,
+      "sha256": "bc98d2010d4120557208b4645f45932d85b6e632886fab31405502dfeeff8f65"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\cli_probe.py",
+      "bytes": 3987,
+      "sha256": "12660ba763c23e17693ac1402d0b03b45f78dd816b3729274c019386fb8f1a12"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\fence-red.json",
+      "bytes": 2327,
+      "sha256": "a79eb2fc6b22618c92fb864ee03dd3ecb7dc67857456774847c7d612ec589ab6"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\final-pure-results.json",
+      "bytes": 2326,
+      "sha256": "9a86a7fba61e5d08809bff18111db2d2779ccf84602731e9ab18f4da037b7e68"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\final_probe.py",
+      "bytes": 7545,
+      "sha256": "ed5ad8f67cfd183f65dba6def4a20403784d2977c6c58753ffd6f9ecf1654f34"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\integration-critical.json",
+      "bytes": 430,
+      "sha256": "89f12426fc53fd18630b4c401a26cdcf3686bc259bdd6b617208b023fb47b30d"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\integration_receipt.py",
+      "bytes": 585,
+      "sha256": "313aa647297309688834a7945f02499950d4eab30701003f7e4b7b9f7e7a705d"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\make_receipt.py",
+      "bytes": 13907,
+      "sha256": "9dbc50507a3a0f9821c43f0deb62acd9dfd86b5b0e96e1e51da1536eb1285e44"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\native-command-log.json",
+      "bytes": 35602,
+      "sha256": "69d66d5b808b556e94f52186cb757d60966e726fa3d1b6f8b1b37638cff9dddd"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\native-final.log",
+      "bytes": 2114,
+      "sha256": "361902b469282054e661c7a1d2789fde4842c9ddeb7cfeda2a6575a6d6c41f3d"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\native-final2.log",
+      "bytes": 2412,
+      "sha256": "98858e09a75b0c014e4bac3a7bb138f1d899bdb72c177ced6a90ae4b3d8cb818"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\native-results.json",
+      "bytes": 2638,
+      "sha256": "6bc2594c542ca58e8f95d9e3b6250d96d38bab4b593fdc09435c538c8f83a872"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\native_probe.py",
+      "bytes": 7960,
+      "sha256": "e706a63d6e3903ac5859a10ad6832862f8063567a2052bebd342c83d736f373c"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\preflight-final.log",
+      "bytes": 3660,
+      "sha256": "e314c03ad52f5cd7e06af2fbb5f701db4c899e9bac3dfc5854affb742e82fdec"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\preflight-final2.log",
+      "bytes": 3880,
+      "sha256": "e286022bcabf5a20e5010bab245c6f14bafa76eeb02f176828a98c86acc43b47"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\preflight-final3.log",
+      "bytes": 4184,
+      "sha256": "af7e7a75c20459957639d5b4544e1a62008e9258a4e6323f3854303792add5dd"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\preflight-final4.log",
+      "bytes": 3803,
+      "sha256": "cd9a9745e58797b5ba457d2557cf01b429b0e2de8d7c6fb8453720f736de9afc"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\preflight-results.json",
+      "bytes": 9139,
+      "sha256": "1bd2ffcef7946e9d66e9be329f423c0579b08ff832388bfd7c85f0896f07116d"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\preflight_probe.py",
+      "bytes": 3800,
+      "sha256": "2f4ad246b7f55b993caa3e36cf6429c2f6280dea7bea327dd0e91593f366619f"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\probe.py",
+      "bytes": 3639,
+      "sha256": "47d449df8388d8a9704fb1a4837c31d665c0a3e96daf0eb0e2aa4f7e54345dd7"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\pure-fence.log",
+      "bytes": 1817,
+      "sha256": "fa30577d195c6fdeea1f655a3777009b3d8b23ece99e2e16e66d45febb968795"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\pure-final.log",
+      "bytes": 1779,
+      "sha256": "67686e2d3888e10b706a7589927c137795094ac700a2a8beec1b5cd1c547e841"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\pure-last.log",
+      "bytes": 1835,
+      "sha256": "ca7c15b5126026f72c816ceef78aeb28065428fc02186f85ca5dd0ad1144e3f7"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\pure-results.json",
+      "bytes": 729,
+      "sha256": "9c08ccfef99e450fcdb0824aa1151182445034d4db9cffdd85fb1d0505b5eafc"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\reopen-prefix-red.json",
+      "bytes": 1928,
+      "sha256": "d31eeb1c7bb30bcb5b7f96ba795c082e93ce1c21b5f1b779a03ad7e184ead8fd"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\scope-path-red.json",
+      "bytes": 2011,
+      "sha256": "c272e0fa313795fc858cfb6eff4d2718df0c16d139f73a62209e730f8332906a"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\source-initial-raw.json",
+      "bytes": 2237,
+      "sha256": "dde9fbcbfcedc37a67bf1a19c0c54b9643a71fa9975b929da447075071a03df8"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-final-prefix.log",
+      "bytes": 106,
+      "sha256": "30364e2504ee04e69a65687ea4079544962ac2f8fee56301387809f1182e8123"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-final.log",
+      "bytes": 177,
+      "sha256": "81d6cb0ca2e141284dc2f1f2502688c1e46a38c5f65b9434779699f076153cfe"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-initial.log",
+      "bytes": 230,
+      "sha256": "1540de27359184f7a202a910a3bddff1b1107386dbd698506095b051d4ebbdee"
+    },
+    {
+      "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\suite-last-delta.log",
+      "bytes": 137,
+      "sha256": "c9d92709573b3c1592f260e716fadaf28a1c7d07ff72bfe80633177f9bddf755"
+    }
+  ],
+  "boundaries": {
+    "repository_write_performed_by_reviewer": false,
+    "original_preflight_performed_by_reviewer": false,
+    "agent_spawned": false,
+    "model_or_settings_changed": false,
+    "remote_mutations": "disposable external Git fixtures only",
+    "permission_declarations_are_not_authority_certificates": true,
+    "task_envelope_and_single_owning_executor_own_command_permission": true,
+    "writer_ownership_certified": false,
+    "no_research_or_2026_or_job_progression": true,
+    "prior_approval_rejected_cleanup_retried": false,
+    "external_scratch_retained": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\TW9\\bounded-retry-review\\fixtures",
+    "research_clean_gate_certified": false,
+    "terminal_exact_sha_ci_and_ack": "root-owned remaining publish gates"
+  }
+}

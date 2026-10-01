@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory = $true)][ValidateSet("INTERRUPT", "PENDING", "CONTINUE")][string]$Action,
+    [Parameter(Mandatory = $true)][ValidateSet("INTERRUPT", "PENDING", "CONTINUE", "RETRY_ACCOUNTING")][string]$Action,
     [Parameter(Mandatory = $true)][string]$TaskId,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$Reason,
@@ -8,6 +8,7 @@ param(
     [string]$ExpectedDispatchHead,
     [string]$ExpectedThreadId,
     [string]$ExpectedMainBase,
+    [string]$RetryPayloadPath,
     [switch]$PassThru
 )
 
@@ -58,6 +59,12 @@ if ($ExpectedDispatchHead) {
 }
 $current = @($state | Select-String '^executor_status:\s*(ACTIVE|INTERRUPTED|PENDING)$')
 $currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Value } else { "ACTIVE" }
+if ($Action -eq 'RETRY_ACCOUNTING') {
+    if ($currentValue -cne 'ACTIVE' -or -not $ExpectedDispatchHead -or -not $RetryPayloadPath) { throw 'retry accounting requires exact owned ACTIVE transaction and payload' }
+    $retryCandidateText = Get-Content -LiteralPath $RetryPayloadPath -Raw -Encoding UTF8
+    $retryCandidate = $retryCandidateText | ConvertFrom-Json
+    if ($retryCandidate.binding.task_id -cne $TaskId -or $retryCandidate.binding.input_blob -cne $InputBlob -or $retryCandidate.binding.base -cne $ExpectedMainBase) { throw 'retry accounting exact task/input/base mismatch' }
+}
 if ($Action -eq "PENDING" -and $currentValue -notin @("ACTIVE", "INTERRUPTED")) { throw "executor is not at a user-decision boundary" }
 if ($Action -eq "INTERRUPT" -and $currentValue -notin @("ACTIVE","INTERRUPTED")) { throw "executor is not interruptible" }
 if ($Action -eq "CONTINUE" -and $currentValue -notin @("PENDING","INTERRUPTED")) { throw "executor is not resumable" }
@@ -76,6 +83,7 @@ $next = switch ($Action) {
     "PENDING" { "PENDING" }
     "CONTINUE" { "ACTIVE" }
     "INTERRUPT" { "INTERRUPTED" }
+    "RETRY_ACCOUNTING" { "ACTIVE" }
 }
 $note = if ($Action -eq "CONTINUE") { "executor resumed and continues in the current control flow" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
 $workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-dispatch-worktrees"
@@ -90,6 +98,27 @@ try {
     foreach ($line in @('status: RUNNING', "task_id: $TaskId", "running_input_blob: $InputBlob", $ownedThread[0].Line, $ownedBase[0].Line)) {
         if (@($workState | Where-Object { $_ -ceq $line }).Count -ne 1) { throw 'executor activity pinned ownership mismatch' }
     }
+    if ($Action -eq 'RETRY_ACCOUNTING') {
+        $priorRows = @($workState | Select-String '^retry_accounting_b64:\s*(.+)$')
+        if ($priorRows.Count -gt 1) { throw 'ambiguous retry accounting owner' }
+        $priorText = if ($priorRows.Count -eq 1) { [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($priorRows[0].Matches[0].Groups[1].Value)) } else { 'null' }
+        $beforeRetry = Join-Path $work 'retry-before.json'
+        $afterRetry = Join-Path $work 'retry-after.json'
+        $ingressRetry = Join-Path $work 'retry-ingress.md'
+        [IO.File]::WriteAllText($beforeRetry, $priorText, (New-Object Text.UTF8Encoding($false)))
+        [IO.File]::WriteAllText($afterRetry, $retryCandidateText, (New-Object Text.UTF8Encoding($false)))
+        $ingressRows = @($input | Select-String '^ingress:\s*(.+)$')
+        if ($ingressRows.Count -ne 1) { throw 'retry accounting ingress missing' }
+        $ingressRef = $ingressRows[0].Matches[0].Groups[1].Value.Trim()
+        $ingressBlob = (Invoke-CheckedGit -C $work rev-parse "HEAD`:$ingressRef").Trim()
+        if ($retryCandidate.binding.ingress_blob -cne $ingressBlob) { throw 'retry accounting authoritative ingress mismatch' }
+        [IO.File]::WriteAllText($ingressRetry, ((Invoke-CheckedGit -C $work show $ingressBlob) -join "`n"), (New-Object Text.UTF8Encoding($false)))
+        & $identityPython.Source -B (Join-Path $PSScriptRoot 'retry_guard.py') --before $beforeRetry --after $afterRetry --repo $RepoPath --ingress $ingressRetry | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'retry accounting transition failed closed' }
+        $retryPayload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($retryCandidateText))
+        $updatedRetry = @($workState | Where-Object { $_ -notmatch '^retry_accounting_b64:\s*' }) + @("retry_accounting_b64: $retryPayload")
+        [IO.File]::WriteAllLines($statePath, [string[]]$updatedRetry, (New-Object Text.UTF8Encoding($false)))
+    } else {
     $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^executor_checkpoint:\s*' })
     $updated = @()
     foreach ($line in $lines) {
@@ -101,6 +130,7 @@ try {
         }
     }
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
+    }
     Invoke-CheckedGit -C $work add CENTRAL/CODEX_JOB_STATE.md
     Invoke-CheckedGit -C $work commit -m "set executor $TaskId $next" | Out-Null
     $expectedActivityHead = (Invoke-CheckedGit -C $work rev-parse HEAD).Trim()
@@ -112,6 +142,10 @@ try {
     $durable = @(Invoke-CheckedGit show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md")
     foreach ($line in @("status: RUNNING", "task_id: $TaskId", "running_input_blob: $InputBlob", "executor_status: $next", $ownedThread[0].Line, $ownedBase[0].Line)) {
         if (@($durable | Where-Object { $_ -ceq $line }).Count -ne 1) { throw 'executor activity durable ownership mismatch' }
+    }
+    if ($Action -eq 'RETRY_ACCOUNTING' -and @($durable | Where-Object { $_ -ceq "retry_accounting_b64: $retryPayload" }).Count -ne 1) { throw 'retry accounting durable journal unconfirmed' }
+    if ($Action -eq 'RETRY_ACCOUNTING') {
+        Remove-Item -LiteralPath $beforeRetry, $afterRetry, $ingressRetry -ErrorAction Stop
     }
     Invoke-CheckedGit worktree remove $work | Out-Null
 } catch {

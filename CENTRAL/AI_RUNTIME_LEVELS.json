@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "owner": "CENTRAL/AI_RUNTIME_LEVELS.json",
+  "levels": {
+    "LEVEL_1": {"profile": "LUNA_LOW", "model": "gpt-6-luna", "reasoning": "low", "display": "GPT-6 Luna / Low", "automatic": true},
+    "LEVEL_2": {"profile": "LUNA_MEDIUM", "model": "gpt-6-luna", "reasoning": "medium", "display": "GPT-6 Luna / Medium", "automatic": true},
+    "LEVEL_3": {"profile": "SOL_HIGH", "model": "gpt-6.1-sol", "reasoning": "high", "display": "GPT-6.1 Sol / High", "automatic": true},
+    "LEVEL_4": {"profile": "SOL_XHIGH", "model": "gpt-6.1-sol", "reasoning": "xhigh", "display": "GPT-6.1 Sol / XHigh", "automatic": true},
+    "LEVEL_5": {"profile": "ASTRA_HIGH", "model": "gpt-6-astra", "reasoning": "high", "display": "GPT-6 Astra / High", "automatic": true}
+  },
+  "manual": {
+    "ASTRA_XHIGH": {"model": "gpt-6-astra", "reasoning": "xhigh", "automatic": false},
+    "ASTRA_MAX": {"model": "gpt-6-astra", "reasoning": "max", "automatic": false},
+    "PRO": {"model": null, "reasoning": null, "automatic": false, "host_mode": "pro"}
+  }
+}

@@ -65,7 +65,7 @@ class WorkUnitRouterTests(unittest.TestCase):
         self.assertEqual("USER_RUNTIME_OVERRIDE", routed["deterministic_override"])
 
     def test_nonautomatic_profiles_require_exact_user_command(self):
-        for profile in ("ASTRA_HIGH", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"):
+        for profile in ("ASTRA_XHIGH", "ASTRA_MAX", "PRO"):
             with self.subTest(profile=profile):
                 with self.assertRaisesRegex(CheckpointError, "exact work-unit user command"):
                     route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",

@@ -25,7 +25,7 @@ jobs:
       - run: python tools/workflow_policy_projection.py --repo .
       - run: python -m unittest tests.test_gov_ai_routing_dot
       - run: python tools/gov_ai_routing_audit.py --repo .
-      - run: python -m unittest tests.test_workflow_policy_projection tests.test_work_unit_router tests.test_skill_router_architecture_review.SkillRouterTests tests.test_skill_router_architecture_review.GovernanceBoundaryReviewTests
+      - run: python -m unittest tests.test_bounded_retry_routing tests.test_workflow_policy_projection tests.test_work_unit_router tests.test_skill_router_architecture_review.SkillRouterTests tests.test_skill_router_architecture_review.GovernanceBoundaryReviewTests
       - run: python -m unittest tests.test_governance_contract_audit
       - run: python -m unittest tests.test_govauto2_continuation tests.test_job_scoped_controller tests.test_job2_autonomy_contract
       - run: python tools/job_authority.py --repo .
