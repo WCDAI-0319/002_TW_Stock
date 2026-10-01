@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION; FAILED_ACK_BLOCKED_EXISTING_CI: tests/test_jev_checkpoints.py:249 requires COMPLETE and :295 allows only ACTIVE/COMPLETE. Test changes are outside the authorized terminal-housekeeping-only scope; await coordinator/user decision. Cancellation remains in force: no resume, research, new READY or next task.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: e6f2e21a615133cf04e0063767e2df0ba7c1fd6a
 task_id: GOV-EXACT-REF-PUBLICATION-GUARDS-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
