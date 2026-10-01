@@ -304,3 +304,24 @@ Verify:
 - model mismatch before RUNNING consumes zero retry budget;
 - manual Astra XHigh/Max and Pro boundaries remain explicit-user-command only;
 - historical receipts retain actual model/version even after a later mapping update.
+
+
+### User-facing dispatch display
+
+Stable LEVEL IDs are for governance/Codex/Jev routing internals. Human-facing dispatch output must always show both:
+
+- the stable level; and
+- the currently resolved concrete model/version/reasoning name from the canonical mapping.
+
+Example:
+
+`Recommended AI: LEVEL_4 — GPT-6.1 Sol / XHigh`
+
+Do not show only `LEVEL_4` to the user. The concrete name is derived display, not policy ownership.
+
+When a READY task is presented to the user, the runtime recommendation section must therefore include at minimum:
+
+- `recommended_level`
+- `recommended_runtime_display` (derived from the current canonical mapping)
+
+Preflight still validates the actual host runtime against the mapping. If it does not match, report `MISS_MODEL`; after the user selects the displayed required runtime, the next preflight must re-check fresh host state and pass that gate if corrected.
