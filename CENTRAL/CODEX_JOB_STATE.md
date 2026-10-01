@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Exact main 4cb7bd31d175a8b973a55909f6f221be67bbe349 governance CI 36813188471 is pending; same original writer waits for external result
+executor_checkpoint: 4cb7bd31d175a8b973a55909f6f221be67bbe349
 task_id: GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -24,7 +27,5 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 47616e9e8837c3e867f4a49a1c023bdae8e535df
 running_input_blob: 85468116b81c098ad2144bf9e31b7dcfabf879a4
