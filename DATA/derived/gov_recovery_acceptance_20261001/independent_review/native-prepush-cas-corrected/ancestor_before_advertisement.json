@@ -1,0 +1,23 @@
+{
+  "probe": "ancestor_before_advertisement",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\checkout",
+    "-c",
+    "core.hooksPath=C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\ancestor_before_advertisement\\guard",
+    "push",
+    "origin",
+    "7a3936e6449a51f2fa384476b816f11d7b353cb5:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 1,
+  "before": "6f5679183f113d33620c8e75ea3c63157bca5120",
+  "after": "6f5679183f113d33620c8e75ea3c63157bca5120",
+  "advertised_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 6f5679183f113d33620c8e75ea3c63157bca5120\n",
+  "original_stdin": null,
+  "original_args": null,
+  "stdout": "",
+  "stderr": "error: failed to push some refs to 'C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git'\n",
+  "original_hook_sha256": "ba4154ba4dc0c27fa1a4af6a6b50309a92fe1278b3b1cf68edf04aa7c8db9f77",
+  "config_after": ""
+}

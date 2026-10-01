@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+  "reviewer_uuid": "01a0f5ce-96b2-7470-bd44-76b809ef4467",
+  "reviewer_original_review_turn_id": "01a0f5ce-97d1-7072-9880-6cf18f4f4c87",
+  "reviewer_observed_runtime": "gpt-6.1-sol/xhigh",
+  "same_independent_read_only_context": true,
+  "recorded_at_utc": "2026-10-01T05:44:33.1719078Z",
+  "scope": "Named seven terminal package files only, existing independently verified final source bindings, and explicit invocation compatibility classification. No optional suites, canonical writes, locks or publication.",
+  "verdict": "PASS_TERMINAL_SEMANTIC_CONSISTENCY",
+  "packaging_mismatches": [],
+  "independent_acceptance": "NG_HOLD",
+  "bounded_postpublication_repair": "PASS",
+  "case_statuses": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "FAIL",
+    "NOT_IMPLEMENTED",
+    "PASS",
+    "PASS"
+  ],
+  "unique_unresolved_finding": "ACQ-ANCESTOR-01",
+  "unique_unresolved_count": 1,
+  "case6": "NOT_IMPLEMENTED_HOLD secure idle-held/released writer observation; deterministic safeguards PASS",
+  "empirical_posix_host": "NOT_IMPLEMENTED_HOLD; genuine case-sensitive PurePosix path semantics verified, no native POSIX empirical pass claimed",
+  "actual_queue_activation": "NOT_CLAIMED",
+  "task_status": "COMPLETE",
+  "job_status": "ACTIVE",
+  "clean_research_gate": false,
+  "capital_rotation": "HOLD",
+  "model_lifecycle": "NO_MODEL_EVENT",
+  "unchanged_authorization_booleans": "Verified in this same review context; job/2026/freeze/production/deletion values preserved",
+  "legacy_pointer": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+  "legacy_pointer_sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5",
+  "shipping_binding_confirmation": {
+    "count": 15,
+    "status": "UNCHANGED raw SHA256 and Git blob versus same-context final independent review",
+    "binding_file": "final_reviewed_source.json",
+    "binding_file_sha256": "3606a5ed9595e948e1e7894ff6886af0c12e548266bdd1667de924f5dfe6981b",
+    "fresh_optional_tests": "NONE"
+  },
+  "copy_inventory": {
+    "declared_files": 230,
+    "external_manifest_sha256": "74ab59078a0929a91d33b955fcfc7f770ce481144e138a271993f1a9c3093e11",
+    "source_binding_metadata": "15/15 match own immutable independent bindings",
+    "original_report_sha256": "ede9d989a53011ba97a54ee88065112c08a1e86f7e83ed1f9168278f1cec1809",
+    "copy_normalization": "UTF8_LF / UTF8_LF_TRIM_LOG_WHITESPACE declared explicitly; original hashes remain external",
+    "scope": "Only declared review-owned evidence; no disposable Git worktrees copied; originals preserved externally",
+    "copy_file_bytes_rehashed_in_this_followup": false
+  },
+  "invocation_compatibility": {
+    "affected_path": "tools/validate_terminal_evidence.ps1",
+    "explicit_alternate_spelling": "-RepoPath C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "reported_result": "jev_checkpoint_manifest_outside_repo",
+    "default_canonical_form": "Native Resolve-Path root used by existing finalizer",
+    "reported_default_result": "Both terminal validations PASS",
+    "classification": "FAIL_CLOSED_CLI_SPELLING_COMPATIBILITY_LIMIT",
+    "material_acceptance_defect": false,
+    "reason": "Reported alternate spelling produces containment false negative; actual finalizer uses canonical root and passes. No false acceptance or guard weakening shown.",
+    "evidence_pointer": "DATA/derived/gov_recovery_acceptance_20261001/terminal_invocation_compatibility.json",
+    "source_modified": false,
+    "not_counted_as_second_acquisition_defect": true,
+    "observations_provenance": "Root-provided exact command/result preserved in named report and manifest; not re-executed by this consistency followup"
+  },
+  "root_suite_counts": {
+    "final_full_tests": 415,
+    "groups": 12,
+    "seconds": 367.334,
+    "focused_tests": 30,
+    "focused_seconds": 160.645,
+    "provenance": "Terminal package/root-owned results; not rerun in this followup"
+  },
+  "publication": {
+    "reviewer_published": false,
+    "exact_pushed_main_ci_ack_handoff": "Still root-owned finalizer requirements; this receipt does not assert publication/CI/ACK complete"
+  },
+  "reviewed_package_documents": [
+    {
+      "path": "RESULTS/GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001.md",
+      "sha256_raw_bytes": "ee9da351280a1c9310c2ce0c198d354fc6263db15132b44d9fdc9d32003c91b6",
+      "bytes": 10050
+    },
+    {
+      "path": "DATA/derived/gov_recovery_acceptance_20261001/acceptance_manifest.json",
+      "sha256_raw_bytes": "60ead10b5eda20d8f2dfb9ffa0b9b2d664bd2d0da4b9d00fc2c6838ce3610e4f",
+      "bytes": 142687
+    },
+    {
+      "path": "DATA/derived/gov_recovery_acceptance_20261001/prevention_cases.json",
+      "sha256_raw_bytes": "7cbdf8637e9761e4cd8985dc929b7c926268d99dec09e3f82be2f9333d310605",
+      "bytes": 3978
+    },
+    {
+      "path": "DATA/derived/gov_recovery_acceptance_20261001/independent_evidence_copy.json",
+      "sha256_raw_bytes": "8c542a2c4a6e5aad018e86bd4840ae02292e3f9d63c21c455afd36c0d6cccd83",
+      "bytes": 150805
+    },
+    {
+      "path": "CENTRAL/CURRENT_STATUS.md",
+      "sha256_raw_bytes": "38baadfd063747dff242206fdeda3468279e42f73cf91c84b4b14a82d1e59640",
+      "bytes": 2202
+    },
+    {
+      "path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "sha256_raw_bytes": "5de1282eec89a478ca13e990059a175cfefaf248c0c7a8ec78724c673e53feba",
+      "bytes": 1874
+    },
+    {
+      "path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "sha256_raw_bytes": "031e014354e2ff68865056c10fb937a30f3c0b2f3644aece08b9b2b2892a93ce",
+      "bytes": 11528
+    }
+  ]
+}

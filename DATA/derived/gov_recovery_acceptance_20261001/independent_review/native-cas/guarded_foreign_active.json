@@ -1,0 +1,20 @@
+{
+  "probe": "guarded_foreign_active",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+    "push",
+    "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+    "--no-force",
+    "origin",
+    "ac29491f25888fb62640da6e467f666bc0d658e8:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 1,
+  "before": "bfb7b006e0375ef86375179c396f5379551ffc31",
+  "after": "bfb7b006e0375ef86375179c396f5379551ffc31",
+  "local": "ac29491f25888fb62640da6e467f666bc0d658e8",
+  "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+  "stdout": "",
+  "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n ! [rejected]        ac29491f25888fb62640da6e467f666bc0d658e8 -> gpt-dispatch (stale info)\nerror: failed to push some refs to 'C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git'\n"
+}

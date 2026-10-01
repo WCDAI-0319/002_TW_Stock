@@ -1,0 +1,23 @@
+[
+  {
+    "variant": "main",
+    "expected_running_head": "97832e677d6f9e86c20ba13010954786ff39f3b5",
+    "owned_failed_worktree_exists": true,
+    "published_commit_reachable": true,
+    "successful_original_cleanup_preceded_outer_failure": false
+  },
+  {
+    "variant": "cleanup",
+    "expected_running_head": "4ef89117e55cef5fb015e4d7dc3f8861d5476e4d",
+    "owned_failed_worktree_exists": true,
+    "published_commit_reachable": true,
+    "successful_original_cleanup_preceded_outer_failure": false
+  },
+  {
+    "variant": "outer_final_transient",
+    "expected_running_head": "a6ecefb99540543c65ccc26aee83b824f31a51bb",
+    "owned_failed_worktree_exists": false,
+    "published_commit_reachable": true,
+    "successful_original_cleanup_preceded_outer_failure": true
+  }
+]

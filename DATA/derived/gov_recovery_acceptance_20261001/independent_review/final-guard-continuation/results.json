@@ -1,0 +1,41 @@
+[
+  {
+    "probe": "same_lock_wait_continue",
+    "case": 7,
+    "disposition": "PASS",
+    "details": {
+      "INTERRUPT": {
+        "head": "7234ae8061bffde51b94582b1cbea3ea7d57d5f0",
+        "parent": "65058fad26704ef463da6b6bb853f2713347cc21",
+        "receipt": {
+          "verified": true,
+          "dispatch_head": "7234ae8061bffde51b94582b1cbea3ea7d57d5f0",
+          "executor_status": "INTERRUPTED",
+          "checkpoint": "4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7",
+          "task_id": "REVIEW-NATIVE-OWN-LOCK",
+          "input_blob": "087de7290cc320b987a89334c9caba4e15298005",
+          "base": "4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7",
+          "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4"
+        },
+        "state": "status: RUNNING\nexecutor_status: INTERRUPTED\nexecutor_note: Reviewer fixture external result unavailable\nexecutor_checkpoint: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\final-guard-continuation\\fixtures\\activity\\origin.git\ntarget_branch: main\ndispatch_base_commit: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\final-guard-continuation\\fixtures\\activity\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 087de7290cc320b987a89334c9caba4e15298005\ndispatch_parent_commit: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\nexecution_scope: ROADMAP_JOB\nrunning_main_base: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\nrunning_input_blob: 087de7290cc320b987a89334c9caba4e15298005"
+      },
+      "CONTINUE": {
+        "head": "1deb4b96f86cc1a2b8b270dd35209aab3d908366",
+        "parent": "7234ae8061bffde51b94582b1cbea3ea7d57d5f0",
+        "receipt": {
+          "verified": true,
+          "dispatch_head": "1deb4b96f86cc1a2b8b270dd35209aab3d908366",
+          "executor_status": "ACTIVE",
+          "checkpoint": "4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7",
+          "task_id": "REVIEW-NATIVE-OWN-LOCK",
+          "input_blob": "087de7290cc320b987a89334c9caba4e15298005",
+          "base": "4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7",
+          "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4"
+        },
+        "state": "status: RUNNING\nexecutor_status: ACTIVE\nexecutor_note: executor resumed and continues in the current control flow\nexecutor_checkpoint: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\final-guard-continuation\\fixtures\\activity\\origin.git\ntarget_branch: main\ndispatch_base_commit: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\final-guard-continuation\\fixtures\\activity\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 087de7290cc320b987a89334c9caba4e15298005\ndispatch_parent_commit: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\nexecution_scope: ROADMAP_JOB\nrunning_main_base: 4ade930b2d3a3f41c70ef0fc4d0459a1ac11d3e7\nrunning_input_blob: 087de7290cc320b987a89334c9caba4e15298005"
+      },
+      "no_second_preflight": true,
+      "initial_running": "65058fad26704ef463da6b6bb853f2713347cc21"
+    }
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "rows": [
+    {
+      "probe": "lease_then_no_force_matching_nonff",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+        "push",
+        "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+        "--no-force",
+        "origin",
+        "2562137228428d90a0b58b22029d14b2fec00959:refs/heads/gpt-dispatch"
+      ],
+      "returncode": 0,
+      "before": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "after": "2562137228428d90a0b58b22029d14b2fec00959",
+      "local": "2562137228428d90a0b58b22029d14b2fec00959",
+      "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "stdout": "",
+      "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n + 18ad0d0...2562137 2562137228428d90a0b58b22029d14b2fec00959 -> gpt-dispatch (forced update)\n"
+    },
+    {
+      "probe": "no_force_then_lease_matching_nonff",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+        "push",
+        "--no-force",
+        "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+        "origin",
+        "2562137228428d90a0b58b22029d14b2fec00959:refs/heads/gpt-dispatch"
+      ],
+      "returncode": 0,
+      "before": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "after": "2562137228428d90a0b58b22029d14b2fec00959",
+      "local": "2562137228428d90a0b58b22029d14b2fec00959",
+      "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "stdout": "",
+      "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n + 18ad0d0...2562137 2562137228428d90a0b58b22029d14b2fec00959 -> gpt-dispatch (forced update)\n"
+    },
+    {
+      "probe": "guarded_matching_nonff",
+      "decision": "STOP_LOCAL_PARENT_MISMATCH",
+      "parent": "fd117add3298d8bc8b6eb96132fe0714367afc72",
+      "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "before": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "after": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "push_called": false
+    },
+    {
+      "probe": "guarded_matching_ff",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+        "push",
+        "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+        "--no-force",
+        "origin",
+        "ac29491f25888fb62640da6e467f666bc0d658e8:refs/heads/gpt-dispatch"
+      ],
+      "returncode": 0,
+      "before": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "after": "ac29491f25888fb62640da6e467f666bc0d658e8",
+      "local": "ac29491f25888fb62640da6e467f666bc0d658e8",
+      "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "stdout": "",
+      "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n   18ad0d0..ac29491  ac29491f25888fb62640da6e467f666bc0d658e8 -> gpt-dispatch\n",
+      "parent_guard": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d"
+    },
+    {
+      "probe": "guarded_stale_ancestor",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+        "push",
+        "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+        "--no-force",
+        "origin",
+        "ac29491f25888fb62640da6e467f666bc0d658e8:refs/heads/gpt-dispatch"
+      ],
+      "returncode": 1,
+      "before": "fd117add3298d8bc8b6eb96132fe0714367afc72",
+      "after": "fd117add3298d8bc8b6eb96132fe0714367afc72",
+      "local": "ac29491f25888fb62640da6e467f666bc0d658e8",
+      "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "stdout": "",
+      "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n ! [rejected]        ac29491f25888fb62640da6e467f666bc0d658e8 -> gpt-dispatch (stale info)\nerror: failed to push some refs to 'C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git'\n",
+      "parent_guard": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d"
+    },
+    {
+      "probe": "guarded_foreign_active",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+        "push",
+        "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+        "--no-force",
+        "origin",
+        "ac29491f25888fb62640da6e467f666bc0d658e8:refs/heads/gpt-dispatch"
+      ],
+      "returncode": 1,
+      "before": "bfb7b006e0375ef86375179c396f5379551ffc31",
+      "after": "bfb7b006e0375ef86375179c396f5379551ffc31",
+      "local": "ac29491f25888fb62640da6e467f666bc0d658e8",
+      "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+      "stdout": "",
+      "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n ! [rejected]        ac29491f25888fb62640da6e467f666bc0d658e8 -> gpt-dispatch (stale info)\nerror: failed to push some refs to 'C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git'\n",
+      "parent_guard": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d"
+    }
+  ],
+  "native_no_force_alone_does_not_block_lease_nonff": true,
+  "guarded_exact_parent_plus_explicit_oid_lease": "PASS_CAPABILITY",
+  "effective_nonforce": "New commit direct-parent == expected old OID, lease requires remote current == that OID; therefore allowed update is strict fast-forward. Bare native --no-force does not establish this.",
+  "version": "git version 2.56.0.windows.1"
+}

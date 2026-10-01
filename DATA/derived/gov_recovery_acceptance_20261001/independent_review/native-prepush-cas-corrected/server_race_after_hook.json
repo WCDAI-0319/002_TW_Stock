@@ -1,0 +1,23 @@
+{
+  "probe": "server_race_after_hook",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\checkout",
+    "-c",
+    "core.hooksPath=C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\server_race_after_hook\\guard",
+    "push",
+    "origin",
+    "7a3936e6449a51f2fa384476b816f11d7b353cb5:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 1,
+  "before": "013e0a14ec9df8b34a198e400e074132046bfa0a",
+  "after": "6f5679183f113d33620c8e75ea3c63157bca5120",
+  "advertised_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 013e0a14ec9df8b34a198e400e074132046bfa0a\n",
+  "original_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 013e0a14ec9df8b34a198e400e074132046bfa0a\n",
+  "original_args": "origin\nC:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git\n",
+  "stdout": "",
+  "stderr": "remote: error: cannot lock ref 'refs/heads/gpt-dispatch': is at 6f5679183f113d33620c8e75ea3c63157bca5120 but expected 013e0a14ec9df8b34a198e400e074132046bfa0a        \nTo C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git\n ! [remote rejected] 7a3936e6449a51f2fa384476b816f11d7b353cb5 -> gpt-dispatch (incorrect old value provided)\nerror: failed to push some refs to 'C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git'\n",
+  "original_hook_sha256": "b5f3cb2736c9ea884095042070e93cce1cd04d69d8b59b4072ef43e62e178605",
+  "config_after": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\server_race_after_hook\\configured-original"
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "probe": "terminal_orphan_integration",
+    "case": 2,
+    "disposition": "FAIL",
+    "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\User\\\\Documents\\\\Codex\\\\2026-10-01\\\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\\\reviewer-01a0f5ce\\\\supplemental\\\\fixtures\\\\terminal\\\\checkout\\\\tools\\\\finalize_dispatch.ps1'",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\independent_review.py\", line 25, in check\n    try:data=fn();entry={'probe':name,'case':case,'disposition':'PASS','details':data}\n             ^^^^\n  File \"C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\run_supplemental.py\", line 9, in terminal_orphan\n    for n in ['finalize_dispatch.ps1','validate_terminal_evidence.ps1','execution_readiness.py']:shutil.copyfile(m.ROOT/'tools'/n,repo/'tools'/n)\n                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\User\\\\Documents\\\\Codex\\\\2026-10-01\\\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\\\reviewer-01a0f5ce\\\\supplemental\\\\fixtures\\\\terminal\\\\checkout\\\\tools\\\\finalize_dispatch.ps1'\n"
+  },
+  {
+    "probe": "same_lock_wait_continue",
+    "case": 7,
+    "disposition": "PASS",
+    "details": {
+      "INTERRUPT": {
+        "head": "2bb9b855bcc9efbba892e001f786d4a6796f5529",
+        "parent": "fbbe5230976b6d0d308b233e6e3f8fe64cc88a5a",
+        "receipt": {
+          "verified": true,
+          "dispatch_head": "2bb9b855bcc9efbba892e001f786d4a6796f5529",
+          "executor_status": "INTERRUPTED",
+          "checkpoint": "6fe3e40df31024797e5986284df5eb050bfa002b",
+          "task_id": "REVIEW-NATIVE-OWN-LOCK",
+          "input_blob": "37c4f1dbf67cd36640766eb10efb09de7dff1d7f",
+          "base": "6fe3e40df31024797e5986284df5eb050bfa002b",
+          "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4"
+        },
+        "state": "status: RUNNING\nexecutor_status: INTERRUPTED\nexecutor_note: Reviewer fixture external result unavailable\nexecutor_checkpoint: 6fe3e40df31024797e5986284df5eb050bfa002b\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\supplemental\\fixtures\\activity\\origin.git\ntarget_branch: main\ndispatch_base_commit: 6fe3e40df31024797e5986284df5eb050bfa002b\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\supplemental\\fixtures\\activity\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 37c4f1dbf67cd36640766eb10efb09de7dff1d7f\ndispatch_parent_commit: 6fe3e40df31024797e5986284df5eb050bfa002b\nexecution_scope: ROADMAP_JOB\nrunning_main_base: 6fe3e40df31024797e5986284df5eb050bfa002b\nrunning_input_blob: 37c4f1dbf67cd36640766eb10efb09de7dff1d7f"
+      },
+      "CONTINUE": {
+        "head": "6a40482844e806a694c85f59e3b6eba668d593a3",
+        "parent": "2bb9b855bcc9efbba892e001f786d4a6796f5529",
+        "receipt": {
+          "verified": true,
+          "dispatch_head": "6a40482844e806a694c85f59e3b6eba668d593a3",
+          "executor_status": "ACTIVE",
+          "checkpoint": "6fe3e40df31024797e5986284df5eb050bfa002b",
+          "task_id": "REVIEW-NATIVE-OWN-LOCK",
+          "input_blob": "37c4f1dbf67cd36640766eb10efb09de7dff1d7f",
+          "base": "6fe3e40df31024797e5986284df5eb050bfa002b",
+          "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4"
+        },
+        "state": "status: RUNNING\nexecutor_status: ACTIVE\nexecutor_note: executor resumed and continues in the current control flow\nexecutor_checkpoint: 6fe3e40df31024797e5986284df5eb050bfa002b\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\supplemental\\fixtures\\activity\\origin.git\ntarget_branch: main\ndispatch_base_commit: 6fe3e40df31024797e5986284df5eb050bfa002b\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\supplemental\\fixtures\\activity\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 37c4f1dbf67cd36640766eb10efb09de7dff1d7f\ndispatch_parent_commit: 6fe3e40df31024797e5986284df5eb050bfa002b\nexecution_scope: ROADMAP_JOB\nrunning_main_base: 6fe3e40df31024797e5986284df5eb050bfa002b\nrunning_input_blob: 37c4f1dbf67cd36640766eb10efb09de7dff1d7f"
+      },
+      "no_second_preflight": true,
+      "initial_running": "fbbe5230976b6d0d308b233e6e3f8fe64cc88a5a"
+    }
+  }
+]

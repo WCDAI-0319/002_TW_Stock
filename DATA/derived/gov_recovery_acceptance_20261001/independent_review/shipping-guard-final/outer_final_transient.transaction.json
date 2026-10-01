@@ -1,0 +1,48 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\outer_final_transient\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\outer_final_transient\\origin.git",
+  "base": "1cfe183ed0924aaac3257fb7159d0026fdf671f2",
+  "ready": "155add46811aaebb41652e5c25c34dd32e23968d",
+  "blob": "85d0fb5a334f4bc9e5cca8a085ce87126b2d2b46",
+  "foreign": "c601bdcae43907df6e15f6ad9ffc55ae2c3f21e9",
+  "otherbase": "c09d6add578813956e015f4185bdfe558147a326",
+  "newmain": "b373168cc4073ccbb481a30caa640f1c96813985",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\outer_final_transient\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 2,
+  "payload": {
+    "decision": "STOP",
+    "reason": "RUNNING final verification failed: native git failed (128): fetch origin gpt-dispatch",
+    "current_main_head": "1cfe183ed0924aaac3257fb7159d0026fdf671f2",
+    "dispatch_base_commit": "1cfe183ed0924aaac3257fb7159d0026fdf671f2",
+    "remote_task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "remote_dispatch_status": "READY",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ],
+    "managed_temporary": null
+  },
+  "head": "5287e753c9053e31f9641d77c774c35a6fc95546",
+  "state": "status: RUNNING\nexecutor_status: INTERRUPTED\nexecutor_note: preflight STOP before EXECUTE: native git failed (128): fetch origin gpt-dispatch\nexecutor_checkpoint: 1cfe183ed0924aaac3257fb7159d0026fdf671f2\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\outer_final_transient\\origin.git\ntarget_branch: main\ndispatch_base_commit: 1cfe183ed0924aaac3257fb7159d0026fdf671f2\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\outer_final_transient\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 85d0fb5a334f4bc9e5cca8a085ce87126b2d2b46\ndispatch_parent_commit: 1cfe183ed0924aaac3257fb7159d0026fdf671f2\nexecution_scope: ROADMAP_JOB\nrunning_main_base: 1cfe183ed0924aaac3257fb7159d0026fdf671f2\nrunning_input_blob: 85d0fb5a334f4bc9e5cca8a085ce87126b2d2b46",
+  "failure": {
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "input_blob": "85d0fb5a334f4bc9e5cca8a085ce87126b2d2b46",
+    "base": "1cfe183ed0924aaac3257fb7159d0026fdf671f2",
+    "owned_worktree": "C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\8c4ee5af",
+    "expected_running_head": "a6ecefb99540543c65ccc26aee83b824f31a51bb",
+    "error": "native git failed (128): fetch origin gpt-dispatch",
+    "interruption": {
+      "outcome": "VERIFIED_INTERRUPTED",
+      "dispatch_head": "5287e753c9053e31f9641d77c774c35a6fc95546",
+      "checkpoint": "1cfe183ed0924aaac3257fb7159d0026fdf671f2"
+    }
+  }
+}

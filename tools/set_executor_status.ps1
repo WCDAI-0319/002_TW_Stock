@@ -4,7 +4,11 @@ param(
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$Reason,
     [string]$CheckpointSha,
-    [string]$RepoPath
+    [string]$RepoPath,
+    [string]$ExpectedDispatchHead,
+    [string]$ExpectedThreadId,
+    [string]$ExpectedMainBase,
+    [switch]$PassThru
 )
 
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
@@ -14,9 +18,50 @@ function Invoke-CheckedGit {
     if ($LASTEXITCODE -ne 0) { throw "executor activity native git failed: $($args -join ' ')" }
     $output
 }
+function Quote-HookLiteral([string]$Value) {
+    $single = [string][char]39
+    $double = [string][char]34
+    $single + $Value.Replace($single, ($single + $double + $single + $double + $single)) + $single
+}
+
+function Invoke-ExactActivityPush([string]$Work, [string]$NewHead, [string]$OldHead, [string]$Ref) {
+    # Native pre-push receives the advertised remote old OID. Receive-pack
+    # atomically checks that same OID when applying the ordinary non-force push.
+    if ((Invoke-CheckedGit -C $Work rev-parse "$NewHead^" ).Trim() -ne $OldHead) { throw 'executor activity literal parent mismatch' }
+    $originalHook = (Invoke-CheckedGit -C $Work rev-parse --path-format=absolute --git-path hooks/pre-push).Trim()
+    $guardRoot = "$Work.push-guard"
+    New-Item -ItemType Directory -Path $guardRoot -ErrorAction Stop | Out-Null
+    $hook = @(
+        '#!/bin/sh',
+        ('expected_old=' + (Quote-HookLiteral $OldHead)),
+        ('expected_new=' + (Quote-HookLiteral $NewHead)),
+        ('expected_ref=' + (Quote-HookLiteral $Ref)),
+        ('original_hook=' + (Quote-HookLiteral ($originalHook -replace '\\','/'))),
+        ('input_file=' + (Quote-HookLiteral (($guardRoot + '/advertised-input') -replace '\\','/'))),
+        'cat > "$input_file" || exit 91',
+        'seen=0',
+        'while read -r local_ref local_oid remote_ref remote_oid; do',
+        '  if [ "$remote_ref" != "$expected_ref" ] || [ "$remote_oid" != "$expected_old" ] || [ "$local_oid" != "$expected_new" ]; then',
+        '    echo "executor activity advertised ref/OID changed; no push" >&2; exit 92',
+        '  fi',
+        '  seen=$((seen+1))',
+        'done < "$input_file"',
+        '[ "$seen" -eq 1 ] || exit 93',
+        'if [ -x "$original_hook" ]; then "$original_hook" "$@" < "$input_file" || exit $?; fi',
+        'exit 0'
+    ) -join "`n"
+    [System.IO.File]::WriteAllText((Join-Path $guardRoot 'pre-push'), $hook + "`n", (New-Object System.Text.UTF8Encoding($false)))
+    # Per-command configuration; never replace an existing hook or persistent
+    # configuration, bypass verification, use force, or push mutable HEAD.
+    Invoke-CheckedGit -C $Work -c "core.hooksPath=$guardRoot" push origin "$NewHead`:$Ref"
+}
 $branch = "gpt-dispatch"
 Invoke-CheckedGit fetch origin $branch
 $validatedDispatchHead = (Invoke-CheckedGit rev-parse "origin/$branch").Trim()
+if ($ExpectedDispatchHead -or $ExpectedThreadId -or $ExpectedMainBase) {
+    if (-not $ExpectedDispatchHead -or -not $ExpectedThreadId -or -not $ExpectedMainBase) { throw 'executor activity expected ownership must be complete' }
+    if ($validatedDispatchHead -ne $ExpectedDispatchHead) { throw 'executor activity expected transaction changed' }
+}
 $remoteBlob = (Invoke-CheckedGit rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim()
 if ($remoteBlob -ne $InputBlob) { throw "dispatch input blob mismatch" }
 $input = Invoke-CheckedGit show "origin/$branch`:CENTRAL/CODEX_INPUT.md"
@@ -29,6 +74,14 @@ if (($input | Select-String "^task_id:\s*$([regex]::Escape($TaskId))$").Count -n
 if (($input | Select-String '^status:\s*READY$').Count -ne 1 -or ($state | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not an active RUNNING task" }
 $ownedBase = @($state | Select-String '^running_main_base:\s*([0-9a-f]{40})$')
 if ($ownedBase.Count -ne 1 -or (Invoke-CheckedGit rev-parse "origin/$branch").Trim() -ne $validatedDispatchHead) { throw 'executor activity checked transaction/base changed' }
+if ($ExpectedDispatchHead) {
+    foreach ($line in @("executor_thread_id: $ExpectedThreadId", "running_main_base: $ExpectedMainBase")) {
+        if (@($state | Where-Object { $_ -eq $line }).Count -ne 1) { throw 'executor activity caller ownership mismatch' }
+    }
+    foreach ($line in @("executor_thread_id: $ExpectedThreadId", "dispatch_base_commit: $ExpectedMainBase")) {
+        if (@($input | Where-Object { $_ -eq $line }).Count -ne 1) { throw 'executor activity caller input ownership mismatch' }
+    }
+}
 $current = @($state | Select-String '^executor_status:\s*(ACTIVE|INTERRUPTED|PENDING)$')
 $currentValue = if ($current.Count -eq 1) { $current[0].Matches[0].Groups[1].Value } else { "ACTIVE" }
 if ($Action -eq "PENDING" -and $currentValue -notin @("ACTIVE", "INTERRUPTED")) { throw "executor is not at a user-decision boundary" }
@@ -77,8 +130,8 @@ try {
     Invoke-CheckedGit -C $work add CENTRAL/CODEX_JOB_STATE.md
     Invoke-CheckedGit -C $work commit -m "set executor $TaskId $next" | Out-Null
     $expectedActivityHead = (Invoke-CheckedGit -C $work rev-parse HEAD).Trim()
-    if ((Invoke-CheckedGit -C $work rev-parse 'HEAD^').Trim() -ne $validatedDispatchHead) { throw 'executor activity parent mismatch' }
-    Invoke-CheckedGit -C $work push origin "HEAD:refs/heads/$branch"
+    if ((Invoke-CheckedGit -C $work rev-parse "$expectedActivityHead^" ).Trim() -ne $validatedDispatchHead) { throw 'executor activity parent mismatch' }
+    Invoke-ExactActivityPush $work $expectedActivityHead $validatedDispatchHead "refs/heads/$branch"
     Invoke-CheckedGit fetch origin $branch
     if ((Invoke-CheckedGit rev-parse "origin/$branch").Trim() -ne $expectedActivityHead -or
         (Invoke-CheckedGit rev-parse "origin/$branch`:CENTRAL/CODEX_INPUT.md").Trim() -ne $InputBlob) { throw 'executor activity durable transaction/input moved' }
@@ -89,4 +142,7 @@ try {
     Invoke-CheckedGit worktree remove $work | Out-Null
 } catch {
     throw "executor activity failed; preserve owned recovery worktree $work : $($_.Exception.Message)"
+}
+if ($PassThru) {
+    [pscustomobject]@{verified=$true; dispatch_head=$expectedActivityHead; executor_status=$next; checkpoint=$CheckpointSha; task_id=$TaskId; input_blob=$InputBlob; base=$ownedBase[0].Matches[0].Groups[1].Value; executor_thread_id=$ownedThread[0].Matches[0].Groups[1].Value}
 }

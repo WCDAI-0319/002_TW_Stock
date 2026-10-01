@@ -1,0 +1,9 @@
+[
+  {
+    "probe": "ancestor_ready_ref_must_survive",
+    "case": 5,
+    "disposition": "FAIL",
+    "error": "CHANGED ANCESTOR REF OVERWRITTEN: {'expected_preserved': 'fe9c8f261dad664c7ad071cf80a93a6ec700a469', 'actual': 'd403fa57ee66b9ce22218bee2b7a16f8f0a9a89d', 'interruption': {'outcome': 'VERIFIED_INTERRUPTED', 'dispatch_head': 'd403fa57ee66b9ce22218bee2b7a16f8f0a9a89d', 'checkpoint': '38b500f0f72a8b44b7ae541ec13188c51e071d83'}}",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\ancestor_race_module.py\", line 25, in check\n    try:data=fn();entry={'probe':name,'case':case,'disposition':'PASS','details':data}\n             ^^^^\n  File \"C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\run_ancestor_race.py\", line 16, in probe\n    assert d['head']==d['ready'],'CHANGED ANCESTOR REF OVERWRITTEN: '+str({'expected_preserved':d['ready'],'actual':d['head'],'interruption':d['failure'].get('interruption')})\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: CHANGED ANCESTOR REF OVERWRITTEN: {'expected_preserved': 'fe9c8f261dad664c7ad071cf80a93a6ec700a469', 'actual': 'd403fa57ee66b9ce22218bee2b7a16f8f0a9a89d', 'interruption': {'outcome': 'VERIFIED_INTERRUPTED', 'dispatch_head': 'd403fa57ee66b9ce22218bee2b7a16f8f0a9a89d', 'checkpoint': '38b500f0f72a8b44b7ae541ec13188c51e071d83'}}\n"
+  }
+]

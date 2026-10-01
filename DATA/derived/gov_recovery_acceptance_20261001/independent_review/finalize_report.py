@@ -1,0 +1,112 @@
+import sys
+sys.dont_write_bytecode=True
+import json,hashlib,subprocess,datetime
+from pathlib import Path
+root=Path(r'C:\Users\User\Desktop\OPEN_AI\TW_Stock');out=Path(__file__).resolve().parent
+source=['tools/do_job_preflight.ps1','tools/set_executor_status.ps1','tools/execution_readiness.py','tools/relocation_validation.py','tools/host_execution_evidence.py','tools/job_controller.py','tools/finalize_dispatch.ps1','tools/validate_terminal_evidence.ps1','tools/validate_dispatch_content.ps1','CENTRAL/WORKSPACE_POLICY.md','.github/workflows/governance.yml','tests/test_preflight_owned_interruption.py','tests/test_execution_recovery_guards.py','tests/test_host_execution_evidence.py','tests/test_relocation_validation.py']
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def git(*args):
+ r=subprocess.run(['git','-C',str(root),*args],capture_output=True,text=True)
+ if r.returncode:raise ValueError(r.stderr)
+ return r.stdout.strip()
+def dump(name,d):p=out/name;p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8');return p
+final_source={p:{'sha256_raw_bytes':sha(root/p),'git_blob':git('hash-object',p),'line_count':len((root/p).read_text(encoding='utf-8-sig').splitlines())} for p in source};dump('final_reviewed_source.json',final_source)
+protected=json.loads((out/'protected-runtime-verification.json').read_text());assert len(protected['objects'])==14 and all(x['unchanged'] for x in protected['objects'])
+base=protected['base'];old_auth=json.loads(git('show',base+':CENTRAL/MAINLINE_AUTHORIZATION.json'));auth=json.loads((root/'CENTRAL/MAINLINE_AUTHORIZATION.json').read_text(encoding='utf-8'));assert all(auth[k]==v for k,v in protected['authorization_protected_fields'].items());contract=json.loads((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'));assert contract['prior_terminal_reference']==protected['legacy_terminal_reference']
+# Readiness/relocation/host evidence source was unchanged throughout final helper work.
+initial=json.loads((out/'reviewed_source.json').read_text())
+for p in ['tools/execution_readiness.py','tools/relocation_validation.py','tools/host_execution_evidence.py','tools/job_controller.py','tools/finalize_dispatch.ps1','tools/validate_terminal_evidence.ps1','tools/validate_dispatch_content.ps1']:
+ assert initial[p]['sha256']==final_source[p]['sha256_raw_bytes'],p
+shipping=json.loads((out/'shipping-guard-final/results.json').read_text());last=json.loads((out/'cas-rerun/results.json').read_text());by={r['probe']:r for r in shipping};by.update({r['probe']:r for r in last});assert len(by)==20 and all(r['disposition']=='PASS' for r in by.values())
+continuation=json.loads((out/'final-guard-continuation/results.json').read_text());assert continuation[0]['disposition']=='PASS'
+acq=json.loads((out/'structural-acquisition-hold/acquisition_ancestor_race.transaction.json').read_text());assert acq['code']==0 and acq['payload']['decision']=='EXECUTE' and 'executor_status: ACTIVE' in acq['state']
+recover=[]
+for v in ['main','cleanup','outer_final_transient']:
+ d=by[v]['details'];p=Path(d['failure']['owned_worktree']);r=subprocess.run(['git','-C',d['repo'],'cat-file','-e',d['failure']['expected_running_head']+'^{commit}'],capture_output=True,text=True);assert r.returncode==0
+ if v!='outer_final_transient':assert p.is_dir()
+ recover.append({'variant':v,'expected_running_head':d['failure']['expected_running_head'],'owned_failed_worktree_exists':p.is_dir(),'published_commit_reachable':True,'successful_original_cleanup_preceded_outer_failure':v=='outer_final_transient'})
+dump('final_failure_reachability.json',recover)
+cases=[
+ {'case':1,'finding_ids':['R1'],'status':'PASS','owners':['tools/execution_readiness.py:49','tools/do_job_preflight.ps1 actual checkout identity/readiness gates','tools/validate_dispatch_content.ps1 pre-READY readiness gate'],'evidence':['corrected-harness/results.json','permanent-tests.txt'],'tests':'Independent clean/dirty/unrelated staged/missing/wrong-repo/base/rename-source fixture; unchanged source. Dirty bytes preserved, no lock acquired.'},
+ {'case':2,'finding_ids':['R2'],'status':'PASS','owners':['tools/finalize_dispatch.ps1 Assert-HandoffReadiness','tools/validate_terminal_evidence.ps1 handoff readiness','tools/execution_readiness.py:49'],'evidence':['supplemental-corrected/results.json','supplemental-corrected/terminal-orphan.stderr.txt','corrected-harness/results.json'],'tests':'Actual finalizer copied by exact raw hash to disposable checkout; orphan backup rejected before main/ACK, bytes and main/dispatch refs preserved. Committed backup/runtime positive, unrelated staged and rename-source negative.'},
+ {'case':3,'finding_ids':['R3'],'status':'PASS','owners':['tools/relocation_validation.py:43'],'evidence':['corrected-harness/results.json'],'tests':'Independent authorization/provenance/live-reference/current reference inventory/boundary negatives; independent safe row remains VALIDATED. Validation gives no movement authority.'},
+ {'case':4,'finding_ids':['R3'],'status':'PASS','owners':['tools/relocation_validation.py:12','tools/relocation_validation.py:20','tools/relocation_validation.py:43'],'evidence':['corrected-harness/results.json'],'tests':'Full source/destination/rollback inventory, missing/extra/size/hash/tamper/restore proof; genuine Windows case/separator equivalence and distinct source/task/hash/inventory/junction negatives. PurePosixPath case-sensitive equality/containment negatives passed. Full empirical POSIX-host run NOT_IMPLEMENTED; WSL has no distribution, capability HOLD.'},
+ {'case':5,'finding_ids':['R4'],'status':'FAIL','owners':['tools/do_job_preflight.ps1 Publish-RunningLock push','tools/set_executor_status.ps1 Invoke-ExactActivityPush'],'evidence':['shipping-guard-final/results.json','cas-rerun/results.json','final_failure_reachability.json','structural-acquisition-hold/acquisition_ancestor_race.transaction.json'],'tests':'Final postpublication correction PASS, 20 own native variants plus same-lock continuation. Separate existing READY acquisition ancestor race returns false EXECUTE and overwrites changed ref; out of scope, exact finding ACQ-ANCESTOR-01, HOLD.'},
+ {'case':6,'finding_ids':['R5'],'status':'NOT_IMPLEMENTED','owners':['tools/host_execution_evidence.py:102','tools/host_execution_evidence.py:148','tools/job_controller.py:162'],'evidence':['results.json','actual-root-supported-read.json','protected-runtime-verification.json','shipping-guard-final/results.json'],'tests':'Implemented safeguards PASS; full idle/released recovery capability NOT_IMPLEMENTED/HOLD. Existing active writer/second executor reject. Actual supported original TW_9 read: current turn, persisted exact prompt receipt, successful tools/cwd; actual rollout runtime matches request. Synthetic queue consumption tests prove validation only. Secure idle-held/released observation/activation NOT_IMPLEMENTED and HOLD.'},
+ {'case':7,'finding_ids':['R5'],'status':'PASS','owners':['tools/host_execution_evidence.py:142','tools/set_executor_status.ps1','tools/job_controller.py:162'],'evidence':['results.json','final-guard-continuation/results.json'],'tests':'Wrong/stale UUID/turn/task/input/base/control, unconsumed receipt, wrong prompt/runtime/effort/failed tools and caller JSON hold; current final helper INTERRUPT then CONTINUE chains same task/input/base/thread lock without preflight or permission change.'},
+ {'case':8,'finding_ids':['R1','R5','R6'],'status':'PASS','owners':['tools/execution_readiness.py','tools/job_controller.py','CENTRAL/WORKSPACE_POLICY.md routing/ownership','CENTRAL/MAINLINE_AUTHORIZATION.json protected flags'],'evidence':['corrected-harness/results.json','actual-root-supported-read.json','protected-runtime-verification.json','audit-results.json','final_reviewed_source.json'],'tests':'Missing/mismatched task/checkout/repo/base and unmanaged TEMPORARY/unrelated dirtiness fail closed; 14 protected Git objects, all bool/job fields, routing/strategy/model/old evidence/legacy terminal anchor unchanged. Eleven deterministic audits returned zero. One new semantic acquisition finding remains unresolved.'}
+]
+finding={'id':'ACQ-ANCESTOR-01','severity':'MATERIAL','disposition':'OUT_OF_SCOPE_HOLD','affected_path':'tools/do_job_preflight.ps1','affected_section':'Publish-RunningLock: ordinary HEAD:refs/heads/$DispatchBranch push following local parent check','reproducer':'python '+str(out/'run_acquisition_ancestor_hold.py'),'expected':'Changed remote ancestor remains untouched; STOP without RUNNING/EXECUTE','actual':{'exit_code':acq['code'],'decision':acq['payload']['decision'],'validated_ready':acq['ready'],'changed_ancestor':acq['base'],'actual_dispatch':acq['head'],'executor_status':'ACTIVE'},'minimal_future_delta':'Separately authorize the existing READY-to-RUNNING publication to check exact advertised old OID/ref and captured literal new direct-child SHA, chain the original pre-push hook with identical stdin/args, and retain ordinary non-force receive-pack CAS. Preserve changed refs; no redesign or force.','not_repaired_by_reviewer':True,'not_silently_expanded_by_root':True}
+rule={k:0 for k in ['Semantic Conflicts','Logic Conflicts','AGENTS Conflicts','WORKSPACE_POLICY Conflicts','README Responsibility Violations','Rule/Authority Duplications','Responsibility Overlaps','Legacy Residues','Wrong-location Artifacts','Version/Generation Conflicts','Dead/Stale References','Missing Registrations/Documentation','Orphan/Redundant Artifacts','Unexpected Conflicts','Navigation/Signpost Violations','Repairs Applied','User Decisions Required']};rule.update({'Logic Conflicts':1,'WORKSPACE_POLICY Conflicts':1,'Total Unresolved':1,'Status':'NG','unique_unresolved_finding_ids':['ACQ-ANCESTOR-01'],'count_note':'Logic/workflow views refer to one unique defect, not two; known unsupported capabilities separately HOLD.'})
+record={'task_id':'GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001','reviewer':protected['metadata']['reviewer'],'root':protected['metadata']['root'],'requested_runtime':{'model':'gpt-6.1-sol','effort':'xhigh'},'actual_runtime_verified':True,'source_reviewed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_hashes':'final_reviewed_source.json','corrective_delta_verdict':'PASS_POSTPUBLICATION_OWN_LOCK_REPAIR','fresh_acceptance_verdict':'NG_HOLD','clean_research_gate':False,'capital_rotation':'HOLD','cases':cases,'findings':[finding],'rule_audit':rule,'final_source_native_postpublication_variants':20,'final_source_same_lock_continuation':'PASS','deterministic_audits':{'count':11,'all_returncodes_zero':True,'evidence':'audit-results.json'},'capabilities':{'secure_idle_released_observation':'NOT_IMPLEMENTED_HOLD','empirical_POSIX_host':'NOT_IMPLEMENTED_HOLD','synthetic_host_fixtures':'validation only, no installed-host activation claim'},'publication':'NOT_ATTEMPTED_BY_REVIEWER; root owns exact main SHA CI/ACK and final actual handoff','execution_boundaries':'READ_ONLY_REVIEWER; canonical writer root only; fixtures/scripts/logs/report outside checkout; no spawn/dispatch/preflight on actual repo, services, permission change or research access'}
+dump('final_review_record.json',record)
+rows=[]
+for c in cases:rows.append('| '+str(c['case'])+' | '+','.join(c['finding_ids'])+' | '+c['status']+' | '+c['tests'].replace('|','/')+' |')
+source_table='\n'.join('| '+p+' | '+d['sha256_raw_bytes']+' | '+d['git_blob']+' |' for p,d in final_source.items())
+report='''# Fresh independent acceptance: NG / HOLD
+
+The bounded postpublication own-lock repair passes against the final worktree. Full R1-R6/eight-case acceptance is **NG/HOLD** because a separate pre-existing READY acquisition ancestor-ref race still returns false EXECUTE. CapitalRotation and the clean research gate remain HOLD. Task completion does not complete Job4.5 or authorize research, 2026, Freeze, production, routing or permission expansion.
+
+Reviewer is the one fresh read-only context authorized by the exact ingress and WORKSPACE_POLICY independent-review exception. Root TW_9 is the sole canonical writer. Reviewer UUID `01a0f5ce-96b2-7470-bd44-76b809ef4467`, turn `01a0f5ce-97d1-7072-9880-6cf18f4f4c87`; actual rollout `gpt-6.1-sol/xhigh`, approval `never`, sandbox `danger-full-access`, original checkout. Actual root UUID/current turn and supported native read are recorded separately. No prior PASS was used as acceptance proof.
+
+Recovery read README -> CURRENT_STATUS -> exact live pair at RUNNING `069b05fa410851cfb5e960a7075fd8e12256cb14` -> complete ingress blob `ed971f17c532609bd0852320980cb08a3aab4ebc`. Exact input `f61d8396a8d1f299adb229e303bbcfd4c6d8d8da`, original base `ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee`, original executor/checkout match. All canonical interactions were read-only.
+
+## Eight-case disposition
+
+| Case | Finding family | Status | Fresh evidence and limit |
+|---|---|---|---|
+'''+ '\n'.join(rows)+'''
+
+R1 PASS, R2 PASS, R3 PASS on supported Windows plus explicit POSIX-host limit, R4 FAIL overall with postpublication repair PASS, R5 implemented safeguards PASS, full case6 NOT_IMPLEMENTED with idle/released capability HOLD, R6 preservation PASS. These are distinct claims.
+
+## Corrected own-lock lifecycle
+
+`Save-RunningPublishFailure` preserves STOP, failure metadata and reachable original publication commit/worktree where it had not already completed normal cleanup. It requires fresh exact task/input/base/thread/checkout/ref/parent ownership before calling the existing helper. Verified receipt and subsequent durable ref/parent/input/checkpoint checks are required for `VERIFIED_INTERRUPTED`. Unreadable, foreign, moved or rejected/raced transitions use `NOT_CONFIRMED` and never imply known non-persistence. Actual fixture state may already be INTERRUPTED after a pushed transition loses its confirmation read.
+
+The final helper pins the validated transaction and captured literal commit SHA. `Invoke-ExactActivityPush` checks its direct parent, then a task-local native pre-push guard checks the advertised exact old OID/new OID/ref and exactly one update. The guard chains the original configured/default executable hook with identical stdin and arguments and preserves its rejection. Ordinary non-force receive-pack checks that advertised old OID atomically. Per-command `core.hooksPath` leaves persistent configuration and the original hook unchanged. No force, lease, no-verify, new transport or service is used by shipping source. Successful helper cleanup removes only its owned transient worktree; failure worktree evidence stays reachable. Its external guard evidence is retained.
+
+The independent final-source native harness passed **20/20** transaction variants: happy one-lock and second-executor rejection; owned main/cleanup/outer final-read failures; rejected prepublication push; same-task foreign thread/base; unavailable fresh control; helper read/worktree/push races; rejected transition; post-transition read/ref/receipt races; ancestor before helper push; original-hook positive/reject; ancestor and foreign ACTIVE server changes after hook. Final-source same-lock INTERRUPT/CONTINUE also passed, with exact parents/task/input/base/thread and no second preflight. Source config hashes stayed unchanged in the own fixtures. The two long-name Windows fixture setup failures were corrected using shorter disposable paths, with original failed logs preserved; they never reached shipping helper execution.
+
+The earlier independently run permanent guard suite passed 28 tests in 151.497s on the intermediate source before the final native pre-push addition. It is corroborating history only. The final correction is established by the 20 final-source own variants and final continuation. Root owns permanent final-source CI and exact published SHA/ACK verification.
+
+## Material remaining finding: ACQ-ANCESTOR-01
+
+Affected owner is `tools/do_job_preflight.ps1`, `Publish-RunningLock`, at its ordinary mutable HEAD push following the local READY parent check. This is the existing first READY -> RUNNING publication, separate from the repaired postpublication activity-helper transition.
+
+Run `python run_acquisition_ancestor_hold.py` from this external evidence directory. The independent wrapper moves native bare `gpt-dispatch` to an ancestor immediately before the first native RUNNING push. Expected result is STOP and preservation of the moved ref. Actual result is native return 0, EXECUTE, and a durable ACTIVE lock after overwriting changed control. Validated READY `'''+acq['ready']+'''`; changed ancestor `'''+acq['base']+'''`; actual overwritten RUNNING `'''+acq['head']+'''`. Raw command, stdout/stderr, full state, task/input/base/thread and refs are in `structural-acquisition-hold/acquisition_ancestor_race.transaction.json` and matching logs. The separate negative uses a real disposable remote, not fabricated return codes.
+
+The narrow proposed next delta is separately authorized exact advertisement CAS for that existing acquisition publication: literal captured child SHA/direct-parent proof, exact advertised old OID/ref, original hook preservation and ordinary non-force push. Do not broaden this task or silently repair it. The root accepted this as one unresolved out-of-scope structural finding and will preserve NG/HOLD.
+
+## Path semantics, host capability and protected objects
+
+Independent relocation fixtures verified full inventories, source/destination/rollback bytes and hashes, exact pre-move proof, current owner/reference coverage, safe-row independence and no movement authority. Genuine Windows equivalent case/separator spellings pass after source absence. Distinct source/task/proof hash/inventory, live refs, incomplete/stale references, internal destinations and a real native directory junction fail. PurePosixPath equality/containment keeps case-distinct paths separate. `wsl --list --quiet` reports no installed Linux distribution. Full empirical POSIX validator/host execution is NOT_IMPLEMENTED/HOLD; no mocked POSIX positive is claimed.
+
+Actual supported TW_9 read observed current turn `01a0f5c7-3334-7cf1-a2e0-778ab8ddf50c`, exact persisted prompt receipt `01a0f5c7-354f-7912-804c-3e64c15c81d4`, successful tools and the original cwd. Requested and actual rollout model/effort/settings match. Synthetic host adapters test consumption and negative validation only. Secure idle-held/released writer ownership is unavailable, NOT_IMPLEMENTED/HOLD, with no automatic activation authority. No user JSON/booleans establish execution.
+
+Fourteen protected base Git objects were independently verified unchanged, including MODEL/CODE/SPEC/ROADMAP, routing projection/registry, AGENTS, backup/cleanup skills, prior audit/repair reports and evidence, and prior backup. All authorization bool/job fields and the exact legacy terminal pointer/hash remain unchanged. Nine scoped original backup files verify exact 142814 raw bytes by SHA256. Task metadata and policy changes stay within the authorized operational scope. No strategy/Candidate/KPI/G/15-holdings/2026/Freeze/production or historical evidence is changed.
+
+Eleven read-only audit commands returned zero: workflow projection, AI routing, Job authority, governance contract, model governance/cutover, model reference, model reference ownership, repository ownership, conclusion regression against exact base, and diff check. They do not erase the independently reproduced semantic failure. Rule audit counts in `final_review_record.json` have Logic Conflicts 1 and WORKSPACE_POLICY Conflicts 1 as two views of **one** unique finding; Total Unresolved 1, Status NG. Other categories zero; reviewer Repairs Applied 0. Capability HOLD is recorded separately.
+
+## Exact reviewed source
+
+Raw byte SHA256 and Git blob identity bind the reviewed final worktree. The raw hashes are review-time filesystem bytes; Git blobs bind normal line-ending-filtered publication content. Any later shipping-source change requires review through this same handle.
+
+| Path | SHA256 raw bytes | Git blob |
+|---|---|---|
+'''+source_table+'''
+
+## Evidence commands and custody
+
+Main independent commands are `python run_shipping_guard_final.py`, `python run_final_server_race_short_paths.py`, `python run_final_guard_continuation.py`, `python run_corrections.py`, `python run_supplemental.py`, `python run_acquisition_ancestor_hold.py`, `python collect_protected_runtime.py`, and `python run_audits.py`. Exact generated PowerShell/native Git commands and raw outputs are preserved under the corresponding result and transaction paths. Earlier test-only setup/assertion mistakes and intermediate source results remain labelled history. No evidence was deleted to make a test pass.
+
+`final_evidence_manifest.json` provides exact hashes for scoped scripts, reports, metadata, result records and raw logs. Disposable Git repositories remain outside the checkout and are not required as canonical authority. Root may copy the scoped evidence into task-owned durable artifacts. Reviewer did not publish main, terminal ACK, change any lock on the real repository, install services, change privileges or run research. Root still owes exact main-SHA CI, matching terminal ACK and actual clean handoff. Full acceptance and CapitalRotation remain NG/HOLD because of ACQ-ANCESTOR-01.
+'''
+(out/'FINAL_INDEPENDENT_REVIEW.md').write_text(report,encoding='utf-8')
+selected=[]
+for p in out.rglob('*'):
+ if not p.is_file() or any(x in {'.git','origin.git','checkout','guard','configured-original','__pycache__'} for x in p.relative_to(out).parts):continue
+ if p.name=='final_evidence_manifest.json':continue
+ if p.suffix in {'.py','.json','.txt','.md'}:selected.append({'path':p.relative_to(out).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)})
+dump('final_evidence_manifest.json',{'task_id':record['task_id'],'reviewer_uuid':'01a0f5ce-96b2-7470-bd44-76b809ef4467','reviewer_turn':'01a0f5ce-97d1-7072-9880-6cf18f4f4c87','source_binding':'final_reviewed_source.json','report':'FINAL_INDEPENDENT_REVIEW.md','files':sorted(selected,key=lambda r:r['path']),'scope':'Review-owned scripts/results/raw logs only; no canonical mutations, no raw user chat or credentials.'})
+for p in ['FINAL_INDEPENDENT_REVIEW.md','final_review_record.json','final_reviewed_source.json','final_evidence_manifest.json','run_acquisition_ancestor_hold.py','structural-acquisition-hold/acquisition_ancestor_race.transaction.json']:
+ print(json.dumps({'path':str(out/p),'sha256':sha(out/p),'bytes':(out/p).stat().st_size}))

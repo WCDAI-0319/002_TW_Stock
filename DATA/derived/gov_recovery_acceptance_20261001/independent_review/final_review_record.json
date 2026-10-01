@@ -1,0 +1,263 @@
+{
+  "task_id": "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+  "reviewer": {
+    "session": {
+      "id": "01a0f5ce-96b2-7470-bd44-76b809ef4467",
+      "source": {
+        "subagent": {
+          "thread_spawn": {
+            "parent_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+            "depth": 1,
+            "agent_path": "/root/final_acceptance_reviewer",
+            "agent_nickname": "Lorentz",
+            "agent_role": null
+          }
+        }
+      }
+    },
+    "turn": {
+      "turn_id": "01a0f5ce-97d1-7072-9880-6cf18f4f4c87",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "cwd": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+      "approval_policy": "never",
+      "sandbox_policy": {
+        "type": "danger-full-access"
+      }
+    },
+    "metadata_sha256": "ad9e11c929d43e8b6223c500f2ffa17474fa2db3263e33405301db476e6efa42"
+  },
+  "root": {
+    "session": {
+      "id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+      "source": "vscode"
+    },
+    "turn": {
+      "turn_id": "01a0f5c7-3334-7cf1-a2e0-778ab8ddf50c",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "cwd": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+      "approval_policy": "never",
+      "sandbox_policy": {
+        "type": "danger-full-access"
+      }
+    },
+    "metadata_sha256": "4d56f86ae166d510213e1288052bc5b5751f517ded1cf0c26081862647f608d8"
+  },
+  "requested_runtime": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "actual_runtime_verified": true,
+  "source_reviewed_at": "2026-10-01T05:27:30.673444+00:00",
+  "source_hashes": "final_reviewed_source.json",
+  "corrective_delta_verdict": "PASS_POSTPUBLICATION_OWN_LOCK_REPAIR",
+  "fresh_acceptance_verdict": "NG_HOLD",
+  "clean_research_gate": false,
+  "capital_rotation": "HOLD",
+  "cases": [
+    {
+      "case": 1,
+      "finding_ids": [
+        "R1"
+      ],
+      "status": "PASS",
+      "owners": [
+        "tools/execution_readiness.py:49",
+        "tools/do_job_preflight.ps1 actual checkout identity/readiness gates",
+        "tools/validate_dispatch_content.ps1 pre-READY readiness gate"
+      ],
+      "evidence": [
+        "corrected-harness/results.json",
+        "permanent-tests.txt"
+      ],
+      "tests": "Independent clean/dirty/unrelated staged/missing/wrong-repo/base/rename-source fixture; unchanged source. Dirty bytes preserved, no lock acquired."
+    },
+    {
+      "case": 2,
+      "finding_ids": [
+        "R2"
+      ],
+      "status": "PASS",
+      "owners": [
+        "tools/finalize_dispatch.ps1 Assert-HandoffReadiness",
+        "tools/validate_terminal_evidence.ps1 handoff readiness",
+        "tools/execution_readiness.py:49"
+      ],
+      "evidence": [
+        "supplemental-corrected/results.json",
+        "supplemental-corrected/terminal-orphan.stderr.txt",
+        "corrected-harness/results.json"
+      ],
+      "tests": "Actual finalizer copied by exact raw hash to disposable checkout; orphan backup rejected before main/ACK, bytes and main/dispatch refs preserved. Committed backup/runtime positive, unrelated staged and rename-source negative."
+    },
+    {
+      "case": 3,
+      "finding_ids": [
+        "R3"
+      ],
+      "status": "PASS",
+      "owners": [
+        "tools/relocation_validation.py:43"
+      ],
+      "evidence": [
+        "corrected-harness/results.json"
+      ],
+      "tests": "Independent authorization/provenance/live-reference/current reference inventory/boundary negatives; independent safe row remains VALIDATED. Validation gives no movement authority."
+    },
+    {
+      "case": 4,
+      "finding_ids": [
+        "R3"
+      ],
+      "status": "PASS",
+      "owners": [
+        "tools/relocation_validation.py:12",
+        "tools/relocation_validation.py:20",
+        "tools/relocation_validation.py:43"
+      ],
+      "evidence": [
+        "corrected-harness/results.json"
+      ],
+      "tests": "Full source/destination/rollback inventory, missing/extra/size/hash/tamper/restore proof; genuine Windows case/separator equivalence and distinct source/task/hash/inventory/junction negatives. PurePosixPath case-sensitive equality/containment negatives passed. Full empirical POSIX-host run NOT_IMPLEMENTED; WSL has no distribution, capability HOLD."
+    },
+    {
+      "case": 5,
+      "finding_ids": [
+        "R4"
+      ],
+      "status": "FAIL",
+      "owners": [
+        "tools/do_job_preflight.ps1 Publish-RunningLock push",
+        "tools/set_executor_status.ps1 Invoke-ExactActivityPush"
+      ],
+      "evidence": [
+        "shipping-guard-final/results.json",
+        "cas-rerun/results.json",
+        "final_failure_reachability.json",
+        "structural-acquisition-hold/acquisition_ancestor_race.transaction.json"
+      ],
+      "tests": "Final postpublication correction PASS, 20 own native variants plus same-lock continuation. Separate existing READY acquisition ancestor race returns false EXECUTE and overwrites changed ref; out of scope, exact finding ACQ-ANCESTOR-01, HOLD."
+    },
+    {
+      "case": 6,
+      "finding_ids": [
+        "R5"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "owners": [
+        "tools/host_execution_evidence.py:102",
+        "tools/host_execution_evidence.py:148",
+        "tools/job_controller.py:162"
+      ],
+      "evidence": [
+        "results.json",
+        "actual-root-supported-read.json",
+        "protected-runtime-verification.json",
+        "shipping-guard-final/results.json"
+      ],
+      "tests": "Implemented safeguards PASS; full idle/released recovery capability NOT_IMPLEMENTED/HOLD. Existing active writer/second executor reject. Actual supported original TW_9 read: current turn, persisted exact prompt receipt, successful tools/cwd; actual rollout runtime matches request. Synthetic queue consumption tests prove validation only. Secure idle-held/released observation/activation NOT_IMPLEMENTED and HOLD."
+    },
+    {
+      "case": 7,
+      "finding_ids": [
+        "R5"
+      ],
+      "status": "PASS",
+      "owners": [
+        "tools/host_execution_evidence.py:142",
+        "tools/set_executor_status.ps1",
+        "tools/job_controller.py:162"
+      ],
+      "evidence": [
+        "results.json",
+        "final-guard-continuation/results.json"
+      ],
+      "tests": "Wrong/stale UUID/turn/task/input/base/control, unconsumed receipt, wrong prompt/runtime/effort/failed tools and caller JSON hold; current final helper INTERRUPT then CONTINUE chains same task/input/base/thread lock without preflight or permission change."
+    },
+    {
+      "case": 8,
+      "finding_ids": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "status": "PASS",
+      "owners": [
+        "tools/execution_readiness.py",
+        "tools/job_controller.py",
+        "CENTRAL/WORKSPACE_POLICY.md routing/ownership",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json protected flags"
+      ],
+      "evidence": [
+        "corrected-harness/results.json",
+        "actual-root-supported-read.json",
+        "protected-runtime-verification.json",
+        "audit-results.json",
+        "final_reviewed_source.json"
+      ],
+      "tests": "Missing/mismatched task/checkout/repo/base and unmanaged TEMPORARY/unrelated dirtiness fail closed; 14 protected Git objects, all bool/job fields, routing/strategy/model/old evidence/legacy terminal anchor unchanged. Eleven deterministic audits returned zero. One new semantic acquisition finding remains unresolved."
+    }
+  ],
+  "findings": [
+    {
+      "id": "ACQ-ANCESTOR-01",
+      "severity": "MATERIAL",
+      "disposition": "OUT_OF_SCOPE_HOLD",
+      "affected_path": "tools/do_job_preflight.ps1",
+      "affected_section": "Publish-RunningLock: ordinary HEAD:refs/heads/$DispatchBranch push following local parent check",
+      "reproducer": "python C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\run_acquisition_ancestor_hold.py",
+      "expected": "Changed remote ancestor remains untouched; STOP without RUNNING/EXECUTE",
+      "actual": {
+        "exit_code": 0,
+        "decision": "EXECUTE",
+        "validated_ready": "1c3814d00d64dc2bbcb078107ff804bf75515a12",
+        "changed_ancestor": "d861c5724443ca67eba950343ff80dc97eb9c096",
+        "actual_dispatch": "e33030aacee3efa128de9e552b4fc025aa96fc32",
+        "executor_status": "ACTIVE"
+      },
+      "minimal_future_delta": "Separately authorize the existing READY-to-RUNNING publication to check exact advertised old OID/ref and captured literal new direct-child SHA, chain the original pre-push hook with identical stdin/args, and retain ordinary non-force receive-pack CAS. Preserve changed refs; no redesign or force.",
+      "not_repaired_by_reviewer": true,
+      "not_silently_expanded_by_root": true
+    }
+  ],
+  "rule_audit": {
+    "Semantic Conflicts": 0,
+    "Logic Conflicts": 1,
+    "AGENTS Conflicts": 0,
+    "WORKSPACE_POLICY Conflicts": 1,
+    "README Responsibility Violations": 0,
+    "Rule/Authority Duplications": 0,
+    "Responsibility Overlaps": 0,
+    "Legacy Residues": 0,
+    "Wrong-location Artifacts": 0,
+    "Version/Generation Conflicts": 0,
+    "Dead/Stale References": 0,
+    "Missing Registrations/Documentation": 0,
+    "Orphan/Redundant Artifacts": 0,
+    "Unexpected Conflicts": 0,
+    "Navigation/Signpost Violations": 0,
+    "Repairs Applied": 0,
+    "User Decisions Required": 0,
+    "Total Unresolved": 1,
+    "Status": "NG",
+    "unique_unresolved_finding_ids": [
+      "ACQ-ANCESTOR-01"
+    ],
+    "count_note": "Logic/workflow views refer to one unique defect, not two; known unsupported capabilities separately HOLD."
+  },
+  "final_source_native_postpublication_variants": 20,
+  "final_source_same_lock_continuation": "PASS",
+  "deterministic_audits": {
+    "count": 11,
+    "all_returncodes_zero": true,
+    "evidence": "audit-results.json"
+  },
+  "capabilities": {
+    "secure_idle_released_observation": "NOT_IMPLEMENTED_HOLD",
+    "empirical_POSIX_host": "NOT_IMPLEMENTED_HOLD",
+    "synthetic_host_fixtures": "validation only, no installed-host activation claim"
+  },
+  "publication": "NOT_ATTEMPTED_BY_REVIEWER; root owns exact main SHA CI/ACK and final actual handoff",
+  "execution_boundaries": "READ_ONLY_REVIEWER; canonical writer root only; fixtures/scripts/logs/report outside checkout; no spawn/dispatch/preflight on actual repo, services, permission change or research access"
+}

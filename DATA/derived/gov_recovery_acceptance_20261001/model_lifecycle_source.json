@@ -1,0 +1,87 @@
+{
+  "task_id": "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+  "records": [
+    {
+      "record_id": "CASE_1",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/execution_readiness.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/do_job_preflight.ps1"
+      ]
+    },
+    {
+      "record_id": "CASE_2",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/execution_readiness.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_evidence.ps1"
+      ]
+    },
+    {
+      "record_id": "CASE_3",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/relocation_validation.py",
+        "SKILLS/cleanup/SKILL.md"
+      ]
+    },
+    {
+      "record_id": "CASE_4",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/relocation_validation.py",
+        "SKILLS/backup/SKILL.md"
+      ]
+    },
+    {
+      "record_id": "CASE_5",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/do_job_preflight.ps1",
+        "tools/set_executor_status.ps1"
+      ]
+    },
+    {
+      "record_id": "CASE_6",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/host_execution_evidence.py",
+        "tools/job_controller.py"
+      ]
+    },
+    {
+      "record_id": "CASE_7",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/host_execution_evidence.py",
+        "tools/set_executor_status.ps1"
+      ]
+    },
+    {
+      "record_id": "CASE_8",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "scope": "Operational acceptance fixture only; no research/model event",
+      "affected_paths": [
+        "tools/job_controller.py",
+        "tools/host_execution_evidence.py"
+      ]
+    }
+  ]
+}

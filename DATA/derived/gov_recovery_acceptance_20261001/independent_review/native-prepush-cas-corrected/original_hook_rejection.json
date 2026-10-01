@@ -1,0 +1,23 @@
+{
+  "probe": "original_hook_rejection",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\checkout",
+    "-c",
+    "core.hooksPath=C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\original_hook_rejection\\guard",
+    "push",
+    "origin",
+    "7a3936e6449a51f2fa384476b816f11d7b353cb5:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 1,
+  "before": "013e0a14ec9df8b34a198e400e074132046bfa0a",
+  "after": "013e0a14ec9df8b34a198e400e074132046bfa0a",
+  "advertised_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 013e0a14ec9df8b34a198e400e074132046bfa0a\n",
+  "original_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 013e0a14ec9df8b34a198e400e074132046bfa0a\n",
+  "original_args": "origin\nC:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git\n",
+  "stdout": "",
+  "stderr": "error: failed to push some refs to 'C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git'\n",
+  "original_hook_sha256": "e5a3af6e9083583e7859b0141e34cc3c14e2d1c24a7c386917745b7a6e9861dc",
+  "config_after": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\original_hook_rejection\\configured-original"
+}

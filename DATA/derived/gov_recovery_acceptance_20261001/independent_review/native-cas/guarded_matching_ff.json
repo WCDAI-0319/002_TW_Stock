@@ -1,0 +1,20 @@
+{
+  "probe": "guarded_matching_ff",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+    "push",
+    "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+    "--no-force",
+    "origin",
+    "ac29491f25888fb62640da6e467f666bc0d658e8:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 0,
+  "before": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+  "after": "ac29491f25888fb62640da6e467f666bc0d658e8",
+  "local": "ac29491f25888fb62640da6e467f666bc0d658e8",
+  "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+  "stdout": "",
+  "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n   18ad0d0..ac29491  ac29491f25888fb62640da6e467f666bc0d658e8 -> gpt-dispatch\n"
+}

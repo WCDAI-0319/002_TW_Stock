@@ -1,0 +1,102 @@
+{
+  "task_id": "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+  "status": "NG",
+  "clean_research_gate": false,
+  "bounded_postpublication_repair": "PASS",
+  "cases": [
+    {
+      "case": 1,
+      "status": "PASS",
+      "finding": "Actual checkout identity/readiness; dirty target cannot be replaced by clean staging",
+      "affected_paths": [
+        "tools/execution_readiness.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/do_job_preflight.ps1"
+      ],
+      "minimum_delta": "NONE"
+    },
+    {
+      "case": 2,
+      "status": "PASS",
+      "finding": "Orphan/unrelated/untracked/staged/rename handoff fails closed without deleting bytes",
+      "affected_paths": [
+        "tools/execution_readiness.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_evidence.ps1"
+      ],
+      "minimum_delta": "NONE"
+    },
+    {
+      "case": 3,
+      "status": "PASS",
+      "finding": "Unknown provenance/live references/stale coverage/bad bounds reject; independent safe allowlisted row validates without MOVE authority",
+      "affected_paths": [
+        "tools/relocation_validation.py",
+        "SKILLS/cleanup/SKILL.md"
+      ],
+      "minimum_delta": "NONE"
+    },
+    {
+      "case": 4,
+      "status": "PASS",
+      "finding": "Full inventories/hash/restore and exact pre-move proof; Windows equivalent paths accepted and distinct source/task/hash/inventory/junction reject",
+      "affected_paths": [
+        "tools/relocation_validation.py",
+        "SKILLS/backup/SKILL.md"
+      ],
+      "minimum_delta": "NONE; empirical POSIX host unavailable and not claimed"
+    },
+    {
+      "case": 5,
+      "status": "FAIL",
+      "finding": "Postpublication owned interruption repaired; pre-existing first READY->RUNNING ancestor-ref race still overwrites changed control and returns EXECUTE",
+      "affected_paths": [
+        "tools/do_job_preflight.ps1",
+        "tools/set_executor_status.ps1"
+      ],
+      "minimum_delta": "Separate authorized narrow acquisition publication guard: literal child SHA, exact advertised old OID/ref, preserve configured hook, normal non-force receive-pack CAS",
+      "repaired_postpublication_subcase": "PASS",
+      "finding_id": "A1_READY_RUNNING_ANCESTOR_REF_RACE",
+      "independent_finding_id": "ACQ-ANCESTOR-01"
+    },
+    {
+      "case": 6,
+      "status": "NOT_IMPLEMENTED",
+      "finding": "Active writer rejects second executor and exact trusted validation seam passes; secure idle-held/released capability unavailable",
+      "affected_paths": [
+        "tools/host_execution_evidence.py",
+        "tools/job_controller.py"
+      ],
+      "minimum_delta": "HOLD until supported secure host observation; no invented activation or new transport/service",
+      "deterministic_guard_status": "PASS",
+      "native_capability_status": "NOT_IMPLEMENTED_HOLD"
+    },
+    {
+      "case": 7,
+      "status": "PASS",
+      "finding": "Wrong/stale/unconsumed/caller JSON/runtime/task/turn reject; exact same-lock wait/continue verified",
+      "affected_paths": [
+        "tools/host_execution_evidence.py",
+        "tools/set_executor_status.ps1"
+      ],
+      "minimum_delta": "NONE; no actual queued recovery activation claimed"
+    },
+    {
+      "case": 8,
+      "status": "PASS",
+      "finding": "Missing/mismatched task/target/control and unmanaged dirt stop; protected rules and Git objects preserved",
+      "affected_paths": [
+        "tools/job_controller.py",
+        "tools/host_execution_evidence.py",
+        "tools/execution_readiness.py"
+      ],
+      "minimum_delta": "NONE; first publication CAS remains case5 finding"
+    }
+  ],
+  "limitations": [
+    "No empirical POSIX host installed; PurePosix semantic checks are separate",
+    "No secure idle-held/released writer observation; HOLD"
+  ],
+  "independent_evidence_pending_copy": false,
+  "independent_report": "DATA/derived/gov_recovery_acceptance_20261001/independent_review/FINAL_INDEPENDENT_REVIEW.md"
+}

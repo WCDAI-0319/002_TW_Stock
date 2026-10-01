@@ -1,0 +1,48 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\unreadable\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\unreadable\\origin.git",
+  "base": "d861c5724443ca67eba950343ff80dc97eb9c096",
+  "ready": "f9568e9a6ea628b755d23761c959c8c9b164f31b",
+  "blob": "67719f9837f471dc82f284b2f53030c41622197a",
+  "foreign": "9c80f1f9be6029d9e12c2c61ca80e931435b270a",
+  "otherbase": "28bfa3b82beaff78bedd35a0b5b641c0406cc79e",
+  "newmain": "4122e995164e8ea65824092f6c954e30d1dd848b",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\unreadable\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 2,
+  "payload": {
+    "decision": "STOP",
+    "reason": "RUNNING lock publish failed: native git failed (128): fetch origin gpt-dispatch",
+    "current_main_head": "d861c5724443ca67eba950343ff80dc97eb9c096",
+    "dispatch_base_commit": "d861c5724443ca67eba950343ff80dc97eb9c096",
+    "remote_task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "remote_dispatch_status": "READY",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ],
+    "managed_temporary": null
+  },
+  "head": "7dec2c97e49bacd9b9bf7ad4268e6a85d0ce9f4e",
+  "state": "status: RUNNING\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\unreadable\\origin.git\ntarget_branch: main\ndispatch_base_commit: d861c5724443ca67eba950343ff80dc97eb9c096\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\unreadable\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 67719f9837f471dc82f284b2f53030c41622197a\ndispatch_parent_commit: d861c5724443ca67eba950343ff80dc97eb9c096\nexecution_scope: ROADMAP_JOB\nexecutor_status: ACTIVE\nexecutor_note: RUNNING lock acquired; executor continues in the current control flow\nrunning_main_base: d861c5724443ca67eba950343ff80dc97eb9c096\nrunning_input_blob: 67719f9837f471dc82f284b2f53030c41622197a",
+  "failure": {
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "input_blob": "67719f9837f471dc82f284b2f53030c41622197a",
+    "base": "d861c5724443ca67eba950343ff80dc97eb9c096",
+    "owned_worktree": "C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\9b9dea67",
+    "expected_running_head": "7dec2c97e49bacd9b9bf7ad4268e6a85d0ce9f4e",
+    "error": "native git failed (128): fetch origin gpt-dispatch",
+    "interruption": {
+      "outcome": "NOT_CONFIRMED",
+      "error": "native git failed (128): fetch origin gpt-dispatch",
+      "note": "HOLD; remote transition not securely confirmed, no successful persistence claimed"
+    }
+  }
+}

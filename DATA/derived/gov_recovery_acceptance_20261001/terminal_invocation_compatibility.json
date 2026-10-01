@@ -1,0 +1,20 @@
+{
+  "task_id": "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+  "observations": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/validate_terminal_evidence.ps1 -RepoPath C:/Users/User/Desktop/OPEN_AI/TW_Stock -TaskId GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001 -Status COMPLETE -Evidence RESULTS/GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001.md -TerminalStatusSyncToken GOVRECOVERYACCEPT",
+      "exit_code": 1,
+      "outcome": "NOT_TERMINAL:jev_checkpoint_manifest_outside_repo",
+      "cause": "Unnormalized forward-slash RepoPath prefix compared to resolved native-backslash manifest",
+      "evidence": "Actual tool output in original root turn; no mutation"
+    },
+    {
+      "command": "same terminal validator with default Resolve-Path native root, as existing finalizer uses",
+      "exit_code": 0,
+      "outcome": "PASS status and terminal validation"
+    }
+  ],
+  "shipping_validator_unchanged": true,
+  "security_guard_not_bypassed": true,
+  "followup": "If explicit alternative RepoPath spelling must be supported, separately authorize native canonical-root comparison regression; retain containment rejection. Current finalizer uses canonical native root."
+}

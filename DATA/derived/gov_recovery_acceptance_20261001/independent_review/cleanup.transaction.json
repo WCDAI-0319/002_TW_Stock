@@ -1,0 +1,48 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\cleanup\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\cleanup\\origin.git",
+  "base": "3d81d856086cff734e9c934792db4075366ddcda",
+  "ready": "c94d1131e8eb2fff03a2332caa8f5ae8186c10e8",
+  "blob": "c3f4bd108cf189a491b2ea12af0e5bb913b97f2f",
+  "foreign": "96023e27fc511069743a52246f9ac001f01080e0",
+  "otherbase": "4d50630a60c0e0cf5a1c058b58488c201e0644b2",
+  "newmain": "7e2a22e5f5aa0e837e9da73b6883f886ea09d7e4",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\cleanup\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 2,
+  "payload": {
+    "decision": "STOP",
+    "reason": "RUNNING lock publish failed: native git failed (128): worktree remove C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\58335353",
+    "current_main_head": "3d81d856086cff734e9c934792db4075366ddcda",
+    "dispatch_base_commit": "3d81d856086cff734e9c934792db4075366ddcda",
+    "remote_task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "remote_dispatch_status": "READY",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ],
+    "managed_temporary": null
+  },
+  "head": "a3a5e35283bd69eb3f988b0ee581e0847a9c4d4c",
+  "state": "status: RUNNING\nexecutor_status: INTERRUPTED\nexecutor_note: preflight STOP before EXECUTE: native git failed (128): worktree remove C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\58335353\nexecutor_checkpoint: 3d81d856086cff734e9c934792db4075366ddcda\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\cleanup\\origin.git\ntarget_branch: main\ndispatch_base_commit: 3d81d856086cff734e9c934792db4075366ddcda\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\cleanup\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: c3f4bd108cf189a491b2ea12af0e5bb913b97f2f\ndispatch_parent_commit: 3d81d856086cff734e9c934792db4075366ddcda\nexecution_scope: ROADMAP_JOB\nrunning_main_base: 3d81d856086cff734e9c934792db4075366ddcda\nrunning_input_blob: c3f4bd108cf189a491b2ea12af0e5bb913b97f2f",
+  "failure": {
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "input_blob": "c3f4bd108cf189a491b2ea12af0e5bb913b97f2f",
+    "base": "3d81d856086cff734e9c934792db4075366ddcda",
+    "owned_worktree": "C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\58335353",
+    "expected_running_head": "0e6fd61188a9a7138e529fc27c8cde6ef1a6291b",
+    "error": "native git failed (128): worktree remove C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\58335353",
+    "interruption": {
+      "outcome": "VERIFIED_INTERRUPTED",
+      "dispatch_head": "a3a5e35283bd69eb3f988b0ee581e0847a9c4d4c",
+      "checkpoint": "3d81d856086cff734e9c934792db4075366ddcda"
+    }
+  }
+}

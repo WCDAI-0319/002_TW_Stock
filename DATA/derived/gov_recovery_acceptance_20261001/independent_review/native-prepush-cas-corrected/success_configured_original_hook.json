@@ -1,0 +1,23 @@
+{
+  "probe": "success_configured_original_hook",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\checkout",
+    "-c",
+    "core.hooksPath=C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\success_configured_original_hook\\guard",
+    "push",
+    "origin",
+    "7a3936e6449a51f2fa384476b816f11d7b353cb5:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 0,
+  "before": "013e0a14ec9df8b34a198e400e074132046bfa0a",
+  "after": "7a3936e6449a51f2fa384476b816f11d7b353cb5",
+  "advertised_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 013e0a14ec9df8b34a198e400e074132046bfa0a\n",
+  "original_stdin": "7a3936e6449a51f2fa384476b816f11d7b353cb5 7a3936e6449a51f2fa384476b816f11d7b353cb5 refs/heads/gpt-dispatch 013e0a14ec9df8b34a198e400e074132046bfa0a\n",
+  "original_args": "origin\nC:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git\n",
+  "stdout": "",
+  "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\fixtures\\prepush\\origin.git\n   013e0a1..7a3936e  7a3936e6449a51f2fa384476b816f11d7b353cb5 -> gpt-dispatch\n",
+  "original_hook_sha256": "46e99fc9870960356d43aa4e4dd3845120c8cc3913ef3836ed8c26daa6d29087",
+  "config_after": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-prepush-cas-corrected\\success_configured_original_hook\\configured-original"
+}

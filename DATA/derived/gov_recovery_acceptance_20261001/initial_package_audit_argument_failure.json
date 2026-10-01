@@ -1,0 +1,125 @@
+[
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/workflow_policy_projection.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "output": "{\"status\": \"PASS\", \"source_sha256\": \"08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873\"}\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/gov_ai_routing_audit.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "output": "{\"status\": \"PASS\", \"total_unresolved\": 0, \"workflow_projection_sha256\": \"08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873\", \"changed_paths\": []}\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/job_authority.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "output": "{\"status\": \"PASS\", \"job\": \"JOB4_5\", \"owners\": {\"project\": \"CENTRAL/SPEC.md\", \"job\": \"CENTRAL/ROADMAP.md\", \"authorization\": \"CENTRAL/MAINLINE_AUTHORIZATION.json\", \"runtime\": \"CENTRAL/ACTIVE_JOB_CONTRACT.json\"}}\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/governance_contract_audit.py"
+    ],
+    "exit_code": 0,
+    "output": "{\"status\":\"PASS\"}\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/model_version_audit.py",
+      "--repo",
+      ".",
+      "--mode",
+      "governance"
+    ],
+    "exit_code": 0,
+    "output": "CUTOVER\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/model_reference_audit.py",
+      "--repo",
+      ".",
+      "--profile",
+      "candidate"
+    ],
+    "exit_code": 0,
+    "output": "PASS\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/model_reference_ownership_audit.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "output": "{\"issues\": [], \"status\": \"PASS\"}\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/repository_ownership_audit.py"
+    ],
+    "exit_code": 0,
+    "output": "{\n  \"status\": \"PASS\",\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/research_conclusion_regression_audit.py",
+      "--repo",
+      ".",
+      "--base-ref",
+      "ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee"
+    ],
+    "exit_code": 2,
+    "output": "usage: research_conclusion_regression_audit.py [-h] [--repo REPO]\n                                               [--manifest MANIFEST]\n                                               [--base BASE]\nresearch_conclusion_regression_audit.py: error: unrecognized arguments: --base-ref ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/jev_checkpoints.py",
+      "--validate-policy",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "--audit-manifest",
+      "DATA/derived/gov_recovery_acceptance_20261001/jev_lifecycle_checkpoints.json",
+      "--require-current-schema"
+    ],
+    "exit_code": 0,
+    "output": "PASS\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/model_version_audit.py",
+      "--repo",
+      ".",
+      "--mode",
+      "cutover",
+      "--task-id",
+      "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+      "--status",
+      "COMPLETE",
+      "--evidence",
+      "RESULTS/GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001.md"
+    ],
+    "exit_code": 0,
+    "output": "CUTOVER\n"
+  }
+]

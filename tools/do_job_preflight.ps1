@@ -90,6 +90,37 @@ function Test-ManagedTemporaryRoot([string]$DirtyPath) {
     return ($normalizedDirtyPath -eq 'TEMPORARY/MANIFEST.csv' -or $normalizedDirtyPath -in $expected)
 }
 
+function Save-RunningPublishFailure([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$FailureReason) {
+    $failure = [ordered]@{task_id=$TaskId; input_blob=$InputBlob; base=$MainBase; owned_worktree=$script:runningWorktree; expected_running_head=$script:expectedRunningHead; error=$FailureReason; interruption=@{outcome='NOT_CONFIRMED'; error='exact published ownership not confirmed'}}
+    $failurePath = Join-Path $runtimeRoot 'running_publish_failure.json'
+    $failure | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $failurePath -Encoding UTF8
+    try {
+        if (-not $script:expectedRunningHead -or -not $inbox.executor_thread_id -or -not $inbox.execution_checkout) { throw 'no complete owned publication identity' }
+        if ($DispatchBranch -ne 'gpt-dispatch' -or $Branch -ne 'main') { throw 'unsupported activity-helper branch; preserve evidence and HOLD' }
+        Invoke-CheckedGit fetch origin $DispatchBranch
+        if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim() -ne $script:expectedRunningHead) { throw 'published RUNNING ref changed; no activity write' }
+        if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim() -ne $InputBlob) { throw 'published input changed; no activity write' }
+        $owned = @(Invoke-CheckedGit show "origin/$DispatchBranch`:$StatePath")
+        $required = @('status: RUNNING', "task_id: $TaskId", "running_input_blob: $InputBlob", "running_main_base: $MainBase", "executor_thread_id: $($inbox.executor_thread_id)", "execution_checkout: $($inbox.execution_checkout)")
+        foreach ($line in $required) { if (@($owned | Where-Object { $_ -eq $line }).Count -ne 1) { throw "published ownership mismatch: $line" } }
+        if ((Invoke-CheckedGit rev-parse "$($script:expectedRunningHead)^" ).Trim() -ne $dispatchHead) { throw 'published parent changed; no activity write' }
+        $receipt = @(& (Join-Path $PSScriptRoot 'set_executor_status.ps1') -Action INTERRUPT -TaskId $TaskId -InputBlob $InputBlob -Reason "preflight STOP before EXECUTE: $FailureReason" -RepoPath $RepoPath -ExpectedDispatchHead $script:expectedRunningHead -ExpectedThreadId $inbox.executor_thread_id -ExpectedMainBase $MainBase -PassThru) | Where-Object { $_ -is [pscustomobject] -and $_.verified -eq $true }
+        if (@($receipt).Count -ne 1 -or $receipt.executor_status -ne 'INTERRUPTED') { throw 'activity helper has no verified interruption receipt' }
+        Invoke-CheckedGit fetch origin $DispatchBranch
+        if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim() -ne $receipt.dispatch_head -or
+            (Invoke-CheckedGit rev-parse "$($receipt.dispatch_head)^" ).Trim() -ne $script:expectedRunningHead -or
+            (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim() -ne $InputBlob) { throw 'interruption receipt/ref/input not confirmed' }
+        $durable = @(Invoke-CheckedGit show "origin/$DispatchBranch`:$StatePath")
+        foreach ($line in ($required + @('executor_status: INTERRUPTED', "executor_checkpoint: $($receipt.checkpoint)"))) {
+            if (@($durable | Where-Object { $_ -eq $line }).Count -ne 1) { throw "interruption durable mismatch: $line" }
+        }
+        $failure.interruption = @{outcome='VERIFIED_INTERRUPTED'; dispatch_head=$receipt.dispatch_head; checkpoint=$receipt.checkpoint}
+    } catch {
+        $failure.interruption = @{outcome='NOT_CONFIRMED'; error=$_.Exception.Message; note='HOLD; remote transition not securely confirmed, no successful persistence claimed'}
+    }
+    $failure | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $failurePath -Encoding UTF8
+}
+
 function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob, [string]$ExecutionScope = 'TASK', [string]$SkillRouteClass = '', [string]$ResolvedSkillChain = '', [string]$ArchitectureReviewTriggers = '', [string]$GovernanceStageBundle = '') {
     Invoke-CheckedGit fetch origin $DispatchBranch
     $currentInput = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim()
@@ -99,6 +130,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
     $workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-preflight-worktrees"
     New-Item -ItemType Directory -Force -Path $workRoot | Out-Null
     $work = Join-Path $workRoot ([guid]::NewGuid().ToString("N").Substring(0, 8))
+    $script:runningWorktree = $work
     Invoke-CheckedGit worktree add --detach $work $dispatchHead | Out-Null
     try {
         if ((Invoke-CheckedGit -C $work rev-parse HEAD).Trim() -ne $dispatchHead -or
@@ -140,8 +172,7 @@ function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainB
         Invoke-CheckedGit worktree remove $work | Out-Null
     } catch {
         # Keep the owned failed worktree/commit reachable; never erase failure evidence.
-        [pscustomobject]@{task_id=$TaskId; input_blob=$InputBlob; base=$MainBase; owned_worktree=$work; expected_running_head=$script:expectedRunningHead; error=$_.Exception.Message} |
-            ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runtimeRoot 'running_publish_failure.json') -Encoding UTF8
+        Save-RunningPublishFailure $TaskId $InputBlob $MainBase $_.Exception.Message
         throw
     }
 }
@@ -463,9 +494,14 @@ if (-not $TestMode -or $inbox.execution_checkout) {
     if ($LASTEXITCODE -ne 0) { Stop-Preflight "actual checkout readiness failed: $readinessOutput" }
 }
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob $executionScope $routeClass $resolvedChain $reviewTriggers $governanceStages } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
-Invoke-CheckedGit fetch origin $DispatchBranch
-$runningHead = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim()
-if ($runningHead -ne $script:expectedRunningHead) { Stop-Preflight 'RUNNING transaction changed after publication' }
+try {
+    Invoke-CheckedGit fetch origin $DispatchBranch
+    $runningHead = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim()
+    if ($runningHead -ne $script:expectedRunningHead) { throw 'RUNNING transaction changed after publication' }
+} catch {
+    Save-RunningPublishFailure $inbox.task_id $remoteInboxBlob $dispatchBase $_.Exception.Message
+    Stop-Preflight "RUNNING final verification failed: $($_.Exception.Message)" $ChangedPaths
+}
 $hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "DISPATCH_PLUS_INGRESS" } else { "DISPATCH_ONLY" }
 [pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress

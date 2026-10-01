@@ -1,0 +1,48 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\cas-rerun\\fixtures\\hf\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\cas-rerun\\fixtures\\hf\\origin.git",
+  "base": "0767360084086b45b975e74359099575377fbadf",
+  "ready": "8d3943ad395e8170417ca8c108d51399eaf4208b",
+  "blob": "49ccbe768ef12346d506fdb56d2d0b6156b27491",
+  "foreign": "8426776760023e2dc079ade2a4ec3513fc2ecd03",
+  "otherbase": "548b2bb496a1563ce9b8d2501c2ef31f4da978cd",
+  "newmain": "4644ad006780f677864dcba5309d4e72fa170739",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\cas-rerun\\fixtures\\hf\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 2,
+  "payload": {
+    "decision": "STOP",
+    "reason": "RUNNING lock publish failed: remote main changed during RUNNING acquisition; preserve lock and HOLD",
+    "current_main_head": "0767360084086b45b975e74359099575377fbadf",
+    "dispatch_base_commit": "0767360084086b45b975e74359099575377fbadf",
+    "remote_task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "remote_dispatch_status": "READY",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ],
+    "managed_temporary": null
+  },
+  "head": "8426776760023e2dc079ade2a4ec3513fc2ecd03",
+  "state": "status: RUNNING\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\cas-rerun\\fixtures\\hf\\origin.git\ntarget_branch: main\ndispatch_base_commit: 0767360084086b45b975e74359099575377fbadf\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\nexecution_scope: ROADMAP_JOB\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c9999\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\cas-rerun\\fixtures\\hf\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 49ccbe768ef12346d506fdb56d2d0b6156b27491\ndispatch_parent_commit: 0767360084086b45b975e74359099575377fbadf\nexecutor_status: ACTIVE\nrunning_main_base: 0767360084086b45b975e74359099575377fbadf\nrunning_input_blob: 49ccbe768ef12346d506fdb56d2d0b6156b27491",
+  "failure": {
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "input_blob": "49ccbe768ef12346d506fdb56d2d0b6156b27491",
+    "base": "0767360084086b45b975e74359099575377fbadf",
+    "owned_worktree": "C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-preflight-worktrees\\c93ed994",
+    "expected_running_head": "53b2b41655f821443072f9cf63e3035c2fcd7105",
+    "error": "remote main changed during RUNNING acquisition; preserve lock and HOLD",
+    "interruption": {
+      "outcome": "NOT_CONFIRMED",
+      "error": "executor activity failed; preserve owned recovery worktree C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-dispatch-worktrees\\2e5c1fce : executor activity native git failed: -C C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-dispatch-worktrees\\2e5c1fce -c core.hooksPath=C:\\Users\\User\\AppData\\Local\\Temp\\tw-stock-dispatch-worktrees\\2e5c1fce.push-guard push origin 945e18d45ade58d48fcdfe8087179d8eff80f26d:refs/heads/gpt-dispatch",
+      "note": "HOLD; remote transition not securely confirmed, no successful persistence claimed"
+    }
+  }
+}

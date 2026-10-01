@@ -1,0 +1,37 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\happy\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\happy\\origin.git",
+  "base": "9734057065652374c131d8f1ae592d54ab368294",
+  "ready": "376cd1db6d3740009d08ee6d9d1c7fe84c50b4c4",
+  "blob": "5700b389e876880152455d5a2e5022bd76a846fa",
+  "foreign": "5ae59885bbbf642676db13f2cf54a8ec1d8285b3",
+  "otherbase": "23e987319c4d2f822400e6d774097fbd22a0b009",
+  "newmain": "b285dce82b88cd2e07338ca9677621b1d01fb529",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\happy\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 0,
+  "payload": {
+    "decision": "EXECUTE",
+    "classification": "DISPATCH_PLUS_INGRESS",
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "initial_main_head": "9734057065652374c131d8f1ae592d54ab368294",
+    "main_head": "9734057065652374c131d8f1ae592d54ab368294",
+    "dispatch_head": "00bab67ee38ba50ed37fd183c347d76c7b96de53",
+    "input_blob": "5700b389e876880152455d5a2e5022bd76a846fa",
+    "ingress_runtime_path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\happy\\checkout\\tools\\.runtime\\codex\\DATA\\Download\\REVIEW.md",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ]
+  },
+  "head": "00bab67ee38ba50ed37fd183c347d76c7b96de53",
+  "state": "status: RUNNING\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\happy\\origin.git\ntarget_branch: main\ndispatch_base_commit: 9734057065652374c131d8f1ae592d54ab368294\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\shipping-guard-final\\fixtures\\happy\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: 5700b389e876880152455d5a2e5022bd76a846fa\ndispatch_parent_commit: 9734057065652374c131d8f1ae592d54ab368294\nexecution_scope: ROADMAP_JOB\nexecutor_status: ACTIVE\nexecutor_note: RUNNING lock acquired; executor continues in the current control flow\nrunning_main_base: 9734057065652374c131d8f1ae592d54ab368294\nrunning_input_blob: 5700b389e876880152455d5a2e5022bd76a846fa",
+  "failure": {}
+}

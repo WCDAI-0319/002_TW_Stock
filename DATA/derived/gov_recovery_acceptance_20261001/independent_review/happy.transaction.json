@@ -1,0 +1,37 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\happy\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\happy\\origin.git",
+  "base": "cab2acd6dbc9a895627349ef9bb3646216c1fcdf",
+  "ready": "d6b0a774d7c4fd9a131ab7fd28c7fffa6a04da61",
+  "blob": "a723a883ef9061ec38d001f1eff81811c5a7d114",
+  "foreign": "8d1f73a4fe74e6e8f37a610cba8a858c144fd70a",
+  "otherbase": "25f203c64ef6e7c9d98b7d49ae198190fd4c2bae",
+  "newmain": "b706cbc2ad8f2e3e65af0f5d28a138e893bf5b6a",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\happy\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 0,
+  "payload": {
+    "decision": "EXECUTE",
+    "classification": "DISPATCH_PLUS_INGRESS",
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "initial_main_head": "cab2acd6dbc9a895627349ef9bb3646216c1fcdf",
+    "main_head": "cab2acd6dbc9a895627349ef9bb3646216c1fcdf",
+    "dispatch_head": "a38f00429126eec7ad61483b8407ad6722bb8f54",
+    "input_blob": "a723a883ef9061ec38d001f1eff81811c5a7d114",
+    "ingress_runtime_path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\happy\\checkout\\tools\\.runtime\\codex\\DATA\\Download\\REVIEW.md",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ]
+  },
+  "head": "a38f00429126eec7ad61483b8407ad6722bb8f54",
+  "state": "status: RUNNING\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\happy\\origin.git\ntarget_branch: main\ndispatch_base_commit: cab2acd6dbc9a895627349ef9bb3646216c1fcdf\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\fixtures\\happy\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: a723a883ef9061ec38d001f1eff81811c5a7d114\ndispatch_parent_commit: cab2acd6dbc9a895627349ef9bb3646216c1fcdf\nexecution_scope: ROADMAP_JOB\nexecutor_status: ACTIVE\nexecutor_note: RUNNING lock acquired; executor continues in the current control flow\nrunning_main_base: cab2acd6dbc9a895627349ef9bb3646216c1fcdf\nrunning_input_blob: a723a883ef9061ec38d001f1eff81811c5a7d114",
+  "failure": {}
+}

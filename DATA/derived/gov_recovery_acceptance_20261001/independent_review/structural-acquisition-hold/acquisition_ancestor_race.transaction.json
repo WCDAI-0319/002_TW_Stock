@@ -1,0 +1,37 @@
+{
+  "repo": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\structural-acquisition-hold\\fixtures\\acquisition_ancestor_race\\checkout",
+  "remote": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\structural-acquisition-hold\\fixtures\\acquisition_ancestor_race\\origin.git",
+  "base": "d861c5724443ca67eba950343ff80dc97eb9c096",
+  "ready": "1c3814d00d64dc2bbcb078107ff804bf75515a12",
+  "blob": "d8628d400135159a3347adc9c2ce70d734a38306",
+  "foreign": "598e33dc41fed04fbc353070987d43a41bf9f7e5",
+  "otherbase": "9c07944347ecf9beabad7e472fe2951f34f80081",
+  "newmain": "4122e995164e8ea65824092f6c954e30d1dd848b",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\structural-acquisition-hold\\fixtures\\acquisition_ancestor_race\\checkout\\tools\\.runtime\\reviewer.ps1"
+  ],
+  "code": 0,
+  "payload": {
+    "decision": "EXECUTE",
+    "classification": "DISPATCH_PLUS_INGRESS",
+    "task_id": "REVIEW-NATIVE-OWN-LOCK",
+    "initial_main_head": "d861c5724443ca67eba950343ff80dc97eb9c096",
+    "main_head": "d861c5724443ca67eba950343ff80dc97eb9c096",
+    "dispatch_head": "e33030aacee3efa128de9e552b4fc025aa96fc32",
+    "input_blob": "d8628d400135159a3347adc9c2ce70d734a38306",
+    "ingress_runtime_path": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\structural-acquisition-hold\\fixtures\\acquisition_ancestor_race\\checkout\\tools\\.runtime\\codex\\DATA\\Download\\REVIEW.md",
+    "changed_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/REVIEW.md"
+    ]
+  },
+  "head": "e33030aacee3efa128de9e552b4fc025aa96fc32",
+  "state": "status: RUNNING\ntask_id: REVIEW-NATIVE-OWN-LOCK\ntarget_repo: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\structural-acquisition-hold\\fixtures\\acquisition_ancestor_race\\origin.git\ntarget_branch: main\ndispatch_base_commit: d861c5724443ca67eba950343ff80dc97eb9c096\nmainline_job: JOB4\nreopen_job: JOB4\nuses_2026_outcomes: false\njob_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\ningress: DATA/Download/REVIEW.md\nauthority_mode: GOVERNANCE_REOPEN\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\nexecution_checkout: C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\structural-acquisition-hold\\fixtures\\acquisition_ancestor_race\\checkout\ninput_path: CENTRAL/CODEX_INPUT.md\ninput_hash_or_blob: d8628d400135159a3347adc9c2ce70d734a38306\ndispatch_parent_commit: d861c5724443ca67eba950343ff80dc97eb9c096\nexecution_scope: ROADMAP_JOB\nexecutor_status: ACTIVE\nexecutor_note: RUNNING lock acquired; executor continues in the current control flow\nrunning_main_base: d861c5724443ca67eba950343ff80dc97eb9c096\nrunning_input_blob: d8628d400135159a3347adc9c2ce70d734a38306",
+  "failure": {}
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "lease_then_no_force_matching_nonff",
+  "command": [
+    "git",
+    "-C",
+    "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\checkout",
+    "push",
+    "--force-with-lease=refs/heads/gpt-dispatch:18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+    "--no-force",
+    "origin",
+    "2562137228428d90a0b58b22029d14b2fec00959:refs/heads/gpt-dispatch"
+  ],
+  "returncode": 0,
+  "before": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+  "after": "2562137228428d90a0b58b22029d14b2fec00959",
+  "local": "2562137228428d90a0b58b22029d14b2fec00959",
+  "expected": "18ad0d08beef768b4eb1a40ef68a333e711ccd3d",
+  "stdout": "",
+  "stderr": "To C:\\Users\\User\\Documents\\Codex\\2026-10-01\\GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001\\reviewer-01a0f5ce\\native-cas\\fixtures\\native-push\\origin.git\n + 18ad0d0...2562137 2562137228428d90a0b58b22029d14b2fec00959 -> gpt-dispatch (forced update)\n"
+}
