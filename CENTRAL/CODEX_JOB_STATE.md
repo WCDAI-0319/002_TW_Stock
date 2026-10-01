@@ -1,30 +1,27 @@
-status: COMPLETE
-task_id: GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002
+status: READY
+task_id: GOV-PRIOR-JOB-REOPEN-PATH-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 8b69268780bd47aa244b14b13c47b402528d9339
-dispatch_parent_commit: 8deb3728f83d194be3f6d4b8640b29b3018c45b8
+dispatch_base_commit: e50450b610793ddb2e52de6325cd05630fb495e2
+dispatch_parent_commit: 78ba902d6196486b8334671e30c5501e9230792a
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVLEANVALIDATION
-ingress: DATA/Download/GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002.md
+terminal_status_sync_token: GOVPRIORJOBREOPEN
+ingress: DATA/Download/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: multi-surface governance trigger/validation architecture refactor
+recommended_profile_reason: bounded governance authority-path repair
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: ac8e26fdcf7f80aad56d191f7d90d66806a3d15b
-skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
-governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
+input_hash_or_blob: 27a606473917310bec5c980e5618036056b2d5ca
 execution_scope: ROADMAP_JOB
