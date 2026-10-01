@@ -40,6 +40,8 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
         reopen_job: str = "JOB4",
         authority_2026: object = False,
         input_stale_base: bool = False,
+        reopen_from: str | None = None,
+        contract_task_id: str = "PRIOR",
     ) -> tuple[tempfile.TemporaryDirectory[str], Path, str]:
         temporary = tempfile.TemporaryDirectory()
         repo = Path(temporary.name)
@@ -63,7 +65,7 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
         (repo / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").write_text(
             json.dumps(
                 {
-                    "task_id": "PRIOR",
+                    "task_id": contract_task_id,
                     "status": contract_status,
                     "mainline_job": contract_job,
                     "uses_2026_outcomes": authority_2026,
@@ -98,6 +100,8 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
             f"uses_2026_outcomes: {str(uses_2026).lower()}\n"
             "\n## Authorized transition details\n"
         )
+        if reopen_from is not None:
+            ingress = ingress.replace("execution_scope: ROADMAP_JOB", f"reopen_from_job: {reopen_from}\nexecution_scope: ROADMAP_JOB")
         (repo / ingress_path).write_text(ingress, encoding="utf-8")
         declared_base = "0" * 40 if stale_base else base
         fields = [
@@ -121,6 +125,8 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
             ]
         if prohibited_field:
             fields.append(f"{prohibited_field}: true")
+        if reopen_from is not None:
+            fields.append(f"reopen_from_job: {reopen_from}")
         input_text = "\n".join(fields) + "\n"
         (repo / "CENTRAL" / "CODEX_INPUT.md").write_text(input_text, encoding="utf-8")
         input_blob = self._git(repo, "hash-object", "CENTRAL/CODEX_INPUT.md")
@@ -146,6 +152,8 @@ class GovernanceTransitionPreflightTests(unittest.TestCase):
                 f"transition_from_job: {transition_from}",
                 f"transition_to_job: {transition_to}",
             ]
+        if reopen_from is not None:
+            state_fields.append(f"reopen_from_job: {reopen_from}")
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text(
             "\n".join(state_fields) + "\n", encoding="utf-8"
         )

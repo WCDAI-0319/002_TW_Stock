@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+  "plausible_next_step": true,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false,
+        "question": "Choose the lawful bounded handoff; advice does not publish a task.",
+        "choices": {
+          "HOLD_FOR_SEPARATE_DISPATCH": "Stop after current terminal; await separate authoritative Job4 dispatch.",
+          "FLAG_MISSING_GATE": "Flag absent future task-bound ingress; do not activate research."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8cb2957c89dead4299ef79d50f3af25563866008ac64a7387f8e13aa9354fb4b"
+      },
+      "input_fingerprint": "8cb2957c89dead4299ef79d50f3af25563866008ac64a7387f8e13aa9354fb4b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "e7f9b6491c9aa81ea50865e0e86847d086a524abcef274e743fc9dc81619d750"
+      },
+      "input_fingerprint": "e7f9b6491c9aa81ea50865e0e86847d086a524abcef274e743fc9dc81619d750",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "018ff10cc57b0325ed88ae8de7a0b762c18dace1729dca5f750b7f790308da7e"
+      },
+      "input_fingerprint": "018ff10cc57b0325ed88ae8de7a0b762c18dace1729dca5f750b7f790308da7e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "be908f85b5566b5e3de3273349a40b3609c4f4913956f5acce3d8e84d6d19dda"
+      },
+      "input_fingerprint": "be908f85b5566b5e3de3273349a40b3609c4f4913956f5acce3d8e84d6d19dda",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "27b8141c870a6952895e4bb5f9342c05640a745b14943e72d3bfc66a28ae9133"
+      },
+      "input_fingerprint": "27b8141c870a6952895e4bb5f9342c05640a745b14943e72d3bfc66a28ae9133",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "28ee162d497459826fdc74f2c486c8fe56d84e09efabe0d9877b6f9a731577d1"
+      },
+      "input_fingerprint": "28ee162d497459826fdc74f2c486c8fe56d84e09efabe0d9877b6f9a731577d1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "cc2a2d21ea764eb5991c932f13dcfc0dcf0dc0816cd1ca0579aefd032c47b750"
+      },
+      "input_fingerprint": "cc2a2d21ea764eb5991c932f13dcfc0dcf0dc0816cd1ca0579aefd032c47b750",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3f789aa8d9891bc76928456198fad521fc17f30606acb86ce5143a0472688c2d"
+      },
+      "input_fingerprint": "3f789aa8d9891bc76928456198fad521fc17f30606acb86ce5143a0472688c2d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ff95a0bfbba561d1f04582039798219212b673e0fb736e4567bdaca7edafa5dd"
+      },
+      "input_fingerprint": "ff95a0bfbba561d1f04582039798219212b673e0fb736e4567bdaca7edafa5dd",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3db96f1af671f54d56f6e6762f0904dca110aa2f5adf02dca26e6d361c705528"
+      },
+      "input_fingerprint": "3db96f1af671f54d56f6e6762f0904dca110aa2f5adf02dca26e6d361c705528",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+        "governance_only": true,
+        "research_started": false
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "94be8ffae144a6701c6511941ee76bf1f60a53c1423b8e13e9ef261a6e699289"
+      },
+      "input_fingerprint": "94be8ffae144a6701c6511941ee76bf1f60a53c1423b8e13e9ef261a6e699289",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "same_original_executor": true,
+        "no_follow_on_dispatch": true,
+        "canonical_job_unchanged": "JOB4_5"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "cross_year_regime_robustness": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "strongest_year_dependence": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "interaction_coverage_and_unresolved_interactions": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "parameter_neighborhood_stability": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "concentration_utilization_and_structural_side_effects": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "downside_and_mdd_behavior": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "turnover_cost_and_execution_sensitivity": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "benchmark_dependence": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "hindsight_and_leakage_risk": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "candidate_uniqueness_vs_alternatives": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "reproducibility_and_lineage_state": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "unresolved_material_paths": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY"
+  },
+  "data_readiness": {
+    "definition_complete": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "reference_complete": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "bytes_present": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "rebuildable": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "replay_verified": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "pit_certified": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "restore_tested": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "source_provenance_integrity": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "decision_time_availability": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "legacy_engine_or_semantic_incompatibility": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "missing_source_bytes_or_coverage": "UNCHANGED_NOT_ASSESSED_GOVERNANCE_ONLY",
+    "gap_impact_classification": {}
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "SEPARATE_USER_BOUND_JOB4_DISPATCH",
+    "gpt_coordinator_model_class": "gpt-6.1-sol",
+    "gpt_reasoning_level": "high",
+    "codex_execution_profile": "SOL_HIGH",
+    "rationale": "Ordinary research default only if a separately authorized exact dispatch exists; current task stops.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "fresh remote control pair",
+      "future exact ingress"
+    ],
+    "cold_paths_to_avoid": [
+      "unrelated RESULTS",
+      "unrelated HISTORY",
+      "2026 outcomes"
+    ],
+    "expected_workload": "UNKNOWN_UNTIL_SEPARATE_SCOPE",
+    "escalation_condition": "future explicit task-bound runtime decision",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "lawful_next_action_ranking"
+    ],
+    "supporting_evidence_hashes": {
+      "CENTRAL/WORKSPACE_POLICY.md": "e561e44fef9ff3418ad18d90464cafe3fb4c3f9676274aa20a7d5e906615a868",
+      "tools/do_job_preflight.ps1": "73ec220edc99307906e5430da6bb95d432608b14d9b6ee1a35579d300ce51b6e"
+    },
+    "advisory_only": true
+  }
+}

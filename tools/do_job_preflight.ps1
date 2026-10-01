@@ -254,6 +254,7 @@ function Get-AuthorizationMetadata([string]$Path) {
     $metadataStarted = $false
     foreach ($line in Get-Content -LiteralPath $Path -Encoding UTF8) {
         if ($line -match '^\s*([A-Za-z0-9_]+)\s*:\s*(.*?)\s*$') {
+            if ($result.ContainsKey($matches[1])) { throw "duplicate ingress metadata: $($matches[1])" }
             $metadataStarted = $true
             $result[$matches[1]] = $matches[2].Trim()
             continue
@@ -345,8 +346,8 @@ if (-not [string]::IsNullOrWhiteSpace($ingressPath)) {
 }
 
 if ($isGovernanceReopen) {
-    foreach ($field in @('authority_mode', 'reopen_job', 'mainline_job', 'ingress', 'job_contract', 'execution_scope', 'uses_2026_outcomes', 'dispatch_base_commit')) {
-        if ($state[$field] -ne $inbox[$field]) {
+    foreach ($field in @('authority_mode', 'reopen_job', 'reopen_from_job', 'mainline_job', 'ingress', 'job_contract', 'execution_scope', 'uses_2026_outcomes', 'dispatch_base_commit')) {
+        if ($state[$field] -cne $inbox[$field]) {
             Stop-Preflight "GOVERNANCE_REOPEN metadata is not bound identically to the READY pair: $field" $ChangedPaths
         }
     }
@@ -354,26 +355,39 @@ if ($isGovernanceReopen) {
         Stop-Preflight 'GOVERNANCE_REOPEN requires ROADMAP_JOB and the canonical terminal Job Contract' $ChangedPaths
     }
     if ([string]::IsNullOrWhiteSpace($ingressPath) -or
-        $ingressMetadata.status -ne 'USER_AUTHORIZED_REOPEN' -or
-        $ingressMetadata.task_id -ne $inbox.task_id -or
-        $ingressMetadata.authority_mode -ne 'GOVERNANCE_REOPEN' -or
-        $ingressMetadata.reopen_job -ne $inbox.reopen_job -or
-        $ingressMetadata.mainline_job -ne $inbox.mainline_job -or
-        $ingressMetadata.execution_scope -ne 'ROADMAP_JOB' -or
+        $ingressMetadata.status -cne 'USER_AUTHORIZED_REOPEN' -or
+        $ingressMetadata.task_id -cne $inbox.task_id -or
+        $ingressMetadata.authority_mode -cne 'GOVERNANCE_REOPEN' -or
+        $ingressMetadata.reopen_job -cne $inbox.reopen_job -or
+        $ingressMetadata.reopen_from_job -cne $inbox.reopen_from_job -or
+        $ingressMetadata.mainline_job -cne $inbox.mainline_job -or
+        $ingressMetadata.execution_scope -cne 'ROADMAP_JOB' -or
         (Convert-ToBooleanOrStop $ingressMetadata.uses_2026_outcomes 'ingress uses_2026_outcomes' $ChangedPaths) -ne $dispatchUses2026) {
         Stop-Preflight 'GOVERNANCE_REOPEN user authorization ingress is missing, incorrect, or not task-bound' $ChangedPaths
     }
     if ($contract.status -notin @('COMPLETE', 'BLOCKED', 'FAILED')) {
         Stop-Preflight 'GOVERNANCE_REOPEN requires a terminal, non-ACTIVE Job Contract' $ChangedPaths
     }
+    if ($contract.task_id -ceq $inbox.task_id) {
+        Stop-Preflight 'GOVERNANCE_REOPEN task-bound authorization already consumed by terminal Contract' $ChangedPaths
+    }
     if (-not [string]::IsNullOrWhiteSpace([string]$authorization.active_task_id)) {
         Stop-Preflight 'GOVERNANCE_REOPEN found a conflicting active task' $ChangedPaths
     }
     $reopenJob = Convert-ToCanonicalJobId $inbox.reopen_job
-    if (-not $reopenJob -or $reopenJob -ne (Convert-ToCanonicalJobId $contract.mainline_job) -or
-        $reopenJob -ne (Convert-ToCanonicalJobId $authorization.mainline_job) -or
-        $reopenJob -ne (Convert-ToCanonicalJobId $inbox.mainline_job)) {
+    if (-not $reopenJob -or $reopenJob -ne (Convert-ToCanonicalJobId $inbox.mainline_job)) {
         Stop-Preflight 'GOVERNANCE_REOPEN reopen_job must match current authorization, terminal Contract, and dispatch' $ChangedPaths
+    }
+    # Omitted from-Job retains the existing same-Job semantics. A different
+    # target requires an exact task-bound from-Job and Roadmap adjacency.
+    $reopenFromJob = if ([string]::IsNullOrWhiteSpace($inbox.reopen_from_job)) { $reopenJob } else { Convert-ToCanonicalJobId $inbox.reopen_from_job }
+    if (-not $reopenFromJob -or $reopenFromJob -ne (Convert-ToCanonicalJobId $contract.mainline_job) -or
+        $reopenFromJob -ne (Convert-ToCanonicalJobId $authorization.mainline_job)) {
+        $field = if ([string]::IsNullOrWhiteSpace($inbox.reopen_from_job)) { 'reopen_job' } else { 'reopen_from_job' }
+        Stop-Preflight "GOVERNANCE_REOPEN $field must match current authorization and terminal Contract" $ChangedPaths
+    }
+    if ($reopenFromJob -ne $reopenJob -and -not (Test-RoadmapNextPhase $roadmapPath $reopenJob $reopenFromJob)) {
+        Stop-Preflight 'GOVERNANCE_REOPEN reopen_job is not the Roadmap-legal previous phase' $ChangedPaths
     }
     if ($authorization.uses_2026_outcomes -isnot [bool] -or $contract.uses_2026_outcomes -isnot [bool]) {
         Stop-Preflight 'GOVERNANCE_REOPEN requires explicit JSON boolean false for canonical 2026 authority' $ChangedPaths

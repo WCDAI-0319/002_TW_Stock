@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+  "status": "COMPLETE",
+  "base_commit": "e50450b610793ddb2e52de6325cd05630fb495e2",
+  "authorized_input_blob": "27a606473917310bec5c980e5618036056b2d5ca",
+  "ingress_blob": "52c4e625e4bdf50b810ad06479ceded22823a9e8",
+  "terminal_status_sync_token": "GOVPRIORJOBREOPEN",
+  "terminal_evidence": "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md",
+  "backup_manifest": "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/manifest.json",
+  "task_changed_paths": [
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/.gitattributes",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/CENTRAL/CURRENT_STATUS.md",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/CENTRAL/WORKSPACE_POLICY.md",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/HISTORY/backup/BACKUP_HISTORY.md",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/manifest.json",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/tests/test_preflight_governance_reopen.py",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/tests/test_preflight_governance_transition.py",
+    "HISTORY/backup/2026-10-02T04-37-33+08-00-prior-job-reopen/tools/do_job_preflight.ps1",
+    "HISTORY/backup/BACKUP_HISTORY.md",
+    "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.checkpoints.json",
+    "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md",
+    "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.terminal.json",
+    "tests/test_preflight_governance_reopen.py",
+    "tests/test_preflight_governance_transition.py",
+    "tools/do_job_preflight.ps1"
+  ],
+  "skill_completion": {
+    "task_id": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
+    "input_blob": "27a606473917310bec5c980e5618036056b2d5ca",
+    "base_commit": "e50450b610793ddb2e52de6325cd05630fb495e2",
+    "status": "COMPLETE",
+    "major": true,
+    "receipts": [
+      {
+        "skill": "SKILLS/workspace-hygiene/SKILL.md",
+        "skill_sha256": "edcfee977af0411b6236789717ee952b90522888c15b0bd289ac9e21554fc94b",
+        "checks": [
+          {
+            "id": "workspace_diff",
+            "argv": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "exit_code": 0,
+            "output_sha256": "2ec4c3626c0580b3370cfbcfe53814c3f0288bba2eb62213281509066e5dace8",
+            "source_hashes": {}
+          }
+        ],
+        "observations": [
+          {
+            "id": "workspace_disposition",
+            "status": "PASS",
+            "detail": "Only exact task-owned policy/tool/test/terminal/backup paths; no unknown or unrelated mutations.",
+            "evidence_path": "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md",
+            "evidence_sha256": "2e1c35a27976ab81cacc48d435011bc0cd8658df16d3ed9b8910ba6b52ad36d8"
+          }
+        ]
+      },
+      {
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "skill_sha256": "15dbcf66c0dabb8f183cb9760f3e7cd7e49b5d12ac4f8ce6f9c4984af1a464b9",
+        "checks": [
+          {
+            "id": "workflow_projection",
+            "argv": [
+              "python",
+              "tools/workflow_policy_projection.py",
+              "--repo",
+              "{repo}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "eea64adc0c222c26f8ba34370b888bfe50a11412c7020516c05a482639118dc0",
+            "source_hashes": {
+              "tools/workflow_policy_projection.py": "9e87f6ccc7634031c8fab57c1381001eaf48a5da184e14a12de2896699f5885e"
+            }
+          },
+          {
+            "id": "responsibility_audit",
+            "argv": [
+              "python",
+              "tools/gov_ai_routing_audit.py",
+              "--repo",
+              "{repo}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "fdb4f4afc2c90fdde0445f7218d8a4ae891f24ad184fc45de282ac3f09c8d9f0",
+            "source_hashes": {
+              "tools/gov_ai_routing_audit.py": "b3418d104a1cf9e0f482e717c3ad8b5dd86ab0c10ce28de0b582c2242899146e"
+            }
+          },
+          {
+            "id": "responsibility_regressions",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "tests.test_lean_validation",
+              "tests.test_workflow_policy_projection",
+              "tests.test_skill_router_architecture_review"
+            ],
+            "exit_code": 0,
+            "output_sha256": "4dcdf44180882fefbeed756498a9eea6f82f0e3150f7b4ee054b11ce19d75353",
+            "source_hashes": {
+              "tests/test_lean_validation.py": "7d222ba34d68e2aecbe8ef0148bd3dc774247ee49a825947af42bb709115cd0c",
+              "tests/test_workflow_policy_projection.py": "29671d8fea4e5c6eb38f4996c07d623e1cb73149298e5031e420af03164efe55",
+              "tests/test_skill_router_architecture_review.py": "2879d14a8398912adbe7cf3696044acd364d3d2e0895d16ab9ee82ca69ed3158"
+            }
+          },
+          {
+            "id": "governance_full_regressions",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "tests.test_preflight_governance_transition",
+              "tests.test_preflight_governance_reopen",
+              "tests.test_execution_recovery_guards",
+              "tests.test_host_execution_evidence",
+              "tests.test_relocation_validation",
+              "tests.test_preflight_owned_interruption",
+              "tests.test_governance_reconcile",
+              "tests.test_jev_checkpoints",
+              "tests.test_jev_adapter",
+              "tests.test_jev_delegation",
+              "tests.test_gov_ai_routing_dot",
+              "tests.test_bounded_retry_routing",
+              "tests.test_work_unit_router",
+              "tests.test_governance_contract_audit",
+              "tests.test_govauto2_continuation",
+              "tests.test_job_scoped_controller",
+              "tests.test_job2_autonomy_contract"
+            ],
+            "exit_code": 0,
+            "output_sha256": "4538c3f24ab47e7661a91b3daa51820c1f1ff4db4c285b0eb08e64a978f94df6",
+            "source_hashes": {
+              "tests/test_preflight_governance_transition.py": "b853e266a87fbd36c4819874bfd0c80b0a1feea35a5d1e008e4b617f3c688797",
+              "tests/test_preflight_governance_reopen.py": "02f5ada40ea8f8f85ae4088b351ff958ec0f9b98925feaff6ff1d0ed58383583",
+              "tests/test_execution_recovery_guards.py": "cd63a1bf5f6f0b96ed5bf9fe282fe52756c4ce11ffa87abfe7468cc72fcaa491",
+              "tests/test_host_execution_evidence.py": "e0f3bfdaf1a50af52af9f38aa8f84181fc04afff8441531681cd3a2c04748774",
+              "tests/test_relocation_validation.py": "e193af78332006c34a585fdbf4ae67c4174cb0168f9bcec60fae86d0a8031e08",
+              "tests/test_preflight_owned_interruption.py": "dbbd0586d2e6a93762c5819d3bce3ff3d5d642bcd4b5559e414959a52befa943",
+              "tests/test_governance_reconcile.py": "a443cda186d73fa8bfc250399f6618f0f8d4a593f634eb17a9d0dd0be263030e",
+              "tests/test_jev_checkpoints.py": "b9d53d723d3425354aefa6c6eb801457c679f61265d4b90775cfd8ffcf12c0cb",
+              "tests/test_jev_adapter.py": "0b9dbdd059eaebb73b0b94dd7faeaa5ca59f40102d6d8e8f40a383775f426e06",
+              "tests/test_jev_delegation.py": "8fe2a1336ab246e91ebe230835bd5cdc8e3d6ede563dd1af5e3445e7947b2b50",
+              "tests/test_gov_ai_routing_dot.py": "a225a42e842c60c13c92094062198e26d0fb4a5a8c457c023fe35f1f5de726c4",
+              "tests/test_bounded_retry_routing.py": "74549c9cbbfde5a64d4f00d91253aed9ec4afe1ec6fceb1fa94e62a2436263ec",
+              "tests/test_work_unit_router.py": "40b755e9dd10616d3c55e5031fee341e96e9579f435b0a81b7df90fe29f68e2e",
+              "tests/test_governance_contract_audit.py": "e626dc5ff8f0df1579bfecdc1f89ddf0b49e05c2c227af78d62cc739ef741e40",
+              "tests/test_govauto2_continuation.py": "2b80a1a44b4e01b330e62732e417c1a9f77feab72867abd9ad5abf60658f57b3",
+              "tests/test_job_scoped_controller.py": "8403c32dafbe3aeec964db2cb0062048d18efe32acc40e5b4d47ea1a4a7ff40f",
+              "tests/test_job2_autonomy_contract.py": "1281c0145152d3578c58e2747976fb49a635ca9e762c6157d8b46f5608a540c4"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "scoped_rule_audit",
+            "status": "PASS",
+            "detail": "Affected-owner semantic/source review and category audit PASS, Total Unresolved=0; selected HOW and canonical WHEN preserved.",
+            "evidence_path": "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md",
+            "evidence_sha256": "2e1c35a27976ab81cacc48d435011bc0cd8658df16d3ed9b8910ba6b52ad36d8"
+          }
+        ]
+      },
+      {
+        "skill": "SKILLS/backup/SKILL.md",
+        "skill_sha256": "990e92a90114fedd04e2c06c9d9a5581751f8cecfed1cd23416e4f43e270b709",
+        "checks": [
+          {
+            "id": "raw_rollback_coverage",
+            "argv": [
+              "python",
+              "SKILLS/backup/check.py",
+              "--repo",
+              "{repo}",
+              "--manifest",
+              "{terminal_manifest}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "c63532715f15b7c7057cafb4b4c8ae78c083d0e8b3a1e85331f6b032c1d68ed2",
+            "source_hashes": {
+              "SKILLS/backup/check.py": "109373561a8dee2b531849fce33ca93c940aeaf3e93d41d51449509f0a74a5b4"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "backup_scope_and_rollback",
+            "status": "PASS",
+            "detail": "Nine raw originals, SHA256/readback and rollback coverage PASS; exact rollback manifest pinned.",
+            "evidence_path": "RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md",
+            "evidence_sha256": "2e1c35a27976ab81cacc48d435011bc0cd8658df16d3ed9b8910ba6b52ad36d8"
+          }
+        ]
+      }
+    ],
+    "supporting_methods": []
+  },
+  "actual_runtime": {
+    "turn_id": "01a0f92a-425b-7eb2-8c83-4ef5d63144d3",
+    "cwd": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "approval_policy": "never",
+    "sandbox_policy": {
+      "type": "danger-full-access"
+    },
+    "thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+    "source": "NATIVE_TURN_CONTEXT",
+    "metadata_sha256": "45910c673ccf21d708e8bdb7f52e1d9d9f4f26fc6a533235da4157a764790738",
+    "writer_ownership_certified": false
+  },
+  "source_hashes": {
+    "CENTRAL/WORKSPACE_POLICY.md": "e561e44fef9ff3418ad18d90464cafe3fb4c3f9676274aa20a7d5e906615a868",
+    "tools/do_job_preflight.ps1": "73ec220edc99307906e5430da6bb95d432608b14d9b6ee1a35579d300ce51b6e",
+    "tests/test_preflight_governance_reopen.py": "02f5ada40ea8f8f85ae4088b351ff958ec0f9b98925feaff6ff1d0ed58383583",
+    "tests/test_preflight_governance_transition.py": "b853e266a87fbd36c4819874bfd0c80b0a1feea35a5d1e008e4b617f3c688797"
+  },
+  "independent_review": {
+    "verdict": "PASS",
+    "total_unresolved": 0,
+    "cases": 47,
+    "positive": 7,
+    "negative": 40,
+    "second_entry_running_rejections": 2,
+    "path": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW9\\prior-job-reopen-review\\review.json",
+    "raw_sha256": "3fb1f930bf1be32fffe4e61e61e81ef1e102f04ed6ae9c90f34fe4ba95fa85a7",
+    "source_hashes": {
+      "CENTRAL/WORKSPACE_POLICY.md": "e561e44fef9ff3418ad18d90464cafe3fb4c3f9676274aa20a7d5e906615a868",
+      "tools/do_job_preflight.ps1": "73ec220edc99307906e5430da6bb95d432608b14d9b6ee1a35579d300ce51b6e",
+      "tests/test_preflight_governance_reopen.py": "02f5ada40ea8f8f85ae4088b351ff958ec0f9b98925feaff6ff1d0ed58383583",
+      "tests/test_preflight_governance_transition.py": "b853e266a87fbd36c4819874bfd0c80b0a1feea35a5d1e008e4b617f3c688797"
+    },
+    "native_runtime": {
+      "session": {
+        "id": "01a0f933-11e0-74c3-b110-c6dccd761ac9",
+        "parent_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+        "agent_path": "/root/prior_job_reopen_reviewer",
+        "timestamp": "2026-10-01T20:41:08.975Z"
+      },
+      "turn": {
+        "turn_id": "01a0f933-12c5-78c3-a2a4-d59121b81913",
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh",
+        "record_sha256": "631a503ff057ba1604ca05b184a531825a2f92aea997c21026fde5f753023341"
+      },
+      "source": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T04-41-08-01a0f933-11e0-74c3-b110-c6dccd761ac9.jsonl"
+    },
+    "command": {
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW9\\prior-job-reopen-review\\independent_fixtures.py",
+        "all"
+      ],
+      "argv_sha256": "207b39cbf9e0121a281874f1194e095b51dd060d5a090951664eb2686741c686",
+      "fixture_driver_sha256": "0fbf200b55f074b82766bd1fc79805523886d6cf1149ad02b7dbf3147a5149ca",
+      "exit_expected": 0,
+      "exit_actual": 0
+    },
+    "closed_findings": [
+      {
+        "severity": "Important",
+        "file": "tools/do_job_preflight.ps1",
+        "line": 349,
+        "issue": "Literal from-Job pair/ingress and ingress task identity were accepted case-insensitively",
+        "disposition": "Case-sensitive literal comparisons, followed by canonical Job normalization; independent RED and GREEN retained"
+      },
+      {
+        "severity": "Important",
+        "file": "tools/do_job_preflight.ps1",
+        "line": 371,
+        "issue": "Completed task-bound user grant could be rearmed with fresh exact base/READY",
+        "disposition": "Current terminal Contract task identity rejects consumed grant; independent same/prior RED and COMPLETE/BLOCKED/FAILED GREEN retained"
+      },
+      {
+        "severity": "Important",
+        "file": "tools/do_job_preflight.ps1",
+        "line": 257,
+        "issue": "Ingress duplicate metadata silently overwrote prior value",
+        "disposition": "Duplicate metadata rejection; final actual-source from/task/reserved negative fixtures leave READY unchanged"
+      }
+    ],
+    "no_repository_mutations": true
+  },
+  "rule_audit": {
+    "status": "PASS",
+    "total_unresolved": 0,
+    "repairs_applied": 4
+  },
+  "protected_path_delta": [],
+  "current_job": "JOB4_5",
+  "job4_reactivated": false,
+  "research_started": false,
+  "follow_on_created": false,
+  "capital_rotation": "HOLD"
+}
