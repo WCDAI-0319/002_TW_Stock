@@ -14,6 +14,8 @@ uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVRETRYBUDGET2
 ingress: DATA/Download/GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001.md
+recommended_profile: SOL_XHIGH
+recommended_profile_reason: governance_repair complexity; advisory only
 execution_profile: SOL_HIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: high
