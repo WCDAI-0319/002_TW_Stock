@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact pushed-main governance CI 36821343462 pending; no terminal ACK yet
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 974e3f1a77d095b071c89240b937d515192dd78b
 task_id: GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001
 task_class: governance_repair
