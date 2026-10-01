@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: WAIT_EXACT_MAIN_SHA_GOVERNANCE_CI_36856460044
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: db7a66de0de5116eef1da47def23b4403773bd04
 task_id: GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001
 task_class: repository_cleanup
