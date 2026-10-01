@@ -21,6 +21,8 @@ recommended_profile_reason: destructive whole-repo cleanup plus Git history rewr
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
+executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
+execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/validation/SKILL.md
 required_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/validation/SKILL.md
 additional_skills: SKILLS/validation/SKILL.md
