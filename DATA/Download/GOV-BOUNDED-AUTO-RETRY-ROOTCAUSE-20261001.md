@@ -202,3 +202,16 @@ The coordinator's read-only scan already identified concrete places that must be
 - `tools/skill_router.py` appears to consume the projection dynamically and is a useful pattern to preserve.
 
 Treat these as audit pointers, not predetermined required rewrites. Consolidate only where evidence shows an independent duplicated owner or needless mirror; do not destabilize bootstrap/preflight safety for cosmetic deduplication.
+
+
+## Runtime recommendation display semantics (user clarification before RUNNING)
+
+Runtime/model level must remain visible at dispatch time as a recommendation, but it is not an execution-permission gate.
+
+Required behavior:
+- Every READY dispatch may publish a concise runtime recommendation, e.g. `recommended_profile: SOL_XHIGH`, plus rationale when useful.
+- The actual executable automatic profile may be `SOL_HIGH` or another lawful automatic profile when available/capable.
+- Preflight, router, supervisor and executor must not STOP solely because actual automatic runtime is below the recommendation within the automatic set.
+- Recommendation and actual runtime must be recorded separately; do not overload one field to mean both.
+- Manual-only `ASTRA_HIGH / ASTRA_XHIGH / ASTRA_MAX / PRO` remain explicit-user-command gates.
+- Dispatch UI/control text should make the distinction obvious: `recommended` vs `effective/actual`.
