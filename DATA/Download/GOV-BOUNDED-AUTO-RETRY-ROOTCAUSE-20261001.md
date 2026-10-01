@@ -180,3 +180,17 @@ Additional verification:
 - prove no conflicting manually maintained duplicate owner remains in the touched retry/runtime-routing chain;
 - specifically check policy -> projection -> runtime for retry budget and automatic runtime recommendation;
 - retain Astra/Pro manual-only gates and all reserved user gates.
+
+
+### Pre-dispatch observed duplication suspects
+
+The coordinator's read-only scan already identified concrete places that must be checked before inventing any new structure:
+
+- `tools/work_unit_router.py` manually defines `PROFILES`, `NON_AUTOMATIC`, `PROFILE_DETAILS`, and `TASK_FLOORS` even though the same semantics are human-owned by `CENTRAL/WORKSPACE_POLICY.md` and projected into `CENTRAL/SKILL_ROUTING_POLICY.json`.
+- `tools/workflow_policy_projection.py` currently verifies those hand-maintained runtime constants against policy. Verification prevents silent drift, but it also proves there are two maintained representations; prefer consuming the checked projection directly when bootstrap safety permits.
+- `tools/job_controller.py` imports runtime profile sets from `work_unit_router.py`, so the runtime module can become an accidental authority dependency for supervisor permission logic.
+- `CENTRAL/SKILL_ROUTING_POLICY.json` repeats several projected semantics in multiple subtrees (`work_unit_routing`, `workflow_projection.contract`, and top-level governance bundle/reserved-gate/continuation fields). Determine which copies are actually needed by consumers and whether one generated canonical projection subtree can replace redundant mirrors.
+- `tools/gov_ai_routing_audit.py` contains literal expected routing values. Keep such literals only as regression expectations, not as another policy source; derive where practical.
+- `tools/skill_router.py` appears to consume the projection dynamically and is a useful pattern to preserve.
+
+Treat these as audit pointers, not predetermined required rewrites. Consolidate only where evidence shows an independent duplicated owner or needless mirror; do not destabilize bootstrap/preflight safety for cosmetic deduplication.
