@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 3aae9c7eb05e375c9e2df33b7b0a28c7a74dd375
+executor_status: INTERRUPTED
+executor_note: WAIT_EXACT_MAIN_GOVERNANCE_CI_36917270306
+executor_checkpoint: e50450b610793ddb2e52de6325cd05630fb495e2
 task_id: GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
