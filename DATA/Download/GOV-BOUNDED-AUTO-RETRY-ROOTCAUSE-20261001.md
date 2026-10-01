@@ -137,3 +137,46 @@ The completed implementation must demonstrate:
 - XHigh remains a recommendation/automatic escalation, not a user gate;
 - Astra/Pro manual-only gates remain intact;
 - policy -> projection -> runtime has one authority chain and no conflicting duplicate owners.
+
+
+## Adjacent governance single-owner audit delta (user-authorized before RUNNING)
+
+The user also requests a bounded check for the same "疊床架屋 / duplicated authority" anti-pattern beyond AI routing. Keep this inside the same governance task; do not create a second governance task.
+
+Scope the audit to active governance/execution authority surfaces only. Inspect at minimum:
+
+- runtime/model-routing floors, recommendations and host-capability checks;
+- retry / blocker / Continue-resume semantics;
+- supervisor continuation actions and reserved user gates;
+- Jev authority/delegation boundaries;
+- skill-bundle routing;
+- preflight / execution-readiness / publication guards where they mirror policy.
+
+For each repeated semantic rule, classify every copy as exactly one of:
+
+1. canonical human authority;
+2. generated/checked machine projection;
+3. runtime enforcement derived from authority/projection;
+4. stale or independently maintained duplicate authority.
+
+Required design rule:
+
+- One human-readable canonical owner per semantic rule.
+- Generated machine projections are allowed only when mechanically derived/verified.
+- Runtime guards may enforce policy but must not silently own an independently maintained copy of the same policy values.
+- README/AGENTS/status/recovery aids may point to authority but must not become competing normative owners.
+- A second hard-coded table/list is acceptable only when bootstrap safety makes it unavoidable and it is mechanically generated or exact-verified against the canonical projection.
+
+Repair rule:
+
+- Directly analogous, low-risk duplicate-owner defects discovered in the touched routing/retry/execution chain may be consolidated in this same task.
+- Do not broaden into unrelated architecture cleanup.
+- Material unrelated findings become exact-pointer EVIDENCE_ONLY/BACKLOG observations in the terminal report; they do not block this task and do not auto-create a follow-on task.
+- Preserve all protected research/model/data/Job boundaries.
+
+Additional verification:
+
+- produce a concise authority-chain matrix for the audited semantics;
+- prove no conflicting manually maintained duplicate owner remains in the touched retry/runtime-routing chain;
+- specifically check policy -> projection -> runtime for retry budget and automatic runtime recommendation;
+- retain Astra/Pro manual-only gates and all reserved user gates.
