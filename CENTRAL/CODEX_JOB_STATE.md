@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -9,7 +9,6 @@ mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVAIDOT61
@@ -20,3 +19,11 @@ runtime_reasoning_effort: xhigh
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: b5dbec6b5bc7195dbbb655a1c16d091153541bc7
+skill_route_class: governance_repair
+resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
+governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 7f3f9d9d170c41fbf7e23b7631f55c3251690d19
+running_input_blob: b5dbec6b5bc7195dbbb655a1c16d091153541bc7
