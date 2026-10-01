@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001
-task_class: governance_repair
+status: READY
+task_id: GOV-RECOVERY-GUARDS-INDEPENDENT-CHECK-20261001
+task_class: governance_audit
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 47616e9e8837c3e867f4a49a1c023bdae8e535df
-dispatch_parent_commit: b73b50b2587ff53bf1ce975840bc83eb16cff20e
+dispatch_base_commit: ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee
+dispatch_parent_commit: c9167251b733ea629266e4a709e5ce9fd47dc1be
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
@@ -12,8 +12,8 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVRECOVERYGUARDS
-ingress: DATA/Download/GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001.md
+terminal_status_sync_token: GOVRECOVERYCHECK
+ingress: DATA/Download/GOV-RECOVERY-GUARDS-INDEPENDENT-CHECK-20261001.md
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
@@ -22,22 +22,23 @@ execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md
 required_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md
 
-# Bounded execution, handoff and recovery guard repair
+# Fresh independent recovery-guard postcheck
 
 authority:
-The user requested autonomous diagnosis, corrective instructions, safe blocker removal and recurrence prevention in original TW_9. The coordinator expressly authorized the six concrete R1-R6 deltas from the published independent NG/HOLD audit after its matching CI/ACK and writer closure. This is a separate same-Job4.5 governance repair, preserving previous completed tasks and evidence.
+The user authorized a separate independent postcheck after the bounded R1-R6 recovery-guard repair closes with exact CI and ACK. The coordinator prepares dispatch only; original TW_9 remains the sole canonical executor. This task checks current final source before any CapitalRotation handoff.
 
 target:
-Correct all six approved findings with minimal fail-closed guards, scoped backup and targeted regressions. Prioritize false EXECUTE after a rejected RUNNING push. Original TW_9 remains the only canonical writer; effective runtime for this task is requested gpt-6.1-sol/xhigh with actual metadata verification.
+Produce a fresh adversarial verdict against the exact dispatch base, with executable checks and independent reviewer identity. Previous PASS labels and implementation reports are pointers, never fresh proof. Audit task completion does not imply a clean research gate.
 
 delta:
-R1 binds normalized actual execution checkout and read-only readiness before READY/launch. R2 adds finalizer handoff readiness with task-owned artifact classification/preservation. R3 implements allowlisted provenance/uniqueness/row and full source-destination-rollback inventory/hash validation for safe relocation. R4 checks native Git failures and exact durable RUNNING ownership before EXECUTE. R5 verifies original UUID, native current-turn/writer state, consumed delivery/runtime/tool evidence and genuine same-lock transport wait without added privileges. R6 rejects missing/mismatched task or stale host-turn identity. Full acceptance cases and source pointers are in the task ingress.
+Independently inspect R1-R6 and exercise all eight prevention cases using disposable fixtures, actual target-readiness observations and current control/runtime evidence. Recheck Windows/POSIX literal-path semantics and post-publication own-lock recovery versus foreign-writer protection. Classify every case PASS, FAIL or NOT_IMPLEMENTED; distinguish secure-host capability HOLD from deterministic guard defects without inventing activation proof.
 
 boundaries:
-No broader framework redesign, new integration, daemon, persistent access, permission/sandbox/credential change, lock stealing, second writer, unknown/user-file deletion, gitignore/add workaround, or weakening of STOP/guard checks. Preserve canonical ownership, historical evidence, runtime routing/user gates and every strategy/Candidate/KPI/Job/G/15-holdings/2026/Freeze/production rule. No strategy replay, new research, cross-Job transition or CapitalRotation. Changes are limited to scoped operational tooling/validator/tests, exact workflow owner synchronization and necessary evidence/lifecycle metadata.
+This is an audit, not structural repair. Publish only task-owned audit evidence/report and minimal required lifecycle/terminal metadata through existing workflow, with scoped backup before any necessary governance metadata change. Preserve previous evidence and legacy contract anchor. Do not modify shipping guards, tests, policies or strategy/model rules to make this check pass. If a defect requires repair, record the exact source, reproducer, risk and bounded proposal and return NG/HOLD for a separately dispatched repair.
+No research execution, CapitalRotation, 2026 access, Job transition, Freeze/production, runtime-routing change, automatic Astra/Pro, second writer, foreign-lock mutation, file deletion/ignore/add workaround, privilege change, service installation or app-database editing.
 
 completion:
-Reproduced FAIL and missing prevention cases become executable negative and positive regressions. Record exact R1-R6 implementation, backup/inventory/hash proofs, current host evidence and unsupported limits. Verify relevant governance/projection/ownership/model-lifecycle/rule audits, exact pushed-main-SHA CI and matching COMPLETE ACK through the existing workflow. Repair completion does not clear research HOLD: a fresh independent postcheck follows. Unsupported secure host observation must produce HOLD, never invented activation/ownership authority.
+Fresh evidence must support R1-R6 and all eight case dispositions. Run applicable governance/projection/authority/ownership/model-lifecycle/rule audits and verify protected Git objects. Publish the audit through exact pushed-main-SHA CI and matching COMPLETE ACK. Report NG/HOLD honestly if any material requirement remains unresolved; never infer clean from CI or prior reviewer approval. CapitalRotation stays HOLD pending the independent verdict and the later authoritative mainline attachment/dispatch.
 
 recovery:
-Use only original TW_9 and C:/Users/User/Desktop/OPEN_AI/TW_Stock. First harmless cwd/git status, actual runtime and fresh task/input/base/target checks, then NORMAL do job/preflight for this new READY. Its current happy-path lock must be separately read back and matched before canonical mutation because R4 is not yet repaired. STOP or failed durable-lock verification fails closed; report exact evidence without a bypass. Coordinator only prepares dispatch and supervises.
+Use original TW_9 and its desktop checkout. Verify harmless cwd/git status, current model/effort and exact READY task/input/base/target before normal do job/preflight. Verify durable matching RUNNING ownership before evidence mutation. On STOP report the machine reason; no executor-side bypass or retry that changes permissions. Resume only the same exact owned lock using documented supported transport.
