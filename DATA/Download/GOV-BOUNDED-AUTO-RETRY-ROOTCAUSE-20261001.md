@@ -1,0 +1,110 @@
+# GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001
+
+## User authorization
+
+The user explicitly ordered a governance addition:
+
+> For the same work and the same failure/root cause, allow at most two automatic retries. After the second retry fails, a third retry on the same path is forbidden. The executor must either (1) use a different already-authorized alternative path, or (2) report a blocker with the cause, attempted actions/results, and available options.
+
+This is a governance-only change under the active Job4.5 envelope. It does not authorize research, model changes, Job transition, Freeze, production, 2026 access, or a follow-on governance task.
+
+## Required semantics
+
+### 1. Retry identity and budget
+
+Define the retry budget on the tuple:
+
+`work_unit + normalized_root_cause + retry_path`
+
+- The first execution attempt is the initial attempt, not a retry.
+- At most **two automatic retries** are allowed after the initial failure: retry #1 and retry #2.
+- If retry #2 fails for the same tuple, that retry path becomes `EXHAUSTED`.
+- Retry #3 on the same tuple is prohibited.
+- The prohibition survives Continue, resume, executor restart, supervisor/Dot resume, thread/agent replacement, and process restart.
+- A cosmetic rename of the failure, work unit, command, or path must not reset the budget.
+- Parameter-only or wrapper-only changes that preserve the same mechanism/assumption and attack the same root cause are the same path, not an alternative path.
+
+### 2. Root-cause and path reset rules
+
+A retry budget may be treated as a new tuple only when at least one of these is evidence-backed:
+
+- the root cause materially changed;
+- a genuinely different mechanism/path is selected;
+- new external evidence/input changes the causal state;
+- the user explicitly reauthorizes/reopens the exhausted path.
+
+Do not reset counters merely because the error string, label, agent, thread, command wrapper, or execution host changed.
+
+Returning from alternative path B to an already exhausted path A for the same work/root cause remains prohibited unless one of the reset conditions above is met.
+
+### 3. Mandatory action after exhaustion
+
+After retry #2 fails on a path:
+
+1. If a **different already-authorized in-envelope path** is actionable, select and execute that path without creating a new governance task or asking the user merely because the original path was exhausted.
+2. If no such path is actionable, publish/report the appropriate evidence-backed blocker state. The blocker package must include:
+   - normalized root cause;
+   - exhausted path identity;
+   - initial attempt + retry #1 + retry #2 actions;
+   - result/evidence for each attempt;
+   - why another same-path retry would be duplicative/non-causal;
+   - every available alternative path;
+   - whether each alternative is already authorized, unavailable, non-actionable, or user-reserved;
+   - exact evidence/decision needed to unblock.
+
+Jev BLOCKED_PRECHECK / lawful-next-action ranking remains advisory and may help classify root cause or rank lawful alternatives, but cannot bypass the deterministic retry ceiling or create authority.
+
+### 4. Durable accounting
+
+Implement the smallest durable mechanism necessary so retry exhaustion cannot be lost across governed resumes/restarts. Reuse existing task/work-unit state/evidence mechanisms where possible; do not create a new generic orchestration framework.
+
+The accounting must be inspectable and testable and must distinguish:
+- initial attempt;
+- retry #1;
+- retry #2;
+- EXHAUSTED;
+- reset/reopen reason when legally reset.
+
+### 5. Governance interaction
+
+Preserve existing rules:
+- in-envelope repair/recheck autonomy remains allowed;
+- a blocked path should continue to another actionable in-envelope path;
+- governance must not self-expand or auto-chain a follow-on governance task;
+- reserved user gates remain reserved;
+- deterministic guards/tests/authority outrank Jev;
+- no retry limit may be used to suppress a genuinely different authorized path or a materially changed root cause.
+
+## Implementation target
+
+Update the canonical workflow owner and its machine projection/runtime enforcement as required. Audit the exact executor/supervisor/work-unit paths that can autonomously repeat failed work and enforce the rule at the narrowest shared guard so equivalent callers cannot bypass it.
+
+Expected touched ownership may include, only where actually required:
+- `CENTRAL/WORKSPACE_POLICY.md`;
+- `CENTRAL/SKILL_ROUTING_POLICY.json` projection;
+- existing execution/supervisor/work-unit tooling;
+- focused tests and validation.
+
+Do not change SPEC objectives, ROADMAP research rules, MODEL/DATA research truth, current V4 baseline, KPI/G rules, <=15 holdings, or 2026 seal.
+
+## Verification
+
+Required:
+- pre-change rule/ownership audit;
+- scoped backup before canonical edits;
+- positive test: initial + two retries allowed;
+- negative test: third same-path retry rejected;
+- persistence test across Continue/resume/restart state;
+- alias/cosmetic-rename bypass test;
+- A -> B -> A test proving exhausted A stays exhausted absent reset authority;
+- materially changed root-cause/new-path test proving lawful progress is not falsely blocked;
+- blocker-report completeness test;
+- existing lifecycle/ownership/preflight/publication regression suites relevant to touched paths;
+- one terminal independent review under existing governance policy;
+- terminal CI and matching dispatch ACK.
+
+## Completion
+
+Complete this as one governance task. Critical defects in this retry-guard implementation may be repaired inside the same task. Noncritical hardening/capability findings are BACKLOG/EVIDENCE_ONLY and do not spawn another governance task.
+
+At terminal, confirm Job4.5/V4 and all protected research boundaries are unchanged.
