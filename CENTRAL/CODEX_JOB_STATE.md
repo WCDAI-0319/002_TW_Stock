@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: ef8780693a2fb6b31e15701e5b9119a4d198710d
+executor_status: INTERRUPTED
+executor_note: WAIT_EXTERNAL_EXACT_MAIN_CI: corrected governance run 36806218850 pending on 47616e9e8837c3e867f4a49a1c023bdae8e535df; audit NG_HOLD; no user decision needed for CI/ACK continuation
+executor_checkpoint: 47616e9e8837c3e867f4a49a1c023bdae8e535df
 task_id: GOV-AI-DOT61-POSTCHECK-20261001
 task_class: governance_audit
 target_repo: WCDAI-0319/002_TW_Stock
