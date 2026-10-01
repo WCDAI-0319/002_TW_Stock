@@ -35,6 +35,18 @@ def verify(root: Path) -> dict:
         raise ProjectionError("automatic runtime profiles drift")
     if routing.get("work_unit_routing", {}).get("nonautomatic_profiles") != contract["nonautomatic_profiles"]:
         raise ProjectionError("nonautomatic runtime profiles drift")
+    unit_routing = routing.get("work_unit_routing", {})
+    for key in ("automatic_ceiling", "runtime_mapping", "task_floors", "manual_authorization_scope"):
+        if unit_routing.get(key) != contract.get(key):
+            raise ProjectionError(key + " projection drift")
+    try:
+        from tools.work_unit_router import PROFILES, NON_AUTOMATIC, PROFILE_DETAILS, TASK_FLOORS
+    except ModuleNotFoundError:
+        from work_unit_router import PROFILES, NON_AUTOMATIC, PROFILE_DETAILS, TASK_FLOORS
+    if (list(PROFILES) != contract["automatic_profiles"] or list(NON_AUTOMATIC) != contract["nonautomatic_profiles"]
+            or {k: list(v) for k, v in PROFILE_DETAILS.items()} != contract["runtime_mapping"]
+            or TASK_FLOORS != contract["task_floors"] or PROFILES[-1] != contract["automatic_ceiling"]):
+        raise ProjectionError("runtime implementation drift")
     if routing.get("governance_skill_bundles") != contract["skill_bundles"]:
         raise ProjectionError("governance skill bundles drift")
     if routing.get("jev_advisory", {}).get("delegation_levels") != contract["jev_delegation"]:

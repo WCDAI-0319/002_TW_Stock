@@ -179,10 +179,27 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         return result('REJECT_CONFLICT','SUPERSEDED_GOVAUTO1')
     if evidence.get('backward_refit'):
         return result('REJECT_CONFLICT','BACKWARD_REFIT_PROHIBITED')
+    requested_profile = evidence.get('requested_profile')
+    if requested_profile is not None:
+        # Runtime permission is actor/vendor-independent, using the same exact
+        # unit/task guard as manual Codex routing. Recommendations never enter it.
+        try:
+            from tools.work_unit_router import PROFILES, NON_AUTOMATIC, manual_runtime_authorized
+        except ModuleNotFoundError:
+            from work_unit_router import PROFILES, NON_AUTOMATIC, manual_runtime_authorized
+        if requested_profile not in PROFILES + NON_AUTOMATIC:
+            return result('REJECT_CONFLICT', 'UNKNOWN_RUNTIME_PROFILE')
+        if evidence.get('nonautomatic_runtime') and requested_profile not in NON_AUTOMATIC:
+            return result('REJECT_CONFLICT', 'RUNTIME_PROFILE_CLASS_CONFLICT')
+        if requested_profile in NON_AUTOMATIC and not manual_runtime_authorized(
+                requested_profile, state.get('task_id'), evidence.get('work_unit_id'),
+                evidence.get('user_runtime_authorization')):
+            return result('USER_GATE', 'NONAUTOMATIC_RUNTIME_EXACT_UNIT_AUTHORITY_REQUIRED')
     for gate in ('primary_kpi_change','freeze_or_production','new_paid_source_or_credential',
-                 'unique_evidence_deletion','irreversible_action','hard_guard_relaxation',
-                 'nonautomatic_runtime'):
+                 'unique_evidence_deletion','irreversible_action','hard_guard_relaxation'):
         if evidence.get(gate):return result('USER_GATE',gate.upper())
+    if evidence.get('nonautomatic_runtime') and requested_profile is None:
+        return result('USER_GATE','NONAUTOMATIC_RUNTIME')
     if evidence.get('requested_job',job)!=job:
         return result('USER_GATE','CROSS_JOB_TRANSITION')
     if evidence.get('request_2026_outcomes') and not (

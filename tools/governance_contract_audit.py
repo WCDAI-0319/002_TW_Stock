@@ -10,7 +10,7 @@ REQUIRED = {"scenario", "classification", "actor", "permitted_scope", "guards", 
 CLASSES = {"PREAUTHORIZED", "PREAUTHORIZED_WITH_GUARDS", "RESERVED_USER_DECISION"}
 CORE_RESERVED = {"freeze_or_production", "job_transition", "2026_outcomes", "hard_guard_relaxation",
                  "new_paid_access_or_credential", "unique_evidence_deletion", "irreversible_action",
-                  "unresolved_material_strategy_choice", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"}
+                  "unresolved_material_strategy_choice", "ASTRA_HIGH", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"}
 CORE_RESERVED |= {'primary_kpi_change','g_material_defense_tradeoff','job_floor_after_exhaustion',
                   'annual_deficit_after_exhaustion','jackpot_material_tradeoff'}
 

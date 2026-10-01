@@ -41,6 +41,22 @@ class WorkflowProjectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ProjectionError, "reserved decision gates drift"):
                 verify(root)
 
+    def test_runtime_floor_and_model_mapping_drift_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'CENTRAL').mkdir()
+            for name in ('WORKSPACE_POLICY.md', 'SKILL_ROUTING_POLICY.json'):
+                (root / 'CENTRAL' / name).write_bytes((ROOT / 'CENTRAL' / name).read_bytes())
+            route = root / 'CENTRAL/SKILL_ROUTING_POLICY.json'
+            original = json.loads(route.read_text(encoding='utf-8'))
+            for key, delta in [('task_floors', {'architecture':'ASTRA_HIGH'}),
+                               ('runtime_mapping', {'SOL_HIGH':['gpt-6-sol','high']})]:
+                payload = json.loads(json.dumps(original))
+                payload['work_unit_routing'][key].update(delta)
+                route.write_text(json.dumps(payload), encoding='utf-8')
+                with self.assertRaisesRegex(ProjectionError, key + ' projection drift'):
+                    verify(root)
+
 
 if __name__ == "__main__":
     unittest.main()

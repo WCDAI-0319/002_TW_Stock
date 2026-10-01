@@ -92,27 +92,31 @@
       "LUNA_LOW",
       "LUNA_MEDIUM",
       "SOL_HIGH",
-      "SOL_XHIGH",
-      "ASTRA_HIGH"
+      "SOL_XHIGH"
     ],
     "task_floors": {
       "mechanical": "LUNA_LOW",
       "fixed_replay": "LUNA_MEDIUM",
       "bounded_semantic": "SOL_HIGH",
+      "ordinary_research": "SOL_HIGH",
+      "implementation": "SOL_HIGH",
+      "bug_fix": "SOL_HIGH",
       "causal_reconciliation": "SOL_HIGH",
       "hard_causal": "SOL_XHIGH",
       "pit_semantics": "SOL_XHIGH",
       "cross_module_transfer": "SOL_XHIGH",
-      "architecture": "ASTRA_HIGH",
-      "architecture_ceiling": "ASTRA_HIGH",
+      "governance_repair": "SOL_XHIGH",
+      "architecture": "SOL_XHIGH",
+      "architecture_ceiling": "SOL_XHIGH",
       "terminal_integration": "SOL_XHIGH"
     },
     "escalation": {
       "semantic_ambiguity_or_governance_risk": "SOL_XHIGH",
-      "three_or_more_interacting_modules_or_evidence_conflict_or_architecture_complexity": "ASTRA_HIGH"
+      "three_or_more_interacting_modules_or_evidence_conflict_or_architecture_complexity": "SOL_XHIGH",
+      "manual_escalation": "RECOMMEND_ASTRA_HIGH_XHIGH_MAX_OR_PRO_WITH_REASON__NO_ACTIVATION_WITHOUT_EXACT_USER_COMMAND"
     },
     "fallback": "jev_unavailable_or_invalid_choice_uses_deterministic_floor",
-    "user_override": "Automatic profiles may be overridden by explicit user choice; nonautomatic profiles require exact work-unit explicit user command. Record actual runtime only after capability verification.",
+    "user_override": "Manual-only profiles require exact parent_task_id AND work_unit_id/profile EXPLICIT_USER_COMMAND. No inherited authorization; actor and Jev advice confer none. Record actual host-verified runtime.",
     "reuse_first": "Resume an available trustworthy same-lineage and same-domain handle with delta-only instructions. Otherwise record a permitted new-agent reason and exact compact baton pointer. Parallel units must have disjoint scopes and no dependencies.",
     "required_decision_fields": [
       "work_unit_id",
@@ -136,7 +140,12 @@
       "routing_reason",
       "reused_agent_or_thread",
       "reuse_handle_or_baton_pointer",
-      "new_agent_reason_if_any"
+      "new_agent_reason_if_any",
+      "effective_profile",
+      "manual_escalation_recommended",
+      "manual_escalation_reason",
+      "manual_authorization_present",
+      "manual_authorization_scope"
     ],
     "prohibited_authority": [
       "freeze_or_production_promotion",
@@ -145,9 +154,47 @@
       "destructive_cleanup"
     ],
     "nonautomatic_profiles": [
+      "ASTRA_HIGH",
       "ASTRA_XHIGH",
       "ASTRA_MAX",
       "PRO"
+    ],
+    "automatic_ceiling": "SOL_XHIGH",
+    "runtime_mapping": {
+      "LUNA_LOW": [
+        "gpt-6-luna",
+        "low"
+      ],
+      "LUNA_MEDIUM": [
+        "gpt-6-luna",
+        "medium"
+      ],
+      "SOL_HIGH": [
+        "gpt-6.1-sol",
+        "high"
+      ],
+      "SOL_XHIGH": [
+        "gpt-6.1-sol",
+        "xhigh"
+      ],
+      "ASTRA_HIGH": [
+        "gpt-6-astra",
+        "high"
+      ],
+      "ASTRA_XHIGH": [
+        "gpt-6-astra",
+        "xhigh"
+      ],
+      "ASTRA_MAX": [
+        "gpt-6-astra",
+        "max"
+      ]
+    },
+    "manual_authorization_scope": [
+      "parent_task_id",
+      "work_unit_id",
+      "profile",
+      "EXPLICIT_USER_COMMAND"
     ]
   },
   "jev_advisory": {
@@ -331,7 +378,8 @@
     "escalation": {
       "mechanical_high_volume": "Luna_when_adequate",
       "semantic_cross_module_architecture_hard_causal": "Sol",
-      "user_runtime_override": "authoritative"
+      "user_runtime_override": "authoritative",
+      "manual_only_profiles": "recommend_only_never_activate"
     },
     "prohibited_decisions": [
       "deterministic_validation_override",
@@ -347,20 +395,22 @@
       "DECIDE",
       "DECIDE_WITH_GUARDS",
       "ADVISE_ONLY"
-    ]
+    ],
+    "automatic_runtime_ceiling": "SOL_XHIGH",
+    "manual_runtime_effect": "RECOMMENDATION_ONLY"
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "ba562418df78b994923c3574f37859b5610529083f8c4ef4804be374edfbdef1",
+    "sha256": "08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873",
     "contract": {
       "automatic_profiles": [
         "LUNA_LOW",
         "LUNA_MEDIUM",
         "SOL_HIGH",
-        "SOL_XHIGH",
-        "ASTRA_HIGH"
+        "SOL_XHIGH"
       ],
       "nonautomatic_profiles": [
+        "ASTRA_HIGH",
         "ASTRA_XHIGH",
         "ASTRA_MAX",
         "PRO"
@@ -407,6 +457,7 @@
         "unique_evidence_deletion",
         "irreversible_action",
         "unresolved_material_strategy_choice",
+        "ASTRA_HIGH",
         "ASTRA_XHIGH",
         "ASTRA_MAX",
         "PRO",
@@ -440,8 +491,65 @@
         ],
         "superseded_task_ids": [
           "GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930"
+        ],
+        "supervisor_role": "SUPERVISOR",
+        "current_actor": "DOT",
+        "canonical_executor": "CODEX_SINGLE_WRITER",
+        "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC"
+      },
+      "automatic_ceiling": "SOL_XHIGH",
+      "runtime_mapping": {
+        "LUNA_LOW": [
+          "gpt-6-luna",
+          "low"
+        ],
+        "LUNA_MEDIUM": [
+          "gpt-6-luna",
+          "medium"
+        ],
+        "SOL_HIGH": [
+          "gpt-6.1-sol",
+          "high"
+        ],
+        "SOL_XHIGH": [
+          "gpt-6.1-sol",
+          "xhigh"
+        ],
+        "ASTRA_HIGH": [
+          "gpt-6-astra",
+          "high"
+        ],
+        "ASTRA_XHIGH": [
+          "gpt-6-astra",
+          "xhigh"
+        ],
+        "ASTRA_MAX": [
+          "gpt-6-astra",
+          "max"
         ]
-      }
+      },
+      "task_floors": {
+        "mechanical": "LUNA_LOW",
+        "fixed_replay": "LUNA_MEDIUM",
+        "bounded_semantic": "SOL_HIGH",
+        "ordinary_research": "SOL_HIGH",
+        "implementation": "SOL_HIGH",
+        "bug_fix": "SOL_HIGH",
+        "causal_reconciliation": "SOL_HIGH",
+        "hard_causal": "SOL_XHIGH",
+        "pit_semantics": "SOL_XHIGH",
+        "cross_module_transfer": "SOL_XHIGH",
+        "governance_repair": "SOL_XHIGH",
+        "architecture": "SOL_XHIGH",
+        "architecture_ceiling": "SOL_XHIGH",
+        "terminal_integration": "SOL_XHIGH"
+      },
+      "manual_authorization_scope": [
+        "parent_task_id",
+        "work_unit_id",
+        "profile",
+        "EXPLICIT_USER_COMMAND"
+      ]
     }
   },
   "governance_skill_bundles": {
@@ -481,6 +589,7 @@
     "unique_evidence_deletion",
     "irreversible_action",
     "unresolved_material_strategy_choice",
+    "ASTRA_HIGH",
     "ASTRA_XHIGH",
     "ASTRA_MAX",
     "PRO",
@@ -514,6 +623,10 @@
     ],
     "superseded_task_ids": [
       "GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930"
-    ]
+    ],
+    "supervisor_role": "SUPERVISOR",
+    "current_actor": "DOT",
+    "canonical_executor": "CODEX_SINGLE_WRITER",
+    "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC"
   }
 }

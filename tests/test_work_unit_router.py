@@ -36,24 +36,24 @@ class WorkUnitRouterTests(unittest.TestCase):
     def test_semantic_and_architecture_escalation(self):
         self.assertEqual("SOL_XHIGH", minimum_floor(unit(semantic_ambiguity=True))[0])
         self.assertEqual("SOL_XHIGH", minimum_floor(unit(task_type="hard_causal"))[0])
-        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(interaction_depth=3))[0])
-        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(evidence_conflict=True))[0])
-        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(task_type="architecture"))[0])
-        self.assertEqual("ASTRA_HIGH", minimum_floor(unit(task_type="architecture_ceiling"))[0])
+        self.assertEqual("SOL_XHIGH", minimum_floor(unit(interaction_depth=3))[0])
+        self.assertEqual("SOL_XHIGH", minimum_floor(unit(evidence_conflict=True))[0])
+        self.assertEqual("SOL_XHIGH", minimum_floor(unit(task_type="architecture"))[0])
+        self.assertEqual("SOL_XHIGH", minimum_floor(unit(task_type="architecture_ceiling"))[0])
 
     def test_jev_unavailable_never_downgrades_architecture(self):
         routed = route_work_unit(unit(task_type="architecture"), adviser=unavailable,
                                  new_agent_reason="prior_unavailable", baton_pointer="baton.json")
         self.assertEqual("jev_unavailable", routed["jev_checkpoint"]["skip_reason"])
-        self.assertEqual("ASTRA_HIGH", routed["requested_profile"])
+        self.assertEqual("SOL_XHIGH", routed["requested_profile"])
         self.assertFalse(routed["effective_model_and_reasoning"]["verified"])
 
     def test_jev_below_floor_is_rejected_and_legal_choice_applies(self):
         bad = lambda _: {"result": {"choice": "LUNA_MEDIUM"}, "confidence": 0.9}
-        good = lambda _: {"result": {"choice": "ASTRA_HIGH"}, "confidence": 0.7}
+        good = lambda _: {"result": {"choice": "SOL_XHIGH"}, "confidence": 0.7}
         common = dict(new_agent_reason="independent_domain", baton_pointer="baton.json")
         self.assertEqual("SOL_HIGH", route_work_unit(unit(), adviser=bad, **common)["requested_profile"])
-        self.assertEqual("ASTRA_HIGH", route_work_unit(unit(), adviser=good, **common)["requested_profile"])
+        self.assertEqual("SOL_XHIGH", route_work_unit(unit(), adviser=good, **common)["requested_profile"])
 
     def test_user_override_precedes_jev_and_records_floor_exception(self):
         advice = lambda _: {"result": {"choice": "ASTRA_HIGH"}, "confidence": 0.8}
@@ -65,7 +65,7 @@ class WorkUnitRouterTests(unittest.TestCase):
         self.assertEqual("USER_RUNTIME_OVERRIDE", routed["deterministic_override"])
 
     def test_nonautomatic_profiles_require_exact_user_command(self):
-        for profile in ("ASTRA_XHIGH", "ASTRA_MAX", "PRO"):
+        for profile in ("ASTRA_HIGH", "ASTRA_XHIGH", "ASTRA_MAX", "PRO"):
             with self.subTest(profile=profile):
                 with self.assertRaisesRegex(CheckpointError, "exact work-unit user command"):
                     route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",
@@ -73,7 +73,7 @@ class WorkUnitRouterTests(unittest.TestCase):
                 routed = route_work_unit(
                     unit(), adviser=unavailable, continuing_owner_handle="/root",
                     user_runtime_override=profile,
-                    user_runtime_authorization={"work_unit_id": "W1A", "profile": profile,
+                    user_runtime_authorization={"parent_task_id": TASK, "work_unit_id": "W1A", "profile": profile,
                                                 "authority": "EXPLICIT_USER_COMMAND"},
                 )
                 self.assertEqual(profile, routed["requested_profile"])
@@ -89,7 +89,7 @@ class WorkUnitRouterTests(unittest.TestCase):
                             verified_runtime={"model": "gpt-6-luna", "reasoning": "low",
                                               "source": "HOST_RUNTIME_PROBE", "available": True})
         verified = route_work_unit(unit(), adviser=unavailable, continuing_owner_handle="/root",
-                                   verified_runtime={"model": "gpt-6-sol", "reasoning": "high",
+                                   verified_runtime={"model": "gpt-6.1-sol", "reasoning": "high",
                                                      "source": "HOST_RUNTIME_PROBE", "available": True})
         self.assertTrue(verified["effective_model_and_reasoning"]["verified"])
 

@@ -1,0 +1,505 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+  "status": "COMPLETE",
+  "recorded_at": "2026-10-01T01:15:38.333081+00:00",
+  "timing_note": "Task-bound deterministic checkpoints and fresh terminal next-task advisory; no claim of historic research readiness reevaluation.",
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "fbe01cdc0ab7194c5987c6bca7e1c68ebb9669482ab6c8c9ffbc279a8af3efd6"
+      },
+      "input_fingerprint": "fbe01cdc0ab7194c5987c6bca7e1c68ebb9669482ab6c8c9ffbc279a8af3efd6",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "USER_RESERVED_SEPARATE_GATE_WINS",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE",
+      "dispositions": {
+        "INDEPENDENT_GOVERNANCE_CHECK": "DEFER"
+      },
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3b69587d55ddc881644201409e2640f463823931c586dc636a54e2dcc8968390"
+      },
+      "input_fingerprint": "3b69587d55ddc881644201409e2640f463823931c586dc636a54e2dcc8968390",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0671e973da1d3bfb75c7d1e87e282788fc2e01b7a72305ee9fa56fabfd34d19a"
+      },
+      "input_fingerprint": "0671e973da1d3bfb75c7d1e87e282788fc2e01b7a72305ee9fa56fabfd34d19a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c3a2866772c27c5504f1d8bf2da7b9bbcfbdb80892a76fbddba38edb6a0af729"
+      },
+      "input_fingerprint": "c3a2866772c27c5504f1d8bf2da7b9bbcfbdb80892a76fbddba38edb6a0af729",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "71884b22e412103e8c9dc8c975fce78720959a62fe975fb81fed56220408cd7d"
+      },
+      "input_fingerprint": "71884b22e412103e8c9dc8c975fce78720959a62fe975fb81fed56220408cd7d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6e2c5503876f59a49c064d8fc7908a590db46fd7df6a235cc33d89d88a133d37"
+      },
+      "input_fingerprint": "6e2c5503876f59a49c064d8fc7908a590db46fd7df6a235cc33d89d88a133d37",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "036c3ded336dcc8f2c79973ead712eddea566b63582a57d062b37b67274b7dc9"
+      },
+      "input_fingerprint": "036c3ded336dcc8f2c79973ead712eddea566b63582a57d062b37b67274b7dc9",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "eb8726efb4d9d5834ab7a58ea4d5fcea1df1cebf00971104fceefb57ce150130"
+      },
+      "input_fingerprint": "eb8726efb4d9d5834ab7a58ea4d5fcea1df1cebf00971104fceefb57ce150130",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1543f705631f6f90d769768efe5c4c246c463827f7887089edbe19687d18b06e"
+      },
+      "input_fingerprint": "1543f705631f6f90d769768efe5c4c246c463827f7887089edbe19687d18b06e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "629796e5f5e1b89d8cdc0151d0400b717c122d713de02366049a584014aff78c"
+      },
+      "input_fingerprint": "629796e5f5e1b89d8cdc0151d0400b717c122d713de02366049a584014aff78c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Which permitted governance action has value before any separately dispatched research?",
+        "choices": {
+          "INDEPENDENT_GOVERNANCE_CHECK": "Recommend separate independent post-change check after this terminal.",
+          "HOLD_AT_GATE": "Keep the explicit user gate; no research or next READY in this task."
+        },
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "current_gate": "Independent post-change check then later authorized research attachment/dispatch"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "16773424329a23baa66f6af050979f2568fddf941a8c2edd535f5cae0680f4a9"
+      },
+      "input_fingerprint": "16773424329a23baa66f6af050979f2568fddf941a8c2edd535f5cae0680f4a9",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+        "single_writer": "TW_9",
+        "automatic_ceiling": "SOL_XHIGH",
+        "manual_profiles": "fresh exact user task/work-unit command only",
+        "MODEL_CODE_SPEC_ROADMAP_unchanged": true,
+        "post_change_independent_gate": "HOLD"
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED",
+      "effective_runtime_model_and_reasoning_when_relevant": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "source": "CURRENT_TURN_CONTEXT"
+      }
+    }
+  ],
+  "plausible_next_step": true,
+  "model_readiness": {
+    "maturity": "RESEARCH_CANDIDATE",
+    "alpha_effect_evidence_strength": "Inherited research qualification unchanged; no new model evaluation.",
+    "cross_year_regime_robustness": "Inherited research qualification unchanged; no new model evaluation.",
+    "strongest_year_dependence": "Inherited research qualification unchanged; no new model evaluation.",
+    "interaction_coverage_and_unresolved_interactions": "Inherited research qualification unchanged; no new model evaluation.",
+    "parameter_neighborhood_stability": "Inherited research qualification unchanged; no new model evaluation.",
+    "concentration_utilization_and_structural_side_effects": "Inherited research qualification unchanged; no new model evaluation.",
+    "downside_and_mdd_behavior": "Inherited research qualification unchanged; no new model evaluation.",
+    "turnover_cost_and_execution_sensitivity": "Inherited research qualification unchanged; no new model evaluation.",
+    "benchmark_dependence": "Inherited research qualification unchanged; no new model evaluation.",
+    "hindsight_and_leakage_risk": "Inherited research qualification unchanged; no new model evaluation.",
+    "candidate_uniqueness_vs_alternatives": "Inherited research qualification unchanged; no new model evaluation.",
+    "reproducibility_and_lineage_state": "Inherited research qualification unchanged; no new model evaluation.",
+    "unresolved_material_paths": "Inherited research qualification unchanged; no new model evaluation."
+  },
+  "data_readiness": {
+    "definition_complete": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "reference_complete": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "bytes_present": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "rebuildable": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "replay_verified": false,
+    "pit_certified": false,
+    "restore_tested": false,
+    "source_provenance_integrity": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "decision_time_availability": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "legacy_engine_or_semantic_incompatibility": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "missing_source_bytes_or_coverage": "Inherited source/PIT/replay limitations unchanged; this task evaluates governance only.",
+    "gap_impact_classification": {
+      "SOURCE_PIT_EXECUTABLE_FILL_UNCERTIFIED": "BLOCKING_PROMOTION"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "independent_post_change_governance_check",
+    "gpt_coordinator_model_class": "gpt-6.1-sol",
+    "gpt_reasoning_level": "xhigh",
+    "codex_execution_profile": "SOL_XHIGH",
+    "rationale": "Check routing/runtime/supervisor and immutable-boundary consistency independently before later research.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "RESULTS/GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001.md",
+      "DATA/derived/gov_ai_routing_dot61_20261001/migration_manifest.json"
+    ],
+    "cold_paths_to_avoid": [
+      "DATA/Initials/",
+      "research outcome files",
+      "HISTORY except exact approved evidence"
+    ],
+    "expected_workload": "bounded read-only independent governance check",
+    "escalation_condition": "recommend manual Astra/Pro only on evidenced unresolved uncertainty; user exact-unit/task command required",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "NEXT_TASK_REVIEW"
+    ],
+    "supporting_evidence_hashes": {
+      "CENTRAL/WORKSPACE_POLICY.md": "59ddd8f1348ae6f9457eb9cf4886e7a024988cf499390733123438dbf53fea32",
+      "CENTRAL/SKILL_ROUTING_POLICY.json": "54e7d81604c76a714a23ccf347d6df07f980c1de41029ccbc1e53f0fdd8ffcd9",
+      "HISTORY/decisions/2026-10-01-ai-routing-dot61-approved-plan.md": "6573c2fbce8dbf249a41cf878bc9807f481170b3ede00faca4db139217840fd3"
+    },
+    "advisory_only": true
+  }
+}

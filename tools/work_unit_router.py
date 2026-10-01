@@ -9,16 +9,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
-from tools.jev_checkpoints import ADVISER, CheckpointError, evaluate_checkpoint
+try:
+    from tools.jev_checkpoints import ADVISER, CheckpointError, evaluate_checkpoint
+except ModuleNotFoundError:
+    from jev_checkpoints import ADVISER, CheckpointError, evaluate_checkpoint
 
 
-PROFILES = ("LUNA_LOW", "LUNA_MEDIUM", "SOL_HIGH", "SOL_XHIGH", "ASTRA_HIGH")
-NON_AUTOMATIC = ("ASTRA_XHIGH", "ASTRA_MAX", "PRO")
+PROFILES = ("LUNA_LOW", "LUNA_MEDIUM", "SOL_HIGH", "SOL_XHIGH")
+NON_AUTOMATIC = ("ASTRA_HIGH", "ASTRA_XHIGH", "ASTRA_MAX", "PRO")
 PROFILE_DETAILS = {
     "LUNA_LOW": ("gpt-6-luna", "low"),
     "LUNA_MEDIUM": ("gpt-6-luna", "medium"),
-    "SOL_HIGH": ("gpt-6-sol", "high"),
-    "SOL_XHIGH": ("gpt-6-sol", "xhigh"),
+    "SOL_HIGH": ("gpt-6.1-sol", "high"),
+    "SOL_XHIGH": ("gpt-6.1-sol", "xhigh"),
     "ASTRA_HIGH": ("gpt-6-astra", "high"),
     "ASTRA_XHIGH": ("gpt-6-astra", "xhigh"),
     "ASTRA_MAX": ("gpt-6-astra", "max"),
@@ -27,12 +30,16 @@ TASK_FLOORS = {
     "mechanical": "LUNA_LOW",
     "fixed_replay": "LUNA_MEDIUM",
     "bounded_semantic": "SOL_HIGH",
+    "ordinary_research": "SOL_HIGH",
+    "implementation": "SOL_HIGH",
+    "bug_fix": "SOL_HIGH",
     "causal_reconciliation": "SOL_HIGH",
     "hard_causal": "SOL_XHIGH",
     "pit_semantics": "SOL_XHIGH",
     "cross_module_transfer": "SOL_XHIGH",
-    "architecture": "ASTRA_HIGH",
-    "architecture_ceiling": "ASTRA_HIGH",
+    "governance_repair": "SOL_XHIGH",
+    "architecture": "SOL_XHIGH",
+    "architecture_ceiling": "SOL_XHIGH",
     "terminal_integration": "SOL_XHIGH",
 }
 NEW_AGENT_REASONS = {"independent_domain", "independent_review", "intentional_reset", "prior_unavailable", "prior_failed", "prior_untrustworthy"}
@@ -76,15 +83,26 @@ def minimum_floor(unit: WorkUnit) -> tuple[str, list[str]]:
     escalations = (
         (unit.semantic_ambiguity, "semantic_ambiguity", "SOL_XHIGH"),
         (unit.governance_risk, "governance_risk", "SOL_XHIGH"),
-        (unit.interaction_depth >= 3, "three_or_more_interacting_modules", "ASTRA_HIGH"),
-        (unit.evidence_conflict, "contradictory_evidence", "ASTRA_HIGH"),
-        (unit.complexity == "architecture", "architecture_complexity", "ASTRA_HIGH"),
+        (unit.interaction_depth >= 3, "three_or_more_interacting_modules", "SOL_XHIGH"),
+        (unit.evidence_conflict, "contradictory_evidence", "SOL_XHIGH"),
+        (unit.complexity == "architecture", "architecture_complexity", "SOL_XHIGH"),
     )
     for active, reason, raised in escalations:
         if active:
             reasons.append(reason)
             floor = PROFILES[max(PROFILES.index(floor), PROFILES.index(raised))]
     return floor, reasons
+
+
+def manual_runtime_authorized(profile: str, task_id: str, work_unit_id: str,
+                              authorization: Mapping[str, str] | None) -> bool:
+    """Stateless exact-unit command check; host/actor and prior grants confer no permission."""
+    return bool(profile in NON_AUTOMATIC and task_id and work_unit_id
+                and isinstance(authorization, Mapping)
+                and authorization.get("parent_task_id") == task_id
+                and authorization.get("work_unit_id") == work_unit_id
+                and authorization.get("profile") == profile
+                and authorization.get("authority") == "EXPLICIT_USER_COMMAND")
 
 
 def _reuse(unit: WorkUnit, handles: Sequence[ReuseHandle], *, new_agent_reason: str | None,
@@ -111,18 +129,16 @@ def route_work_unit(
     cache: dict[str, dict[str, Any]] | None = None,
     user_runtime_authorization: Mapping[str, str] | None = None,
     verified_runtime: Mapping[str, str] | None = None,
+    available_profiles: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Route one unit; Jev is advisory, floors bind unless explicit user override."""
     floor, floor_reasons = minimum_floor(unit)
     if user_runtime_override is not None and user_runtime_override not in PROFILES + NON_AUTOMATIC:
         raise CheckpointError("unknown user runtime override profile")
-    if user_runtime_override in NON_AUTOMATIC and (
-        not user_runtime_authorization
-        or user_runtime_authorization.get("work_unit_id") != unit.work_unit_id
-        or user_runtime_authorization.get("profile") != user_runtime_override
-        or user_runtime_authorization.get("authority") != "EXPLICIT_USER_COMMAND"
-    ):
-        raise CheckpointError("nonautomatic runtime requires exact work-unit user command")
+    manual_authorized = manual_runtime_authorized(
+        user_runtime_override, unit.parent_task_id, unit.work_unit_id, user_runtime_authorization)
+    if user_runtime_override in NON_AUTOMATIC and not manual_authorized:
+        raise CheckpointError("nonautomatic runtime requires exact work-unit user command bound to parent task")
     if user_runtime_authorization and user_runtime_override not in NON_AUTOMATIC:
         raise CheckpointError("nonautomatic authorization does not match a nonautomatic override")
     if continuing_owner_handle:
@@ -134,6 +150,8 @@ def route_work_unit(
                                          baton_pointer=baton_pointer)
     choices = {profile: f"{PROFILE_DETAILS[profile][0]} / {PROFILE_DETAILS[profile][1]}"
                for profile in PROFILES[PROFILES.index(floor):]}
+    choices.update({f"RECOMMEND_{profile}": f"Recommend {profile}; keep automatic floor pending exact user command."
+                    for profile in NON_AUTOMATIC})
     # Jev's typed-choice adapter requires at least two named options before it
     # appends its own evidence option. Architecture has only one legal profile.
     choices["NEED_MORE_EVIDENCE"] = "Keep the deterministic floor and request corroboration."
@@ -153,13 +171,24 @@ def route_work_unit(
                              "user_runtime_override": user_runtime_override},
         adviser=adviser, cache=cache,
     )
-    choice = checkpoint.get("result", {}).get("choice") if isinstance(checkpoint.get("result"), Mapping) else None
+    advice = checkpoint.get("result", {})
+    choice = advice.get("choice") if isinstance(advice, Mapping) else None
+    manual_recommendation = None
+    recommendation_reason = None
+    if isinstance(choice, str) and choice.removeprefix("RECOMMEND_") in NON_AUTOMATIC:
+        manual_recommendation = choice.removeprefix("RECOMMEND_")
+        recommendation_reason = str(advice.get("rationale") or advice.get("reason") or "Jev advisory escalation")
+        choice = None
+        checkpoint["override_or_fallback"] = "MANUAL_RECOMMENDATION_ONLY_DETERMINISTIC_FLOOR"
+    elif unit.evidence_conflict or unit.complexity == "architecture" or unit.interaction_depth >= 3:
+        manual_recommendation = "ASTRA_HIGH"
+        recommendation_reason = "; ".join(floor_reasons)
     if choice == "NEED_MORE_EVIDENCE":
         choice = None
         checkpoint["override_or_fallback"] = "NEED_MORE_EVIDENCE_DETERMINISTIC_FLOOR"
     elif choice not in PROFILES or choice not in choices:
         choice = None
-        if checkpoint["state"] in {"INVOKED", "REUSED"}:
+        if checkpoint["state"] in {"INVOKED", "REUSED"} and manual_recommendation is None:
             checkpoint["override_or_fallback"] = "INVALID_ROUTING_CHOICE_DETERMINISTIC_FALLBACK"
     recommended = choice or floor
     effective = user_runtime_override or recommended
@@ -167,6 +196,25 @@ def route_work_unit(
         "JEV_ADVISORY_WITH_FLOOR" if choice else "DETERMINISTIC_FLOOR_FALLBACK")
     if user_runtime_override:
         checkpoint["override_or_fallback"] = "USER_RUNTIME_OVERRIDE"
+    if available_profiles is not None:
+        if any(profile not in PROFILES + NON_AUTOMATIC for profile in available_profiles):
+            raise CheckpointError("unknown available runtime profile")
+        if effective in NON_AUTOMATIC and effective not in available_profiles:
+            manual_recommendation = effective
+            recommendation_reason = "Authorized manual runtime unavailable; continue lawful automatic work"
+            effective = recommended
+            override = "MANUAL_RUNTIME_UNAVAILABLE_AUTOMATIC_FALLBACK"
+            checkpoint["override_or_fallback"] = override
+    unavailable_probe = bool(verified_runtime and verified_runtime.get("source") == "HOST_RUNTIME_PROBE"
+                             and verified_runtime.get("available") is False)
+    if unavailable_probe and user_runtime_override in NON_AUTOMATIC:
+        manual_recommendation = user_runtime_override
+        recommendation_reason = "Host verified manual runtime unavailable; continue lawful automatic work"
+        effective = recommended
+        override = "MANUAL_RUNTIME_UNAVAILABLE_AUTOMATIC_FALLBACK"
+        checkpoint["override_or_fallback"] = override
+        # The negative probe proves unavailability, not activation of the fallback.
+        verified_runtime = None
     model, reasoning = PROFILE_DETAILS.get(effective, (None, None))
     actual = {"model": None, "reasoning": None, "verified": False}
     if verified_runtime:
@@ -191,6 +239,12 @@ def route_work_unit(
         "jev_confidence_or_uncertainty": checkpoint["confidence_or_uncertainty"],
         "deterministic_override": override, "effective_model_and_reasoning": actual,
         "requested_profile": effective,
+        "effective_profile": effective,
+        "manual_escalation_recommended": manual_recommendation,
+        "manual_escalation_reason": recommendation_reason,
+        "manual_authorization_present": manual_authorized,
+        "manual_authorization_scope": dict(user_runtime_authorization) if manual_authorized else None,
+        "manual_runtime_unavailable_verified": unavailable_probe and manual_authorized,
         "routing_reason": "; ".join(floor_reasons + [override] + (["CONTINUING_OWNER"] if continuing_owner_handle else [])),
         "reused_agent_or_thread": reused, "reuse_handle_or_baton_pointer": pointer,
         "new_agent_reason_if_any": reason, "continuing_owner": bool(continuing_owner_handle),

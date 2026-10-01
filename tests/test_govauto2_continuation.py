@@ -174,7 +174,7 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual('USER_GATE',self.decide(authority=authority)['action'])
 
     def test_manual_and_supervisor_permission_equivalence(self):
-        self.assertEqual(self.decide(evidence={'entry':'manual'}),self.decide(evidence={'entry':'OpenClaw'}))
+        self.assertEqual(self.decide(evidence={'entry':'manual'}),self.decide(evidence={'entry':'DOT'}))
 
     def test_stale_hash_and_base_fail_closed(self):
         for name in ('input_hash','base_commit'):
