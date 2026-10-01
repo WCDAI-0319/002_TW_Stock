@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact main 4cb7bd31d175a8b973a55909f6f221be67bbe349 governance CI 36813188471 is pending; same original writer waits for external result
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 4cb7bd31d175a8b973a55909f6f221be67bbe349
 task_id: GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001
 task_class: governance_repair
