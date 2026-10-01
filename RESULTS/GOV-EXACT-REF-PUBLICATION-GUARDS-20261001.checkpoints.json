@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-EXACT-REF-PUBLICATION-GUARDS-20261001",
+  "plausible_next_step": false,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7682312e764eee560b11133bf8bb9a9e9b7cc98cfb2d5b23eb12d9ffa7ad4f63"
+      },
+      "input_fingerprint": "7682312e764eee560b11133bf8bb9a9e9b7cc98cfb2d5b23eb12d9ffa7ad4f63",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "517cb3acb7ae3c7af52c1ebd533dfbf6ac3838787e1e145bbb6e29ef9d4e03c6"
+      },
+      "input_fingerprint": "517cb3acb7ae3c7af52c1ebd533dfbf6ac3838787e1e145bbb6e29ef9d4e03c6",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "eee10d0b038e9e2af75cc972c61e6bd28cf49c5ffd7508a854144a729c47c7f7"
+      },
+      "input_fingerprint": "eee10d0b038e9e2af75cc972c61e6bd28cf49c5ffd7508a854144a729c47c7f7",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "431c9f8a45294d50a63481a47a17438bbf8a31122e1bd8a18ca733fcda377c35"
+      },
+      "input_fingerprint": "431c9f8a45294d50a63481a47a17438bbf8a31122e1bd8a18ca733fcda377c35",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "126dc321a2a742f8722b6947c1c7914af25f535e4f088856e85b7f9f650d9585"
+      },
+      "input_fingerprint": "126dc321a2a742f8722b6947c1c7914af25f535e4f088856e85b7f9f650d9585",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d617b2c9ee44fc0dafc4d566e3398b4fd7f690acad0635e3e1ef019afae53e71"
+      },
+      "input_fingerprint": "d617b2c9ee44fc0dafc4d566e3398b4fd7f690acad0635e3e1ef019afae53e71",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "abe9d357680499710cfbc43e355790d08703adacffa364173119c1b574ad7356"
+      },
+      "input_fingerprint": "abe9d357680499710cfbc43e355790d08703adacffa364173119c1b574ad7356",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ad8b05952cabfa2e3068f3456476496680ea00a5b093312716e649346da3c49d"
+      },
+      "input_fingerprint": "ad8b05952cabfa2e3068f3456476496680ea00a5b093312716e649346da3c49d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "40b832353021b097bd384e2c6b48c237ec80f870dda452eee1f002c24cbda864"
+      },
+      "input_fingerprint": "40b832353021b097bd384e2c6b48c237ec80f870dda452eee1f002c24cbda864",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "cc26c31d484e4a561b5bdf831c42b4c9b840d30b3464b33240c954982cd74b59"
+      },
+      "input_fingerprint": "cc26c31d484e4a561b5bdf831c42b4c9b840d30b3464b33240c954982cd74b59",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": "User cancellation and required FAILED terminal only",
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "359901965ddb5991b38c684ea1e58b6492a5c61f53e04896d251aa517bbe7f55"
+      },
+      "input_fingerprint": "359901965ddb5991b38c684ea1e58b6492a5c61f53e04896d251aa517bbe7f55",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "failure_reason": "USER_CANCELLED_FOR_GOVERNANCE_RECONCILIATION",
+        "implementation_discarded": true,
+        "next_task_authorized": false,
+        "research_gate_unchanged": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "deterministic_unique_answer",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "NOT_ASSESSED_USER_CANCELLED",
+    "cross_year_regime_robustness": "NOT_ASSESSED_USER_CANCELLED",
+    "strongest_year_dependence": "NOT_ASSESSED_USER_CANCELLED",
+    "interaction_coverage_and_unresolved_interactions": "NOT_ASSESSED_USER_CANCELLED",
+    "parameter_neighborhood_stability": "NOT_ASSESSED_USER_CANCELLED",
+    "concentration_utilization_and_structural_side_effects": "NOT_ASSESSED_USER_CANCELLED",
+    "downside_and_mdd_behavior": "NOT_ASSESSED_USER_CANCELLED",
+    "turnover_cost_and_execution_sensitivity": "NOT_ASSESSED_USER_CANCELLED",
+    "benchmark_dependence": "NOT_ASSESSED_USER_CANCELLED",
+    "hindsight_and_leakage_risk": "NOT_ASSESSED_USER_CANCELLED",
+    "candidate_uniqueness_vs_alternatives": "NOT_ASSESSED_USER_CANCELLED",
+    "reproducibility_and_lineage_state": "NOT_ASSESSED_USER_CANCELLED",
+    "unresolved_material_paths": "NOT_ASSESSED_USER_CANCELLED"
+  },
+  "data_readiness": {
+    "definition_complete": "NOT_ASSESSED_USER_CANCELLED",
+    "reference_complete": "NOT_ASSESSED_USER_CANCELLED",
+    "bytes_present": "NOT_ASSESSED_USER_CANCELLED",
+    "rebuildable": "NOT_ASSESSED_USER_CANCELLED",
+    "replay_verified": "NOT_ASSESSED_USER_CANCELLED",
+    "pit_certified": "NOT_ASSESSED_USER_CANCELLED",
+    "restore_tested": "NOT_ASSESSED_USER_CANCELLED",
+    "source_provenance_integrity": "NOT_ASSESSED_USER_CANCELLED",
+    "decision_time_availability": "NOT_ASSESSED_USER_CANCELLED",
+    "legacy_engine_or_semantic_incompatibility": "NOT_ASSESSED_USER_CANCELLED",
+    "missing_source_bytes_or_coverage": "NOT_ASSESSED_USER_CANCELLED",
+    "gap_impact_classification": {}
+  },
+  "formation_coverage": [
+    {
+      "coverage_id": "USER_CANCELLED_COVERAGE",
+      "material_event": false,
+      "source_path": "RESULTS/GOV-EXACT-REF-PUBLICATION-GUARDS-20261001.source.json",
+      "source_identity": "USER_CANCELLED",
+      "expected_classification": "NO_MODEL_CHANGE",
+      "expected_event_id": null,
+      "expected_event_type": null
+    }
+  ]
+}
