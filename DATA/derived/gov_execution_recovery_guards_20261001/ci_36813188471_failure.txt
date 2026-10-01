@@ -1,0 +1,23 @@
+2026-10-01T04:09:25.0989143Z ======================================================================
+
+2026-10-01T04:09:25.0991144Z FAIL: test_missing_source_requires_preserved_exact_pre_move_inventory (tests.test_relocation_validation.RelocationValidationTests.test_missing_source_requires_preserved_exact_pre_move_inventory)
+
+2026-10-01T04:09:25.0992910Z ----------------------------------------------------------------------
+
+2026-10-01T04:09:25.0993739Z Traceback (most recent call last):
+
+2026-10-01T04:09:25.1002908Z   File "D:\a\002_TW_Stock\002_TW_Stock\tests\test_relocation_validation.py", line 52, in test_missing_source_requires_preserved_exact_pre_move_inventory
+
+2026-10-01T04:09:25.1005102Z     self.assertEqual('VALIDATED',self.validate(root,[row],p,digest)[0]['decision'])
+
+2026-10-01T04:09:25.1006249Z AssertionError: 'VALIDATED' != 'STOP_ROW'
+
+2026-10-01T04:09:25.1007546Z - VALIDATED
+
+2026-10-01T04:09:25.1008056Z + STOP_ROW
+
+2026-10-01T04:09:25.1008380Z
+
+2026-10-01T04:09:25.1008538Z
+
+2026-10-01T04:09:25.1008943Z ----------------------------------------------------------------------

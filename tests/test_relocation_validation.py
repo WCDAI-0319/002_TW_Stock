@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -42,14 +43,21 @@ class RelocationValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); row,p,digest=self.fixture(root)
             proof=Path(row['external_root'])/'source-inventory.json'
-            proof.write_text(json.dumps({'task_id':'TASK','source':row['source'],
+            # Windows preserves equivalent case/short-name spellings in saved
+            # manifests; compare normalized literal identity after relocation.
+            proof.write_text(json.dumps({'task_id':'TASK','source':row['source'].upper() if os.name=='nt' else row['source'],
                 'observation':'PRE_MOVE_SOURCE_INVENTORY','inventory':row['inventory']}),encoding='utf-8')
             shutil.rmtree(row['source'])  # disposable fixture only
             self.assertEqual('STOP_ROW',self.validate(root,[row],p,digest)[0]['decision'])
             row['source_inventory_reference']={'path':str(proof),'sha256':hashlib.sha256(proof.read_bytes()).hexdigest()}
             p.write_text(json.dumps({'task_id':'TASK','approval':'EXPLICIT_USER_APPROVAL','rows':[row]}))
             digest=hashlib.sha256(p.read_bytes()).hexdigest()
-            self.assertEqual('VALIDATED',self.validate(root,[row],p,digest)[0]['decision'])
+            result=self.validate(root,[row],p,digest)
+            self.assertEqual('VALIDATED',result[0]['decision'],result)
+            observed=json.loads(proof.read_text()); observed['source']=str(root/'repo/HISTORY/backup/different-source')
+            proof.write_text(json.dumps(observed)); row['source_inventory_reference']['sha256']=hashlib.sha256(proof.read_bytes()).hexdigest()
+            p.write_text(json.dumps({'task_id':'TASK','approval':'EXPLICIT_USER_APPROVAL','rows':[row]})); digest=hashlib.sha256(p.read_bytes()).hexdigest()
+            self.assertEqual('STOP_ROW',self.validate(root,[row],p,digest)[0]['decision'])
             proof.write_text('{}')
             self.assertEqual('STOP_ROW',self.validate(root,[row],p,digest)[0]['decision'])
 

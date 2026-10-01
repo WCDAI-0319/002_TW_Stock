@@ -44,3 +44,9 @@ CapitalRotation remains **HOLD**. After exact pushed-main-SHA successful governa
 ## Publication evidence
 
 Local package is verified; exact-SHA CI/ACK remain finalizer requirements at publication. The final receipt is the remote COMPLETE pair and exact-main governance run, reported in original TW_9 without modifying main after its green check. Manifest: `DATA/derived/gov_execution_recovery_guards_20261001/recovery_manifest.json`; test/audit logs and hashes are task-scoped there.
+
+## Corrective CI follow-up
+
+First published main `4cb7bd31d175a8b973a55909f6f221be67bbe349`, CI `36813188471`, failed one missing-source positive proof fixture (20/21 new guard tests passed). No ACK issued. The same original lock persisted CI wait and resumed ACTIVE without preflight. Windows equivalent path spelling reproduced the string-identity rejection locally; the bounded correction compares secure normalized literal paths, retains exact task/hash/inventory checks, and explicitly tests different-source rejection. Original CI assertion lacked its STOP_ROW reason; fresh CI remains required. All 21 targeted guard regressions passed in 76.720s after this correction. Failed run excerpt is preserved in `ci_36813188471_failure.txt`; earlier report/review evidence is retained.
+
+Independent corrective review: PASS_CORRECTIVE_DELTA / PASS_CONSISTENCY, 10/10 external disposable fixtures; runtime Sol6.1/xhigh at own rollout line720. Record: `ci_corrective_review_record.json`; no repo-writing authority.

@@ -920,10 +920,15 @@
   "task_changed_paths": [
     ".github/workflows/governance.yml",
     "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
     "CENTRAL/CURRENT_STATUS.md",
     "CENTRAL/MAINLINE_AUTHORIZATION.json",
     "CENTRAL/WORKSPACE_POLICY.md",
     "DATA/derived/gov_execution_recovery_guards_20261001/actual_host_evidence.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_36813188471_failure.txt",
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_guard_suite.log",
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_review.md",
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_review_record.json",
     "DATA/derived/gov_execution_recovery_guards_20261001/compatibility_suite.log",
     "DATA/derived/gov_execution_recovery_guards_20261001/deterministic_audits.json",
     "DATA/derived/gov_execution_recovery_guards_20261001/final_consistency_record.json",
@@ -1001,13 +1006,13 @@
     "SKILLS/cleanup/SKILL.md": "f0a91976df9c2c2c98a206bac1a63a3b143212d68d5d70b68f07e893858e670e",
     "tests/test_execution_recovery_guards.py": "92bbcaf9359f9719236e3f8818726516c8b6e35e4ee9c316cdfce94b51b6ce6f",
     "tests/test_host_execution_evidence.py": "e0f3bfdaf1a50af52af9f38aa8f84181fc04afff8441531681cd3a2c04748774",
-    "tests/test_relocation_validation.py": "88f042b5cc5716c7ba00787a30b2857676a39fe7d290a34b48e7ce4a7dcc8da7",
+    "tests/test_relocation_validation.py": "e193af78332006c34a585fdbf4ae67c4174cb0168f9bcec60fae86d0a8031e08",
     "tools/do_job_preflight.ps1": "2bcfb6b88f1ad1a4ca78f05b44806803b562f3c484064e0633bd5515d747b2a1",
     "tools/execution_readiness.py": "aaaf2c3adde5f55cb1e19d9ab6e355e07a4877b51105143719eb8126254339ea",
     "tools/finalize_dispatch.ps1": "b28c2a80895cddecfabdd51a429b55152fbe6f0a058e6fb0f4ef5dbe39631e7f",
     "tools/host_execution_evidence.py": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2",
     "tools/job_controller.py": "a7928760057eb4a48363e92c8a936953f7c57c17889c05150e958f06fd3c0c89",
-    "tools/relocation_validation.py": "cccf47336100b6131d24805f49a1b6264043b9f234a4d9fdaf145557954ddfc0",
+    "tools/relocation_validation.py": "dc9c0f46c3f08a153d66c5276f0b17ec30e961dfbd46870f20ad0c8a6b5998e0",
     "tools/set_executor_status.ps1": "a552f321e6937166abbb9ba7de8c8fc8e0a3eb4665ec7eceae70d5d9d9f77814",
     "tools/validate_dispatch_content.ps1": "7e60de84f25c4db586cf82bff6f62ed5d2c9dab2bc51e28e85fd0b39612c6c9d",
     "tools/validate_terminal_evidence.ps1": "5e8cddef59323f0eaa41cb1a237a597adeff20340fadd353df9d8c8427ff4203"
@@ -1015,6 +1020,22 @@
   "evidence_hashes": {
     "DATA/derived/gov_execution_recovery_guards_20261001/actual_host_evidence.json": {
       "sha256": "baf13179ebe69d9bd0810093345ac3ac46473ed6f8e23c0075fe9e0c1be0ff81",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_36813188471_failure.txt": {
+      "sha256": "571ca73126b058c24ab8d35a7009ed42d12f01c7c40d68b716b91cda462e135d",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_guard_suite.log": {
+      "sha256": "77b2cf6add606240ec635d8114dff5fc0b41c84ee251cc30d4d6790e7ae67179",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_review.md": {
+      "sha256": "87b9cd1661c8821145cf68e2aab693dda9d69ba85324efa33241d21538162032",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_review_record.json": {
+      "sha256": "283138fa67705ffd3fe2ffe944e63744ff36b0c86a564b9c6a1cda44f66157ba",
       "hash_mode": "UTF8_LF"
     },
     "DATA/derived/gov_execution_recovery_guards_20261001/compatibility_suite.log": {
@@ -1089,5 +1110,24 @@
     "normalization": "UTF8_LF_AND_TRAILING_WHITESPACE_ONLY",
     "original_preserved_runtime_copy": "tools/.runtime/codex/recovery_full_suite.log",
     "original_raw_sha256": "4538f50e66227d3cbc46a62b9f2c3ac1a0fb748b9e2b9b18a5a01e0b1f02888f"
+  },
+  "ci_correction": {
+    "failed_main_sha": "4cb7bd31d175a8b973a55909f6f221be67bbe349",
+    "failed_run_id": 36813188471,
+    "evidence": "DATA/derived/gov_execution_recovery_guards_20261001/ci_36813188471_failure.txt",
+    "observed_failure": "missing-source positive proof fixture STOP_ROW; original CI assertion did not print its reason",
+    "local_reproduction": "Equivalent uppercase Windows source proof produced SOURCE_PROOF_IDENTITY_MISMATCH with string comparison",
+    "corrective_delta": "Compare both using the same secure literal normalizer; absolute/reparse/traversal/proof hash/task/inventory guards remain",
+    "affected_paths": [
+      "tools/relocation_validation.py",
+      "tests/test_relocation_validation.py"
+    ],
+    "negative_preservation": "Different source and proof tamper must still STOP_ROW; positive assertion remains VALIDATED",
+    "verification": "21_TARGETED_TESTS_PASS_76.720S__EXACT_SHA_CI_REQUIRED",
+    "independent_review": "DATA/derived/gov_execution_recovery_guards_20261001/ci_corrective_review_record.json",
+    "independent_fixtures_passed": 10,
+    "original_runtime_log": "tools/.runtime/codex/recovery_ci_36813188471.log",
+    "original_raw_sha256": "79c0cf9d1ecbc59f6c0a987ef4ba2d3241c5ce0e3823ad5d573a2be494b6e5ce",
+    "excerpt_normalization": "UTF8_LF_AND_TRAILING_WHITESPACE_ONLY"
   }
 }

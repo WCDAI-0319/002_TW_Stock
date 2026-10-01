@@ -109,7 +109,7 @@ def validate_rows(repo, rows, authorization_path, authorization_sha256, task_id,
                 if not proof_path.is_relative_to(external): raise ValueError('SOURCE_PROOF_OUT_OF_BOUNDS')
                 if digest(proof_path)!=proof.get('sha256'): raise ValueError('SOURCE_PROOF_HASH_MISMATCH')
                 observed=json.loads(proof_path.read_text(encoding='utf-8-sig'))
-                if (observed.get('task_id')!=task_id or observed.get('source')!=str(source)
+                if (observed.get('task_id')!=task_id or literal(observed.get('source',''))!=source
                     or observed.get('inventory')!=expected or observed.get('observation')!='PRE_MOVE_SOURCE_INVENTORY'):
                     raise ValueError('SOURCE_PROOF_IDENTITY_MISMATCH')
             # Verification covers every byte and all extras, not only sampled members.
