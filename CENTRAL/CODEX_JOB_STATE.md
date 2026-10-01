@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: e50450b610793ddb2e52de6325cd05630fb495e2
+status: COMPLETE
 task_id: GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,5 +28,3 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: 8b69268780bd47aa244b14b13c47b402528d9339
-running_input_blob: ac8e26fdcf7f80aad56d191f7d90d66806a3d15b
