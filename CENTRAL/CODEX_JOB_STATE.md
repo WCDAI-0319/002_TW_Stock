@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: WAIT_EXTERNAL_EXACT_MAIN_CI: governance run 36805313839 pending on ef8780693a2fb6b31e15701e5b9119a4d198710d; audit concrete NG_HOLD; no user input needed for CI/ACK continuation
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: ef8780693a2fb6b31e15701e5b9119a4d198710d
 task_id: GOV-AI-DOT61-POSTCHECK-20261001
 task_class: governance_audit
