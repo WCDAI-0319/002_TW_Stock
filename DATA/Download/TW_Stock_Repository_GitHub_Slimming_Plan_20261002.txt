@@ -10,16 +10,56 @@ Date: 2026-10-02
 Task authority: explicit user instruction
 Mode: ONE CONTINUOUS TASK — do not split into staged dispatches.
 
-DISPATCH PUBLICATION CONTRACT HARDENING
-This task also implements one persistent governance correction in the canonical WHEN owner, CENTRAL/WORKSPACE_POLICY.md, so future chat/session changes do not recreate malformed READY dispatches.
-Required rule, without creating a second controller/checker:
-- Before publishing READY, the coordinator must derive the dispatch contract from the exact dispatch_base_commit, not chat memory.
-- Declare scope_paths before Skill selection. Derive the complete required project Skill set from task_class + path_skill_requirements using the existing canonical routing policy/router. use_skills and required_skills must match that derived set exactly; do not hand-add an otherwise irrelevant project Skill. Task-specific needs are expressed through truthful scope/path ownership, not by bypassing routing.
-- For GOVERNANCE_REOPEN / GOVERNANCE_TRANSITION, the declared ingress must carry the exact task-bound USER_AUTHORIZED_* metadata required by preflight and match the READY pair.
-- Stable runtime level/profile must come from CENTRAL/AI_RUNTIME_LEVELS.json, and READY must bind executor_thread_id + execution_checkout to the intended executor identity before publication.
-- CODEX_INPUT/CODEX_JOB_STATE must be re-read from remote after final write; pair fields must match and CODEX_JOB_STATE.input_hash_or_blob must equal the final CODEX_INPUT blob.
-- READY publication is forbidden if any of the above cannot be derived/validated from canonical repo truth. Fail before handing the task to Codex rather than using Codex preflight as the first dispatch-construction validator.
-- Keep this rule only in the canonical workflow owner and checked projection as needed; do not duplicate it across README/AGENTS/Skills.
+DISPATCH CONTRACT GOVERNANCE HARDENING
+This same task must also establish the permanent canonical dispatch-construction contract so future coordinators can create a valid READY transaction from repository truth without relying on chat memory.
+
+Canonical ownership:
+- Create `CENTRAL/DISPATCH_CONTRACT.md` as the single human-readable owner of READY construction requirements, dispatch publication rules, and common preflight-failure prevention.
+- `CENTRAL/WORKSPACE_POLICY.md` keeps lifecycle/authority/WHEN semantics and points to `CENTRAL/DISPATCH_CONTRACT.md`; do not duplicate the detailed READY checklist or error table there.
+- `README.md` Start Here / Authority Map must state that when work involves creating, modifying, repairing, resuming, or validating a dispatch, `CENTRAL/DISPATCH_CONTRACT.md` is a mandatory exact pointer in normal incremental recovery.
+- `CENTRAL/CURRENT_STATUS.md` remains current-state only; do not turn it into a permanent dispatch manual.
+- Existing `CENTRAL/SKILL_ROUTING_POLICY.json`, runtime mapping, preflight, router and readiness tooling remain machine truth/projection; do not create a second controller/checker.
+
+`CENTRAL/DISPATCH_CONTRACT.md` must define at minimum:
+1. Exact READY build order:
+   - fetch/re-read current main and gpt-dispatch;
+   - choose exact dispatch_base_commit and verify no conflicting active task;
+   - derive authority_mode from current MAINLINE_AUTHORIZATION + terminal ACTIVE_JOB_CONTRACT;
+   - declare truthful scope_paths before Skill selection;
+   - derive exact project Skills from task_class + path_skill_requirements at the exact dispatch base;
+   - bind any GOVERNANCE_REOPEN / GOVERNANCE_TRANSITION ingress with exact USER_AUTHORIZED_* task metadata;
+   - resolve stable runtime from AI_RUNTIME_LEVELS and bind executor_thread_id + execution_checkout;
+   - write CODEX_INPUT;
+   - bind CODEX_JOB_STATE to the final CODEX_INPUT blob and matching pair fields;
+   - remote re-read the final pair/ingress;
+   - run the existing dispatch/readiness validation against the intended execution checkout before handing the task to Codex.
+2. A fail-before-READY rule: Codex preflight is an execution gate, not the first validator of coordinator-built dispatch syntax/semantics. If the coordinator cannot prove the READY contract, do not publish READY.
+3. Common preflight failures and prevention, including at least:
+   - MISS_MODEL / native runtime mismatch;
+   - missing or mismatched executor_thread_id / execution_checkout;
+   - GOVERNANCE_REOPEN or GOVERNANCE_TRANSITION task-bound ingress missing/mismatch;
+   - exact dispatch-base Skill selection mismatch, missing/irrelevant/duplicate Skill;
+   - scope_paths omitted or inconsistent with intended changed-owner paths;
+   - CODEX_INPUT/CODEX_JOB_STATE pair mismatch or stale input_hash_or_blob;
+   - stale dispatch_base_commit / moved main;
+   - active task / lock conflict;
+   - wrong authority_mode / Job mismatch / 2026 mismatch;
+   - dispatch write-scope violations or undeclared ingress;
+   - dirty/intended execution checkout readiness failure.
+4. Explicit distinction:
+   - task-class Skills are derived, not guessed;
+   - path-owner Skills are added because truthful scope requires them;
+   - do not bypass routing by hand-adding a Skill that the exact-base policy considers irrelevant.
+5. Recovery rule:
+   - Standard incremental read stays `README -> CURRENT_STATUS -> active CODEX_INPUT/CODEX_JOB_STATE -> ROADMAP -> necessary exact pointers`.
+   - README must make DISPATCH_CONTRACT a mandatory exact pointer whenever the current action is dispatch creation/modification/repair/resume/readiness, so a fresh conversation following the normal read order cannot miss it.
+6. Single Canonical Artifact Rule applies to this documentation too: one detailed dispatch contract only; other files point to it.
+
+Regression / acceptance:
+- Extend existing dispatch/preflight/router/readiness tests; do not create a parallel checker.
+- Add tests or fixtures proving malformed READY construction fails before executor handoff for the failure classes above, and a correctly constructed repository_cleanup READY with MODEL/CODE/DATA/governance scope derives the exact current Skill set.
+- Preserve existing executor STOP semantics: executor still never repairs a preflight STOP.
+- The governance hardening must be completed inside this same slimming task before terminal COMPLETE.
 
 PURPOSE
 Reduce repository working-tree bloat and GitHub/Git history bloat without changing research/model truth, current authority, frozen evidence semantics, or active model behavior. Preserve only canonical current artifacts and necessary unique evidence.
