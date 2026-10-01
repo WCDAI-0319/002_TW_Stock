@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Await exact-main governance CI run 36888458867 for 1b8ff48b2c24373ceceadc5ed8a8f0e6b4215bfe; finalizer evidence pushed, ACK fail-closed REMOTE_WORKFLOW_PENDING
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 1b8ff48b2c24373ceceadc5ed8a8f0e6b4215bfe
 task_id: GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001
 task_class: governance_repair
