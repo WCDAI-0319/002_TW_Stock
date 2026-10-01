@@ -25,8 +25,8 @@ executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/data/SKILL.md
 required_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/data/SKILL.md
-
 scope_paths: MODEL/**, CODE/**, DATA/**, HISTORY/**, RESULTS/**, docs/**, CENTRAL/**, SKILLS/**, tools/**, tests/**, .github/**, README.md, AGENTS.md
+
 # Repository / GitHub Slimming — One Continuous Task
 
 authority:
