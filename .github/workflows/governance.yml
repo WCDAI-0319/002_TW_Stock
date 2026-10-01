@@ -8,6 +8,14 @@ jobs:
         with: {fetch-depth: 2}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Ensure the exact active runtime base is available
+        run: |
+          $runtimeBase = (Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json).base_commit
+          if ($runtimeBase) {
+            git cat-file -e "$runtimeBase^{commit}" 2>$null
+            if ($LASTEXITCODE -ne 0) { git fetch --no-tags origin $runtimeBase }
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - run: python -m unittest tests.test_gpt_dispatch_write_scope tests.test_dispatch_payload_limits tests.test_dispatch_running_lock tests.test_preflight_governance_transition tests.test_remote_governance_verification tests.test_terminal_workflow_reliability tests.test_jev_checkpoints tests.test_model_version_audit tests.test_model_reference_audit tests.test_model_reference_ownership_audit tests.test_module_dependency_audit
       - run: python -m unittest tests.test_preflight_governance_reopen
       - run: python -m unittest tests.test_research_conclusion_regression tests.test_research_knowledge_ownership tests.test_repository_ownership_audit

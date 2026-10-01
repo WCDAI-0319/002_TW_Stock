@@ -23,6 +23,7 @@ MUTABLE_PATHS = {
     'tools/workflow_policy_projection.py', 'tools/governance_contract_audit.py',
     'tools/gov_ai_routing_audit.py', 'tests/test_work_unit_router.py',
     'tests/test_govauto2_continuation.py', 'tests/test_workflow_policy_projection.py',
+    'tests/test_jev_checkpoints.py',
     'tests/test_gov_ai_routing_dot.py', '.github/workflows/governance.yml',
     'HISTORY/backup/BACKUP_HISTORY.md', REPORT, APPROVED_PLAN,
 }

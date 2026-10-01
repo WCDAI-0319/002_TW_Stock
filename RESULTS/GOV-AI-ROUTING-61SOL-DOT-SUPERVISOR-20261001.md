@@ -20,7 +20,7 @@ Dot is the primary continuity supervisor; Codex is the canonical repo executor/s
 
 ## Preservation and rollback
 
-The new scoped backup at `HISTORY/backup/2026-10-01-gov-ai-routing-dot61/manifest.json` preserves 17 original governance/config/tooling/test/CI/index files with exact RAW_BYTES SHA256 and rollback instructions. A scoped `.gitattributes` disables backup text conversion. All listed backup bytes were reverified. The existing finalizer may update only its architecture-review cadence metadata within the same backed-up scope; the separate independent post-change check remains pending.
+The new scoped backup at `HISTORY/backup/2026-10-01-gov-ai-routing-dot61/manifest.json` preserves 18 original governance/config/tooling/test/CI/index files with exact RAW_BYTES SHA256 and rollback instructions. A scoped `.gitattributes` disables backup text conversion. All listed backup bytes were reverified. The existing finalizer may update only its architecture-review cadence metadata within the same backed-up scope; the separate independent post-change check remains pending.
 
 The previously approved hygiene relocation was independently reverified: 25 files / 282,570 bytes match both preserved external destinations and the external source SHA256 inventory. The original path is absent by authorized relocation. The external manifest is `C:/Users/User/Documents/Codex/2026-10-01/task/preserved_backups/govauto2-preflight-remediation-20261001/movement_manifest.json`; this task neither moved nor deleted that evidence again.
 
@@ -34,7 +34,9 @@ Required local gates are composed authority, workflow projection, routing/superv
 
 The 11 lifecycle checkpoints retain separate model/data readiness dimensions and the prior research/source qualifications. Deterministically unique or irrelevant decisions record explicit valid skips. The mandatory next-task advisory records the actual environment fallback when Jev is unavailable; it cannot bypass the user-ordered gate or close material research paths. No credentials or raw research payloads are stored.
 
-Final Rule Audit counts: Semantic Conflicts 0; Logic Conflicts 0; AGENTS Conflicts 0; WORKSPACE_POLICY Conflicts 0; README Responsibility Violations 0; Rule/Authority Duplications 0; Responsibility Overlaps 0; Legacy Residues 0; Wrong-location Artifacts 0; Version/Generation Conflicts 0; Dead/Stale References 0; Missing Registrations/Documentation 0; Orphan/Redundant Artifacts 0; Unexpected Conflicts 0; Navigation/Signpost Violations 0; Repairs Applied 5; User Decisions Required 0; Total Unresolved 0; Status `PASS` after the recorded local gates.
+Final Rule Audit counts: Semantic Conflicts 0; Logic Conflicts 0; AGENTS Conflicts 0; WORKSPACE_POLICY Conflicts 0; README Responsibility Violations 0; Rule/Authority Duplications 0; Responsibility Overlaps 0; Legacy Residues 0; Wrong-location Artifacts 0; Version/Generation Conflicts 0; Dead/Stale References 0; Missing Registrations/Documentation 0; Orphan/Redundant Artifacts 0; Unexpected Conflicts 0; Navigation/Signpost Violations 0; Repairs Applied 6; User Decisions Required 0; Total Unresolved 0; Status `PASS` after the recorded local gates.
+
+Initial remote run `36800802647` on `48c023223901ead6ecb394b5a4a24b68c96970d9` failed one stale test assertion that hard-coded the prior GOVAUTO2 Next Gate token. The corrected test derives the exact token from canonical `current_task`, preserving its 2026/Freeze assertions. CI now fetches the exact canonical runtime base when a shallow checkout omits it, so same-lock corrective commits retain the original migration-scope proof. COMPLETE ACK requires successful CI on the corrective main SHA.
 
 ## Terminal and next gate
 

@@ -300,7 +300,9 @@ class JevCheckpointTests(unittest.TestCase):
                 self.assertFalse(authorization.get('active_task_id'))
                 self.assertEqual(contract['task_id'],authorization['last_completed_task_id'])
             self.assertIn(contract['task_id'], current)
-            self.assertIn('GOVAUTO2', current.split('## Next Gate', 1)[1])
+            expected_token = contract['current_task']['terminal_status_sync_token']
+            self.assertTrue(expected_token)
+            self.assertIn(expected_token, current.split('## Next Gate', 1)[1])
             historical = preserved_terminal_contract(ROOT, contract)
             self.assertFalse(historical['uses_2026_outcomes'])
             return

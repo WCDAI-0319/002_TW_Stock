@@ -24,7 +24,7 @@
   },
   "backup_integrity": {
     "manifest": "HISTORY/backup/2026-10-01-gov-ai-routing-dot61/manifest.json",
-    "entries_verified": 17,
+    "entries_verified": 18,
     "status": "PASS",
     "hash_mode": "RAW_BYTES"
   },
@@ -55,6 +55,7 @@
     "HISTORY/backup/BACKUP_HISTORY.md",
     ".codex/config.toml",
     "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "tests/test_jev_checkpoints.py",
     "tools/gov_ai_routing_audit.py",
     "tests/test_gov_ai_routing_dot.py"
   ],
@@ -379,7 +380,8 @@
   "verification": {
     "governance_regression_suite": {
       "status": "PASS",
-      "tests": 227
+      "tests": 227,
+      "reverified_after_terminal_sync_and_ci_correction": true
     },
     "final_focused_suite": {
       "status": "PASS",
@@ -422,7 +424,7 @@
     "Navigation/Signpost Violations": 0,
     "User Decisions Required": 0,
     "Total Unresolved": 0,
-    "Repairs Applied": 5,
+    "Repairs Applied": 6,
     "Status": "PASS",
     "scan_surface": {
       "CENTRAL": {
@@ -1444,13 +1446,13 @@
     {
       "path": ".github/workflows/governance.yml",
       "before_backup_raw_sha256": "8cff668821cef6b4633adb71254750f99ad0b35f6b5ef25b5def14c3f14ef438",
-      "after_utf8_lf_sha256": "65a25753b46fa8730720049d6ac8155abb2e6b78031ccd43176b8ef359c2e520",
+      "after_utf8_lf_sha256": "c2084861a6153fab871159abaa095175a4aaa96f88e526643a104c2317dc41a1",
       "finalizer_owned_cadence": false
     },
     {
       "path": "HISTORY/backup/BACKUP_HISTORY.md",
       "before_backup_raw_sha256": "1c6dfdc0956943a8beaecb128fa853f07be9927eb693e9363f187790f67c302d",
-      "after_utf8_lf_sha256": "0cef361cb86490bfd2b5a24ccfb16955fb5a0afe7aa5e313f97af0fdb255f96b",
+      "after_utf8_lf_sha256": "4bd065bca07c3b4021135685a6c302414893338ab6d993e102f33f972d27ddb0",
       "finalizer_owned_cadence": false
     },
     {
@@ -1462,8 +1464,24 @@
     {
       "path": "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
       "before_backup_raw_sha256": "756937360fd08bbdd667a8415d4ce0fce2074f04577ee9e156d70cacb74b7868",
-      "after_utf8_lf_sha256": "d59be1f94f8333f4c4b896bb85b874ef5d77398e174755fb33183f8c5c24e5f1",
+      "after_utf8_lf_sha256": "dd8e563ac463bcd4c16ef463e1be755dcf3fd443d24caaab51132fb9f26f5c5c",
       "finalizer_owned_cadence": true
+    },
+    {
+      "path": "tests/test_jev_checkpoints.py",
+      "before_backup_raw_sha256": "3bdf5f531dff2b57536e8a33b2628592645423dbb4b8bbddc475331952b7f903",
+      "after_utf8_lf_sha256": "9ca610a04362fc944812bc9004f7979372c12ec16f25e04201f7faaec7e9058a",
+      "finalizer_owned_cadence": false
     }
-  ]
+  ],
+  "ci_correction": {
+    "failed_sha": "48c023223901ead6ecb394b5a4a24b68c96970d9",
+    "failed_run_id": 36800802647,
+    "failure_count": 1,
+    "cause": "Stale GOVAUTO2-only Next Gate assertion",
+    "repair": "Derive exact token from canonical current_task; keep 2026/Freeze protection; fetch exact runtime base when shallow",
+    "local_full_regressions_reverified": 227,
+    "same_lock": true,
+    "no_preflight_rerun": true
+  }
 }
