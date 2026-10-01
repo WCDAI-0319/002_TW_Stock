@@ -108,3 +108,32 @@ Required:
 Complete this as one governance task. Critical defects in this retry-guard implementation may be repaired inside the same task. Noncritical hardening/capability findings are BACKLOG/EVIDENCE_ONLY and do not spawn another governance task.
 
 At terminal, confirm Job4.5/V4 and all protected research boundaries are unchanged.
+
+
+## Runtime-routing simplification delta (user-authorized before RUNNING)
+
+The user explicitly rejects mandatory Sol XHigh selection for this and future automatic routing.
+
+Required correction:
+
+- `SOL_HIGH` and `SOL_XHIGH` are automatic/recommended profiles, not user gates.
+- A task may recommend XHigh, but preflight / router / supervisor must **not fail solely because the current host session is Sol High rather than Sol XHigh**.
+- Do not require the user to manually select XHigh for ordinary automatic execution.
+- XHigh may be selected automatically when the host/runtime supports that route; otherwise continue lawfully at Sol High with the recommendation/effective runtime recorded.
+- Only truly manual profiles (`ASTRA_HIGH/XHIGH/MAX`, `PRO`) remain explicit-user-command gated.
+- Dispatches must not write `execution_profile`, `runtime_model`, or `runtime_reasoning_effort` as mandatory identity fields unless the user explicitly requests a runtime override or a genuinely manual-only profile is authorized.
+- Runtime recommendation must not be confused with execution permission.
+
+### Single-owner / anti-duplication requirement
+
+Keep one human authority for routing semantics: `CENTRAL/WORKSPACE_POLICY.md`.
+
+`CENTRAL/SKILL_ROUTING_POLICY.json` may remain only as a checked/generated machine projection.
+
+Remove unnecessary independent hard-coded task-floor truth from runtime implementation where practical: router/runtime code should consume the checked projection rather than maintain a second manually synchronized semantic table. If a tiny implementation constant must remain for bootstrap safety, it must be generated/derived or mechanically verified and must not act as an independent policy owner.
+
+The completed implementation must demonstrate:
+- Sol High can execute a governance_repair whose recommendation is XHigh without a runtime-mismatch STOP;
+- XHigh remains a recommendation/automatic escalation, not a user gate;
+- Astra/Pro manual-only gates remain intact;
+- policy -> projection -> runtime has one authority chain and no conflicting duplicate owners.
