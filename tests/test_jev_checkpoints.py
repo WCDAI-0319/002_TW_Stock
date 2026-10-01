@@ -243,12 +243,16 @@ class JevCheckpointTests(unittest.TestCase):
         authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
         if contract.get('schema_version') == 3:
             authority = load_effective_authority(ROOT)
+            self.assertIn(contract['status'], {'ACTIVE','COMPLETE','BLOCKED','FAILED'})
             if contract['status']=='ACTIVE':
                 self.assertEqual(contract['task_id'], authorization['active_task_id'])
-            else:
-                self.assertEqual('COMPLETE',contract['status'])
+            elif contract['status']=='COMPLETE':
                 self.assertFalse(authorization.get('active_task_id'))
                 self.assertEqual(contract['task_id'],authorization['last_completed_task_id'])
+            else:
+                self.assertFalse(authorization.get('active_task_id'))
+                self.assertEqual(contract['task_id'],authorization['last_terminal_task_id'])
+                self.assertEqual(contract['status'],authorization['last_terminal_task_status'])
             self.assertEqual(contract['task_id'], contract['current_task']['task_id'])
             self.assertEqual(contract['mainline_job'], authority['job'])
             contract = preserved_terminal_contract(ROOT, contract)
@@ -292,13 +296,16 @@ class JevCheckpointTests(unittest.TestCase):
         current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
         if contract.get('schema_version') == 3:
-            self.assertIn(contract['status'], {'ACTIVE','COMPLETE'})
+            self.assertIn(contract['status'], {'ACTIVE','COMPLETE','BLOCKED','FAILED'})
             if contract['status']=='ACTIVE':
                 self.assertEqual(contract['task_id'], authorization['active_task_id'])
-            else:
-                self.assertEqual('COMPLETE',contract['status'])
+            elif contract['status']=='COMPLETE':
                 self.assertFalse(authorization.get('active_task_id'))
                 self.assertEqual(contract['task_id'],authorization['last_completed_task_id'])
+            else:
+                self.assertFalse(authorization.get('active_task_id'))
+                self.assertEqual(contract['task_id'],authorization['last_terminal_task_id'])
+                self.assertEqual(contract['status'],authorization['last_terminal_task_status'])
             self.assertIn(contract['task_id'], current)
             expected_token = contract['current_task']['terminal_status_sync_token']
             self.assertTrue(expected_token)
