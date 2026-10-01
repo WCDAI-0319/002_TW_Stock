@@ -1,0 +1,313 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+  "plausible_next_step": false,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "Selected governance seam; no domain readiness or next task"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "866d62a6027086e53c5ce7e56a8b64bbd3ef327a4382b14a7704b458c77bff5b"
+      },
+      "input_fingerprint": "866d62a6027086e53c5ce7e56a8b64bbd3ef327a4382b14a7704b458c77bff5b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "Selected governance seam; no domain readiness or next task"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a68c6c7a9f15c08e29882afbef178e45b5cfc59c7128af4db958ca4e75635e98"
+      },
+      "input_fingerprint": "a68c6c7a9f15c08e29882afbef178e45b5cfc59c7128af4db958ca4e75635e98",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "Selected governance seam; no domain readiness or next task"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ebad7dd7fad14292c5366efca6ae1dfb0a5599e293e3aa33a44ff22286110ce4"
+      },
+      "input_fingerprint": "ebad7dd7fad14292c5366efca6ae1dfb0a5599e293e3aa33a44ff22286110ce4",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "No applicable model/data/cleanup decision"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7fb58e0a644760b69ff40060892a769a57104b7eed7032972349aef2067425c2"
+      },
+      "input_fingerprint": "7fb58e0a644760b69ff40060892a769a57104b7eed7032972349aef2067425c2",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "No applicable model/data/cleanup decision"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "fa0c8ececded80617e6b103d4139e71dd3a926e0eb493aee30a5509cf7c0492e"
+      },
+      "input_fingerprint": "fa0c8ececded80617e6b103d4139e71dd3a926e0eb493aee30a5509cf7c0492e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "No applicable model/data/cleanup decision"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d95242e9f46c76170e903a03847bf14d8f08ca891e363663914874decb7c8651"
+      },
+      "input_fingerprint": "d95242e9f46c76170e903a03847bf14d8f08ca891e363663914874decb7c8651",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "No applicable model/data/cleanup decision"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8bbe76d029ccdc3d93ceef3bec94aff36faa82a33a86ebc60a2f3b161c67fc3b"
+      },
+      "input_fingerprint": "8bbe76d029ccdc3d93ceef3bec94aff36faa82a33a86ebc60a2f3b161c67fc3b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "Selected governance seam; no domain readiness or next task"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c19c62b5ba7bc99d90c6037753e450e263d8cf726a0a8d0f51441d2fc19665a9"
+      },
+      "input_fingerprint": "c19c62b5ba7bc99d90c6037753e450e263d8cf726a0a8d0f51441d2fc19665a9",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "No applicable model/data/cleanup decision"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3d21526ea27fe42d8a2fe3447357528d1f8115d64c53f70c37567a49006bb3c3"
+      },
+      "input_fingerprint": "3d21526ea27fe42d8a2fe3447357528d1f8115d64c53f70c37567a49006bb3c3",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "Selected governance seam; no domain readiness or next task"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9f0a5eab01171173f50515858982ee666226aa3c6d9c42b07c2760bd935962af"
+      },
+      "input_fingerprint": "9f0a5eab01171173f50515858982ee666226aa3c6d9c42b07c2760bd935962af",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "task_id": "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+        "scope": "Selected governance seam; no domain readiness or next task"
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "06b72a94bd969cd0fd7a169f82fc1d4169090c801fcf7b04a11074fb73685d10"
+      },
+      "input_fingerprint": "06b72a94bd969cd0fd7a169f82fc1d4169090c801fcf7b04a11074fb73685d10",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "single_writer": true,
+        "no_follow_on": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "UNKNOWN",
+    "cross_year_regime_robustness": "UNKNOWN",
+    "strongest_year_dependence": "UNKNOWN",
+    "interaction_coverage_and_unresolved_interactions": "UNKNOWN",
+    "parameter_neighborhood_stability": "UNKNOWN",
+    "concentration_utilization_and_structural_side_effects": "UNKNOWN",
+    "downside_and_mdd_behavior": "UNKNOWN",
+    "turnover_cost_and_execution_sensitivity": "UNKNOWN",
+    "benchmark_dependence": "UNKNOWN",
+    "hindsight_and_leakage_risk": "UNKNOWN",
+    "candidate_uniqueness_vs_alternatives": "UNKNOWN",
+    "reproducibility_and_lineage_state": "UNKNOWN",
+    "unresolved_material_paths": "UNKNOWN"
+  },
+  "data_readiness": {
+    "definition_complete": "UNKNOWN",
+    "reference_complete": "UNKNOWN",
+    "bytes_present": "UNKNOWN",
+    "rebuildable": "UNKNOWN",
+    "replay_verified": "UNKNOWN",
+    "pit_certified": "UNKNOWN",
+    "restore_tested": "UNKNOWN",
+    "source_provenance_integrity": "UNKNOWN",
+    "decision_time_availability": "UNKNOWN",
+    "legacy_engine_or_semantic_incompatibility": "UNKNOWN",
+    "missing_source_bytes_or_coverage": "UNKNOWN",
+    "gap_impact_classification": {}
+  },
+  "scope_note": "Readiness unassessed; inherited research gates unchanged."
+}

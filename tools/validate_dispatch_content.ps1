@@ -38,6 +38,11 @@ if ($ValidateRequiredSkills) {
         git cat-file -e "$base`:$skillPath" 2>$null
         if ($LASTEXITCODE -ne 0) { throw "required safety skill is absent at dispatch base: $skillPath" }
     }
+    $selectionPython = (Get-Command python -ErrorAction Stop).Source
+    $selectionRepo = (git rev-parse --show-toplevel).Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'Skill selection repository unreadable' }
+    & $selectionPython (Join-Path $PSScriptRoot 'skill_router.py') selection --repo $selectionRepo --input $InputPath --base $base
+    if ($LASTEXITCODE -ne 0) { throw 'required Skill selection fails the exact dispatch-base policy' }
 }
 
 $dispatchLines = @(Get-Content -LiteralPath $InputPath | ForEach-Object { Normalize-Line $_ } | Where-Object { $_.Length -ge 32 })

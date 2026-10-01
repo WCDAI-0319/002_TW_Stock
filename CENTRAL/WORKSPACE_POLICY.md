@@ -41,12 +41,30 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 
 ## Skill-First Dispatch Contract
 
-- Skill owns HOW; dispatch owns WHAT. When an applicable skill exists, a dispatch references it rather than repeating its SOP.
-- Normal dispatch fields are `task_id`, `use_skills`, `authority`, `target`, `delta`, `boundaries`, and `completion`. `use_skills` is an ordered comma-separated list of repository-relative `SKILL.md` paths.
-- Dispatch authors declare only skills actually needed by the bounded task. `use_skills` is not a conservative all-skills superset; broader phase/job closure skills are allowed only when that closure needs them.
-- `required_skills` is reserved for a skill whose absence makes the task unsafe or incorrect. Before publishing READY, the author validates each declared required path at `dispatch_base_commit` with `tools/validate_dispatch_content.ps1 -ValidateRequiredSkills`; a missing path is corrected before READY. Preflight repeats a local existence check as a fail-closed second line of defense.
-- When `CENTRAL/SKILL_ROUTING_POLICY.json` is present, each new READY dispatch declares one exact `task_class`. Its policy-selected chain is resolved during preflight and recorded in the durable RUNNING state. `use_skills` remains the ordered repository-relative project-skill list; `additional_skills` may add an exact `global:<name>` or project skill reference, and `skill_route_override` may choose another declared policy class. Project-local skills with the same exact name take precedence; missing selected/required skills fail closed and neither similarly named skills nor fuzzy task prose may substitute.
-- The active Job Decision Envelope composes SPEC + ROADMAP(active Job) + MAINLINE_AUTHORIZATION + thin ACTIVE_JOB_CONTRACT + task delta. GPT/PGT coordinator owns material Job planning (`wayfinder -> grill-with-docs -> questionnaire -> user answers -> to-spec -> freeze approved envelope`); Codex/local executor owns repository synchronization and execution from that approved envelope. An executor must not recreate launch planning as a Codex HITL step. Internal dispatches inherit canonical owners by exact pointer and state only a bounded delta. `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` records 7-day, 50-dispatch, and Roadmap-transition signals as coalesced `ARCH_REVIEW_DUE`, surfaced at a natural task/Job boundary. DUE never blocks an authorized in-envelope task or interrupts ACTIVE work. A successful read-only review resets the baseline; a review is not self-counted. ROADMAP cross-Job transition remains the only normal transition user gate.
+WORKSPACE_POLICY is the sole WHEN owner. Selected project Skills solely own HOW: reads, pre-checks, work, post-checks, major/full checks, evidence and fail-closed procedure. Dispatch states WHAT and references the selected procedures; global skills are supporting methods, never competing project trigger owners.
+
+| Situation / task_class | Required project Skills |
+|---|---|
+| governance_audit | workspace-hygiene, rule_audit |
+| governance_repair | workspace-hygiene, rule_audit, backup |
+| repository_cleanup / architecture_cleanup | workspace-hygiene, rule_audit, backup, cleanup |
+| research_data | research, data |
+| research / data | corresponding research / data Skill |
+| validation / freeze_validation; Candidate, baseline or model lifecycle change | validation |
+| optimize; Candidate search / formation | research, optimize, validation |
+| performance / profit_sum | corresponding fixed-package evaluation Skill |
+| release; explicitly authorized production milestone | workspace-hygiene, backup, data, validation, performance, release |
+| documentation / ordinary code / review | declared task-class supporting methods; affected paths add only the required project owner |
+
+The one machine block below projects this table and existing task classes/bundles; it is part of this policy. `path_skill_requirements` catches changed-owner omissions at terminal, including a misclassified documentation task changing MODEL/CODE. Task class plus changed paths must select every required procedure. Optional dispatch `scope_paths` contains exact comma-separated affected repo-relative paths and is checked before acquisition; terminal/CI also check the actual Git delta. A declared `use_skills` list missing a required project Skill is STOP; irrelevant extra project Skills are rejected. An omitted project declaration for a routed project task is also STOP. Global supporting methods retain exact-name precedence and explicit override/addition behavior; they cannot remove a project requirement. `required_skills` validates exact paths and cannot substitute for actual procedure selection.
+
+Governance repair, repository/architecture cleanup, Candidate/Freeze validation and release are major nodes: the selected Skills execute their own major/full checks. Dependency composition is encoded once here; no Skill copies another Skill's procedure. Read-only audits and simple verification do not expand to unrelated validation/data/research work. Terminal changed-owner checks can require a missing Skill but cannot grant new task authority.
+
+Selected Skills declare their executable post-checks and manual evidence requirements in their own `skill-postchecks` block. Their completion receipts bind exact task/input/base/status, Skill and command-source hashes, check results and evidence. All terminal statuses require successful closure post-checks and evidence-integrity observations; these prove legal closure, not successful task work. COMPLETE requires all selected work completed; FAILED/BLOCKED retain honest failed/skipped work with reasons in the primary evidence. Generic lifecycle verifies this completeness/integrity, never independently selects or runs domain validators. Remote CI runs universal lifecycle tests and only selected Skills' declared checks for the exact committed task; missing, stale or inconsistent receipts fail closed.
+
+Only selected Skills are read for execution. Rule Audit reads other affected owner files solely when its approved audit scope needs them; that is source inspection, not invoking those Skills. Unchanged verified pointers remain reusable and RESULTS/HISTORY stay cold/on-demand.
+
+The active Job envelope and coordinator/executor planning ownership remain unchanged. Deferred architecture review is advisory at natural boundaries; DUE cannot interrupt an authorized ACTIVE task. Runtime and Jev choices remain advisory under the exact existing permission gates.
 
 ## Workflow Governance And Delegation
 
@@ -65,7 +83,292 @@ Normal recovery reads README -> CURRENT_STATUS -> active control pair -> exact n
 The following machine block is the human-owned routing contract. `tools/workflow_policy_projection.py` verifies its SHA256 and projected fields in `CENTRAL/SKILL_ROUTING_POLICY.json`; the JSON is an enforcement artifact, not a second policy owner.
 
 ```workflow-routing-projection
-{"skill_bundles":{"governance_audit":["workspace-hygiene","rule_audit"],"governance_repair":["workspace-hygiene","rule_audit","backup","rule_audit","workspace-hygiene"],"repository_cleanup":["workspace-hygiene","rule_audit","backup","cleanup","workspace-hygiene"],"architecture_cleanup":["workspace-hygiene","rule_audit","backup","cleanup","rule_audit","workspace-hygiene"]},"jev_delegation":["DECIDE","DECIDE_WITH_GUARDS","ADVISE_ONLY"],"reserved_gates":["freeze_or_production","job_transition","2026_outcomes","hard_guard_relaxation","new_paid_access_or_credential","unique_evidence_deletion","irreversible_action","unresolved_material_strategy_choice","primary_kpi_change","g_material_defense_tradeoff","job_floor_after_exhaustion","annual_deficit_after_exhaustion","jackpot_material_tradeoff","nonautomatic_runtime_activation"],"continuation":{"authority":"COMPOSED_CANONICAL","task_complete_is_job_complete":false,"next_task_jev_checkpoint":"NEXT_TASK_REVIEW","next_task_jev_required":true,"jev_dispositions":["DO_NOW","DEFER","NO_ACTIONABLE_VALUE","CLOSED_BY_EVIDENCE"],"supervisor_actions":["START_READY","MONITOR_RUNNING","RESUME_INTERRUPTED","WAIT_EXTERNAL_OR_CI","PUBLISH_NEXT_SAME_JOB_READY","USER_GATE","JOB_COMPLETE","BLOCKED_EXHAUSTED","REJECT_CONFLICT"],"superseded_task_ids":["GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930"],"supervisor_role":"SUPERVISOR","current_actor":"DOT","canonical_executor":"CODEX_SINGLE_WRITER","permission_layer":"VENDOR_INDEPENDENT_DETERMINISTIC","governance_terminal_requires_new_user_command":true,"governance_next_ready_auto_publish":false,"capability_gap_blocks_research":false},"manual_authorization_scope":["parent_task_id","work_unit_id","profile","EXPLICIT_USER_COMMAND"],"task_levels":{"mechanical":"LEVEL_1","fixed_replay":"LEVEL_2","bounded_semantic":"LEVEL_3","ordinary_research":"LEVEL_3","implementation":"LEVEL_3","bug_fix":"LEVEL_3","causal_reconciliation":"LEVEL_3","hard_causal":"LEVEL_4","pit_semantics":"LEVEL_4","cross_module_transfer":"LEVEL_4","governance_repair":"LEVEL_4","architecture":"LEVEL_4","architecture_ceiling":"LEVEL_4","terminal_integration":"LEVEL_4"},"runtime_mapping_owner":"CENTRAL/AI_RUNTIME_LEVELS.json","automatic_levels":["LEVEL_1","LEVEL_2","LEVEL_3","LEVEL_4","LEVEL_5"],"automatic_ceiling_level":"LEVEL_5","escalation_level":"LEVEL_4","retry_accounting":{"automatic_retries":2,"identity":["work_unit","normalized_root_cause","retry_path"],"owner":"origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md","exhausted_action":"AUTHORIZED_ALTERNATIVE_ELSE_EVIDENCE_BLOCKER"}}
+{
+  "skill_bundles": {
+    "governance_audit": [
+      "workspace-hygiene",
+      "rule_audit"
+    ],
+    "governance_repair": [
+      "workspace-hygiene",
+      "rule_audit",
+      "backup",
+      "rule_audit",
+      "workspace-hygiene"
+    ],
+    "repository_cleanup": [
+      "workspace-hygiene",
+      "rule_audit",
+      "backup",
+      "cleanup",
+      "workspace-hygiene"
+    ],
+    "architecture_cleanup": [
+      "workspace-hygiene",
+      "rule_audit",
+      "backup",
+      "cleanup",
+      "rule_audit",
+      "workspace-hygiene"
+    ]
+  },
+  "jev_delegation": [
+    "DECIDE",
+    "DECIDE_WITH_GUARDS",
+    "ADVISE_ONLY"
+  ],
+  "reserved_gates": [
+    "freeze_or_production",
+    "job_transition",
+    "2026_outcomes",
+    "hard_guard_relaxation",
+    "new_paid_access_or_credential",
+    "unique_evidence_deletion",
+    "irreversible_action",
+    "unresolved_material_strategy_choice",
+    "primary_kpi_change",
+    "g_material_defense_tradeoff",
+    "job_floor_after_exhaustion",
+    "annual_deficit_after_exhaustion",
+    "jackpot_material_tradeoff",
+    "nonautomatic_runtime_activation"
+  ],
+  "continuation": {
+    "authority": "COMPOSED_CANONICAL",
+    "task_complete_is_job_complete": false,
+    "next_task_jev_checkpoint": "NEXT_TASK_REVIEW",
+    "next_task_jev_required": true,
+    "jev_dispositions": [
+      "DO_NOW",
+      "DEFER",
+      "NO_ACTIONABLE_VALUE",
+      "CLOSED_BY_EVIDENCE"
+    ],
+    "supervisor_actions": [
+      "START_READY",
+      "MONITOR_RUNNING",
+      "RESUME_INTERRUPTED",
+      "WAIT_EXTERNAL_OR_CI",
+      "PUBLISH_NEXT_SAME_JOB_READY",
+      "USER_GATE",
+      "JOB_COMPLETE",
+      "BLOCKED_EXHAUSTED",
+      "REJECT_CONFLICT"
+    ],
+    "superseded_task_ids": [
+      "GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930"
+    ],
+    "supervisor_role": "SUPERVISOR",
+    "current_actor": "DOT",
+    "canonical_executor": "CODEX_SINGLE_WRITER",
+    "permission_layer": "VENDOR_INDEPENDENT_DETERMINISTIC",
+    "governance_terminal_requires_new_user_command": true,
+    "governance_next_ready_auto_publish": false,
+    "capability_gap_blocks_research": false
+  },
+  "manual_authorization_scope": [
+    "parent_task_id",
+    "work_unit_id",
+    "profile",
+    "EXPLICIT_USER_COMMAND"
+  ],
+  "task_levels": {
+    "mechanical": "LEVEL_1",
+    "fixed_replay": "LEVEL_2",
+    "bounded_semantic": "LEVEL_3",
+    "ordinary_research": "LEVEL_3",
+    "implementation": "LEVEL_3",
+    "bug_fix": "LEVEL_3",
+    "causal_reconciliation": "LEVEL_3",
+    "hard_causal": "LEVEL_4",
+    "pit_semantics": "LEVEL_4",
+    "cross_module_transfer": "LEVEL_4",
+    "governance_repair": "LEVEL_4",
+    "architecture": "LEVEL_4",
+    "architecture_ceiling": "LEVEL_4",
+    "terminal_integration": "LEVEL_4"
+  },
+  "runtime_mapping_owner": "CENTRAL/AI_RUNTIME_LEVELS.json",
+  "automatic_levels": [
+    "LEVEL_1",
+    "LEVEL_2",
+    "LEVEL_3",
+    "LEVEL_4",
+    "LEVEL_5"
+  ],
+  "automatic_ceiling_level": "LEVEL_5",
+  "escalation_level": "LEVEL_4",
+  "retry_accounting": {
+    "automatic_retries": 2,
+    "identity": [
+      "work_unit",
+      "normalized_root_cause",
+      "retry_path"
+    ],
+    "owner": "origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md",
+    "exhausted_action": "AUTHORIZED_ALTERNATIVE_ELSE_EVIDENCE_BLOCKER"
+  },
+  "project_primary_skills": {
+    "research_data": [
+      "SKILLS/research/SKILL.md",
+      "SKILLS/data/SKILL.md"
+    ],
+    "governance_audit": [
+      "SKILLS/workspace-hygiene/SKILL.md",
+      "SKILLS/rule_audit/SKILL.md"
+    ],
+    "governance_repair": [
+      "SKILLS/workspace-hygiene/SKILL.md",
+      "SKILLS/rule_audit/SKILL.md",
+      "SKILLS/backup/SKILL.md"
+    ],
+    "repository_cleanup": [
+      "SKILLS/workspace-hygiene/SKILL.md",
+      "SKILLS/rule_audit/SKILL.md",
+      "SKILLS/backup/SKILL.md",
+      "SKILLS/cleanup/SKILL.md"
+    ],
+    "architecture_cleanup": [
+      "SKILLS/workspace-hygiene/SKILL.md",
+      "SKILLS/rule_audit/SKILL.md",
+      "SKILLS/backup/SKILL.md",
+      "SKILLS/cleanup/SKILL.md"
+    ],
+    "research": [
+      "SKILLS/research/SKILL.md"
+    ],
+    "data": [
+      "SKILLS/data/SKILL.md"
+    ],
+    "validation": [
+      "SKILLS/validation/SKILL.md"
+    ],
+    "freeze_validation": [
+      "SKILLS/validation/SKILL.md"
+    ],
+    "optimize": [
+      "SKILLS/research/SKILL.md",
+      "SKILLS/optimize/SKILL.md",
+      "SKILLS/validation/SKILL.md"
+    ],
+    "performance": [
+      "SKILLS/performance/SKILL.md"
+    ],
+    "profit_sum": [
+      "SKILLS/profit_sum/SKILL.md"
+    ],
+    "release": [
+      "SKILLS/workspace-hygiene/SKILL.md",
+      "SKILLS/backup/SKILL.md",
+      "SKILLS/data/SKILL.md",
+      "SKILLS/validation/SKILL.md",
+      "SKILLS/performance/SKILL.md",
+      "SKILLS/release/SKILL.md"
+    ]
+  },
+  "task_classes": {
+    "bug": [
+      "global:diagnosing-bugs",
+      "global:tdd",
+      "global:implement",
+      "global:code-review"
+    ],
+    "code_workflow": [
+      "global:implement",
+      "global:tdd",
+      "global:code-review"
+    ],
+    "architecture_decision": [
+      "global:improve-codebase-architecture"
+    ],
+    "large_feature": [
+      "global:implement",
+      "global:tdd",
+      "global:code-review"
+    ],
+    "research_data": [],
+    "documentation": [],
+    "architecture_review": [
+      "global:improve-codebase-architecture"
+    ],
+    "governance_audit": [],
+    "governance_repair": [],
+    "repository_cleanup": [],
+    "architecture_cleanup": [],
+    "research": [],
+    "data": [],
+    "validation": [],
+    "freeze_validation": [],
+    "optimize": [],
+    "performance": [],
+    "profit_sum": [],
+    "release": []
+  },
+  "major_task_classes": [
+    "optimize",
+    "governance_repair",
+    "architecture_cleanup",
+    "repository_cleanup",
+    "validation",
+    "freeze_validation",
+    "release"
+  ],
+  "path_skill_requirements": [
+    {
+      "patterns": [
+        "MODEL/**",
+        "CODE/**"
+      ],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ]
+    },
+    {
+      "patterns": [
+        "DATA/**"
+      ],
+      "skills": [
+        "SKILLS/data/SKILL.md"
+      ]
+    },
+    {
+      "patterns": [
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ]
+    },
+    {
+      "patterns": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "SKILLS/**",
+        "tools/**",
+        ".github/**",
+        "AGENTS.md",
+        "README.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/backup/SKILL.md"
+      ]
+    }
+  ],
+  "skill_responsibility": {
+    "when_owner": "CENTRAL/WORKSPACE_POLICY.md",
+    "how_owner": "selected SKILLS/*/SKILL.md",
+    "generic_lifecycle": "identity, lock, scope, status, token, SHA, CI, ACK and selected-skill completion integrity only"
+  },
+  "universal_ci_tests": [
+    "tests.test_gpt_dispatch_write_scope",
+    "tests.test_dispatch_payload_limits",
+    "tests.test_dispatch_running_lock",
+    "tests.test_remote_governance_verification",
+    "tests.test_terminal_workflow_reliability"
+  ]
+}
 ```
 
 ## Temporary Research-Artifacts Lane
@@ -89,7 +392,7 @@ Repository-architecture rule audits must inventory these folders and classify ev
 
 ## Model Validation And Remote CI Gate
 
-`SKILLS/validation/SKILL.md` owns the Candidate/Freeze promotion transaction. Candidate/Freeze promotion cannot bypass Validation; direct MODEL/LATEST writes that skip declared/effective dependency completeness checks are prohibited. `tools/model_version_audit.py` and `tools/model_reference_audit.py` are required governance CI guards. During an explicit migration gate, CI verifies that the gate is present; ordinary model research/promotion remains fail-closed until a validated module Version cutover.
+`SKILLS/validation/SKILL.md` owns the Candidate/Freeze promotion transaction. Candidate/Freeze promotion cannot bypass Validation; direct MODEL/LATEST writes that skip declared/effective dependency completeness checks are prohibited. `tools/model_version_audit.py` and `tools/model_reference_audit.py` are selected Validation Skill CI guards. During an explicit migration gate, CI verifies that the gate is present; ordinary model research/promotion remains fail-closed until a validated module Version cutover.
 
 During any model research, optimization, or comparison, if an alternative has a clear purpose **or** a concrete benefit in any meaningful dimension, preserve it as traceable Candidate/Job evidence before it is discarded or the phase closes. Candidate creation, modification, comparison, combination, retention, promotion within the active Job, replacement, and rejection are autonomous unless the active Job Contract explicitly reserves an irreducible material trade-off. Freeze alone remains user-owned. Candidate status never replaces the current/frozen pointer or Validation requirements where those apply.
 
@@ -195,7 +498,7 @@ Do not use the inbox as canonical storage and do not archive new consumed transp
 
 ## Research Autonomy
 
-Durable research knowledge is owned by `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`. Keep only conclusions that constrain future research, with scope, KNOWN/SUPPORTED/FALSIFIED/OPEN status, exact evidence/hashes, remaining uncertainty, rejected repairs and allowed reopen conditions. New research must inherit applicable conclusions before experimenting. A conclusion change or revival of a rejected path requires a named allowed condition and new contrary or compatibility-reconciliation evidence; preserve the prior measured result. Unknown transferability is not permission to relabel an established scoped finding as unknown. `tools/research_conclusion_regression_audit.py` checks the current registry against the previous revision and typed terminal inheritance/path claims. Terminal contracts point to `terminal_manifest`; terminal verification and governance CI run the audit. Human reports must agree with the typed claims; independent semantic review checks prose, which a deterministic schema checker cannot interpret universally.
+Durable research knowledge is owned by `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`. Keep only conclusions that constrain future research, with scope, KNOWN/SUPPORTED/FALSIFIED/OPEN status, exact evidence/hashes, remaining uncertainty, rejected repairs and allowed reopen conditions. New research must inherit applicable conclusions before experimenting. A conclusion change or revival of a rejected path requires a named allowed condition and new contrary or compatibility-reconciliation evidence; preserve the prior measured result. Unknown transferability is not permission to relabel an established scoped finding as unknown. `tools/research_conclusion_regression_audit.py` checks the current registry against the previous revision and typed terminal inheritance/path claims. Research contracts point to `terminal_manifest`; the selected Research Skill owns this audit and its completion receipt. Generic lifecycle/CI enforce that receipt. Human reports must agree with the typed claims; independent semantic review checks prose, which a deterministic schema checker cannot interpret universally.
 
 Strategy-content research is autonomous within constraints. Agents may propose hypotheses, formulas, module challengers, interaction tests, and repair strategies.
 
@@ -247,31 +550,9 @@ Genesis Backup is required after bootstrap audits and GitHub verification.
 
 <!-- MODEL_LIFECYCLE_COMPLETENESS: V1 -->
 
-Terminal reverse model completeness is mandatory from this lifecycle reconciliation
-forward, including COMPLETE/BLOCKED/FAILED packages. `SKILLS/validation/SKILL.md`
-owns the procedure; `tools/model_version_audit.py` checks the existing terminal
-manifest's `model_lifecycle` declaration against the exact task scope's anchored
-`model_lifecycle_evidence`, exhaustive hashed structured source identities,
-module-local transaction/event bindings, and sequential LATEST predecessor chains.
-Material Candidate/baseline/definition events require registered snapshots; no-event
-claims require machine-checkable source coverage and explicit zero-event counts.
-One primary module owns each Candidate definition; downstream affected modules
-reference that owner. Candidate registration never authorizes Freeze. Historical
-V1/V2 snapshots and pre-activation manifests remain immutable evidence, reconciled
-by the current package rather than rewritten. This activation cannot be silently
-removed or downgraded; terminal verification binds the exact task/report/status,
-and CI checks policy continuity plus changed post-activation terminal packages.
-The semantic review must reconcile materiality classifications with the report;
-hashes alone do not interpret prose. No parallel Candidate registry is permitted.
-Hash-bound formation coverage additionally fixes each original catalog pair's
-classification, event ID and event type; synthetic events cannot mask downgraded
-source declarations. Historical baseline registration preserves proven decision
-authority; new baseline changes require effective same-Job research-baseline
-authorization and evidence-dominant lifecycle validation, separately from Freeze. Git-base and untracked-file checks prevent
-new snapshots from bypassing the transaction by changing their declared task ID
-and reject mutation/deletion of existing immutable snapshots.
+Model lifecycle completeness remains fail-closed for Candidate/baseline/definition events, model representation migration and Candidate/Freeze validation under the Skill-trigger table. `SKILLS/validation/SKILL.md` solely owns reverse completeness, source/formation coverage, transaction/predecessor/reference checks and major/full validation. Historical snapshots/evidence remain immutable; no Candidate, Freeze or baseline permission changes. An unrelated governance or read-only terminal does not invoke validation. Generic lifecycle enforces selected-Skill receipts, including changed-owner omissions, rather than duplicating the procedure.
 
-Rule Audit owns governance/workflow/authority conflict resolution; Workspace Hygiene owns checkpoint/workspace hygiene; `repository_ownership_audit.py` is a deterministic subcheck. Bootstrap requires `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, and final governance/rule audit where applicable.
+`SKILLS/rule_audit/SKILL.md` solely owns scoped governance/authority/folder responsibility classification and duplicate WHEN/HOW detection. Workspace hygiene owns observations, backup owns raw rollback coverage, and cleanup owns authorized disposition. Bootstrap's historical audit requirements remain provenance and are not daily recovery triggers.
 
 Unresolved governance conflicts must be visible in `CENTRAL/CURRENT_STATUS.md` or the relevant audit record.
 

@@ -129,52 +129,18 @@ All presently authorized paths are either exhausted or need unavailable external
         self.assertFalse(validate_blocker_evidence_text(empty_sections))
         self.assertTrue(validate_blocker_evidence_text(complete))
 
-    def test_finalizer_rejects_incomplete_roadmap_job_blocker_before_ack(self):
-        def git(root: Path, *args: str) -> None:
-            subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True)
-
+    def test_generic_terminal_rejects_incomplete_roadmap_lock_exhaustion_before_ack(self):
+        # Universal BLOCKED closure integrity is independent of selected domain HOW.
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary) / "repo"
-            remote = Path(temporary) / "origin.git"
-            git(Path(temporary), "init", "--bare", "--initial-branch=main", str(remote))
-            git(Path(temporary), "clone", str(remote), str(root))
-            git(root, "config", "user.email", "test@example.invalid")
-            git(root, "config", "user.name", "job controller test")
-            (root / "CENTRAL").mkdir()
-            (root / "RESULTS").mkdir()
-            (root / "tools").mkdir()
-            shutil.copy2(ROOT / "tools" / "finalize_dispatch.ps1", root / "tools" / "finalize_dispatch.ps1")
-            shutil.copy2(ROOT / "tools" / "exact_git_push.ps1", root / "tools" / "exact_git_push.ps1")
-            shutil.copy2(ROOT / "tools" / "job_controller.py", root / "tools" / "job_controller.py")
-            (root / "tools" / "validate_terminal_evidence.ps1").write_text("'PASS'\n", encoding="utf-8")
-            (root / "RESULTS" / "evidence.md").write_text("TASK\nBLOCKED\n", encoding="utf-8")
-            git(root, "add", ".")
-            git(root, "commit", "-m", "base")
-            git(root, "push", "origin", "main")
-            git(root, "checkout", "-b", "gpt-dispatch")
-            (root / "CENTRAL" / "CODEX_INPUT.md").write_text(
-                "status: READY\ntask_id: TASK\nexecution_scope: ROADMAP_JOB\n",
-                encoding="utf-8",
-            )
-            (root / "CENTRAL" / "CODEX_JOB_STATE.md").write_text("status: RUNNING\ntask_id: TASK\n", encoding="utf-8")
-            git(root, "add", "CENTRAL")
-            git(root, "commit", "-m", "running")
-            git(root, "push", "origin", "gpt-dispatch")
-            git(root, "checkout", "main")
-
-            result = subprocess.run(
-                [
-                    "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                    str(root / "tools" / "finalize_dispatch.ps1"), "-TaskId", "TASK",
-                    "-Status", "BLOCKED", "-Evidence", "RESULTS/evidence.md", "-InputBlob", "fixture",
-                ],
-                cwd=root,
-                capture_output=True,
-                text=True,
-            )
-
-            self.assertNotEqual(0, result.returncode)
-            self.assertIn("NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete", result.stderr + result.stdout)
+            root=Path(temporary);(root/'tools/.runtime/codex').mkdir(parents=True);(root/'CENTRAL').mkdir()
+            shutil.copy2(ROOT/'tools/validate_terminal_evidence.ps1',root/'tools/validate_terminal_evidence.ps1')
+            shutil.copy2(ROOT/'tools/job_controller.py',root/'tools/job_controller.py')
+            (root/'CENTRAL/SKILL_ROUTING_POLICY.json').write_text('{}')
+            (root/'tools/.runtime/codex/CODEX_INPUT.md').write_text('task_id: TASK\nexecution_scope: ROADMAP_JOB\n',encoding='utf-8')
+            (root/'evidence.md').write_text('Task: TASK\nStatus: BLOCKED\n',encoding='utf-8')
+            result=subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(root/'tools/validate_terminal_evidence.ps1'),'-RepoPath',str(root),'-TaskId','TASK','-Status','BLOCKED','-Evidence','evidence.md'],capture_output=True,text=True)
+            self.assertNotEqual(0,result.returncode)
+            self.assertIn('NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete',result.stdout+result.stderr)
 
     def test_active_authorities_define_job_scoped_continuation_without_a_daemon(self):
         contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))

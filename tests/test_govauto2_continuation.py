@@ -28,7 +28,11 @@ class ComposedAuthorityTests(unittest.TestCase):
             (root/'tools/.runtime/codex').mkdir(parents=True)
             (root/'CENTRAL').mkdir(); (root/'RESULTS').mkdir()
             shutil.copy2(ROOT/'tools/jev_checkpoints.py',root/'tools/jev_checkpoints.py')
-            shutil.copy2(ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json',root/'CENTRAL/SKILL_ROUTING_POLICY.json')
+            # Isolate Jev schema compatibility; modern Skill receipts have their
+            # own Git-backed end-to-end regression in test_lean_validation.
+            policy=json.loads((ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json').read_text(encoding='utf-8'))
+            policy.pop('skill_responsibility',None)
+            (root/'CENTRAL/SKILL_ROUTING_POLICY.json').write_text(json.dumps(policy),encoding='utf-8')
             task=terminal_fixture.TASK_ID
             (root/'tools/.runtime/codex/CODEX_INPUT.md').write_text(f'task_id: {task}\ntask_class: governance_repair\n',encoding='utf-8')
             (root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').write_text(json.dumps({'schema_version':3,'task_id':task}),encoding='utf-8')

@@ -37,6 +37,8 @@ def generated(root,routing):
         'three_or_more_interacting_modules_or_evidence_conflict_or_architecture_complexity':levels[contract['escalation_level']]['profile'],
         'manual_escalation':'RECOMMEND_ONLY_ABOVE_LEVEL_5__EXACT_TASK_UNIT_USER_COMMAND'}
     result['governance_skill_bundles']=contract['skill_bundles'];result['reserved_gates']=contract['reserved_gates']+list(manual)
+    for key in ('task_classes','project_primary_skills','major_task_classes','path_skill_requirements','skill_responsibility','universal_ci_tests'):
+        result[key]=copy.deepcopy(contract[key])
     result['continuation']=contract['continuation'];result['retry_accounting']=contract['retry_accounting']
     jev=result['jev_advisory'];jev['delegation_levels']=contract['jev_delegation']
     jev['automatic_runtime_ceiling']=units['automatic_ceiling']
@@ -62,6 +64,8 @@ def verify(root):
         if units.get(key)!=want.get(key):raise ProjectionError(labels.get(key,key+' projection drift'))
     for key,label in [('governance_skill_bundles','governance skill bundles drift'),('reserved_gates','reserved decision gates drift'),('continuation','same-Job continuation projection drift'),('retry_accounting','retry accounting projection drift')]:
         if routing.get(key)!=expected.get(key):raise ProjectionError(label)
+    for key in ('task_classes','project_primary_skills','major_task_classes','path_skill_requirements','skill_responsibility','universal_ci_tests'):
+        if routing.get(key)!=expected.get(key):raise ProjectionError('skill '+key+' projection drift')
     for key in ('delegation_levels','automatic_runtime_ceiling','gpt_runtime_default'):
         if routing['jev_advisory'].get(key)!=expected['jev_advisory'].get(key):raise ProjectionError('Jev '+key+' drift')
     return {'status':'PASS','source_sha256':target['sha256'],'runtime_mapping_sha256':target['runtime_mapping_sha256']}

@@ -6,6 +6,7 @@ migration's path boundary. It does not grant runtime or continuation permission.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -54,6 +55,8 @@ def audit(root: Path):
         from workflow_policy_projection import verify
         from job_authority import load_effective_authority
     projection = verify(root)
+    conflicts = responsibility_conflicts(root)
+    if conflicts: raise ValueError('; '.join(conflicts))
     authority = load_effective_authority(root)
     policy = json.loads((root / 'CENTRAL/SKILL_ROUTING_POLICY.json').read_text(encoding='utf-8'))
     import tomllib
@@ -86,6 +89,54 @@ def audit(root: Path):
             raise ValueError('migration opened sealed outcomes')
     return {'status': 'PASS', 'total_unresolved': 0,
             'workflow_projection_sha256': projection['source_sha256'], 'changed_paths': paths}
+
+
+def responsibility_conflicts(root: Path):
+    """Rule Audit subcheck over the exact active policy/Skill/lifecycle seam."""
+    try:
+        from tools.workflow_policy_projection import canonical_contract
+        from tools.skill_router import load_skill_procedure
+    except ModuleNotFoundError:
+        from workflow_policy_projection import canonical_contract
+        from skill_router import load_skill_procedure
+    conflicts = []
+    contract, _ = canonical_contract((root/'CENTRAL/WORKSPACE_POLICY.md').read_text(encoding='utf-8'))
+    if contract.get('skill_responsibility', {}).get('when_owner') != 'CENTRAL/WORKSPACE_POLICY.md':
+        conflicts.append('WHEN owner must be WORKSPACE_POLICY')
+    paths = sorted({p for chain in contract['project_primary_skills'].values() for p in chain})
+    how = {}; commands = {}; domain_commands = set(); domain_suites = set()
+    for relative in paths:
+        try:
+            procedure = load_skill_procedure(root, relative)
+            if any(k in procedure for k in ('when_owner','required_task_classes','skill_triggers')):
+                conflicts.append('duplicate WHEN owner: '+relative)
+            text = (root/relative).read_text(encoding='utf-8')
+            if re.search(r'(every|all) (?:new |unrelated )?terminal[^\n]*(?:model|validation|lifecycle)', text, re.I):
+                conflicts.append('conditional policy versus unconditional Skill trigger: '+relative)
+            for check in procedure['checks'] + procedure['major_checks']:
+                identity = check['id']
+                if identity in how: conflicts.append('duplicate HOW owner: '+identity+' '+how[identity]+' '+relative)
+                how[identity] = relative
+                argv = check['argv']
+                command=tuple(argv)
+                if command in commands and commands[command]!=relative:
+                    conflicts.append('duplicate HOW command owner: '+commands[command]+' '+relative)
+                commands[command]=relative
+                if len(argv)>1 and argv[0]=='python' and argv[1].startswith('tools/'):
+                    if argv[1] not in ('tools/workflow_policy_projection.py',): domain_commands.add(argv[1].split('/')[-1])
+                if argv[:3]==['python','-m','unittest']:domain_suites.update(argv[3:])
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            conflicts.append('invalid/duplicate HOW procedure: '+relative+' '+str(error))
+    for relative in ('tools/validate_terminal_evidence.ps1','tools/finalize_dispatch.ps1','tools/ack_dispatch.ps1','.github/workflows/governance.yml'):
+        path=root/relative
+        if not path.is_file():continue
+        text=path.read_text(encoding='utf-8')
+        for command in sorted(domain_commands):
+            if command in text:conflicts.append('generic lifecycle domain bypass: '+relative+' '+command)
+        for suite in sorted(domain_suites):
+            if re.search(r'(?<![A-Za-z0-9_])'+re.escape(suite)+r'(?![A-Za-z0-9_])',text):
+                conflicts.append('generic CI domain-suite bypass: '+relative+' '+suite)
+    return conflicts
 
 
 if __name__ == '__main__':

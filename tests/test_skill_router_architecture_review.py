@@ -63,7 +63,7 @@ class SkillRouterTests(unittest.TestCase):
                     path = self.root / token
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text("# test skill\n", encoding="utf-8")
-                chain = self._resolve({"task_class": task_class})
+                chain = self._resolve({"task_class": task_class,"use_skills":', '.join(self.policy['project_primary_skills'][task_class])})
                 self.assertEqual(list(dict.fromkeys(self.policy["governance_skill_bundles"][task_class])),
                                  [item.name for item in chain])
 
@@ -72,7 +72,7 @@ class SkillRouterTests(unittest.TestCase):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("# project\n", encoding="utf-8")
-        chain = self._resolve({"task_class": "research_data"})
+        chain = self._resolve({"task_class": "research_data",'use_skills':'SKILLS/research/SKILL.md, SKILLS/data/SKILL.md'})
         self.assertEqual(
             ["SKILLS/research/SKILL.md", "SKILLS/data/SKILL.md"],
             [item.record for item in chain],
@@ -92,14 +92,14 @@ class SkillRouterTests(unittest.TestCase):
         )
 
     def test_explicit_project_procedure_precedes_global_execution_methods(self):
-        local = self.root / "SKILLS" / "optimize" / "SKILL.md"
-        local.parent.mkdir(parents=True)
-        local.write_text("# optimize\n", encoding="utf-8")
-
-        chain = self._resolve({"task_class": "code_workflow", "use_skills": "SKILLS/optimize/SKILL.md"})
-
-        self.assertEqual("optimize", chain[0].name)
-        self.assertEqual(["implement", "tdd", "code-review"], [item.name for item in chain[1:]])
+        for name in ('research','optimize','validation'):
+            local = self.root / 'SKILLS' / name / 'SKILL.md'
+            local.parent.mkdir(parents=True)
+            local.write_text('# '+name+'\n',encoding='utf-8')
+        chain = self._resolve({'task_class':'optimize','skill_route_override':'code_workflow',
+                              'use_skills':'SKILLS/research/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/validation/SKILL.md'})
+        self.assertEqual(['research','optimize','validation'],[item.name for item in chain[:3]])
+        self.assertEqual(['implement','tdd','code-review'],[item.name for item in chain[3:]])
 
     def test_codex_router_does_not_auto_create_gpt_planning_flow(self):
         for task_class in ("architecture_decision", "large_feature"):

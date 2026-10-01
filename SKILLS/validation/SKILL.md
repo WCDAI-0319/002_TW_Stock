@@ -1,6 +1,6 @@
 ---
 name: validation
-description: Validate Candidate and Freeze integrity through their existing model-local Version owners and canonical DATA/SOURCE/TRUST authority.
+description: Procedure for validation after selection by CENTRAL/WORKSPACE_POLICY.md.
 ---
 
 # Validation Skill
@@ -15,8 +15,8 @@ Candidate validation never implies Freeze, Release, or current adoption. `LATEST
 
 ### Terminal reverse completeness
 
-Under the `MODEL_LIFECYCLE_COMPLETENESS: V1` policy, every new terminal package
-(`COMPLETE`, `BLOCKED`, or `FAILED`, including governance work) declares
+Under the `MODEL_LIFECYCLE_COMPLETENESS: V1` policy, each terminal package selecting Validation
+(`COMPLETE`, `BLOCKED`, or `FAILED`) declares
 `model_lifecycle` in its existing terminal manifest. The exact active task scope
 in `ACTIVE_JOB_CONTRACT` (including `governance_reopen`) anchors the complete
 structured output source set in `model_lifecycle_evidence`. The manifest binds
@@ -63,7 +63,7 @@ source identity, missing transaction/snapshot, stale LATEST or false no-event cl
 fails closed. Preserve prior Freeze and complete lanes; Candidate registration is
 not Freeze approval. Preserve the exact terminal scope in
 `model_lifecycle_terminal_scope` when a package will outlive its active contract.
-CI also checks changed post-activation terminal packages and policy removal.
+Validation-owned major checks also cover changed post-activation model terminal packages and policy continuity. Unrelated governance terminals do not run this procedure.
 Deterministic coverage cannot infer arbitrary prose: terminal semantic review
 must check that diagnostic/nonmaterial classifications agree with the report and
 source definitions. Do not create another Candidate or transaction registry.
@@ -87,3 +87,102 @@ and no trust/release/parameter delta.
 For a full functional representation migration, use the durable order
 PRE-CHECK -> rollback BACKUP checkpoint -> MIGRATE -> POST-CHECK -> ACCEPT or
 ROLLBACK. A failed post-check may not leave partial migration truth current.
+
+## Complete procedure and completion evidence
+
+Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.md`.
+
+1. Read only: Exact Candidate/Freeze/module snapshots, LATEST composition, task source/formation inventories and their canonical DATA/SOURCE/TRUST pointers. Preserve all historical events, immutable snapshots, source coverage and explicit reserved approvals.
+2. Record scoped pre-check authority, protected boundaries, inputs and blockers; do not convert an unsupported assumption into PASS.
+3. Perform this Skill's procedure above and retain exact reproducible output/evidence pointers. Another selected Skill retains its own HOW; do not duplicate it here.
+4. Run the Skill-owned checks below. At a policy-defined major node, include `major_checks`; these are part of this procedure, not generic lifecycle work. Domain-only procedures with no universal command use the named manual result covering the full applicable package.
+5. Record every executable exit/result and the named manual observations with exact task/input/base/status, scoped evidence path/hash, relevant source identities and unresolved findings. Missing/failed/skipped work cannot claim COMPLETE; FAILED/BLOCKED retains its exact reason and partial results. Stop on a violated guard, preserve evidence and restore only when the authorized rollback procedure requires it.
+
+```skill-postchecks
+{
+  "checks": [
+    {
+      "id": "model_lifecycle",
+      "argv": [
+        "python",
+        "tools/model_version_audit.py",
+        "--repo",
+        "{repo}",
+        "--mode",
+        "cutover",
+        "--task-id",
+        "{task_id}",
+        "--status",
+        "{status}",
+        "--evidence",
+        "{evidence}"
+      ],
+      "sources": [
+        "tools/model_version_audit.py"
+      ]
+    },
+    {
+      "id": "model_dependencies",
+      "argv": [
+        "python",
+        "tools/module_dependency_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "sources": [
+        "tools/module_dependency_audit.py"
+      ]
+    },
+    {
+      "id": "model_candidate_references",
+      "argv": [
+        "python",
+        "tools/model_reference_audit.py",
+        "--repo",
+        "{repo}",
+        "--profile",
+        "candidate"
+      ],
+      "sources": [
+        "tools/model_reference_audit.py"
+      ]
+    },
+    {
+      "id": "model_reference_ownership",
+      "argv": [
+        "python",
+        "tools/model_reference_ownership_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "sources": [
+        "tools/model_reference_ownership_audit.py"
+      ]
+    }
+  ],
+  "major_checks": [
+    {
+      "id": "model_full_regressions",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_model_version_audit",
+        "tests.test_model_reference_audit",
+        "tests.test_model_reference_ownership_audit",
+        "tests.test_module_dependency_audit"
+      ],
+      "sources": [
+        "tests/test_model_version_audit.py",
+        "tests/test_model_reference_audit.py",
+        "tests/test_model_reference_ownership_audit.py",
+        "tests/test_module_dependency_audit.py"
+      ]
+    }
+  ],
+  "manual_checks": [
+    "candidate_freeze_reverse_completeness"
+  ],
+  "owner": "SKILLS/validation/SKILL.md"
+}
+```

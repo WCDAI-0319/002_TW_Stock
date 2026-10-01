@@ -10,8 +10,12 @@ if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot '..')).
 $evidencePath = if ([System.IO.Path]::IsPathRooted($Evidence)) { $Evidence } else { Join-Path $RepoPath $Evidence }
 if (-not (Test-Path -LiteralPath $evidencePath -PathType Leaf)) { throw 'NOT_TERMINAL:evidence_missing' }
 
-$text = Get-Content -LiteralPath $evidencePath -Raw
-if ($text -notmatch [regex]::Escape($TaskId) -or $text -notmatch [regex]::Escape($Status)) {
+$text = Get-Content -LiteralPath $evidencePath -Raw -Encoding UTF8
+$taskRows = @([regex]::Matches($text, '(?m)^Task:\s*([^\r\n]+)\r?$'))
+$statusRows = @([regex]::Matches($text, '(?m)^Status:\s*([^\r\n]+)\r?$'))
+if ($taskRows.Count -ne 1 -or $statusRows.Count -ne 1 -or
+    $taskRows[0].Groups[1].Value.Trim() -cne $TaskId -or
+    $statusRows[0].Groups[1].Value.Trim() -cne $Status) {
     throw 'NOT_TERMINAL:evidence_invalid'
 }
 
@@ -27,6 +31,15 @@ $runtimeInput = Join-Path $RepoPath 'tools/.runtime/codex/CODEX_INPUT.md'
 $routingPolicyPath = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
 if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -LiteralPath $routingPolicyPath -PathType Leaf)) {
     $metadata = Get-Content -LiteralPath $runtimeInput
+    # Conditional terminal exhaustion is universal Roadmap lock/closure
+    # integrity; it does not assess research, model or data truth.
+    $scopeRows = @($metadata | Select-String '^execution_scope:\s*(.+)$')
+    if ($Status -eq 'BLOCKED' -and $scopeRows.Count -eq 1 -and
+        $scopeRows[0].Matches[0].Groups[1].Value.Trim() -ceq 'ROADMAP_JOB') {
+        $closurePython = (Get-Command python -ErrorAction Stop).Source
+        & $closurePython (Join-Path $PSScriptRoot 'job_controller.py') validate-blocker --evidence $evidencePath
+        if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete' }
+    }
     $taskClassRows = @($metadata | Select-String '^task_class:\s*(.+)$')
     if ($taskClassRows.Count -gt 1) { throw 'NOT_TERMINAL:jev_task_class_ambiguous' }
     if ($taskClassRows.Count -eq 1) {
@@ -65,19 +78,19 @@ if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -Liter
     }
 }
 
-$knowledgeRegistry = Join-Path $RepoPath 'CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'
-if (Test-Path -LiteralPath $knowledgeRegistry -PathType Leaf) {
-    $knowledgePython = (Get-Command python -ErrorAction Stop).Source
-    $knowledgeOutput = & $knowledgePython (Join-Path $RepoPath 'tools/research_conclusion_regression_audit.py') --repo $RepoPath 2>&1 | Out-String
-    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:research_conclusion_regression:$($knowledgeOutput.Trim())" }
-}
-
-$modelPolicy = Join-Path $RepoPath 'CENTRAL/WORKSPACE_POLICY.md'
-$modelAudit = Join-Path $RepoPath 'tools/model_version_audit.py'
-if ((Test-Path -LiteralPath $modelPolicy -PathType Leaf) -or (Test-Path -LiteralPath $modelAudit -PathType Leaf)) {
-    $modelPython = (Get-Command python -ErrorAction Stop).Source
-    $modelOutput = & $modelPython $modelAudit --repo $RepoPath --mode cutover --task-id $TaskId --status $Status --evidence $Evidence 2>&1 | Out-String
-    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:model_lifecycle_completeness:$($modelOutput.Trim())" }
+# Domain HOW belongs solely to the selected Skills. This path verifies their
+# task-bound completion receipts; it never chooses or invokes a domain audit.
+if ((Test-Path -LiteralPath $runtimeInput) -and (Test-Path -LiteralPath $routingPolicyPath)) {
+    $completionPolicy = Get-Content -LiteralPath $routingPolicyPath -Raw | ConvertFrom-Json
+    if ($completionPolicy.skill_responsibility) {
+        $completionPointer = Get-Content -LiteralPath (Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
+        if ($completionPointer.task_id -cne $TaskId -or -not $completionPointer.terminal_manifest) { throw 'NOT_TERMINAL:skill_receipt_pointer_missing' }
+        $completionPython = (Get-Command python -ErrorAction Stop).Source
+        $completionBlob = (git -C $RepoPath rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
+        if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:skill_receipt_input_unreadable' }
+        & $completionPython (Join-Path $PSScriptRoot 'skill_router.py') verify-completion --repo $RepoPath --input $runtimeInput --manifest $completionPointer.terminal_manifest --input-blob $completionBlob --status $Status --evidence $Evidence
+        if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:selected_skill_completion_failed' }
+    }
 }
 
 if (Test-Path -LiteralPath (Join-Path $RepoPath '.git')) {

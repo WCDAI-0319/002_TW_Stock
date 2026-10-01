@@ -1,13 +1,13 @@
 ---
 name: data
-description: Use for Run Two data requests, raw/cleaned/derived data handling, source manifests, SHA/provenance, available_at rules, and PIT certification. Do not use to judge alpha quality or tune strategy parameters.
+description: Procedure for data after selection by CENTRAL/WORKSPACE_POLICY.md.
 ---
 
 # Data Skill
 
-Use this skill when work requires new data, catalog changes, feature-table construction, PIT certification, source integrity checks, or source/PIT prerequisite repair.
+Once selected by WORKSPACE_POLICY, perform the task-scoped data/catalog/feature/PIT/source procedure below.
 
-For a governance cleanup, participate only when a DATA-lane item's meaning, provenance, owner, or readiness is in scope. Generic file inventory and movement belong to workspace-hygiene and cleanup. Existing PIT/source ratings remain unchanged unless the task explicitly authorizes a source decision with evidence.
+A policy-selected governance data scope is limited to the named DATA-lane meaning, provenance, owner or readiness question. Generic file inventory and movement belong to workspace-hygiene and cleanup. Existing PIT/source ratings remain unchanged unless the task explicitly authorizes a source decision with evidence.
 
 ## Data Authority
 
@@ -76,3 +76,24 @@ Use the Run Two data contract:
 - `DATA/raw/` and `DATA/cleaned/`: local working data, not tracked by default unless explicitly approved.
 
 Do not put model specs in `DATA/`; use `MODEL/` for model and module contracts.
+
+## Complete procedure and completion evidence
+
+Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.md`.
+
+1. Read only: Exact data request, catalog/source/trust rows and contemporaneous source/PIT evidence. Hash and inspect bounded rows first; never infer source truth from realized performance.
+2. Record scoped pre-check authority, protected boundaries, inputs and blockers; do not convert an unsupported assumption into PASS.
+3. Perform this Skill's procedure above and retain exact reproducible output/evidence pointers. Another selected Skill retains its own HOW; do not duplicate it here.
+4. Run the Skill-owned checks below. At a policy-defined major node, include `major_checks`; these are part of this procedure, not generic lifecycle work. Domain-only procedures with no universal command use the named manual result covering the full applicable package.
+5. Record every executable exit/result and the named manual observations with exact task/input/base/status, scoped evidence path/hash, relevant source identities and unresolved findings. Missing/failed/skipped work cannot claim COMPLETE; FAILED/BLOCKED retains its exact reason and partial results. Stop on a violated guard, preserve evidence and restore only when the authorized rollback procedure requires it.
+
+```skill-postchecks
+{
+  "checks": [],
+  "major_checks": [],
+  "manual_checks": [
+    "source_inventory_pit_and_rebuild"
+  ],
+  "owner": "SKILLS/data/SKILL.md"
+}
+```

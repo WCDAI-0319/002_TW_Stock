@@ -1,6 +1,6 @@
 ---
 name: rule_audit
-description: Use after Run Two governance, management-rule, workflow, authority-map, repository-structure, local-tooling, or file/folder architecture changes to detect stale or conflicting repo rules before checkpoint/finalization.
+description: Procedure for rule_audit after selection by CENTRAL/WORKSPACE_POLICY.md.
 ---
 
 # Rule Audit Skill
@@ -36,56 +36,18 @@ For governance / management-rule / file-architecture changes:
 
 1. `SCAN`
 2. `CLASSIFY`
-3. `BACKUP` if repair touches governance files, governance/workflow rules, or file/folder architecture
+3. Complete the policy-selected `backup` procedure before authorized mutation
 4. `REPAIR`
 5. `RE-SCAN`
 6. `PASS` only when `Total Unresolved` is `0`
 
-Do not broaden the Backup Skill trigger. Ordinary research/model/DATA/CODE/test work does not require backup unless it also changes governance/rules/file architecture.
+Invocation/dependency conditions come only from the WORKSPACE_POLICY table; this procedure does not define a second Backup trigger.
 
 ## Required Scan Surface
 
-Inspect the repo as a system, not as a keyword checklist. Classify at least:
+Use the affected-owner scope and top-level governed folder metadata. Check active role, pointer direction, exact source/authority, stale defaults and unique versus duplicate evidence. Do not expand a bounded governance audit into DATA/model/research validation. Repository-wide governance/cleanup may require a full folder-system audit; that is the selected Rule Audit procedure, not a generic terminal trigger.
 
-- an actual top-level inventory of each governed folder, not only textual references;
-- `CENTRAL/`: active authority/control and concise current recovery aids only; completed audits, historical logs, and unclassified dated Job deltas are wrong-location artifacts;
-- `tools/`: operational tooling only; model/research runners are wrong-location artifacts;
-- `CODE/`: model/research implementation and branch-local runners;
-- `RESULTS/`: reports/completed audit evidence, never active governance authority;
-- `HISTORY/`: archived decisions/logs/superseded evidence/ingress/backups;
-- `DATA/Download/`: temporary ingress only, never canonical truth, and empty before substantive work and final checkpoint;
-- `DATA/FOUNDATION_REFERENCE_MANIFEST.csv`: every active model/data foundation pointer is either tracked and valid or explicitly external-hashed; frozen pins, current-generation markers, and active-path portability must pass `tools/foundation_integrity_audit.py` when present;
-- deterministic ownership-audit output when the repository provides a helper for it;
-- active project settings/configuration and defaults for superseded current-state claims;
-- `MODEL/ARCHITECTURE.md` as the sole active architecture authority and
-  `MODEL/LATEST_MODEL.md` as its composition/pointer counterpart; verify their
-  declared Architecture Version is consistent and that functional lanes are
-  not promoted to top-level version units;
-- responsibility boundaries among `CENTRAL`, `MODEL`, `DATA`, `CODE`, `tools`,
-  `SKILLS`, `RESULTS`, `HISTORY`, `docs`, `tests`, and `.github`, including
-  wrong-location truth artifacts and files whose present role cannot be
-  explained by an active responsibility map;
-- overlapping authorities, validators, checkers, registries, or workflow
-  entrypoints; distinguish an intentional complementary check from a
-  second-source-of-truth risk;
-- stale references to retired authorities and names (including former
-  `MODEL/MODULE_CONTRACTS.md`), obsolete skills/tools/tests/docs, stale CI
-  wiring, unnecessary scaffolding, and legacy material presented as current;
-
-- semantic/logical conflicts
-- conflicts with `AGENTS.md`
-- conflicts with `CENTRAL/WORKSPACE_POLICY.md`
-- README responsibility violations
-- duplicate authority/rule ownership
-- stale or superseded statements
-- legacy residues presented as current
-- wrong-location truth artifacts
-- version/generation confusion
-- dead or stale references
-- orphan/redundant governance artifacts
-- assumptions present only in logs
-- obsolete workflow instructions
-- unexpected governance conflicts
+Classify semantic/logical conflicts, AGENTS/policy/README ownership, duplicate WHEN/HOW, generic paths bypassing selection, conditional-policy versus unconditional-runtime checks, wrong-location/stale/orphan truth and navigation/signpost violations. WORKSPACE_POLICY solely owns invocation and composition; each selected Skill owns its reads, work, post-checks and full checks. An intentional complementary integrity check is distinguished from competing procedure/trigger ownership. `tools/gov_ai_routing_audit.py` provides deterministic responsibility/projection subchecks; semantic source inspection and the complete category report remain required.
 
 ## Report Format
 
@@ -111,3 +73,110 @@ Every audit report must include counts for:
 - Status
 
 `Status` is `PASS` only when `Total Unresolved` is `0`; otherwise it is `NG`.
+
+## Complete procedure and completion evidence
+
+Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.md`.
+
+1. Read only: README, AGENTS, exact WORKSPACE_POLICY routing/owner sections and the changed governance surfaces. Use top-level path metadata; inspect MODEL/DATA/foundation authority only if that ownership or meaning changed, through the policy-selected domain Skill. Do not open unrelated cold history.
+2. Record scoped pre-check authority, protected boundaries, inputs and blockers; do not convert an unsupported assumption into PASS.
+3. Perform this Skill's procedure above and retain exact reproducible output/evidence pointers. Another selected Skill retains its own HOW; do not duplicate it here.
+4. Run the Skill-owned checks below. At a policy-defined major node, include `major_checks`; these are part of this procedure, not generic lifecycle work. Domain-only procedures with no universal command use the named manual result covering the full applicable package.
+5. Record every executable exit/result and the named manual observations with exact task/input/base/status, scoped evidence path/hash, relevant source identities and unresolved findings. Missing/failed/skipped work cannot claim COMPLETE; FAILED/BLOCKED retains its exact reason and partial results. Stop on a violated guard, preserve evidence and restore only when the authorized rollback procedure requires it.
+
+```skill-postchecks
+{
+  "checks": [
+    {
+      "id": "workflow_projection",
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ]
+    },
+    {
+      "id": "responsibility_audit",
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ]
+    },
+    {
+      "id": "responsibility_regressions",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review"
+      ],
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py"
+      ]
+    }
+  ],
+  "major_checks": [
+    {
+      "id": "governance_full_regressions",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract"
+      ],
+      "sources": [
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_job2_autonomy_contract.py"
+      ]
+    }
+  ],
+  "manual_checks": [
+    "scoped_rule_audit"
+  ],
+  "owner": "SKILLS/rule_audit/SKILL.md"
+}
+```

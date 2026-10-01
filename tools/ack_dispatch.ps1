@@ -46,13 +46,7 @@ if (($input | Select-String -CaseSensitive "^task_id:\s*$([regex]::Escape($TaskI
 if (($input | Select-String '^status:\s*READY$').Count -ne 1) { throw "dispatch is no longer READY" }
 $executionScopeMatch = @($input | Select-String '^execution_scope:\s*(.+)$')
 $executionScope = if ($executionScopeMatch.Count -eq 1) { $executionScopeMatch[0].Matches[0].Groups[1].Value.Trim() } else { 'TASK' }
-if ($Status -eq 'BLOCKED' -and $executionScope -eq 'ROADMAP_JOB') {
-    $controller = Join-Path $PSScriptRoot 'job_controller.py'
-    if (-not (Test-Path -LiteralPath $controller -PathType Leaf)) { throw 'Roadmap Job blocker validation tool missing' }
-    $python = Resolve-PythonExecutable
-    & $python $controller validate-blocker --evidence (Join-Path $RepoPath $BlockerEvidence) | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'Roadmap Job BLOCKED requires alternatives-exhausted evidence' }
-}
+# Selected Skills own domain blocker/post-check procedures; exact terminal integrity follows.
 $remoteState = Invoke-PublicationGit show "origin/$branch`:CENTRAL/CODEX_JOB_STATE.md"
 if (($remoteState | Select-String -CaseSensitive "^task_id:\s*$([regex]::Escape($TaskId))$").Count -ne 1) { throw "dispatch state task mismatch" }
 if (($remoteState | Select-String '^status:\s*RUNNING$').Count -ne 1) { throw "dispatch is not RUNNING" }

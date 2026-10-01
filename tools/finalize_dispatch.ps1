@@ -49,14 +49,7 @@ $token = if ($tokenMatch.Count -eq 1) { $tokenMatch[0].Matches[0].Groups[1].Valu
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
 
 $executionScope = Get-DispatchValue $dispatchInput 'execution_scope'
-if ($Status -eq 'BLOCKED' -and $executionScope -eq 'ROADMAP_JOB') {
-    $controller = Join-Path $PSScriptRoot 'job_controller.py'
-    if (-not (Test-Path -LiteralPath $controller -PathType Leaf)) { throw 'NOT_TERMINAL:roadmap_job_controller_missing' }
-    $python = Resolve-PythonExecutable
-    & $python $controller validate-blocker --evidence (Join-Path $root $Evidence) | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete' }
-}
-
+# Selected Skills own domain blocker/post-check procedures; exact terminal integrity follows.
 if ((Get-DispatchValue $dispatchInput 'task_id') -cne $TaskId) { throw 'NOT_TERMINAL:task_identity_mismatch' }
 $freshInputBlob = (Invoke-PublicationGit rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
 if ($LASTEXITCODE -ne 0 -or $freshInputBlob -ne $InputBlob) { throw 'NOT_TERMINAL:input_identity_mismatch' }
