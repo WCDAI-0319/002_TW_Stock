@@ -40,6 +40,7 @@ Canonical ownership:
    - GOVERNANCE_REOPEN or GOVERNANCE_TRANSITION task-bound ingress missing/mismatch;
    - exact dispatch-base Skill selection mismatch, missing/irrelevant/duplicate Skill;
    - scope_paths omitted or inconsistent with intended changed-owner paths;
+   - metadata-header boundary errors: every required metadata field, especially scope_paths, must appear in one contiguous top block before the first blank line or heading because current dispatch parsers stop there;
    - CODEX_INPUT/CODEX_JOB_STATE pair mismatch or stale input_hash_or_blob;
    - stale dispatch_base_commit / moved main;
    - active task / lock conflict;
