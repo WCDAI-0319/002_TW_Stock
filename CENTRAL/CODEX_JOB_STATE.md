@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: WAIT_EXACT_MAIN_SHA_GOVERNANCE_CI_36856460044
+executor_checkpoint: db7a66de0de5116eef1da47def23b4403773bd04
 task_id: GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001
 task_class: repository_cleanup
 target_repo: WCDAI-0319/002_TW_Stock
@@ -24,7 +27,5 @@ skill_route_class: repository_cleanup
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/cleanup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>cleanup>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 6c37f408baf1846d7003bda6a41d7bf260ac8749
 running_input_blob: 44b888b7e9738829df8bddc69b188e31004e7625
