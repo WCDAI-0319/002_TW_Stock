@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 4cb7bd31d175a8b973a55909f6f221be67bbe349
+executor_status: INTERRUPTED
+executor_note: Corrected exact main ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee governance CI36814437300 pending; same original writer waits for external result
+executor_checkpoint: ca0d32430f17b46d5fdee33380b8f0d9a6e1e9ee
 task_id: GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
