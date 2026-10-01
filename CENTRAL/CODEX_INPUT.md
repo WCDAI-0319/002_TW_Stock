@@ -1,4 +1,4 @@
-status: READY
+status: FAILED
 task_id: GOV-EXACT-REF-PUBLICATION-GUARDS-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock

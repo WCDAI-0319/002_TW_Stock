@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: e6f2e21a615133cf04e0063767e2df0ba7c1fd6a
+status: FAILED
 task_id: GOV-EXACT-REF-PUBLICATION-GUARDS-20261001
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -27,5 +24,3 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: 974e3f1a77d095b071c89240b937d515192dd78b
-running_input_blob: 636d542ec7a9d99599486fa54b841e9aa9152fe9
