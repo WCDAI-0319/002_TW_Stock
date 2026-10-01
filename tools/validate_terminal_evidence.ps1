@@ -80,4 +80,21 @@ if ((Test-Path -LiteralPath $modelPolicy -PathType Leaf) -or (Test-Path -Literal
     if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:model_lifecycle_completeness:$($modelOutput.Trim())" }
 }
 
+if (Test-Path -LiteralPath (Join-Path $RepoPath '.git')) {
+    if (-not (Test-Path -LiteralPath $runtimeInput)) { throw 'NOT_TERMINAL:handoff_runtime_identity_missing' }
+    $handoffMetadata = @{}
+    foreach ($line in Get-Content -LiteralPath $runtimeInput) {
+        if ($line -match '^\s*#') { break }
+        if ($line -match '^([A-Za-z0-9_]+):\s*(.+)$') { $handoffMetadata[$matches[1]] = $matches[2].Trim() }
+    }
+    if (-not $handoffMetadata.execution_checkout -or -not $handoffMetadata.target_repo) { throw 'NOT_TERMINAL:handoff_identity_missing' }
+    $handoffPython = (Get-Command python -ErrorAction Stop | Select-Object -First 1).Source
+    $handoffInputBlob = (git -C $RepoPath rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:handoff_input_read_failed' }
+    $handoffArgs = @('--allowed-staged-path', 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json')
+    $handoffContract = Get-Content -LiteralPath (Join-Path $RepoPath 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
+    if ($handoffContract.task_id -eq $TaskId -and $handoffContract.terminal_manifest) { $handoffArgs += @('--stage-manifest', $handoffContract.terminal_manifest) }
+    $handoffOutput = (& $handoffPython (Join-Path $PSScriptRoot 'execution_readiness.py') --repo $RepoPath --checkout $handoffMetadata.execution_checkout --target-repo $handoffMetadata.target_repo --phase handoff --task-id $TaskId --evidence $Evidence --input-blob $handoffInputBlob @handoffArgs 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:handoff_readiness:$handoffOutput" }
+}
 'PASS'

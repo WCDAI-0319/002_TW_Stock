@@ -176,7 +176,10 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
         self.assertFalse(self.decide(state=state)['writer_start_allowed'])
         self.assertEqual('REJECT_CONFLICT', self.decide(state=state, request_new_writer=True)['action'])
         state['executor_status'] = 'INTERRUPTED'
-        self.assertEqual('RESUME_INTERRUPTED', self.decide(state=state, recovery_verified=True)['action'])
+        self.assertEqual('WAIT_EXTERNAL_OR_CI', self.decide(state=state, recovery_verified=True)['action'])
+        from tests.test_host_execution_evidence import host_fixture
+        with host_fixture(state) as (_,observation,*_):
+            self.assertEqual('RESUME_INTERRUPTED', self.decide(state=state, host_execution=observation)['action'])
         state['input_hash'] = 'c'*40
         self.assertEqual('REJECT_CONFLICT', self.decide(state=state, recovery_verified=True)['action'])
 

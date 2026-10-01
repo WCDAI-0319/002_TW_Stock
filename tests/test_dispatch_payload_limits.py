@@ -61,7 +61,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
             encoding="utf-8",
         )
         input_text = (
-            "status: READY\ntask_id: TEST\ntarget_repo: test/repo\ntarget_branch: main\n"
+            "status: READY\ntask_id: TEST\ntarget_branch: main\n"
+            f"target_repo: {remote.as_posix()}\nexecution_checkout: {repo.as_posix()}\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\n"
             f"dispatch_base_commit: {base}\nmainline_job: JOB1\nuses_2026_outcomes: false\n"
             "job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json\n"
             + ("ingress: DATA/Download/ONE/HANDOFF.md\n" if with_ingress else "")
@@ -74,7 +75,8 @@ class DispatchPayloadLimitTests(unittest.TestCase):
         blob = self._git(repo, "hash-object", "CENTRAL/CODEX_INPUT.md")
         state_text = (
             "status: READY\ntask_id: TEST\ninput_path: CENTRAL/CODEX_INPUT.md\n"
-            f"input_hash_or_blob: {blob}\ntarget_repo: test/repo\ntarget_branch: main\ndispatch_base_commit: {base}\n"
+            f"input_hash_or_blob: {blob}\ntarget_repo: {remote.as_posix()}\ntarget_branch: main\ndispatch_base_commit: {base}\n"
+            f"execution_checkout: {repo.as_posix()}\nexecutor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\n"
         ) + ("#" * state_padding)
         (repo / "CENTRAL" / "CODEX_JOB_STATE.md").write_text(state_text, encoding="utf-8")
         if with_ingress:

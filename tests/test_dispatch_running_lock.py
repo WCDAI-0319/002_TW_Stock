@@ -48,7 +48,9 @@ class DispatchRunningLockTests(unittest.TestCase):
         inbox = (
             "status: READY\n"
             "task_id: RUNNING-LOCK-TEST\n"
-            "target_repo: test/repo\n"
+            f"target_repo: {remote.as_posix()}\n"
+            f"execution_checkout: {repo.as_posix()}\n"
+            "executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\n"
             "target_branch: main\n"
             f"dispatch_base_commit: {base}\n"
             "mainline_job: JOB1\n"
@@ -65,7 +67,10 @@ class DispatchRunningLockTests(unittest.TestCase):
             "task_id: RUNNING-LOCK-TEST\n"
             "input_path: CENTRAL/CODEX_INPUT.md\n"
             f"input_hash_or_blob: {blob}\n"
-            f"dispatch_base_commit: {base}\n",
+            f"dispatch_base_commit: {base}\n"
+            f"target_repo: {remote.as_posix()}\n"
+            f"execution_checkout: {repo.as_posix()}\n"
+            "executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4\n",
             encoding="utf-8",
         )
         (repo / "DATA" / "Download" / "lock" / "HANDOFF.md").write_text("y" * 6000, encoding="utf-8")

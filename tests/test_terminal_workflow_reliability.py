@@ -197,6 +197,7 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
         central.mkdir()
         results.mkdir()
         shutil.copy2(FINALIZER, tools / "finalize_dispatch.ps1")
+        shutil.copy2(ROOT / 'tools/execution_readiness.py', tools / 'execution_readiness.py')
         shutil.copy2(ROOT / "tools" / "skill_router.py", tools / "skill_router.py")
         (tools / "validate_terminal_evidence.ps1").write_text("'PASS'\n", encoding="utf-8")
         ack_script = (
@@ -237,6 +238,8 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
         input_text = (
             "status: READY\n"
             f"task_id: {self.task_id}\n"
+            f"execution_checkout: {root.as_posix()}\n"
+            f"target_repo: {(root.parent/'origin.git').as_posix()}\n"
             "task_class: architecture_review\n"
             "mainline_job: JOB2\n"
         )
@@ -261,7 +264,7 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
                 "-TaskId", self.task_id,
                 "-Status", "COMPLETE",
                 "-Evidence", "RESULTS/evidence.md",
-                "-InputBlob", "fixture-blob",
+                "-InputBlob", self._git(root, 'rev-parse', 'origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md'),
             ],
             cwd=root,
             capture_output=True,

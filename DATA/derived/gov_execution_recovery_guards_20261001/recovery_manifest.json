@@ -1,0 +1,1093 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+  "status": "COMPLETE",
+  "mainline_job": "JOB4_5",
+  "base_main_sha": "47616e9e8837c3e867f4a49a1c023bdae8e535df",
+  "dispatch_input_blob": "85468116b81c098ad2144bf9e31b7dcfabf879a4",
+  "authorized_input_blob": "85468116b81c098ad2144bf9e31b7dcfabf879a4",
+  "ingress_blob": "11d702d4049a3dd8369516ccbdcb85369d6dc925",
+  "ready_dispatch_sha": "ca8f1343b84588e2b4ef871838ad700596c02b12",
+  "running_dispatch_sha": "b4cb3e7796c7d34d090186bcef635a2f0e73b049",
+  "prior_ack": "b73b50b2587ff53bf1ce975840bc83eb16cff20e",
+  "terminal_status_sync_token": "GOVRECOVERYGUARDS",
+  "terminal_evidence": "RESULTS/GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001.md",
+  "actual_runtime_evidence": "DATA/derived/gov_execution_recovery_guards_20261001/actual_host_evidence.json",
+  "independent_reviewer": "DATA/derived/gov_execution_recovery_guards_20261001/review_record.json",
+  "recorded_at": "2026-10-01T03:40:30.343240+00:00",
+  "backup": {
+    "manifest": "HISTORY/backup/2026-10-01-gov-recovery-guards/manifest.json",
+    "files": 22,
+    "raw_bytes_restore_verified": true,
+    "bytes": 262207
+  },
+  "prior_terminal_reference": {
+    "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
+  },
+  "model_lifecycle": {
+    "schema_version": 1,
+    "disposition": "NO_MODEL_EVENT",
+    "evidence_inventory": [
+      {
+        "path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "sha256": "f564de1996eb72f5acff04aa7c29715065e1935b26d5506490bedf32e6c98ff2",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "record_id",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "sha256": "b5e660cc87d372ed1e222ae54d50ff6ce2f8c24627803c240bdd65750e812171",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/rows",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
+      }
+    ],
+    "source_dispositions": [
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_1",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_2",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_3",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_4",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_5",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_6",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_7",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+        "source_identity": "CASE_8",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C1",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C2",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C3",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C4",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C5",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C6",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C7",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      },
+      {
+        "source_path": "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+        "source_identity": "C8",
+        "classification": "NO_MODEL_CHANGE",
+        "reason": "Operational guard evidence only; no model event"
+      }
+    ],
+    "events": [],
+    "no_candidate_assertion": {
+      "reason": "Bounded operational tooling/validation/test and owner synchronization only; no model/strategy/research formation",
+      "formation_count": 0,
+      "baseline_change_count": 0,
+      "candidate_definition_change_count": 0
+    }
+  },
+  "model_lifecycle_terminal_scope": {
+    "schema_version": 3,
+    "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "active_job": "JOB4_5",
+    "mainline_job": "JOB4_5",
+    "status": "COMPLETE",
+    "job_status": "ACTIVE",
+    "task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+    "current_task": {
+      "task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+      "dispatch_input_blob": "85468116b81c098ad2144bf9e31b7dcfabf879a4",
+      "execution_scope": "ROADMAP_JOB",
+      "authority_mode": "GOVERNANCE_REOPEN",
+      "terminal_status_sync_token": "GOVRECOVERYGUARDS",
+      "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+      "execution_checkout": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+      "execution_profile": "SOL_XHIGH",
+      "runtime_model": "gpt-6.1-sol",
+      "runtime_reasoning_effort": "xhigh",
+      "executor_turn_id": "01a0f55c-8a5f-7120-916e-e65f1e2de0de"
+    },
+    "authorization_reference": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "spec_reference": "CENTRAL/SPEC.md",
+    "roadmap_reference": "CENTRAL/ROADMAP.md",
+    "roadmap_section": "Job 4.5 - Action / Turnover / Execution Efficiency",
+    "base_commit": "47616e9e8837c3e867f4a49a1c023bdae8e535df",
+    "uses_2026_outcomes": false,
+    "prior_terminal_reference": {
+      "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
+    },
+    "terminal_evidence": "RESULTS/GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001.md",
+    "terminal_manifest": "DATA/derived/gov_execution_recovery_guards_20261001/recovery_manifest.json",
+    "model_lifecycle_evidence": [
+      "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+      "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json"
+    ],
+    "last_terminal_task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+    "last_terminal_task_status": "COMPLETE"
+  },
+  "rule_audit": {
+    "Semantic Conflicts": 0,
+    "Logic Conflicts": 0,
+    "AGENTS Conflicts": 0,
+    "WORKSPACE_POLICY Conflicts": 0,
+    "README Responsibility Violations": 0,
+    "Rule/Authority Duplications": 0,
+    "Responsibility Overlaps": 0,
+    "Legacy Residues": 0,
+    "Wrong-location Artifacts": 0,
+    "Version/Generation Conflicts": 0,
+    "Dead/Stale References": 0,
+    "Missing Registrations/Documentation": 0,
+    "Orphan/Redundant Artifacts": 0,
+    "Unexpected Conflicts": 0,
+    "Navigation/Signpost Violations": 0,
+    "Repairs Applied": 6,
+    "User Decisions Required": 0,
+    "Total Unresolved": 0,
+    "Status": "PASS"
+  },
+  "registry_sha256": "2cf04a6b350b0253970246bcf4bc9d5cd8f257f3cdbd82284e7d5a4c32d795ea",
+  "inherited_conclusions": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Within the corrected full-cohort carrier, wholesale leader absence is not the primary unresolved mechanism. Signaled leader funded coverage is substantial (532/532, 486/486, 430/430 codes); capital dilution/routing and lifecycle remain material. This does not prove full rejected-universe coverage."
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Matched FMB raises invested-year mean return 21.91% to 25.22%, reduces effective holdings 503 to 331 and diagnostic loser capital-days by 3.79%; effects are mostly additive. Benchmark gaps remain; 2022 worsens and 10/25-bps mean excess is negative."
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Prior ret20 x Allocation-034 x revenue-strength plus fixed winner extension improves older-engine mean return by 7.8777 pp (7/8 invested years). Corrected carrier already contains ret20/034/revenue and Dynamic Trend20; old gains cannot be added again or transferred without matched reconciliation."
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Prior conditioned Allocation, Select and lifecycle gains are inferior to matched GLOBAL versions; Yellow Entry delay has positive mean premium but fails year and neighboring-state robustness. These are scope-specific tested falsifications. Profit-specific matched study was open in that original experiment, not an assertion about later corrective work."
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Relaxation/no-G diagnostic transforms improve mean return but worsen downside. Matched FMB no-G has about -12.83% in 2022 and -32.50% worst annual MDD. Transforms are not source-rescued G challengers; Current G is not presumed final or complete."
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Official source presence differs from valid risk coverage. Incumbent SLOOS already uses the initial-release archives; 36 raw releases yield 21 valid risks after warmup from 2020-11-10. Later same-or-later panel is not an earlier-coverage rescue and cannot replace strictly-next-session timing. Breadth, older HY, CAPE/AAII vintages and FINRA timing remain gaps."
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "A reproducible 2017-2025 yearly-reset 0050 total-return research comparison exists; the blanket unavailable claim was superseded. Source/proxy limitations remain; availability is not PIT certification."
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted corrected-carrier ROBUST_SELECT110_SEL070 with Current G as research Baseline V2; FMB remains prior incumbent evidence. Matched 2018-2025 YEARLY_RESET 2x2 gives Baseline V2 plus Yellow75 +0.9185 pp geometric annual equivalent versus Current G, with a 2022 return/MDD tradeoff and no material worst-annual-MDD shift. Yellow75 is the preferred G research variant, not silently merged into the canonical baseline. Reuse-first salvage found a bounded GREEN Ret20 tilt plus Middle1.3 plus Yellow75 composite at 27.8795% geometric versus 26.2829% for Baseline V2, with positive strongest-gain-year exclusion, but it remains a research alternative awaiting user decision. Broad G-conditioned full-strategy specialization remains unsupported; localized G-conditioned sizing/risk effects can add value. No production, Freeze or Job4.5 authority follows."
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The user adopted SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G as canonical Job4 research Baseline V3 (27.8795% geometric annual equivalent, 2018-2025 YEARLY_RESET), not production Freeze. Baseline V2 and FMB remain prior evidence. A single signal-date revenue-quality state resolver replayed in the corrected shared-cash engine reaches 27.9223% (+0.0428 pp) and modestly improves 2019/2024, but loses slightly in 2025 and leaves large 0050 gaps; this is not a material replacement for V3. Official 0050 open/close and source hashes reconcile, but five split-halt sessions and unresolved distribution payment-date cash/tradability accounting prevent executable same-wallet sleeve certification. GREEN, GREEN+YELLOW and NON_RED residual beta scopes are DIAGNOSTIC_UPPER_BOUND_ONLY, not promotable candidates. Live Jev advised state and candidate priority, without override authority. 2026 remains sealed; Job4.5, Freeze and production are not authorized."
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On exact V3 and the corrected 2018-2025 YEARLY_RESET shared-cash carrier, the nonduplicative global Select .75 replacement improves 2024 by 1.4198 pp and 2025 by 1.1186 pp versus V3 and increases geometric annual equivalent from 27.8795% to 28.3304%. Its matched leave-one-year-out geometric delta stays positive (minimum +0.2390 pp), but 2019 holdout falls 0.5043 pp, 2022 and worst annual MDD worsen modestly, and large 0050 gaps remain. Close-to-close attribution places most 2024 gain in the fixed strong state but most 2025 gain outside it; this global selector is a provisional research variant, not an adopted replacement of canonical V3 or a production/Freeze decision. CAP0125 global/strong-state, SIZING001 strong-state and non-GREEN Ret20 quality extension fail the common-direction or long-horizon tests. Jev ranked the selector advisory-only after deterministic guards. 2019-specific repair is deferred and unresolved; Job4.5, Freeze, production and 2026 remain unauthorized."
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the corrected carrier with fixed Current G and FMB, GLOBAL ret20 Select .70 plus a 1% tradable-target ceiling only in YELLOW/ORANGE raises 2018-2025 mean return by 2.4468 pp. The .65/.70/.75 neighborhood is positive, but .80 reverses negative. 2022 return improves while MDD worsens; large 2019/2024/2025 benchmark deficits remain. This is a bounded historical research tradeoff, not CLEAR_ROBUST_WIN or production readiness."
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "FRONT, MIDDLE, BACK, their matched seven-cell combination, generic Select/Allocation/Sizing/CAP/lifecycle/Add-Reduce/G conditioning and V3 strong-market CAP/Sizing remain closed research knowledge. Exact coverage found native tier/I capital priority and I-confirmed same-lane repeat target promotion had only cheap screens or order code, not corrected-carrier V3 full NAV. Signal-close batch-safe repeat classification corrects 1,150 inherited false repeat rows, including 242 selected rows; old entry-ordered candidate outputs are superseded exploratory evidence. On the same Select075 reference, corrected inherited I_ONLY and I_X_TIER priority, DIMINISHING_050_025 repeat priority, and their bounded I_X_TIER plus repeat interaction improve both 2024 and 2025, 2018-2025 geometry and every matched leave-one-year-out comparison. The combined challenger reaches 29.4872% geometric versus Select075 28.3304% and canonical V3 27.8795%, with +2.1991/+1.4900 pp in 2024/2025 versus Select075, +0.2149 pp on non-target 2019 holdout, improved 2022 return/MDD and unchanged worst-drawdown year/negative-year regime. Worst annual MDD nevertheless worsens 0.2314 pp versus Select075; 2024/2025 interaction terms are negative, so component gains are not additive. Pre-order target-weight quantiles are separately reconstructed and daily capital reconciled; they are not close-marked executed weights. Pure tier priority and second-only repeat promotion do not improve both target years. Combined and surviving standalone mechanisms are research-only challengers, not canonical adoption, production, Freeze or Job4.5 authorization. No 1% single-stock hard rule was imposed by the user; inherited conditional YELLOW/ORANGE 1% replay ceiling is an existing candidate execution setting, not a global policy."
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Under the user's explicit single-KPI correction, Job4.5 terminal selection is determined only after deterministic Action10 filtering, then by maximum full 2017-2025 same-chain compounded terminal wealth at the central 10-bps research convention. Fixed JOB4_RESEARCH_BASELINE_V4 and continuous fractional-equivalent shared-cash/G/RED/no-leverage accounting were preserved. A complete 16-cell pool/routing/early-exit/replacement interaction matrix plus 15 integrated variants produced 31 lawful primary candidates. A10_Q90_D10_ADV25 is the unique winner within 1e-12 at 5.37205626623512x terminal wealth and 20.538762381827302% geometric return, with maximum 10 routine actions per day and zero days above ten; separately labeled mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions. It remains first among six serious survivors at 5/10/25 bps. Earlier multi-objective Pareto evidence and execution-risk cautions remain retained, but that Pareto set no longer owns terminal selection. The result is PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN; production fills/capacity/calibrated costs, Job5/6 and 2026 remain outside authority."
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "On the fixed-V4 2017-2025 yearly-reset research carrier at 10 bps, the corrected cap-first strict-total-Action10 replay verifies fixed base K1 through K10, rather than rejecting K8/K10 as a holdings-count violation. K1 remains the highest-wealth fixed-base DSM cell at 70.838978x (60.5409% nine-year geometric annual equivalent). Only the three tested K5/K8/K10 breadth-expansion cells are invalid because inherited mandatory lifecycle reductions require more than ten total daily actions. The prior blanket K8/K10 rejection and 2022-only activation statement were overbroad. Original Run1 code now source-verifies the exact D72 base-D5 and weak-repeat guarded-D3 predicates; those original accepted-identity/lot exits and BALANCED_ADDON identities remain unavailable for faithful current pooled-code NAV transfer. K1 has no funded WEAK exit and remains concentrated in 2021/2024/2025. All findings are PIT-proxy research only, with no baseline replacement, Freeze or production authority."
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "Among the bounded year-agnostic G x DSM interactions on corrected fixed-V4 strict-total-Action10 research replays, the preregistered recent-five-trading-session G-downgrade plus current stock-specific loss-and-score-deterioration conditional K2 rule with non-STRONG excess-slot contraction has the highest 2017-2025 same-chain 10-bps wealth, 72.246382x (60.8922% nine-year geometric annual equivalent), versus K1 70.838978x. It passes G/RED, total Action10, shared-cash and accounting guards at 5/10/25 bps, improves 2019 positive return, reduces 2020/2022 losses, and improves worst annual MDD. Its fourteen expansion-trigger days create 200 later days with two PIT-STRONG protected holdings above desired K1; there is one non-STRONG excess-slot contraction. It still loses in 2020/2022 and depends heavily on 2021 plus concentrated 2024/2025 names. The integrated tighter-hold rule is lower-wealth. This is a PIT-proxy research finalist, not a replacement of canonical V4, Freeze, or production validation."
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "status": "SUPPORTED",
+      "canonical_conclusion": "The 2017-2025 fixed-V4 PIT-proxy integrated research envelope source-verifies original Run1 D72 D5/guarded-D3 but cannot transfer exact accepted-identity/lot Exit or BALANCED_ADDON NAV to the pooled-code wallet. In the proposed noncanonical ownership bridge independent I is neutral because no verified information feed exists; revenue is M fundamental, and the behavior-preserving bridge matches legacy identities, ranks, orders, targets and NAV. At 10 bps four K1 score cells tie at 72.246382x within numerical tolerance, but strongest-year exclusion, weak years and top-code concentration prevent robust 50%-CAGR or baseline-adoption claims. A strict no-main activation pool has zero overlapping source support and zero funded orders; forced activation is worse. The guarded soft-K main genuinely funds up to 12 names on 55 sessions above ten holdings while obeying at most ten total daily actions, yet returns 14.687992x. Nineteen primary cells pass hard guards, seven specific expansion/Exit-mixed paths fail Action10/G/lifecycle, and eight serious-survivor 5/25-bps cost cells pass. Fixed V4 remains canonical PIT-proxy research baseline; there is no Freeze, production, Job5/6 or 2026 authority."
+    }
+  ],
+  "path_claims": [
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "WHOLESALE_LEADER_ABSENCE_AS_PRIMARY_FULL_COHORT_DIAGNOSIS",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "FULL_COHORT_LEADER_CAPTURE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "BENCHMARK_GAP_2019_2024_2025",
+      "path_id": "IM_POWER_120",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "FMB_ELIMINATES_ALL_BENCHMARK_GAPS",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "FMB_IS_PRODUCTION_READY",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "FRONT_MIDDLE_BACK_EFFECTS_AND_LIMITS",
+      "path_id": "MATCHED_FMB_SEVEN_CELL",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "ADD_OLD_FINALIST_GAIN_TO_CURRENT_FMB",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "RET20_X_ALLOCATION034_X_REVENUE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "RET20_ALLOCATION034_REVENUE_LIFECYCLE",
+      "path_id": "FIXED_WINNER_EXTENSION_10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "GREEN_RET20_POWER2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "YELLOW_SELECT_RET20_075",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "GREEN_LIFECYCLE_PLUS5",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_CONDITIONED_MATCHED_GLOBAL_PRIORS",
+      "path_id": "YELLOW_ENTRY_DELAY1_ROBUST_WIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "NO_G_AS_ROBUST_SAFE_WINNER",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "RELAX_005",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "G_PARTICIPATION_DOWNSIDE_TRADEOFF",
+      "path_id": "RELAX_010",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "SLOOS_36_RAW_RELEASES_EQUAL_FULL_2017_RISK_COVERAGE",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "OFFICIAL_SOURCE_IMPLIES_PIT_CERTIFIED",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "G_SOURCE_PIT_AND_SLOOS_WARMUP",
+      "path_id": "SLOOS_INITIAL_RELEASE_CLOCK_RECONCILIATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "path_id": "FORMAL_0050_REFERENCE_UNAVAILABLE",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "FORMAL_0050_RESEARCH_BENCHMARK_AVAILABLE",
+      "path_id": "FORMAL_0050_YEARLY_RESET_REFERENCE",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "BASELINE_V2_CURRENT_G_USER_ADOPTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "BASELINE_V2_YELLOW75_G_PREFERRED_RESEARCH_VARIANT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V2_YELLOW75_GEOMETRIC_SALVAGE",
+      "path_id": "GREEN_RET20_MIDDLE130_YELLOW75_COMPOSITE_RESEARCH_ALTERNATIVE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "V3_USER_RESEARCH_BASELINE_ADOPTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "V3_STATE_RESOLVER_MATERIAL_REPLACEMENT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "RESIDUAL_0050_BETA_EXECUTABLE_CERTIFICATION",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB4_BASELINE_V3_STATE_BETA_RESOLVER",
+      "path_id": "RESIDUAL_0050_BETA_THREE_SCOPE_DIAGNOSTIC",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_CAP0125_GLOBAL",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_CAP0125_STRONG_STATE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_SIZING001_STRONG_STATE",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_QUALITY_RET20_NON_GREEN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025",
+      "path_id": "V3_SELECT075_REPLACEMENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "SELECT065_070_075_CONDITIONAL_CEILING_PLATEAU",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "SELECT080_AS_ROBUST_NEIGHBOR",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "CORRECTED_SELECT_SIZING_PLATEAU_AND_LIMITS",
+      "path_id": "COMPOSITE_ELIMINATES_DIAGNOSTIC_BENCHMARK_DEFICITS",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_ONLY_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_TIER_ONLY_SIGNAL_PIT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_X_TIER_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "REPEAT_SECOND_ONLY_025_SIGNAL_PIT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB4_V3_CAPITAL_PRIORITY_TIER_REPEAT_COVERAGE",
+      "path_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "EXACT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BAND05",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BAND10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET050_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET200_ERROR",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_EVENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_DETERIORATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_PROFIT_HARVEST",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "BUDGET100_OPPORTUNISTIC",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ADV05",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_B10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_B50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_D10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_D50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R0E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P0R1E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R0E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E0N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E0N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E1N0",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_P1R1E1N1",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q50",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ROUTE_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_Q90_D10_ROUTE_CONVICTION_ADV25",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_CONVICTION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_DETERIORATION",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RESEARCH_EXECUTION_ABSTRACTION_PARETO",
+      "path_id": "A10_ROUTE_EVENT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K1_STRICT_TOTAL_ACTION10_RUN1_INFORMED_BOUNDED_WEAK_PROOF_HYPOTHESIS",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K8_CAPFIRST_V2",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K10_CAPFIRST_V2",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K5_EXP12_CAPFIRST_V2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K8_EXP15_CAPFIRST_V2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_RUN1_DYNAMIC_STATE_MACHINE_ACTION10",
+      "path_id": "DSM_K10_EXP15_CAPFIRST_V2",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K1_CONTROL",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_EXPOSURE_DOWN_WEAK90",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_ORANGE2",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_DOWN_WEAK2",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_ORANGE2_CONTRACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_DOWN_WEAK2_CONTRACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_K_RECENTDOWN5_WEAK2_CONTRACT",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_HOLD_RECENTDOWN5_05",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_G_DSM_RECENT5_INTERACTION_ACTION10",
+      "path_id": "W2_INTEGRATED_RECENTDOWN5",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_K1_V3_MAIN",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "DEDUP_INT_K1_MAIN",
+      "status": "TESTED_SUPPORTED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "NO_REPEAT_K1_MAIN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_V3_MAIN",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_STRICT_ACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_FORCED_ACT",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_NO_REPEAT_PRIORITY",
+      "status": "TESTED_MIXED"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_MAIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STRICT_ACT",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_FORCED_ACT",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_SAFE_NO_EARLY_EXIT",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STAGED_MAIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STAGED_CONTRACT_MAIN",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    },
+    {
+      "question_id": "JOB45_INTEGRATED_RUN1_IM_DUALPOOL_SOFTK",
+      "path_id": "BRIDGE_SOFT_STAGED_CONTRACT_DIAGNOSTIC",
+      "status": "REJECTED_IN_ORIGINAL_SCOPE"
+    }
+  ],
+  "protected_base_git_objects": {
+    "MODEL": "beb603ed339d2b2682f50102e9b952f8689f24a2",
+    "CODE": "e5c8c99595aad7e1cbeef841d49e125a4110294e",
+    "CENTRAL/SPEC.md": "8eacc462fb41efb45e67c0a59efc6b413a8c92ef",
+    "CENTRAL/ROADMAP.md": "8bd2f12a7c90e5373acee7b2e43d2a49b920b900",
+    "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json": "ccb1565fd2ec5cd7c9096468badce3d39154d7ae"
+  },
+  "jev_checkpoint_manifest": "DATA/derived/gov_execution_recovery_guards_20261001/jev_lifecycle_checkpoints.json",
+  "jev_checkpoint_sha256": "2503f270fa62b11e31044aca02a4bf60d2c6030affc481046e7549ba23ad3f7f",
+  "remaining_gates": [
+    "SEPARATE_FRESH_INDEPENDENT_POSTCHECK",
+    "CAPITALROTATION_HOLD_LATER_AUTHORIZED_DISPATCH"
+  ],
+  "host_limits": [
+    "No supported secure idle-held/released writer ownership observation; HOLD",
+    "No new queue/hidden executor/service or privileges",
+    "Synthetic callbacks do not establish actual host activation",
+    "Latest bounded native item window has no persisted task prompt; earlier prompt sample is historical, no fresh adapter activation claimed"
+  ],
+  "verification": {
+    "status": "LOCAL_PASS__EXACT_PUSHED_SHA_CI_AND_ACK_REQUIRED",
+    "governance_suite_tests": 260,
+    "governance_suite_seconds": 274.688,
+    "protected_synthetic_fixture_tests": 145,
+    "deterministic_audits_passed": 11,
+    "additional_post_suite_checks": [
+      {
+        "description": "Pinned READY publication/native Git failures and nine races/failure variants",
+        "tests": 2,
+        "seconds": 39.617,
+        "status": "PASS"
+      },
+      {
+        "description": "Rename source/destination scope and affected terminal/handoff suite",
+        "tests": 16,
+        "seconds": 23.967,
+        "status": "PASS"
+      },
+      {
+        "description": "Meaningful task identity/current prompt boundaries and controller/routing regressions",
+        "tests": 68,
+        "seconds": 2.574,
+        "status": "PASS"
+      }
+    ],
+    "initial_failures": "Initial259 suite failed6 legacy fixture/Next Gate compatibility assertions; original assertions retained and modern identity/token supplied; raw failure preserved",
+    "ci_binding": "Use finalizer/remote_governance_verification.py exact literal main SHA; no success claim in this pre-publication package",
+    "protected_git_objects_unchanged": true,
+    "prior_audit_unchanged": true,
+    "legacy_anchor_unchanged": true
+  },
+  "task_changed_paths": [
+    ".github/workflows/governance.yml",
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "DATA/derived/gov_execution_recovery_guards_20261001/actual_host_evidence.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/compatibility_suite.log",
+    "DATA/derived/gov_execution_recovery_guards_20261001/deterministic_audits.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/final_consistency_record.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/final_consistency_review.md",
+    "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/fresh_native_host_sample.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/full_governance_suite.log",
+    "DATA/derived/gov_execution_recovery_guards_20261001/independent_review.md",
+    "DATA/derived/gov_execution_recovery_guards_20261001/initial_full_suite.log",
+    "DATA/derived/gov_execution_recovery_guards_20261001/jev_lifecycle_checkpoints.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/pinned_publication_suite.log",
+    "DATA/derived/gov_execution_recovery_guards_20261001/protected_fixture_suite.log",
+    "DATA/derived/gov_execution_recovery_guards_20261001/recovery_manifest.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/review_record.json",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/.gitattributes",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/.github/workflows/governance.yml",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/CENTRAL/CURRENT_STATUS.md",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/CENTRAL/WORKSPACE_POLICY.md",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/HISTORY/backup/BACKUP_HISTORY.md",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/SKILLS/backup/SKILL.md",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/SKILLS/cleanup/SKILL.md",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/manifest.json",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_dispatch_payload_limits.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_dispatch_running_lock.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_gov_ai_routing_dot.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_govauto2_continuation.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_job_scoped_controller.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_preflight_governance_transition.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tests/test_terminal_workflow_reliability.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tools/do_job_preflight.ps1",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tools/finalize_dispatch.ps1",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tools/job_controller.py",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tools/set_executor_status.ps1",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tools/validate_dispatch_content.ps1",
+    "HISTORY/backup/2026-10-01-gov-recovery-guards/tools/validate_terminal_evidence.ps1",
+    "HISTORY/backup/BACKUP_HISTORY.md",
+    "RESULTS/GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001.md",
+    "SKILLS/backup/SKILL.md",
+    "SKILLS/cleanup/SKILL.md",
+    "tests/test_dispatch_payload_limits.py",
+    "tests/test_dispatch_running_lock.py",
+    "tests/test_execution_recovery_guards.py",
+    "tests/test_gov_ai_routing_dot.py",
+    "tests/test_govauto2_continuation.py",
+    "tests/test_host_execution_evidence.py",
+    "tests/test_relocation_validation.py",
+    "tests/test_terminal_workflow_reliability.py",
+    "tools/do_job_preflight.ps1",
+    "tools/execution_readiness.py",
+    "tools/finalize_dispatch.ps1",
+    "tools/host_execution_evidence.py",
+    "tools/job_controller.py",
+    "tools/relocation_validation.py",
+    "tools/set_executor_status.ps1",
+    "tools/validate_dispatch_content.ps1",
+    "tools/validate_terminal_evidence.ps1"
+  ],
+  "rule_audit_basis": {
+    "scope": "Bounded operational governance guards and exact current owners; no research gate clearance",
+    "folder_inventory": "Task-scoped top-level role inventory plus deterministic repository ownership audit",
+    "ownership": "WORKSPACE_POLICY sole HOW owner; three read-only seams complement existing canonical tools and grant no permission",
+    "navigation": "Current task/report/manifest/backup references exist; legacy immutable anchor is exact",
+    "foundation_helper": "tools/foundation_integrity_audit.py is absent; no invented invocation",
+    "host_capability_limits": "Explicit HOLD limits are retained; they are not an unresolved canonical-rule conflict or research PASS"
+  },
+  "fresh_native_host_evidence": "DATA/derived/gov_execution_recovery_guards_20261001/fresh_native_host_sample.json",
+  "current_implementation_sha256": {
+    ".github/workflows/governance.yml": "39db6ee8d6e6d312cee7f5c3e66bea92788237e71934262cba75354485ccc2b1",
+    "CENTRAL/WORKSPACE_POLICY.md": "4e4dcf11e8f91c543760d8be00aa6c6f6b9e3c190539ef32f71a21f11abce987",
+    "SKILLS/backup/SKILL.md": "0920370769836d1d20116ed6214efd5f2513674a4907e322737b57e10fb181db",
+    "SKILLS/cleanup/SKILL.md": "f0a91976df9c2c2c98a206bac1a63a3b143212d68d5d70b68f07e893858e670e",
+    "tests/test_execution_recovery_guards.py": "92bbcaf9359f9719236e3f8818726516c8b6e35e4ee9c316cdfce94b51b6ce6f",
+    "tests/test_host_execution_evidence.py": "e0f3bfdaf1a50af52af9f38aa8f84181fc04afff8441531681cd3a2c04748774",
+    "tests/test_relocation_validation.py": "88f042b5cc5716c7ba00787a30b2857676a39fe7d290a34b48e7ce4a7dcc8da7",
+    "tools/do_job_preflight.ps1": "2bcfb6b88f1ad1a4ca78f05b44806803b562f3c484064e0633bd5515d747b2a1",
+    "tools/execution_readiness.py": "aaaf2c3adde5f55cb1e19d9ab6e355e07a4877b51105143719eb8126254339ea",
+    "tools/finalize_dispatch.ps1": "b28c2a80895cddecfabdd51a429b55152fbe6f0a058e6fb0f4ef5dbe39631e7f",
+    "tools/host_execution_evidence.py": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2",
+    "tools/job_controller.py": "a7928760057eb4a48363e92c8a936953f7c57c17889c05150e958f06fd3c0c89",
+    "tools/relocation_validation.py": "cccf47336100b6131d24805f49a1b6264043b9f234a4d9fdaf145557954ddfc0",
+    "tools/set_executor_status.ps1": "a552f321e6937166abbb9ba7de8c8fc8e0a3eb4665ec7eceae70d5d9d9f77814",
+    "tools/validate_dispatch_content.ps1": "7e60de84f25c4db586cf82bff6f62ed5d2c9dab2bc51e28e85fd0b39612c6c9d",
+    "tools/validate_terminal_evidence.ps1": "5e8cddef59323f0eaa41cb1a237a597adeff20340fadd353df9d8c8427ff4203"
+  },
+  "evidence_hashes": {
+    "DATA/derived/gov_execution_recovery_guards_20261001/actual_host_evidence.json": {
+      "sha256": "baf13179ebe69d9bd0810093345ac3ac46473ed6f8e23c0075fe9e0c1be0ff81",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/compatibility_suite.log": {
+      "sha256": "19b591925c7ff358f446d8749f716ee35614b7bb7fe94db7e399f0507012bcaf",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/deterministic_audits.json": {
+      "sha256": "5ee2884cd346696faa2bf348e289adae6bc532dd72dc4f448dff2595f837dccf",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/final_consistency_record.json": {
+      "sha256": "c4bcbd3ff921a1a9f221e8aee2564339e7edaaf47de4a749112eec0d0b49ba13",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/final_consistency_review.md": {
+      "sha256": "8806313d169cc1542c40fd898f0e58e51feabbea33d6375d36ec06fffa8ae855",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json": {
+      "sha256": "b5e660cc87d372ed1e222ae54d50ff6ce2f8c24627803c240bdd65750e812171",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/fresh_native_host_sample.json": {
+      "sha256": "27550d5821e9a7da13660a65e743b25166abebdd9da3ba2f0e4711dad6533698",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/full_governance_suite.log": {
+      "sha256": "667549b80a990b307c7ce3f3237537ba855b242a9a4a7ff7f2fef23feae67e19",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/independent_review.md": {
+      "sha256": "958147d5920f85d54b88a6b2af10d03e211b758fc5fa0df5772864888778632c",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/initial_full_suite.log": {
+      "sha256": "8c21e6ea2ed30b77e0efc2bd739a98aa930720cd76143c49d0d0a1994a5fe3b4",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/jev_lifecycle_checkpoints.json": {
+      "sha256": "2503f270fa62b11e31044aca02a4bf60d2c6030affc481046e7549ba23ad3f7f",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json": {
+      "sha256": "f564de1996eb72f5acff04aa7c29715065e1935b26d5506490bedf32e6c98ff2",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/pinned_publication_suite.log": {
+      "sha256": "3c3b56c3eb4419490c55651b203b168de2173d5390a529345816b079c90cfbbf",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/protected_fixture_suite.log": {
+      "sha256": "e0aab250bfeafea27c5438d34d360ac6a07bd4c2b91813ee5543c17c5e21a0d1",
+      "hash_mode": "UTF8_LF"
+    },
+    "DATA/derived/gov_execution_recovery_guards_20261001/review_record.json": {
+      "sha256": "17e8022fd07c5139770ee78ae0699cf0a15c3cfc83e75c1be7fdad0aae8f7650",
+      "hash_mode": "UTF8_LF"
+    }
+  },
+  "preserved_external_fixture_evidence": {
+    "movement_manifest": "C:\\Users\\User\\Documents\\Codex\\2026-10-01\\task\\preserved_backups\\govauto2-preflight-remediation-20261001\\movement_manifest.json",
+    "sha256": "0538e77c0f440eff061e9f418aa4f9442f60cef297ba67a2487baa184c1a8c83",
+    "historical_file_count": 25,
+    "historical_bytes": 282570,
+    "current_action": "HASH_BOUND_POINTER_REUSE_ONLY__NO_RELOCATION",
+    "prior_verified_inventory": "DATA/derived/gov_ai_dot61_postcheck_20261001/movement_verification.json",
+    "prior_negative_proof": "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixture_raw_results.json"
+  },
+  "final_consistency_review": "DATA/derived/gov_execution_recovery_guards_20261001/final_consistency_record.json",
+  "initial_failure_output": {
+    "terminal_copy": "DATA/derived/gov_execution_recovery_guards_20261001/initial_full_suite.log",
+    "normalization": "UTF8_LF_AND_TRAILING_WHITESPACE_ONLY",
+    "original_preserved_runtime_copy": "tools/.runtime/codex/recovery_full_suite.log",
+    "original_raw_sha256": "4538f50e66227d3cbc46a62b9f2c3ac1a0fb748b9e2b9b18a5a01e0b1f02888f"
+  }
+}

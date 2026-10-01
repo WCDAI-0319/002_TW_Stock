@@ -1,18 +1,18 @@
 # Current Status
 
 mainline_status: `JOB4_5_ACTIVE_ENVELOPE__V4_RESEARCH_BASELINE`
-governance_status: `GOV_AI_DOT61_POSTCHECK__AUDIT_COMPLETE__NG_HOLD`
+governance_status: `GOV_RECOVERY_GUARDS__REPAIR_PACKAGE__POSTCHECK_HOLD`
 job_status: `JOB4_5__ACTIVE`
-terminal_status_sync_token: `GOVAIDOT61CHECK`
+terminal_status_sync_token: `GOVRECOVERYGUARDS`
 
-Independent review verified the published runtime hierarchy, exact-unit manual gates and current projection. Fresh 240 governance tests and 79 independent negative regressions passed. Eight prevention cases expose six unresolved recurrence findings: actual-checkout readiness, terminal untracked readiness, procedural-only relocation guards, false EXECUTE after rejected lock push, native queue/writer lifecycle, and adapter task identity. Audit COMPLETE is not a clean research gate.
+User-authorized bounded R1-R6 operational guards are implemented. Native Git/durable lock, actual checkout/handoff, allowlisted relocation inventory/reference preservation, exact task/turn and supported host evidence are guarded. Local guard/regression and owner/lifecycle audits passed; exact pushed-SHA CI/ACK remain the publication gates. Prior independent audit remains immutable.
 
-SOL_HIGH remains ordinary default; SOL_XHIGH is the automatic ceiling. Astra/Pro remain exact-task/unit manual-only; Jev is advisory. Dot supervises continuity and Codex remains canonical single writer. Actual original TW_9 and fresh read-only reviewer metadata both verified gpt-6.1-sol/xhigh.
+Actual original TW_9 and read-only reviewer metadata verify gpt-6.1-sol/xhigh. SOL_HIGH ordinary default and SOL_XHIGH automatic ceiling remain; Astra/Pro exact-unit manual gates and Jev advisory remain. Secure native idle-held/released ownership is unavailable and HOLD; no new executor/queue/service/permissions were introduced.
 
-V4, MODEL/CODE, research evidence, KPI, SPEC/ROADMAP Job rules, G, <=15 holdings, sealed 2026 and Freeze/production state remain unchanged. Structural corrections were proposed, not implemented.
+V4, MODEL/CODE, strategy/Candidate/KPI/SPEC/ROADMAP/G/15-holdings/2026/Freeze/production semantics and historical evidence remain unchanged. Repair COMPLETE is not Job COMPLETE or a clean research gate.
 
-Evidence: `RESULTS/GOV-AI-DOT61-POSTCHECK-20261001.md`; machine manifest: `DATA/derived/gov_ai_dot61_postcheck_20261001/postcheck_manifest.json`. Prior migration evidence and COMPLETE ACK are preserved.
+Evidence: `RESULTS/GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001.md`; manifest: `DATA/derived/gov_execution_recovery_guards_20261001/recovery_manifest.json`.
 
 ## Next Gate
 
-`GOVAIDOT61CHECK` completes the bounded audit with NG/HOLD. Review and authorize the minimal recurrence-remediation deltas, implement under a separately governed task, then obtain a clean independent check. CapitalRotation remains HOLD and still needs later authorized attachment/dispatch. No research READY was published.
+After `GOVRECOVERYGUARDS`, separate fresh independent postcheck must be dispatched in original TW_9 after matching repair CI/ACK. CapitalRotation remains HOLD and needs later authorized attachment/dispatch. No research READY or cross-Job progression.

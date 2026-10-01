@@ -66,7 +66,10 @@ class ContinuationTests(unittest.TestCase):
 
     def test_resume_recoverable_same_task(self):
         self.state.update(status='RUNNING',executor_status='INTERRUPTED')
-        self.assertEqual('RESUME_INTERRUPTED',self.decide(evidence={'recovery_verified':True})['action'])
+        self.assertEqual('WAIT_EXTERNAL_OR_CI',self.decide(evidence={'recovery_verified':True})['action'])
+        from tests.test_host_execution_evidence import host_fixture
+        with host_fixture(self.state) as (_,observation,*_):
+            self.assertEqual('RESUME_INTERRUPTED',self.decide(evidence={'host_execution':observation})['action'])
 
     def test_pending_external_and_ci_are_waits(self):
         for kind in ['external_pending','ci_pending']:

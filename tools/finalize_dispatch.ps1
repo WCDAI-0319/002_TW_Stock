@@ -36,13 +36,16 @@ function Resolve-PythonExecutable {
 
 # This is the only final-main-push path: validate all terminal evidence before
 # staging or pushing, then verify the exact pushed SHA before ACK.
-$input = git show origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md
-$tokenMatch = @($input | Select-String '^terminal_status_sync_token:\s*(.+)$')
+git fetch origin main gpt-dispatch
+if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:control_fetch_failed' }
+$dispatchInput = git show origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md
+if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:control_read_failed' }
+$tokenMatch = @($dispatchInput | Select-String '^terminal_status_sync_token:\s*(.+)$')
 $token = if ($tokenMatch.Count -eq 1) { $tokenMatch[0].Matches[0].Groups[1].Value.Trim() } else { '' }
 & (Join-Path $PSScriptRoot 'validate_terminal_evidence.ps1') -RepoPath $root -TaskId $TaskId -Status $Status -Evidence $Evidence -TerminalStatusSyncToken $token
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
 
-$executionScope = Get-DispatchValue $input 'execution_scope'
+$executionScope = Get-DispatchValue $dispatchInput 'execution_scope'
 if ($Status -eq 'BLOCKED' -and $executionScope -eq 'ROADMAP_JOB') {
     $controller = Join-Path $PSScriptRoot 'job_controller.py'
     if (-not (Test-Path -LiteralPath $controller -PathType Leaf)) { throw 'NOT_TERMINAL:roadmap_job_controller_missing' }
@@ -51,16 +54,35 @@ if ($Status -eq 'BLOCKED' -and $executionScope -eq 'ROADMAP_JOB') {
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete' }
 }
 
+if ((Get-DispatchValue $dispatchInput 'task_id') -ne $TaskId) { throw 'NOT_TERMINAL:task_identity_mismatch' }
+$freshInputBlob = (git rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
+if ($LASTEXITCODE -ne 0 -or $freshInputBlob -ne $InputBlob) { throw 'NOT_TERMINAL:input_identity_mismatch' }
+
 $skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
 $skillRoutingPolicy = Join-Path $root 'CENTRAL/SKILL_ROUTING_POLICY.json'
 $architectureReviewState = Join-Path $root 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'
 $runningState = @(git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
-$taskClass = Get-DispatchValue $input 'task_class'
+$taskClass = Get-DispatchValue $dispatchInput 'task_class'
 $recordedRouteClass = Get-DispatchValue $runningState 'skill_route_class'
 $recordedSkillChain = Get-DispatchValue $runningState 'resolved_skill_chain'
 $recordedReviewDueReasons = Get-DispatchValue $runningState 'architecture_review_triggers'
 $routerTransition = $null
 $reviewStateAlreadyBound = $false
+function Assert-HandoffReadiness {
+    $checkout = Get-DispatchValue $dispatchInput 'execution_checkout'
+    $targetRepo = Get-DispatchValue $dispatchInput 'target_repo'
+    if (-not $checkout -or -not $targetRepo) { throw 'NOT_TERMINAL:handoff_readiness_identity_missing' }
+    $python = Resolve-PythonExecutable
+    $stageArguments = @('--allowed-staged-path', 'CENTRAL/ARCHITECTURE_REVIEW_STATE.json')
+    $contractPath = Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+    if (Test-Path -LiteralPath $contractPath -PathType Leaf) {
+        $stageContract = Get-Content -LiteralPath $contractPath -Raw | ConvertFrom-Json
+        if ($stageContract.task_id -eq $TaskId -and $stageContract.terminal_manifest) { $stageArguments += @('--stage-manifest', $stageContract.terminal_manifest) }
+    }
+    $readiness = (& $python (Join-Path $PSScriptRoot 'execution_readiness.py') --repo $root --checkout $checkout --target-repo $targetRepo --phase handoff --task-id $TaskId --evidence $Evidence --input-blob $InputBlob @stageArguments 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:handoff_readiness:$readiness" }
+}
+Assert-HandoffReadiness
 if ($taskClass -eq 'architecture_review' -and (Test-Path -LiteralPath $architectureReviewState -PathType Leaf)) {
     try {
         $reviewState = Get-Content -LiteralPath $architectureReviewState -Raw | ConvertFrom-Json
@@ -91,7 +113,10 @@ if ((Test-Path -LiteralPath $skillRouter -PathType Leaf) -and (Test-Path -Litera
 }
 
 git add -- $Evidence
+if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:evidence_stage_failed' }
+Assert-HandoffReadiness
 git diff --cached --quiet
+if ($LASTEXITCODE -notin @(0,1)) { throw 'NOT_TERMINAL:staged_diff_failed' }
 if ($LASTEXITCODE -ne 0) {
     git commit -m "terminal evidence $TaskId $Status"
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:evidence_commit_failed' }
@@ -116,12 +141,15 @@ if ($routerTransition -and $routerTransition.review_completed -and -not $reviewS
 }
 
 git fetch origin main gpt-dispatch
+if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:remote_fetch_failed' }
 if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw 'NOT_TERMINAL:main_remote_verify_failed' }
+Assert-HandoffReadiness
 
 & (Join-Path $PSScriptRoot 'ack_dispatch.ps1') -TaskId $TaskId -Status $Status -InputBlob $InputBlob -BlockerEvidence $(if ($Status -ne 'COMPLETE') { $Evidence } else { $null })
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_failed' }
 
 git fetch origin gpt-dispatch
+if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_fetch_failed' }
 $state = [string](git show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
 if ($state -notmatch "status: $Status") { throw 'NOT_TERMINAL:ack_remote_verify_failed' }
 'TERMINAL:' + $Status

@@ -26,14 +26,26 @@ function Get-Metadata([string]$Path) {
     $result = @{}
     foreach ($line in Get-Content -LiteralPath $Path -Encoding UTF8) {
         if ($line -match '^\s*#') { break }
-        if ($line -match '^\s*([A-Za-z0-9_]+)\s*:\s*(.*?)\s*$') { $result[$matches[1]] = $matches[2].Trim() }
+        if ($line -match '^\s*([A-Za-z0-9_]+)\s*:\s*(.*?)\s*$') {
+            if ($result.ContainsKey($matches[1])) { throw "duplicate dispatch metadata: $($matches[1])" }
+            $result[$matches[1]] = $matches[2].Trim()
+        }
     }
     $result
 }
 
+function Invoke-CheckedGit {
+    $output = & git @args
+    $code = $LASTEXITCODE
+    if ($code -ne 0) { throw "native git failed ($code): $($args -join ' ')" }
+    $output
+}
+
+trap { Stop-Preflight "execution gate failed closed: $($_.Exception.Message)" }
+
 function Copy-RemoteText([string]$ObjectPath, [string]$Destination) {
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Destination) | Out-Null
-    git show "origin/$DispatchBranch`:$ObjectPath" | Set-Content -LiteralPath $Destination -Encoding UTF8
+    Invoke-CheckedGit show "origin/$DispatchBranch`:$ObjectPath" | Set-Content -LiteralPath $Destination -Encoding UTF8
     return $LASTEXITCODE
 }
 
@@ -79,41 +91,70 @@ function Test-ManagedTemporaryRoot([string]$DirtyPath) {
 }
 
 function Publish-RunningLock([string]$TaskId, [string]$InputBlob, [string]$MainBase, [string]$ExpectedStateBlob, [string]$ExecutionScope = 'TASK', [string]$SkillRouteClass = '', [string]$ResolvedSkillChain = '', [string]$ArchitectureReviewTriggers = '', [string]$GovernanceStageBundle = '') {
-    git fetch origin $DispatchBranch
-    $currentInput = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
-    $currentState = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
+    Invoke-CheckedGit fetch origin $DispatchBranch
+    $currentInput = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim()
+    $currentState = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$StatePath").Trim()
+    if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim() -ne $dispatchHead) { throw 'full READY transaction changed while acquiring RUNNING lock' }
     if ($currentInput -ne $InputBlob -or $currentState -ne $ExpectedStateBlob) { throw "dispatch changed while acquiring RUNNING lock" }
     $workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-preflight-worktrees"
     New-Item -ItemType Directory -Force -Path $workRoot | Out-Null
     $work = Join-Path $workRoot ([guid]::NewGuid().ToString("N").Substring(0, 8))
-    git worktree add --detach $work "origin/$DispatchBranch" | Out-Null
+    Invoke-CheckedGit worktree add --detach $work $dispatchHead | Out-Null
     try {
-        $statePath = Join-Path $work $StatePath
-        $lines = @(Get-Content -LiteralPath $statePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' -and $_ -notmatch '^execution_scope:\s*' -and $_ -notmatch '^skill_route_class:\s*' -and $_ -notmatch '^resolved_skill_chain:\s*' -and $_ -notmatch '^architecture_review_triggers:\s*' -and $_ -notmatch '^governance_stage_bundle:\s*' })
+        if ((Invoke-CheckedGit -C $work rev-parse HEAD).Trim() -ne $dispatchHead -or
+            (Invoke-CheckedGit -C $work rev-parse "HEAD`:$InboxPath").Trim() -ne $InputBlob -or
+            (Invoke-CheckedGit -C $work rev-parse "HEAD`:$StatePath").Trim() -ne $ExpectedStateBlob) {
+            throw 'pinned READY transaction/input/state changed before mutation'
+        }
+        $workStatePath = Join-Path $work $StatePath
+        $lines = @(Get-Content -LiteralPath $workStatePath | Where-Object { $_ -notmatch '^status:\s*' -and $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^running_main_base:\s*' -and $_ -notmatch '^running_input_blob:\s*' -and $_ -notmatch '^execution_scope:\s*' -and $_ -notmatch '^skill_route_class:\s*' -and $_ -notmatch '^resolved_skill_chain:\s*' -and $_ -notmatch '^architecture_review_triggers:\s*' -and $_ -notmatch '^governance_stage_bundle:\s*' })
         $routerLines = @()
         if ($SkillRouteClass) { $routerLines += "skill_route_class: $SkillRouteClass" }
         if ($ResolvedSkillChain) { $routerLines += "resolved_skill_chain: $ResolvedSkillChain" }
         if ($ArchitectureReviewTriggers) { $routerLines += "architecture_review_triggers: $ArchitectureReviewTriggers" }
         if ($GovernanceStageBundle) { $routerLines += "governance_stage_bundle: $GovernanceStageBundle" }
         $updated = @("status: RUNNING") + $lines + $routerLines + @("execution_scope: $ExecutionScope", "executor_status: ACTIVE", "executor_note: RUNNING lock acquired; executor continues in the current control flow", "running_main_base: $MainBase", "running_input_blob: $InputBlob")
-        [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
-        git -C $work add $StatePath
-        git -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
-        git -C $work push origin "HEAD:refs/heads/$DispatchBranch" | Out-Null
-    } finally {
-        git worktree remove --force $work 2>$null
+        [System.IO.File]::WriteAllLines($workStatePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
+        Invoke-CheckedGit -C $work add $StatePath
+        Invoke-CheckedGit -C $work commit -m "lock dispatch $TaskId RUNNING" | Out-Null
+        $script:expectedRunningHead = (Invoke-CheckedGit -C $work rev-parse HEAD).Trim()
+        if ((Invoke-CheckedGit -C $work rev-parse 'HEAD^').Trim() -ne $dispatchHead) { throw 'RUNNING parent changed before publication' }
+        Invoke-CheckedGit -C $work push origin "HEAD:refs/heads/$DispatchBranch" | Out-Null
+        Invoke-CheckedGit fetch origin $DispatchBranch
+        if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim() -ne $script:expectedRunningHead) {
+            throw 'published RUNNING transaction changed before verification'
+        }
+        $durable = @(Invoke-CheckedGit show "origin/$DispatchBranch`:$StatePath")
+        foreach ($required in @("status: RUNNING", "task_id: $TaskId", "running_input_blob: $InputBlob", "running_main_base: $MainBase")) {
+            if (@($durable | Where-Object { $_ -eq $required }).Count -ne 1) { throw "durable RUNNING identity mismatch: $required" }
+        }
+        foreach ($field in @('executor_thread_id','execution_checkout')) {
+            if ($inbox[$field] -and @($durable | Where-Object { $_ -eq "$field`: $($inbox[$field])" }).Count -ne 1) {
+                throw "durable RUNNING ownership mismatch: $field"
+            }
+        }
+        if ((Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim() -ne $InputBlob) { throw 'durable RUNNING input changed' }
+        if ((Invoke-CheckedGit rev-parse "$($script:expectedRunningHead)^" ).Trim() -ne $dispatchHead) { throw 'RUNNING parent is not exact validated READY transaction' }
+        Invoke-CheckedGit fetch origin $Branch
+        if ((Invoke-CheckedGit rev-parse "origin/$Branch").Trim() -ne $MainBase) { throw 'remote main changed during RUNNING acquisition; preserve lock and HOLD' }
+        Invoke-CheckedGit worktree remove $work | Out-Null
+    } catch {
+        # Keep the owned failed worktree/commit reachable; never erase failure evidence.
+        [pscustomobject]@{task_id=$TaskId; input_blob=$InputBlob; base=$MainBase; owned_worktree=$work; expected_running_head=$script:expectedRunningHead; error=$_.Exception.Message} |
+            ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runtimeRoot 'running_publish_failure.json') -Encoding UTF8
+        throw
     }
 }
 
 if (-not (Test-Path .git)) { Stop-Preflight "not a git repository" }
-$currentBranch = (git branch --show-current).Trim()
+$currentBranch = (Invoke-CheckedGit branch --show-current).Trim()
 if ($currentBranch -ne $Branch) { Stop-Preflight "branch mismatch: expected $Branch, got $currentBranch" }
-if ([string]::IsNullOrWhiteSpace($BeforeHead)) { $BeforeHead = (git rev-parse HEAD).Trim() }
-git fetch origin $DispatchBranch
+if ([string]::IsNullOrWhiteSpace($BeforeHead)) { $BeforeHead = (Invoke-CheckedGit rev-parse HEAD).Trim() }
+Invoke-CheckedGit fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
-$dispatchHead = (git rev-parse "origin/$DispatchBranch").Trim()
-$remoteInboxBlob = (git rev-parse "origin/$DispatchBranch`:$InboxPath" 2>$null).Trim()
-$remoteStateBlob = (git rev-parse "origin/$DispatchBranch`:$StatePath" 2>$null).Trim()
+$dispatchHead = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim()
+$remoteInboxBlob = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim()
+$remoteStateBlob = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$StatePath").Trim()
 if ([string]::IsNullOrWhiteSpace($remoteInboxBlob) -or [string]::IsNullOrWhiteSpace($remoteStateBlob)) { Stop-Preflight "dispatch control pair missing on remote branch" $ChangedPaths }
 
 $runtimeRoot = Join-Path $RepoPath "tools/.runtime/codex"
@@ -125,8 +166,18 @@ $state = Get-Metadata $runtimeState
 $script:remoteTaskId = $state.task_id
 $script:remoteDispatchStatus = $state.status
 $script:dispatchBase = $state.dispatch_base_commit
+if ([string]::IsNullOrWhiteSpace($inbox.task_id) -or $inbox.task_id -notmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$') { Stop-Preflight 'task identity missing or invalid' }
 
-$dirty = @(git status --porcelain --untracked-files=all | Where-Object {
+if (-not $TestMode -or $inbox.execution_checkout) {
+    foreach ($field in @('execution_checkout','executor_thread_id','target_repo')) {
+        if (-not $inbox[$field] -or $inbox[$field] -ne $state[$field]) { Stop-Preflight "execution identity missing or mismatched: $field" }
+    }
+    $actualRoot = (Resolve-Path -LiteralPath $RepoPath).Path
+    if (-not (Test-Path -LiteralPath $inbox.execution_checkout -PathType Container) -or
+        (Resolve-Path -LiteralPath $inbox.execution_checkout).Path -ne $actualRoot) { Stop-Preflight 'EXECUTION_CHECKOUT_MISMATCH' }
+}
+
+$dirty = @(Invoke-CheckedGit status --porcelain --untracked-files=all | Where-Object {
     if (-not $_) { return $false }
     $path = ($_.Substring([Math]::Min(3, $_.Length)).Trim() -replace '\\','/')
     -not $path.StartsWith('tools/.runtime/codex/')
@@ -136,8 +187,10 @@ $blockingDirty = @($dirty | Where-Object {
     -not ($path.StartsWith('TEMPORARY/') -and (Test-ManagedTemporaryRoot $path))
 })
 if ($blockingDirty.Count -and -not $TestMode) { Stop-Preflight "working tree dirty before task start" $blockingDirty }
-if (-not $SkipPull) { git pull --ff-only origin $Branch; if ($LASTEXITCODE -ne 0) { Stop-Preflight "git pull --ff-only failed" } }
-$afterHead = (git rev-parse HEAD).Trim()
+if (-not $SkipPull) {
+    try { Invoke-CheckedGit pull --ff-only origin $Branch } catch { Stop-Preflight "git pull --ff-only failed: $($_.Exception.Message)" }
+}
+$afterHead = (Invoke-CheckedGit rev-parse HEAD).Trim()
 try {
     $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 } catch {
@@ -404,9 +457,15 @@ $routeClass = if ($routerPayload) { [string]$routerPayload.task_class } else { '
 $resolvedChain = if ($routerPayload) { @($routerPayload.resolved_skill_chain) -join '|' } else { '' }
 $reviewTriggers = if ($routerPayload -and $routerPayload.architecture_review_gate.due) { @($routerPayload.architecture_review_gate.reasons) -join ',' } else { '' }
 $governanceStages = if ($routerPayload) { @($routerPayload.governance_stage_bundle) -join '>' } else { '' }
+if (-not $TestMode -or $inbox.execution_checkout) {
+    $python = Resolve-PythonExecutable
+    $readinessOutput = (& $python (Join-Path $PSScriptRoot 'execution_readiness.py') --repo $RepoPath --checkout $inbox.execution_checkout --target-repo $inbox.target_repo --base $dispatchBase --phase preflight --task-id $inbox.task_id 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { Stop-Preflight "actual checkout readiness failed: $readinessOutput" }
+}
 try { Publish-RunningLock $inbox.task_id $remoteInboxBlob $dispatchBase $remoteStateBlob $executionScope $routeClass $resolvedChain $reviewTriggers $governanceStages } catch { Stop-Preflight "RUNNING lock publish failed: $($_.Exception.Message)" $ChangedPaths }
-git fetch origin $DispatchBranch
-$runningHead = (git rev-parse "origin/$DispatchBranch").Trim()
+Invoke-CheckedGit fetch origin $DispatchBranch
+$runningHead = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim()
+if ($runningHead -ne $script:expectedRunningHead) { Stop-Preflight 'RUNNING transaction changed after publication' }
 $hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "DISPATCH_PLUS_INGRESS" } else { "DISPATCH_ONLY" }
 [pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress

@@ -5,38 +5,36 @@
   "mainline_job": "JOB4_5",
   "status": "COMPLETE",
   "job_status": "ACTIVE",
-  "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
   "current_task": {
-    "task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
-    "dispatch_input_blob": "88c0fa202146376ac242210fc344c29017f427e5",
+    "task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+    "dispatch_input_blob": "85468116b81c098ad2144bf9e31b7dcfabf879a4",
     "execution_scope": "ROADMAP_JOB",
     "authority_mode": "GOVERNANCE_REOPEN",
-    "terminal_status_sync_token": "GOVAIDOT61CHECK",
+    "terminal_status_sync_token": "GOVRECOVERYGUARDS",
     "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
     "execution_checkout": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
     "execution_profile": "SOL_XHIGH",
     "runtime_model": "gpt-6.1-sol",
-    "runtime_reasoning_effort": "xhigh"
+    "runtime_reasoning_effort": "xhigh",
+    "executor_turn_id": "01a0f55c-8a5f-7120-916e-e65f1e2de0de"
   },
   "authorization_reference": "CENTRAL/MAINLINE_AUTHORIZATION.json",
   "spec_reference": "CENTRAL/SPEC.md",
   "roadmap_reference": "CENTRAL/ROADMAP.md",
   "roadmap_section": "Job 4.5 - Action / Turnover / Execution Efficiency",
-  "base_commit": "33ab904fbde8c22ad22516f88b4a96ae4efb6930",
+  "base_commit": "47616e9e8837c3e867f4a49a1c023bdae8e535df",
   "uses_2026_outcomes": false,
   "prior_terminal_reference": {
     "path": "HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/ACTIVE_JOB_CONTRACT.json",
     "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
   },
-  "terminal_evidence": "RESULTS/GOV-AI-DOT61-POSTCHECK-20261001.md",
-  "terminal_manifest": "DATA/derived/gov_ai_dot61_postcheck_20261001/postcheck_manifest.json",
+  "terminal_evidence": "RESULTS/GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001.md",
+  "terminal_manifest": "DATA/derived/gov_execution_recovery_guards_20261001/recovery_manifest.json",
   "model_lifecycle_evidence": [
-    "DATA/derived/gov_ai_dot61_postcheck_20261001/model_lifecycle_source.json",
-    "DATA/derived/gov_ai_dot61_postcheck_20261001/reviewer_negative_results.json",
-    "DATA/derived/gov_ai_dot61_postcheck_20261001/operational_fixtures.json",
-    "DATA/derived/gov_ai_dot61_postcheck_20261001/procedural_fixtures.json",
-    "DATA/derived/gov_ai_dot61_postcheck_20261001/formation_coverage.json"
+    "DATA/derived/gov_execution_recovery_guards_20261001/model_lifecycle_source.json",
+    "DATA/derived/gov_execution_recovery_guards_20261001/formation_coverage.json"
   ],
-  "last_terminal_task_id": "GOV-AI-DOT61-POSTCHECK-20261001",
+  "last_terminal_task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
   "last_terminal_task_status": "COMPLETE"
 }

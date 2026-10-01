@@ -12,6 +12,7 @@ import argparse
 from collections.abc import Mapping, Sequence
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -165,13 +166,20 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
     candidate_only=bool(evidence.get('annual_deficits') or evidence.get('jackpot_dependence'))
     def result(action,reason,**extra):
         return {'action':action,'reason':reason,'notify_user':action=='USER_GATE',
-                'writer_start_allowed':action=='START_READY','task_id':state.get('task_id'),
+                'writer_start_allowed':False,'canonical_ready_eligible':action=='START_READY','task_id':state.get('task_id'),
                 'mainline_job':job,'evidence_pointers':evidence.get('evidence_pointers',[]),
                 'fingerprint':evidence.get('fingerprint'),**extra}
     def disposition(action,reason,**extra):
         return result(action,reason,candidate_disposition='CANDIDATE_ONLY' if candidate_only else 'RESEARCH_ONLY',**extra)
     if state.get('mainline_job')!=job:
         return result('REJECT_CONFLICT','JOB_IDENTITY_MISMATCH')
+    task_id=state.get('task_id')
+    if not isinstance(task_id,str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*',task_id):
+        return result('REJECT_CONFLICT','TASK_IDENTITY_MISSING')
+    if state.get('expected_task_id',task_id)!=task_id:
+        return result('REJECT_CONFLICT','TASK_IDENTITY_MISMATCH')
+    if evidence.get('active_conflicting_turn') or evidence.get('stale_host_turn') or evidence.get('stale_control'):
+        return result('REJECT_CONFLICT','STALE_OR_CONFLICTING_HOST_CONTROL')
     for name in ('base_commit','input_hash'):
         if not state.get(name) or state[name]!=state.get('expected_'+name):
             return result('REJECT_CONFLICT','STALE_'+name.upper())
@@ -268,13 +276,26 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         if activity=='PENDING':
             return result('USER_GATE','RECORDED_RESERVED_USER_DECISION')
         if activity=='INTERRUPTED':
-            if evidence.get('recovery_verified') is not True:
-                return result('WAIT_EXTERNAL_OR_CI','RECOVERY_NOT_VERIFIED')
+            try:
+                from tools.host_execution_evidence import verify_execution
+            except ModuleNotFoundError:
+                from host_execution_evidence import verify_execution
+            recovery=verify_execution(state,evidence.get('host_execution'))
+            if recovery['decision']!='PASS':
+                return result('WAIT_EXTERNAL_OR_CI','RECOVERY_NOT_VERIFIED',host_hold=recovery['reason'])
             return result('RESUME_INTERRUPTED','SAME_TASK_RECOVERY')
         if activity!='ACTIVE':
             return result('REJECT_CONFLICT','UNKNOWN_EXECUTOR_ACTIVITY')
         return disposition('MONITOR_RUNNING','EXISTING_EXECUTOR_CONTINUES',executor_permission='CONTINUE_LAWFUL_WORK')
     if state.get('status')=='READY':
+        if evidence.get('request_new_writer'):
+            try:
+                from tools.host_execution_evidence import plan_delivery
+            except ModuleNotFoundError:
+                from host_execution_evidence import plan_delivery
+            delivery=plan_delivery(state,evidence.get('host_execution'))
+            return result('REJECT_CONFLICT' if delivery['action']=='REJECT_CONFLICT' else 'WAIT_EXTERNAL_OR_CI',
+                          'HOST_WRITER_START_NOT_AUTHORIZED',host_hold=delivery.get('reason'))
         return disposition('START_READY','VALID_SAME_JOB_READY')
     if state.get('status') not in {'COMPLETE','BLOCKED','FAILED'}:
         return result('REJECT_CONFLICT','UNKNOWN_TASK_STATE')

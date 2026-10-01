@@ -1,0 +1,126 @@
+[
+  {
+    "command": [
+      "python",
+      "tools/workflow_policy_projection.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS\", \"source_sha256\": \"08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/gov_ai_routing_audit.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS\", \"total_unresolved\": 0, \"workflow_projection_sha256\": \"08146209d451aad83f7663cb80a17fc967fc598aaf0fc35eb0faed27fc62c873\", \"changed_paths\": []}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/job_authority.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS\", \"job\": \"JOB4_5\", \"owners\": {\"project\": \"CENTRAL/SPEC.md\", \"job\": \"CENTRAL/ROADMAP.md\", \"authorization\": \"CENTRAL/MAINLINE_AUTHORIZATION.json\", \"runtime\": \"CENTRAL/ACTIVE_JOB_CONTRACT.json\"}}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/governance_contract_audit.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/model_version_audit.py",
+      "--repo",
+      ".",
+      "--mode",
+      "governance"
+    ],
+    "exit_code": 0,
+    "stdout": "CUTOVER\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/model_version_audit.py",
+      "--repo",
+      ".",
+      "--mode",
+      "cutover",
+      "--base",
+      "47616e9e8837c3e867f4a49a1c023bdae8e535df"
+    ],
+    "exit_code": 0,
+    "stdout": "CUTOVER\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/model_reference_audit.py",
+      "--repo",
+      ".",
+      "--profile",
+      "candidate"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/model_reference_ownership_audit.py",
+      "--repo",
+      "."
+    ],
+    "exit_code": 0,
+    "stdout": "{\"issues\": [], \"status\": \"PASS\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/repository_ownership_audit.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"violations\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/research_conclusion_regression_audit.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS\", \"violations\": []}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "tools/jev_checkpoints.py",
+      "--audit-manifest",
+      "DATA/derived/gov_execution_recovery_guards_20261001/jev_lifecycle_checkpoints.json",
+      "--require-current-schema"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS\n",
+    "stderr": ""
+  }
+]

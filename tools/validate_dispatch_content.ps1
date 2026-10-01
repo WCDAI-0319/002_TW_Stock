@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory = $true)][string]$InputPath,
     [Parameter(Mandatory = $true)][string[]]$AuthorityPath,
-    [switch]$ValidateRequiredSkills
+    [switch]$ValidateRequiredSkills,
+    [switch]$CheckExecutionReadiness,
+    [string]$ExecutionRepoPath
 )
 
 function Normalize-Line([string]$Line) {
@@ -15,6 +17,17 @@ function Get-Metadata([string]$Path) {
         if ($line -match '^\s*([A-Za-z0-9_]+)\s*:\s*(.*?)\s*$') { $result[$matches[1]] = $matches[2].Trim() }
     }
     return $result
+}
+
+if ($CheckExecutionReadiness) {
+    if (-not $ExecutionRepoPath) { throw 'pre-READY execution checkout observation requires the actual ExecutionRepoPath' }
+    $metadata = Get-Metadata $InputPath
+    foreach ($field in @('task_id','execution_checkout','target_repo','dispatch_base_commit')) {
+        if (-not $metadata[$field]) { throw "pre-READY identity missing: $field" }
+    }
+    $python = (Get-Command python -ErrorAction Stop).Source
+    & $python (Join-Path $PSScriptRoot 'execution_readiness.py') --repo $ExecutionRepoPath --checkout $metadata.execution_checkout --target-repo $metadata.target_repo --base $metadata.dispatch_base_commit --phase pre-ready --task-id $metadata.task_id
+    if ($LASTEXITCODE -ne 0) { throw 'pre-READY actual execution checkout is not ready' }
 }
 
 if ($ValidateRequiredSkills) {

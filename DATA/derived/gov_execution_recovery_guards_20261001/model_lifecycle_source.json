@@ -1,0 +1,144 @@
+{
+  "task_id": "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+  "records": [
+    {
+      "record_id": "CASE_1",
+      "name": "ACTUAL_CHECKOUT_BINDING",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": null,
+      "affected_paths": [
+        "tools/execution_readiness.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/do_job_preflight.ps1"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ]
+    },
+    {
+      "record_id": "CASE_2",
+      "name": "HANDOFF_READINESS",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": null,
+      "affected_paths": [
+        "tools/execution_readiness.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_evidence.ps1"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ]
+    },
+    {
+      "record_id": "CASE_3",
+      "name": "ALLOWLISTED_RELOCATION",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": null,
+      "affected_paths": [
+        "tools/relocation_validation.py",
+        "SKILLS/cleanup/SKILL.md"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ]
+    },
+    {
+      "record_id": "CASE_4",
+      "name": "FULL_INVENTORY_RESTORE",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": null,
+      "affected_paths": [
+        "tools/relocation_validation.py",
+        "SKILLS/backup/SKILL.md"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ]
+    },
+    {
+      "record_id": "CASE_5",
+      "name": "NATIVE_GIT_DURABLE_LOCK",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": null,
+      "affected_paths": [
+        "tools/do_job_preflight.ps1"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ]
+    },
+    {
+      "record_id": "CASE_6",
+      "name": "WRITER_AND_QUEUE",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": "IDLE_RELEASED_HOLD",
+      "affected_paths": [
+        "tools/host_execution_evidence.py",
+        "tools/job_controller.py"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ],
+      "installed_capability_result": "NOT_IMPLEMENTED_UNSUPPORTED_SECURE_IDLE_RELEASE_OR_COMPLETE_FRESH_PROMPT_WINDOW__HOLD"
+    },
+    {
+      "record_id": "CASE_7",
+      "name": "EXACT_RUNTIME_AND_CONSUMPTION",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": "IDLE_RELEASED_HOLD",
+      "affected_paths": [
+        "tools/host_execution_evidence.py",
+        "tools/set_executor_status.ps1"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ],
+      "installed_capability_result": "NOT_IMPLEMENTED_UNSUPPORTED_SECURE_IDLE_RELEASE_OR_COMPLETE_FRESH_PROMPT_WINDOW__HOLD"
+    },
+    {
+      "record_id": "CASE_8",
+      "name": "TASK_HOST_CONTROL_IDENTITY",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "guard_result": "PASS_DISPOSABLE_REGRESSION",
+      "installed_host_limit": null,
+      "affected_paths": [
+        "tools/job_controller.py",
+        "tools/host_execution_evidence.py"
+      ],
+      "test_modules": [
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py"
+      ]
+    }
+  ]
+}
