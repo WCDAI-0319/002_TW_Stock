@@ -1,30 +1,27 @@
-status: COMPLETE
-task_id: GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002
-task_class: governance_audit
+status: READY
+task_id: GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002
+task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 1b8ff48b2c24373ceceadc5ed8a8f0e6b4215bfe
-dispatch_parent_commit: 6a3fa38602352c79ee88479acd42c1c4b340a494
+dispatch_base_commit: 8b69268780bd47aa244b14b13c47b402528d9339
+dispatch_parent_commit: 8deb3728f83d194be3f6d4b8640b29b3018c45b8
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVAIROUTESMOKE
-ingress: DATA/Download/GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002.md
+terminal_status_sync_token: GOVLEANVALIDATION
+ingress: DATA/Download/GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002.md
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: coordinator-level semantic routing smoke test; derived from current AI_RUNTIME_LEVELS mapping
+recommended_profile_reason: multi-surface governance trigger/validation architecture refactor
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 4a763b6c73940def4a97d69b3dcd77fe16e58fbe
-skill_route_class: governance_audit
-resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md
-governance_stage_bundle: workspace-hygiene>rule_audit
+input_hash_or_blob: c7e4c1c361cac7ad6e4f03921e90e39414bf3d62
 execution_scope: ROADMAP_JOB
