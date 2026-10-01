@@ -215,3 +215,92 @@ Required behavior:
 - Recommendation and actual runtime must be recorded separately; do not overload one field to mean both.
 - Manual-only `ASTRA_HIGH / ASTRA_XHIGH / ASTRA_MAX / PRO` remain explicit-user-command gates.
 - Dispatch UI/control text should make the distinction obvious: `recommended` vs `effective/actual`.
+
+
+## Dynamic AI capability levels (user-authorized before RUNNING)
+
+Replace concrete-model-first automatic routing semantics with five stable capability levels. Work classification chooses a level; one dedicated governance mapping resolves that level to today's concrete model/reasoning profile.
+
+### Stable automatic levels
+
+The automatic routing taxonomy is:
+
+- `LEVEL_1` = lowest automatic capability tier for mechanical/simple organization work.
+- `LEVEL_2` = stronger Luna-class deterministic/bounded work.
+- `LEVEL_3` = ordinary Sol-class semantic/research/implementation work.
+- `LEVEL_4` = difficult Sol-class causal/governance/integration work.
+- `LEVEL_5` = highest automatic tier currently authorized without a per-unit explicit user command.
+
+Current intended mapping at this task's authorization date:
+
+- `LEVEL_1 -> GPT-6 Luna / Low`
+- `LEVEL_2 -> GPT-6 Luna / Medium`
+- `LEVEL_3 -> GPT-6.1 Sol / High`
+- `LEVEL_4 -> GPT-6.1 Sol / XHigh (Extra High)`
+- `LEVEL_5 -> GPT-6 Astra / High`
+
+Profiles above LEVEL_5 remain manual-only under the existing user-command rule:
+- `GPT-6 Astra / XHigh`
+- `GPT-6 Astra / Max`
+- `PRO`
+
+### Single-owner mapping
+
+Create one dedicated canonical mapping artifact under CENTRAL (prefer a small machine-readable JSON with human-readable field names, e.g. `CENTRAL/AI_RUNTIME_LEVELS.json`; exact filename may follow existing repository naming conventions).
+
+That file owns only:
+- stable level IDs;
+- current concrete model family/version;
+- reasoning effort/profile;
+- automatic vs manual classification;
+- optional effective-from/change-note metadata.
+
+`CENTRAL/WORKSPACE_POLICY.md` owns semantics and authority boundaries, but must reference level IDs rather than independently restating today's concrete model/version mapping.
+
+`CENTRAL/SKILL_ROUTING_POLICY.json` remains a checked/generated projection; runtime code should resolve concrete model/version from the dedicated level mapping rather than keep independent hard-coded model tables.
+
+### Dispatch and preflight semantics
+
+READY dispatches should state the recommended stable level, not freeze today's concrete model string as policy:
+
+`recommended_level: LEVEL_4`
+
+The control plane/runtime may also show the resolved current concrete runtime for operator clarity, but it is derived display/evidence, not a second owner.
+
+Preflight resolves the recommended level through the current canonical level mapping and verifies the actual host runtime. If the actual model family/version/reasoning does not match the resolved required automatic runtime, return the explicit blocker reason:
+
+`MISS_MODEL`
+
+Important recovery behavior:
+- `MISS_MODEL` is a pre-RUNNING configuration blocker, not a work retry and consumes no retry budget.
+- After the operator/user changes the runtime to the resolved model/profile, rerunning preflight must re-evaluate the current runtime and release `MISS_MODEL` immediately when it matches.
+- A prior `MISS_MODEL` result must not persist as a stale blocker after the runtime is corrected.
+- Preflight should aggregate other independently knowable blockers in the same pass where practical, so correcting the model does not merely reveal an avoidable previously detectable second blocker.
+
+### Upgrade behavior
+
+When model generations change, normal migration should require changing only the canonical level mapping (plus generated projection/hash/test fixtures mechanically derived from it). Example: if a future model becomes the best LEVEL_3 runtime, change LEVEL_3's mapping once; existing dispatches that target LEVEL_3 inherit the new concrete runtime without rewriting historical task semantics.
+
+Historical execution receipts must still preserve the actual concrete model/version used at execution time.
+
+### Decomposition/Jev integration
+
+Codex decomposition and Jev routing should recommend LEVEL_1..LEVEL_5 for work units, not concrete model names. Agent matching then resolves each level through the current mapping and records:
+- requested/recommended level;
+- resolved concrete runtime;
+- actual concrete runtime;
+- reused/spawned agent/thread identity;
+- execution receipt.
+
+Jev may advise level selection and agent matching but cannot alter the mapping or manual-only boundary. Codex/coordinator remains the dispatcher.
+
+### Required verification
+
+Verify:
+- all five automatic levels resolve from the one canonical mapping;
+- LEVEL_1..LEVEL_5 routing can be changed by mapping migration without editing task-type semantic rules;
+- concrete model/version tables are removed or mechanically derived/verified rather than independently maintained;
+- `MISS_MODEL` clears after the runtime is corrected;
+- model mismatch before RUNNING consumes zero retry budget;
+- manual Astra XHigh/Max and Pro boundaries remain explicit-user-command only;
+- historical receipts retain actual model/version even after a later mapping update.
