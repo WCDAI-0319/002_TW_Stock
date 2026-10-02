@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "EXACT_CONSUMPTION_AND_PLAN_SCOPE_PASS__EXACT_MAIN_CI_PENDING",
+  "latest_stage": "SIX_FILE_REPAIR_EXACT_CI_PASS__W4_MODEL_REGISTERED__PENDING_TERMINAL_BYTE_IDENTITY_DECISION",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -160,11 +160,12 @@
     "scope": "Six-file scope receipt and fixed Job4.5 fixture isolation; terminal research remains unfinished"
   },
   "research_next": {
-    "W04_AUCTION_MODEL": "NOT_STARTED_PENDING_EXACT_REPAIR_CI",
-    "MODEL_COMPOSITION_WRITER": "NOT_STARTED",
-    "W5_W14": "CONTINUE_AFTER_VERIFIED_REPAIR",
+    "W04_AUCTION_MODEL": "DONE",
+    "MODEL_COMPOSITION_WRITER": "OPEN_UNTIL_W14",
+    "W5_W14": "HELD_AT_REAL_TERMINAL_GUARD_DECISION",
     "W0_W3_and_W4_numerical_component": "PRESERVED_NO_REPLAY",
-    "2026_outcomes_accessed": false
+    "2026_outcomes_accessed": false,
+    "W4_model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
   },
   "protected": {
     "original_plan_v25": "d953af2109d63c163a4c87e2385c22dd150513a9",
@@ -426,5 +427,159 @@
     "subject_unit_id": null,
     "publication": "80f6f14ea36905f3344493415f5f79c8a08ef876",
     "published_blob": "cacd8f9fcb84a0faba7597df0de5240272838bdb"
+  },
+  "repair_checkpoint_ci": {
+    "id": 37053472333,
+    "head_sha": "e250fa69abacf02c6b81cc6ccf721e70879f4a42",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37053472333",
+    "terminal_completion_verified": false
+  },
+  "terminal_guard_blocker": {
+    "mode": "READ_ONLY_CHECKOUT_PROJECTION_OF_EXISTING_TERMINAL_GUARD",
+    "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+    "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+    "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+    "plan_version": 26,
+    "plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548",
+    "observed_main_head": "e250fa69abacf02c6b81cc6ccf721e70879f4a42",
+    "current_working_tree_matches_original_receipts": true,
+    "git_filter": "git cat-file --filters HEAD:path; core.autocrlf=true",
+    "tracked_files_or_receipts_modified_by_probe": false,
+    "actual_existing_verify_package_error": "unexplained material output/side effect drift",
+    "findings": [
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "path": "MODEL/ARCHITECTURE.md",
+        "recorded_raw_sha256": "e030e907deea39cf98ef241d4a89cd2603cf8bd6c6cd050e2df24facac5c7617",
+        "current_raw_sha256": "e030e907deea39cf98ef241d4a89cd2603cf8bd6c6cd050e2df24facac5c7617",
+        "git_checkout_raw_sha256": "98a32a09fb6b61dfd54f2a84a794d8469e48850dc31ee3228f3528ffc4e88e9b",
+        "current_crlf_lines": 183,
+        "checkout_crlf_lines": 202,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "path": "CODE/research/job4_capital_rotation_score.py",
+        "recorded_raw_sha256": "415db6aee9b327e416538c09f3fa4b9502f17ffa126521b910709bad694d710d",
+        "current_raw_sha256": "415db6aee9b327e416538c09f3fa4b9502f17ffa126521b910709bad694d710d",
+        "git_checkout_raw_sha256": "52adcf7ca44946dbc8d0c0ea163987f8c750061aff9a02bf5752f2aa76894d40",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 53,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "path": "tests/test_job4_capital_rotation_score.py",
+        "recorded_raw_sha256": "d182acb7d464fdff3991e030ec5dfe110047b153b6080069d34bd6795cd9de8e",
+        "current_raw_sha256": "d182acb7d464fdff3991e030ec5dfe110047b153b6080069d34bd6795cd9de8e",
+        "git_checkout_raw_sha256": "dac38930ca292872eb97b4d07d1d91926826b79148f7c6adaa52a2146ab88d85",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 76,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BOOK_BUILDER",
+        "path": "CODE/research/job4_opportunity_book.py",
+        "recorded_raw_sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
+        "current_raw_sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
+        "git_checkout_raw_sha256": "e633130d5b6c088bed34931180f9462d8b7060bb03ccc00a392548f4da98c9e6",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 345,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BOOK_BUILDER",
+        "path": "tests/test_job4_opportunity_book.py",
+        "recorded_raw_sha256": "6c79e082a930158b7c8ed5d51db31df497b76774159685adeee5822cbb8aa289",
+        "current_raw_sha256": "6c79e082a930158b7c8ed5d51db31df497b76774159685adeee5822cbb8aa289",
+        "git_checkout_raw_sha256": "21d47c9ca7cec7d5259f1508d40eb56804b0f6e762b49fe1a586da21dc37d8e9",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 165,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BOOK_RECEIPT",
+        "path": "DATA/DATA_CATALOG.md",
+        "recorded_raw_sha256": "26bbc595680ae00a9b8ca2c2faf987f7ca14a644d1c4f2110342902e65db827f",
+        "current_raw_sha256": "26bbc595680ae00a9b8ca2c2faf987f7ca14a644d1c4f2110342902e65db827f",
+        "git_checkout_raw_sha256": "fc8f10d519e90d6e5ac57d4b6092ed3172ae91e256bbb3bc2527dfd0a5902350",
+        "current_crlf_lines": 148,
+        "checkout_crlf_lines": 170,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BOOK_RECEIPT",
+        "path": "DATA/SOURCE_MANIFEST.md",
+        "recorded_raw_sha256": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d",
+        "current_raw_sha256": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d",
+        "git_checkout_raw_sha256": "bc1810f62d6170261852c405936a34a8b5a9f683adc9c874355b68075bca9051",
+        "current_crlf_lines": 87,
+        "checkout_crlf_lines": 110,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BENCHMARK_HELPER",
+        "path": "CODE/research/job4_rotation_benchmark.py",
+        "recorded_raw_sha256": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775",
+        "current_raw_sha256": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775",
+        "git_checkout_raw_sha256": "b74d3fc2090116b70768f259a0a22a3524916e7916e00072e474060a02901072",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 64,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BENCHMARK_HELPER",
+        "path": "tests/test_job4_rotation_benchmark.py",
+        "recorded_raw_sha256": "224e76de2eb71db4bdf3a84db322f757cc597d0f9d8ca68c2e38bc28f76d3b32",
+        "current_raw_sha256": "224e76de2eb71db4bdf3a84db322f757cc597d0f9d8ca68c2e38bc28f76d3b32",
+        "git_checkout_raw_sha256": "33bd60de7a92cebb1981ad48f25fe3c8c226ab3743813008cc18f91c5a031e89",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 76,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W02_BENCHMARK_PATCH",
+        "path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+        "recorded_raw_sha256": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36",
+        "current_raw_sha256": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36",
+        "git_checkout_raw_sha256": "6363d83f065c30f044ed4f34a070c8cd27b517a4156b38ddf1198f9b62b6c7fd",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 6,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W04_AUCTION_ENGINE",
+        "path": "CODE/research/job4_capital_auction.py",
+        "recorded_raw_sha256": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+        "current_raw_sha256": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+        "git_checkout_raw_sha256": "1f16226b04f75205b14d21bdb6dbaa44ad16139c069968fe2ed08cbeff2145ab",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 127,
+        "canonical_utf8_lf_equal": true
+      },
+      {
+        "unit_id": "W04_AUCTION_ENGINE",
+        "path": "tests/test_job4_capital_auction.py",
+        "recorded_raw_sha256": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
+        "current_raw_sha256": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
+        "git_checkout_raw_sha256": "3b9388ec6da73ccf0f9dec7d5b326c2d5e400940fbcfa95525e748823fae9d5b",
+        "current_crlf_lines": 0,
+        "checkout_crlf_lines": 117,
+        "canonical_utf8_lf_equal": true
+      }
+    ],
+    "interpretation": "RUNNING CI does not invoke terminal material-effects verification; normal Windows checkout changes raw bytes while canonical content is identical. No terminal success or research completion is asserted.",
+    "status": "PROVEN__USER_DECISION_REQUIRED",
+    "implementation_changed_to_bypass_blocker": false,
+    "current_approved_grant": "CONSUMED_ONCE__SCOPE_FIXTURE_ONLY",
+    "decision_required": "Fresh narrowly bound authorization to repair text byte-identity compatibility in existing tools/execution_planner.py and tests/test_execution_planner.py. Preserve exact Task/input/base/lock/thread, original 12 raw receipts, ledger/history/counters and strict actual-content drift rejection; keep binary raw identity and every terminal acceptance check. No policy/workflow/.gitattributes change or expansion of consumed grant.",
+    "proposed_implementation_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "required_evidence": "Exact LF/CRLF positive compatibility plus substantive text/binary mutation negatives and unchanged receipts/counters, then full existing checks and exact terminal CI/ACK.",
+    "task_terminal_published": false
   }
 }

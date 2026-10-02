@@ -1,6 +1,6 @@
 # Latest Model
 
-Status: `HISTORICAL_LIFECYCLE_RECONCILED__JOB4_5_RESEARCH__JOB2_FREEZE_UNCHANGED__PIT_PROXY_ONLY`
+Status: `JOB4_CAPITAL_AUCTION_COMPONENT_CANDIDATE__JOB2_FREEZE_AND_V4_BASELINE_UNCHANGED__PIT_PROXY_ONLY`
 
 ## Module Version Composition
 
@@ -23,9 +23,9 @@ cannot supersede a row or create another current Module owner.
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V23/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V10/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V24/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V11/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -54,3 +54,5 @@ The Job2 Freeze and all frozen lane definitions are unchanged. Crash and Recover
 Reconciliation evidence: `RESULTS/GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930.md`; timeline `DATA/derived/gov_model_lifecycle_reconcile_20260930/reconciliation_timeline.json`. These are audit evidence, not a second registry.
 
 The seven updated latest pointers above are representation-only reference-ownership successors. Historical hash, fingerprint, source and commit detail removed from their current representation remains recoverable through `DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json` and each immutable predecessor snapshot. Candidate identities, definitions, dependencies, Freeze and the V4 research baseline are unchanged.
+
+The planned W4 Capital Auction numerical component is registered as a research Candidate in Allocation V24, with canonical downstream references in Sizing V11 and Portfolio Execution V26. It has fixture validation and no economic replay or baseline adoption. Transaction evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json`.

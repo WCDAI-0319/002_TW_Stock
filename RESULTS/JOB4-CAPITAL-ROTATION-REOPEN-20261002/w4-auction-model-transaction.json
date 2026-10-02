@@ -1,0 +1,70 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W04_AUCTION_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "CAPITAL_AUCTION_CORE_V1",
+  "requires_model_version": true,
+  "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CAPITAL_AUCTION_CORE_V1",
+  "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W04_AUCTION_CORE_FORMED",
+  "event_type": "CANDIDATE_FORMED",
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W04_CAPITAL_AUCTION_CORE_TRANSACTION",
+  "primary_owner": "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+  "snapshots": [
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6bd32d1579fe85067d32d697c9fcf3551d004081dc941691bd8846a118627add"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "b430fd49e23108308dfb10b293100c55a6e056d4b89e9d053de3b02e96c8616d"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "559ce4ec0593d4fc31fd8a575202b5644bec1c20fca6dab96a22e897a7ac0de4"
+    }
+  ],
+  "records": [
+    {
+      "source_identity": "CAPITAL_AUCTION_CORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CAPITAL_AUCTION_CORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W04_AUCTION_CORE_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    }
+  ],
+  "state": "COMPLETE_CANDIDATE_SNAPSHOTS_AND_COMPOSITION_VALIDATED",
+  "prior_component": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+  "protected": {
+    "original_lane_freeze_candidate_dependency_state": "EXACTLY_PRESERVED",
+    "V4_research_baseline": "UNCHANGED",
+    "economic_replay": false,
+    "2026_outcomes": false
+  },
+  "validation": {
+    "profile": "candidate",
+    "precheck": "Existing complete composition and 60 regressions PASS before this planned transaction",
+    "postcheck": "PASS",
+    "manual_reverse_completeness": "One formed numerical Candidate with one primary exact definition and two downstream references; complete unchanged prior lanes, Freeze, Candidates and dependency sets.",
+    "full_model_and_auction_regressions": 73,
+    "check_commands": [
+      "model_version_audit --mode cutover",
+      "module_dependency_audit",
+      "model_reference_audit --profile candidate",
+      "model_reference_ownership_audit"
+    ],
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "regression_exit_code": 0
+  }
+}
