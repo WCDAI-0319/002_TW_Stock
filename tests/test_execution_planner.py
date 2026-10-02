@@ -47,6 +47,110 @@ def compile_units(units=None, source=None):
                                 adviser=lambda _: {'result': {'choice': 'CANONICAL'}, 'confidence': .8})
 
 
+class ResearchPlannerCompatibilityTests(unittest.TestCase):
+    def research_fixture(self):
+        md = {**metadata(), 'task_class': 'research', 'mainline_job': 'JOB4',
+              'recommended_level': 'LEVEL_4'}
+        source = intent()
+        source['hard_boundaries'] = ['2017-2025 only; 2026 sealed']
+        source['authority_envelope'] = {
+            'paths': ['RESULTS/**', 'MODEL/**', 'CENTRAL/OPEN_PROBLEMS.md'],
+            'actions': ['MODEL_VALIDATE']}
+        rows = []
+        for name, kind, path in [
+            ('R', 'research', 'RESULTS/research.json'),
+            ('O', 'optimize', 'RESULTS/candidate.json'),
+            ('V', 'validation', 'RESULTS/validation.json'),
+            ('B', 'documentation', 'CENTRAL/OPEN_PROBLEMS.md')]:
+            row = unit(name, mutation=path)
+            row.update(task_type=kind, actions=[])
+            rows.append(row)
+        return md, source, rows
+
+    def compile_research(self, rows=None, source=None, md=None):
+        default_md, default_source, default_rows = self.research_fixture()
+        rows = rows or default_rows
+        return planner.compile_plan(ROOT, md or default_md, source or default_source,
+            {'reads': [], 'validations': [], 'artifacts': [],
+             'mutations': sorted(p for row in rows for p in row['mutates'])},
+            units=rows, adviser=lambda _: {'result': {'choice': 'CANONICAL'}, 'confidence': .8})
+
+    def test_research_outer_compiles_research_optimize_validation_and_bookkeeping(self):
+        try:
+            plan = self.compile_research()
+        except ValueError as exc:
+            self.fail('Legitimate mixed research task cannot compile: ' + str(exc))
+        self.assertEqual('research', plan['binding']['task_class'])
+        self.assertEqual(['research', 'optimize', 'validation', 'documentation'],
+                         [row['task_type'] for row in plan['units']])
+        runtime_types = [row['runtime']['task_type'] for row in plan['units']]
+        self.assertNotEqual([row['task_type'] for row in plan['units']], runtime_types)
+        self.assertTrue(set(runtime_types).issubset(planner.runtime_levels.routing_settings(ROOT)['task_floors']))
+        for row in plan['units']:
+            self.assertEqual(planner._unit_skills(row, planner._policy(ROOT)), row['skills'])
+            self.assertEqual('SOL_XHIGH', row['runtime']['effective_profile'])
+        self.assertIn('SKILLS/optimize/SKILL.md', plan['skills'])
+        self.assertIn('SKILLS/validation/SKILL.md', plan['skills'])
+        self.assertIn('SKILLS/rule_audit/SKILL.md', plan['skills'])
+        self.assertEqual('PASS', planner.verify_derived_plan(ROOT, plan)['status'])
+
+    def test_child_check_selection_and_exact_predicate_dedup_ignore_outer_class(self):
+        md, _, rows = self.research_fixture()
+        policy = planner._policy(ROOT)
+        for row in rows:
+            row['skills'] = planner._unit_skills(row, policy)
+        try:
+            checks = planner._compile_checks(ROOT, md, rows, policy)
+        except ValueError as exc:
+            self.fail('Child-owned check selection rejected by outer class: ' + str(exc))
+        expected = {}
+        for row in rows:
+            single = {'task_id': md['task_id'], 'dispatch_base_commit': md['dispatch_base_commit'],
+                      'task_class': row['task_type'],
+                      'scope_paths': ', '.join(row['mutates']), 'task_actions': '',
+                      'use_skills': ', '.join(row['skills']), 'required_skills': ', '.join(row['skills'])}
+            for check in planner.skill_router.selected_check_commands(ROOT, single, policy):
+                expected[check['skill'] + ':' + check['id']] = check['argv']
+        self.assertEqual(expected, {check['key']: check['argv'] for check in checks})
+        self.assertEqual(len(checks), len({check['key'] for check in checks}))
+
+    def test_research_runtime_mapping_cannot_lower_optimize_or_model_validation_floor(self):
+        md, source, rows = self.research_fixture()
+        md['recommended_level'] = 'LEVEL_2'
+        for row in rows[1:3]:
+            with self.subTest(kind=row['task_type']), self.assertRaisesRegex(planner.PlanError, 'capability floor'):
+                self.compile_research(rows=[row], md=md)
+        bookkeeping = copy.deepcopy(rows[3])
+        bookkeeping['actions'] = ['MODEL_VALIDATE']
+        with self.assertRaisesRegex(planner.PlanError, 'capability floor'):
+            self.compile_research(rows=[bookkeeping], md=md)
+
+    def test_research_dynamic_optimize_branch_preserves_prior_unit_and_receipts(self):
+        md, source, rows = self.research_fixture()
+        source['dynamic_branches'] = {'CANDIDATE': {
+            'paths': ['RESULTS/**'], 'actions': [], 'task_type': 'optimize'}}
+        try:
+            plan = self.compile_research(rows=[rows[0]], source=source)
+            ledger = planner.ExecutionLedger(plan, root=ROOT)
+            original = copy.deepcopy(plan['units'][0])
+            ledger.instantiate('CANDIDATE', rows[1], reason='New lawful research candidate')
+        except ValueError as exc:
+            self.fail('Authorized optimize branch cannot compile: ' + str(exc))
+        self.assertEqual(original, plan['units'][0])
+        self.assertEqual('optimize', plan['units'][1]['task_type'])
+        self.assertIn('SKILLS/optimize/SKILL.md', plan['units'][1]['skills'])
+        self.assertEqual('PASS', planner.verify_derived_plan(ROOT, plan)['status'])
+
+    def test_resealed_research_runtime_cannot_claim_a_weaker_classification(self):
+        plan = self.compile_research()
+        for field, value in [('task_type', 'mechanical'), ('effective_profile', 'LUNA_MEDIUM')]:
+            altered = copy.deepcopy(plan)
+            altered['units_by_id']['O']['runtime'][field] = value
+            planner._seal(altered)
+            with self.subTest(field=field), self.assertRaisesRegex(planner.PlanError, 'runtime'):
+                planner.verify_derived_plan(ROOT, altered)
+
+
 class CompilerTests(unittest.TestCase):
     def test_task_runtime_configuration_cannot_lower_child_capability_floor(self):
         md = {**metadata(),'recommended_level':'LEVEL_2'}

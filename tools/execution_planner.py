@@ -321,12 +321,32 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
     return plan
 
 
-def _route_unit(root, binding, row, *, cache):
-    unit = work_unit_router.WorkUnit(row['unit_id'], binding['task_id'], row['goal'], row['task_type'],
+def _runtime_unit(binding, row):
+    """Project classes select Skills; capability classes select runtime floors."""
+    capability = {
+        'documentation': 'mechanical', 'research': 'ordinary_research',
+        'optimize': 'hard_causal', 'validation': 'pit_semantics',
+        'freeze_validation': 'pit_semantics', 'data': 'pit_semantics',
+        'research_data': 'pit_semantics', 'performance': 'fixed_replay',
+        'profit_sum': 'fixed_replay', 'release': 'terminal_integration',
+        'bug': 'bug_fix', 'code_workflow': 'implementation',
+        'large_feature': 'architecture', 'architecture_decision': 'architecture',
+        'architecture_review': 'architecture', 'governance_audit': 'governance_repair',
+        'governance_repair': 'governance_repair', 'repository_cleanup': 'governance_repair',
+        'architecture_cleanup': 'governance_repair',
+    }.get(row['task_type'])
+    if capability is None: raise PlanError('unknown project-to-runtime classification')
+    if set(row['actions']) & {'MODEL_VALIDATE', 'MODEL_SEMANTIC_CHANGE', 'DATA_SEMANTIC_CHANGE', 'DATA_CERTIFY'}:
+        capability = 'pit_semantics'
+    return work_unit_router.WorkUnit(row['unit_id'], binding['task_id'], row['goal'], capability,
                                      governance_risk=bool('GOVERNANCE_SEMANTICS' in row['actions']),
                                      dependencies=tuple(i['unit'] for i in row['inputs'].values()),
                                      lineage=binding['task_id'], domain=row['task_type'],
                                      scope_paths=tuple(row['mutates']))
+
+
+def _route_unit(root, binding, row, *, cache):
+    unit = _runtime_unit(binding, row)
     floor, _ = work_unit_router.minimum_floor(unit, root)
     profiles = runtime_levels.routing_settings(root)['profiles']
     configured = binding.get('configured_profile')
@@ -342,20 +362,24 @@ def _route_unit(root, binding, row, *, cache):
 
 
 def _compile_checks(root, metadata, rows, policy):
-    skills = list(dict.fromkeys(s for r in rows for s in r['skills']))
-    md = {'task_class': metadata['task_class'], 'task_id': metadata['task_id'],
-          'dispatch_base_commit': metadata['dispatch_base_commit'],
-          'scope_paths': ', '.join(sorted({p for r in rows for p in r['mutates']})),
-          'task_actions': ', '.join(dict.fromkeys(a for r in rows for a in r['actions'])),
-          'use_skills': ', '.join(skills), 'required_skills': ', '.join(skills)}
-    checks = skill_router.selected_check_commands(root, md, policy)
-    return [{'key': c['skill'] + ':' + c['id'], 'skill': c['skill'], 'id': c['id'],
+    checks = {}
+    for row in rows:
+        md = {'task_class': row['task_type'], 'task_id': metadata['task_id'],
+              'dispatch_base_commit': metadata['dispatch_base_commit'],
+              'scope_paths': ', '.join(sorted(row['mutates'])),
+              'task_actions': ', '.join(row['actions']),
+              'use_skills': ', '.join(row['skills']), 'required_skills': ', '.join(row['skills'])}
+        for c in skill_router.selected_check_commands(root, md, policy):
+            check = {'key': c['skill'] + ':' + c['id'], 'skill': c['skill'], 'id': c['id'],
              'sources': c.get('sources', []), 'inputs': c.get('inputs', []), 'argv': c['argv'],
              'fingerprint': digest({'definition': c,
                  'source_hashes': {p: skill_router._digest(Path(root)/p) for p in c.get('sources', [])},
                  'skill_semantics': skill_router.skill_semantics_hash(root, c['skill'])}),
              'unknown_inputs_fresh_required': 'inputs' not in c}
-            for c in checks]
+            if check['key'] in checks and checks[check['key']] != check:
+                raise PlanError('child predicates share identity with unequal definitions')
+            checks[check['key']] = check
+    return list(checks.values())
 
 
 def verify_plan(plan):
@@ -390,8 +414,9 @@ def verify_derived_plan(root, plan):
         discovered = {k: v for k, v in row.items() if k not in ('skills', 'runtime')}
         _validate_unit(discovered, plan['authority_envelope'], policy)
         if row['skills'] != _unit_skills(discovered, policy): raise PlanError('illegal derived Skill selection')
-        model_unit = work_unit_router.WorkUnit(row['unit_id'], plan['binding']['task_id'], row['goal'], row['task_type'],
-                        governance_risk='GOVERNANCE_SEMANTICS' in row['actions'])
+        model_unit = _runtime_unit(plan['binding'], row)
+        if row['runtime'].get('task_type') != model_unit.task_type:
+            raise PlanError('illegal derived runtime classification')
         floor, _ = work_unit_router.minimum_floor(model_unit, root)
         profiles = runtime_levels.routing_settings(root)['profiles']
         effective = row['runtime'].get('effective_profile')
