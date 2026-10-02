@@ -123,15 +123,17 @@ G constrains total exposure but does not rank candidates. M10/Crash does not ran
 
 ## I / Information
 
-Default:
+`I` owns company information: revenue availability/confirmation, revenue YoY/acceleration, fundamentals, earnings/financial quality, company announcements/orders/Capex, and independently timed events/news where a verified feed exists. `M` owns pure price/market momentum: ret10/ret20, relative strength, volume, trend, ignition and persistence. `G` remains the outer market-risk/deployable-capital budget and does not rank stocks.
 
-`I = 1.00`
+An information subcomponent with no verified feed is neutral. In the current scored carrier, independent event/news information is exactly `I_event_news = 1.00`; this does not make the revenue/fundamental component or `I_total` neutral.
 
-Run One did not validate a sufficient PIT-safe non-neutral information feed. I remains neutral until a new PIT-safe implementation exists, passes validation, and user approves reopening/adoption where required.
+### Job4 Capital Rotation ownership restore (representation only)
 
-### Job4.5 integrated research ownership proposal (not the fixed V4 baseline)
+The authorized Job4 reopen restores the component names through `CODE/research/job4_capital_rotation_score.py`. The historical bridge's `m_fundamental_first_revenue`, `m_fundamental_repeat_revenue`, and `m_fundamental` map to I revenue layer 1, I revenue layer 2, and `I_fundamental`; `m_momentum` maps to `M_total`. `I_total = I_fundamental × I_event_news`. Strategy priors, repeat-confirmation interactions, G exposure, and stock-specific Exit remain separately attributed.
 
-The authorized 2017–2025 integrated reopen tests a semantic bridge only. `I` owns independently timed news, events, and information credibility; the current scored carrier has no verified independent I feed, so its proposed I component is exactly neutral. Revenue availability/confirmation, profit and financial quality belong to `M_fundamentals`, while ret10/ret20, relative strength, volume, trend, and ignition belong to `M_momentum`. `M = M_fundamentals × M_momentum` is exposed separately from tier/strategy priors, repeat-confirmation interactions, G exposure, and stock-specific Exit. The historical field `information_i` in frozen Job4 code is a legacy revenue multiplier name, not evidence that revenue is independent information; the fixed V4 source and its prior results remain unchanged. `DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json` owns the trial evidence map and `w2_bridge_row_rank_target_order_parity.json` owns behavior equivalence. Dedup and dual-pool variants remain research challengers until separately authorized; no Freeze or production rule follows.
+This is a lossless ownership/name transaction within the existing functional Module topology. It preserves the exact legacy engine `m_score`, row identity and order; fixed V4, complete Module snapshots, all historical Candidates/Freezes and their measured behavior remain unchanged. The original 2026-09-30 neutral-I/fundamentals-under-M proposal is historical trial interpretation. Its exact trial evidence remains at `DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json` and its score/rank/target/order/NAV parity remains at `w2_bridge_row_rank_target_order_parity.json`. The Job4 restore and replay-trigger evidence is `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json`.
+
+Any later formula, ranking, eligibility, sizing, capital-routing, activation, replacement or Exit change requires affected-chain replay and material model lifecycle records where applicable. Ownership aliases do not adopt a new baseline, Freeze or production rule.
 
 ## Sizing
 

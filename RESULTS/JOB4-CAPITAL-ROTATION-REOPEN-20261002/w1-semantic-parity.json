@@ -1,0 +1,102 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W01_SEMANTIC_RESTORE",
+  "status": "W1_OWNERSHIP_ALIAS_PARITY_PASS",
+  "requires_model_version": false,
+  "formation_count": 0,
+  "baseline_change_count": 0,
+  "materiality_reason": "Ownership names and lossless explanatory aliases only: exact original engine score, fixed upstream definitions, functional Module topology, complete snapshots, Candidates and Freeze remain unchanged.",
+  "ownership": {
+    "I": "company information and fundamentals; independently timed events/news only when verified",
+    "M": "pure price/market momentum",
+    "G": "outer capital/risk budget; no ranking"
+  },
+  "legacy_to_current": {
+    "m_fundamental": "I_total",
+    "m_fundamental_first_revenue": "I_revenue_layer1",
+    "m_fundamental_repeat_revenue": "I_revenue_layer2",
+    "m_momentum": "M_total",
+    "independent_information_i": "I_event_news"
+  },
+  "new_sources": [
+    {
+      "path": "MODEL/ARCHITECTURE.md",
+      "sha256_raw": "e030e907deea39cf98ef241d4a89cd2603cf8bd6c6cd050e2df24facac5c7617"
+    },
+    {
+      "path": "CODE/research/job4_capital_rotation_score.py",
+      "sha256_raw": "415db6aee9b327e416538c09f3fa4b9502f17ffa126521b910709bad694d710d"
+    },
+    {
+      "path": "tests/test_job4_capital_rotation_score.py",
+      "sha256_raw": "d182acb7d464fdff3991e030ec5dfe110047b153b6080069d34bd6795cd9de8e"
+    }
+  ],
+  "unchanged_definition_and_execution_sources": [
+    {
+      "path": "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+      "sha256_raw": "9ed0897518086ff28d4e7cd31b14a4ba898eaae3487ad4a8d9d67452e4a5a966",
+      "same_base_git_content": true
+    },
+    {
+      "path": "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+      "sha256_raw": "7fb8d6bc93e4fe9c7e3bc940c54be3e944f95d0015d49ff0523392b8e22bdc8f",
+      "same_base_git_content": true
+    },
+    {
+      "path": "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json",
+      "sha256_raw": "7d454ffb865b06884df57b93d2a83c53f51d324defdd03c98492e61f4265ae33",
+      "same_base_git_content": true
+    },
+    {
+      "path": "MODEL/LATEST_MODEL.md",
+      "sha256_raw": "cf2b55c206ee55b78147f34a12b40e3af72d3ffd493c200fbe584250772949a6",
+      "same_base_git_content": true
+    },
+    {
+      "path": "CODE/research/job45_integrated_score.py",
+      "sha256_raw": "db1bd6728b49ecaf0ee761b84e8031b93a93692bc2e736b0c08ff5afe97b8c6e",
+      "same_base_git_content": true
+    },
+    {
+      "path": "CODE/research/run_job45_integrated_portfolio_engine.py",
+      "sha256_raw": "0a6e22428a33f6328b71271689a79ef045f0b7eca76b26188ef2de8b7becb9bb",
+      "same_base_git_content": true
+    }
+  ],
+  "validation": {
+    "new_adapter_regressions": {
+      "exit_code": 0,
+      "tests": 5,
+      "log_sha256": "5d3a2d81c36153c700968db88cf3d8dcfe13b97d969d2e7b1c115b2d48f7a62d"
+    },
+    "score_rank_and_normalized_target_inputs": "EXACT_UNCHANGED; source vector preserved, not recomputed",
+    "inherited_full_carrier_parity": {
+      "execution": "REUSE_PRIOR_PASS",
+      "path": "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+      "sha256_raw": "9458a7c15b4d4b15014662ccf566ba3628b823a6c252c87b699f9d34c4d61e38",
+      "rows": 125285,
+      "scope": "2017-2025 unchanged identities/ranks/targets/orders/NAV; no new full replay"
+    },
+    "structural_cutover": "PASS",
+    "complete_dependency_set_equality": "PASS",
+    "candidate_references": "PASS",
+    "reference_ownership": "PASS",
+    "terminal_lifecycle_reverse_completeness": "DEFERRED_TO_W14; this is an internal checkpoint, not a terminal receipt"
+  },
+  "unverified_feed_behavior": "Independent news/events remain exactly neutral in this adapter; no source/PIT certification claim.",
+  "replay_triggers": [
+    "formula",
+    "ranking",
+    "eligibility",
+    "sizing",
+    "capital routing",
+    "activation generator",
+    "replacement/hysteresis",
+    "target weights",
+    "identity/lot Exit"
+  ],
+  "2026_outcomes_accessed": false,
+  "new_nav_replay_performed": false,
+  "freeze_or_production": false
+}
