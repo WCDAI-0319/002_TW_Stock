@@ -35,7 +35,7 @@
   "tracked_planner_unchanged": true,
   "canonical_plan_unmodified": true,
   "required_decision": "Add an explicit same-lock bounded grant for only the six follow-up paths in followup_proposal. Preserve original task/input/base/lock, plan unit history, counters and all checks; no Planner redesign, general scope exception, policy change or terminal weakening.",
-  "bounded_repair_status": "FOCUSED_REPAIR_PASS__FULL_GOVERNANCE_NG__REMOTE_CI_PENDING",
+  "bounded_repair_status": "FOCUSED_REPAIR_AND_EXACT_CHECKPOINT_CI_PASS__FULL_GOVERNANCE_NG__PENDING_BOUNDED_SCOPE_DECISION",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "plan_publication_commit": "897b0ba380e68e3a72bd9066d1c2d8038d965b98",
   "execution_plan_blob": "d953af2109d63c163a4c87e2385c22dd150513a9",
@@ -216,5 +216,22 @@
       "tests/test_govauto2_continuation.py"
     ],
     "purpose": "Consume the exact already approved bounded delta in the existing scope verifiers, and isolate the four stale governance fixture modules from live active Job assumptions while preserving identity-mismatch and terminal guards."
+  },
+  "checkpoint_ci": {
+    "head_sha": "6791ebf2a9186d96f6bab1e747d25bae5cadf171",
+    "run_id": 37045184186,
+    "job_id": 110964732893,
+    "status": "COMPLETED",
+    "conclusion": "SUCCESS",
+    "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37045184186",
+    "mode": "RUNNING_CHECKPOINT",
+    "terminal_completion_verified": false,
+    "selected_skill_completion": "DEFERRED_TO_TERMINAL"
+  },
+  "grant_consumption": {
+    "dispatch_commit": "fc8a35c718ae63e3ddeaaa2b8380b360ae270744",
+    "grant_blob": "2e3348412a7d7cc43648667624fda1378c2484bc",
+    "original_authorization_blob": "d426db071fae7e8b8705592075df95ff2f858e4b",
+    "count": 1
   }
 }
