@@ -30,4 +30,3 @@ scope_paths: CENTRAL/WORKSPACE_POLICY.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/MAI
 skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/data/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>validation>data>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
