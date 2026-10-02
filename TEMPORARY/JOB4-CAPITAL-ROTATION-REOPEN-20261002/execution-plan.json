@@ -3483,6 +3483,41 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W02_SOURCE_AUDIT": {
+        "state": "DONE",
+        "outputs": {
+          "source_audit": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+            "sha256": "33217b4ae339e16edfe49b591284fec498292c82e145f690da6bad8e2934f2c2",
+            "research_proxy_only": true,
+            "market_sessions": 2194,
+            "raw_mops_verified": 432,
+            "benchmark_calendar_matched": false
+          }
+        },
+        "output_fingerprint": "bc39e1529bd7f7ea5cb94c6e1837869442b59533d03be46c1003dea2e60ffcff",
+        "consumed_inputs": {
+          "source_discovery": "218c52426f6c6289f5b405d599ed9fc2162a0673279bc9e6c81cd4c9e5c1bf55"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json"
+        ],
+        "skill": null,
+        "plan_version": 4,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json": "33217b4ae339e16edfe49b591284fec498292c82e145f690da6bad8e2934f2c2"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -3523,6 +3558,14 @@
         "consumed_inputs": {
           "parity": "2fd47b1a742becc6e3a9ddac841458282bf5cf3f63ab54e342e85d6b7c3e4737",
           "parity:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json": "b9d27a7722d7817809dcd1051f54f4b60244eba72ce8c90c727ab4a725d87db1"
+        }
+      },
+      {
+        "unit_id": "W02_SOURCE_AUDIT",
+        "plan_version": 4,
+        "output_fingerprint": "bc39e1529bd7f7ea5cb94c6e1837869442b59533d03be46c1003dea2e60ffcff",
+        "consumed_inputs": {
+          "source_discovery": "218c52426f6c6289f5b405d599ed9fc2162a0673279bc9e6c81cd4c9e5c1bf55"
         }
       }
     ],
