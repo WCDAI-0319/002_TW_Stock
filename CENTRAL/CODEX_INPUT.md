@@ -3,7 +3,7 @@ task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 6c83fd318491d3e4bc6cff2cc906c430035006ca
+dispatch_base_commit: 5f928e92b8bdf74823483021f78c292de51d9d92
 dispatch_parent_commit: 8d3f127184d8fafb9ed2fb7db5aec17cb75f580d
 mainline_job: JOB4
 reopen_from_job: JOB4_5

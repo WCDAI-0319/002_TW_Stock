@@ -1,12 +1,12 @@
 status: RUNNING
 executor_status: ACTIVE
 executor_note: User-authorized one-time same-lock Planner blocker repair grant published; continue only through the exact repair/rebind/replan sequence, then resume Job4 W0-W14.
-executor_checkpoint: 6c83fd318491d3e4bc6cff2cc906c430035006ca
+executor_checkpoint: 5f928e92b8bdf74823483021f78c292de51d9d92
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 6c83fd318491d3e4bc6cff2cc906c430035006ca
+dispatch_base_commit: 5f928e92b8bdf74823483021f78c292de51d9d92
 dispatch_parent_commit: 8d3f127184d8fafb9ed2fb7db5aec17cb75f580d
 mainline_job: JOB4
 reopen_from_job: JOB4_5
@@ -28,17 +28,23 @@ runtime_reasoning_effort: xhigh
 executor_thread_id: 01a0f953-5512-7d02-afad-80fd2b960e33
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
+input_hash_or_blob: cf889a941352d7f6d25653cf2676c71d95b58f22
 skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-running_main_base: 6c83fd318491d3e4bc6cff2cc906c430035006ca
-running_input_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
+running_main_base: 5f928e92b8bdf74823483021f78c292de51d9d92
+running_input_blob: cf889a941352d7f6d25653cf2676c71d95b58f22
 
 planner_repair_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/planner-blocker-repair-authorization.json
 planner_repair_grant_blob: 313f1bad05f17e0c482a46fd676e835df63cd53f
-planner_repair_grant_consumed: false
+planner_repair_grant_consumed: true
 open_problems_payload: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/OPEN_PROBLEMS_UPDATE.md
 open_problems_payload_blob: c7da298240a59ca2f12717ad5dad4c9db0b1de48
 authority_amendment: USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR
+
+planner_repair_prior_base: 6c83fd318491d3e4bc6cff2cc906c430035006ca
+planner_repair_prior_input_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
+planner_repair_checkpoint: 5f928e92b8bdf74823483021f78c292de51d9d92
+planner_repair_grant_commit: 74559c0ca3cee184a43cda8b920f180727d8ee13
+planner_repair_original_lock_commit: ac1177d164e62278dcd4542bded2d27c25e7ba70
