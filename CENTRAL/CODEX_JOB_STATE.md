@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: a83b44a007a36545a4ada0177a6e146b2bb067ac
+executor_status: PENDING
+executor_note: PROVEN_TERMINAL_RAW_BYTE_CHECKOUT_MISMATCH: 12 original DONE-unit receipts match current bytes but Windows Git checkout CRLF triggers verify_package unexplained material output/side effect drift; preserved exact evidence in RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json. Six-file grant consumed once and exact CI passed; W4 model checkpoints retained. Needs fresh bounded authority for existing execution_planner.py and its tests, preserving receipts/counters/content and binary drift guards.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
