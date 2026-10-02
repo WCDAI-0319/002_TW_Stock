@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -30,7 +30,3 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
-running_main_base: bb59b9187005e5694000ffb3bc3479f8687acf49
-running_input_blob: c62109f982ac621b1f6059616013bc293a94d4ab

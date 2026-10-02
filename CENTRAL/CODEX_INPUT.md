@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -33,7 +33,7 @@ authority:
 Implement the exact ingress as one continuous same-Job governance repair.
 
 target:
-Replace path-driven read false positives and repeated check execution with Action × Owner × Invalidation routing, minimal rollback protection and receipt reuse.
+Replace path-driven read false positives and repeated check execution with Action ? Owner ? Invalidation routing, minimal rollback protection and receipt reuse.
 
 boundaries:
 Governance only. No model/data/research semantic work, replay, Capital Rotation, 2026, Job transition, Freeze/production or destructive Git history/ref action.
