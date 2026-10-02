@@ -1,0 +1,95 @@
+{
+  "main_candidate": "a82ada40b6fba656fdb2fa83e5a3f592ad256b75",
+  "protected_control": "55dbcac20776da38fc61a784fc65e8e0869a9710",
+  "retired_ref": "c138152c232f840a477a3b2856176fabfabbe584",
+  "remote_publication_performed": false,
+  "method": "Exact reachable object union and independent complete pack-objects output per scoped ref scenario; no GitHub server GC size claim",
+  "scenarios": {
+    "original_remote": {
+      "roots": [
+        "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+        "55dbcac20776da38fc61a784fc65e8e0869a9710",
+        "c138152c232f840a477a3b2856176fabfabbe584"
+      ],
+      "reachable_objects": 21270,
+      "object_types": {
+        "commit": {
+          "objects": 1768,
+          "raw_bytes": 462992
+        },
+        "tree": {
+          "objects": 7933,
+          "raw_bytes": 11549250
+        },
+        "blob": {
+          "objects": 11569,
+          "raw_bytes": 3724809674
+        },
+        "tag": {
+          "objects": 0,
+          "raw_bytes": 0
+        }
+      },
+      "raw_object_bytes": 3736821916,
+      "complete_pack_bytes": 2345978122,
+      "complete_pack_sha256": "07e3d8a3048a4c946d5f859167c51e5d1397056ba1bdcf750b2163c2ed2e9399"
+    },
+    "candidate_main_only_retired_ref_retained": {
+      "roots": [
+        "a82ada40b6fba656fdb2fa83e5a3f592ad256b75",
+        "55dbcac20776da38fc61a784fc65e8e0869a9710",
+        "c138152c232f840a477a3b2856176fabfabbe584"
+      ],
+      "reachable_objects": 24535,
+      "object_types": {
+        "commit": {
+          "objects": 2451,
+          "raw_bytes": 638198
+        },
+        "tree": {
+          "objects": 10142,
+          "raw_bytes": 12578184
+        },
+        "blob": {
+          "objects": 11942,
+          "raw_bytes": 3845328183
+        },
+        "tag": {
+          "objects": 0,
+          "raw_bytes": 0
+        }
+      },
+      "raw_object_bytes": 3858544565,
+      "complete_pack_bytes": 2462694425,
+      "complete_pack_sha256": "79abba6bd21b3520a7b14f575de199ae64f8c19b11ec9d31989fb2d9d6d8787e"
+    },
+    "candidate_main_and_exact_retired_ref_removed": {
+      "roots": [
+        "a82ada40b6fba656fdb2fa83e5a3f592ad256b75",
+        "55dbcac20776da38fc61a784fc65e8e0869a9710"
+      ],
+      "reachable_objects": 21659,
+      "object_types": {
+        "commit": {
+          "objects": 2035,
+          "raw_bytes": 529516
+        },
+        "tree": {
+          "objects": 7987,
+          "raw_bytes": 10164931
+        },
+        "blob": {
+          "objects": 11637,
+          "raw_bytes": 3724423119
+        },
+        "tag": {
+          "objects": 0,
+          "raw_bytes": 0
+        }
+      },
+      "raw_object_bytes": 3735117566,
+      "complete_pack_bytes": 2351758996,
+      "complete_pack_sha256": "df975959f1f8b93496cf1c87ece04d8f421d6e75b46fdb0940c93e8548ea3d78"
+    }
+  }
+}

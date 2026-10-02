@@ -1,0 +1,85 @@
+{
+  "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "purpose": "Governance formation evidence only; no Candidate registry",
+  "records": [
+    {
+      "record_id": "CURRENT_MODEL_NO_DELTA",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "All tracked MODEL raw hashes match the verified original inventory; LATEST, candidate definitions, dispositions and Freeze are unchanged.",
+      "checked_facts": {
+        "tracked_model_files": 122,
+        "module_snapshots": 101,
+        "raw_mismatches": 0
+      }
+    },
+    {
+      "record_id": "CANONICAL_PAYLOAD_REFERENCES",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "846 existing consumer payloads refer to retained canonical owners with identical bytes; no research definition or source/PIT delta.",
+      "checked_facts": {
+        "references": 846,
+        "raw_hash_mismatches": 0
+      }
+    },
+    {
+      "record_id": "HISTORICAL_RAW_PRESERVATION",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "Two historical authority records and the historical replay source preserve their original raw hashes at canonical owners; historical truth is retained.",
+      "checked_facts": {
+        "contract_sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5",
+        "source_sha256": "0b0e5a98ee8ef18e988cb4e304c34721520f3c726195923d9530c2b0f797b326"
+      }
+    },
+    {
+      "record_id": "BACKUP_RECOVERY",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "The exact original task base/tree and classified originals are recoverable without ancestor history. This is procedural rollback evidence.",
+      "checked_facts": {
+        "scoped_originals": 2699,
+        "base_commit": "ccd22f4375d3233f2261aa22a47f4a7837e0317e"
+      }
+    },
+    {
+      "record_id": "RETIRED_BYPRODUCT_PRUNING",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "45 classified disposable fixture/log products were quarantined; unique research evidence, reports and reproducibility inputs were retained.",
+      "checked_facts": {
+        "paths": 45
+      }
+    },
+    {
+      "record_id": "DISPATCH_AND_SELECTED_VALIDATION",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "Existing dispatch/readiness/Skill-owned validation seams were repaired. No KPI, Candidate, baseline or research engine behavior was introduced.",
+      "checked_facts": {
+        "new_checker_controllers": 0,
+        "research_replays": 0
+      }
+    },
+    {
+      "record_id": "DATA_PROVENANCE_REPRESENTATION",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "Catalog/source changes record canonical representation and historical source location; they adopt no new market/PIT source.",
+      "checked_facts": {
+        "new_sources_adopted": 0,
+        "uses_2026_outcomes": false
+      }
+    },
+    {
+      "record_id": "HISTORY_FILTER_GOVERNANCE",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "The unpublished external mirror preserves the exact canonical tree and protected control ref. Commit/ref maintenance forms no model event.",
+      "checked_facts": {
+        "remote_publication_performed": false
+      }
+    }
+  ]
+}

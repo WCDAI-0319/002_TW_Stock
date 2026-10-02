@@ -1,0 +1,59 @@
+{
+  "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "status": "USER_APPROVED_FOR_PUBLICATION",
+  "current_executor_state": "ACTIVE",
+  "validated_core": {
+    "path": "candidate_final_core_proof.json",
+    "sha256": "12ced2255798d1520fef6d99109ec32e5e892577044693dd2293d2e235b76827"
+  },
+  "selected_checks": "candidate_prepublication_checks.json",
+  "all_selected_check_groups_passed": 12,
+  "governance_major_tests": 200,
+  "model_major_tests": 52,
+  "responsibility_tests": 51,
+  "scope_expansion_required": {
+    "ref": "refs/heads/task/govauto2-20261001",
+    "expected_old": "c138152c232f840a477a3b2856176fabfabbe584",
+    "proposed_action": "DELETE_WITH_EXACT_LEASE",
+    "reason": "Declared dispatch target is main; plan permits force update only explicitly scoped refs",
+    "merged_ancestor_of_original_main": true
+  },
+  "already_authorized_history_ref": "refs/heads/main",
+  "main_expected_old": "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+  "protected_ref": "refs/heads/gpt-dispatch",
+  "history_pack_before_bytes": 2345978122,
+  "history_pack_candidate_bytes": 2351758996,
+  "history_pack_delta_bytes": 5780874,
+  "history_storage_reduction_claimed": false,
+  "tradeoff": "Full exact-base/raw rollback protection preserves retired bytes in the current task archive; canonical checkout shrinks, but total reachable history pack is approximately flat and slightly larger. Publishing this candidate is not a claim of GitHub storage savings.",
+  "approval_requested": [
+    "Add the exact retired merged task ref to this task publication scope",
+    "Accept publishing the verified main history candidate with full rollback retained and no net pack reduction"
+  ],
+  "alternative": "If storage reduction is required now, decide a narrower retention/rollback strategy before any remote rewrite. Do not silently relax the existing backup/lifecycle checks.",
+  "rollback": {
+    "full_snapshot": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\pre-slim-full",
+    "snapshot_manifest": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\snapshot-manifest.json",
+    "current_original_base": "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+    "retired_ref_original": "c138152c232f840a477a3b2856176fabfabbe584"
+  },
+  "after_approval_remaining": [
+    "Keep same lock and atomically publish exact scoped main/task refs; preserve live gpt-dispatch",
+    "Fresh remote fetch and full existing Validation Checkpoint 2",
+    "Complete terminal scoped lifecycle/Skill/CI/ACK package",
+    "Purge ignored quarantine only after acceptance; no follow-on READY"
+  ],
+  "pending_dispatch_head": "ce79fa862fdef55101daa9d995c54ad0a650c21b",
+  "same_lock_input_blob": "7a2d159cad5afd4ddcda7c8d4be998515d1ef994",
+  "resumed_dispatch_head": "a39c564808b2e88bdba79a90be015992ea875505",
+  "approval_received": {
+    "user_message": "Continue",
+    "context": "Direct response to exact retired task-ref deletion and no-net-pack-reduction publication question",
+    "authorized_refs": [
+      "refs/heads/main",
+      "refs/heads/task/govauto2-20261001"
+    ],
+    "protected_ref": "refs/heads/gpt-dispatch",
+    "full_rollback_tradeoff_accepted": true
+  }
+}

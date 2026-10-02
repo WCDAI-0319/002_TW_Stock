@@ -7,6 +7,9 @@ terminal_status_sync_token: REPOSLIM20261002
 The canonical working surface is slimmer and Checkpoint 1 is verified. Publication
 and Checkpoint 2 remain unfinished. No COMPLETE, remote CI or terminal ACK is claimed.
 The same original RUNNING lock/input/base/executor remains authoritative.
+The user answered Continue to the exact publication question. The same lock is
+verified ACTIVE at a39c564808b2e88bdba79a90be015992ea875505. The retired merged task ref deletion and
+full-rollback/no-net-pack-reduction tradeoff are now explicitly authorized.
 
 ## Verified work
 
@@ -71,6 +74,12 @@ the complete model major suite passed 52 tests, and three raw rollback/recovery
 regressions passed. Candidate prepublication checks still require fresh rerun;
 the original failed sparse run is retained, with its missing-pointer and raw-byte
 findings, rather than relabeled as successful.
+The repaired fresh candidate passed all 12 groups, including 200 governance,
+52 model and 51 responsibility tests. Its original base was absent initially;
+exact archive recovery, connectivity and historical raw hash readback passed.
+All 122 tracked MODEL files retain their original raw hashes (101 Module Version
+snapshots); the prospective no-event/formation-coverage package passed the existing
+reverse-completeness audit. This is preparation, not a terminal COMPLETE claim.
 Task terminal reverse completeness is due with the final terminal package, not
 at an ACTIVE internal checkpoint. No Candidate/baseline/Freeze event was formed.
 
@@ -86,12 +95,21 @@ Capital Rotation remains HOLD for its separately authorized Job4 reopen.
 `c138152c232f840a477a3b2856176fabfabbe584` is already an ancestor of original main.
 It retains 3,714,170,963 raw blob bytes. Main-only filtering leaves that old graph
 reachable. The task targets main and permits force updates only to explicitly
-scoped refs; this retired task ref has not been approved for change.
+scoped refs; the user has now explicitly approved retiring this exact task ref.
 Proposed action: retire that exact ref with a native exact lease, preserving its
 full original ref/graph in the verified external snapshot. Preserve gpt-dispatch
 and its RUNNING pair/lock. The external rewritten main candidate, mapping, tree
-proof and fresh sparse recovery will be checked before requesting this decision.
+proof and fresh sparse recovery have been verified before requesting this decision.
 No remote ref has been force-updated or deleted.
+
+The complete reachable-pack comparison is 2,345,978,122 bytes before versus
+2,351,758,996 bytes for rewritten main plus protected gpt-dispatch with the
+retired task ref removed: +5,780,874 bytes (about 0.25%). Keeping the retired
+ref would instead retain 2,462,694,425 bytes. Full current rollback protection
+preserves deleted historical bytes, so net Git/GitHub storage reduction is not
+claimed. The user approved this exact ref expansion and full-rollback tradeoff by Continue.
+This task does not claim net GitHub storage savings. See the bounded core proof,
+passed/failed check receipts and `publication_review.json` in the task DATA root.
 
 ## Rule audit counts
 
@@ -111,6 +129,6 @@ Orphan/Redundant Artifacts: 1 (same unscoped remote ref, not an additional findi
 Unexpected Conflicts: 0
 Repairs Applied: READY contract/readiness, dependency CLI, backup recovery,
 authority/source moves, relative payload references, sparse CI and retention.
-User Decisions Required: 1
+User Decisions Required: 0 (exact publication scope/tradeoff approved)
 Total Unresolved: 1
-Rule audit Status: NG (task publication scope decision remains; not terminal COMPLETE)
+Rule audit Status: NG (authorized remote publication/checkpoint acceptance remains; not terminal COMPLETE)
