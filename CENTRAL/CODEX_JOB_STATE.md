@@ -1,12 +1,12 @@
 status: RUNNING
-executor_status: INTERRUPTED
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
 executor_handoff_grant: DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json
 executor_handoff_previous_thread_id: 01a0fbc3-aa42-78d3-a6d1-5048f6289125
 executor_handoff_claimant_thread_id: 01a0fc0f-7277-7201-9151-b3f635c12761
 executor_handoff_grant_consumed: true
 executor_handoff_claim_parent: 381d48dcb7161e4e51f1272680ae1b0338273560
-executor_note: one-time native LEVEL_4 verified executor self-claim consumed; same RUNNING lock remains INTERRUPTED until Continue
-executor_checkpoint: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
 task_id: GOV-CODEX-EXECUTION-PLANNER-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
