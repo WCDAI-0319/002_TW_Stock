@@ -1,5 +1,5 @@
 """Backup Skill's task-scoped raw rollback post-check; never moves evidence."""
-import argparse, hashlib, json, re, subprocess
+import argparse, hashlib, json, os, re, subprocess
 from pathlib import Path
 
 def local(root,relative):
@@ -7,6 +7,7 @@ def local(root,relative):
         raise ValueError('backup path must be repo-relative')
     path=(root/relative).resolve()
     if not path.is_relative_to(root.resolve()):raise ValueError('backup path outside repo')
+    if os.name=='nt' and len(str(path))>=240:path=Path('\\\\?\\'+str(path))
     return path
 
 def load_pair(root, terminal):

@@ -309,6 +309,18 @@ class SelectedValidationDomainGuardTests(unittest.TestCase):
 
 
 class BackupPostcheckTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform=='win32','Windows native extended-path recovery')
+    def test_scoped_original_can_be_read_from_a_long_recovery_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);relative='/'.join(['historical-originals-'+'x'*65]*3+['raw.txt'])
+            disk=Path('\\\\?\\'+str(root/relative));disk.parent.mkdir(parents=True)
+            disk.write_bytes(b'raw restore\r\n')
+            spec=importlib.util.spec_from_file_location('backup_long',ROOT/'SKILLS/backup/check.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            try:self.assertEqual(b'raw restore\r\n',module.local(root,relative).read_bytes())
+            finally:
+                disk.unlink();parent=disk.parent
+                for _ in range(3):parent.rmdir();parent=parent.parent
+
     def test_exact_base_tree_pack_restores_without_retaining_ancestor_history(self):
         with tempfile.TemporaryDirectory() as temporary:
             outer=Path(temporary);source=outer/'source';source.mkdir()
