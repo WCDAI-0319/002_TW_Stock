@@ -1,0 +1,117 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "CI_EXACT_PUBLICATION_REFERENCE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "EXACT_PUBLICATION_REFERENCE_REPAIRED__NONTERMINAL_CI_GATE_UNRESOLVED",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "materiality_scope": "This CI/publication diagnostic unit only; W4 material formation remains separately recorded and unresolved in w4-auction-core.json.",
+  "original_failure": {
+    "head_sha": "fc01c73857570645eaca090ac1397258af15aa72",
+    "run_id": 37013177377,
+    "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37013177377",
+    "job_id": 110857576921,
+    "failed_step": "Fetch exact dispatch input authority",
+    "error": "Exact execution-plan publication commit missing",
+    "log_sha256": "c18b41ff9e88e102020c0ff6cd110f0c1cc82fa52e6378578933068fe4292e74",
+    "domain_checks": "SKIPPED"
+  },
+  "legal_reference_repair": {
+    "head_sha": "80752c53fc5d1e4e2b0643d6620f5c6b12713a2c",
+    "changed_paths": [
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json"
+    ],
+    "publication_commit": "b4cde0c836cf2a61cc9bdce0f76df27616e22d17",
+    "plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "plan_blob": "76c8ec2da7a0d6e30f1ed2b6f74e8ede8036454d",
+    "plan_version": "25",
+    "plan_sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7",
+    "exact_publication_input_blob_verified": true,
+    "original_lock_preserved": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+    "authority_check": "tools/job_authority.py --repo . => PASS",
+    "no_preflight": true,
+    "no_new_writer": true,
+    "no_governance_or_permission_change": true
+  },
+  "subsequent_exact_sha_ci": {
+    "head_sha": "80752c53fc5d1e4e2b0643d6620f5c6b12713a2c",
+    "run_id": 37031274092,
+    "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37031274092",
+    "job_id": 110918424703,
+    "conclusion": "failure",
+    "exact_dispatch_authority_fetch": "success",
+    "failed_step": "Recover exact committed task receipts",
+    "error": "committed task recovery identity mismatch",
+    "domain_checks": "SKIPPED",
+    "log_sha256": "a7d3e978ffe1d27edebfc26208afeb8a372857839c9c678fd7ad7d626100fd1b"
+  },
+  "observed_identity": {
+    "pointer_root_status": "ACTIVE",
+    "current_task_status": "RUNNING",
+    "task_ids_equal": true,
+    "bases_equal": true,
+    "terminal_manifest_present": false
+  },
+  "protected_sources": [
+    {
+      "path": ".github/workflows/governance.yml",
+      "hash_mode": "UTF8_LF",
+      "sha256": "cfc66d9502324e23d3ccb161c238d7261238265c5fe17a54021eef05c902be95",
+      "unchanged": true
+    },
+    {
+      "path": "tools/execution_planner.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3aae6c49801c70b03a6f6d17010a1e93ee3501a2070437a85025f17431e2f601",
+      "unchanged": true
+    },
+    {
+      "path": "tools/skill_router.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "681bdc0b2817829ab4a9193de2f153b2043f038f5562024e91a96dc57e7356a2",
+      "unchanged": true
+    },
+    {
+      "path": "tools/model_reference_ownership_audit.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a3461f1a382ad9ea5a9045daaf586e5bb0836c79e1876bb4c0baf3f8fb63a0c0",
+      "unchanged": true
+    },
+    {
+      "path": "tools/job_authority.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a86effc58d554b4c02d1526a96a9876967e804a9215d509265c3799ddcbbcecd",
+      "unchanged": true
+    },
+    {
+      "path": "CENTRAL/WORKSPACE_POLICY.md",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6e7a31527f959152baf9b6f854d042c39b626888802612bdcc00780dc618a7c4",
+      "unchanged": true
+    },
+    {
+      "path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+      "unchanged": true
+    },
+    {
+      "path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "75144c39af78030d8d78e5e169d1ed28a5b3a3e61b27dcb49dc7a4040dcc5c3a",
+      "unchanged": true
+    }
+  ],
+  "source_explanation": {
+    "observed": "prepare_ci_recovery compares root status ACTIVE against actual current_task RUNNING before domain checks.",
+    "next_gate_from_source_inference": "The same sparse recovery function subsequently unconditionally accesses terminal_manifest and a compiled terminal package; this RUNNING checkpoint truthfully has no terminal manifest.",
+    "why_no_status_workaround": "job_authority uses root status ACTIVE to enforce active_task_id consistency. Relabeling root RUNNING would skip that existing condition; relabeling current_task ACTIVE would misstate the exact RUNNING lock. Neither is used as a CI workaround."
+  },
+  "precise_governance_decision_needed": "Decide whether governance CI remains a terminal-package validator (retain true RUNNING state and obtain release/closure PASS only at the genuine W14 terminal), or formally authorize a separate bounded governance design for truthful RUNNING checkpoint CI versus terminal CI. Any change to workflow/skill_router/status semantics and their regression tests needs explicit governance scope; terminal authority/receipt/plan/model/Freeze gates must remain intact. This task has no such grant.",
+  "unchanged_research": "W2/W3 completed evidence and the W4 component remain preserved. This reference repair is not a new research Task, model adoption or tool-repair authorization. Original ownership-successor repair decision remains pending.",
+  "manual_check": "candidate_freeze_reverse_completeness",
+  "CI_PASS_claimed": false,
+  "terminal_ACK_requested": false,
+  "2026_outcomes_accessed": false
+}
