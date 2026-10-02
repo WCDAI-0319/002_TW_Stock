@@ -1,0 +1,917 @@
+TW_Stock Job4 Capital Rotation Research Plan
+Date: 2026-10-02
+Status: LATEST REBASED RESEARCH PLAN
+Scope: Job4 Reopen / 2017–2025 only / 2026 sealed
+Purpose: Rebase TW_Stock_Capital_Rotation_Architecture_Plan_20260930 to current canonical SPEC / ROADMAP / WORKSPACE_POLICY while preserving the original W0–W14 research spine.
+
+============================================================
+0. EXECUTIVE SUMMARY
+============================================================
+
+The 2026-09-30 Capital Rotation plan already contains the complete W0–W14 research spine.
+This document does NOT replace that design with a new architecture. It rebases it to the current canonical rules.
+
+Current ownership:
+- This work belongs to Job4, not Job4.5.
+- Job4 owns finite-capital pooling, capital competition, replacement, concentration, cash use, target allocation/capital routing, G-conditioned deployable capital, and same-chain compounding.
+- Job4.5 remains a later bounded execution-efficiency substage.
+
+Current primary objective:
+- SAME_CHAIN_CAGR
+- FINAL_RETURN / TERMINAL_WEALTH
+Both are co-primary and must use the same formal evaluation chain.
+
+Hard constraints:
+- 2017–2025 research only.
+- 2026 sealed.
+- Long-only, no leverage.
+- From Job4 onward: simultaneous active holdings <=15.
+- No minimum holding count.
+- Daily action count has NO fixed hard cap.
+- Historical Action10 evidence is retained only as incumbent/comparator evidence, not a prospective hard gate.
+- G/RED and tradability constraints remain binding.
+- Freeze / production / Job5 / Job6 are not authorized by this research plan.
+
+Research principle:
+- Reuse existing evidence first.
+- Do not replay unchanged semantics.
+- Replay only when formula, ranking, eligibility, sizing, capital routing, activation, replacement, or exit behavior changes.
+- Preserve serious Candidates/comparators rather than forcing one early winner.
+
+============================================================
+1. CURRENT EVIDENCE BASE TO REUSE
+============================================================
+
+Reuse current terminal evidence and existing research artifacts wherever semantics are unchanged.
+
+Key inherited research families:
+
+1. K1 Concentrated + Repeat Interaction
+   - 5bps: 81.177x
+   - 10bps: 72.246x
+   - 25bps: 50.907x
+   - Important concentrated / monster-winner reference.
+
+2. K1 No-Repeat
+   - 5bps: 39.527x
+   - 10bps: 35.264x
+   - 25bps: 25.026x
+   - Causal control for repeat interaction.
+
+3. K3 Bridge
+   - 10bps: 21.939x
+   - Medium-concentration reference.
+
+4. Soft-K No-Repeat Bonus
+   - 5bps: 20.502x
+   - 10bps: 18.078x
+   - 25bps: 12.037x
+   - Useful breadth / weak-year comparator.
+
+5. Soft-K Main
+   - 5bps: 16.604x
+   - 10bps: 14.688x
+   - 25bps: 9.753x
+   - Dynamic breadth reference.
+
+Important interpretation:
+- 81.177x is the 5bps member of the same K1 candidate family, not a separate model.
+- Repeat interaction changes sign/value depending on concentration regime.
+- Revenue-layer redundancy cannot be globally concluded from K1 alone.
+- Main-empty activation proxy failure only proved source mismatch, not activation invalidity.
+- Run1 D72 source predicates exist, but faithful accepted-identity/lot transfer remains unresolved.
+- Existing Action10 results remain historical evidence only.
+
+============================================================
+2. SEMANTIC MODEL OWNERSHIP
+============================================================
+
+Target semantic ownership for this Job4 reopen:
+
+I / Information
+- Company fundamentals and company information.
+- Revenue availability / confirmation.
+- Revenue YoY / acceleration.
+- Financial statements / earnings / profitability / quality.
+- Company announcements / orders / Capex.
+- PIT-safe news / events when available.
+- Independent information subcomponents with no verified feed remain neutral.
+
+M / Momentum
+- ret10 / ret20
+- relative strength
+- trend
+- volume
+- ignition
+- momentum persistence
+- pure price / market behavior momentum
+
+G / Market Safety
+- Outer market-risk / deployable-capital budget.
+- Does not rank stocks.
+
+Sizing / Capital Rotation
+- Converts ranked opportunities + current portfolio + Cash + G budget into target weights.
+- K is an output: number of names with target_weight > 0.
+- Add/Reduce are target-weight deltas, not independent alpha models.
+
+Portfolio / Execution
+- Converts ideal target vector into executable orders.
+- Handles tradability / cost / execution burden.
+- Must not feed execution convenience back upstream as alpha.
+
+Important current canonical drift:
+- MODEL/ARCHITECTURE.md still contains an older integrated-reopen ownership proposal that places fundamentals under M_fundamentals and I as neutral news/events.
+- W1 below must restore/synchronize canonical semantic ownership.
+- If the change is ownership/name only and final score/rank/target/order/NAV is unchanged, use parity verification instead of full replay.
+
+============================================================
+3. TARGET ARCHITECTURE
+============================================================
+
+Daily pipeline:
+
+Universe
+→ I + M
+→ Daily Opportunity Book
+→ G Risk Budget
+→ Capital Rotation / Sizing
+→ Target Weight Vector
+→ Portfolio / Execution
+→ Orders / NAV
+
+Core principles:
+- Existing holdings, new Main candidates, and Cash compete in one capital auction.
+- No fixed K input.
+- Cash is always a legal competitor.
+- Stronger challenger may overtake multiple holdings.
+- Hysteresis suppresses rank jitter / unnecessary churn.
+- New entry / Add / Reduce / Replacement / Exit remain separately attributed.
+
+============================================================
+4. WORK UNIT PLAN — W0 TO W14
+============================================================
+
+------------------------------------------------------------
+W0 — Evidence Pin & Candidate Preservation
+------------------------------------------------------------
+
+Goal:
+Pin the existing research evidence and prevent unnecessary replay.
+
+Tasks:
+- Pin current V4 research baseline and inherited Candidate families.
+- Pin relevant terminal hashes / canonical pointers.
+- Build Candidate Preservation Set.
+- Record which prior conclusions are reusable vs superseded.
+- Query research registry before reopening any closed path.
+- Do NOT rerun already proven parity.
+
+Output:
+- Evidence pin manifest.
+- Candidate preservation manifest.
+- Reuse / replay matrix.
+
+------------------------------------------------------------
+W1 — Semantic Restore: I = Information, M = Momentum
+------------------------------------------------------------
+
+Goal:
+Restore canonical semantic ownership without changing behavior unless intended.
+
+Tasks:
+- Move fundamental/company-information ownership to I.
+- Keep M as pure momentum.
+- Keep G separate.
+- Identify all historical/legacy field names that conflict with target semantics.
+- Synchronize MODEL/ARCHITECTURE and required model representation only when authorized by active Job semantics.
+- If behavior unchanged: verify score/rank/target/order/NAV parity.
+- If behavior changes: register affected replay dependency.
+
+Output:
+- Semantic ownership map.
+- Legacy-to-current mapping.
+- Parity evidence or replay trigger list.
+
+------------------------------------------------------------
+W2 — Daily Opportunity Book
+------------------------------------------------------------
+
+Goal:
+Create a decision-time daily full-universe opportunity table for 2017–2025.
+
+Minimum fields:
+
+Identity
+- date
+- code
+- lane/tier
+- tradability
+
+I
+- I_fundamental
+- I_event/news when available
+- I_total
+
+M
+- ret10 / ret20
+- relative strength
+- trend
+- volume
+- ignition
+- M_total
+
+Score
+- base I×M / score components
+- strategy prior
+- explicit interactions
+- final score
+- cross-sectional rank
+
+Eligibility
+- Main eligibility
+- Activation eligibility
+- reason / floor
+
+Portfolio state
+- current weight
+- cost / lot state
+- STRONG / NORMAL / WEAK / DETERIORATING
+- repeat / add flags
+
+Risk / execution
+- G state / G cap
+- liquidity
+- execution burden estimate
+- pending mandatory lifecycle actions
+
+Requirements:
+- Decision-time / PIT-safe semantics only.
+- No 2026 outcomes.
+- Avoid copying shared data per Candidate; reference shared canonical artifacts.
+
+Output:
+- Daily Opportunity Book.
+- Schema / lineage manifest.
+- Coverage diagnostics.
+
+------------------------------------------------------------
+W3 — Score Lineage & Interaction Map
+------------------------------------------------------------
+
+Goal:
+Decompose scoring and distinguish scoring, gating, interaction, and sizing use.
+
+Must map:
+- I fundamental layers.
+- Revenue layer 1.
+- Revenue layer 2.
+- M momentum layers.
+- strategy priors.
+- repeat confirmation.
+- ignition / strong-score-gap.
+- G-conditioned effects.
+- candidate eligibility gates.
+- sizing/concentration usage.
+
+Questions:
+- Is a factor genuine independent evidence?
+- Is it duplicate scoring?
+- Is it only useful under specific concentration regimes?
+- Should it affect rank, eligibility, target concentration, or replacement hurdle?
+
+Output:
+- Score lineage graph/table.
+- Interaction test matrix.
+- Duplicate/overlap warnings.
+
+------------------------------------------------------------
+W4 — Capital Auction Core
+------------------------------------------------------------
+
+Goal:
+Build the core target-weight solver.
+
+Every day:
+- Existing legal holdings enter auction.
+- New Main-eligible candidates enter auction.
+- Cash enters auction.
+- G determines total deployable capital.
+- Solver outputs full target vector.
+
+Existing holding can:
+- maintain
+- add
+- reduce
+- zero
+
+New Main candidate can:
+- receive target weight
+- overtake existing holdings
+
+Cash:
+- may win if marginal opportunities are weak.
+
+Constraints:
+- active holdings <=15.
+- no minimum holdings.
+- no leverage.
+- G/RED obeyed.
+
+K:
+- derived after target-vector solve.
+- never used as hard upstream input.
+
+Output:
+- Capital Auction engine.
+- Daily target vector.
+- Capital reconciliation.
+
+------------------------------------------------------------
+W5 — Concentration Controller
+------------------------------------------------------------
+
+Goal:
+Choose concentration from score distribution, not signal count.
+
+Candidate inputs:
+- top1/top2 gap
+- top1/topN ratio
+- score dispersion
+- strong breadth
+- marginal candidate quality
+- portfolio quality/load
+- G state
+- effective holdings
+- concentration diagnostics
+
+Expected behavior:
+- Few exceptional names → concentrated.
+- Many genuinely strong names → broader allocation.
+- Weak/ordinary universe → Cash may remain high.
+- Never expand merely because candidates exist.
+- Never exceed 15 holdings.
+
+Must explicitly test:
+- concentrated
+- medium
+- broad
+- adaptive concentration
+
+Output:
+- Concentration policy family.
+- Matched concentration candidates.
+- Effective-holdings and concentration diagnostics.
+
+------------------------------------------------------------
+W6 — Main Idle Capital Routing
+------------------------------------------------------------
+
+Trigger:
+Main holdings and/or Main signals exist, but G deployable capacity is not fully used.
+
+Do NOT invoke Main-empty Activation here.
+
+Matched paths:
+
+A. Existing-position refill
+- Idle capital redistributed only among legal existing Main holdings.
+- Natural Add behavior.
+
+B. Full-market rerank
+- Daily full-market I×M rank.
+- All Main-eligible names compete.
+- Existing holdings may add.
+- New high-ranked names may enter/overtake.
+
+C. Hybrid
+- High-conviction held names absorb part of idle capacity.
+- Challengers compete for the remainder.
+
+Required attribution:
+- incremental return
+- CAGR / terminal wealth
+- weak-year behavior
+- MDD
+- concentration
+- idle-capital reduction
+- turnover
+- challenger entry contribution
+
+Output:
+- A/B/C matched replay package.
+- Idle-capital attribution.
+
+------------------------------------------------------------
+W7 — True Main-Empty Activation
+------------------------------------------------------------
+
+Trigger ONLY when:
+- no Main holdings
+AND
+- no Main entry signal
+
+Do not use residual cash as activation trigger.
+
+Method:
+1. Scan full Universe on every Main-empty day.
+2. Use a wider-than-Main but explicit quality floor.
+3. Activation candidates compete against Cash.
+4. Buying none is legal.
+5. Main signal return has priority.
+6. Activation positions follow explicit promotion / surrender / exit semantics.
+
+Required attribution:
+- activation PnL
+- capital occupancy
+- holding days
+- drawdown
+- Main-reentry opportunity cost
+
+Prior zero-overlap proxy result:
+- treated only as proxy-source mismatch evidence.
+- not treated as activation-concept rejection.
+
+Output:
+- True Activation candidate family.
+- Main-empty session attribution.
+
+------------------------------------------------------------
+W8 — Multi-Name Overtake + Hysteresis
+------------------------------------------------------------
+
+Goal:
+Support full-portfolio repricing and controlled capital rotation.
+
+Requirements:
+- Multiple challengers may overtake held names on same day.
+- Replacement is not restricted to weakest-one-at-a-time.
+- Hysteresis prevents micro-rank changes from causing churn.
+- Replacement hurdle can depend on score gap / expected value / execution burden.
+
+Measure:
+- turnover
+- replacement frequency
+- opportunity capture
+- delayed rotation loss
+- churn suppression
+- same-chain economic impact
+
+Output:
+- Overtake / hysteresis parameter family.
+- Rotation attribution.
+
+------------------------------------------------------------
+W9 — Endogenous Add / Reduce
+------------------------------------------------------------
+
+Goal:
+Make Add/Reduce a natural result of target-current delta.
+
+Examples:
+- 0 → 12% = NEW ENTRY
+- 20% → 35% = ADD
+- 35% → 18% = REDUCE
+- 15% → 0 while stock still valid = REPLACEMENT / ROTATION
+- 15% → 0 because lifecycle/thesis fails = EXIT
+
+Reason ledger must retain:
+- NEW_SIGNAL_ADD
+- I_CONFIRMATION_ADD
+- MOMENTUM_STRENGTH_ADD
+- RANK_PROMOTION_ADD
+- G_RECOVERY_ADD
+- CAPITAL_RELEASE_ADD
+- RANK_DEMOTION_REDUCE
+- G_REDUCTION
+- REPLACEMENT
+- EXIT
+
+Output:
+- Target-delta reason ledger.
+- Causal attribution by year / regime / Candidate.
+
+------------------------------------------------------------
+W10 — Identity / Lot Exit Integration
+------------------------------------------------------------
+
+Goal:
+Resolve Run1 D72 transfer only if exact identity/lot semantics can be preserved.
+
+Dual ledger:
+
+Code-level
+- portfolio target / capital allocation.
+
+Identity/Lot-level
+- accepted signal identity
+- age
+- entry tier
+- repeat key
+- D3 / D5 predicate
+- cost basis
+- lot-specific lifecycle state
+
+Rules:
+- Sizing allocates at code level and must not double-count capital due to lots.
+- Exit may close a legal identity/lot.
+- Code-level target is recomputed after identity/lot change.
+- BALANCED_ADDON or other exact identities must not be hindsight-reconstructed when unavailable.
+
+If exact transfer remains impossible:
+- retain explicit unresolved evidence.
+- do not fake equivalence.
+
+Output:
+- lot-subledger feasibility/result.
+- exact transferable rules only.
+
+------------------------------------------------------------
+W11 — Execution Burden / Order Optimizer
+------------------------------------------------------------
+
+IMPORTANT REBASE:
+Historical Action10 is NOT a prospective hard constraint.
+
+Goal:
+Translate ideal target vector into practical daily orders while measuring execution burden.
+
+Priority:
+1. mandatory lifecycle Exit
+2. G/RED reductions
+3. deteriorating / risk exits
+4. high-value replacement
+5. high-conviction add/new entry
+6. ordinary rebalance / micro-adjustment
+
+Rules:
+- No fixed daily action hard cap.
+- Report action-count distribution and execution burden.
+- Historical Action10 may be run as comparator where useful.
+- Lower action burden is preferred only when economic quality is preserved.
+- Carry-forward is allowed only with daily revalidation.
+- No blind execution of stale prior-day target.
+- Measure contraction/liquidation feasibility under normal G reductions.
+
+Output:
+- Execution burden optimizer.
+- Action distribution.
+- Historical Action10 comparison where informative.
+
+------------------------------------------------------------
+W12 — Interaction Matrix
+------------------------------------------------------------
+
+Goal:
+Test factors whose value depends on concentration / sizing regime.
+
+Required matrix:
+
+Revenue / I fundamental layer 1:
+- base retained.
+
+Revenue / I fundamental layer 2:
+- ON / OFF
+- concentrated / medium / broad / adaptive sizing.
+
+Repeat-strength:
+- ON / OFF
+- concentrated / medium / broad / adaptive sizing.
+
+Ignition / score-gap:
+- ranking only
+- target concentration
+- replacement hurdle
+- selected combinations.
+
+Use:
+- matched cells.
+- staged factorial / ablation.
+- avoid full combinatorial explosion unless evidence supports expansion.
+
+Output:
+- Interaction matrix.
+- causal interpretation.
+- retained / rejected interaction rules.
+
+------------------------------------------------------------
+W13 — Full Integrated Replay
+------------------------------------------------------------
+
+Goal:
+Replay serious integrated survivors on the formal Job4 chain.
+
+Formal evaluation:
+- 2017–2025
+- same wallet
+- same-chain
+- 5 / 10 / 25 bps
+- G / RED
+- no leverage
+- holdings <=15
+- 2026 sealed
+
+Co-primary:
+- SAME_CHAIN_CAGR
+- FINAL_RETURN / TERMINAL_WEALTH
+
+Mandatory diagnostics:
+- annual returns
+- matched 0050 comparison
+- MDD
+- strongest-year-excluded
+- 2019 / 2020 / 2022 / 2023 weak-year behavior
+- 2021 / 2024 / 2025 positive controls
+- Top1 / Top3 PnL contribution
+- largest-contributor removal
+- strongest-year dependence
+- effective holdings
+- persistent capital dependence on few identities
+- cross-year jackpot dependence
+- capital utilization / idle cash decomposition
+- turnover / action burden
+- Main refill / rerank / Activation attribution
+- Add / Reduce / Replacement / Exit attribution
+- parameter-neighborhood stability
+- 5/10/25 bps cost sensitivity
+
+Job4 stage floor:
+- CAGR >=30% required for normal stage completion.
+- If all serious lawful paths are exhausted below 30%, USER_DECISION_REQUIRED.
+- Annual benchmark deficits can remain at Job4 completion, but Candidate remains non-Final and later Jobs must continue repair.
+
+Output:
+- Integrated survivor table.
+- Formal same-chain package.
+- robustness package.
+
+------------------------------------------------------------
+W14 — Independent Review & Decision Package
+------------------------------------------------------------
+
+Goal:
+Close Job4 research with an auditable decision package.
+
+Independent review must cover:
+- semantic consistency
+- data/reference completeness
+- PIT / leakage concerns
+- architecture coherence
+- capital accounting
+- interaction coverage
+- concentration / jackpot dependence
+- robustness
+- unresolved high-value Job4 paths
+- model/reference ownership when changed
+
+Jev / completion review:
+- Determine whether any high-value material lawful Job4 path remains.
+- Jev is advisory; deterministic evidence owns authority.
+
+Decision package must identify:
+- incumbent
+- serious finalists
+- useful comparators
+- rejected paths and reasons
+- unresolved blockers
+- remaining high-value paths, if any
+- whether Job4 completion conditions are met
+
+No automatic:
+- Freeze
+- production
+- Job5
+- Job6
+- 2026 access
+
+============================================================
+5. DEPENDENCY / EXECUTION ORDER
+============================================================
+
+Recommended dependency graph:
+
+W0
+↓
+W1
+↓
+W2
+↓
+W3
+↓
+W4
+↓
+W5
+├─→ W6
+├─→ W7
+└─→ W8
+       ↓
+      W9
+
+W10 can progress in parallel after W2/W3 when identity/lot inputs are pinned.
+
+W11 begins after target-vector semantics from W4–W9 are sufficiently stable.
+
+W12 begins after W5 concentration variants exist and can partially parallel W6–W9.
+
+All integrated survivors converge into W13.
+
+W14 is terminal.
+
+Parallelization rule:
+- Parallel only when scopes are disjoint and dependencies are satisfied.
+- Shared state / shared artifacts remain single-owner.
+- Reuse the current same-lineage agent/thread when available before spawning another.
+- Runtime model level follows current work-unit routing policy rather than using highest level for everything.
+
+============================================================
+6. REPLAY POLICY
+============================================================
+
+No full replay required:
+- I/M ownership-only rename with identical final score.
+- metadata/name/document-only changes.
+- report/schema-only changes with unchanged decisions.
+
+Validation:
+- score parity
+- rank parity
+- target parity
+- order parity
+- NAV parity
+
+Full or affected-chain replay required:
+- revenue layer ON/OFF
+- repeat interaction changes
+- ranking changes
+- eligibility changes
+- sizing / concentration changes
+- idle-capital routing changes
+- Activation candidate-generator changes
+- replacement / hysteresis changes
+- target-weight behavior changes
+- lot-level Exit behavior changes
+
+============================================================
+7. CANDIDATE PRESERVATION RULE
+============================================================
+
+Retain a Candidate/comparator if it has material value in any meaningful dimension:
+
+- terminal wealth
+- CAGR
+- weak years
+- MDD
+- concentration
+- cost sensitivity
+- execution burden
+- mechanism attribution
+- robustness
+- causal control
+
+Do not delete a Candidate merely because it is not the single highest-return option.
+
+Candidate status does not imply Freeze or production.
+
+============================================================
+8. GOVERNANCE / EXECUTION RULES
+============================================================
+
+Current execution model:
+- WORKSPACE_POLICY owns WHEN.
+- Selected project Skills own HOW.
+- Dispatch states WHAT.
+- Use minimal incremental reads.
+- Reuse exact evidence pointers.
+- Avoid broad RESULTS/HISTORY scans unless required.
+- Do not duplicate facts/artifacts when a canonical owner exists.
+
+Research work should use current project Skills as routed by policy:
+- research
+- data when DATA meaning/provenance/readiness changes
+- optimize when Candidate search/formation is performed
+- validation when model/CODE changes trigger it
+- performance where fixed Candidate package evaluation applies
+
+No new parallel governance framework should be invented.
+
+============================================================
+9. IMPORTANT REBASE FROM THE 2026-09-30 PLAN
+============================================================
+
+The original W0–W14 spine is retained.
+
+Changes from the 9/30 document:
+
+1. Ownership
+OLD:
+- framed as continuation of Job4.5 integrated research.
+NEW:
+- Capital Rotation / concentration / idle cash / replacement / target allocation belong to Job4 reopen.
+
+2. Action10
+OLD:
+- W11 used <=10 human orders/day as a hard execution guard.
+NEW:
+- no fixed daily action hard cap.
+- Action10 is historical comparator evidence only.
+- W11 becomes execution burden / order optimizer.
+
+3. Holdings
+NEW:
+- hard ceiling <=15 active holdings from Job4 onward.
+
+4. Primary KPI
+OLD:
+- terminal wealth was often treated as sole/primary ranking lens.
+NEW:
+- SAME_CHAIN_CAGR + FINAL_RETURN / TERMINAL_WEALTH are co-primary.
+
+5. Job4 completion
+NEW:
+- normal completion requires full 2017–2025 same-chain evaluation, robustness, no remaining high-value material Job4 path, and CAGR >=30%.
+- exhaustion below 30% requires user decision.
+
+6. I/M semantics
+TARGET:
+- I = fundamentals/company information/events/news.
+- M = pure price/volume/trend momentum.
+CURRENT CANONICAL DRIFT:
+- MODEL/ARCHITECTURE still contains older integrated-reopen wording.
+ACTION:
+- W1 restores/synchronizes ownership with parity verification where behavior is unchanged.
+
+7. Governance
+NEW:
+- Skill-first / minimal-read model.
+- Only selected Skills run their own checks.
+- No broad generic terminal validation.
+- Reuse prior evidence before replay.
+
+============================================================
+10. RESEARCH COMPLETION CONDITIONS
+============================================================
+
+Job4 research is ready to close only when:
+
+- W0–W14 are completed or explicitly closed by evidence.
+- Capital Auction is functional and explainable.
+- K is output, not hard input.
+- concentration is score-distribution driven.
+- Main idle capital and Main-empty Activation are separated.
+- Activation uses full-universe daily scanning.
+- Add/Reduce are endogenous target deltas with attribution.
+- Replacement and Exit are separated.
+- lot-level rules are not faked through code-level proxies.
+- serious interaction paths are tested.
+- all serious integrated survivors are replayed on the formal same-chain chain.
+- holdings <=15.
+- 2026 remains sealed.
+- no leverage.
+- SAME_CHAIN_CAGR + FINAL_RETURN / TERMINAL_WEALTH are reported.
+- matched 0050 and required robustness diagnostics are reported.
+- Jev / independent review finds no remaining high-value material Job4 path.
+- CAGR >=30%, or exhaustive below-floor evidence is escalated to USER_DECISION_REQUIRED.
+
+============================================================
+11. EVIDENCE ANCHORS
+============================================================
+
+Primary prior evidence:
+- RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md
+- DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv
+- DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json
+- DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json
+- DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv
+- DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json
+- DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_daily.csv.gz
+- CODE/research/job45_integrated_score.py
+- CODE/research/run_job45_integrated_portfolio_engine.py
+
+Canonical authorities:
+- CENTRAL/SPEC.md
+- CENTRAL/ROADMAP.md
+- CENTRAL/WORKSPACE_POLICY.md
+- CENTRAL/MAINLINE_AUTHORIZATION.json
+- CENTRAL/ACTIVE_JOB_CONTRACT.json
+- MODEL/LATEST_MODEL.md
+- MODEL/ARCHITECTURE.md
+- CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json
+
+============================================================
+12. FINAL EXECUTION INTENT
+============================================================
+
+This plan is intended to run as one Job4 ROADMAP_JOB research envelope under one outer task lock.
+
+Internal W0–W14 checkpoints are NOT terminal dispatches.
+
+The executor should:
+- continue through lawful in-envelope alternatives,
+- reuse evidence first,
+- parallelize only truly independent Work Units,
+- avoid repeated user gates,
+- produce one final Job4 research decision package.
+
+Only genuine reserved decisions, exhausted lawful paths, external unavailable dependencies, or exact CI/external-result waits may stop the outer task.
+
+Repository/GitHub slimming is deliberately outside this research task and should be scheduled after this Job4 research reaches its terminal decision package.
