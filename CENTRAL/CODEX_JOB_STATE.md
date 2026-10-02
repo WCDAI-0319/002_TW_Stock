@@ -1,6 +1,7 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: USER_EXPLICIT_SAME_LOCK_HANDOFF from 01a0f154-2339-7241-9c66-3f0c503c2df4 to 01a0fbc3-aa42-78d3-a6d1-5048f6289125; RECOVERABLE_EXECUTOR_IDENTITY_BLOCKER resolved; preserve RUNNING/INTERRUPTED and Continue same lock without preflight
+executor_handoff_grant: DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json
+executor_note: RECOVERABLE_EXECUTOR_IDENTITY_BLOCKER pending one-time self-claim; authorized grant DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json; next verified executor on same task/base/checkout may atomically bind its native thread identity and Continue same lock without preflight
 executor_checkpoint: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
 task_id: GOV-CODEX-EXECUTION-PLANNER-20261002
 task_class: governance_repair
