@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: RECOVERABLE_EXECUTOR_IDENTITY_BLOCKER: actual native executor child 01a0fbc4-47aa-7862-a679-e502187f4144 and parent 01a0fbc3-aa42-78d3-a6d1-5048f6289125 differ from dispatch-bound original 01a0f154-2339-7241-9c66-3f0c503c2df4; preflight checked original journal, no writer continuity proof; main untouched; preserve owner and resume original same lock without preflight
+executor_note: USER_EXPLICIT_SAME_LOCK_HANDOFF from 01a0f154-2339-7241-9c66-3f0c503c2df4 to 01a0fbc3-aa42-78d3-a6d1-5048f6289125; RECOVERABLE_EXECUTOR_IDENTITY_BLOCKER resolved; preserve RUNNING/INTERRUPTED and Continue same lock without preflight
 executor_checkpoint: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
 task_id: GOV-CODEX-EXECUTION-PLANNER-20261002
 task_class: governance_repair
@@ -23,10 +23,10 @@ recommended_profile_reason: governance architecture migration introducing a mand
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
-executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
+executor_thread_id: 01a0fbc3-aa42-78d3-a6d1-5048f6289125
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 574831a27d790aa873d601b18b3fa677bdcf58f5
+input_hash_or_blob: 05f7aab1c807833b921cc3f8e4a493fcaa7b72c1
 task_actions: GOVERNANCE_SEMANTICS
 scope_paths: CENTRAL/WORKSPACE_POLICY.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/DISPATCH_CONTRACT.md, SKILLS/execution-planner/SKILL.md, tools/execution_planner.py, tools/skill_router.py, tools/work_unit_router.py, tools/job_controller.py, tools/jev_checkpoints.py, tools/execution_readiness.py, tools/do_job_preflight.ps1, tools/set_executor_status.ps1, tools/finalize_dispatch.ps1, .github/workflows/governance.yml, tests/test_execution_planner.py, tests/test_execution_recovery_guards.py, tests/test_lean_validation.py, tests/test_workflow_skill_integration_v2.py, tests/test_dispatch_content_compliance.py, tests/test_dispatch_running_lock.py
 read_paths: CENTRAL/AI_RUNTIME_LEVELS.json, tools/runtime_levels.py, tools/retry_guard.py, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
@@ -36,4 +36,4 @@ resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
 running_main_base: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
-running_input_blob: 574831a27d790aa873d601b18b3fa677bdcf58f5
+running_input_blob: 05f7aab1c807833b921cc3f8e4a493fcaa7b72c1
