@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: RECOVERABLE_EXECUTOR_IDENTITY_BLOCKER: actual native executor child 01a0fbc4-47aa-7862-a679-e502187f4144 and parent 01a0fbc3-aa42-78d3-a6d1-5048f6289125 differ from dispatch-bound original 01a0f154-2339-7241-9c66-3f0c503c2df4; preflight checked original journal, no writer continuity proof; main untouched; preserve owner and resume original same lock without preflight
+executor_checkpoint: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
 task_id: GOV-CODEX-EXECUTION-PLANNER-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -32,7 +35,5 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
 running_input_blob: 574831a27d790aa873d601b18b3fa677bdcf58f5
