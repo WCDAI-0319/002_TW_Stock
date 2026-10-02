@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+    "task_class": "research",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+    "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+    "intent_sha256": "4a8302599457d7a310d021eb932946b996fcbbe2ee37f2e8d12c1f0c6031277f",
+    "compiler_sha256": "3aae6c49801c70b03a6f6d17010a1e93ee3501a2070437a85025f17431e2f601",
+    "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+    "mainline_job": "JOB4",
+    "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Reopen Job4 and execute the attached W0-W14 Capital Rotation research spine as one ROADMAP_JOB outer lock, while recording the approved deferred Open Problems backlog without spawning a separate governance task.",
+  "priorities": [
+    "Reuse existing V4/Job4.5 evidence first; do not replay unchanged semantics.",
+    "Improve 2024 and 2025 strong-market capture before returning to 2019 unless dependency evidence requires otherwise.",
+    "Optimize SAME_CHAIN_CAGR and FINAL_RETURN / TERMINAL_WEALTH as co-primary on the same formal evaluation chain.",
+    "Preserve serious Candidates, comparators and causal controls rather than forcing one early winner.",
+    "Keep internal W0-W14 checkpoints inside one outer task; only genuine reserved decisions, exhausted lawful paths or external/CI waits may stop it.",
+    "Write the supplied Open Problems backlog payload early, then do not let deferred maintenance interrupt Job4 research."
+  ],
+  "hard_boundaries": [
+    "Research outcomes are limited to 2017-2025; 2026 remains sealed.",
+    "Long-only, no leverage, simultaneous active holdings <=15, and no minimum holding count.",
+    "No fixed daily action hard cap; historical Action10 is comparator evidence only.",
+    "G/RED and tradability constraints remain binding.",
+    "No Freeze, production, Job5, Job6, primary KPI change, hard-guard relaxation, history rewrite/ref deletion, unique-evidence deletion or new paid credential without an explicit user decision.",
+    "No Repository/GitHub/Data cleanup or slimming execution inside this Job4 research task; only record the deferred opportunity policy in OPEN_PROBLEMS.",
+    "Do not fake identity/lot equivalence or unavailable source/PIT truth."
+  ],
+  "authority_envelope": {
+    "paths": [
+      "MODEL/**",
+      "CODE/research/**",
+      "DATA/derived/**",
+      "DATA/REQUESTS/**",
+      "DATA/*.md",
+      "DATA/*.csv",
+      "DATA/*.json",
+      "RESULTS/**",
+      "tests/**",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "CENTRAL/OPEN_PROBLEMS.md"
+    ],
+    "actions": [
+      "MODEL_VALIDATE",
+      "MODEL_SEMANTIC_CHANGE",
+      "DATA_READINESS",
+      "DATA_SEMANTIC_CHANGE"
+    ]
+  },
+  "reserved_decisions": [
+    "FREEZE",
+    "PRODUCTION",
+    "JOB5",
+    "JOB6",
+    "2026_OUTCOMES",
+    "HARD_GUARD_RELAXATION",
+    "PRIMARY_KPI_CHANGE",
+    "HISTORY_REWRITE",
+    "UNIQUE_EVIDENCE_DELETE",
+    "JOB4_BELOW_30_CAGR_AFTER_EXHAUSTION",
+    "Canonical reserved decision classes not repeated here remain governed by exact pointer CENTRAL/WORKSPACE_POLICY.md."
+  ],
+  "dynamic_branches": {
+    "JOB4_RESEARCH_CANDIDATE": {
+      "paths": [
+        "MODEL/**",
+        "CODE/research/**",
+        "DATA/derived/**",
+        "RESULTS/**",
+        "tests/**"
+      ],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "task_type": "optimize"
+    },
+    "JOB4_DATA_DIAGNOSTIC": {
+      "paths": [
+        "DATA/derived/**",
+        "DATA/REQUESTS/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "RESULTS/**"
+      ],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "task_type": "research_data"
+    },
+    "JOB4_SEMANTIC_PARITY": {
+      "paths": [
+        "MODEL/**",
+        "CODE/research/**",
+        "RESULTS/**",
+        "tests/**"
+      ],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "task_type": "validation"
+    }
+  },
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "W00_OPEN_PROBLEMS",
+      "goal": "Record the complete user-authorized deferred backlog and current natural-node fallback without executing maintenance",
+      "task_type": "documentation",
+      "reads": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job45_integrated_portfolio_engine.py",
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "backlog"
+      ],
+      "side_effects": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W00_OPEN_PROBLEMS",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Record the complete user-authorized deferred backlog and current natural-node fallback without executing maintenance",
+        "task_type": "mechanical",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "low",
+        "minimum_model_floor": "LUNA_LOW",
+        "downgrade_allowed": true,
+        "escalation_triggers": [
+          "task_type:mechanical"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_1",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Low",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_LOW",
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "display": "GPT-6 Luna / Low",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:mechanical; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/OPEN_PROBLEMS.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_1": "GPT-6 Luna / Low",
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W00_OPEN_PROBLEMS",
+            "goal": "Record the complete user-authorized deferred backlog and current natural-node fallback without executing maintenance",
+            "task_type": "mechanical",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "167b3455fd31491fc560d6a8f2abfc5c50533b68e8ef3ad6df9fb71e887de0f8"
+          },
+          "input_fingerprint": "167b3455fd31491fc560d6a8f2abfc5c50533b68e8ef3ad6df9fb71e887de0f8",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_LOW",
+            "floor_reasons": [
+              "task_type:mechanical"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W00_EVIDENCE",
+      "goal": "Pin V4 and serious inherited candidates with exact hashes, registry inheritance and reuse/replay status",
+      "task_type": "research",
+      "reads": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job45_integrated_portfolio_engine.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "bookkeeping": {
+          "unit": "W00_OPEN_PROBLEMS",
+          "projection": [
+            "backlog"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W00_EVIDENCE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Pin V4 and serious inherited candidates with exact hashes, registry inheritance and reuse/replay status",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W00_OPEN_PROBLEMS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W00_EVIDENCE",
+            "goal": "Pin V4 and serious inherited candidates with exact hashes, registry inheritance and reuse/replay status",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "W00_OPEN_PROBLEMS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "97fbbefc8eab9ef9ddcd2fdcb38d754f51090d314d77c285d94749ac4d6c044b"
+          },
+          "input_fingerprint": "97fbbefc8eab9ef9ddcd2fdcb38d754f51090d314d77c285d94749ac4d6c044b",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W01_DISCOVERY",
+      "goal": "Determine behavior-preserving I/M ownership restoration and exact dependent model/code paths before semantic mutation",
+      "task_type": "research",
+      "reads": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job45_integrated_portfolio_engine.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "w0": {
+          "unit": "W00_EVIDENCE",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "scope"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W01_DISCOVERY",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Determine behavior-preserving I/M ownership restoration and exact dependent model/code paths before semantic mutation",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W00_EVIDENCE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W01_DISCOVERY",
+            "goal": "Determine behavior-preserving I/M ownership restoration and exact dependent model/code paths before semantic mutation",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "W00_EVIDENCE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "69ed6f89e10df51271f81a1fe35cb2248dcdbadcc2e9bc64d50084500bb9656d"
+          },
+          "input_fingerprint": "69ed6f89e10df51271f81a1fe35cb2248dcdbadcc2e9bc64d50084500bb9656d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    }
+  ],
+  "units_by_id": {
+    "W00_OPEN_PROBLEMS": {
+      "unit_id": "W00_OPEN_PROBLEMS",
+      "goal": "Record the complete user-authorized deferred backlog and current natural-node fallback without executing maintenance",
+      "task_type": "documentation",
+      "reads": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job45_integrated_portfolio_engine.py",
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "backlog"
+      ],
+      "side_effects": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W00_OPEN_PROBLEMS",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Record the complete user-authorized deferred backlog and current natural-node fallback without executing maintenance",
+        "task_type": "mechanical",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "low",
+        "minimum_model_floor": "LUNA_LOW",
+        "downgrade_allowed": true,
+        "escalation_triggers": [
+          "task_type:mechanical"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_1",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Low",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_LOW",
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "display": "GPT-6 Luna / Low",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:mechanical; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/OPEN_PROBLEMS.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_1": "GPT-6 Luna / Low",
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W00_OPEN_PROBLEMS",
+            "goal": "Record the complete user-authorized deferred backlog and current natural-node fallback without executing maintenance",
+            "task_type": "mechanical",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "167b3455fd31491fc560d6a8f2abfc5c50533b68e8ef3ad6df9fb71e887de0f8"
+          },
+          "input_fingerprint": "167b3455fd31491fc560d6a8f2abfc5c50533b68e8ef3ad6df9fb71e887de0f8",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_LOW",
+            "floor_reasons": [
+              "task_type:mechanical"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W00_EVIDENCE": {
+      "unit_id": "W00_EVIDENCE",
+      "goal": "Pin V4 and serious inherited candidates with exact hashes, registry inheritance and reuse/replay status",
+      "task_type": "research",
+      "reads": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job45_integrated_portfolio_engine.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "bookkeeping": {
+          "unit": "W00_OPEN_PROBLEMS",
+          "projection": [
+            "backlog"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W00_EVIDENCE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Pin V4 and serious inherited candidates with exact hashes, registry inheritance and reuse/replay status",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W00_OPEN_PROBLEMS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W00_EVIDENCE",
+            "goal": "Pin V4 and serious inherited candidates with exact hashes, registry inheritance and reuse/replay status",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "W00_OPEN_PROBLEMS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "97fbbefc8eab9ef9ddcd2fdcb38d754f51090d314d77c285d94749ac4d6c044b"
+          },
+          "input_fingerprint": "97fbbefc8eab9ef9ddcd2fdcb38d754f51090d314d77c285d94749ac4d6c044b",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W01_DISCOVERY": {
+      "unit_id": "W01_DISCOVERY",
+      "goal": "Determine behavior-preserving I/M ownership restoration and exact dependent model/code paths before semantic mutation",
+      "task_type": "research",
+      "reads": [
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_evidence_lineage.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job45_integrated_portfolio_engine.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "w0": {
+          "unit": "W00_EVIDENCE",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "scope"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W01_DISCOVERY",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Determine behavior-preserving I/M ownership restoration and exact dependent model/code paths before semantic mutation",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W00_EVIDENCE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W01_DISCOVERY",
+            "goal": "Determine behavior-preserving I/M ownership restoration and exact dependent model/code paths before semantic mutation",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "W00_EVIDENCE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "69ed6f89e10df51271f81a1fe35cb2248dcdbadcc2e9bc64d50084500bb9656d"
+          },
+          "input_fingerprint": "69ed6f89e10df51271f81a1fe35cb2248dcdbadcc2e9bc64d50084500bb9656d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    }
+  },
+  "order": [
+    "W00_OPEN_PROBLEMS",
+    "W00_EVIDENCE",
+    "W01_DISCOVERY"
+  ],
+  "scope_paths": [
+    "CENTRAL/OPEN_PROBLEMS.md",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+  ],
+  "owner_classes": {
+    "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json": "EVIDENCE"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/workspace-hygiene/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md",
+    "SKILLS/research/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "W0_EVIDENCE_PIN": {
+      "identity": "W0_EVIDENCE_PIN",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+      "fingerprint": "25c89865b6dcbad315b02b7ddd12717bb17e617452f420558fa125311354873e"
+    }
+  },
+  "checks": [
+    {
+      "key": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "sources": [],
+      "inputs": [],
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
+      ],
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "e5b53a58552b78bcf4ec3cce69dd14112132a20963930cbd147ff04910d2265f",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "f61f5f2b8bf1d718aafb07efc4143d629e121ac91c574eafc9d4ab5eeeb26f9c",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
+      ],
+      "fingerprint": "b0df62f211d6ed5e2c63ff9047d9fa7501cffb446e248ee5f5e79e7d8c8a36fd",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/research/SKILL.md:research_conclusions",
+      "skill": "SKILLS/research/SKILL.md",
+      "id": "research_conclusions",
+      "sources": [
+        "tools/research_conclusion_regression_audit.py"
+      ],
+      "inputs": [],
+      "argv": [
+        "python",
+        "tools/research_conclusion_regression_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "ed7095a35ec6d0b33e5a4b3b4149bdb1a82de26c9b3ecea4e94b314a8330ea32",
+      "unknown_inputs_fresh_required": true
+    }
+  ],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "Consume DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/TW_Stock_Job4_Capital_Rotation_Research_Plan_20261002.txt as the detailed W0-W14 research source and complete or explicitly evidence-close W0-W14.",
+      "Capital Auction is functional and explainable; K is an output, concentration is score-distribution driven, Main idle capital and Main-empty Activation are separate, Add/Reduce are endogenous target deltas, and Replacement is distinct from Exit.",
+      "Replay every serious integrated survivor on the formal 2017-2025 same-wallet same-chain chain at 5/10/25 bps with the plan's matched 0050 and robustness diagnostics.",
+      "Report SAME_CHAIN_CAGR and FINAL_RETURN / TERMINAL_WEALTH with holdings <=15 and 2026 sealed.",
+      "Jev / independent review finds no remaining high-value material lawful Job4 path.",
+      "Normal Job4 completion requires CAGR >=30%; exhaustive below-floor evidence escalates USER_DECISION_REQUIRED.",
+      "CENTRAL/OPEN_PROBLEMS.md contains the supplied deferred backlog and natural-node opportunity-review content without creating a separate governance task."
+    ],
+    "required_predicates": [
+      "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/research/SKILL.md:research_conclusions"
+    ],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order W00_OPEN_PROBLEMS,W00_EVIDENCE,W01_DISCOVERY"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "5f200ad36665b0094fc214575f3d5f97e0a6f739a3c187aef1bf17d2bb16225f"
+    },
+    "input_fingerprint": "5f200ad36665b0094fc214575f3d5f97e0a6f739a3c187aef1bf17d2bb16225f",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "48b3e105a1d8edaa6ab34edae41a67d02333024fd61903fd407e00415bbc9d71"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "deterministic_unique_answer",
+    "state": "SKIPPED"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "plan_sha256": "b7bac699eb2c6015c6a8882494e26ac043517e4919ab908447f9dc68458d2d2a"
+}
