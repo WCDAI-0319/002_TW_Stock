@@ -1,7 +1,7 @@
 {
   "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
-  "status": "RUNNING",
-  "phase": "CANDIDATE_PREPUBLICATION",
+  "status": "LOCAL_ACCEPTANCE_PASS_FINAL_CI_ACK_GATED",
+  "phase": "TERMINAL_CLOSURE",
   "base_commit": "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
   "authorized_input_blob": "7a2d159cad5afd4ddcda7c8d4be998515d1ef994",
   "before": {
@@ -9,10 +9,11 @@
     "physical_bytes": 4220141121
   },
   "after_working_canonical": {
-    "tracked_paths": 9027,
-    "physical_files": 8181,
+    "tracked_paths": 9045,
+    "physical_files": 8199,
     "references": 846,
-    "physical_bytes": 3590753456
+    "physical_bytes": 3591198517,
+    "measurement_scope": "Staged terminal draft; raw native physical bytes, excludes ignored quarantine/external snapshot and future finalizer-owned cadence update."
   },
   "removed": {
     "obsolete_backup_raw_files": 17663,
@@ -37,7 +38,7 @@
     "purpose": "One current rollback index/archive, not a current artifact owner"
   },
   "checkpoint1": "PASS_AFTER_CURRENT_STATUS_CORRECTION",
-  "checkpoint2": "NOT_RUN_REQUIRES_ACTUAL_REMOTE_REWRITE_AND_REFETCH",
+  "checkpoint2": "PASS",
   "protected": {
     "job": "JOB4_5",
     "research_baseline": "V4",
@@ -57,5 +58,9 @@
     "rollback": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\pre-slim-full\\.git"
   },
   "control_plane": "RUNNING task/input/base/thread unchanged; gpt-dispatch will not be history-rewritten",
-  "quarantine": "Ignored tools/.runtime/codex/quarantine/GOV-REPO-GITHUB-SLIMMING-20261002; purge after final verified acceptance; excluded from canonical-size figures"
+  "quarantine": "Ignored tools/.runtime/codex/quarantine/GOV-REPO-GITHUB-SLIMMING-20261002; purge after final verified acceptance; excluded from canonical-size figures",
+  "actual_remote_publication": "DATA/derived/gov_repo_github_slimming_20261002/history_publication.json",
+  "terminal_manifest": "DATA/derived/gov_repo_github_slimming_20261002/terminal_manifest.json",
+  "actual_history_measurement": "DATA/derived/gov_repo_github_slimming_20261002/actual_postpublication_history_measurement.json",
+  "working_tree_reduction_bytes": 628942604
 }

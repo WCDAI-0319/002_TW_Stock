@@ -3,11 +3,11 @@
   "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
   "active_job": "JOB4_5",
   "mainline_job": "JOB4_5",
-  "status": "ACTIVE",
+  "status": "COMPLETE",
   "job_status": "ACTIVE",
   "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
   "current_task": {
-    "status": "ACTIVE",
+    "status": "COMPLETE",
     "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
     "task_class": "repository_cleanup",
     "target_repo": "WCDAI-0319/002_TW_Stock",
@@ -49,7 +49,12 @@
     "path": "HISTORY/decisions/2026-10-01-govauto2-incumbent-contract.json",
     "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
   },
-  "model_lifecycle_evidence": [],
-  "last_terminal_task_id": "GOV-PRIOR-JOB-REOPEN-PATH-20261002",
-  "last_terminal_task_status": "COMPLETE"
+  "model_lifecycle_evidence": [
+    "DATA/derived/gov_repo_github_slimming_20261002/formation_evidence.json",
+    "DATA/derived/gov_repo_github_slimming_20261002/formation_coverage.json"
+  ],
+  "last_terminal_task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "last_terminal_task_status": "COMPLETE",
+  "terminal_manifest": "DATA/derived/gov_repo_github_slimming_20261002/terminal_manifest.json",
+  "terminal_evidence": "RESULTS/GOV-REPO-GITHUB-SLIMMING-20261002.md"
 }

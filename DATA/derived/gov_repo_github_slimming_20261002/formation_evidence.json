@@ -76,9 +76,11 @@
       "record_id": "HISTORY_FILTER_GOVERNANCE",
       "requires_model_version": false,
       "classification": "NO_MODEL_CHANGE",
-      "reason": "The unpublished external mirror preserves the exact canonical tree and protected control ref. Commit/ref maintenance forms no model event.",
+      "reason": "Actual remote atomic history publication and refetch preserve the exact canonical tree and protected control ref. Commit/ref maintenance forms no model event.",
       "checked_facts": {
-        "remote_publication_performed": false
+        "remote_publication_performed": true,
+        "evidence": "DATA/derived/gov_repo_github_slimming_20261002/history_publication.json",
+        "checkpoint2": "DATA/derived/gov_repo_github_slimming_20261002/checkpoint2.json"
       }
     }
   ]

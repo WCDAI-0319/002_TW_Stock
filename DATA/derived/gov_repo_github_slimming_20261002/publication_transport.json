@@ -1,0 +1,26 @@
+{
+  "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "status": "PUBLISHED",
+  "first_two_attempts": "HTTP_500_NO_REF_UPDATE",
+  "failure_log_hashes": [
+    "0ba7404883f39b25ac7ed78da8d832e292f0f557ab16c89501f7dc8da9bc0747",
+    "0ba7404883f39b25ac7ed78da8d832e292f0f557ab16c89501f7dc8da9bc0747"
+  ],
+  "ordinary_pre_bitmap_pack_bytes": 2350267097,
+  "bitmap_transport": {
+    "expected_thin_pack_bytes": 116971544,
+    "sha256": "327090e2cc8a4d3709be9ec12348c001b84a26db6b92795af7d038e072a09532",
+    "elapsed_seconds": 0.3,
+    "roots": [
+      "078f077027812d2c64efd1ab1e79d13178c7fd58",
+      "^ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+      "^a39c564808b2e88bdba79a90be015992ea875505",
+      "^c138152c232f840a477a3b2856176fabfabbe584"
+    ],
+    "first_failure_log_sha256": "0ba7404883f39b25ac7ed78da8d832e292f0f557ab16c89501f7dc8da9bc0747"
+  },
+  "repair": "External mirror reachability bitmap; disable automatic maintenance for the local mirror fetch/publication commands so the bitmap survives. No extra remote ref or intermediate main update.",
+  "successful_publication": "history_publication.json",
+  "official_limits": "https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit",
+  "official_git": "https://git-scm.com/docs/git-config#Documentation/git-config.txt-pushuseBitmaps"
+}

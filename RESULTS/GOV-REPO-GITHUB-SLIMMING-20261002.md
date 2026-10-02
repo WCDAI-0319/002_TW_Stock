@@ -1,115 +1,93 @@
-# Repository and GitHub slimming — reviewable checkpoint
+# Repository and GitHub slimming
 
 Task: GOV-REPO-GITHUB-SLIMMING-20261002
-Status: RUNNING
+Status: COMPLETE
 terminal_status_sync_token: REPOSLIM20261002
+jev_checkpoint_manifest: DATA/derived/gov_repo_github_slimming_20261002/jev_lifecycle_checkpoints.json
 
-The canonical working surface is slimmer and Checkpoint 1 is verified. Publication
-and Checkpoint 2 remain unfinished. No COMPLETE, remote CI or terminal ACK is claimed.
-The same original RUNNING lock/input/base/executor remains authoritative.
-The user answered Continue to the exact publication question. The same lock is
-verified ACTIVE at a39c564808b2e88bdba79a90be015992ea875505. The retired merged task ref deletion and
-full-rollback/no-net-pack-reduction tradeoff are now explicitly authorized.
+Local closure covers the complete authorized sequence and both existing full
+Validation checkpoints. The existing finalizer must publish this terminal package,
+observe successful governance CI for its exact main SHA and publish the matching
+terminal ACK before durable task acceptance. This report does not preclaim that
+future CI/ACK result. Task completion does not complete Job4.5 or authorize research.
 
-## Verified work
+## Canonical artifacts and recovery
 
-The external full pre-slim snapshot has 72,824 files / 17,917,064,533 bytes, with
-per-file source/destination raw SHA256 checks and README/HEAD restore readback.
-Its snapshot location, original ref set and inventory binding are in
-`DATA/derived/gov_repo_github_slimming_20261002/slimming_manifest.json`.
+The verified external full snapshot holds 72,824 files / 17,917,064,533 bytes,
+per-file raw SHA256 and README/HEAD restore readback. Its manifest and inventory
+binding are referenced by `DATA/derived/gov_repo_github_slimming_20261002/slimming_manifest.json`.
+17,663 retired backup paths / 1,339,345,587 raw bytes were classified;
+17,660 redundant files went to ignored task quarantine and three unique originals
+moved to their canonical historical owners. Two unique historical authority records now belong
+to HISTORY/decisions; one unique replay source belongs to CODE/research/historical.
+The current rollback manifest covers 2,699 original files. Its six ordered Git
+pack parts total 115,526,278 bytes and restore the exact original task base/tree,
+with no branch/control change. All other generations retain external restore maps.
 
-A fresh shallow sparse checkout ran the existing CI/governance suite: universal
-46 tests passed; 195 of 196 selected major tests passed initially, and the sole
-missing exact backup authority file was added and its test passed. This exposed
-a live dependency now repaired to canonical historical authority files under
-`HISTORY/decisions/`; no backup-as-dependency remains for that test/pointer.
+846 duplicate payloads use native relative Git symlink references to one physical
+canonical owner; all 846 raw payload hashes were checked again after publication.
+This removes 493,554,972 duplicate physical bytes. Distinct PIT observations and
+execution/fixture identities remain distinct. 45 disposable fixture/log products
+/ 90,377 bytes were pruned; unique evidence and reproducibility inputs are retained.
+Three gzip disposition inventories are the sole canonical file-level records.
+The canonical tracked physical surface is about 0.63 GB / 14.9% smaller than
+the initial 4,220,141,121 bytes; exact measurement is in the slimming manifest.
+These measurements exclude ignored quarantine and the external full snapshot.
+Quarantine purge follows verified final CI/ACK and protected snapshot readback.
 
-17,663 old backup raw files (1,339,345,587 bytes, including ignored generations)
-were individually hash-verified and quarantined. Two unique historical authority
-records and one unique historical replay implementation moved to their canonical
-owners. The one current task rollback index covers 2,699 originals, including raw
-line-ending reconstruction and mixed-byte physical originals. An exact base-tree
-Git pack preserves the original task base without retaining ancestor history.
-Its six ordered parts total 115,526,278 bytes. Hash/tamper, shallow recovery and
-connectivity regression tests pass; no control or branch ref changes in recovery.
+## Actual history publication
 
-846 repeated derived payloads now use relative Git symlink references, retaining
-each consumer path and exact payload bytes, removing 493,554,972 physical bytes.
-Separate timed PIT observations and distinct fixture/execution identities remain
-distinct. Immutable Module Version bytes and LATEST composition are unchanged.
-45 disposable historical fixture/log files (90,377 bytes) were pruned; unique
-reports, compact receipts, source/formation evidence and replay reproducibility
-inputs are retained. File inventories are gzip-compressed canonical records,
-786,687 bytes combined; no unsplit duplicate inventory is retained.
+User-approved exact leases atomically updated main from ccd22f4375d3233f2261aa22a47f4a7837e0317e to
+078f077027812d2c64efd1ab1e79d13178c7fd58 and deleted only refs/heads/task/govauto2-20261001
+at c138152c232f840a477a3b2856176fabfabbe584. gpt-dispatch stayed at
+a39c564808b2e88bdba79a90be015992ea875505; the original lock/input/base/executor
+remain bound. Actual remote refetch preserved tree 9ede73e4201348e15d4897fbec5746c81ecf7384.
+Commit maps, exact old/new refs and external rollback pointers are canonical in
+`history_commit_map.txt.gz`, `history_candidate.json` and `history_publication.json`.
+The filtered core has 700 main commits versus 780 before. Protected control history
+and complete current rollback intentionally retain old objects. The bounded pack
+comparison is 2,345,978,122 -> 2,351,758,996 bytes (+5,780,874, about 0.25%).
+The actual published/refetched ref union (before terminal metadata) measured
+2,345,980,075 -> 2,351,858,255 packed bytes
+(+5,878,180). Raw reachable objects measured
+3,736,837,877 -> 3,735,260,558 bytes, while object counts
+changed 21,278 -> 21,685; main commits changed
+780 -> 701. Protected control ancestry makes total union
+commits 1770 -> 2038; no total-history reduction is implied.
+Exact scoped ref sets and independent pack hashes are in
+`actual_postpublication_history_measurement.json`.
+No aggregate Git/GitHub storage reduction is claimed; the user approved that
+full-rollback tradeoff. GitHub server GC/storage was not measured.
+Two HTTP 500 attempts changed no refs. External mirror bitmap packing plus
+preserving that bitmap across local fetch reduced transfer to about 117 MB;
+the third atomic attempt succeeded. Failure and success hashes are in
+`publication_transport.json`. No intermediate remote ref was created.
 
-Canonical tracked physical bytes: 4,220,141,121 -> 3590753456
-(reduction 629387665; 14.9%). There are
-8181 physical files and 846 references.
-These figures exclude ignored quarantine and external crash protection. Quarantine
-is retained until final acceptance; gross local filesystem reduction is not claimed.
+## Validation and boundaries
 
-`CENTRAL/DISPATCH_CONTRACT.md` is the sole detailed READY-construction contract;
-README and WORKSPACE_POLICY point to it. The existing readiness seam now rejects
-malformed headers, Skills, pair/input/ingress, Job/2026/mode, runtime and checkout
-construction before handoff. Existing executor STOP ownership is preserved.
-The existing dependency CLI now supports its Skill-declared `--repo` entry.
-The existing backup procedure/check supports pinned raw reconstruction and exact
-base-tree recovery; no second checker/controller/registry was introduced.
-Selected Validation sparse preparation now loads declared DATA pointers plus
-their relative reference owners through the existing Skill router. A disposable
-Git regression proves missing working copies are loaded without unrelated DATA.
-Historical authority/source blobs preserve original raw bytes on fresh checkout.
-
-## Validation
-
-Checkpoint 1: existing selected Skill procedures, all four model lifecycle /
-dependency / reference / ownership audits, model major regressions, rollback,
-cleanup, routing/responsibility checks passed. Governance major suite initially
-passed 198/199 tests; the sole Next Gate token pointer defect in CURRENT_STATUS
-was repaired, and that exact test passed. A subsequent responsibility suite passed
-50 tests. New base-recovery/tamper tests passed. Exact command/verdict/source/output
-hashes are in the checkpoint receipt; long fixture stdout remains external.
-After sparse recovery repairs, the full responsibility suite passed 51 tests,
-the complete model major suite passed 52 tests, and three raw rollback/recovery
-regressions passed. Candidate prepublication checks still require fresh rerun;
-the original failed sparse run is retained, with its missing-pointer and raw-byte
-findings, rather than relabeled as successful.
-The repaired fresh candidate passed all 12 groups, including 200 governance,
-52 model and 51 responsibility tests. Its original base was absent initially;
-exact archive recovery, connectivity and historical raw hash readback passed.
-All 122 tracked MODEL files retain their original raw hashes (101 Module Version
-snapshots); the prospective no-event/formation-coverage package passed the existing
-reverse-completeness audit. This is preparation, not a terminal COMPLETE claim.
-Task terminal reverse completeness is due with the final terminal package, not
-at an ACTIVE internal checkpoint. No Candidate/baseline/Freeze event was formed.
-
-Checkpoint 2 and actual rewritten-main remote CI are still required after publication.
-JOB4_5 / V4 research-only state, KPI/G semantics, <=15 holdings, frozen evidence and
-2017–2025 source/PIT meaning are preserved. No research replay, tuning, source
-adoption, 2026 outcome use, Job4 reopen, Job5/6, Freeze or production promotion.
-Capital Rotation remains HOLD for its separately authorized Job4 reopen.
-
-## Exact publication decision
-
-`refs/heads/task/govauto2-20261001` at
-`c138152c232f840a477a3b2856176fabfabbe584` is already an ancestor of original main.
-It retains 3,714,170,963 raw blob bytes. Main-only filtering leaves that old graph
-reachable. The task targets main and permits force updates only to explicitly
-scoped refs; the user has now explicitly approved retiring this exact task ref.
-Proposed action: retire that exact ref with a native exact lease, preserving its
-full original ref/graph in the verified external snapshot. Preserve gpt-dispatch
-and its RUNNING pair/lock. The external rewritten main candidate, mapping, tree
-proof and fresh sparse recovery have been verified before requesting this decision.
-No remote ref has been force-updated or deleted.
-
-The complete reachable-pack comparison is 2,345,978,122 bytes before versus
-2,351,758,996 bytes for rewritten main plus protected gpt-dispatch with the
-retired task ref removed: +5,780,874 bytes (about 0.25%). Keeping the retired
-ref would instead retain 2,462,694,425 bytes. Full current rollback protection
-preserves deleted historical bytes, so net Git/GitHub storage reduction is not
-claimed. The user approved this exact ref expansion and full-rollback tradeoff by Continue.
-This task does not claim net GitHub storage savings. See the bounded core proof,
-passed/failed check receipts and `publication_review.json` in the task DATA root.
+Checkpoint 1 retains its original 198/199 governance result and the verified
+Next Gate correction; no failed receipt was relabeled green. The repaired fresh
+shallow sparse candidate passed all 12 groups, including 200 governance, 52 model
+and 51 responsibility tests. Exact original-base recovery, connectivity and raw
+historical Git-blob readback passed with no original base initially present.
+Actual postpublication/refetched Checkpoint 2 passed all 12 selected groups,
+including complete model lifecycle/dependency/reference/ownership audits and
+major checks. Source/output hashes and exit codes are in `checkpoint2.json`.
+Final selected Skill receipts and all six manual observations belong solely to
+`terminal_manifest.json`; full terminal reverse completeness checks 16 source
+dispositions and the separately bound formation coverage with NO_MODEL_EVENT.
+All 122 tracked MODEL raw files / 101 Module Version snapshots are unchanged.
+No Candidate, baseline or Freeze event, replay, tuning, source adoption, PIT
+recertification, 2026 outcome use, Job5/6 or production promotion occurred.
+The dispatch contract has one owner, and selected Validation owns sparse DATA
+preparation through the existing router. No new checker/controller/registry.
+The intermediate remote run 36956842042 failed at the missing terminal manifest
+on its ACTIVE pointer; earlier checkout/reference/base steps passed. Its failed
+receipt is preserved in `intermediate_remote_ci.json`. Only final exact-SHA green
+CI and matching ACK satisfy durable acceptance.
+Jev checkpoint schema 2 records actual adapter unavailability and deterministic
+fallback; no fabricated invocation or paid credential work.
+Capital Rotation belongs to a separately authorized Job4 reopen. No automatic READY.
 
 ## Rule audit counts
 
@@ -120,15 +98,15 @@ WORKSPACE_POLICY Conflicts: 0
 README Responsibility Violations: 0
 Rule/Authority Duplications: 0
 Responsibility Overlaps: 0
-Legacy Residues: 1 (retired unscoped remote task ref)
+Legacy Residues: 0
 Wrong-location Artifacts: 0
 Version/Generation Conflicts: 0
-Dead/Stale References: 0 (current consumers repaired; cold event citations use external restore mapping)
+Dead/Stale References: 0 (cold event citations retain exact external restore maps)
 Missing Registrations/Documentation: 0
-Orphan/Redundant Artifacts: 1 (same unscoped remote ref, not an additional finding)
+Orphan/Redundant Artifacts: 0
 Unexpected Conflicts: 0
-Repairs Applied: READY contract/readiness, dependency CLI, backup recovery,
-authority/source moves, relative payload references, sparse CI and retention.
-User Decisions Required: 0 (exact publication scope/tradeoff approved)
-Total Unresolved: 1
-Rule audit Status: NG (authorized remote publication/checkpoint acceptance remains; not terminal COMPLETE)
+Repairs Applied: READY contract/readiness, dependency CLI, rollback recovery,
+historical canonical owners, relative payload references, sparse CI and retention.
+User Decisions Required: 0
+Total Unresolved: 0
+Rule audit Status: PASS

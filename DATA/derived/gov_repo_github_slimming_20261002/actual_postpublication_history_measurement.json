@@ -1,0 +1,33 @@
+{
+  "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "status": "EXACT_REF_UNION_MEASUREMENT_AFTER_PUBLICATION_BEFORE_TERMINAL_METADATA",
+  "method": "Independent complete pack outputs from identical pack-objects options. Not GitHub server GC/storage. No omitted remote branch.",
+  "actual_publication": "078f077027812d2c64efd1ab1e79d13178c7fd58",
+  "scenarios": {
+    "before_atomic_publication": {
+      "roots": [
+        "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+        "a39c564808b2e88bdba79a90be015992ea875505",
+        "c138152c232f840a477a3b2856176fabfabbe584"
+      ],
+      "objects": 21278,
+      "raw_object_bytes": 3736837877,
+      "complete_pack_bytes": 2345980075,
+      "complete_pack_sha256": "2145bfaea182704f5b14d9739f09bfebee5494504009799b530ca2e7ca829c5f",
+      "main_commits": 780,
+      "union_commits": 1770
+    },
+    "actual_published_and_refetched": {
+      "roots": [
+        "078f077027812d2c64efd1ab1e79d13178c7fd58",
+        "a39c564808b2e88bdba79a90be015992ea875505"
+      ],
+      "objects": 21685,
+      "raw_object_bytes": 3735260558,
+      "complete_pack_bytes": 2351858255,
+      "complete_pack_sha256": "00fbdfc1a2e99d5dfd7d6cd04a63de320859703149a8f4f5ca4472fecd964f8b",
+      "main_commits": 701,
+      "union_commits": 2038
+    }
+  }
+}
