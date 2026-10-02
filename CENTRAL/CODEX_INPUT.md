@@ -71,9 +71,8 @@ validation timing and terminal reuse are derived by the accepted Execution Plann
     "PRIMARY_KPI_CHANGE",
     "HISTORY_REWRITE",
     "UNIQUE_EVIDENCE_DELETE",
-    "NEW_PAID_ACCESS_OR_CREDENTIAL",
-    "UNRESOLVED_MATERIAL_STRATEGY_CHOICE",
-    "JOB4_BELOW_30_CAGR_AFTER_EXHAUSTION"
+    "JOB4_BELOW_30_CAGR_AFTER_EXHAUSTION",
+    "Canonical reserved decision classes not repeated here remain governed by exact pointer CENTRAL/WORKSPACE_POLICY.md."
   ],
   "authority_envelope": {
     "paths": [
