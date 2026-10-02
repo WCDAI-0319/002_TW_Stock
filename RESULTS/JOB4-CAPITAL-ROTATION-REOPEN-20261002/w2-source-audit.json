@@ -1,0 +1,1145 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W02_SOURCE_AUDIT",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "SOURCE_BYTES_AND_PERIODS_VERIFIED__RESEARCH_PROXY_ONLY",
+  "manual_check": "source_inventory_pit_and_rebuild",
+  "source_states_changed": false,
+  "2026_outcomes_accessed": false,
+  "new_performance_replay": false,
+  "market": {
+    "source_id": "M50-LEGACY-OHLCV-2017-2025",
+    "PIT_status": "PIT_PROXY_RESEARCH_ONLY",
+    "archives": [
+      {
+        "canonical_external_path": "C:/Users/User/Desktop/OPEN_AI/\u98c6\u80a1/HISTORY/legacy_sources/01_Raw_Market_2017_2021.zip",
+        "size": 45236137,
+        "sha256": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+        "source_manifest_match": true,
+        "access": "READ_ONLY_NO_EXTRACTION"
+      },
+      {
+        "canonical_external_path": "C:/Users/User/Desktop/OPEN_AI/\u98c6\u80a1/HISTORY/legacy_sources/02_Raw_Market_2022_2025.zip",
+        "size": 41375437,
+        "sha256": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a",
+        "source_manifest_match": true,
+        "access": "READ_ONLY_NO_EXTRACTION"
+      }
+    ],
+    "years": [
+      {
+        "year": 2017,
+        "rows": 414687,
+        "observed_instrument_codes": 1767,
+        "observed_four_digit_nonzero_codes": 1654,
+        "sessions": 246,
+        "date_min": "2017-01-03",
+        "date_max": "2017-12-29",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1569,
+        "maximum_observed_stock_codes_per_session": 1619,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2018,
+        "rows": 434474,
+        "observed_instrument_codes": 1859,
+        "observed_four_digit_nonzero_codes": 1702,
+        "sessions": 247,
+        "date_min": "2018-01-02",
+        "date_max": "2018-12-28",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1592,
+        "maximum_observed_stock_codes_per_session": 1649,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2019,
+        "rows": 448965,
+        "observed_instrument_codes": 1946,
+        "observed_four_digit_nonzero_codes": 1719,
+        "sessions": 242,
+        "date_min": "2019-01-02",
+        "date_max": "2019-12-31",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1631,
+        "maximum_observed_stock_codes_per_session": 1690,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2020,
+        "rows": 466777,
+        "observed_instrument_codes": 1972,
+        "observed_four_digit_nonzero_codes": 1737,
+        "sessions": 245,
+        "date_min": "2020-01-02",
+        "date_max": "2020-12-31",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1663,
+        "maximum_observed_stock_codes_per_session": 1706,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2021,
+        "rows": 470571,
+        "observed_instrument_codes": 1985,
+        "observed_four_digit_nonzero_codes": 1746,
+        "sessions": 244,
+        "date_min": "2021-01-04",
+        "date_max": "2021-12-30",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1692,
+        "maximum_observed_stock_codes_per_session": 1724,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2022,
+        "rows": 481217,
+        "observed_instrument_codes": 2028,
+        "observed_four_digit_nonzero_codes": 1783,
+        "sessions": 246,
+        "date_min": "2022-01-03",
+        "date_max": "2022-12-30",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1706,
+        "maximum_observed_stock_codes_per_session": 1745,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2023,
+        "rows": 476777,
+        "observed_instrument_codes": 2061,
+        "observed_four_digit_nonzero_codes": 1810,
+        "sessions": 239,
+        "date_min": "2023-01-03",
+        "date_max": "2023-12-29",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 792,
+        "maximum_observed_stock_codes_per_session": 1791,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2024,
+        "rows": 500470,
+        "observed_instrument_codes": 2145,
+        "observed_four_digit_nonzero_codes": 1866,
+        "sessions": 242,
+        "date_min": "2024-01-02",
+        "date_max": "2024-12-31",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 1777,
+        "maximum_observed_stock_codes_per_session": 1843,
+        "benchmark_missing_market_sessions": [],
+        "market_missing_benchmark_sessions": []
+      },
+      {
+        "year": 2025,
+        "rows": 523038,
+        "observed_instrument_codes": 2254,
+        "observed_four_digit_nonzero_codes": 1932,
+        "sessions": 243,
+        "date_min": "2025-01-02",
+        "date_max": "2025-12-31",
+        "duplicate_date_code_rows": 0,
+        "nonpositive_or_missing_OHLC_or_volume_rows": 0,
+        "minimum_observed_stock_codes_per_session": 820,
+        "maximum_observed_stock_codes_per_session": 1907,
+        "benchmark_missing_market_sessions": [
+          "2025-06-11",
+          "2025-06-12",
+          "2025-06-13",
+          "2025-06-16",
+          "2025-06-17"
+        ],
+        "market_missing_benchmark_sessions": []
+      }
+    ],
+    "total_sessions": 2194,
+    "total_rows": 4216976,
+    "universe_definition": "Contemporaneous observed source rows; four-digit nonzero code screen is an instrument proxy, not certified TWSE/TPEx common-stock identity. No present-day survivor list.",
+    "formal_full_market_certified": false
+  },
+  "I_revenue": {
+    "source_id": "SRC_TWG_P5_1",
+    "historical_status": "HISTORICAL_VERIFIED_RECONSTRUCTION",
+    "raw_files_verified": 432,
+    "months": 108,
+    "issuer_rows": 196231,
+    "duplicate_issuer_month_rows": 0,
+    "conflicting_issuer_month_values": 0,
+    "availability": "Conservative M+1/10 after close, next observed Taiwan open; use M+1/11 or later at close under Data Skill. No future records; December 2025 cannot become a pre-2026 feature.",
+    "coverage": [
+      {
+        "revenue_month": "2017-01",
+        "issuer_rows": 1652,
+        "issuer_codes": 1652,
+        "observed_price_stock_codes": 1616,
+        "observed_codes_without_same_month_revenue": 114,
+        "same_month_revenue_codes_without_observed_price": 150
+      },
+      {
+        "revenue_month": "2017-02",
+        "issuer_rows": 1652,
+        "issuer_codes": 1652,
+        "observed_price_stock_codes": 1615,
+        "observed_codes_without_same_month_revenue": 113,
+        "same_month_revenue_codes_without_observed_price": 150
+      },
+      {
+        "revenue_month": "2017-03",
+        "issuer_rows": 1653,
+        "issuer_codes": 1653,
+        "observed_price_stock_codes": 1620,
+        "observed_codes_without_same_month_revenue": 113,
+        "same_month_revenue_codes_without_observed_price": 146
+      },
+      {
+        "revenue_month": "2017-04",
+        "issuer_rows": 1654,
+        "issuer_codes": 1654,
+        "observed_price_stock_codes": 1625,
+        "observed_codes_without_same_month_revenue": 114,
+        "same_month_revenue_codes_without_observed_price": 143
+      },
+      {
+        "revenue_month": "2017-05",
+        "issuer_rows": 1657,
+        "issuer_codes": 1657,
+        "observed_price_stock_codes": 1626,
+        "observed_codes_without_same_month_revenue": 112,
+        "same_month_revenue_codes_without_observed_price": 143
+      },
+      {
+        "revenue_month": "2017-06",
+        "issuer_rows": 1661,
+        "issuer_codes": 1661,
+        "observed_price_stock_codes": 1629,
+        "observed_codes_without_same_month_revenue": 112,
+        "same_month_revenue_codes_without_observed_price": 144
+      },
+      {
+        "revenue_month": "2017-07",
+        "issuer_rows": 1666,
+        "issuer_codes": 1666,
+        "observed_price_stock_codes": 1628,
+        "observed_codes_without_same_month_revenue": 111,
+        "same_month_revenue_codes_without_observed_price": 149
+      },
+      {
+        "revenue_month": "2017-08",
+        "issuer_rows": 1675,
+        "issuer_codes": 1675,
+        "observed_price_stock_codes": 1628,
+        "observed_codes_without_same_month_revenue": 110,
+        "same_month_revenue_codes_without_observed_price": 157
+      },
+      {
+        "revenue_month": "2017-09",
+        "issuer_rows": 1679,
+        "issuer_codes": 1679,
+        "observed_price_stock_codes": 1632,
+        "observed_codes_without_same_month_revenue": 107,
+        "same_month_revenue_codes_without_observed_price": 154
+      },
+      {
+        "revenue_month": "2017-10",
+        "issuer_rows": 1681,
+        "issuer_codes": 1681,
+        "observed_price_stock_codes": 1632,
+        "observed_codes_without_same_month_revenue": 105,
+        "same_month_revenue_codes_without_observed_price": 154
+      },
+      {
+        "revenue_month": "2017-11",
+        "issuer_rows": 1683,
+        "issuer_codes": 1683,
+        "observed_price_stock_codes": 1635,
+        "observed_codes_without_same_month_revenue": 104,
+        "same_month_revenue_codes_without_observed_price": 152
+      },
+      {
+        "revenue_month": "2017-12",
+        "issuer_rows": 1685,
+        "issuer_codes": 1685,
+        "observed_price_stock_codes": 1640,
+        "observed_codes_without_same_month_revenue": 103,
+        "same_month_revenue_codes_without_observed_price": 148
+      },
+      {
+        "revenue_month": "2018-01",
+        "issuer_rows": 1691,
+        "issuer_codes": 1691,
+        "observed_price_stock_codes": 1650,
+        "observed_codes_without_same_month_revenue": 102,
+        "same_month_revenue_codes_without_observed_price": 143
+      },
+      {
+        "revenue_month": "2018-02",
+        "issuer_rows": 1691,
+        "issuer_codes": 1691,
+        "observed_price_stock_codes": 1653,
+        "observed_codes_without_same_month_revenue": 102,
+        "same_month_revenue_codes_without_observed_price": 140
+      },
+      {
+        "revenue_month": "2018-03",
+        "issuer_rows": 1692,
+        "issuer_codes": 1692,
+        "observed_price_stock_codes": 1655,
+        "observed_codes_without_same_month_revenue": 103,
+        "same_month_revenue_codes_without_observed_price": 140
+      },
+      {
+        "revenue_month": "2018-04",
+        "issuer_rows": 1697,
+        "issuer_codes": 1697,
+        "observed_price_stock_codes": 1663,
+        "observed_codes_without_same_month_revenue": 103,
+        "same_month_revenue_codes_without_observed_price": 137
+      },
+      {
+        "revenue_month": "2018-05",
+        "issuer_rows": 1698,
+        "issuer_codes": 1698,
+        "observed_price_stock_codes": 1663,
+        "observed_codes_without_same_month_revenue": 102,
+        "same_month_revenue_codes_without_observed_price": 137
+      },
+      {
+        "revenue_month": "2018-06",
+        "issuer_rows": 1702,
+        "issuer_codes": 1702,
+        "observed_price_stock_codes": 1664,
+        "observed_codes_without_same_month_revenue": 100,
+        "same_month_revenue_codes_without_observed_price": 138
+      },
+      {
+        "revenue_month": "2018-07",
+        "issuer_rows": 1706,
+        "issuer_codes": 1706,
+        "observed_price_stock_codes": 1668,
+        "observed_codes_without_same_month_revenue": 98,
+        "same_month_revenue_codes_without_observed_price": 136
+      },
+      {
+        "revenue_month": "2018-08",
+        "issuer_rows": 1711,
+        "issuer_codes": 1711,
+        "observed_price_stock_codes": 1670,
+        "observed_codes_without_same_month_revenue": 97,
+        "same_month_revenue_codes_without_observed_price": 138
+      },
+      {
+        "revenue_month": "2018-09",
+        "issuer_rows": 1716,
+        "issuer_codes": 1716,
+        "observed_price_stock_codes": 1672,
+        "observed_codes_without_same_month_revenue": 96,
+        "same_month_revenue_codes_without_observed_price": 140
+      },
+      {
+        "revenue_month": "2018-10",
+        "issuer_rows": 1723,
+        "issuer_codes": 1723,
+        "observed_price_stock_codes": 1671,
+        "observed_codes_without_same_month_revenue": 89,
+        "same_month_revenue_codes_without_observed_price": 141
+      },
+      {
+        "revenue_month": "2018-11",
+        "issuer_rows": 1727,
+        "issuer_codes": 1727,
+        "observed_price_stock_codes": 1678,
+        "observed_codes_without_same_month_revenue": 89,
+        "same_month_revenue_codes_without_observed_price": 138
+      },
+      {
+        "revenue_month": "2018-12",
+        "issuer_rows": 1728,
+        "issuer_codes": 1728,
+        "observed_price_stock_codes": 1683,
+        "observed_codes_without_same_month_revenue": 86,
+        "same_month_revenue_codes_without_observed_price": 131
+      },
+      {
+        "revenue_month": "2019-01",
+        "issuer_rows": 1733,
+        "issuer_codes": 1733,
+        "observed_price_stock_codes": 1688,
+        "observed_codes_without_same_month_revenue": 86,
+        "same_month_revenue_codes_without_observed_price": 131
+      },
+      {
+        "revenue_month": "2019-02",
+        "issuer_rows": 1733,
+        "issuer_codes": 1733,
+        "observed_price_stock_codes": 1686,
+        "observed_codes_without_same_month_revenue": 84,
+        "same_month_revenue_codes_without_observed_price": 131
+      },
+      {
+        "revenue_month": "2019-03",
+        "issuer_rows": 1736,
+        "issuer_codes": 1736,
+        "observed_price_stock_codes": 1690,
+        "observed_codes_without_same_month_revenue": 84,
+        "same_month_revenue_codes_without_observed_price": 130
+      },
+      {
+        "revenue_month": "2019-04",
+        "issuer_rows": 1737,
+        "issuer_codes": 1737,
+        "observed_price_stock_codes": 1693,
+        "observed_codes_without_same_month_revenue": 84,
+        "same_month_revenue_codes_without_observed_price": 128
+      },
+      {
+        "revenue_month": "2019-05",
+        "issuer_rows": 1737,
+        "issuer_codes": 1737,
+        "observed_price_stock_codes": 1693,
+        "observed_codes_without_same_month_revenue": 82,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2019-06",
+        "issuer_rows": 1739,
+        "issuer_codes": 1739,
+        "observed_price_stock_codes": 1696,
+        "observed_codes_without_same_month_revenue": 81,
+        "same_month_revenue_codes_without_observed_price": 124
+      },
+      {
+        "revenue_month": "2019-07",
+        "issuer_rows": 1741,
+        "issuer_codes": 1741,
+        "observed_price_stock_codes": 1696,
+        "observed_codes_without_same_month_revenue": 81,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2019-08",
+        "issuer_rows": 1747,
+        "issuer_codes": 1747,
+        "observed_price_stock_codes": 1695,
+        "observed_codes_without_same_month_revenue": 79,
+        "same_month_revenue_codes_without_observed_price": 131
+      },
+      {
+        "revenue_month": "2019-09",
+        "issuer_rows": 1751,
+        "issuer_codes": 1751,
+        "observed_price_stock_codes": 1703,
+        "observed_codes_without_same_month_revenue": 79,
+        "same_month_revenue_codes_without_observed_price": 127
+      },
+      {
+        "revenue_month": "2019-10",
+        "issuer_rows": 1756,
+        "issuer_codes": 1756,
+        "observed_price_stock_codes": 1704,
+        "observed_codes_without_same_month_revenue": 78,
+        "same_month_revenue_codes_without_observed_price": 130
+      },
+      {
+        "revenue_month": "2019-11",
+        "issuer_rows": 1756,
+        "issuer_codes": 1756,
+        "observed_price_stock_codes": 1704,
+        "observed_codes_without_same_month_revenue": 77,
+        "same_month_revenue_codes_without_observed_price": 129
+      },
+      {
+        "revenue_month": "2019-12",
+        "issuer_rows": 1758,
+        "issuer_codes": 1758,
+        "observed_price_stock_codes": 1707,
+        "observed_codes_without_same_month_revenue": 75,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2020-01",
+        "issuer_rows": 1763,
+        "issuer_codes": 1763,
+        "observed_price_stock_codes": 1708,
+        "observed_codes_without_same_month_revenue": 74,
+        "same_month_revenue_codes_without_observed_price": 129
+      },
+      {
+        "revenue_month": "2020-02",
+        "issuer_rows": 1762,
+        "issuer_codes": 1762,
+        "observed_price_stock_codes": 1707,
+        "observed_codes_without_same_month_revenue": 72,
+        "same_month_revenue_codes_without_observed_price": 127
+      },
+      {
+        "revenue_month": "2020-03",
+        "issuer_rows": 1763,
+        "issuer_codes": 1763,
+        "observed_price_stock_codes": 1708,
+        "observed_codes_without_same_month_revenue": 71,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2020-04",
+        "issuer_rows": 1765,
+        "issuer_codes": 1765,
+        "observed_price_stock_codes": 1710,
+        "observed_codes_without_same_month_revenue": 71,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2020-05",
+        "issuer_rows": 1765,
+        "issuer_codes": 1765,
+        "observed_price_stock_codes": 1708,
+        "observed_codes_without_same_month_revenue": 68,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2020-06",
+        "issuer_rows": 1768,
+        "issuer_codes": 1768,
+        "observed_price_stock_codes": 1709,
+        "observed_codes_without_same_month_revenue": 66,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2020-07",
+        "issuer_rows": 1770,
+        "issuer_codes": 1770,
+        "observed_price_stock_codes": 1709,
+        "observed_codes_without_same_month_revenue": 65,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2020-08",
+        "issuer_rows": 1776,
+        "issuer_codes": 1776,
+        "observed_price_stock_codes": 1711,
+        "observed_codes_without_same_month_revenue": 65,
+        "same_month_revenue_codes_without_observed_price": 130
+      },
+      {
+        "revenue_month": "2020-09",
+        "issuer_rows": 1781,
+        "issuer_codes": 1781,
+        "observed_price_stock_codes": 1711,
+        "observed_codes_without_same_month_revenue": 63,
+        "same_month_revenue_codes_without_observed_price": 133
+      },
+      {
+        "revenue_month": "2020-10",
+        "issuer_rows": 1783,
+        "issuer_codes": 1783,
+        "observed_price_stock_codes": 1714,
+        "observed_codes_without_same_month_revenue": 63,
+        "same_month_revenue_codes_without_observed_price": 132
+      },
+      {
+        "revenue_month": "2020-11",
+        "issuer_rows": 1784,
+        "issuer_codes": 1784,
+        "observed_price_stock_codes": 1713,
+        "observed_codes_without_same_month_revenue": 61,
+        "same_month_revenue_codes_without_observed_price": 132
+      },
+      {
+        "revenue_month": "2020-12",
+        "issuer_rows": 1787,
+        "issuer_codes": 1787,
+        "observed_price_stock_codes": 1718,
+        "observed_codes_without_same_month_revenue": 57,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2021-01",
+        "issuer_rows": 1792,
+        "issuer_codes": 1792,
+        "observed_price_stock_codes": 1723,
+        "observed_codes_without_same_month_revenue": 56,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2021-02",
+        "issuer_rows": 1793,
+        "issuer_codes": 1793,
+        "observed_price_stock_codes": 1721,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2021-03",
+        "issuer_rows": 1796,
+        "issuer_codes": 1796,
+        "observed_price_stock_codes": 1724,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2021-04",
+        "issuer_rows": 1799,
+        "issuer_codes": 1799,
+        "observed_price_stock_codes": 1727,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2021-05",
+        "issuer_rows": 1800,
+        "issuer_codes": 1800,
+        "observed_price_stock_codes": 1728,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2021-06",
+        "issuer_rows": 1803,
+        "issuer_codes": 1803,
+        "observed_price_stock_codes": 1728,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 128
+      },
+      {
+        "revenue_month": "2021-07",
+        "issuer_rows": 1808,
+        "issuer_codes": 1808,
+        "observed_price_stock_codes": 1729,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 132
+      },
+      {
+        "revenue_month": "2021-08",
+        "issuer_rows": 1811,
+        "issuer_codes": 1811,
+        "observed_price_stock_codes": 1730,
+        "observed_codes_without_same_month_revenue": 53,
+        "same_month_revenue_codes_without_observed_price": 134
+      },
+      {
+        "revenue_month": "2021-09",
+        "issuer_rows": 1814,
+        "issuer_codes": 1814,
+        "observed_price_stock_codes": 1732,
+        "observed_codes_without_same_month_revenue": 52,
+        "same_month_revenue_codes_without_observed_price": 134
+      },
+      {
+        "revenue_month": "2021-10",
+        "issuer_rows": 1820,
+        "issuer_codes": 1820,
+        "observed_price_stock_codes": 1735,
+        "observed_codes_without_same_month_revenue": 51,
+        "same_month_revenue_codes_without_observed_price": 136
+      },
+      {
+        "revenue_month": "2021-11",
+        "issuer_rows": 1824,
+        "issuer_codes": 1824,
+        "observed_price_stock_codes": 1736,
+        "observed_codes_without_same_month_revenue": 50,
+        "same_month_revenue_codes_without_observed_price": 138
+      },
+      {
+        "revenue_month": "2021-12",
+        "issuer_rows": 1825,
+        "issuer_codes": 1825,
+        "observed_price_stock_codes": 1738,
+        "observed_codes_without_same_month_revenue": 49,
+        "same_month_revenue_codes_without_observed_price": 136
+      },
+      {
+        "revenue_month": "2022-01",
+        "issuer_rows": 1833,
+        "issuer_codes": 1833,
+        "observed_price_stock_codes": 1739,
+        "observed_codes_without_same_month_revenue": 45,
+        "same_month_revenue_codes_without_observed_price": 139
+      },
+      {
+        "revenue_month": "2022-02",
+        "issuer_rows": 1833,
+        "issuer_codes": 1833,
+        "observed_price_stock_codes": 1740,
+        "observed_codes_without_same_month_revenue": 46,
+        "same_month_revenue_codes_without_observed_price": 139
+      },
+      {
+        "revenue_month": "2022-03",
+        "issuer_rows": 1835,
+        "issuer_codes": 1835,
+        "observed_price_stock_codes": 1747,
+        "observed_codes_without_same_month_revenue": 45,
+        "same_month_revenue_codes_without_observed_price": 133
+      },
+      {
+        "revenue_month": "2022-04",
+        "issuer_rows": 1838,
+        "issuer_codes": 1838,
+        "observed_price_stock_codes": 1751,
+        "observed_codes_without_same_month_revenue": 45,
+        "same_month_revenue_codes_without_observed_price": 132
+      },
+      {
+        "revenue_month": "2022-05",
+        "issuer_rows": 1842,
+        "issuer_codes": 1842,
+        "observed_price_stock_codes": 1752,
+        "observed_codes_without_same_month_revenue": 41,
+        "same_month_revenue_codes_without_observed_price": 131
+      },
+      {
+        "revenue_month": "2022-06",
+        "issuer_rows": 1844,
+        "issuer_codes": 1844,
+        "observed_price_stock_codes": 1756,
+        "observed_codes_without_same_month_revenue": 40,
+        "same_month_revenue_codes_without_observed_price": 128
+      },
+      {
+        "revenue_month": "2022-07",
+        "issuer_rows": 1850,
+        "issuer_codes": 1850,
+        "observed_price_stock_codes": 1755,
+        "observed_codes_without_same_month_revenue": 39,
+        "same_month_revenue_codes_without_observed_price": 134
+      },
+      {
+        "revenue_month": "2022-08",
+        "issuer_rows": 1855,
+        "issuer_codes": 1855,
+        "observed_price_stock_codes": 1758,
+        "observed_codes_without_same_month_revenue": 39,
+        "same_month_revenue_codes_without_observed_price": 136
+      },
+      {
+        "revenue_month": "2022-09",
+        "issuer_rows": 1862,
+        "issuer_codes": 1862,
+        "observed_price_stock_codes": 1758,
+        "observed_codes_without_same_month_revenue": 37,
+        "same_month_revenue_codes_without_observed_price": 141
+      },
+      {
+        "revenue_month": "2022-10",
+        "issuer_rows": 1866,
+        "issuer_codes": 1866,
+        "observed_price_stock_codes": 1756,
+        "observed_codes_without_same_month_revenue": 35,
+        "same_month_revenue_codes_without_observed_price": 145
+      },
+      {
+        "revenue_month": "2022-11",
+        "issuer_rows": 1869,
+        "issuer_codes": 1869,
+        "observed_price_stock_codes": 1764,
+        "observed_codes_without_same_month_revenue": 34,
+        "same_month_revenue_codes_without_observed_price": 139
+      },
+      {
+        "revenue_month": "2022-12",
+        "issuer_rows": 1870,
+        "issuer_codes": 1870,
+        "observed_price_stock_codes": 1767,
+        "observed_codes_without_same_month_revenue": 33,
+        "same_month_revenue_codes_without_observed_price": 136
+      },
+      {
+        "revenue_month": "2023-01",
+        "issuer_rows": 1880,
+        "issuer_codes": 1880,
+        "observed_price_stock_codes": 1767,
+        "observed_codes_without_same_month_revenue": 32,
+        "same_month_revenue_codes_without_observed_price": 145
+      },
+      {
+        "revenue_month": "2023-02",
+        "issuer_rows": 1880,
+        "issuer_codes": 1880,
+        "observed_price_stock_codes": 1767,
+        "observed_codes_without_same_month_revenue": 32,
+        "same_month_revenue_codes_without_observed_price": 145
+      },
+      {
+        "revenue_month": "2023-03",
+        "issuer_rows": 1883,
+        "issuer_codes": 1883,
+        "observed_price_stock_codes": 1775,
+        "observed_codes_without_same_month_revenue": 31,
+        "same_month_revenue_codes_without_observed_price": 139
+      },
+      {
+        "revenue_month": "2023-04",
+        "issuer_rows": 1886,
+        "issuer_codes": 1886,
+        "observed_price_stock_codes": 1774,
+        "observed_codes_without_same_month_revenue": 30,
+        "same_month_revenue_codes_without_observed_price": 142
+      },
+      {
+        "revenue_month": "2023-05",
+        "issuer_rows": 1886,
+        "issuer_codes": 1886,
+        "observed_price_stock_codes": 1775,
+        "observed_codes_without_same_month_revenue": 29,
+        "same_month_revenue_codes_without_observed_price": 140
+      },
+      {
+        "revenue_month": "2023-06",
+        "issuer_rows": 1891,
+        "issuer_codes": 1891,
+        "observed_price_stock_codes": 1780,
+        "observed_codes_without_same_month_revenue": 28,
+        "same_month_revenue_codes_without_observed_price": 139
+      },
+      {
+        "revenue_month": "2023-07",
+        "issuer_rows": 1895,
+        "issuer_codes": 1895,
+        "observed_price_stock_codes": 1782,
+        "observed_codes_without_same_month_revenue": 28,
+        "same_month_revenue_codes_without_observed_price": 141
+      },
+      {
+        "revenue_month": "2023-08",
+        "issuer_rows": 1901,
+        "issuer_codes": 1901,
+        "observed_price_stock_codes": 1783,
+        "observed_codes_without_same_month_revenue": 27,
+        "same_month_revenue_codes_without_observed_price": 145
+      },
+      {
+        "revenue_month": "2023-09",
+        "issuer_rows": 1907,
+        "issuer_codes": 1907,
+        "observed_price_stock_codes": 1786,
+        "observed_codes_without_same_month_revenue": 27,
+        "same_month_revenue_codes_without_observed_price": 148
+      },
+      {
+        "revenue_month": "2023-10",
+        "issuer_rows": 1912,
+        "issuer_codes": 1912,
+        "observed_price_stock_codes": 1790,
+        "observed_codes_without_same_month_revenue": 27,
+        "same_month_revenue_codes_without_observed_price": 149
+      },
+      {
+        "revenue_month": "2023-11",
+        "issuer_rows": 1915,
+        "issuer_codes": 1915,
+        "observed_price_stock_codes": 1794,
+        "observed_codes_without_same_month_revenue": 25,
+        "same_month_revenue_codes_without_observed_price": 146
+      },
+      {
+        "revenue_month": "2023-12",
+        "issuer_rows": 1922,
+        "issuer_codes": 1922,
+        "observed_price_stock_codes": 1800,
+        "observed_codes_without_same_month_revenue": 24,
+        "same_month_revenue_codes_without_observed_price": 146
+      },
+      {
+        "revenue_month": "2024-01",
+        "issuer_rows": 1924,
+        "issuer_codes": 1924,
+        "observed_price_stock_codes": 1804,
+        "observed_codes_without_same_month_revenue": 23,
+        "same_month_revenue_codes_without_observed_price": 143
+      },
+      {
+        "revenue_month": "2024-02",
+        "issuer_rows": 1924,
+        "issuer_codes": 1924,
+        "observed_price_stock_codes": 1804,
+        "observed_codes_without_same_month_revenue": 22,
+        "same_month_revenue_codes_without_observed_price": 142
+      },
+      {
+        "revenue_month": "2024-03",
+        "issuer_rows": 1924,
+        "issuer_codes": 1924,
+        "observed_price_stock_codes": 1812,
+        "observed_codes_without_same_month_revenue": 21,
+        "same_month_revenue_codes_without_observed_price": 133
+      },
+      {
+        "revenue_month": "2024-04",
+        "issuer_rows": 1928,
+        "issuer_codes": 1928,
+        "observed_price_stock_codes": 1813,
+        "observed_codes_without_same_month_revenue": 21,
+        "same_month_revenue_codes_without_observed_price": 136
+      },
+      {
+        "revenue_month": "2024-05",
+        "issuer_rows": 1930,
+        "issuer_codes": 1930,
+        "observed_price_stock_codes": 1820,
+        "observed_codes_without_same_month_revenue": 19,
+        "same_month_revenue_codes_without_observed_price": 129
+      },
+      {
+        "revenue_month": "2024-06",
+        "issuer_rows": 1932,
+        "issuer_codes": 1932,
+        "observed_price_stock_codes": 1827,
+        "observed_codes_without_same_month_revenue": 18,
+        "same_month_revenue_codes_without_observed_price": 123
+      },
+      {
+        "revenue_month": "2024-07",
+        "issuer_rows": 1934,
+        "issuer_codes": 1934,
+        "observed_price_stock_codes": 1827,
+        "observed_codes_without_same_month_revenue": 18,
+        "same_month_revenue_codes_without_observed_price": 125
+      },
+      {
+        "revenue_month": "2024-08",
+        "issuer_rows": 1941,
+        "issuer_codes": 1941,
+        "observed_price_stock_codes": 1831,
+        "observed_codes_without_same_month_revenue": 18,
+        "same_month_revenue_codes_without_observed_price": 128
+      },
+      {
+        "revenue_month": "2024-09",
+        "issuer_rows": 1944,
+        "issuer_codes": 1944,
+        "observed_price_stock_codes": 1837,
+        "observed_codes_without_same_month_revenue": 17,
+        "same_month_revenue_codes_without_observed_price": 124
+      },
+      {
+        "revenue_month": "2024-10",
+        "issuer_rows": 1952,
+        "issuer_codes": 1952,
+        "observed_price_stock_codes": 1843,
+        "observed_codes_without_same_month_revenue": 17,
+        "same_month_revenue_codes_without_observed_price": 126
+      },
+      {
+        "revenue_month": "2024-11",
+        "issuer_rows": 1958,
+        "issuer_codes": 1958,
+        "observed_price_stock_codes": 1847,
+        "observed_codes_without_same_month_revenue": 16,
+        "same_month_revenue_codes_without_observed_price": 127
+      },
+      {
+        "revenue_month": "2024-12",
+        "issuer_rows": 1962,
+        "issuer_codes": 1962,
+        "observed_price_stock_codes": 1857,
+        "observed_codes_without_same_month_revenue": 15,
+        "same_month_revenue_codes_without_observed_price": 120
+      },
+      {
+        "revenue_month": "2025-01",
+        "issuer_rows": 1965,
+        "issuer_codes": 1965,
+        "observed_price_stock_codes": 1862,
+        "observed_codes_without_same_month_revenue": 14,
+        "same_month_revenue_codes_without_observed_price": 117
+      },
+      {
+        "revenue_month": "2025-02",
+        "issuer_rows": 1965,
+        "issuer_codes": 1965,
+        "observed_price_stock_codes": 1866,
+        "observed_codes_without_same_month_revenue": 14,
+        "same_month_revenue_codes_without_observed_price": 113
+      },
+      {
+        "revenue_month": "2025-03",
+        "issuer_rows": 1968,
+        "issuer_codes": 1968,
+        "observed_price_stock_codes": 1875,
+        "observed_codes_without_same_month_revenue": 15,
+        "same_month_revenue_codes_without_observed_price": 108
+      },
+      {
+        "revenue_month": "2025-04",
+        "issuer_rows": 1970,
+        "issuer_codes": 1970,
+        "observed_price_stock_codes": 1877,
+        "observed_codes_without_same_month_revenue": 14,
+        "same_month_revenue_codes_without_observed_price": 107
+      },
+      {
+        "revenue_month": "2025-05",
+        "issuer_rows": 1973,
+        "issuer_codes": 1973,
+        "observed_price_stock_codes": 1883,
+        "observed_codes_without_same_month_revenue": 13,
+        "same_month_revenue_codes_without_observed_price": 103
+      },
+      {
+        "revenue_month": "2025-06",
+        "issuer_rows": 1974,
+        "issuer_codes": 1974,
+        "observed_price_stock_codes": 1886,
+        "observed_codes_without_same_month_revenue": 13,
+        "same_month_revenue_codes_without_observed_price": 101
+      },
+      {
+        "revenue_month": "2025-07",
+        "issuer_rows": 1974,
+        "issuer_codes": 1974,
+        "observed_price_stock_codes": 1888,
+        "observed_codes_without_same_month_revenue": 12,
+        "same_month_revenue_codes_without_observed_price": 98
+      },
+      {
+        "revenue_month": "2025-08",
+        "issuer_rows": 1975,
+        "issuer_codes": 1975,
+        "observed_price_stock_codes": 1892,
+        "observed_codes_without_same_month_revenue": 11,
+        "same_month_revenue_codes_without_observed_price": 94
+      },
+      {
+        "revenue_month": "2025-09",
+        "issuer_rows": 1975,
+        "issuer_codes": 1975,
+        "observed_price_stock_codes": 1898,
+        "observed_codes_without_same_month_revenue": 10,
+        "same_month_revenue_codes_without_observed_price": 87
+      },
+      {
+        "revenue_month": "2025-10",
+        "issuer_rows": 1975,
+        "issuer_codes": 1975,
+        "observed_price_stock_codes": 1903,
+        "observed_codes_without_same_month_revenue": 8,
+        "same_month_revenue_codes_without_observed_price": 80
+      },
+      {
+        "revenue_month": "2025-11",
+        "issuer_rows": 1976,
+        "issuer_codes": 1976,
+        "observed_price_stock_codes": 1913,
+        "observed_codes_without_same_month_revenue": 8,
+        "same_month_revenue_codes_without_observed_price": 71
+      },
+      {
+        "revenue_month": "2025-12",
+        "issuer_rows": 1977,
+        "issuer_codes": 1977,
+        "observed_price_stock_codes": 1924,
+        "observed_codes_without_same_month_revenue": 7,
+        "same_month_revenue_codes_without_observed_price": 60
+      }
+    ],
+    "independent_events_news": "No verified feed; neutral. EPS/financial quality fields cannot be inferred."
+  },
+  "Main": {
+    "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+    "rows": 496969,
+    "distinct_signal_date_code": 382094,
+    "signal_date_code_absent_from_observed_market": 0,
+    "read_fields": [
+      "signal_date",
+      "entry_date",
+      "code",
+      "lane",
+      "tier",
+      "tier_identity",
+      "selector_id",
+      "positive_yoy",
+      "accelerating_yoy",
+      "i_revenue_available",
+      "i_revenue_confirmed"
+    ],
+    "forbidden_feature_fields": "Future exit_date/exit_price, accepted-trade outcomes, MFE/MAE, returns/NAV are excluded from this source-read selection."
+  },
+  "G": {
+    "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+    "rows": 2194,
+    "missing_cap_rows_fail_closed": 23,
+    "missing_observed_sessions": 0,
+    "RED_cap_values": [
+      0.0
+    ],
+    "adoption": "unchanged fixed research budget; no G redesign/certification"
+  },
+  "benchmark": {
+    "source_id": "EVALUATION-0050-TOTAL-RETURN-JOB3R-20260921",
+    "path": "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+    "rows": 2189,
+    "calendar_matched": false,
+    "role": "Evaluation-only source-backed total return with distributions and split; multiply daily factors on exact new wallet window; no year-reset relabel."
+  },
+  "source_pins": [
+    {
+      "path": "DATA/derived/job2_g_gate/job2a5_p5_p7_source_closure_20260919/p5_1_source_file_manifest.csv",
+      "sha256_raw": "02832551a48081ef5682e15926ef276ec75634a90551250b5c1365fd2a2f51e1"
+    },
+    {
+      "path": "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+      "sha256_raw": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954"
+    },
+    {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+      "sha256_raw": "b213db4f31236204e252a3cab1f45b525f587df0d7ad122dea23178422fc3c10"
+    },
+    {
+      "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+      "sha256_raw": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd"
+    },
+    {
+      "path": "DATA/DATA_CATALOG.md",
+      "sha256_raw": "e36933057ca90fb13b7d15bdf605035b87937b292318a1768a306fc7251a6ea5"
+    },
+    {
+      "path": "DATA/SOURCE_MANIFEST.md",
+      "sha256_raw": "d64a81f367b051c613395d9ac8cfec5270f7d36e7528837a2815a08c0ccda213"
+    },
+    {
+      "path": "DATA/PROJECT_DATA_TRUST_POLICY.md",
+      "sha256_raw": "9a4c40c7b03128623d285393152c296b31970d43673dbadf6a88a37ebd42806a"
+    },
+    {
+      "path": "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+      "sha256_raw": "3f307afa1a92a70660dec66301b4126098e6bbf3bb39200648efc577506286b5"
+    },
+    {
+      "path": "CODE/research/legacy_market_loader.py",
+      "sha256_raw": "c61e0bf8f0ba7e0b297d350fde6b1c16aa174792fb86fd80d7beac2ec66a0c1a"
+    },
+    {
+      "path": "CODE/research/materialize_job2a5_monthly_revenue.py",
+      "sha256_raw": "eebe8001d8fc2f148f1a3a16b28a6e6c01ab2cb90bbd9f60e571be2ca2c2953c"
+    },
+    {
+      "path": "CODE/research/build_job3_i_revenue_inventory.py",
+      "sha256_raw": "8cb79baad2c34c5f997c834c14f70c2c44b32acbab0854887bc540c4effd29cb"
+    }
+  ],
+  "unresolved_prerequisites": [
+    "Official dated instrument/listing/universe membership and delisting/suspension lifecycle truth are not certified by the legacy archive.",
+    "Legacy corporate-action entitlement and adjusted/raw price reconciliation remain unresolved; full raw-price research must quarantine affected windows and must not claim certified economic strategy performance.",
+    "Exact Run1 accepted identity/lot D72 transfer must be independently proved before that lineage is implemented.",
+    "A continuous wallet spanning year boundaries still needs a lawful new engine/replay; inherited yearly-reset summaries are comparators only."
+  ],
+  "allowed_next": "One shared observed-universe research-proxy book, with explicit fail-closed timing/tradability and unavailable fields, is lawful. Source gaps do not authorize PIT promotion or exact D72 substitution."
+}

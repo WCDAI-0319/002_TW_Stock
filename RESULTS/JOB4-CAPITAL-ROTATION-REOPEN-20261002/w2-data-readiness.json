@@ -1,0 +1,40 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W02_DATA_READINESS",
+  "status": "SOURCE_FAMILIES_IDENTIFIED__EXACT_SOURCE_AUDIT_REQUIRED",
+  "full_book_ready": false,
+  "source_families": {
+    "market": "M50-LEGACY-OHLCV-2017-2025; protected read-only Run One archives",
+    "I_revenue": "SRC_TWG_P5_1; retained official MOPS four-lane monthly responses",
+    "benchmark": "EVALUATION-0050-TOTAL-RETURN-JOB3R-20260921; daily source-backed total-return index",
+    "G": "Fixed Yellow75 research G ledger; keep original risk budget and RED guards",
+    "Main": "Inherited full cohort + FMB + signal-time repeat metadata; preserve exact original score definitions"
+  },
+  "exact_next_inputs": [
+    "DATA/derived/job2_g_gate/job2a5_p5_p7_source_closure_20260919/p5_1_source_file_manifest.csv",
+    "CODE/research/materialize_job2a5_monthly_revenue.py",
+    "CODE/research/build_job3_i_revenue_inventory.py",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/g_baseline_lock.json",
+    "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+    "DATA/derived/job3_loser_dilution_three_stage_20260927/candidate_states/front_middle_back_input_state.csv.gz",
+    "DATA/derived/job4_v3_capital_priority_coverage_20260928/carrier_eligibility_audit.json",
+    "DATA/derived/job4_v3_capital_priority_coverage_20260928/signal_time_ignition_metadata_pit.csv.gz",
+    "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv"
+  ],
+  "boundaries": {
+    "2026_outcomes_accessed": false,
+    "source_states_changed": false,
+    "formal_strategy_certification": false,
+    "historical_loader_executed": false
+  },
+  "known_limitations": [
+    "Legacy market vendor/vintage and corporate-action entitlement terms are unresolved; 951-row official anchor is not a full TWSE+TPEx completeness proof.",
+    "Old year-reset benchmark summary is insufficient for the new continuous 2017-2025 chain; daily total-return index must be matched.",
+    "load_carrier has historical output side effects and may not be invoked unchanged.",
+    "Independent news/events stay neutral; no unavailable EPS/news/industry history may be inferred."
+  ],
+  "next": "Verify exact immutable hashes, source-period coverage, all MOPS lanes, dated observed universe, features and benchmark calendars before generating the shared book."
+}
