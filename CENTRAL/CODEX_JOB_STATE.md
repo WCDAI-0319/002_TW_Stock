@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: User decision required: authorize exact retired merged task ref deletion and accept verified main history candidate retaining full rollback with pack delta +5780874 bytes. All 12 prepublication selected groups PASS; remote main unchanged. Resume the same lock after the decision.
+executor_status: ACTIVE
+executor_note: Resume same RUNNING lock. Do NOT delete any ref and do NOT publish/force-update rewritten history yet. First produce a minimal decision package with: (1) exact ref name proposed for deletion; (2) why it is retired/merged and safe to delete; (3) whether it is any rollback/recovery unique entry; (4) before/after object and pack-size breakdown explaining +5780874 bytes; (5) options and consequences for keeping vs deleting the ref and accepting vs rejecting the current rewrite candidate. Then return to PENDING for user decision.
 task_id: GOV-REPO-GITHUB-SLIMMING-20261002
 task_class: repository_cleanup
 target_repo: WCDAI-0319/002_TW_Stock
