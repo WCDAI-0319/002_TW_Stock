@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: USER_APPROVED_EXACT_SIX_PATH_PLAN_SCOPE_AND_FIXTURE_REPAIR; same original Task/lock/input/base; prior bounded grant remains consumed; resume only original TW_10 without preflight
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: a83b44a007a36545a4ada0177a6e146b2bb067ac
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
