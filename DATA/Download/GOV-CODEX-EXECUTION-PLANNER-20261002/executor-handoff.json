@@ -1,46 +1,121 @@
 {
-  "schema_version": 1,
-  "kind": "USER_EXPLICIT_SAME_LOCK_EXECUTOR_SELF_CLAIM",
+  "schema_version": 2,
+  "kind": "USER_EXPLICIT_SAME_LOCK_EXECUTOR_TRANSFER",
   "task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
-  "current_input_blob": "05f7aab1c807833b921cc3f8e4a493fcaa7b72c1",
+  "current_input_blob": "0043a245a45658f710a3621d11a9fa5fc27d5473",
+  "new_input_blob": "7172f181aac7e986434820ec7559a83325162059",
   "running_main_base": "116cc3d4f9498d1acd69bc9b223605c4c9e59477",
-  "old_executor_thread_id": "01a0fbc3-aa42-78d3-a6d1-5048f6289125",
+  "old_executor_thread_id": "01a0fc0f-7277-7201-9151-b3f635c12761",
+  "claimed_by_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
   "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
   "target_repo": "WCDAI-0319/002_TW_Stock",
   "required_runtime_level": "LEVEL_4",
-  "claim_policy": "NEXT_VERIFIED_EXECUTOR_ON_SAME_CHECKOUT",
+  "expected_dispatch_head": "0d6881fddcf04e64d273fd7377765a32aa5ef49c",
+  "claim_policy": "EXACT_NAMED_EXECUTOR_ON_SAME_CHECKOUT",
   "max_claims": 1,
+  "claims_consumed": 1,
+  "consumed": true,
   "preserve_status": "RUNNING",
-  "preserve_executor_status": "INTERRUPTED_UNTIL_CLAIM",
+  "preserve_executor_status": "ACTIVE",
   "no_preflight": true,
   "no_main_mutation": true,
   "no_task_scope_change": true,
   "no_authority_change": true,
-  "claim_requirements": [
-    "same task_id",
-    "same running_main_base",
-    "same execution_checkout",
-    "same target_repo",
-    "native runtime satisfies required_runtime_level",
-    "current remote state remains RUNNING/INTERRUPTED",
-    "claim transaction updates CODEX_INPUT.executor_thread_id and CODEX_JOB_STATE.executor_thread_id atomically",
-    "claim transaction refreshes input_hash_or_blob and running_input_blob to the new CODEX_INPUT blob",
-    "claim records previous owner and claimant in CODEX_JOB_STATE",
-    "grant is consumed exactly once"
-  ],
-  "user_authority": "User explicitly requested repair and same-lock handoff; generic Continue alone is insufficient.",
-  "consumed": true,
-  "claims_consumed": 1,
-  "claimed_by_thread_id": "01a0fc0f-7277-7201-9151-b3f635c12761",
-  "claim_parent_commit": "381d48dcb7161e4e51f1272680ae1b0338273560",
-  "new_input_blob": "0043a245a45658f710a3621d11a9fa5fc27d5473",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "text": "正式交接給本聊天，保留原 Task／原鎖續作",
+    "native_turn_id": "01a0fc29-9571-72f1-8cd0-d8739dcb8270"
+  },
+  "prior_consumed_grant": {
+    "commit": "0d6881fddcf04e64d273fd7377765a32aa5ef49c",
+    "path": "DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json",
+    "blob": "d82f928efa347d3924ee69b76dfad0b87a7e6eb1"
+  },
+  "claim_parent_commit": "0d6881fddcf04e64d273fd7377765a32aa5ef49c",
   "native_runtime": {
     "model": "gpt-6.1-sol",
     "reasoning": "xhigh",
-    "thread_id": "01a0fc0f-7277-7201-9151-b3f635c12761",
-    "turn_id": "01a0fc0f-7367-74d2-91de-12290f1a4cc2",
+    "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+    "turn_id": "01a0fc29-9571-72f1-8cd0-d8739dcb8270",
     "source": "NATIVE_TURN_CONTEXT",
-    "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T18-01-06-01a0fc0f-7277-7201-9151-b3f635c12761.jsonl",
+    "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
     "writer_ownership_certified": false
-  }
+  },
+  "inherited_worktree_inventory": [
+    {
+      "path": ".github/workflows/governance.yml",
+      "bytes": 3607,
+      "sha256": "b7695c3bd748ea02ab23574b038c9529d2556f35768a0344993e1c5f5cf07c25"
+    },
+    {
+      "path": "CENTRAL/DISPATCH_CONTRACT.md",
+      "bytes": 12676,
+      "sha256": "eb0f556c2a8b4a0f3442099974951fe2309c71ae2bac4941eb19a372279c8e9b"
+    },
+    {
+      "path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "bytes": 37565,
+      "sha256": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d"
+    },
+    {
+      "path": "CENTRAL/WORKSPACE_POLICY.md",
+      "bytes": 57643,
+      "sha256": "6e7a31527f959152baf9b6f854d042c39b626888802612bdcc00780dc618a7c4"
+    },
+    {
+      "path": "SKILLS/execution-planner/SKILL.md",
+      "bytes": 8533,
+      "sha256": "09583e2d973c6e805e920bd95dd98ea54f68342d410794979aa4a3f8375772f4"
+    },
+    {
+      "path": "tests/test_execution_planner.py",
+      "bytes": 15690,
+      "sha256": "7da5e44de8fda3f6db51d85b09ba0ebf91c132b31e0185e959b72cc731d3a3ca"
+    },
+    {
+      "path": "tools/do_job_preflight.ps1",
+      "bytes": 39179,
+      "sha256": "83c7770867dcb3c1a59150ea8c441dd86bd512e5e8815c0e0668683ebfbf1b7a"
+    },
+    {
+      "path": "tools/execution_planner.py",
+      "bytes": 58441,
+      "sha256": "e81b17c8a269003f2a083c3746b2cc57aa64f5dbb03efcec5418a24dc2af0921"
+    },
+    {
+      "path": "tools/execution_readiness.py",
+      "bytes": 18248,
+      "sha256": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b"
+    },
+    {
+      "path": "tools/finalize_dispatch.ps1",
+      "bytes": 11367,
+      "sha256": "6c801370bc48945f6983209e600e686c49acad3aab57ddad362c70d2c1d709c6"
+    },
+    {
+      "path": "tools/jev_checkpoints.py",
+      "bytes": 20707,
+      "sha256": "ac2b97ea79043611316f8ed347bf6cfa7f7afad1a45c0cbde7641d4adcd37e8d"
+    },
+    {
+      "path": "tools/job_controller.py",
+      "bytes": 34657,
+      "sha256": "528af1c59b7ba754b96db6b73d77f4502aa1a166c08ad8afdcf8eaeb1330af4c"
+    },
+    {
+      "path": "tools/set_executor_status.ps1",
+      "bytes": 16804,
+      "sha256": "813bbb9bd8d5e88788e4a94c284fc7d0742cb700b8d4ae9ccd5541226250140b"
+    },
+    {
+      "path": "tools/skill_router.py",
+      "bytes": 55644,
+      "sha256": "e0d2113e628347fb2cea952550c9aa4a6582aed8104c4f139fd753f63a018fe7"
+    },
+    {
+      "path": "tools/work_unit_router.py",
+      "bytes": 17492,
+      "sha256": "7315390873658f2e23cb9270fc961634771815b3d57d8d273155714f05837dfc"
+    }
+  ]
 }
