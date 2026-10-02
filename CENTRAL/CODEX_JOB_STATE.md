@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_W4_OWNERSHIP_AND_TRUTHFUL_RUNNING_CHECKPOINT_CI_REPAIR; SAME_LOCK_CONTINUE; NO_SECOND_PREFLIGHT
+executor_status: PENDING
+executor_note: EXACT_RUNNING_CHECKPOINT_CI_37045184186_PASS_AT_6791ebf2; consumed original bounded grant once; NEED_EXPLICIT_SAME_LOCK_SIX_PATH_SCOPE: tools/execution_planner.py + tests/test_execution_planner.py for exact grant-aware publication/package scope; tests/test_host_execution_evidence.py, tests/test_jev_checkpoints.py, tests/test_gov_ai_routing_dot.py, tests/test_govauto2_continuation.py for unchanged JOB4_5 fixtures against current JOB4. Evidence RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json; original Task/input/base/lock/v25/counters retained, W4 registration and W5-W14 not complete.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
