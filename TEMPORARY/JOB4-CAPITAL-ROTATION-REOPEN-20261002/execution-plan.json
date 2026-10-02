@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 25,
+  "version": 26,
   "amendments": [
     {
       "version": 2,
@@ -420,6 +420,20 @@
       "added": [
         "CI_EXACT_PUBLICATION_REFERENCE"
       ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 26,
+      "parent_plan_sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact six-file grant 65cdce5b consumed once at 86d0fcf2afd01088e1a0c198750abe4e3b46854a; preserve original research intent, unit/evidence history and counters, and refresh only affected checker/source fingerprints for the pinned prior/new repair bytes.",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+        "SKILLS/validation/SKILL.md:model_full_regressions",
+        "SKILLS/validation/SKILL.md:model_reference_ownership"
+      ],
+      "added": [],
       "subject_unit_id": null
     }
   ],
@@ -10306,7 +10320,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "b0df62f211d6ed5e2c63ff9047d9fa7501cffb446e248ee5f5e79e7d8c8a36fd",
+      "fingerprint": "52efd320c2e7d375fca5ef5bf70257ac9ad25bea6bc06096fd7be222668b22ef",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -10454,7 +10468,7 @@
         "--repo",
         "{repo}"
       ],
-      "fingerprint": "c895c4ec170ee36a8b4b3a4b8d2da78e746e628e7e28ae60ed2870a81f691689",
+      "fingerprint": "9a1010dbfe3f1569eeb201cc3499e403b813f8c315e131e570a147d2028ff443",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -10490,7 +10504,7 @@
         "tests.test_model_reference_ownership_audit",
         "tests.test_module_dependency_audit"
       ],
-      "fingerprint": "51dfb156a51b7560dbe1bfb3a4547f85b566c25945a7855d9ea2e4932137bcd7",
+      "fingerprint": "9f96603bcdd7ec90e019b7b2f8b3d1d5687c4536db8f1c0a343172b4421a1533",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -12038,5 +12052,5 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7"
+  "plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548"
 }
