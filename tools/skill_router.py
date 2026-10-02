@@ -49,8 +49,12 @@ def _format_time(value: datetime) -> str:
 
 
 def read_metadata(path: Path) -> dict[str, str]:
+    return _parse_metadata(path.read_text(encoding='utf8'))
+
+
+def _parse_metadata(text):
     metadata: dict[str, str] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in text.lstrip('\ufeff').splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             break
         if ":" not in line:
@@ -58,8 +62,25 @@ def read_metadata(path: Path) -> dict[str, str]:
         key, value = line.split(":", 1)
         key = key.strip()
         if key and key.replace("_", "").isalnum():
+            if key in metadata:raise RoutingError('duplicate dispatch metadata: '+key)
             metadata[key] = value.strip()
     return metadata
+
+
+def verify_dispatch_metadata(root, metadata, input_blob):
+    """Bind receipt routing fields to the canonical control-plane input object."""
+    if not (Path(root)/'.git').exists():return
+    origin=subprocess.run(['git','config','--get','remote.origin.url'],cwd=root,capture_output=True)
+    if origin.returncode:return  # Disposable no-origin fixtures have no control plane.
+    if not re.fullmatch('[0-9a-f]{40}',input_blob):raise RoutingError('invalid dispatch authority blob')
+    source=subprocess.run(['git','cat-file','blob',input_blob],cwd=root,capture_output=True)
+    if source.returncode:raise RoutingError('dispatch authority blob unavailable')
+    authority=_parse_metadata(source.stdout.decode('utf8'))
+    for key,value in authority.items():
+        if key=='status':continue  # READY authority is consumed by the same terminal task.
+        if metadata.get(key)!=value:raise RoutingError('dispatch metadata mismatch: '+key)
+    for key in ('scope_paths','read_paths','task_actions','use_skills','required_skills','additional_skills','skill_route_override'):
+        if (metadata.get(key) or '')!=(authority.get(key) or ''):raise RoutingError('dispatch metadata mismatch: '+key)
 
 
 def load_policy(path: Path) -> dict[str, Any]:
@@ -202,13 +223,71 @@ def required_project_skills(metadata, policy, *, changed_paths=()):
     """Enforce only WORKSPACE_POLICY's checked selection; no domain procedure."""
     task_class = metadata.get('task_class')
     if task_class not in policy['task_classes']: raise RoutingError('unknown task_class')
+    for field in ('scope_paths','read_paths'):
+        for path in _entries(metadata.get(field)):
+            if path.startswith(('/','\\')) or ':' in path or '\\' in path or '..' in Path(path).parts:
+                raise RoutingError('invalid '+field+' repo-relative path')
     required = list(policy.get('project_primary_skills', {}).get(task_class, []))
     changed_paths=list(changed_paths)+_entries(metadata.get('scope_paths'))
+    action_owner=policy.get('action_owner_routing')
+    if action_owner:
+        actions=_entries(metadata.get('task_actions'))
+        if len(actions)!=len(set(actions)):raise RoutingError('duplicate task action')
+        for action in actions:
+            if action not in action_owner['actions']:raise RoutingError('unknown task action: '+action)
+            required.extend(action_owner['actions'][action])
+        for path in changed_paths:
+            for row in action_owner['owners']:
+                if any(fnmatch.fnmatchcase(path.replace('\\','/'),p) for p in row['patterns']):
+                    required.extend(row['skills']);break
+        return list(dict.fromkeys(required))
     for row in policy.get('path_skill_requirements', []):
         if any(fnmatch.fnmatchcase(p.replace('\\', '/'), pattern)
                for p in changed_paths for pattern in row['patterns']):
             required.extend(row['skills'])
     return list(dict.fromkeys(required))
+
+
+def validate_mutation_scope(metadata, policy, changed_paths):
+    """Read paths and an executor inventory cannot authorize owner mutations."""
+    rule=policy.get('action_owner_routing')
+    scopes=_entries(metadata.get('scope_paths'))
+    if not rule:return
+    allowed=set(rule['implicit_lifecycle_paths'])
+    task=metadata.get('task_id','')
+    if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*',task):
+        allowed.update('RESULTS/'+task+suffix for suffix in rule['generated_task_suffixes'])
+    for path in changed_paths:
+        _repo_file(Path.cwd(),path)
+        if path in allowed or any(fnmatch.fnmatchcase(path,p) for p in scopes):continue
+        raise RoutingError('undeclared mutation: '+path)
+
+
+def completion_project_skills(root, metadata, policy, *, changed_paths=()):
+    """Freeze only verified legacy acquisition selection, never future routes."""
+    required=required_project_skills(metadata,policy,changed_paths=changed_paths)
+    selected=_project_tokens(_entries(metadata.get('use_skills')),policy)
+    base=metadata.get('dispatch_base_commit','')
+    if set(required)==set(selected) or not policy.get('action_owner_routing'):
+        validate_mutation_scope(metadata,policy,changed_paths);return required
+    if not re.fullmatch('[0-9a-f]{40}',base) or not (Path(root)/'.git').exists():
+        validate_mutation_scope(metadata,policy,changed_paths);return required
+    result=subprocess.run(['git','show',base+':CENTRAL/SKILL_ROUTING_POLICY.json'],cwd=root,capture_output=True,text=True,encoding='utf8')
+    if result.returncode:
+        validate_mutation_scope(metadata,policy,changed_paths);return required
+    original=json.loads(result.stdout)
+    if original.get('action_owner_routing'):
+        validate_mutation_scope(metadata,policy,changed_paths);return required
+    human=subprocess.check_output(['git','show',base+':CENTRAL/WORKSPACE_POLICY.md'],cwd=root,text=True,encoding='utf8')
+    try:from tools.workflow_policy_projection import canonical_contract
+    except ModuleNotFoundError:from workflow_policy_projection import canonical_contract
+    contract,digest=canonical_contract(human)
+    if original.get('workflow_projection',{}).get('sha256')!=digest or original['workflow_projection']['contract']!=contract:
+        raise RoutingError('legacy acquisition policy drift')
+    frozen=required_project_skills(metadata,original)
+    if set(frozen)!=set(selected) or not set(required).issubset(set(frozen)):
+        raise RoutingError('legacy acquisition selection cannot omit new owners')
+    return frozen
 
 
 def _repo_file(root, relative):
@@ -236,7 +315,7 @@ def load_skill_procedure(root, relative):
 
 
 def selected_check_commands(root, metadata, policy, *, changed_paths=()):
-    required = required_project_skills(metadata, policy, changed_paths=changed_paths)
+    required = completion_project_skills(root, metadata, policy, changed_paths=changed_paths)
     selected = _project_tokens(_entries(metadata.get('use_skills')),policy)
     if set(selected) != set(required) or len(selected) != len(set(selected)):
         raise RoutingError('selected project skill omitted/irrelevant/duplicate')
@@ -258,15 +337,104 @@ def selected_check_commands(root, metadata, policy, *, changed_paths=()):
     return result
 
 
-def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence, terminal_manifest='', changed_paths=()):
+def _canonical_hash(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+
+
+def skill_semantics_hash(root, relative):
+    text=_repo_file(root,relative).read_text(encoding='utf8')
+    procedure=load_skill_procedure(root,relative)
+    prose=re.sub(r'```skill-postchecks\s*\n.*?\n```','<owned-check-declarations>',text,flags=re.S)
+    return _canonical_hash({'prose':prose,'procedure':{k:v for k,v in procedure.items() if k not in ('checks','major_checks')}})
+
+
+def check_input_fingerprint(root, metadata, policy, check, context):
+    """Skill-owned input projection; undeclared input scope is never reusable."""
+    inputs=check.get('inputs')
+    if inputs is not None and (not isinstance(inputs,list) or not all(isinstance(x,str) and x for x in inputs)):
+        raise RoutingError('invalid Skill check input projection')
+    state={};expanded=[]
+    for pattern in inputs or []:
+        if pattern=='@model_reference_paths':
+            if (Path(root)/'.git').exists() and (Path(root)/'MODEL/LATEST_MODEL.md').is_file():
+                if check['skill']!='SKILLS/validation/SKILL.md':raise RoutingError('model reference preparation requires selected Validation ownership')
+                try:from tools.model_reference_ownership_audit import sparse_paths,prepare_sparse_recovery
+                except ModuleNotFoundError:from model_reference_ownership_audit import sparse_paths,prepare_sparse_recovery
+                if '_validation_reference_paths' not in context:
+                    prepare_sparse_recovery(root)
+                    context['_validation_reference_paths']=[p.lstrip('/') for p in sparse_paths(root)]
+                expanded.extend(context['_validation_reference_paths'])
+            else:state[pattern]='ABSENT_AUTHORITY'
+        else:expanded.append(pattern)
+    for pattern in expanded:
+        if pattern=='@terminal_model_lifecycle':
+            terminal=context.get('terminal_manifest','')
+            if terminal and _repo_file(root,terminal).is_file():
+                package=json.loads(_repo_file(root,terminal).read_text(encoding='utf8'))
+                state[pattern]={k:package.get(k) for k in ['task_id','base_commit','authorized_input_blob','status','model_lifecycle','model_lifecycle_terminal_scope']}
+                for row in package.get('model_lifecycle',{}).get('evidence_inventory',[]):
+                    path=_repo_file(root,row['path']);state[row['path']]={'sha256':_digest(path),'hash_mode':'UTF8_LF'}
+            else:state[pattern]='MISSING'
+            continue
+        if pattern=='@rollback_manifest':
+            terminal=context.get('terminal_manifest','')
+            if terminal and _repo_file(root,terminal).is_file():
+                package=json.loads(_repo_file(root,terminal).read_text(encoding='utf8'))
+                pattern=package.get('backup_manifest','')
+            else:pattern=''
+            if not pattern:state['@rollback_manifest']='MISSING';continue
+        if pattern=='@mutation_paths':
+            result=subprocess.run(['git','diff','--name-only',metadata.get('dispatch_base_commit',''),'--'],cwd=root,capture_output=True,text=True,encoding='utf8')
+            paths=set(result.stdout.splitlines()) if result.returncode==0 else set()
+            paths.update(_entries(metadata.get('scope_paths')))
+            rule=policy.get('action_owner_routing',{})
+            paths.update(rule.get('implicit_lifecycle_paths',[]))
+            suffixes=rule.get('generated_task_suffixes',[])
+            generated={'RESULTS/'+metadata.get('task_id','')+s for s in suffixes}
+            state[pattern]=sorted(paths-generated);continue
+        if pattern.startswith('@'):raise RoutingError('unknown Skill check input projection')
+        _repo_file(root,pattern.replace('*','X').replace('?','X'))
+        if not any(c in pattern for c in '*?['):
+            paths=[Path(root)/pattern]
+        elif (Path(root)/'.git').exists():
+            if '_path_inventory' not in context:
+                context['_path_inventory']=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=root).decode('utf8').split('\0')
+            paths=sorted(Path(root)/p for p in set(context['_path_inventory']) if p and fnmatch.fnmatchcase(p,pattern))
+        else:
+            search=pattern+'/*' if pattern.endswith('/**') else pattern
+            paths=sorted(p for p in Path(root).glob(search) if (p.is_file() or p.is_symlink()) and '__pycache__' not in p.parts)
+        if not paths:state[pattern]={'presence':'ABSENT'}
+        for path in paths:
+            relative=path.relative_to(root).as_posix();_repo_file(root,relative)
+            link=os.readlink(path) if path.is_symlink() else None
+            if not path.is_file():state[relative]={'presence':'DANGLING' if link else 'ABSENT','link':link};continue
+            raw=path.read_bytes()
+            try:raw.decode('utf8');text=b'\0' not in raw
+            except UnicodeDecodeError:text=False
+            if text:raw=raw.replace(b'\r\n',b'\n')
+            state[relative]={'sha256':hashlib.sha256(raw).hexdigest(),'hash_mode':'UTF8_LF' if text else 'RAW_BYTES','link':link}
+    payload={'task_id':metadata['task_id'],'input_blob':context['input_blob'],'base_commit':metadata.get('dispatch_base_commit'),
+             'status':context['status'],'skill':check['skill'],'skill_semantics_sha256':skill_semantics_hash(root,check['skill']),
+             'check_sha256':_canonical_hash(check),'argv':check['argv'],
+             'source_hashes':{p:_digest(_repo_file(root,p)) for p in check.get('sources',[])},
+             'inputs':state,'environment':{'python':list(sys.version_info[:2]),'implementation':sys.implementation.name,'os':os.name}}
+    return {'sha256':_canonical_hash(payload),'checked_state_identity':_canonical_hash(state),'payload':payload,
+            'reusable':inputs is not None and not check.get('fresh_required',False)}
+
+
+def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence, terminal_manifest='', changed_paths=(), prior_completion=None):
     """Execute only commands defined by selected canonical Skills, without a shell."""
     metadata={**metadata,'terminal_status':status}
+    verify_dispatch_metadata(root,metadata,input_blob)
     checks = selected_check_commands(root, metadata, policy, changed_paths=changed_paths)
     context = {'repo': str(root), 'task_id': metadata['task_id'], 'status': status,
                'evidence': evidence, 'base': metadata.get('dispatch_base_commit', ''),
-               'terminal_manifest': terminal_manifest}
+               'terminal_manifest': terminal_manifest,'input_blob':input_blob}
+    binding={'task_id':metadata['task_id'],'input_blob':input_blob,'base_commit':metadata.get('dispatch_base_commit'),'status':status,
+             'major':metadata['task_class'] in policy.get('major_task_classes',[])}
+    prior=prior_completion if isinstance(prior_completion,dict) and all(prior_completion.get(k)==v for k,v in binding.items()) else {}
     receipts = []
-    for relative in required_project_skills(metadata, policy, changed_paths=changed_paths):
+    for relative in completion_project_skills(root, metadata, policy, changed_paths=changed_paths):
         if relative == 'SKILLS/validation/SKILL.md':
             try:
                 from tools.model_reference_ownership_audit import prepare_sparse_recovery
@@ -275,6 +443,14 @@ def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence
             prepare_sparse_recovery(root)
         records = []
         for check in [x for x in checks if x['skill'] == relative]:
+            fingerprint=check_input_fingerprint(root,metadata,policy,check,context)
+            candidates=[c for r in prior.get('receipts',[]) if r.get('skill')==relative for c in r.get('checks',[]) if c.get('id')==check['id']]
+            old=candidates[0] if len(candidates)==1 else {}
+            if (fingerprint['reusable'] and old.get('input_fingerprint')==fingerprint and type(old.get('exit_code')) is int and old['exit_code']==0
+                and old.get('argv')==check['argv'] and old.get('source_hashes')==fingerprint['payload']['source_hashes']
+                and re.fullmatch('[0-9a-f]{64}',old.get('output_sha256',''))):
+                records.append({**old,'execution':'REUSE_PRIOR_PASS'})
+                print(check['id']+': REUSE_PRIOR_PASS',file=sys.stderr);continue
             argv = [x.format(**context) for x in check['argv']]
             if argv[0] == 'python': argv[0] = sys.executable
             result = subprocess.run(argv, cwd=root, capture_output=True, text=True, encoding='utf-8', errors='replace')
@@ -283,13 +459,12 @@ def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence
             if result.returncode: print(output[-6000:], file=sys.stderr)
             records.append({'id': check['id'], 'argv': check['argv'], 'exit_code': result.returncode,
                             'output_sha256': hashlib.sha256(output.encode()).hexdigest(),
-                            'source_hashes': {p: _digest(_repo_file(root, p)) for p in check.get('sources', [])}})
+                            'source_hashes': {p: _digest(_repo_file(root, p)) for p in check.get('sources', [])},
+                            'input_fingerprint':fingerprint,'execution':'EXECUTED'})
         receipts.append({'skill': relative, 'skill_sha256': _digest(_repo_file(root, relative)),
-                         'checks': records, 'observations': []})
-    return {'task_id': metadata['task_id'], 'input_blob': input_blob,
-            'base_commit': metadata.get('dispatch_base_commit'), 'status': status,
-            'major': metadata['task_class'] in policy.get('major_task_classes', []), 'receipts': receipts,
-            'supporting_methods': []}
+                         'skill_semantics_sha256':skill_semantics_hash(root,relative),
+                         'checks': records, 'observations':next((r.get('observations',[]) for r in prior.get('receipts',[]) if r.get('skill')==relative),[])})
+    return {**binding,'receipts': receipts,'supporting_methods':prior.get('supporting_methods',[])}
 
 
 def selected_supporting_methods(metadata, policy):
@@ -299,8 +474,9 @@ def selected_supporting_methods(metadata, policy):
     return list(dict.fromkeys(t for t in tokens if t.startswith('global:') and not _project_tokens([t],policy)))
 
 
-def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, status, changed_paths=()):
+def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, status, changed_paths=(), allow_invalidated=False):
     metadata={**metadata,'terminal_status':status}
+    verify_dispatch_metadata(root,metadata,input_blob)
     completion = manifest.get('skill_completion')
     if not isinstance(completion, dict): raise RoutingError('selected skill completion receipt missing')
     binding = {'task_id': metadata['task_id'], 'input_blob': input_blob,
@@ -325,28 +501,46 @@ def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, sta
         # verifies installed bytes whenever the selected method is available.
         if source.is_file() and receipt['source_sha256']!=_digest(source):raise RoutingError('supporting skill source hash stale')
         if receipt.get('evidence_sha256')!=_digest(_repo_file(root,receipt.get('evidence_path'))):raise RoutingError('supporting skill evidence hash stale')
-    required = required_project_skills(metadata, policy, changed_paths=changed_paths)
+    required = completion_project_skills(root, metadata, policy, changed_paths=changed_paths)
     declared = _project_tokens(_entries(metadata.get('use_skills')),policy)
     if set(required) != set(declared): raise RoutingError('changed-owner required skill omitted/irrelevant')
     receipts = completion.get('receipts', [])
     if not isinstance(receipts, list) or len(receipts) != len(required) or {r.get('skill') for r in receipts} != set(required):
         raise RoutingError('selected skill receipt set mismatch')
     expected = selected_check_commands(root, metadata, policy, changed_paths=changed_paths)
+    invalidated=[]
+    context={'repo':str(root),'task_id':metadata['task_id'],'input_blob':input_blob,'status':status,'base':binding['base_commit'],
+             'evidence':manifest.get('terminal_evidence',''),'terminal_manifest':manifest.get('terminal_manifest','')}
+    # A committed pointer is the exact package path for CI/terminal checks.
+    pointer=root/'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+    if pointer.is_file():
+        owner=json.loads(pointer.read_text(encoding='utf8'))
+        if owner.get('task_id')==metadata['task_id']:context['terminal_manifest']=owner.get('terminal_manifest','')
     for receipt in receipts:
         relative = receipt['skill']
-        if receipt.get('skill_sha256') != _digest(_repo_file(root, relative)): raise RoutingError('skill receipt hash stale')
+        skill_stale=receipt.get('skill_sha256') != _digest(_repo_file(root, relative))
+        if skill_stale and not allow_invalidated:raise RoutingError('skill receipt hash stale')
+        if (skill_stale and load_skill_procedure(root,relative).get('manual_checks') and
+            receipt.get('skill_semantics_sha256')!=skill_semantics_hash(root,relative)):
+            raise RoutingError('changed Skill semantics require fresh local manual evidence')
         want = [c for c in expected if c['skill'] == relative]
         records = receipt.get('checks', [])
-        if len(records) != len(want) or {c.get('id') for c in records} != {c['id'] for c in want}:
+        if len(records)!=len({c.get('id') for c in records}) or set(c.get('id') for c in records)-set(c['id'] for c in want):
             raise RoutingError('skill check receipt set mismatch')
-        for record in records:
-            check = next(c for c in want if c['id'] == record['id'])
-            if record.get('argv') != check['argv']: raise RoutingError('skill check command mismatch')
+        if not allow_invalidated and (len(records)!=len(want) or {c.get('id') for c in records}!={c['id'] for c in want}):
+            raise RoutingError('skill check receipt set mismatch')
+        for check in want:
+            record=next((c for c in records if c['id']==check['id']),{})
             hashes = {p: _digest(_repo_file(root, p)) for p in check.get('sources', [])}
-            if record.get('source_hashes') != hashes: raise RoutingError('skill check source hash stale')
-            if record.get('exit_code') != 0: raise RoutingError('skill closure check failed')
-            if type(record.get('exit_code')) is not int: raise RoutingError('skill check result missing')
-            if not re.fullmatch('[0-9a-f]{64}',record.get('output_sha256','')):raise RoutingError('skill check output receipt missing')
+            fingerprint=check_input_fingerprint(root,metadata,policy,check,context)
+            reason=('skill check command mismatch' if record.get('argv')!=check['argv'] else
+                    'skill check source hash stale' if record.get('source_hashes')!=hashes else
+                    'skill check fingerprint stale/missing' if record.get('input_fingerprint')!=fingerprint else
+                    'skill closure check failed/missing' if type(record.get('exit_code')) is not int or record['exit_code']!=0 else
+                    'skill check output receipt missing' if not re.fullmatch('[0-9a-f]{64}',record.get('output_sha256','')) else '')
+            if reason:
+                if not allow_invalidated:raise RoutingError(reason)
+                invalidated.append({'skill':relative,'id':check['id'],'reason':reason})
         manual = load_skill_procedure(root, relative).get('manual_checks', [])
         observations = receipt.get('observations', [])
         if len(observations) != len(manual) or {x.get('id') for x in observations} != set(manual):
@@ -356,7 +550,7 @@ def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, sta
             if not observation.get('detail'): raise RoutingError('skill manual evidence detail missing')
             if observation.get('evidence_sha256') != _digest(_repo_file(root, observation.get('evidence_path'))):
                 raise RoutingError('skill manual evidence hash stale')
-    return {'status': 'PASS', 'selected_skills': required, 'major': binding['major']}
+    return {'status': 'PASS', 'selected_skills': required, 'major': binding['major'],'invalidated_checks':invalidated}
 
 
 def evaluate_architecture_gate(
@@ -536,24 +730,28 @@ def prepare_ci_recovery(root):
     if any(metadata.get(k)!=pointer.get(k) for k in ('task_id','status')) or metadata.get('dispatch_base_commit')!=pointer.get('base_commit'):
         raise RoutingError('committed task recovery identity mismatch')
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
-    selected=required_project_skills(metadata,policy)
+    selected=completion_project_skills(root,metadata,policy)
     if set(selected)!=set(_project_tokens(_entries(metadata.get('use_skills')),policy)):
         raise RoutingError('task recovery cannot bypass selected Skill ownership')
     path=pointer['terminal_manifest'];package=committed(path)
     for key,value in [('task_id',pointer['task_id']),('status',pointer['status']),
                       ('base_commit',pointer['base_commit']),('authorized_input_blob',metadata['input_blob'])]:
         if package.get(key)!=value:raise RoutingError('task recovery receipt binding mismatch')
-    folders={Path(path).parent.as_posix()}
+    folders={Path(path).parent.as_posix()} if path.startswith('DATA/derived/') else set()
+    exact_files={path}
     if '.' in folders:raise RoutingError('task recovery cannot expand the repository root')
     if 'SKILLS/backup/SKILL.md' in selected:
         backup_path=package['backup_manifest'];backup=committed(backup_path)
         if any(backup.get(k)!=v for k,v in [('task_id',pointer['task_id']),
                     ('base_commit',pointer['base_commit']),('input_blob',metadata['input_blob'])]):
             raise RoutingError('task recovery backup binding mismatch')
-        if not backup_path.startswith('HISTORY/backup/') or len(Path(backup_path).parts)<4:
-            raise RoutingError('task recovery backup must have its own scoped rollback folder')
-        folders.add(Path(backup_path).parent.as_posix())
+        if backup_path=='RESULTS/'+pointer['task_id']+'.rollback.json' and not backup.get('base_archive') and all(r.get('rollback_mode')=='PINNED_GIT' for r in backup.get('files',[])):
+            exact_files.add(backup_path)
+        elif backup_path.startswith('HISTORY/backup/') and len(Path(backup_path).parts)>=4:
+            folders.add(Path(backup_path).parent.as_posix())
+        else:raise RoutingError('task recovery backup must have an exact scoped rollback owner')
     paths=['/'+p+'/' for p in sorted(folders)]
+    paths.extend('/'+p for p in sorted(exact_files))
     evidence=pointer.get('terminal_evidence')
     if evidence:
         _repo_file(root,evidence)
@@ -584,7 +782,7 @@ def _completion_command(args):
                 except ModuleNotFoundError:
                     from workflow_policy_projection import canonical_contract
                 contract,digest=canonical_contract(human)
-                if policy['workflow_projection']['sha256']!=digest or policy['workflow_projection']['contract']!=contract or any(policy.get(k)!=contract.get(k) for k in ('project_primary_skills','task_classes','path_skill_requirements','skill_responsibility','major_task_classes')):
+                if policy['workflow_projection']['sha256']!=digest or policy['workflow_projection']['contract']!=contract or any(policy.get(k)!=contract.get(k) for k in ('project_primary_skills','task_classes','path_skill_requirements','skill_responsibility','major_task_classes','action_owner_routing')):
                     raise RoutingError('dispatch-base Skill trigger projection drift')
                 required=required_project_skills(metadata,policy)
                 selected=_project_tokens(_entries(metadata.get('use_skills')),policy)
@@ -630,16 +828,19 @@ def _completion_command(args):
         changed=subprocess.check_output(['git','diff','--name-only',base,'--'],cwd=root,text=True).splitlines()
         changed+=subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=root,text=True).splitlines()
     if args.command=='checks':
-        receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed)
+        receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed,prior_completion=manifest.get('skill_completion'))
         Path(args.output).write_text(json.dumps(receipt,indent=2)+'\n')
         return {'status':'PASS' if all(c['exit_code']==0 for r in receipt['receipts'] for c in r['checks']) else 'FAIL','output':args.output}
-    verdict=verify_skill_completion(root,metadata,policy,manifest,input_blob=input_blob,status=status,changed_paths=changed)
+    verdict=verify_skill_completion(root,metadata,policy,manifest,input_blob=input_blob,status=status,changed_paths=changed,allow_invalidated=args.command=='ci')
     if args.command=='ci':
         result=subprocess.run([sys.executable,'-m','unittest',*policy['universal_ci_tests']],cwd=root)
         if result.returncode:raise RoutingError('universal lifecycle CI failed')
-        receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed)
+        receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed,prior_completion=manifest['skill_completion'])
         if any(c['exit_code'] for r in receipt['receipts'] for c in r['checks']):raise RoutingError('selected-Skill CI failed')
-        verdict['executed_skill_checks']=[c['id'] for r in receipt['receipts'] for c in r['checks']]
+        verified={**manifest,'skill_completion':receipt}
+        verdict=verify_skill_completion(root,metadata,policy,verified,input_blob=input_blob,status=status,changed_paths=changed)
+        verdict['executed_skill_checks']=[c['id'] for r in receipt['receipts'] for c in r['checks'] if c['execution']=='EXECUTED']
+        verdict['reused_skill_checks']=[c['id'] for r in receipt['receipts'] for c in r['checks'] if c['execution']=='REUSE_PRIOR_PASS']
     return verdict
 
 

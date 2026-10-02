@@ -26,6 +26,20 @@ jobs:
           git config core.symlinks true
           git checkout-index --force --all
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Fetch exact dispatch input authority
+        run: |
+          $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json
+          $inputBlob = $taskPointer.current_task.input_blob
+          if (-not $inputBlob) { throw 'Exact dispatch input blob missing' }
+          git cat-file -e "$inputBlob^{blob}" 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            $lockCommit = $taskPointer.current_task.dispatch_lock_commit
+            if ($lockCommit) { git fetch --no-tags --depth=1 origin $lockCommit }
+            else { git fetch --no-tags --depth=2 origin gpt-dispatch }
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          git cat-file -e "$inputBlob^{blob}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Recover exact committed task receipts
         run: python tools/skill_router.py prepare-ci --repo .
       - name: Fetch the exact task base
@@ -40,6 +54,6 @@ jobs:
           git cat-file -e "$taskBase^{commit}" 2>$null
           if ($LASTEXITCODE -ne 0) { git fetch --no-tags origin $taskBase }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Universal integrity and selected Skill completion
+      - name: Verify receipts and execute only invalidated selected checks
         run: python tools/skill_router.py ci --repo .
       - run: git diff --check

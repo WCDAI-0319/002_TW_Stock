@@ -121,6 +121,21 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "tools/model_version_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths",
+        "@terminal_model_lifecycle"
       ]
     },
     {
@@ -133,6 +148,20 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "tools/module_dependency_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
       ]
     },
     {
@@ -147,6 +176,20 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "tools/model_reference_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
       ]
     },
     {
@@ -159,6 +202,20 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "tools/model_reference_ownership_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
       ]
     }
   ],
@@ -179,6 +236,20 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         "tests/test_model_reference_audit.py",
         "tests/test_model_reference_ownership_audit.py",
         "tests/test_module_dependency_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
       ]
     }
   ],

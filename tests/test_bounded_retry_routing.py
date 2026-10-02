@@ -332,7 +332,7 @@ class StableLevelPreflightTests(unittest.TestCase):
         helper._git(repo,'checkout','gpt-dispatch')
         for name in ('CODEX_INPUT.md','CODEX_JOB_STATE.md'):
             p=repo/'CENTRAL'/name;raw=p.read_text();raw=re.sub(r'dispatch_base_commit: .*','dispatch_base_commit: '+base,raw)
-            raw=raw.replace('status: READY','status: READY\ntask_class: governance_repair\nrecommended_level: LEVEL_4\nrecommended_runtime_display: OLD DERIVED DISPLAY\nuse_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md',1);p.write_text(raw)
+            raw=raw.replace('status: READY','status: READY\ntask_class: governance_repair\nrecommended_level: LEVEL_4\nrecommended_runtime_display: OLD DERIVED DISPLAY\nuse_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md',1);p.write_text(raw)
         blob=helper._git(repo,'hash-object','CENTRAL/CODEX_INPUT.md');p=repo/'CENTRAL/CODEX_JOB_STATE.md';p.write_text(re.sub(r'input_hash_or_blob: .*','input_hash_or_blob: '+blob,p.read_text()))
         helper._git(repo,'add','CENTRAL/CODEX_INPUT.md','CENTRAL/CODEX_JOB_STATE.md');helper._git(repo,'commit','-m','fixture level READY');helper._git(repo,'push','origin','gpt-dispatch');helper._git(repo,'checkout','main')
         profile=repo/'tools/.runtime/codex/native-profile';sessions=profile/'.codex/sessions';sessions.mkdir(parents=True)

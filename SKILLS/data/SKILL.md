@@ -5,6 +5,8 @@ description: Procedure for data after selection by CENTRAL/WORKSPACE_POLICY.md.
 
 # Data Skill
 
+Read-only data/evidence access is not invocation. The policy selects this procedure for actual data/source/provenance/PIT semantic mutation or an explicit data readiness/certification action. A manual readiness receipt binds the exact evidence hashes and task scope; unchanged evidence is consumed rather than relabeled as a fresh evaluation.
+
 Once selected by WORKSPACE_POLICY, perform the task-scoped data/catalog/feature/PIT/source procedure below.
 
 A policy-selected governance data scope is limited to the named DATA-lane meaning, provenance, owner or readiness question. Generic file inventory and movement belong to workspace-hygiene and cleanup. Existing PIT/source ratings remain unchanged unless the task explicitly authorizes a source decision with evidence.

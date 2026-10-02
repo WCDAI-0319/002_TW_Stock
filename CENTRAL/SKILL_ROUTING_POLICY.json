@@ -51,19 +51,16 @@
     ],
     "governance_repair": [
       "SKILLS/workspace-hygiene/SKILL.md",
-      "SKILLS/rule_audit/SKILL.md",
-      "SKILLS/backup/SKILL.md"
+      "SKILLS/rule_audit/SKILL.md"
     ],
     "repository_cleanup": [
       "SKILLS/workspace-hygiene/SKILL.md",
       "SKILLS/rule_audit/SKILL.md",
-      "SKILLS/backup/SKILL.md",
       "SKILLS/cleanup/SKILL.md"
     ],
     "architecture_cleanup": [
       "SKILLS/workspace-hygiene/SKILL.md",
       "SKILLS/rule_audit/SKILL.md",
-      "SKILLS/backup/SKILL.md",
       "SKILLS/cleanup/SKILL.md"
     ],
     "research": [
@@ -464,7 +461,7 @@
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "8f61dea7f40a0775c896659006d0236fff7d17afcd87e2af7a70bbfa13e04eba",
+    "sha256": "b4bf7c0c58b8f54b1ea6447fd809c3f42f2cd3642350bcbef731a258613bb08e",
     "contract": {
       "skill_bundles": {
         "governance_audit": [
@@ -474,21 +471,18 @@
         "governance_repair": [
           "workspace-hygiene",
           "rule_audit",
-          "backup",
           "rule_audit",
           "workspace-hygiene"
         ],
         "repository_cleanup": [
           "workspace-hygiene",
           "rule_audit",
-          "backup",
           "cleanup",
           "workspace-hygiene"
         ],
         "architecture_cleanup": [
           "workspace-hygiene",
           "rule_audit",
-          "backup",
           "cleanup",
           "rule_audit",
           "workspace-hygiene"
@@ -601,19 +595,16 @@
         ],
         "governance_repair": [
           "SKILLS/workspace-hygiene/SKILL.md",
-          "SKILLS/rule_audit/SKILL.md",
-          "SKILLS/backup/SKILL.md"
+          "SKILLS/rule_audit/SKILL.md"
         ],
         "repository_cleanup": [
           "SKILLS/workspace-hygiene/SKILL.md",
           "SKILLS/rule_audit/SKILL.md",
-          "SKILLS/backup/SKILL.md",
           "SKILLS/cleanup/SKILL.md"
         ],
         "architecture_cleanup": [
           "SKILLS/workspace-hygiene/SKILL.md",
           "SKILLS/rule_audit/SKILL.md",
-          "SKILLS/backup/SKILL.md",
           "SKILLS/cleanup/SKILL.md"
         ],
         "research": [
@@ -695,49 +686,7 @@
         "freeze_validation",
         "release"
       ],
-      "path_skill_requirements": [
-        {
-          "patterns": [
-            "MODEL/**",
-            "CODE/**"
-          ],
-          "skills": [
-            "SKILLS/validation/SKILL.md"
-          ]
-        },
-        {
-          "patterns": [
-            "DATA/**"
-          ],
-          "skills": [
-            "SKILLS/data/SKILL.md"
-          ]
-        },
-        {
-          "patterns": [
-            "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
-          ],
-          "skills": [
-            "SKILLS/research/SKILL.md"
-          ]
-        },
-        {
-          "patterns": [
-            "CENTRAL/WORKSPACE_POLICY.md",
-            "CENTRAL/SKILL_ROUTING_POLICY.json",
-            "SKILLS/**",
-            "tools/**",
-            ".github/**",
-            "AGENTS.md",
-            "README.md"
-          ],
-          "skills": [
-            "SKILLS/workspace-hygiene/SKILL.md",
-            "SKILLS/rule_audit/SKILL.md",
-            "SKILLS/backup/SKILL.md"
-          ]
-        }
-      ],
+      "path_skill_requirements": [],
       "skill_responsibility": {
         "when_owner": "CENTRAL/WORKSPACE_POLICY.md",
         "how_owner": "selected SKILLS/*/SKILL.md",
@@ -749,7 +698,175 @@
         "tests.test_dispatch_running_lock",
         "tests.test_remote_governance_verification",
         "tests.test_terminal_workflow_reliability"
-      ]
+      ],
+      "action_owner_routing": {
+        "schema_version": 2,
+        "mutation_field": "scope_paths",
+        "read_field": "read_paths",
+        "action_field": "task_actions",
+        "implicit_lifecycle_paths": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+        ],
+        "generated_task_suffixes": [
+          ".md",
+          ".json",
+          ".rollback.json",
+          ".jev.json"
+        ],
+        "actions": {
+          "MODEL_VALIDATE": [
+            "SKILLS/validation/SKILL.md"
+          ],
+          "MODEL_SEMANTIC_CHANGE": [
+            "SKILLS/validation/SKILL.md"
+          ],
+          "DATA_READINESS": [
+            "SKILLS/data/SKILL.md"
+          ],
+          "DATA_CERTIFY": [
+            "SKILLS/data/SKILL.md"
+          ],
+          "DATA_SEMANTIC_CHANGE": [
+            "SKILLS/data/SKILL.md"
+          ],
+          "GOVERNANCE_SEMANTICS": [
+            "SKILLS/workspace-hygiene/SKILL.md",
+            "SKILLS/rule_audit/SKILL.md"
+          ],
+          "HISTORY_REWRITE": [
+            "SKILLS/workspace-hygiene/SKILL.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "SKILLS/backup/SKILL.md"
+          ],
+          "UNIQUE_LOCAL_MUTATION": [
+            "SKILLS/backup/SKILL.md"
+          ],
+          "EXTERNAL_MUTATION": [
+            "SKILLS/backup/SKILL.md"
+          ],
+          "RAW_REPRESENTATION_MUTATION": [
+            "SKILLS/backup/SKILL.md"
+          ],
+          "UNIQUE_EVIDENCE_DELETE": [
+            "SKILLS/workspace-hygiene/SKILL.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "SKILLS/backup/SKILL.md"
+          ],
+          "FREEZE": [
+            "SKILLS/validation/SKILL.md"
+          ],
+          "PRODUCTION": [
+            "SKILLS/validation/SKILL.md",
+            "SKILLS/data/SKILL.md"
+          ]
+        },
+        "owners": [
+          {
+            "owner": "LIFECYCLE_STATE",
+            "patterns": [
+              "CENTRAL/CURRENT_STATUS.md",
+              "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+              "CENTRAL/MAINLINE_AUTHORIZATION.json",
+              "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+            ],
+            "skills": []
+          },
+          {
+            "owner": "NAVIGATION",
+            "patterns": [
+              "README.md",
+              "AGENTS.md"
+            ],
+            "skills": [
+              "SKILLS/workspace-hygiene/SKILL.md"
+            ]
+          },
+          {
+            "owner": "MODEL_AUTHORITY",
+            "patterns": [
+              "MODEL/**",
+              "CODE/research/**",
+              "tools/model_*.py",
+              "tools/migrate_model*.py"
+            ],
+            "skills": [
+              "SKILLS/validation/SKILL.md"
+            ]
+          },
+          {
+            "owner": "DATA_AUTHORITY",
+            "patterns": [
+              "DATA/*.md",
+              "DATA/*.csv",
+              "DATA/*.json",
+              "DATA/raw/**",
+              "DATA/source/**",
+              "DATA/sources/**",
+              "tools/data_*.py"
+            ],
+            "skills": [
+              "SKILLS/data/SKILL.md"
+            ]
+          },
+          {
+            "owner": "RESEARCH_AUTHORITY",
+            "patterns": [
+              "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+            ],
+            "skills": [
+              "SKILLS/research/SKILL.md"
+            ]
+          },
+          {
+            "owner": "GOVERNANCE_POLICY_ENFORCEMENT",
+            "patterns": [
+              "CENTRAL/WORKSPACE_POLICY.md",
+              "CENTRAL/DISPATCH_CONTRACT.md",
+              "CENTRAL/SKILL_ROUTING_POLICY.json",
+              "CENTRAL/AI_RUNTIME_LEVELS.json",
+              "SKILLS/**",
+              ".github/**",
+              "tools/skill_router.py",
+              "tools/workflow_policy_projection.py",
+              "tools/execution_readiness.py",
+              "tools/do_job_preflight.ps1",
+              "tools/finalize_dispatch.ps1",
+              "tools/ack_dispatch.ps1",
+              "tools/validate_*",
+              "tools/job_controller.py",
+              "tools/set_executor_status.ps1",
+              "tools/gpt_dispatch*",
+              "tools/remote_governance_verification.py",
+              "CENTRAL/**"
+            ],
+            "skills": [
+              "SKILLS/workspace-hygiene/SKILL.md",
+              "SKILLS/rule_audit/SKILL.md"
+            ]
+          },
+          {
+            "owner": "EVIDENCE",
+            "patterns": [
+              "RESULTS/**",
+              "DATA/derived/**"
+            ],
+            "skills": []
+          },
+          {
+            "owner": "IMPLEMENTATION",
+            "patterns": [
+              "CODE/**",
+              "tools/**",
+              "tests/**"
+            ],
+            "skills": []
+          }
+        ],
+        "reuse": "Exact task/input/base/status, Skill semantics, check/command/source and relevant input fingerprint; unknown inputs require fresh execution."
+      }
     },
     "runtime_mapping_source": "CENTRAL/AI_RUNTIME_LEVELS.json",
     "runtime_mapping_sha256": "0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277"
@@ -762,21 +879,18 @@
     "governance_repair": [
       "workspace-hygiene",
       "rule_audit",
-      "backup",
       "rule_audit",
       "workspace-hygiene"
     ],
     "repository_cleanup": [
       "workspace-hygiene",
       "rule_audit",
-      "backup",
       "cleanup",
       "workspace-hygiene"
     ],
     "architecture_cleanup": [
       "workspace-hygiene",
       "rule_audit",
-      "backup",
       "cleanup",
       "rule_audit",
       "workspace-hygiene"
@@ -853,49 +967,7 @@
     "freeze_validation",
     "release"
   ],
-  "path_skill_requirements": [
-    {
-      "patterns": [
-        "MODEL/**",
-        "CODE/**"
-      ],
-      "skills": [
-        "SKILLS/validation/SKILL.md"
-      ]
-    },
-    {
-      "patterns": [
-        "DATA/**"
-      ],
-      "skills": [
-        "SKILLS/data/SKILL.md"
-      ]
-    },
-    {
-      "patterns": [
-        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
-      ],
-      "skills": [
-        "SKILLS/research/SKILL.md"
-      ]
-    },
-    {
-      "patterns": [
-        "CENTRAL/WORKSPACE_POLICY.md",
-        "CENTRAL/SKILL_ROUTING_POLICY.json",
-        "SKILLS/**",
-        "tools/**",
-        ".github/**",
-        "AGENTS.md",
-        "README.md"
-      ],
-      "skills": [
-        "SKILLS/workspace-hygiene/SKILL.md",
-        "SKILLS/rule_audit/SKILL.md",
-        "SKILLS/backup/SKILL.md"
-      ]
-    }
-  ],
+  "path_skill_requirements": [],
   "skill_responsibility": {
     "when_owner": "CENTRAL/WORKSPACE_POLICY.md",
     "how_owner": "selected SKILLS/*/SKILL.md",
@@ -907,5 +979,173 @@
     "tests.test_dispatch_running_lock",
     "tests.test_remote_governance_verification",
     "tests.test_terminal_workflow_reliability"
-  ]
+  ],
+  "action_owner_routing": {
+    "schema_version": 2,
+    "mutation_field": "scope_paths",
+    "read_field": "read_paths",
+    "action_field": "task_actions",
+    "implicit_lifecycle_paths": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+    ],
+    "generated_task_suffixes": [
+      ".md",
+      ".json",
+      ".rollback.json",
+      ".jev.json"
+    ],
+    "actions": {
+      "MODEL_VALIDATE": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "MODEL_SEMANTIC_CHANGE": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "DATA_READINESS": [
+        "SKILLS/data/SKILL.md"
+      ],
+      "DATA_CERTIFY": [
+        "SKILLS/data/SKILL.md"
+      ],
+      "DATA_SEMANTIC_CHANGE": [
+        "SKILLS/data/SKILL.md"
+      ],
+      "GOVERNANCE_SEMANTICS": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "HISTORY_REWRITE": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/backup/SKILL.md"
+      ],
+      "UNIQUE_LOCAL_MUTATION": [
+        "SKILLS/backup/SKILL.md"
+      ],
+      "EXTERNAL_MUTATION": [
+        "SKILLS/backup/SKILL.md"
+      ],
+      "RAW_REPRESENTATION_MUTATION": [
+        "SKILLS/backup/SKILL.md"
+      ],
+      "UNIQUE_EVIDENCE_DELETE": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/backup/SKILL.md"
+      ],
+      "FREEZE": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "PRODUCTION": [
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ]
+    },
+    "owners": [
+      {
+        "owner": "LIFECYCLE_STATE",
+        "patterns": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+        ],
+        "skills": []
+      },
+      {
+        "owner": "NAVIGATION",
+        "patterns": [
+          "README.md",
+          "AGENTS.md"
+        ],
+        "skills": [
+          "SKILLS/workspace-hygiene/SKILL.md"
+        ]
+      },
+      {
+        "owner": "MODEL_AUTHORITY",
+        "patterns": [
+          "MODEL/**",
+          "CODE/research/**",
+          "tools/model_*.py",
+          "tools/migrate_model*.py"
+        ],
+        "skills": [
+          "SKILLS/validation/SKILL.md"
+        ]
+      },
+      {
+        "owner": "DATA_AUTHORITY",
+        "patterns": [
+          "DATA/*.md",
+          "DATA/*.csv",
+          "DATA/*.json",
+          "DATA/raw/**",
+          "DATA/source/**",
+          "DATA/sources/**",
+          "tools/data_*.py"
+        ],
+        "skills": [
+          "SKILLS/data/SKILL.md"
+        ]
+      },
+      {
+        "owner": "RESEARCH_AUTHORITY",
+        "patterns": [
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+        ],
+        "skills": [
+          "SKILLS/research/SKILL.md"
+        ]
+      },
+      {
+        "owner": "GOVERNANCE_POLICY_ENFORCEMENT",
+        "patterns": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "SKILLS/**",
+          ".github/**",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/execution_readiness.py",
+          "tools/do_job_preflight.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/validate_*",
+          "tools/job_controller.py",
+          "tools/set_executor_status.ps1",
+          "tools/gpt_dispatch*",
+          "tools/remote_governance_verification.py",
+          "CENTRAL/**"
+        ],
+        "skills": [
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md"
+        ]
+      },
+      {
+        "owner": "EVIDENCE",
+        "patterns": [
+          "RESULTS/**",
+          "DATA/derived/**"
+        ],
+        "skills": []
+      },
+      {
+        "owner": "IMPLEMENTATION",
+        "patterns": [
+          "CODE/**",
+          "tools/**",
+          "tests/**"
+        ],
+        "skills": []
+      }
+    ],
+    "reuse": "Exact task/input/base/status, Skill semantics, check/command/source and relevant input fingerprint; unknown inputs require fresh execution."
+  }
 }

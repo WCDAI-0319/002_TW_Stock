@@ -32,7 +32,7 @@ class LeanValidationTests(unittest.TestCase):
 
     def metadata(self, task_class='governance_repair'):
         return {'task_id':'FIXTURE','task_class':task_class,
-                'use_skills':'SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md',
+                'use_skills':'SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md',
                 'dispatch_base_commit':'a'*40}
 
     def resolve(self, metadata):
@@ -43,7 +43,7 @@ class LeanValidationTests(unittest.TestCase):
         return getattr(router,name)
 
     def test_required_declared_skill_omission_is_not_silently_filled(self):
-        m=self.metadata();m['use_skills']='SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md'
+        m=self.metadata();m['use_skills']='SKILLS/workspace-hygiene/SKILL.md'
         with self.assertRaisesRegex(router.RoutingError,'omitted'):
             self.resolve(m)
 
@@ -65,7 +65,7 @@ class LeanValidationTests(unittest.TestCase):
 
     def test_changed_when_projection_cannot_be_second_owner(self):
         path=self.root/'CENTRAL/SKILL_ROUTING_POLICY.json'
-        p=json.loads(path.read_text());p['project_primary_skills']['governance_repair'].remove('SKILLS/backup/SKILL.md')
+        p=json.loads(path.read_text());p['project_primary_skills']['governance_repair'].append('SKILLS/backup/SKILL.md')
         path.write_text(json.dumps(p))
         with self.assertRaisesRegex(ProjectionError,'skill.*drift'):
             verify(self.root)
@@ -80,7 +80,7 @@ class LeanValidationTests(unittest.TestCase):
         def git(*a):return subprocess.check_output(['git',*a],cwd=self.root,text=True).strip()
         git('init','--initial-branch=main');git('config','core.autocrlf','false');git('config','user.name','fixture');git('config','user.email','fixture@example.invalid')
         git('add','.');git('commit','-m','unicode policy fixture');base=git('rev-parse','HEAD')
-        input_path=self.root/'input.md';input_path.write_text('task_class: governance_repair\nuse_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md\n')
+        input_path=self.root/'input.md';input_path.write_text('task_class: governance_repair\nuse_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md\n')
         result=subprocess.run([sys.executable,str(ROOT/'tools/skill_router.py'),'selection','--repo',str(self.root),'--input',str(input_path),'--base',base],capture_output=True,text=True)
         self.assertEqual(0,result.returncode,result.stdout+result.stderr)
 
@@ -232,10 +232,10 @@ class CommittedCompletionFixtures(unittest.TestCase):
         contract['universal_ci_tests']=['tests.fixture_universal']
         path.write_text(re.sub(r'```workflow-routing-projection\s*\n.*?\n```',lambda _: '```workflow-routing-projection\n'+json.dumps(contract)+'\n```',text,flags=re.S),encoding='utf-8');generate(self.root)
         policy=router.load_policy(self.root/'CENTRAL/SKILL_ROUTING_POLICY.json')
-        (self.root/'.gitignore').write_text('executed.txt\n')
+        (self.root/'.gitignore').write_text('executed.txt\n**/__pycache__/\n')
         git('init','--initial-branch=main');git('config','core.autocrlf','false');git('config','user.name','fixture');git('config','user.email','fixture@example.invalid')
         git('add','.');git('commit','-m','base');base=git('rev-parse','HEAD')
-        metadata={'task_id':'FIXTURE','task_class':'governance_audit','use_skills':'SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md','dispatch_base_commit':base,'input_blob':'b'*40,'status':'COMPLETE','terminal_status_sync_token':'FIXTURETOKEN'}
+        metadata={'task_id':'FIXTURE','task_class':'governance_audit','use_skills':'SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md','dispatch_base_commit':base,'input_blob':'b'*40,'status':'COMPLETE','terminal_status_sync_token':'FIXTURETOKEN','scope_paths':'report.md, terminal.json'}
         completion=router.execute_skill_checks(self.root,metadata,policy,input_blob='b'*40,status='COMPLETE',evidence='report.md')
         manifest={'task_id':'FIXTURE','authorized_input_blob':'b'*40,'base_commit':base,'status':'COMPLETE','terminal_status_sync_token':'FIXTURETOKEN','terminal_evidence':'report.md','skill_completion':completion}
         (self.root/'report.md').write_text('Task: FIXTURE\nStatus: COMPLETE\nterminal_status_sync_token: FIXTURETOKEN\n')

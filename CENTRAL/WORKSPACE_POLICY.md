@@ -51,8 +51,8 @@ WORKSPACE_POLICY is the sole WHEN owner. Selected project Skills solely own HOW:
 | Situation / task_class | Required project Skills |
 |---|---|
 | governance_audit | workspace-hygiene, rule_audit |
-| governance_repair | workspace-hygiene, rule_audit, backup |
-| repository_cleanup / architecture_cleanup | workspace-hygiene, rule_audit, backup, cleanup |
+| governance_repair | workspace-hygiene, rule_audit; Backup only for a declared protected rollback need |
+| repository_cleanup / architecture_cleanup | workspace-hygiene, rule_audit, cleanup; Backup only for a declared protected rollback need |
 | research_data | research, data |
 | research / data | corresponding research / data Skill |
 | validation / freeze_validation; Candidate, baseline or model lifecycle change | validation |
@@ -61,11 +61,14 @@ WORKSPACE_POLICY is the sole WHEN owner. Selected project Skills solely own HOW:
 | release; explicitly authorized production milestone | workspace-hygiene, backup, data, validation, performance, release |
 | documentation / ordinary code / review | declared task-class supporting methods; affected paths add only the required project owner |
 
-The one machine block below projects this table and existing task classes/bundles; it is part of this policy. `path_skill_requirements` catches changed-owner omissions at terminal, including a misclassified documentation task changing MODEL/CODE. Task class plus changed paths must select every required procedure. Optional dispatch `scope_paths` contains exact comma-separated affected repo-relative paths and is checked before acquisition; terminal/CI also check the actual Git delta. A declared `use_skills` list missing a required project Skill is STOP; irrelevant extra project Skills are rejected. An omitted project declaration for a routed project task is also STOP. Global supporting methods retain exact-name precedence and explicit override/addition behavior; they cannot remove a project requirement. `required_skills` validates exact paths and cannot substitute for actual procedure selection.
+The one machine block below is the checked Action x Owner x Invalidation contract. `scope_paths` means intended mutation scope only; optional `read_paths` identifies read/evidence inputs and never selects a project Skill. Optional comma-separated `task_actions` names explicit domain or protected rollback actions from this contract. Unknown or duplicate actions fail closed. Reading README/AGENTS/MODEL/DATA/CODE/governance files never triggers their owner. Purpose, actual mutation owner and explicit action select required procedures. Navigation receives lightweight workspace/reference integrity; ordinary lifecycle/status writes receive generic identity/scope integrity. A semantic governance change through navigation or an otherwise lifecycle-only file must declare GOVERNANCE_SEMANTICS; ordinary state synchronization carries no such meaning. Model/Candidate/Freeze semantic changes or MODEL_VALIDATE require Validation; data/source/PIT changes or DATA_READINESS/DATA_CERTIFY require Data. Generic implementation follows the affected behavior and task actions, rather than treating every tools/CODE path as governance/model authority. Evidence output alone selects no domain owner.
 
-Governance repair, repository/architecture cleanup, Candidate/Freeze validation and release are major nodes: the selected Skills execute their own major/full checks. Dependency composition is encoded once here; no Skill copies another Skill's procedure. Read-only audits and simple verification do not expand to unrelated validation/data/research work. Terminal changed-owner checks can require a missing Skill but cannot grant new task authority.
+Terminal/CI compare the actual delta with declared mutation scope, allowing only the canonical generic lifecycle paths and exact task-named generated receipts. Undeclared mutations fail closed even when a read path or executor-written inventory names them. Changed owner procedures remain mandatory and never grant new task authority. Required/use Skills must match the selected set exactly. During an already acquired legacy lock, only the verified exact dispatch-base selection may remain frozen; new required mutation owners cannot be omitted. New READY uses the current base's contract. Global supporting methods cannot remove project requirements.
 
-Selected Skills declare their executable post-checks and manual evidence requirements in their own `skill-postchecks` block. Their completion receipts bind exact task/input/base/status, Skill and command-source hashes, check results and evidence. All terminal statuses require successful closure post-checks and evidence-integrity observations; these prove legal closure, not successful task work. COMPLETE requires all selected work completed; FAILED/BLOCKED retain honest failed/skipped work with reasons in the primary evidence. Generic lifecycle verifies this completeness/integrity, never independently selects or runs domain validators. Remote CI runs universal lifecycle tests and only selected Skills' declared checks for the exact committed task; missing, stale or inconsistent receipts fail closed.
+Selected Skills own HOW and their full/major checks. At the final stable relevant state, the executor runs selected checks once. Each receipt binds task/input/base/status, Skill/check/command semantics and sources, relevant target/input hashes, checked-state fingerprint and output/result hash. Skill source bytes remain bound; unchanged check definitions may reuse when only another check declaration changes, while changed shared Skill prose/preconditions invalidate all its checks. Unknown or undeclared input scope is fresh-required. A missing, failed or incomplete result, changed relevant inputs/checker/command/Skill semantics, explicit fresh acceptance or named high-risk reserved gate invalidates only the affected predicate. Reuse is recorded as REUSE_PRIOR_PASS; it never pretends a new execution occurred. Mutation ordering should finish shared invalidators before final checks; conceptual pre/post labels do not require duplicate executions.
+
+Terminal/finalizer verifies receipts without rerunning unchanged domain checks. Exact-SHA remote CI always checks task/input/base/status/token/SHA, actual scope, receipt integrity and lightweight domain-neutral lifecycle tests; it reuses unchanged selected PASS receipts and executes only invalidated or explicitly fresh-required selected checks. No domain suite may be hidden in generic CI. Stale or missing terminal/manual evidence fails closed. These closure checks do not imply successful task work, promotion or release. COMPLETE requires all authorized work complete; FAILED/BLOCKED preserve honest failed/skipped work and reasons.
+
 
 Only selected Skills are read for execution. Rule Audit reads other affected owner files solely when its approved audit scope needs them; that is source inspection, not invoking those Skills. Unchanged verified pointers remain reusable and RESULTS/HISTORY stay cold/on-demand.
 
@@ -77,9 +80,9 @@ GitHub is the durable project truth. The user owns reserved decisions; ChatGPT c
 
 The shared lifecycle is RECOVER -> SCENARIO INVENTORY -> PREAUTHORIZATION CHECK -> TASK CLASSIFICATION -> SKILL/RUNTIME/JEV ROUTING -> READY -> RUNNING -> BOUNDED WORK UNITS -> DETERMINISTIC VALIDATION -> MATERIAL JEV CHECKPOINT -> COMPLETE -> AUTHORIZED CONTINUATION OR USER GATE. READY publication belongs to the authorized control plane; Codex remains the single canonical writer after its atomic RUNNING lock. Internal checkpoints do not terminate a Roadmap-Job lock.
 
-Before freezing a new Job or material governance/architecture task, the coordinator records a concise Scenario Inventory. The active Contract exposes each foreseeable decision's scenario, permitted action and paths, actor, guards, evidence, rollback, and escalation as `PREAUTHORIZED`, `PREAUTHORIZED_WITH_GUARDS`, or `RESERVED_USER_DECISION`. A new situation first tests membership in an approved class; uncertainty does not silently expand the class. Routine same-Job continuation, deterministic checks, mechanical repairs, bounded candidates, and lawful next experiments are preauthorized within the Contract. Research-baseline adoption is guarded only when that Contract explicitly grants it and exact evidence passes; evidence-dominant same-Job research-baseline adoption is autonomous under the effective Job authority, with model lifecycle/source validation preserved; unresolved material trade-offs remain reserved. Guarded governance MOVE/MERGE/ARCHIVE/SLIM requires classification, canonical-owner and reference checks, scoped backup, and preservation of unique evidence. Freeze/production, cross-Job transition, 2026 access, hard-guard relaxation, new paid access or credentials, unique-evidence deletion, irreversible action, and unresolved material strategy choices remain user decisions. A child unit inherits approval and does not create a second gate.
+Before freezing a new Job or material governance/architecture task, the coordinator records a concise Scenario Inventory. The active Contract exposes each foreseeable decision's scenario, permitted action and paths, actor, guards, evidence, rollback, and escalation as `PREAUTHORIZED`, `PREAUTHORIZED_WITH_GUARDS`, or `RESERVED_USER_DECISION`. A new situation first tests membership in an approved class; uncertainty does not silently expand the class. Routine same-Job continuation, deterministic checks, mechanical repairs, bounded candidates, and lawful next experiments are preauthorized within the Contract. Research-baseline adoption is guarded only when that Contract explicitly grants it and exact evidence passes; evidence-dominant same-Job research-baseline adoption is autonomous under the effective Job authority, with model lifecycle/source validation preserved; unresolved material trade-offs remain reserved. Guarded governance MOVE/MERGE/ARCHIVE/SLIM requires classification, canonical-owner/reference checks, proven exact rollback and preservation of unique evidence; Backup is selected only for a protected rollback need. Freeze/production, cross-Job transition, 2026 access, hard-guard relaxation, new paid access or credentials, unique-evidence deletion, irreversible action, and unresolved material strategy choices remain user decisions. A child unit inherits approval and does not create a second gate.
 
-Skill bundles are workflow composition, not a master governance skill: `governance_audit` = workspace-hygiene -> rule_audit; `governance_repair` = workspace-hygiene -> rule_audit -> backup before mutation -> repair -> workspace-hygiene; `repository_cleanup` = workspace-hygiene -> rule_audit classification -> backup -> cleanup -> workspace-hygiene; `architecture_cleanup` adds a final rule_audit. Add data only when DATA meaning, provenance, ownership, or readiness is in scope. Backup protects rollback; rule_audit decides governance semantics; cleanup executes a classified disposition; workspace-hygiene observes actual state. Dispatches normally state WHAT, task_class, and only genuinely needed project skills.
+Skill bundles are workflow composition, not a master governance skill: `governance_audit` = workspace-hygiene -> rule_audit; `governance_repair` = workspace-hygiene -> rule_audit -> protected rollback when required -> repair -> workspace-hygiene; `repository_cleanup` = workspace-hygiene -> rule_audit classification -> protected rollback when required -> cleanup -> workspace-hygiene; `architecture_cleanup` adds a final rule_audit. Add data only when DATA meaning, provenance, ownership, or readiness is in scope. Backup protects rollback; rule_audit decides governance semantics; cleanup executes a classified disposition; workspace-hygiene observes actual state. Dispatches normally state WHAT, task_class, and only genuinely needed project skills.
 
 Jev delegation is `DECIDE` for low-risk reversible noncanonical read/routing choices, `DECIDE_WITH_GUARDS` for an allowlisted reversible repo action after deterministic guards and backup, and `ADVISE_ONLY` for canonical authority, PIT/source certification, hard PASS/FAIL, Freeze/production, cross-Job transitions, unique-evidence deletion, and other reserved gates. Invoke compact batch classification only for material ambiguity; unchanged decision-class plus evidence fingerprint may reuse a cached answer. A deterministic unique answer, irrelevant checkpoint, unavailable credential, or malformed response records an explicit skip/fallback. Never invent a confidence cutoff or treat advice as authority. Only already permitted local Jev credentials may be used transiently in process memory; never print or persist a value.
 
@@ -97,21 +100,18 @@ The following machine block is the human-owned routing contract. `tools/workflow
     "governance_repair": [
       "workspace-hygiene",
       "rule_audit",
-      "backup",
       "rule_audit",
       "workspace-hygiene"
     ],
     "repository_cleanup": [
       "workspace-hygiene",
       "rule_audit",
-      "backup",
       "cleanup",
       "workspace-hygiene"
     ],
     "architecture_cleanup": [
       "workspace-hygiene",
       "rule_audit",
-      "backup",
       "cleanup",
       "rule_audit",
       "workspace-hygiene"
@@ -224,19 +224,16 @@ The following machine block is the human-owned routing contract. `tools/workflow
     ],
     "governance_repair": [
       "SKILLS/workspace-hygiene/SKILL.md",
-      "SKILLS/rule_audit/SKILL.md",
-      "SKILLS/backup/SKILL.md"
+      "SKILLS/rule_audit/SKILL.md"
     ],
     "repository_cleanup": [
       "SKILLS/workspace-hygiene/SKILL.md",
       "SKILLS/rule_audit/SKILL.md",
-      "SKILLS/backup/SKILL.md",
       "SKILLS/cleanup/SKILL.md"
     ],
     "architecture_cleanup": [
       "SKILLS/workspace-hygiene/SKILL.md",
       "SKILLS/rule_audit/SKILL.md",
-      "SKILLS/backup/SKILL.md",
       "SKILLS/cleanup/SKILL.md"
     ],
     "research": [
@@ -318,49 +315,7 @@ The following machine block is the human-owned routing contract. `tools/workflow
     "freeze_validation",
     "release"
   ],
-  "path_skill_requirements": [
-    {
-      "patterns": [
-        "MODEL/**",
-        "CODE/**"
-      ],
-      "skills": [
-        "SKILLS/validation/SKILL.md"
-      ]
-    },
-    {
-      "patterns": [
-        "DATA/**"
-      ],
-      "skills": [
-        "SKILLS/data/SKILL.md"
-      ]
-    },
-    {
-      "patterns": [
-        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
-      ],
-      "skills": [
-        "SKILLS/research/SKILL.md"
-      ]
-    },
-    {
-      "patterns": [
-        "CENTRAL/WORKSPACE_POLICY.md",
-        "CENTRAL/SKILL_ROUTING_POLICY.json",
-        "SKILLS/**",
-        "tools/**",
-        ".github/**",
-        "AGENTS.md",
-        "README.md"
-      ],
-      "skills": [
-        "SKILLS/workspace-hygiene/SKILL.md",
-        "SKILLS/rule_audit/SKILL.md",
-        "SKILLS/backup/SKILL.md"
-      ]
-    }
-  ],
+  "path_skill_requirements": [],
   "skill_responsibility": {
     "when_owner": "CENTRAL/WORKSPACE_POLICY.md",
     "how_owner": "selected SKILLS/*/SKILL.md",
@@ -372,7 +327,175 @@ The following machine block is the human-owned routing contract. `tools/workflow
     "tests.test_dispatch_running_lock",
     "tests.test_remote_governance_verification",
     "tests.test_terminal_workflow_reliability"
-  ]
+  ],
+  "action_owner_routing": {
+    "schema_version": 2,
+    "mutation_field": "scope_paths",
+    "read_field": "read_paths",
+    "action_field": "task_actions",
+    "implicit_lifecycle_paths": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+    ],
+    "generated_task_suffixes": [
+      ".md",
+      ".json",
+      ".rollback.json",
+      ".jev.json"
+    ],
+    "actions": {
+      "MODEL_VALIDATE": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "MODEL_SEMANTIC_CHANGE": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "DATA_READINESS": [
+        "SKILLS/data/SKILL.md"
+      ],
+      "DATA_CERTIFY": [
+        "SKILLS/data/SKILL.md"
+      ],
+      "DATA_SEMANTIC_CHANGE": [
+        "SKILLS/data/SKILL.md"
+      ],
+      "GOVERNANCE_SEMANTICS": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "HISTORY_REWRITE": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/backup/SKILL.md"
+      ],
+      "UNIQUE_LOCAL_MUTATION": [
+        "SKILLS/backup/SKILL.md"
+      ],
+      "EXTERNAL_MUTATION": [
+        "SKILLS/backup/SKILL.md"
+      ],
+      "RAW_REPRESENTATION_MUTATION": [
+        "SKILLS/backup/SKILL.md"
+      ],
+      "UNIQUE_EVIDENCE_DELETE": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/backup/SKILL.md"
+      ],
+      "FREEZE": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "PRODUCTION": [
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ]
+    },
+    "owners": [
+      {
+        "owner": "LIFECYCLE_STATE",
+        "patterns": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+        ],
+        "skills": []
+      },
+      {
+        "owner": "NAVIGATION",
+        "patterns": [
+          "README.md",
+          "AGENTS.md"
+        ],
+        "skills": [
+          "SKILLS/workspace-hygiene/SKILL.md"
+        ]
+      },
+      {
+        "owner": "MODEL_AUTHORITY",
+        "patterns": [
+          "MODEL/**",
+          "CODE/research/**",
+          "tools/model_*.py",
+          "tools/migrate_model*.py"
+        ],
+        "skills": [
+          "SKILLS/validation/SKILL.md"
+        ]
+      },
+      {
+        "owner": "DATA_AUTHORITY",
+        "patterns": [
+          "DATA/*.md",
+          "DATA/*.csv",
+          "DATA/*.json",
+          "DATA/raw/**",
+          "DATA/source/**",
+          "DATA/sources/**",
+          "tools/data_*.py"
+        ],
+        "skills": [
+          "SKILLS/data/SKILL.md"
+        ]
+      },
+      {
+        "owner": "RESEARCH_AUTHORITY",
+        "patterns": [
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+        ],
+        "skills": [
+          "SKILLS/research/SKILL.md"
+        ]
+      },
+      {
+        "owner": "GOVERNANCE_POLICY_ENFORCEMENT",
+        "patterns": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "SKILLS/**",
+          ".github/**",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/execution_readiness.py",
+          "tools/do_job_preflight.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/validate_*",
+          "tools/job_controller.py",
+          "tools/set_executor_status.ps1",
+          "tools/gpt_dispatch*",
+          "tools/remote_governance_verification.py",
+          "CENTRAL/**"
+        ],
+        "skills": [
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md"
+        ]
+      },
+      {
+        "owner": "EVIDENCE",
+        "patterns": [
+          "RESULTS/**",
+          "DATA/derived/**"
+        ],
+        "skills": []
+      },
+      {
+        "owner": "IMPLEMENTATION",
+        "patterns": [
+          "CODE/**",
+          "tools/**",
+          "tests/**"
+        ],
+        "skills": []
+      }
+    ],
+    "reuse": "Exact task/input/base/status, Skill semantics, check/command/source and relevant input fingerprint; unknown inputs require fresh execution."
+  }
 }
 ```
 
@@ -564,7 +687,7 @@ Daily Action Plan should include ticker, action, buy/sell/hold/cancel, trigger, 
 
 ## Backup
 
-Backup owns only scoped snapshot, manifest, rollback note, and backup index. Governance, workflow, authority-map, repository-structure, or file/folder architecture changes require a backup before mutation after bootstrap is complete.
+Backup owns only exact rollback pins/manifests, necessary unreconstructible bytes, restore verification and rollback notes. Ordinary tracked edits use the reachable exact Git base/blob, with no physical backup generation. Select Backup for history-unreachability, unique non-Git/local state, external state, unreconstructible raw representation or a destructive unique-evidence guard requiring retained rollback. The procedure chooses a verified Git pin/manifest and compact reconstruction metadata before physical copies; copy only bytes Git plus that exact metadata cannot reproduce. Declaration/selection grants no reserved action approval.
 
 Genesis Backup is required after bootstrap audits and GitHub verification.
 

@@ -407,7 +407,7 @@ class CommittedTaskSparseRecoveryTests(unittest.TestCase):
             dest=root/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(d),encoding='utf8')
         skills='SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md'
         metadata={'task_id':'CURRENT','status':'COMPLETE','task_class':'governance_repair','dispatch_base_commit':'b'*40,
-          'input_blob':'a'*40,'use_skills':skills,'scope_paths':'CENTRAL/WORKSPACE_POLICY.md'}
+          'input_blob':'a'*40,'use_skills':skills,'scope_paths':'CENTRAL/WORKSPACE_POLICY.md','task_actions':'RAW_REPRESENTATION_MUTATION'}
         write('CENTRAL/SKILL_ROUTING_POLICY.json',json.loads(POLICY_PATH.read_text(encoding='utf8')))
         pointer={'task_id':'CURRENT','status':'COMPLETE','base_commit':'b'*40,'current_task':metadata,
           'terminal_manifest':'DATA/derived/current/terminal_manifest.json','terminal_evidence':'RESULTS/CURRENT.md'}

@@ -347,6 +347,7 @@ class DispatchConstructionTests(unittest.TestCase):
                 'authority_mode': 'GOVERNANCE_REOPEN', 'job_contract': 'CENTRAL/ACTIVE_JOB_CONTRACT.json',
                 'execution_scope': 'ROADMAP_JOB', 'uses_2026_outcomes': 'false',
                 'scope_paths': 'MODEL/**, CODE/**, DATA/**', 'use_skills': skills, 'required_skills': skills,
+                'task_actions': 'DATA_SEMANTIC_CHANGE, UNIQUE_LOCAL_MUTATION',
                 'executor_thread_id': 'fixture-thread', 'execution_checkout': str(root),
                 'recommended_level': 'LEVEL_4', 'recommended_runtime_display': 'GPT-6.1 Sol / XHigh',
                 'terminal_status_sync_token': 'FIXTURE', 'ingress': 'DATA/Download/grant.md'}
@@ -415,7 +416,8 @@ class DispatchConstructionTests(unittest.TestCase):
         from tools.skill_router import required_project_skills, load_policy
         policy = load_policy(ROOT / 'CENTRAL/SKILL_ROUTING_POLICY.json')
         metadata = {'task_class': 'repository_cleanup',
-                    'scope_paths': 'MODEL/**, CODE/**, DATA/**, CENTRAL/WORKSPACE_POLICY.md'}
+                    'scope_paths': 'MODEL/**, CODE/**, DATA/**, CENTRAL/WORKSPACE_POLICY.md',
+                    'task_actions': 'DATA_SEMANTIC_CHANGE, UNIQUE_LOCAL_MUTATION'}
         self.assertEqual({
             'SKILLS/workspace-hygiene/SKILL.md', 'SKILLS/rule_audit/SKILL.md',
             'SKILLS/backup/SKILL.md', 'SKILLS/cleanup/SKILL.md',

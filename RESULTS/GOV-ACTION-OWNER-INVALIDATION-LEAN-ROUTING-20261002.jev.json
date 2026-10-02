@@ -1,0 +1,516 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002",
+  "plausible_next_step": true,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1d75cbb852acf90d18f63ce7edb5b27e9a989081e3d891b1aa978a4c3e7ad95e"
+      },
+      "input_fingerprint": "1d75cbb852acf90d18f63ce7edb5b27e9a989081e3d891b1aa978a4c3e7ad95e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a6258ea54ec1cf38547d912f807cc3392d57e8089afeb64734f4173b649dfa06"
+      },
+      "input_fingerprint": "a6258ea54ec1cf38547d912f807cc3392d57e8089afeb64734f4173b649dfa06",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9cdfc8ea1bb5db180f07113561a0661b582f435f6751281ce0a265e0db51632a"
+      },
+      "input_fingerprint": "9cdfc8ea1bb5db180f07113561a0661b582f435f6751281ce0a265e0db51632a",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "3934f126b2007723cc3c47cb221c364c5c3bcb87ab98f76014738a3c986d492b"
+      },
+      "input_fingerprint": "3934f126b2007723cc3c47cb221c364c5c3bcb87ab98f76014738a3c986d492b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "8251c437514e65cc636b9ebc49803c336c6a6b9ae9b891fa377c620eedcbad55"
+      },
+      "input_fingerprint": "8251c437514e65cc636b9ebc49803c336c6a6b9ae9b891fa377c620eedcbad55",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7f6b431cf57d86eb7480c628654e59b14e68dc29ab1f58a3d76de4138d761f2d"
+      },
+      "input_fingerprint": "7f6b431cf57d86eb7480c628654e59b14e68dc29ab1f58a3d76de4138d761f2d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "79bc81a01c5113de272fde0a084ef2578d10fa7cb6d1da70b01ec70e48776e87"
+      },
+      "input_fingerprint": "79bc81a01c5113de272fde0a084ef2578d10fa7cb6d1da70b01ec70e48776e87",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "566e74984ae305510a07d5d50f00db9808e8be5f900cf1230ce85ded6c0d0151"
+      },
+      "input_fingerprint": "566e74984ae305510a07d5d50f00db9808e8be5f900cf1230ce85ded6c0d0151",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "a0b8b513d6571e2ebc949439a25eae434905c5a7edd5e26e845862f6e4dc386e"
+      },
+      "input_fingerprint": "a0b8b513d6571e2ebc949439a25eae434905c5a7edd5e26e845862f6e4dc386e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "09c7e0ef2e1c7b5e69ae12a7781f68c4b278dc93a23bb76edb91fff6ecf4fbfd"
+      },
+      "input_fingerprint": "09c7e0ef2e1c7b5e69ae12a7781f68c4b278dc93a23bb76edb91fff6ecf4fbfd",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only completion of the exact approved lean governance routing ingress.",
+        "evidence": [
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "tools/skill_router.py",
+          "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json"
+        ],
+        "choices": {
+          "COMPLETE_WITH_GUARDS": "Complete selected checks and exact CI/ACK.",
+          "NAME_EVIDENCE_GAP": "Identify a specific missing proof without granting research or reserved authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "2172114fa3ac1b3ded1e43ce7abcec91aa8f1d49c1f8aeaac5d35c35de936bee"
+      },
+      "input_fingerprint": "2172114fa3ac1b3ded1e43ce7abcec91aa8f1d49c1f8aeaac5d35c35de936bee",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "read_paths_never_trigger": true,
+        "owner_actions_required": true,
+        "zero_physical_backup_copies": true,
+        "reuse_or_affected_invalidation_only": true,
+        "one_original_lock": true,
+        "reserved_approvals_unchanged": true,
+        "no_automatic_ready": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "cross_year_regime_robustness": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "strongest_year_dependence": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "interaction_coverage_and_unresolved_interactions": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "parameter_neighborhood_stability": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "concentration_utilization_and_structural_side_effects": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "downside_and_mdd_behavior": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "turnover_cost_and_execution_sensitivity": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "benchmark_dependence": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "hindsight_and_leakage_risk": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "candidate_uniqueness_vs_alternatives": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "reproducibility_and_lineage_state": "UNCHANGED_NOT_RESEARCH_REASSESSED",
+    "unresolved_material_paths": "UNCHANGED_NOT_RESEARCH_REASSESSED"
+  },
+  "data_readiness": {
+    "definition_complete": "UNCHANGED",
+    "reference_complete": "UNCHANGED",
+    "bytes_present": "UNCHANGED",
+    "rebuildable": "UNCHANGED",
+    "replay_verified": "UNCHANGED_FROM_PRIOR_V4_TASK_NOT_RERUN",
+    "pit_certified": "UNCHANGED_PIT_PROXY_RESEARCH_ONLY",
+    "restore_tested": true,
+    "source_provenance_integrity": "UNCHANGED",
+    "decision_time_availability": "UNCHANGED",
+    "legacy_engine_or_semantic_incompatibility": "UNCHANGED",
+    "missing_source_bytes_or_coverage": "UNCHANGED",
+    "gap_impact_classification": {
+      "research_limits": "BLOCKING_PROMOTION"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "Separately authorized Job4 reopen preparation for Capital Rotation",
+    "gpt_coordinator_model_class": "GPT-6.1 Sol",
+    "gpt_reasoning_level": "xhigh",
+    "codex_execution_profile": "SOL_XHIGH",
+    "rationale": "Cross-module historical capital allocation requires the separate formal Job4 envelope and exact evidence.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "active control pair",
+      "CENTRAL/ROADMAP.md Job4",
+      "future exact task pointers"
+    ],
+    "cold_paths_to_avoid": [
+      "unrelated RESULTS/HISTORY",
+      "bootstrap archives",
+      "2026 outcomes"
+    ],
+    "expected_workload": "Preparation only until the separate exact READY/RUNNING authorization.",
+    "escalation_condition": "Reserved decisions or material source/causal/governance conflict.",
+    "jev_start_and_decision_classes": "Existing eligible typed checkpoints; deterministic fallback when adapter unavailable.",
+    "supporting_evidence_hashes": {
+      "CENTRAL/WORKSPACE_POLICY.md": "d46f39b9e8d9ae9c217d388a71b7aa762ddf1f80d2b18eb1f155b1f0b9181afd",
+      "CENTRAL/SKILL_ROUTING_POLICY.json": "6fdd2f03028171eea162b6ab00c9d72c2ba0b776f02f19be9b80d7531649b6e0",
+      "tools/skill_router.py": "ac2c0a74abb50726412faa5358cbde0efe7e9eceb0fc9c4f6f88a98bff16f469",
+      "RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.rollback.json": "162895ff770988f9f9eb730be4d7e63897603958066e77a8151a466bd7ac4b5d"
+    },
+    "advisory_only": true
+  }
+}

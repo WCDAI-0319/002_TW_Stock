@@ -294,6 +294,9 @@ function Test-RoadmapNextPhase([string]$RoadmapFile, [string]$FromJob, [string]$
 if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -cne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $remoteInboxBlob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
+foreach ($field in @('scope_paths','read_paths','task_actions')) {
+    if ($inbox[$field] -cne $state[$field]) { Stop-Preflight "READY_ACTION_PAIR_MISMATCH:$field" $ChangedPaths }
+}
 $executionScope = if ([string]::IsNullOrWhiteSpace($inbox.execution_scope)) { 'TASK' } else { $inbox.execution_scope.ToUpperInvariant() }
 if ($executionScope -notin @('TASK', 'ROADMAP_JOB')) { Stop-Preflight "unsupported execution_scope: $executionScope" $ChangedPaths }
 if (Test-Path $knownBlockersPath) {

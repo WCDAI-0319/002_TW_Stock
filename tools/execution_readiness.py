@@ -100,7 +100,7 @@ CONSTRUCTION_FIELDS = {
     'dispatch_base_commit', 'dispatch_parent_commit', 'mainline_job',
     'authority_mode', 'reopen_job', 'reopen_from_job', 'transition_from_job',
     'transition_to_job', 'job_contract', 'execution_scope', 'uses_2026_outcomes',
-    'scope_paths', 'use_skills', 'required_skills', 'additional_skills',
+    'scope_paths', 'read_paths', 'task_actions', 'use_skills', 'required_skills', 'additional_skills',
     'ingress', 'executor_thread_id', 'execution_checkout', 'recommended_level',
     'recommended_runtime_display', 'input_path', 'input_hash_or_blob',
     'runtime_model', 'runtime_reasoning_effort', 'execution_profile',
@@ -160,7 +160,7 @@ def assess_construction(repo, input_path, state_path, ingress_path=None):
     for key in required - {'status', 'scope_paths', 'use_skills'}:
         if state.get(key) != instruction[key]:
             raise ValueError('READY_PAIR_MISMATCH:' + key)
-    for key in ('scope_paths', 'reopen_job', 'reopen_from_job',
+    for key in ('scope_paths', 'read_paths', 'task_actions', 'reopen_job', 'reopen_from_job',
                 'transition_from_job', 'transition_to_job', 'ingress'):
         if state.get(key) != instruction.get(key):
             raise ValueError('READY_PAIR_MISMATCH:' + key)
@@ -182,7 +182,7 @@ def assess_construction(repo, input_path, state_path, ingress_path=None):
     contract, digest = canonical_contract(human)
     if (policy['workflow_projection']['sha256'] != digest or policy['workflow_projection']['contract'] != contract or
             any(policy.get(k) != contract.get(k) for k in
-                ('project_primary_skills', 'task_classes', 'path_skill_requirements', 'skill_responsibility'))):
+                ('project_primary_skills', 'task_classes', 'path_skill_requirements', 'skill_responsibility','action_owner_routing'))):
         raise ValueError('READY_BASE_POLICY_DRIFT')
     skills = required_project_skills(instruction, policy)
     selected = _project_tokens(_entries(instruction['use_skills']), policy)
@@ -193,7 +193,7 @@ def assess_construction(repo, input_path, state_path, ingress_path=None):
         raise ValueError('READY_REQUIRED_SKILL_MISMATCH')
     for relative in skills:
         git(root, 'cat-file', '-e', base + ':' + relative)
-    scopes = _entries(instruction['scope_paths'])
+    scopes = _entries(instruction['scope_paths'])+_entries(instruction.get('read_paths'))
     if any(p.startswith(('/', '\\')) or ':' in p or '..' in Path(p).parts for p in scopes):
         raise ValueError('READY_INVALID_SCOPE')
     authorization = json.loads(git(root, 'show', base + ':CENTRAL/MAINLINE_AUTHORIZATION.json'))

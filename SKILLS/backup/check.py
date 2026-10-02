@@ -72,8 +72,15 @@ def verify(root, terminal):
             if row.get('rollback_mode')=='PINNED_GIT':
                 if header[0]!=row.get('git_blob'):raise ValueError('pinned rollback blob mismatch: '+row['source'])
                 mode=row.get('raw_representation')
-                if mode not in {'GIT_BYTES','LF_TO_CRLF'}:raise ValueError('invalid rollback representation')
-                raw=before if mode=='GIT_BYTES' else before.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
+                if mode not in {'GIT_BYTES','LF_TO_CRLF','EOL_LAYOUT'}:raise ValueError('invalid rollback representation')
+                if mode=='EOL_LAYOUT':
+                    lines=before.replace(b'\r\n',b'\n').splitlines(keepends=True)
+                    positions=row.get('crlf_lines')
+                    if (not isinstance(positions,list) or any(type(n) is not int or n<0 or n>=len(lines) or not lines[n].endswith(b'\n') for n in positions)
+                        or positions!=sorted(set(positions))):raise ValueError('invalid raw EOL layout')
+                    selected=set(positions)
+                    raw=b''.join(line[:-1]+b'\r\n' if n in selected else line for n,line in enumerate(lines))
+                else:raw=before if mode=='GIT_BYTES' else before.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
             elif row.get('rollback_mode','PHYSICAL')=='PHYSICAL':
                 raw=local(root,row['backup']).read_bytes()
             else:raise ValueError('invalid rollback mode')

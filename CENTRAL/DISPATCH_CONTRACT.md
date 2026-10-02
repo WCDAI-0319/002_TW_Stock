@@ -23,16 +23,30 @@ runtime, readiness and write-scope tools retain their machine enforcement roles.
    `authority_mode` from those owners and the exact user grant. ACTIVE_JOB,
    GOVERNANCE_REOPEN and GOVERNANCE_TRANSITION are distinct existing paths;
    WORKSPACE_POLICY owns their lifecycle and permitted Job relationships.
-4. Declare truthful comma-separated `scope_paths` before Skill selection. Include
-   every intended changed owner, including governance/tooling/test/CI owners.
+4. Declare truthful comma-separated `scope_paths` for intended mutations only.
+   Put read/evidence pointers in optional `read_paths`; reading selects no owner
+   Skill. Declare explicit domain/protected actions using optional comma-separated
+   `task_actions` from the one policy contract, even when targets are read-only.
+   Include every intended changed owner, including governance/tooling/test/CI owners.
    Keep every metadata field in one contiguous top block before the first blank
    line or heading. Current parsers stop there. Reject duplicate keys.
-5. Derive project Skills from the exact-base task_class and path_skill_requirements
+5. Derive project Skills from the exact-base task purpose, mutation owner classes
+   and explicit `task_actions`
    through the existing skill_router selection functions. Task-class Skills are
-   derived; path-owner Skills are included because the declared scope requires
+   derived; owner/action Skills are included because the task requires
    them. Declare the exact set in use_skills and safety requirements in
    required_skills. Reject missing, irrelevant or duplicate project Skills.
    Hand-adding an irrelevant Skill cannot bypass routing.
+   Ordinary tracked reachable edits use exact Git rollback and select no Backup.
+   Declare a protected rollback action only for a verified history-unreachability,
+   unique non-Git/external/raw-state or destructive unique-evidence need. Selection
+   never approves a reserved action. An already acquired pre-migration lock retains
+   its verified exact-base selection/scope semantics; future READY uses the new base.
+   Terminal current_task records the original acquired `dispatch_lock_commit` as
+   a Git reference to the control-plane authority, never a copied dependency.
+   Receipt integrity compares routing metadata with the exact input_blob object;
+   CI fetches that exact lock object when needed. A hash label cannot substitute
+   for the original task/class/actions/mutation scope/Skill declaration.
 6. Bind reopen/transition ingress under `DATA/Download/` with exact
    USER_AUTHORIZED_REOPEN or USER_AUTHORIZED_TRANSITION metadata, including task,
    mode, target Job, from/to fields where applicable, ROADMAP_JOB scope and 2026

@@ -97,6 +97,13 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
       ]
     },
     {
@@ -109,6 +116,19 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
       ]
     },
     {
@@ -119,12 +139,29 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         "unittest",
         "tests.test_lean_validation",
         "tests.test_workflow_policy_projection",
-        "tests.test_skill_router_architecture_review"
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
       ],
       "sources": [
         "tests/test_lean_validation.py",
         "tests/test_workflow_policy_projection.py",
-        "tests/test_skill_router_architecture_review.py"
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
       ]
     }
   ],
@@ -171,6 +208,19 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         "tests/test_govauto2_continuation.py",
         "tests/test_job_scoped_controller.py",
         "tests/test_job2_autonomy_contract.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
       ]
     }
   ],

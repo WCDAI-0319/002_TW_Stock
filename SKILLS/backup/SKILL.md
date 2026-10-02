@@ -5,23 +5,26 @@ description: Procedure for backup after selection by CENTRAL/WORKSPACE_POLICY.md
 
 # Backup Skill
 
-WORKSPACE_POLICY solely selects this procedure. Complete the scoped rollback snapshot before the first authorized affected-owner mutation.
+WORKSPACE_POLICY solely selects this procedure. Prove the smallest exact rollback before the first authorized affected-owner mutation. Ordinary reachable Git edits do not create a physical backup generation.
 
 ## Procedure
 
-1. Create one timestamped folder under `HISTORY/backup/`.
-2. Copy every pre-change file in scope into that folder, preserving relative paths where practical.
-3. Record a manifest with source path, backup path, action, and pre-change hash or provenance note.
-4. Record purpose, scope, rollback note, and post-change verification status.
-5. Maintain `HISTORY/backup/BACKUP_HISTORY.md` as a thin index when backups become recurring.
-6. After changes, verify manifest coverage, source/destination hashes, and byte-for-byte rollback reachability; report missing coverage to rule_audit.
+1. Verify exact reachable base commits/blobs and the raw representation of the affected originals. Use Git rollback directly when sufficient.
+2. For a selected protected case, record one scoped rollback manifest with exact task/base/input, source blob, raw bytes/SHA256, representation and reachability. It may live with the exact task-named terminal receipts; no folder generation is required for Git pins.
+3. Try exact Git reconstruction, including compact raw representation metadata. Copy only unique bytes that those retained objects and metadata cannot reproduce; put necessary physical originals in one scoped rollback folder.
+4. Record purpose, rollback/restore instructions and readback verification. Extend the same manifest before another affected original is changed.
+5. Maintain a thin backup index only when a physical generation actually exists. Do not create an index or snapshot simply because the task is governance repair.
+6. Verify coverage, raw reconstruction hashes and retained-object reachability through the owned check; never infer reserved action permission from a rollback proof.
 
 Backup verifies that every listed source can be restored byte-for-byte. Governance meaning, audit PASS, and cleanup disposition belong to rule_audit and cleanup; backup reports coverage and rollback only.
 
-Current pre-lock/aborted external snapshots and canonical post-lock backups remain distinct. A validator grants no movement authority. For approved redundant-backup deduplication, exact retained bytes and a pinned Git rollback may replace another physical copy; retain the row inventory and raw-byte verification. Other governance edits keep the scoped originals and manifest.
+Current pre-lock/aborted external snapshots and canonical post-lock backups remain distinct. A validator grants no movement authority. Exact retained bytes and a verified Git rollback may replace redundant physical copies only within the authorized disposition; preserve unique evidence and the raw restore proof.
 
 A pinned row uses `rollback_mode: PINNED_GIT`, its exact base `git_blob`, raw
-byte count/SHA256, and `raw_representation: GIT_BYTES` or `LF_TO_CRLF`. The owned
+byte count/SHA256, and `raw_representation: GIT_BYTES`, `LF_TO_CRLF`, or
+`EOL_LAYOUT` with sorted unique zero-based `crlf_lines`. The latter restores a
+mixed line-ending layout from the exact normalized Git blob without copying its
+file content. The owned
 post-check reconstructs and hashes the raw original from that exact base object;
 it never accepts an unverified external path. Mixed raw bytes that cannot be
 reconstructed keep a physical scoped original. This index is the current task's
@@ -67,7 +70,8 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
       ],
       "sources": [
         "SKILLS/backup/check.py"
-      ]
+      ],
+      "inputs": ["@rollback_manifest", "@mutation_paths"]
     }
   ],
   "major_checks": [],
