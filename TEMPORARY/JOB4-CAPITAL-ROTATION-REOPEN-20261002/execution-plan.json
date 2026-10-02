@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 8,
   "amendments": [
     {
       "version": 2,
@@ -167,6 +167,54 @@
       "invalidated_checks": [],
       "added": [
         "W02_SOURCE_AUDIT"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "e64450cc714f3d93883e5d449e9bcc794f1cc24d01f9d0167812b9090158b7b5",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Verified W2 source audit permits a shared observed-universe research-data representation and state view; no Candidate, current model or baseline is formed by this data foundation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BOOK_BUILDER"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "1f3e32a7a63cab8eac596f3284b82e154f56e0c8c628e5a646f73f85d680194b",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Verified W2 source audit permits a shared observed-universe research-data representation and state view; no Candidate, current model or baseline is formed by this data foundation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BOOK_REQUEST"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 7,
+      "parent_plan_sha256": "b15e3ebd14ff30ef4469ee851fd7b4beb42a6f0522ff31d625aba8ce813bedf9",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Verified W2 source audit permits a shared observed-universe research-data representation and state view; no Candidate, current model or baseline is formed by this data foundation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BOOK_DATA"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "35a46c1d534cb50fd5ddcb157a703136afab9eb7eef960ae32ccf62b7b7b32ce",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Verified W2 source audit permits a shared observed-universe research-data representation and state view; no Candidate, current model or baseline is formed by this data foundation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BOOK_RECEIPT"
       ],
       "subject_unit_id": null
     }
@@ -1504,6 +1552,653 @@
             "sha256": "0b8e49d68e00e72d5d3f1be1c95469aeca68440dcf67178473c8656bf15db1f4"
           },
           "input_fingerprint": "0b8e49d68e00e72d5d3f1be1c95469aeca68440dcf67178473c8656bf15db1f4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BOOK_BUILDER",
+      "goal": "Implement decision-time-only shared market/I/M/G feature inventory and a portfolio-state read view; explicitly leave unformed Activation/Candidate policies and missing fields unpromoted",
+      "task_type": "validation",
+      "reads": [
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_issuer_panel_2017_2025.csv.gz",
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_inventory_audit.json",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "CODE/research/legacy_market_loader.py",
+        "CODE/research/build_job3_i_revenue_inventory.py",
+        "CODE/monster50/corporate_action_source.py",
+        "CODE/research/run_job2_block_g_portfolio_nav.py",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_opportunity_book.py",
+        "tests/test_job4_opportunity_book.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "source_audit": {
+          "unit": "W02_SOURCE_AUDIT",
+          "projection": [
+            "source_audit"
+          ]
+        }
+      },
+      "outputs": [
+        "book_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_opportunity_book.py",
+        "tests/test_job4_opportunity_book.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_BUILDER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement decision-time-only shared market/I/M/G feature inventory and a portfolio-state read view; explicitly leave unformed Activation/Candidate policies and missing fields unpromoted",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_SOURCE_AUDIT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_opportunity_book.py",
+          "tests/test_job4_opportunity_book.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_BUILDER",
+            "goal": "Implement decision-time-only shared market/I/M/G feature inventory and a portfolio-state read view; explicitly leave unformed Activation/Candidate policies and missing fields unpromoted",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_SOURCE_AUDIT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "d7e91c0590dcfac8157ca48e31ef4eaa6d7a33de0acdc72800e8b0e590cd40cd"
+          },
+          "input_fingerprint": "d7e91c0590dcfac8157ca48e31ef4eaa6d7a33de0acdc72800e8b0e590cd40cd",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BOOK_REQUEST",
+      "goal": "Bind the approved W2 purpose/fields/timing/source/consumer/output contract as the exact data request",
+      "task_type": "research_data",
+      "reads": [],
+      "validates": [],
+      "mutates": [
+        "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W02_BOOK_BUILDER",
+          "projection": [
+            "book_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "request"
+      ],
+      "side_effects": [
+        "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+      ],
+      "output_path": "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_REQUEST",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Bind the approved W2 purpose/fields/timing/source/consumer/output contract as the exact data request",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_BUILDER"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_REQUEST",
+            "goal": "Bind the approved W2 purpose/fields/timing/source/consumer/output contract as the exact data request",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_BUILDER"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "033987149eb711527f248281cfb798abf4d2e7d2e1d9e6638d43f3bd429a0d7d"
+          },
+          "input_fingerprint": "033987149eb711527f248281cfb798abf4d2e7d2e1d9e6638d43f3bd429a0d7d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BOOK_DATA",
+      "goal": "Generate exactly one shared 2017-2025 observed-universe book with prior-close features, MOPS delayed availability and CA quarantine; no portfolio/Candidate input copies",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_issuer_panel_2017_2025.csv.gz",
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_inventory_audit.json",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "CODE/research/legacy_market_loader.py",
+        "CODE/research/build_job3_i_revenue_inventory.py",
+        "CODE/monster50/corporate_action_source.py",
+        "CODE/research/run_job2_block_g_portfolio_nav.py",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv",
+        "CODE/research/job4_opportunity_book.py",
+        "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W02_BOOK_BUILDER",
+          "projection": [
+            "book_definition"
+          ]
+        },
+        "request": {
+          "unit": "W02_BOOK_REQUEST",
+          "projection": [
+            "request"
+          ]
+        }
+      },
+      "outputs": [
+        "shared_book"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+      ],
+      "output_path": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_DATA",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Generate exactly one shared 2017-2025 observed-universe book with prior-close features, MOPS delayed availability and CA quarantine; no portfolio/Candidate input copies",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_BUILDER",
+          "W02_BOOK_REQUEST"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_DATA",
+            "goal": "Generate exactly one shared 2017-2025 observed-universe book with prior-close features, MOPS delayed availability and CA quarantine; no portfolio/Candidate input copies",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_BUILDER",
+              "W02_BOOK_REQUEST"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "a0a723c11a5bb8236570c5d5bdd6ef1c4f446d0a8a6f605ab052d2098b198dfa"
+          },
+          "input_fingerprint": "a0a723c11a5bb8236570c5d5bdd6ef1c4f446d0a8a6f605ab052d2098b198dfa",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BOOK_RECEIPT",
+      "goal": "Record full applicable source/timing/rebuild/readiness evidence and catalog the single canonical book without promoting PIT or adopting a model",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_issuer_panel_2017_2025.csv.gz",
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_inventory_audit.json",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "CODE/research/legacy_market_loader.py",
+        "CODE/research/build_job3_i_revenue_inventory.py",
+        "CODE/monster50/corporate_action_source.py",
+        "CODE/research/run_job2_block_g_portfolio_nav.py",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv",
+        "CODE/research/job4_opportunity_book.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_DATA",
+          "projection": [
+            "shared_book"
+          ]
+        }
+      },
+      "outputs": [
+        "book_readiness"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_RECEIPT",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Record full applicable source/timing/rebuild/readiness evidence and catalog the single canonical book without promoting PIT or adopting a model",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_DATA"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+          "DATA/DATA_CATALOG.md",
+          "DATA/SOURCE_MANIFEST.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_RECEIPT",
+            "goal": "Record full applicable source/timing/rebuild/readiness evidence and catalog the single canonical book without promoting PIT or adopting a model",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_DATA"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "d1b7d5fc93be6d8abcb21339fef79e5e2e4a80837d4b2d7e0bb3bafced120328"
+          },
+          "input_fingerprint": "d1b7d5fc93be6d8abcb21339fef79e5e2e4a80837d4b2d7e0bb3bafced120328",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2871,6 +3566,653 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W02_BOOK_BUILDER": {
+      "unit_id": "W02_BOOK_BUILDER",
+      "goal": "Implement decision-time-only shared market/I/M/G feature inventory and a portfolio-state read view; explicitly leave unformed Activation/Candidate policies and missing fields unpromoted",
+      "task_type": "validation",
+      "reads": [
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_issuer_panel_2017_2025.csv.gz",
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_inventory_audit.json",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "CODE/research/legacy_market_loader.py",
+        "CODE/research/build_job3_i_revenue_inventory.py",
+        "CODE/monster50/corporate_action_source.py",
+        "CODE/research/run_job2_block_g_portfolio_nav.py",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_opportunity_book.py",
+        "tests/test_job4_opportunity_book.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "source_audit": {
+          "unit": "W02_SOURCE_AUDIT",
+          "projection": [
+            "source_audit"
+          ]
+        }
+      },
+      "outputs": [
+        "book_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_opportunity_book.py",
+        "tests/test_job4_opportunity_book.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_BUILDER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement decision-time-only shared market/I/M/G feature inventory and a portfolio-state read view; explicitly leave unformed Activation/Candidate policies and missing fields unpromoted",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_SOURCE_AUDIT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_opportunity_book.py",
+          "tests/test_job4_opportunity_book.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_BUILDER",
+            "goal": "Implement decision-time-only shared market/I/M/G feature inventory and a portfolio-state read view; explicitly leave unformed Activation/Candidate policies and missing fields unpromoted",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_SOURCE_AUDIT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "d7e91c0590dcfac8157ca48e31ef4eaa6d7a33de0acdc72800e8b0e590cd40cd"
+          },
+          "input_fingerprint": "d7e91c0590dcfac8157ca48e31ef4eaa6d7a33de0acdc72800e8b0e590cd40cd",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W02_BOOK_REQUEST": {
+      "unit_id": "W02_BOOK_REQUEST",
+      "goal": "Bind the approved W2 purpose/fields/timing/source/consumer/output contract as the exact data request",
+      "task_type": "research_data",
+      "reads": [],
+      "validates": [],
+      "mutates": [
+        "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W02_BOOK_BUILDER",
+          "projection": [
+            "book_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "request"
+      ],
+      "side_effects": [
+        "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+      ],
+      "output_path": "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_REQUEST",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Bind the approved W2 purpose/fields/timing/source/consumer/output contract as the exact data request",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_BUILDER"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_REQUEST",
+            "goal": "Bind the approved W2 purpose/fields/timing/source/consumer/output contract as the exact data request",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_BUILDER"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "033987149eb711527f248281cfb798abf4d2e7d2e1d9e6638d43f3bd429a0d7d"
+          },
+          "input_fingerprint": "033987149eb711527f248281cfb798abf4d2e7d2e1d9e6638d43f3bd429a0d7d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W02_BOOK_DATA": {
+      "unit_id": "W02_BOOK_DATA",
+      "goal": "Generate exactly one shared 2017-2025 observed-universe book with prior-close features, MOPS delayed availability and CA quarantine; no portfolio/Candidate input copies",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_issuer_panel_2017_2025.csv.gz",
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_inventory_audit.json",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "CODE/research/legacy_market_loader.py",
+        "CODE/research/build_job3_i_revenue_inventory.py",
+        "CODE/monster50/corporate_action_source.py",
+        "CODE/research/run_job2_block_g_portfolio_nav.py",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv",
+        "CODE/research/job4_opportunity_book.py",
+        "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W02_BOOK_BUILDER",
+          "projection": [
+            "book_definition"
+          ]
+        },
+        "request": {
+          "unit": "W02_BOOK_REQUEST",
+          "projection": [
+            "request"
+          ]
+        }
+      },
+      "outputs": [
+        "shared_book"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+      ],
+      "output_path": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_DATA",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Generate exactly one shared 2017-2025 observed-universe book with prior-close features, MOPS delayed availability and CA quarantine; no portfolio/Candidate input copies",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_BUILDER",
+          "W02_BOOK_REQUEST"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_DATA",
+            "goal": "Generate exactly one shared 2017-2025 observed-universe book with prior-close features, MOPS delayed availability and CA quarantine; no portfolio/Candidate input copies",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_BUILDER",
+              "W02_BOOK_REQUEST"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "a0a723c11a5bb8236570c5d5bdd6ef1c4f446d0a8a6f605ab052d2098b198dfa"
+          },
+          "input_fingerprint": "a0a723c11a5bb8236570c5d5bdd6ef1c4f446d0a8a6f605ab052d2098b198dfa",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W02_BOOK_RECEIPT": {
+      "unit_id": "W02_BOOK_RECEIPT",
+      "goal": "Record full applicable source/timing/rebuild/readiness evidence and catalog the single canonical book without promoting PIT or adopting a model",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_issuer_panel_2017_2025.csv.gz",
+        "DATA/derived/job3_third_revision/i_revenue_inventory_20260922/i_mops_revenue_inventory_audit.json",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "CODE/research/legacy_market_loader.py",
+        "CODE/research/build_job3_i_revenue_inventory.py",
+        "CODE/monster50/corporate_action_source.py",
+        "CODE/research/run_job2_block_g_portfolio_nav.py",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv",
+        "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv",
+        "CODE/research/job4_opportunity_book.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_DATA",
+          "projection": [
+            "shared_book"
+          ]
+        }
+      },
+      "outputs": [
+        "book_readiness"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BOOK_RECEIPT",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Record full applicable source/timing/rebuild/readiness evidence and catalog the single canonical book without promoting PIT or adopting a model",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_DATA"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+          "DATA/DATA_CATALOG.md",
+          "DATA/SOURCE_MANIFEST.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BOOK_RECEIPT",
+            "goal": "Record full applicable source/timing/rebuild/readiness evidence and catalog the single canonical book without promoting PIT or adopting a model",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_DATA"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "d1b7d5fc93be6d8abcb21339fef79e5e2e4a80837d4b2d7e0bb3bafced120328"
+          },
+          "input_fingerprint": "d1b7d5fc93be6d8abcb21339fef79e5e2e4a80837d4b2d7e0bb3bafced120328",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -2879,17 +4221,29 @@
     "W01_DISCOVERY",
     "W01_SEMANTIC_RESTORE",
     "W02_DATA_READINESS",
-    "W02_SOURCE_AUDIT"
+    "W02_SOURCE_AUDIT",
+    "W02_BOOK_BUILDER",
+    "W02_BOOK_REQUEST",
+    "W02_BOOK_DATA",
+    "W02_BOOK_RECEIPT"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
     "CODE/research/job4_capital_rotation_score.py",
+    "CODE/research/job4_opportunity_book.py",
+    "DATA/DATA_CATALOG.md",
+    "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
+    "DATA/SOURCE_MANIFEST.md",
+    "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
     "MODEL/ARCHITECTURE.md",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
-    "tests/test_job4_capital_rotation_score.py"
+    "tests/test_job4_capital_rotation_score.py",
+    "tests/test_job4_opportunity_book.py"
   ],
   "owner_classes": {
     "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
@@ -2899,7 +4253,15 @@
     "tests/test_job4_capital_rotation_score.py": "IMPLEMENTATION",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json": "EVIDENCE",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json": "EVIDENCE",
+    "CODE/research/job4_opportunity_book.py": "MODEL_AUTHORITY",
+    "tests/test_job4_opportunity_book.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json": "EVIDENCE",
+    "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json": "EVIDENCE",
+    "DATA/DATA_CATALOG.md": "DATA_AUTHORITY",
+    "DATA/SOURCE_MANIFEST.md": "DATA_AUTHORITY"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -2934,6 +4296,26 @@
       "identity": "OUTPUT:W02_SOURCE_AUDIT",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
       "fingerprint": "f31b7d18d5234764d5fcf91e9412da4d7e29a579f09bb3aafc9112e61c393e2f"
+    },
+    "OUTPUT:W02_BOOK_BUILDER": {
+      "identity": "OUTPUT:W02_BOOK_BUILDER",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+      "fingerprint": "004481c6ab2466dbf46597053aca5fb3031217b8b6f06e1fbc4b8addd75f0336"
+    },
+    "OUTPUT:W02_BOOK_REQUEST": {
+      "identity": "OUTPUT:W02_BOOK_REQUEST",
+      "path": "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
+      "fingerprint": "9780fa5a6148e5a73d08edf6f33c0984d0987fc7e21d3d5b56f3f04128825c1e"
+    },
+    "OUTPUT:W02_BOOK_DATA": {
+      "identity": "OUTPUT:W02_BOOK_DATA",
+      "path": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+      "fingerprint": "ef130c279b3b43a122dd2fd5df3cb0c0bd36b4999a21160ff1765148f82f75d0"
+    },
+    "OUTPUT:W02_BOOK_RECEIPT": {
+      "identity": "OUTPUT:W02_BOOK_RECEIPT",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+      "fingerprint": "1e6778414330bda2c39735159ecde7a2221acb70243002cb80c9000b7a3ff1db"
     }
   },
   "checks": [
@@ -3586,11 +4968,27 @@
       "OUTPUT:W02_SOURCE_AUDIT": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
         "fingerprint": "f31b7d18d5234764d5fcf91e9412da4d7e29a579f09bb3aafc9112e61c393e2f"
+      },
+      "OUTPUT:W02_BOOK_BUILDER": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+        "fingerprint": "004481c6ab2466dbf46597053aca5fb3031217b8b6f06e1fbc4b8addd75f0336"
+      },
+      "OUTPUT:W02_BOOK_REQUEST": {
+        "path": "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
+        "fingerprint": "9780fa5a6148e5a73d08edf6f33c0984d0987fc7e21d3d5b56f3f04128825c1e"
+      },
+      "OUTPUT:W02_BOOK_DATA": {
+        "path": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "fingerprint": "ef130c279b3b43a122dd2fd5df3cb0c0bd36b4999a21160ff1765148f82f75d0"
+      },
+      "OUTPUT:W02_BOOK_RECEIPT": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "fingerprint": "1e6778414330bda2c39735159ecde7a2221acb70243002cb80c9000b7a3ff1db"
       }
     },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "e64450cc714f3d93883e5d449e9bcc794f1cc24d01f9d0167812b9090158b7b5"
+  "plan_sha256": "fcbab6d626b2307c4fd5b65f16b57d538fb57a952f97b2d1c921aae024581f32"
 }
