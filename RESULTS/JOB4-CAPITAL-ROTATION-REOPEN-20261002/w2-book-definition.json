@@ -1,0 +1,48 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W02_BOOK_BUILDER",
+  "status": "DATA_FOUNDATION_AND_STATE_VIEW_VALIDATED",
+  "requires_model_version": false,
+  "materiality_reason": "Shared source/data representation and in-memory state interface only. No wallet Candidate, changed functional current/frozen model, adoption, release or observed performance is formed here. The analysis reference score is an unadopted exposure of inherited factor recipes; downstream policies require material Candidate/Version formation and new replay.",
+  "implementation": "CODE/research/job4_opportunity_book.py",
+  "implementation_UTF8_LF_sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
+  "static_schema": "63 source-close fields; observed instruments, OHLCV, ret10/20, cross-sectional RS/rank, MA20, volume/liquidity, conservative MOPS I components, separately named source-native score, G budget and known CA quarantine; EPS/financial quality are explicitly missing and independent news/events neutral.",
+  "dynamic_schema": "Actual current weights/pool/holding state/lot IDs and quantity/repeat count/pending lifecycle/execution lock, Main holding vs entry eligibility, true Main-empty, and explicitly caller-bound final score/rank/definition. There are no inferred accepted Run1 lots.",
+  "source_timing": "Date-close inputs only; earliest execution is next observed Taiwan session. MOPS available_at is no earlier than M+1/11; no December 2025 release or 2026 outcome becomes a pre-2026 feature.",
+  "feature_window": "Continuous 20 code observations with 61-observation carry across physical year partitions; no annual strategy reset. Invalid and CA-quarantined ranks are excluded; missing event-day quote quarantines first later observation.",
+  "policy_boundaries": [
+    "Main entry flag exposes native Select075 plus data readiness only; no new universe/admission certification.",
+    "Activation quality policy remains W7_NOT_FORMED.",
+    "Actual Candidate score/repeat/target/lifecycle rules are supplied by their future model owner; source-native m_score and analysis_reference_score are separately named.",
+    "G/RED and long-only/no leverage/15 holding input-state guards remain binding."
+  ],
+  "storage": {
+    "index": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+    "disjoint_parts": [
+      "DATA/derived/job4_capital_rotation_20261002/book_2017.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2019.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2020.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2021.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2022.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2023.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2024.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz"
+    ],
+    "row_copies": 1,
+    "candidate_input_copies": 0,
+    "gzip": "mtime=0 and empty header filename, full numeric precision; ignored temporary quarantine protects partial generation."
+  },
+  "checks": {
+    "builder_regressions": 11,
+    "exit_code": 0,
+    "log_sha256": "9cab35db4025debef146dfa8c298bb945fa57cd53f6b964fe32597315b2684bf",
+    "tests_path": "tests/test_job4_opportunity_book.py"
+  },
+  "limitations": [
+    "Observed-universe OHLCV remains PIT_PROXY_RESEARCH_ONLY; dated common-stock identity, delisting and adjusted/entitlement accounting are unverified.",
+    "TWSE CA quarantine is a feature guard, not an economic accounting or TPEx certification.",
+    "Unknown EPS/news/industry/source truth stays missing/neutral.",
+    "W2 source foundation is complete only after actual book generation/readback; integrated policy/replay and lifecycle terminal closure remain later work."
+  ]
+}

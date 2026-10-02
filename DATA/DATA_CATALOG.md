@@ -161,3 +161,10 @@ The archived acquisition plan in `HISTORY/requests/DATA-REQ-J1-MONSTER50-PIT-FOU
 ## Project-wide Forward PIT Gate
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md` is the cross-module forward-PIT and historical-reconstruction authority. Existing source-specific and formal gates remain stricter where they require more.
+
+
+## Job4 shared observed-universe Opportunity Book
+
+| ID | Source | Path | Period / frequency | Schema / available_at | Revision / PIT status | SHA / limitations |
+| --- | --- | --- | --- | --- | --- | --- |
+| `JOB4-CAPITAL-ROTATION-BOOK-20261002` | Protected Run One OHLCV; retained MOPS issuer panel; allowlisted native signals; fixed Yellow75 G; TWSE feature quarantine | `DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz` reference index, nine disjoint annual parts | 2017-2025 / source-close daily | 63 static source/feature fields; runtime actual Candidate state view; earliest next observed session; revenue no earlier than M+1/11 | Historical vendor/revision/stock entitlement/universe truth unresolved; `PIT_PROXY_RESEARCH_ONLY` | Exact recipe/input/partition hashes and full readback: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json`. Single row copy, no Candidate input bundles. Missing fields stay explicit. No model binding, source certification or adoption granted. |

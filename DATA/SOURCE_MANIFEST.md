@@ -103,3 +103,8 @@ The Monster50 acquisition plan remains planning metadata. TW-G preserves fail-cl
 ## Project-wide Forward PIT Gate
 
 `DATA/PROJECT_DATA_TRUST_POLICY.md` controls the project-wide forward-PIT status vocabulary and prospective-evidence requirements. This inventory does not relax any listed source limitation.
+
+
+## Job4 shared book derivation
+
+`JOB4-CAPITAL-ROTATION-BOOK-20261002` has one canonical reference index at `DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz`; each derived date/code row occurs once in its named annual partition. Exact protected archive, MOPS panel, native signal, G and TWSE event input hashes; continuous feature recipe; partition hashes; and readiness/rebuild limitations are owned by `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json`. Original source facts and `PIT_PROXY_RESEARCH_ONLY` classification remain unchanged. This dataset does not establish official full-market identity, stock entitlement accounting, unknown EPS/news/industry truth, or a model adoption.
