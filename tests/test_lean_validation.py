@@ -188,7 +188,11 @@ class ExecutedRoutingFixtures(unittest.TestCase):
             (self.root/'tests').mkdir(exist_ok=True);(self.root/'tests/__init__.py').write_text('')
             for suite in suites:
                 (self.root/(suite.replace('.','/')+'.py')).write_text('import unittest\nclass Probe(unittest.TestCase):\n def test_selected(self): self.assertTrue(True)\n')
-            receipts=router.execute_skill_checks(self.root,metadata,self.policy,input_blob='b'*40,status='COMPLETE',evidence='report.md',terminal_manifest='terminal.json')
+            from unittest.mock import patch
+            with patch('tools.model_reference_ownership_audit.prepare_sparse_recovery', return_value=[]) as preparation:
+                receipts=router.execute_skill_checks(self.root,metadata,self.policy,input_blob='b'*40,status='COMPLETE',evidence='report.md',terminal_manifest='terminal.json')
+            self.assertEqual(cls != 'governance_repair', preparation.called,
+                             'sparse domain preparation must follow selected Validation ownership')
             results=[c for r in receipts['receipts'] for c in r['checks']]
             self.assertIn(full,[c['id'] for c in results]);self.assertTrue(all(c['exit_code']==0 for c in results),cls)
 

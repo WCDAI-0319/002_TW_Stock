@@ -125,6 +125,21 @@ def sparse_paths(root: Path) -> list[str]:
     return sorted(paths)
 
 
+def prepare_sparse_recovery(root: Path) -> list[str]:
+    """Load the selected Validation procedure's declared references, if sparse."""
+    if not (root / ".git").exists():
+        return []
+    sparse = subprocess.run(["git", "config", "--bool", "core.sparseCheckout"],
+                            cwd=root, capture_output=True, text=True)
+    if sparse.returncode == 1 or sparse.stdout.strip() != "true":
+        return []
+    paths = sparse_paths(root)
+    if paths:
+        subprocess.run(["git", "sparse-checkout", "add", "--stdin"], cwd=root,
+                       input="\n".join(paths) + "\n", text=True, check=True)
+    return paths
+
+
 def category(pointer: str, value: Any) -> str:
     if "historical_provenance" in pointer or "reconciled_on" in pointer or "authority" in pointer:
         return "HISTORICAL_POINTER"

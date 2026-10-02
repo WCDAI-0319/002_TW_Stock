@@ -7,7 +7,7 @@ description: Procedure for validation after selection by CENTRAL/WORKSPACE_POLIC
 
 This skill owns procedure only. A module-local Version snapshot owns candidate/freeze truth; `MODEL/LATEST_MODEL.md` composes exact latest snapshots. `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` owns canonical dependency identities, while catalog, source manifest, and trust policy own underlying data/provenance/PIT facts.
 
-For a sparse recovery, use the existing ownership audit's `--sparse-paths` read mode to load exact Git-tracked DATA pointers declared by LATEST, its predecessor snapshots, and the provenance owner before validation. The normal checks below still reject invalid or dangling pointers; the projection does not create data or replace a check.
+For a sparse recovery, the existing Skill router invokes this procedure's ownership-audit preparation only when Validation is selected. It loads exact Git-tracked DATA pointers and reference owners declared by LATEST, its predecessor snapshots, and the provenance owner before these checks. `--sparse-paths` provides the same projection in read mode. The normal checks still reject invalid or dangling pointers; recovery does not create data or replace a check.
 
 ## Candidate profile
 

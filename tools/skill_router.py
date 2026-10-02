@@ -267,6 +267,12 @@ def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence
                'terminal_manifest': terminal_manifest}
     receipts = []
     for relative in required_project_skills(metadata, policy, changed_paths=changed_paths):
+        if relative == 'SKILLS/validation/SKILL.md':
+            try:
+                from tools.model_reference_ownership_audit import prepare_sparse_recovery
+            except ModuleNotFoundError:
+                from model_reference_ownership_audit import prepare_sparse_recovery
+            prepare_sparse_recovery(root)
         records = []
         for check in [x for x in checks if x['skill'] == relative]:
             argv = [x.format(**context) for x in check['argv']]

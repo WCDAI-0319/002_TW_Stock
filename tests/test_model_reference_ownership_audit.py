@@ -13,6 +13,7 @@ from model_reference_ownership_audit import (  # noqa: E402
     digest,
     forbidden_fields,
     pointer_issues,
+    prepare_sparse_recovery,
     validate_successor,
 )
 
@@ -31,6 +32,7 @@ class ReferenceOwnershipTests(unittest.TestCase):
                 rows.append(f'| M{i} | `{path}` |')
             (root/'MODEL/LATEST_MODEL.md').write_text('\n'.join(rows))
             source=root/'DATA/derived/needed.csv';source.write_text('fixture,value\nrow,1\n')
+            unrelated=root/'DATA/derived/unrelated.csv';unrelated.write_text('unrelated\n')
             canonical=root/'DATA/derived/canonical.csv';canonical.write_bytes(source.read_bytes())
             git('add','.');source.unlink()
             blob=subprocess.check_output(
@@ -41,6 +43,13 @@ class ReferenceOwnershipTests(unittest.TestCase):
             self.assertEqual(0,result.returncode,result.stdout+result.stderr)
             self.assertEqual(['/DATA/derived/canonical.csv','/DATA/derived/needed.csv'],result.stdout.splitlines())
             self.assertFalse(source.exists(),'projection does not itself materialize or mutate data')
+            git('config','core.symlinks','true')
+            subprocess.run(['git','sparse-checkout','set','--no-cone','--stdin'],cwd=root,
+                           input='/*\n!/DATA/\n',text=True,check=True)
+            self.assertEqual(['/DATA/derived/canonical.csv','/DATA/derived/needed.csv'],prepare_sparse_recovery(root))
+            self.assertTrue(source.is_symlink())
+            self.assertEqual(canonical.read_bytes(),source.read_bytes())
+            self.assertFalse(unrelated.exists(),'unrelated DATA stays outside the recovery projection')
 
     def setUp(self):
         self.before_path = "MODEL/modules/Select/V6/MODULE_VERSION.json"
