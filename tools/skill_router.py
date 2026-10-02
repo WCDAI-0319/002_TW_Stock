@@ -511,6 +511,60 @@ def _command_bind_review_sha(args: argparse.Namespace) -> dict[str, Any]:
     return {"bound": True, "task_id": args.task_id, "main_sha": args.main_sha}
 
 
+def prepare_ci_recovery(root):
+    """Materialize exact committed task receipts before selected Backup recovery.
+
+    This is path preparation only. Selected Skills still own every validator;
+    no data, authority, release decision or Git ref is created here.
+    """
+    root=Path(root).resolve()
+    sparse=subprocess.run(['git','config','--bool','core.sparseCheckout'],cwd=root,capture_output=True,text=True)
+    if sparse.returncode==1 or sparse.stdout.strip()!='true':
+        return {'status':'PASS','sparse':False,'materialized_paths':[]}
+    entries={}
+    for row in subprocess.check_output(['git','ls-files','-s','-z'],cwd=root).split(b'\0'):
+        if not row:continue
+        metadata,path=row.split(b'\t',1);mode,blob,stage=metadata.decode('ascii').split()
+        if stage!='0':raise RoutingError('unmerged task recovery index')
+        entries[path.decode('utf8')]=(mode,blob)
+    def committed(relative):
+        _repo_file(root,relative)
+        if relative not in entries or entries[relative][0] not in {'100644','100755'}:
+            raise RoutingError('task recovery pointer is not an exact tracked JSON owner: '+str(relative))
+        return json.loads(subprocess.check_output(['git','cat-file','blob',entries[relative][1]],cwd=root))
+    pointer=committed('CENTRAL/ACTIVE_JOB_CONTRACT.json');metadata=pointer['current_task']
+    if any(metadata.get(k)!=pointer.get(k) for k in ('task_id','status')) or metadata.get('dispatch_base_commit')!=pointer.get('base_commit'):
+        raise RoutingError('committed task recovery identity mismatch')
+    policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
+    selected=required_project_skills(metadata,policy)
+    if set(selected)!=set(_project_tokens(_entries(metadata.get('use_skills')),policy)):
+        raise RoutingError('task recovery cannot bypass selected Skill ownership')
+    path=pointer['terminal_manifest'];package=committed(path)
+    for key,value in [('task_id',pointer['task_id']),('status',pointer['status']),
+                      ('base_commit',pointer['base_commit']),('authorized_input_blob',metadata['input_blob'])]:
+        if package.get(key)!=value:raise RoutingError('task recovery receipt binding mismatch')
+    folders={Path(path).parent.as_posix()}
+    if '.' in folders:raise RoutingError('task recovery cannot expand the repository root')
+    if 'SKILLS/backup/SKILL.md' in selected:
+        backup_path=package['backup_manifest'];backup=committed(backup_path)
+        if any(backup.get(k)!=v for k,v in [('task_id',pointer['task_id']),
+                    ('base_commit',pointer['base_commit']),('input_blob',metadata['input_blob'])]):
+            raise RoutingError('task recovery backup binding mismatch')
+        if not backup_path.startswith('HISTORY/backup/') or len(Path(backup_path).parts)<4:
+            raise RoutingError('task recovery backup must have its own scoped rollback folder')
+        folders.add(Path(backup_path).parent.as_posix())
+    paths=['/'+p+'/' for p in sorted(folders)]
+    evidence=pointer.get('terminal_evidence')
+    if evidence:
+        _repo_file(root,evidence)
+        if evidence not in entries:raise RoutingError('untracked terminal evidence recovery pointer')
+        paths.append('/'+evidence)
+    subprocess.run(['git','sparse-checkout','add','--stdin'],cwd=root,
+                   input='\n'.join(paths)+'\n',text=True,check=True,capture_output=True)
+    return {'status':'PASS','sparse':True,'task_id':pointer['task_id'],
+            'materialized_paths':paths,'selected_skills':selected}
+
+
 def _completion_command(args):
     root=Path(args.repo).resolve()
     policy=load_policy(root/'CENTRAL/SKILL_ROUTING_POLICY.json')
@@ -611,6 +665,8 @@ def main() -> int:
     bind.add_argument("--state", required=True)
     bind.add_argument("--task-id", required=True)
     bind.add_argument("--main-sha", required=True)
+    prepare=subparsers.add_parser('prepare-ci',help='Exact committed selected-task artifact recovery')
+    prepare.add_argument('--repo',required=True)
     for command in ('selection','verify-completion','checks','ci'):
         sub=subparsers.add_parser(command);sub.add_argument('--repo',required=True)
         if command=='selection':sub.add_argument('--base')
@@ -628,6 +684,8 @@ def main() -> int:
             payload = _command_terminal(args)
         elif args.command=='bind-review-sha':
             payload = _command_bind_review_sha(args)
+        elif args.command=='prepare-ci':
+            payload = prepare_ci_recovery(Path(args.repo))
         else:
             payload = _completion_command(args)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:

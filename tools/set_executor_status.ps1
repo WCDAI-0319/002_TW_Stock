@@ -9,6 +9,7 @@ param(
     [string]$ExpectedThreadId,
     [string]$ExpectedMainBase,
     [string]$RetryPayloadPath,
+    [string]$PendingDecisionPath,
     [switch]$PassThru
 )
 
@@ -66,6 +67,12 @@ if ($Action -eq 'RETRY_ACCOUNTING') {
     if ($retryCandidate.binding.task_id -cne $TaskId -or $retryCandidate.binding.input_blob -cne $InputBlob -or $retryCandidate.binding.base -cne $ExpectedMainBase) { throw 'retry accounting exact task/input/base mismatch' }
 }
 if ($Action -eq "PENDING" -and $currentValue -notin @("ACTIVE", "INTERRUPTED")) { throw "executor is not at a user-decision boundary" }
+if ($PendingDecisionPath) {
+    if ($Action -cne 'PENDING') { throw 'a pending proposal cannot be supplied as continuation approval' }
+    & $identityPython.Source -B (Join-Path $PSScriptRoot 'job_controller.py') validate-pending-request --request $PendingDecisionPath --task $TaskId --input-blob $InputBlob --base $ownedBase[0].Matches[0].Groups[1].Value | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'pending reserved proposal failed exact validation' }
+    $pendingDecisionPayload = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $PendingDecisionPath).Path))
+}
 if ($Action -eq "INTERRUPT" -and $currentValue -notin @("ACTIVE","INTERRUPTED")) { throw "executor is not interruptible" }
 if ($Action -eq "CONTINUE" -and $currentValue -notin @("PENDING","INTERRUPTED")) { throw "executor is not resumable" }
 if ($Action -in @("PENDING", "INTERRUPT") -and [string]::IsNullOrWhiteSpace($Reason)) { throw "$Action requires an exact yield reason" }
@@ -86,6 +93,9 @@ $next = switch ($Action) {
     "RETRY_ACCOUNTING" { "ACTIVE" }
 }
 $note = if ($Action -eq "CONTINUE") { "executor resumed and continues in the current control flow" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
+if ($Action -eq 'CONTINUE' -and @($state | Select-String '^pending_decision_b64:').Count) {
+    $note += '; pending reserved proposal retained; continuation does not approve the reserved action'
+}
 $workRoot = Join-Path ([System.IO.Path]::GetTempPath()) "tw-stock-dispatch-worktrees"
 New-Item -ItemType Directory -Force -Path $workRoot | Out-Null
 $work = Join-Path $workRoot ([guid]::NewGuid().ToString("N").Substring(0, 8))
@@ -120,6 +130,7 @@ try {
         [IO.File]::WriteAllLines($statePath, [string[]]$updatedRetry, (New-Object Text.UTF8Encoding($false)))
     } else {
     $lines = @(Get-Content $statePath | Where-Object { $_ -notmatch '^executor_status:\s*' -and $_ -notmatch '^executor_note:\s*' -and $_ -notmatch '^executor_checkpoint:\s*' })
+    if ($pendingDecisionPayload) { $lines = @($lines | Where-Object { $_ -notmatch '^pending_decision_b64:\s*' }) }
     $updated = @()
     foreach ($line in $lines) {
         $updated += $line
@@ -127,6 +138,7 @@ try {
             $updated += "executor_status: $next"
             if ($note) { $updated += "executor_note: $note" }
             if ($Action -in @("INTERRUPT","CONTINUE")) { $updated += "executor_checkpoint: $CheckpointSha" }
+            if ($pendingDecisionPayload) { $updated += "pending_decision_b64: $pendingDecisionPayload" }
         }
     }
     [System.IO.File]::WriteAllLines($statePath, [string[]]$updated, (New-Object System.Text.UTF8Encoding($false)))
@@ -144,6 +156,7 @@ try {
         if (@($durable | Where-Object { $_ -ceq $line }).Count -ne 1) { throw 'executor activity durable ownership mismatch' }
     }
     if ($Action -eq 'RETRY_ACCOUNTING' -and @($durable | Where-Object { $_ -ceq "retry_accounting_b64: $retryPayload" }).Count -ne 1) { throw 'retry accounting durable journal unconfirmed' }
+    if ($pendingDecisionPayload -and @($durable | Where-Object { $_ -ceq "pending_decision_b64: $pendingDecisionPayload" }).Count -ne 1) { throw 'pending proposal durable record unconfirmed' }
     if ($Action -eq 'RETRY_ACCOUNTING') {
         Remove-Item -LiteralPath $beforeRetry, $afterRetry, $ingressRetry -ErrorAction Stop
     }
@@ -152,5 +165,5 @@ try {
     throw "executor activity failed; preserve owned recovery worktree $work : $($_.Exception.Message)"
 }
 if ($PassThru) {
-    [pscustomobject]@{verified=$true; dispatch_head=$expectedActivityHead; executor_status=$next; checkpoint=$CheckpointSha; task_id=$TaskId; input_blob=$InputBlob; base=$ownedBase[0].Matches[0].Groups[1].Value; executor_thread_id=$ownedThread[0].Matches[0].Groups[1].Value}
+    [pscustomobject]@{verified=$true; dispatch_head=$expectedActivityHead; executor_status=$next; checkpoint=$CheckpointSha; task_id=$TaskId; input_blob=$InputBlob; base=$ownedBase[0].Matches[0].Groups[1].Value; executor_thread_id=$ownedThread[0].Matches[0].Groups[1].Value; reserved_action_approved=$false}
 }

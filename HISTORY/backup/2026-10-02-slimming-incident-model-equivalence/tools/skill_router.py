@@ -1,0 +1,641 @@
+"""Deterministic skill routing and architecture-review lifecycle helpers."""
+
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import asdict, dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+
+class RoutingError(ValueError):
+    """Raised when an explicit dispatch route cannot be resolved safely."""
+
+
+@dataclass(frozen=True)
+class ResolvedSkill:
+    name: str
+    record: str
+    source: str
+
+
+@dataclass(frozen=True)
+class ArchitectureGate:
+    required: bool
+    due: bool
+    reasons: list[str]
+    review_jobs_required: int
+
+
+def _parse_time(value: str | None) -> datetime | None:
+    if value is None:
+        return None
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise RoutingError("architecture review time must be timezone-aware")
+    return parsed.astimezone(timezone.utc)
+
+
+def _format_time(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def read_metadata(path: Path) -> dict[str, str]:
+    metadata: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            break
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        key = key.strip()
+        if key and key.replace("_", "").isalnum():
+            metadata[key] = value.strip()
+    return metadata
+
+
+def load_policy(path: Path) -> dict[str, Any]:
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    if policy.get("schema_version") != 1:
+        raise RoutingError("unsupported skill-routing policy schema")
+    if not isinstance(policy.get("task_classes"), dict):
+        raise RoutingError("skill-routing policy has no task_classes map")
+    return policy
+
+
+def load_state(path: Path) -> dict[str, Any]:
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if state.get("schema_version") not in {1, 2}:
+        raise RoutingError("unsupported architecture-review state schema")
+    required = {
+        "last_architecture_review_at",
+        "qualifying_dispatch_count_since_review",
+        "counted_task_ids_since_review",
+        "last_reviewed_roadmap_phase",
+        "last_architecture_review_task_id",
+        "last_architecture_review_main_sha",
+    }
+    missing = sorted(required - set(state))
+    if missing:
+        raise RoutingError("architecture-review state missing: " + ", ".join(missing))
+    if state["schema_version"] == 1:
+        state.update({"architecture_review_due": False, "architecture_review_due_reasons": [], "architecture_review_due_at": None})
+        state["schema_version"] = 2
+    if not isinstance(state.get("architecture_review_due"), bool) or not isinstance(state.get("architecture_review_due_reasons"), list):
+        raise RoutingError("architecture-review due state is invalid")
+    return state
+
+
+def write_state(path: Path, state: dict[str, Any]) -> None:
+    path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def validate_roadmap_phase(roadmap_path: Path, phase: str) -> None:
+    match = re.fullmatch(r"JOB([0-9]+)(?:_([0-9]+))?", phase)
+    if not match:
+        raise RoutingError("mainline_job is not a stable ROADMAP phase identifier")
+    roadmap_job = match.group(1)
+    if match.group(2) is not None:
+        roadmap_job += "." + match.group(2)
+    heading = re.compile(rf"^## Job {re.escape(roadmap_job)}(?:\s|$)", re.MULTILINE)
+    if not roadmap_path.is_file() or not heading.search(roadmap_path.read_text(encoding="utf-8")):
+        raise RoutingError(f"ROADMAP does not expose stable phase heading for {phase}")
+
+
+def _entries(value: str | None) -> list[str]:
+    return [entry.strip() for entry in (value or "").split(",") if entry.strip()]
+
+
+def _skill_name(token: str) -> str:
+    if token.startswith("global:"):
+        return token.removeprefix("global:")
+    return Path(token).parent.name
+
+
+def _project_tokens(tokens, policy):
+    """Normalize exact-name project precedence before enforcing WHEN/receipts."""
+    owners={p for chain in policy.get('project_primary_skills',{}).values() for p in chain}
+    result=[]
+    for token in tokens:
+        if token.startswith('global:'):
+            local='SKILLS/'+token.removeprefix('global:')+'/SKILL.md'
+            if local in owners:result.append(local)
+        else:result.append(token.removeprefix('project:'))
+    return result
+
+
+def _resolve_one(token: str, project_root: Path, global_skills_root: Path) -> ResolvedSkill:
+    if token.startswith("global:"):
+        name = token.removeprefix("global:")
+        if not name or any(char in name for char in "/\\"):
+            raise RoutingError(f"invalid global skill reference: {token}")
+        local = project_root / "SKILLS" / name / "SKILL.md"
+        global_path = global_skills_root / name / "SKILL.md"
+        if local.is_file():
+            return ResolvedSkill(name, f"SKILLS/{name}/SKILL.md", "project_local_precedence")
+        if not global_path.is_file():
+            raise RoutingError(f"required global skill not found: {name}")
+        return ResolvedSkill(name, f"global:{name}", "global")
+
+    relative = token.removeprefix("project:")
+    candidate = project_root / relative
+    if not relative.startswith("SKILLS/") or not candidate.is_file():
+        raise RoutingError(f"required project skill not found: {token}")
+    return ResolvedSkill(_skill_name(relative), relative.replace("\\", "/"), "project")
+
+
+def resolve_skill_chain(
+    metadata: dict[str, str], policy: dict[str, Any], project_root: Path, global_skills_root: Path
+) -> list[ResolvedSkill]:
+    task_class = metadata.get("task_class")
+    routes = policy["task_classes"]
+    if task_class not in routes:
+        raise RoutingError("task_class must be one of: " + ", ".join(sorted(routes)))
+    route_class = metadata.get("skill_route_override", task_class)
+    if route_class not in routes:
+        raise RoutingError("skill_route_override is not a known task_class")
+
+    # A declared project procedure is the domain owner; global skills are
+    # supporting methods. Coordinator planning is deliberately absent from
+    # policy routes and therefore cannot become an executor-side HITL flow.
+    required = required_project_skills(metadata, policy)
+    selected = _entries(metadata.get('use_skills'))
+    if policy.get('skill_responsibility'):
+        project_selected = _project_tokens(selected,policy)
+        missing = set(required) - set(project_selected)
+        extra = set(project_selected) - set(required)
+        if missing: raise RoutingError('required project skill omitted: ' + ', '.join(sorted(missing)))
+        if extra: raise RoutingError('irrelevant project skill: ' + ', '.join(sorted(extra)))
+        declared_required=_project_tokens(_entries(metadata.get('required_skills')),policy)
+        if set(declared_required)-set(required):raise RoutingError('irrelevant required project skill')
+        additional = _entries(metadata.get('additional_skills'))
+        if set(_project_tokens(additional,policy))-set(required):
+            raise RoutingError('irrelevant additional project skill')
+    declared = _entries(metadata.get("required_skills")) + selected
+    project_declared = [token for token in declared if not token.startswith("global:")]
+    global_declared = [token for token in declared if token.startswith("global:")]
+    tokens = list(policy.get("project_primary_skills", {}).get(task_class, []))
+    tokens.extend(project_declared)
+    tokens.extend(routes[route_class])
+    tokens.extend(global_declared)
+    tokens.extend(_entries(metadata.get("additional_skills")))
+
+    resolved: list[ResolvedSkill] = []
+    seen: set[str] = set()
+    for token in tokens:
+        skill = _resolve_one(token, project_root, global_skills_root)
+        if skill.name not in seen:
+            resolved.append(skill)
+            seen.add(skill.name)
+    return resolved
+
+
+def required_project_skills(metadata, policy, *, changed_paths=()):
+    """Enforce only WORKSPACE_POLICY's checked selection; no domain procedure."""
+    task_class = metadata.get('task_class')
+    if task_class not in policy['task_classes']: raise RoutingError('unknown task_class')
+    required = list(policy.get('project_primary_skills', {}).get(task_class, []))
+    changed_paths=list(changed_paths)+_entries(metadata.get('scope_paths'))
+    for row in policy.get('path_skill_requirements', []):
+        if any(fnmatch.fnmatchcase(p.replace('\\', '/'), pattern)
+               for p in changed_paths for pattern in row['patterns']):
+            required.extend(row['skills'])
+    return list(dict.fromkeys(required))
+
+
+def _repo_file(root, relative):
+    if not isinstance(relative, str) or not relative or '\\' in relative:
+        raise RoutingError('invalid repo-relative skill/evidence path')
+    candidate = (root / relative).resolve()
+    if Path(relative).is_absolute() or '..' in Path(relative).parts or not candidate.is_relative_to(root.resolve()):
+        raise RoutingError('skill/evidence path outside repo')
+    return candidate
+
+
+def _digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
+def load_skill_procedure(root, relative):
+    path = _repo_file(root, relative)
+    blocks = re.findall(r'```skill-postchecks\s*\n(.*?)\n```', path.read_text(encoding='utf-8'), re.S)
+    if len(blocks) != 1: raise RoutingError('one skill procedure block required: ' + relative)
+    procedure = json.loads(blocks[0])
+    if procedure.get('owner') != relative: raise RoutingError('skill HOW owner mismatch')
+    for key in ('checks', 'major_checks'):
+        if not isinstance(procedure.get(key), list): raise RoutingError('skill check list missing')
+    return procedure
+
+
+def selected_check_commands(root, metadata, policy, *, changed_paths=()):
+    required = required_project_skills(metadata, policy, changed_paths=changed_paths)
+    selected = _project_tokens(_entries(metadata.get('use_skills')),policy)
+    if set(selected) != set(required) or len(selected) != len(set(selected)):
+        raise RoutingError('selected project skill omitted/irrelevant/duplicate')
+    major = metadata['task_class'] in policy.get('major_task_classes', [])
+    result = []
+    for relative in required:
+        procedure = load_skill_procedure(root, relative)
+        checks = procedure['checks'] + (procedure['major_checks'] if major else [])
+        ids = [c.get('id') for c in checks]
+        if not all(isinstance(x, str) and x for x in ids) or len(ids) != len(set(ids)):
+            raise RoutingError('duplicate/invalid skill check id')
+        for check in checks:
+            if check.get('statuses') and metadata.get('terminal_status','COMPLETE') not in check['statuses']:continue
+            if check.get('execution_scopes') and metadata.get('execution_scope') not in check['execution_scopes']:continue
+            argv = check.get('argv')
+            if not isinstance(argv, list) or not argv or not all(isinstance(a, str) and a for a in argv):
+                raise RoutingError('invalid skill-owned argv')
+            result.append({**check, 'skill': relative})
+    return result
+
+
+def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence, terminal_manifest='', changed_paths=()):
+    """Execute only commands defined by selected canonical Skills, without a shell."""
+    metadata={**metadata,'terminal_status':status}
+    checks = selected_check_commands(root, metadata, policy, changed_paths=changed_paths)
+    context = {'repo': str(root), 'task_id': metadata['task_id'], 'status': status,
+               'evidence': evidence, 'base': metadata.get('dispatch_base_commit', ''),
+               'terminal_manifest': terminal_manifest}
+    receipts = []
+    for relative in required_project_skills(metadata, policy, changed_paths=changed_paths):
+        if relative == 'SKILLS/validation/SKILL.md':
+            try:
+                from tools.model_reference_ownership_audit import prepare_sparse_recovery
+            except ModuleNotFoundError:
+                from model_reference_ownership_audit import prepare_sparse_recovery
+            prepare_sparse_recovery(root)
+        records = []
+        for check in [x for x in checks if x['skill'] == relative]:
+            argv = [x.format(**context) for x in check['argv']]
+            if argv[0] == 'python': argv[0] = sys.executable
+            result = subprocess.run(argv, cwd=root, capture_output=True, text=True, encoding='utf-8', errors='replace')
+            output = result.stdout + result.stderr
+            print(check['id'] + ': ' + ('PASS' if result.returncode == 0 else 'FAIL'), file=sys.stderr)
+            if result.returncode: print(output[-6000:], file=sys.stderr)
+            records.append({'id': check['id'], 'argv': check['argv'], 'exit_code': result.returncode,
+                            'output_sha256': hashlib.sha256(output.encode()).hexdigest(),
+                            'source_hashes': {p: _digest(_repo_file(root, p)) for p in check.get('sources', [])}})
+        receipts.append({'skill': relative, 'skill_sha256': _digest(_repo_file(root, relative)),
+                         'checks': records, 'observations': []})
+    return {'task_id': metadata['task_id'], 'input_blob': input_blob,
+            'base_commit': metadata.get('dispatch_base_commit'), 'status': status,
+            'major': metadata['task_class'] in policy.get('major_task_classes', []), 'receipts': receipts,
+            'supporting_methods': []}
+
+
+def selected_supporting_methods(metadata, policy):
+    route=metadata.get('skill_route_override',metadata['task_class'])
+    if route not in policy['task_classes']:raise RoutingError('unknown supporting method route')
+    tokens=policy['task_classes'][route]+_entries(metadata.get('required_skills'))+_entries(metadata.get('use_skills'))+_entries(metadata.get('additional_skills'))
+    return list(dict.fromkeys(t for t in tokens if t.startswith('global:') and not _project_tokens([t],policy)))
+
+
+def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, status, changed_paths=()):
+    metadata={**metadata,'terminal_status':status}
+    completion = manifest.get('skill_completion')
+    if not isinstance(completion, dict): raise RoutingError('selected skill completion receipt missing')
+    binding = {'task_id': metadata['task_id'], 'input_blob': input_blob,
+               'base_commit': metadata.get('dispatch_base_commit'), 'status': status,
+               'major': metadata['task_class'] in policy.get('major_task_classes', [])}
+    if any(completion.get(k) != v for k, v in binding.items()): raise RoutingError('skill receipt binding mismatch')
+    if any(manifest.get(k) != v for k,v in [('task_id', metadata['task_id']), ('authorized_input_blob', input_blob),
+                                           ('base_commit', binding['base_commit']), ('status', status)]):
+        raise RoutingError('terminal/skill receipt binding mismatch')
+    supporting=selected_supporting_methods(metadata,policy)
+    method_receipts=completion.get('supporting_methods',[])
+    if len(method_receipts)!=len(supporting) or {r.get('skill') for r in method_receipts}!=set(supporting):
+        raise RoutingError('supporting skill receipt set mismatch')
+    for receipt in method_receipts:
+        if receipt.get('status')!='PASS' or not receipt.get('detail'):raise RoutingError('supporting skill completion missing')
+        if not re.fullmatch('[0-9a-f]{64}',receipt.get('source_sha256','')):raise RoutingError('supporting skill source receipt missing')
+        name=receipt['skill'].removeprefix('global:')
+        if not name or any(c in name for c in '/\\'):raise RoutingError('invalid supporting skill')
+        source=root/'SKILLS'/name/'SKILL.md'
+        if not source.is_file():source=_global_root(None)/name/'SKILL.md'
+        # CI verifies the committed source fingerprint; the native executor also
+        # verifies installed bytes whenever the selected method is available.
+        if source.is_file() and receipt['source_sha256']!=_digest(source):raise RoutingError('supporting skill source hash stale')
+        if receipt.get('evidence_sha256')!=_digest(_repo_file(root,receipt.get('evidence_path'))):raise RoutingError('supporting skill evidence hash stale')
+    required = required_project_skills(metadata, policy, changed_paths=changed_paths)
+    declared = _project_tokens(_entries(metadata.get('use_skills')),policy)
+    if set(required) != set(declared): raise RoutingError('changed-owner required skill omitted/irrelevant')
+    receipts = completion.get('receipts', [])
+    if not isinstance(receipts, list) or len(receipts) != len(required) or {r.get('skill') for r in receipts} != set(required):
+        raise RoutingError('selected skill receipt set mismatch')
+    expected = selected_check_commands(root, metadata, policy, changed_paths=changed_paths)
+    for receipt in receipts:
+        relative = receipt['skill']
+        if receipt.get('skill_sha256') != _digest(_repo_file(root, relative)): raise RoutingError('skill receipt hash stale')
+        want = [c for c in expected if c['skill'] == relative]
+        records = receipt.get('checks', [])
+        if len(records) != len(want) or {c.get('id') for c in records} != {c['id'] for c in want}:
+            raise RoutingError('skill check receipt set mismatch')
+        for record in records:
+            check = next(c for c in want if c['id'] == record['id'])
+            if record.get('argv') != check['argv']: raise RoutingError('skill check command mismatch')
+            hashes = {p: _digest(_repo_file(root, p)) for p in check.get('sources', [])}
+            if record.get('source_hashes') != hashes: raise RoutingError('skill check source hash stale')
+            if record.get('exit_code') != 0: raise RoutingError('skill closure check failed')
+            if type(record.get('exit_code')) is not int: raise RoutingError('skill check result missing')
+            if not re.fullmatch('[0-9a-f]{64}',record.get('output_sha256','')):raise RoutingError('skill check output receipt missing')
+        manual = load_skill_procedure(root, relative).get('manual_checks', [])
+        observations = receipt.get('observations', [])
+        if len(observations) != len(manual) or {x.get('id') for x in observations} != set(manual):
+            raise RoutingError('skill manual receipt missing/duplicate')
+        for observation in observations:
+            if observation.get('status') != 'PASS': raise RoutingError('skill manual closure check not complete')
+            if not observation.get('detail'): raise RoutingError('skill manual evidence detail missing')
+            if observation.get('evidence_sha256') != _digest(_repo_file(root, observation.get('evidence_path'))):
+                raise RoutingError('skill manual evidence hash stale')
+    return {'status': 'PASS', 'selected_skills': required, 'major': binding['major']}
+
+
+def evaluate_architecture_gate(
+    state: dict[str, Any], roadmap_phase: str, task_class: str, now: datetime, task_id: str | None = None,
+    policy: dict[str, Any] | None = None,
+) -> ArchitectureGate:
+    review = (policy or {"architecture_review": {"calendar_days": 7, "qualifying_dispatches": 50}})["architecture_review"]
+    if task_class == "architecture_review":
+        return ArchitectureGate(False, False, [], 0)
+
+    reasons: list[str] = []
+    last_review = _parse_time(state["last_architecture_review_at"])
+    if last_review is None:
+        reasons.append("unreviewed_baseline")
+    elif now.astimezone(timezone.utc) - last_review >= timedelta(days=review["calendar_days"]):
+        reasons.append("calendar_age")
+
+    counted = set(state["counted_task_ids_since_review"])
+    prospective_count = state["qualifying_dispatch_count_since_review"]
+    if not task_id or task_id not in counted:
+        prospective_count += 1
+    if prospective_count >= review["qualifying_dispatches"]:
+        reasons.append("dispatch_count")
+
+    last_phase = state["last_reviewed_roadmap_phase"]
+    if last_phase is not None and last_phase != roadmap_phase:
+        reasons.append("roadmap_phase")
+
+    return ArchitectureGate(False, bool(reasons), reasons, 0)
+
+
+def describe_review_completion(
+    state: dict[str, Any], metadata: dict[str, str], terminal_status: str, roadmap_phase: str, now: datetime,
+    policy: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    review = (policy or {"architecture_review": {"review_mode": "review_only", "next_job_plan_policy": "separate_dispatch_with_user_authorization"}})["architecture_review"]
+    return {
+        "mode": review["review_mode"],
+        "terminal_status": terminal_status,
+        "task_id": metadata.get("task_id"),
+        "roadmap_phase": roadmap_phase,
+        "automatic_refactor_actions": [],
+        "next_job_plan_policy": review["next_job_plan_policy"],
+        "completed_at": _format_time(now),
+    }
+
+
+def apply_terminal_transition(
+    state: dict[str, Any], metadata: dict[str, str], terminal_status: str, roadmap_phase: str, now: datetime,
+    policy: dict[str, Any] | None = None, due_reasons: list[str] | None = None,
+) -> dict[str, Any]:
+    task_id = metadata.get("task_id")
+    if not task_id:
+        raise RoutingError("terminal transition requires task_id")
+    task_class = metadata.get("task_class")
+    # A governance boundary may include and bind its required read-only review.
+    # Its recorded pre-lock triggers are then consumed by that same completed review.
+    if (terminal_status == "COMPLETE" and state["last_architecture_review_task_id"] == task_id
+        and state["last_architecture_review_main_sha"]
+        and state["last_reviewed_roadmap_phase"] == roadmap_phase
+        and state["qualifying_dispatch_count_since_review"] == 0
+        and state["counted_task_ids_since_review"] == []):
+        return state
+    if task_class == "architecture_review" and terminal_status == "COMPLETE":
+        if (
+            state["last_architecture_review_task_id"] == task_id
+            and state["qualifying_dispatch_count_since_review"] == 0
+            and state["counted_task_ids_since_review"] == []
+            and state["last_architecture_review_main_sha"]
+        ):
+            return state
+        state["last_architecture_review_at"] = _format_time(now)
+        state["qualifying_dispatch_count_since_review"] = 0
+        state["counted_task_ids_since_review"] = []
+        state["last_reviewed_roadmap_phase"] = roadmap_phase
+        state["last_architecture_review_task_id"] = task_id
+        state["last_architecture_review_main_sha"] = None
+        state["architecture_review_due"] = False
+        state["architecture_review_due_reasons"] = []
+        state["architecture_review_due_at"] = None
+        return state
+
+    counted = list(state["counted_task_ids_since_review"])
+    if task_id not in counted:
+        counted.append(task_id)
+        state["counted_task_ids_since_review"] = counted
+        state["qualifying_dispatch_count_since_review"] = len(counted)
+    if due_reasons:
+        prior = set(state["architecture_review_due_reasons"])
+        updated_reasons = prior | set(due_reasons)
+        if not state["architecture_review_due"] or updated_reasons != prior:
+            state["architecture_review_due_reasons"] = sorted(updated_reasons)
+            state["architecture_review_due"] = True
+            state["architecture_review_due_at"] = _format_time(now)
+    return state
+
+
+def bind_review_main_sha(state: dict[str, Any], task_id: str, main_sha: str) -> dict[str, Any]:
+    if state["last_architecture_review_task_id"] != task_id:
+        raise RoutingError("review SHA can only bind the recorded completed review")
+    if len(main_sha) != 40:
+        raise RoutingError("review main SHA must be a full 40-character SHA")
+    state["last_architecture_review_main_sha"] = main_sha
+    return state
+
+
+def _global_root(argument: str | None) -> Path:
+    if argument:
+        return Path(argument)
+    return Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "skills"
+
+
+def _command_resolve(args: argparse.Namespace) -> dict[str, Any]:
+    policy = load_policy(Path(args.policy))
+    metadata = read_metadata(Path(args.input))
+    state = load_state(Path(args.state))
+    now = _parse_time(args.now) or datetime.now(timezone.utc)
+    if args.roadmap:
+        validate_roadmap_phase(Path(args.roadmap), metadata["mainline_job"])
+    chain = resolve_skill_chain(metadata, policy, Path(args.project_root), _global_root(args.global_skills_root))
+    gate = evaluate_architecture_gate(
+        state, metadata["mainline_job"], metadata["task_class"], now, metadata.get("task_id"), policy
+    )
+    return {
+        "task_class": metadata["task_class"],
+        "resolved_skill_chain": [item.record for item in chain],
+        "resolved_skill_sources": [asdict(item) for item in chain],
+        "governance_stage_bundle": policy.get("governance_skill_bundles", {}).get(metadata["task_class"], []),
+        "architecture_review_gate": asdict(gate),
+    }
+
+
+def _command_terminal(args: argparse.Namespace) -> dict[str, Any]:
+    policy = load_policy(Path(args.policy))
+    state_path = Path(args.state)
+    state = load_state(state_path)
+    metadata = read_metadata(Path(args.input))
+    now = _parse_time(args.now) or datetime.now(timezone.utc)
+    due_reasons = [reason for reason in (args.due_reasons or "").split(",") if reason]
+    updated = apply_terminal_transition(state, metadata, args.status, metadata["mainline_job"], now, policy, due_reasons)
+    write_state(state_path, updated)
+    return {
+        "review_completed": metadata.get("task_class") == "architecture_review" and args.status == "COMPLETE",
+        "review_completion": describe_review_completion(updated, metadata, args.status, metadata["mainline_job"], now, policy),
+    }
+
+
+def _command_bind_review_sha(args: argparse.Namespace) -> dict[str, Any]:
+    state_path = Path(args.state)
+    state = bind_review_main_sha(load_state(state_path), args.task_id, args.main_sha)
+    write_state(state_path, state)
+    return {"bound": True, "task_id": args.task_id, "main_sha": args.main_sha}
+
+
+def _completion_command(args):
+    root=Path(args.repo).resolve()
+    policy=load_policy(root/'CENTRAL/SKILL_ROUTING_POLICY.json')
+    try:
+        from tools.workflow_policy_projection import verify
+    except ModuleNotFoundError:
+        from workflow_policy_projection import verify
+    if args.command=='selection':
+        metadata=read_metadata(Path(args.input))
+        if args.base:
+            raw=subprocess.check_output(['git','show',args.base+':CENTRAL/SKILL_ROUTING_POLICY.json'],cwd=root,text=True,encoding='utf-8')
+            policy=json.loads(raw)
+            if policy.get('skill_responsibility'):
+                human=subprocess.check_output(['git','show',args.base+':CENTRAL/WORKSPACE_POLICY.md'],cwd=root,text=True,encoding='utf-8')
+                try:
+                    from tools.workflow_policy_projection import canonical_contract
+                except ModuleNotFoundError:
+                    from workflow_policy_projection import canonical_contract
+                contract,digest=canonical_contract(human)
+                if policy['workflow_projection']['sha256']!=digest or policy['workflow_projection']['contract']!=contract or any(policy.get(k)!=contract.get(k) for k in ('project_primary_skills','task_classes','path_skill_requirements','skill_responsibility','major_task_classes')):
+                    raise RoutingError('dispatch-base Skill trigger projection drift')
+                required=required_project_skills(metadata,policy)
+                selected=_project_tokens(_entries(metadata.get('use_skills')),policy)
+                if set(required)!=set(selected):raise RoutingError('required project skill omitted/irrelevant')
+                if set(_project_tokens(_entries(metadata.get('required_skills'))+_entries(metadata.get('additional_skills')),policy))-set(required):raise RoutingError('irrelevant required/additional project skill')
+                for relative in required:
+                    subprocess.check_call(['git','cat-file','-e',args.base+':'+relative],cwd=root)
+                return {'status':'PASS','selected_skills':required,'base':args.base}
+            return {'status':'PASS','legacy_base':args.base}
+        verify(root)
+        chain=resolve_skill_chain(metadata,policy,root,_global_root(None))
+        return {'status':'PASS','selected_skills':[s.record for s in chain]}
+    verify(root)
+    if args.command=='ci':
+        pointer=json.loads((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'))
+        metadata=pointer.get('current_task',{})
+        if any(metadata.get(k)!=pointer.get(k) for k in ('task_id','status')) or metadata.get('dispatch_base_commit')!=pointer.get('base_commit'):
+            raise RoutingError('CI committed task/status/base identity mismatch')
+        manifest_path=pointer['terminal_manifest'];status=pointer['status'];input_blob=metadata['input_blob']
+        evidence=pointer['terminal_evidence']
+    else:
+        metadata=read_metadata(Path(args.input));manifest_path=args.manifest
+        status=args.status;input_blob=args.input_blob;evidence=args.evidence
+    manifest=json.loads(_repo_file(root,manifest_path).read_text(encoding='utf-8'))
+    if args.command!='checks':
+        if metadata.get('dispatch_input_blob',input_blob)!=input_blob:raise RoutingError('terminal input identity mismatch')
+        if manifest.get('terminal_evidence')!=evidence:raise RoutingError('terminal evidence pointer mismatch')
+        report=_repo_file(root,evidence).read_text(encoding='utf-8')
+        for label,want in [('Task',metadata['task_id']),('Status',status)]:
+            rows=re.findall(r'^'+label+r':\s*([^\r\n]+)\r?$',report,re.M)
+            if len(rows)!=1 or rows[0].strip()!=want:raise RoutingError('terminal report '+label+' identity mismatch')
+        token=metadata.get('terminal_status_sync_token')
+        if not token or manifest.get('terminal_status_sync_token')!=token:raise RoutingError('terminal token identity mismatch')
+        for text in (report,_repo_file(root,'CENTRAL/CURRENT_STATUS.md').read_text(encoding='utf-8')):
+            rows=re.findall(r'^terminal_status_sync_token:\s*([^\r\n]+)\r?$',text,re.M)
+            if len(rows)!=1 or rows[0].strip()!=token:raise RoutingError('terminal status-sync token mismatch')
+        if status=='BLOCKED' and metadata.get('execution_scope')=='ROADMAP_JOB':
+            closure=subprocess.run([sys.executable,str(_repo_file(root,'tools/job_controller.py')),'validate-blocker','--evidence',str(_repo_file(root,evidence))],cwd=root,capture_output=True,text=True)
+            if closure.returncode:raise RoutingError('Roadmap BLOCKED closure evidence incomplete')
+    base=metadata.get('dispatch_base_commit')
+    changed=[]
+    if (root/'.git').exists():
+        changed=subprocess.check_output(['git','diff','--name-only',base,'--'],cwd=root,text=True).splitlines()
+        changed+=subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=root,text=True).splitlines()
+    if args.command=='checks':
+        receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed)
+        Path(args.output).write_text(json.dumps(receipt,indent=2)+'\n')
+        return {'status':'PASS' if all(c['exit_code']==0 for r in receipt['receipts'] for c in r['checks']) else 'FAIL','output':args.output}
+    verdict=verify_skill_completion(root,metadata,policy,manifest,input_blob=input_blob,status=status,changed_paths=changed)
+    if args.command=='ci':
+        result=subprocess.run([sys.executable,'-m','unittest',*policy['universal_ci_tests']],cwd=root)
+        if result.returncode:raise RoutingError('universal lifecycle CI failed')
+        receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed)
+        if any(c['exit_code'] for r in receipt['receipts'] for c in r['checks']):raise RoutingError('selected-Skill CI failed')
+        verdict['executed_skill_checks']=[c['id'] for r in receipt['receipts'] for c in r['checks']]
+    return verdict
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    resolve = subparsers.add_parser("resolve")
+    resolve.add_argument("--input", required=True)
+    resolve.add_argument("--policy", required=True)
+    resolve.add_argument("--state", required=True)
+    resolve.add_argument("--project-root", required=True)
+    resolve.add_argument("--global-skills-root")
+    resolve.add_argument("--roadmap")
+    resolve.add_argument("--now")
+    terminal = subparsers.add_parser("terminal")
+    terminal.add_argument("--input", required=True)
+    terminal.add_argument("--policy", required=True)
+    terminal.add_argument("--state", required=True)
+    terminal.add_argument("--status", required=True, choices=["COMPLETE", "BLOCKED", "FAILED"])
+    terminal.add_argument("--due-reasons", default="")
+    terminal.add_argument("--now")
+    bind = subparsers.add_parser("bind-review-sha")
+    bind.add_argument("--state", required=True)
+    bind.add_argument("--task-id", required=True)
+    bind.add_argument("--main-sha", required=True)
+    for command in ('selection','verify-completion','checks','ci'):
+        sub=subparsers.add_parser(command);sub.add_argument('--repo',required=True)
+        if command=='selection':sub.add_argument('--base')
+        if command!='ci':sub.add_argument('--input',required=True)
+        if command in ('verify-completion','checks'):
+            sub.add_argument('--manifest',required=True);sub.add_argument('--input-blob',required=True)
+            sub.add_argument('--status',required=True,choices=['COMPLETE','BLOCKED','FAILED'])
+            sub.add_argument('--evidence',default='')
+        if command=='checks':sub.add_argument('--output',required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "resolve":
+            payload = _command_resolve(args)
+        elif args.command == "terminal":
+            payload = _command_terminal(args)
+        elif args.command=='bind-review-sha':
+            payload = _command_bind_review_sha(args)
+        else:
+            payload = _completion_command(args)
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+        print(json.dumps({"status": "FAIL", "reason": str(error)}))
+        return 2
+    print(json.dumps(payload, sort_keys=True))
+    return 2 if payload.get('status')=='FAIL' else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

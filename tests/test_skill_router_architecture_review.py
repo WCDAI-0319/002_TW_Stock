@@ -397,5 +397,60 @@ class GovernanceBoundaryReviewTests(unittest.TestCase):
         self.assertFalse(terminal['architecture_review_due'])
         self.assertEqual(0,terminal['qualifying_dispatch_count_since_review'])
 
+class CommittedTaskSparseRecoveryTests(unittest.TestCase):
+    def fixture(self):
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup)
+        root=Path(temp.name)/'repo';root.mkdir()
+        def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True,stderr=subprocess.DEVNULL).strip()
+        git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid')
+        def write(p,d):
+            dest=root/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(d),encoding='utf8')
+        skills='SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md'
+        metadata={'task_id':'CURRENT','status':'COMPLETE','task_class':'governance_repair','dispatch_base_commit':'b'*40,
+          'input_blob':'a'*40,'use_skills':skills,'scope_paths':'CENTRAL/WORKSPACE_POLICY.md'}
+        write('CENTRAL/SKILL_ROUTING_POLICY.json',json.loads(POLICY_PATH.read_text(encoding='utf8')))
+        pointer={'task_id':'CURRENT','status':'COMPLETE','base_commit':'b'*40,'current_task':metadata,
+          'terminal_manifest':'DATA/derived/current/terminal_manifest.json','terminal_evidence':'RESULTS/CURRENT.md'}
+        write('CENTRAL/ACTIVE_JOB_CONTRACT.json',pointer)
+        package={'task_id':'CURRENT','status':'COMPLETE','base_commit':'b'*40,'authorized_input_blob':'a'*40,
+          'backup_manifest':'HISTORY/backup/current/manifest.json'}
+        write(pointer['terminal_manifest'],package)
+        write(package['backup_manifest'],{'task_id':'CURRENT','base_commit':'b'*40,'input_blob':'a'*40,'files':[]})
+        write('HISTORY/backup/current/original.json',{'original':True})
+        write('DATA/derived/other/keep-cold.json',{'other':True})
+        (root/'RESULTS').mkdir();(root/'RESULTS/CURRENT.md').write_text('Task: CURRENT\nStatus: COMPLETE\n')
+        git('add','.');git('commit','-m','fixture')
+        git('sparse-checkout','set','--no-cone','/CENTRAL/','/RESULTS/')
+        return root,git,write,pointer,package
+
+    def recover(self,root):
+        function=getattr(skill_router,'prepare_ci_recovery',None)
+        self.assertTrue(callable(function),'Missing exact committed task artifact recovery')
+        return function(root)
+
+    def test_fresh_sparse_checkout_recovers_only_current_receipt_and_backup(self):
+        root,git,write,pointer,package=self.fixture()
+        self.assertFalse((root/pointer['terminal_manifest']).exists())
+        result=self.recover(root);self.assertEqual('PASS',result['status'])
+        self.assertTrue((root/pointer['terminal_manifest']).is_file())
+        self.assertTrue((root/'HISTORY/backup/current/original.json').is_file())
+        self.assertFalse((root/'DATA/derived/other/keep-cold.json').exists())
+
+    def test_foreign_backup_binding_fails_closed(self):
+        root,git,write,pointer,package=self.fixture()
+        git('sparse-checkout','disable')
+        write(package['backup_manifest'],{'task_id':'FOREIGN','base_commit':'b'*40,'input_blob':'a'*40,'files':[]})
+        git('add','.');git('commit','-m','foreign rollback binding')
+        git('sparse-checkout','set','--no-cone','/CENTRAL/','/RESULTS/')
+        with self.assertRaises(ValueError):self.recover(root)
+
+    def test_untracked_or_traversing_manifest_pointer_is_rejected(self):
+        root,git,write,pointer,package=self.fixture()
+        pointer['terminal_manifest']='DATA/derived/current/../../untracked.json'
+        write('CENTRAL/ACTIVE_JOB_CONTRACT.json',pointer)
+        git('add','CENTRAL/ACTIVE_JOB_CONTRACT.json');git('commit','-m','invalid committed task pointer')
+        with self.assertRaises(ValueError):self.recover(root)
+
+
 if __name__ == "__main__":
     unittest.main()

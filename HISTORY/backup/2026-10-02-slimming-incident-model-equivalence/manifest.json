@@ -1,0 +1,93 @@
+{
+  "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+  "base_commit": "460f6f8b568f0e4d71eea6cb362e453e674a1acd",
+  "input_blob": "d96183bafc6d0581d4461aedab5a66d490b75b56",
+  "purpose": "Exact affected-owner originals; restore listed raw bytes only. New files remove only under authorized rollback.",
+  "files": [
+    {
+      "source": "CENTRAL/WORKSPACE_POLICY.md",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/WORKSPACE_POLICY.md",
+      "bytes": 62428,
+      "sha256": "8d7a37c714892a3c8ad2604b74ae3e6fa2705f7b92b6383dca00a866941d8923"
+    },
+    {
+      "source": "CENTRAL/DISPATCH_CONTRACT.md",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/DISPATCH_CONTRACT.md",
+      "bytes": 7068,
+      "sha256": "36eea34c7139c22cc4ea2bbbc15a8c6d8fe78a2c620815b08eb6c1be10800fee"
+    },
+    {
+      "source": "CENTRAL/CURRENT_STATUS.md",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/CURRENT_STATUS.md",
+      "bytes": 1193,
+      "sha256": "ff6e09dfcc16be831f7359359810d08f964fb5102ec48d46ab457231e4c83d12"
+    },
+    {
+      "source": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "bytes": 11587,
+      "sha256": "b720bb1442e538512697752d58ad24faac27b38a1df95dece17cc788d6d2d7ac"
+    },
+    {
+      "source": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "bytes": 3233,
+      "sha256": "7b4ec7bff2b38267c422a43396b667f45fcf5c9b20f8e84033c17d5147ac25d2"
+    },
+    {
+      "source": "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "bytes": 2177,
+      "sha256": "e1f7af5037d8128189b1ae9ac3b7f8a72995859214c66cd2b2e2cae271a20683"
+    },
+    {
+      "source": "tools/job_controller.py",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tools/job_controller.py",
+      "bytes": 23211,
+      "sha256": "8b8d4754973c18e00b75a0394f63ff7b4f83953809934a404202ba72a61576da"
+    },
+    {
+      "source": "tools/set_executor_status.ps1",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tools/set_executor_status.ps1",
+      "bytes": 11833,
+      "sha256": "048297efc5a317443ecf815c2f42e98a2ef58e386f9517faae884defb2ebd592"
+    },
+    {
+      "source": "tests/test_job_scoped_controller.py",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tests/test_job_scoped_controller.py",
+      "bytes": 6873,
+      "sha256": "509d68a411b7a315841556497db8bb4a75899ff7fbc8604c6e68af53ab68b2ab"
+    },
+    {
+      "source": "HISTORY/backup/BACKUP_HISTORY.md",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/HISTORY/backup/BACKUP_HISTORY.md",
+      "bytes": 433,
+      "sha256": "99e14fe5ab0944e83a7a062f044406420829e36fc4fb92c1af5b24ff01b53610"
+    },
+    {
+      "source": "tests/test_execution_recovery_guards.py",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tests/test_execution_recovery_guards.py",
+      "bytes": 29857,
+      "sha256": "9292af2ac3511e6533f8d12ea9aff57e0d217e5474743a870a662304b154b907"
+    },
+    {
+      "source": "tools/skill_router.py",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tools/skill_router.py",
+      "bytes": 35227,
+      "sha256": "e9683a299d9bc094e0f2000cd63a38b098fba4c86f22b7390f101d540b163e0b"
+    },
+    {
+      "source": "tests/test_skill_router_architecture_review.py",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tests/test_skill_router_architecture_review.py",
+      "bytes": 20426,
+      "sha256": "c495624c7306a027afb277095d642d07c1a3d5b875d65828ea1e0a8104442e28"
+    },
+    {
+      "source": ".github/workflows/governance.yml",
+      "backup": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/.github/workflows/governance.yml",
+      "bytes": 1847,
+      "sha256": "122931887fb0ce42f5b8ecd3780da473cd14e9ac273eff399bfb31374ace4ccd"
+    }
+  ],
+  "raw_storage": "Task-scoped .gitattributes ** -text preserves the original mixed LF/CRLF bytes in Git and fresh recovery."
+}

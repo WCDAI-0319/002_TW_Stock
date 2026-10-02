@@ -1,0 +1,504 @@
+{
+  "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+  "task_class": "governance_repair",
+  "mainline_job": "JOB4_5",
+  "status": "COMPLETE",
+  "base_commit": "460f6f8b568f0e4d71eea6cb362e453e674a1acd",
+  "authorized_input_blob": "d96183bafc6d0581d4461aedab5a66d490b75b56",
+  "terminal_evidence": "RESULTS/GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002.md",
+  "terminal_status_sync_token": "GOVSLIMMODELEQV",
+  "backup_manifest": "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json",
+  "model_lifecycle": {
+    "schema_version": 1,
+    "disposition": "NO_MODEL_EVENT",
+    "evidence_inventory": [
+      {
+        "path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+        "sha256": "6bce7c6759ebeadca051a361b425687fa44d229706efb914d3fdd8c8c0391fed",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "record_id",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json",
+        "sha256": "5a385fbb862f760db1cf3992850474168c287b3e82868cf98623e9e99799f03c",
+        "hash_mode": "UTF8_LF",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "record_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
+      }
+    ],
+    "events": [],
+    "source_dispositions": [
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+        "source_identity": "INCIDENT_CORRECTION",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Reserved approval workflow repair and explicit historical correction; no model definition or adoption."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+        "source_identity": "LATEST_REFERENCE_INTEGRITY",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Read-only full LATEST/predecessor/owner validation; all 122 MODEL raw files remain unchanged."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+        "source_identity": "PINNED_V4_EQUIVALENCE",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact existing V4 parameters, source/input fingerprint, historical engine and 2017-2025 replay; no Candidate or baseline change."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+        "source_identity": "SERIALIZATION_DIAGNOSIS",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Current shared engine additions predate slimming. Pinned V4 facts exact after proven newline/row-reduction ordering normalization; zero tolerance."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json",
+        "source_identity": "COVERAGE:INCIDENT_CORRECTION",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Exact coverage of typed nonmaterial source."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json",
+        "source_identity": "COVERAGE:LATEST_REFERENCE_INTEGRITY",
+        "classification": "NO_MODEL_CHANGE",
+        "event_id": null,
+        "reason": "Exact coverage of typed nonmaterial source."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json",
+        "source_identity": "COVERAGE:PINNED_V4_EQUIVALENCE",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact coverage of typed nonmaterial source."
+      },
+      {
+        "source_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json",
+        "source_identity": "COVERAGE:SERIALIZATION_DIAGNOSIS",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact coverage of typed nonmaterial source."
+      }
+    ],
+    "no_candidate_assertion": {
+      "formation_count": 0,
+      "baseline_change_count": 0,
+      "candidate_definition_change_count": 0,
+      "reason": "Governance correction and exact pinned V4 equivalence; all MODEL bytes and definitions unchanged."
+    }
+  },
+  "model_lifecycle_terminal_scope": {
+    "schema_version": 3,
+    "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "active_job": "JOB4_5",
+    "mainline_job": "JOB4_5",
+    "job_status": "ACTIVE",
+    "authorization_reference": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "spec_reference": "CENTRAL/SPEC.md",
+    "roadmap_reference": "CENTRAL/ROADMAP.md",
+    "roadmap_section": "Job 4.5 - Action / Turnover / Execution Efficiency",
+    "uses_2026_outcomes": false,
+    "status": "COMPLETE",
+    "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+    "current_task": {
+      "status": "COMPLETE",
+      "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+      "task_class": "governance_repair",
+      "target_repo": "WCDAI-0319/002_TW_Stock",
+      "target_branch": "main",
+      "dispatch_base_commit": "460f6f8b568f0e4d71eea6cb362e453e674a1acd",
+      "dispatch_parent_commit": "a23f052218e4268f6c4c0d091117789eaf8cc008",
+      "mainline_job": "JOB4_5",
+      "reopen_job": "JOB4_5",
+      "authority_mode": "GOVERNANCE_REOPEN",
+      "job_contract": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "execution_scope": "ROADMAP_JOB",
+      "uses_2026_outcomes": "false",
+      "terminal_status_sync_required": "true",
+      "terminal_status_sync_token": "GOVSLIMMODELEQV",
+      "ingress": "DATA/Download/GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002.md",
+      "recommended_level": "LEVEL_4",
+      "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+      "recommended_profile": "SOL_XHIGH",
+      "recommended_profile_reason": "reserved-action governance repair plus cross-module deterministic behavioral equivalence validation",
+      "execution_profile": "SOL_XHIGH",
+      "runtime_model": "gpt-6.1-sol",
+      "runtime_reasoning_effort": "xhigh",
+      "executor_thread_id": "01a0f154-2339-7241-9c66-3f0c503c2df4",
+      "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+      "use_skills": "SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/data/SKILL.md",
+      "required_skills": "SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/backup/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/data/SKILL.md",
+      "scope_paths": "CENTRAL/WORKSPACE_POLICY.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/DISPATCH_CONTRACT.md, MODEL/LATEST_MODEL.md, MODEL/modules/**, CODE/research/run_job4_capital_priority.py, DATA/derived/gov_slimming_incident_model_equivalence_20261002/**, DATA/derived/job4_v3_capital_priority_coverage_20260928/**, RESULTS/GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002.md, tools/**, tests/**",
+      "input_blob": "d96183bafc6d0581d4461aedab5a66d490b75b56",
+      "dispatch_input_blob": "d96183bafc6d0581d4461aedab5a66d490b75b56",
+      "ingress_blob": "5f7ed210a708db7e6f34651704a84380298ced15"
+    },
+    "base_commit": "460f6f8b568f0e4d71eea6cb362e453e674a1acd",
+    "prior_terminal_reference": {
+      "path": "HISTORY/decisions/2026-10-01-govauto2-incumbent-contract.json",
+      "sha256": "8289867fb59343731c228d193192487816a6d76bacae87e3710f666d0dde3ba5"
+    },
+    "model_lifecycle_evidence": [
+      "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+      "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json"
+    ],
+    "terminal_manifest": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/terminal_manifest.json",
+    "terminal_evidence": "RESULTS/GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002.md",
+    "last_terminal_task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+    "last_terminal_task_status": "COMPLETE"
+  },
+  "incident_correction": {
+    "path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+    "sha256": "919f2351aa9bbe34c0469f2ff8b7f9fc8efd01577fcf1e5bb0e86e5640290654"
+  },
+  "v4_equivalence": {
+    "path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+    "sha256": "f6cc941bdbd07fe5e415b39458888eec2c488bafdeab43d9e214d5f1abb8408d"
+  },
+  "latest_reference_integrity": {
+    "path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/latest_reference_integrity.json",
+    "sha256": "1a7c36c28edd2990c8119948acf56c14da3b4f5a764b665da1c20f9762f0b5c1"
+  },
+  "closure_observations": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+  "task_changed_paths": [
+    ".github/workflows/governance.yml",
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/DISPATCH_CONTRACT.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_coverage.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/formation_evidence.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/jev_lifecycle_checkpoints.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/latest_reference_integrity.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/terminal_manifest.json",
+    "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/.gitattributes",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/.github/workflows/governance.yml",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/CURRENT_STATUS.md",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/DISPATCH_CONTRACT.md",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/CENTRAL/WORKSPACE_POLICY.md",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/HISTORY/backup/BACKUP_HISTORY.md",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/README.md",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tests/test_execution_recovery_guards.py",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tests/test_job_scoped_controller.py",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tests/test_skill_router_architecture_review.py",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tools/job_controller.py",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tools/set_executor_status.ps1",
+    "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/tools/skill_router.py",
+    "HISTORY/backup/BACKUP_HISTORY.md",
+    "RESULTS/GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002.md",
+    "tests/test_execution_recovery_guards.py",
+    "tests/test_job_scoped_controller.py",
+    "tests/test_skill_router_architecture_review.py",
+    "tools/job_controller.py",
+    "tools/set_executor_status.ps1",
+    "tools/skill_router.py"
+  ],
+  "skill_completion": {
+    "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+    "input_blob": "d96183bafc6d0581d4461aedab5a66d490b75b56",
+    "base_commit": "460f6f8b568f0e4d71eea6cb362e453e674a1acd",
+    "status": "COMPLETE",
+    "major": true,
+    "receipts": [
+      {
+        "skill": "SKILLS/workspace-hygiene/SKILL.md",
+        "skill_sha256": "edcfee977af0411b6236789717ee952b90522888c15b0bd289ac9e21554fc94b",
+        "checks": [
+          {
+            "id": "workspace_diff",
+            "argv": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "exit_code": 0,
+            "output_sha256": "a6f5c72f60da311b91c86651011cb6813ed41c238fda1422cd26c006bc4d5aaf",
+            "source_hashes": {}
+          }
+        ],
+        "observations": [
+          {
+            "id": "workspace_disposition",
+            "status": "PASS",
+            "detail": "Clean starting exact main; current staged package task-owned. Ignored replay/cache/diagnostic/readback output is explicit task-local state, no Download garbage or automatic dispatch.",
+            "evidence_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+            "evidence_sha256": "d351a1c835eb311320a0c6ee470a342ba3003bc52b1ec1e9ba04e7ea1aa77214"
+          }
+        ]
+      },
+      {
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "skill_sha256": "15dbcf66c0dabb8f183cb9760f3e7cd7e49b5d12ac4f8ce6f9c4984af1a464b9",
+        "checks": [
+          {
+            "id": "workflow_projection",
+            "argv": [
+              "python",
+              "tools/workflow_policy_projection.py",
+              "--repo",
+              "{repo}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "eea64adc0c222c26f8ba34370b888bfe50a11412c7020516c05a482639118dc0",
+            "source_hashes": {
+              "tools/workflow_policy_projection.py": "9e87f6ccc7634031c8fab57c1381001eaf48a5da184e14a12de2896699f5885e"
+            }
+          },
+          {
+            "id": "responsibility_audit",
+            "argv": [
+              "python",
+              "tools/gov_ai_routing_audit.py",
+              "--repo",
+              "{repo}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "fdb4f4afc2c90fdde0445f7218d8a4ae891f24ad184fc45de282ac3f09c8d9f0",
+            "source_hashes": {
+              "tools/gov_ai_routing_audit.py": "b3418d104a1cf9e0f482e717c3ad8b5dd86ab0c10ce28de0b582c2242899146e"
+            }
+          },
+          {
+            "id": "responsibility_regressions",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "tests.test_lean_validation",
+              "tests.test_workflow_policy_projection",
+              "tests.test_skill_router_architecture_review"
+            ],
+            "exit_code": 0,
+            "output_sha256": "25df0ae7424fb88215d67aaf59ba3d72f9c7579d999e965efc6cd557d0f1478f",
+            "source_hashes": {
+              "tests/test_lean_validation.py": "b935bf93c7f6b1c6af5341058368741ebf5c6ef033b234fb68e3e5cff0bff498",
+              "tests/test_workflow_policy_projection.py": "29671d8fea4e5c6eb38f4996c07d623e1cb73149298e5031e420af03164efe55",
+              "tests/test_skill_router_architecture_review.py": "868403b16873b3ce2e5fd88b63b208aca87e583ec8759adb66e20ff20d6b3484"
+            }
+          },
+          {
+            "id": "governance_full_regressions",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "tests.test_preflight_governance_transition",
+              "tests.test_preflight_governance_reopen",
+              "tests.test_execution_recovery_guards",
+              "tests.test_host_execution_evidence",
+              "tests.test_relocation_validation",
+              "tests.test_preflight_owned_interruption",
+              "tests.test_governance_reconcile",
+              "tests.test_jev_checkpoints",
+              "tests.test_jev_adapter",
+              "tests.test_jev_delegation",
+              "tests.test_gov_ai_routing_dot",
+              "tests.test_bounded_retry_routing",
+              "tests.test_work_unit_router",
+              "tests.test_governance_contract_audit",
+              "tests.test_govauto2_continuation",
+              "tests.test_job_scoped_controller",
+              "tests.test_job2_autonomy_contract"
+            ],
+            "exit_code": 0,
+            "output_sha256": "896649f5e4258ae792551ebecb56aca4b96d6ea4096c7c0df57521694c25c36e",
+            "source_hashes": {
+              "tests/test_preflight_governance_transition.py": "b853e266a87fbd36c4819874bfd0c80b0a1feea35a5d1e008e4b617f3c688797",
+              "tests/test_preflight_governance_reopen.py": "02f5ada40ea8f8f85ae4088b351ff958ec0f9b98925feaff6ff1d0ed58383583",
+              "tests/test_execution_recovery_guards.py": "e358303873f54c2f8911960e09820cfda52a585e35b0efd0b56360af81d2f58a",
+              "tests/test_host_execution_evidence.py": "e0f3bfdaf1a50af52af9f38aa8f84181fc04afff8441531681cd3a2c04748774",
+              "tests/test_relocation_validation.py": "e193af78332006c34a585fdbf4ae67c4174cb0168f9bcec60fae86d0a8031e08",
+              "tests/test_preflight_owned_interruption.py": "dbbd0586d2e6a93762c5819d3bce3ff3d5d642bcd4b5559e414959a52befa943",
+              "tests/test_governance_reconcile.py": "a443cda186d73fa8bfc250399f6618f0f8d4a593f634eb17a9d0dd0be263030e",
+              "tests/test_jev_checkpoints.py": "590257243f8b806c89d8a77950ae634f42d2d6f011d4266e1671b967e867e6b5",
+              "tests/test_jev_adapter.py": "0b9dbdd059eaebb73b0b94dd7faeaa5ca59f40102d6d8e8f40a383775f426e06",
+              "tests/test_jev_delegation.py": "8fe2a1336ab246e91ebe230835bd5cdc8e3d6ede563dd1af5e3445e7947b2b50",
+              "tests/test_gov_ai_routing_dot.py": "a225a42e842c60c13c92094062198e26d0fb4a5a8c457c023fe35f1f5de726c4",
+              "tests/test_bounded_retry_routing.py": "74549c9cbbfde5a64d4f00d91253aed9ec4afe1ec6fceb1fa94e62a2436263ec",
+              "tests/test_work_unit_router.py": "40b755e9dd10616d3c55e5031fee341e96e9579f435b0a81b7df90fe29f68e2e",
+              "tests/test_governance_contract_audit.py": "e626dc5ff8f0df1579bfecdc1f89ddf0b49e05c2c227af78d62cc739ef741e40",
+              "tests/test_govauto2_continuation.py": "2b80a1a44b4e01b330e62732e417c1a9f77feab72867abd9ad5abf60658f57b3",
+              "tests/test_job_scoped_controller.py": "d3fb0d22eb10df4415c9d7f0d2bee5e79da280b1441c15fa45603bcba0ae10e3",
+              "tests/test_job2_autonomy_contract.py": "1281c0145152d3578c58e2747976fb49a635ca9e762c6157d8b46f5608a540c4"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "scoped_rule_audit",
+            "status": "PASS",
+            "detail": "Historical unauthorized approval interpretation explicitly corrected; policy owns WHEN, dispatch procedure/old controller own HOW. All 18 required audit categories reviewed with zero current unresolved; historical incident preserved.",
+            "evidence_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+            "evidence_sha256": "d351a1c835eb311320a0c6ee470a342ba3003bc52b1ec1e9ba04e7ea1aa77214"
+          }
+        ]
+      },
+      {
+        "skill": "SKILLS/backup/SKILL.md",
+        "skill_sha256": "6e3e8b5df2d8f3e954a9f0eac9c95e75beae273a1d07183f0ea68df5ac87ba69",
+        "checks": [
+          {
+            "id": "raw_rollback_coverage",
+            "argv": [
+              "python",
+              "SKILLS/backup/check.py",
+              "--repo",
+              "{repo}",
+              "--manifest",
+              "{terminal_manifest}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "edda393409c8bec97fa379e831efd0137ea4844d3eef3d42e301c0cd074ea472",
+            "source_hashes": {
+              "SKILLS/backup/check.py": "a34a40fd73bcbfebd1e91892f61289ffe25735dae1fd07551664e7b9906dde86"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "backup_scope_and_rollback",
+            "status": "PASS",
+            "detail": "14 affected original files, including finalizer-owned cadence state, covered in one scoped manifest. Raw copies and isolated restore readback match original recorded SHA256 before terminal checks. Task-local Git attributes preserve raw backup bytes in fresh checkouts.",
+            "evidence_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+            "evidence_sha256": "d351a1c835eb311320a0c6ee470a342ba3003bc52b1ec1e9ba04e7ea1aa77214"
+          }
+        ]
+      },
+      {
+        "skill": "SKILLS/validation/SKILL.md",
+        "skill_sha256": "02eff2c064f4657de1756fe1825641c2ceaa390e003edf8132fbdb0731c67d4e",
+        "checks": [
+          {
+            "id": "model_lifecycle",
+            "argv": [
+              "python",
+              "tools/model_version_audit.py",
+              "--repo",
+              "{repo}",
+              "--mode",
+              "cutover",
+              "--task-id",
+              "{task_id}",
+              "--status",
+              "{status}",
+              "--evidence",
+              "{evidence}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "692c12f6c6e722ea281e506ae95c6d2e44746e20172e9a292e8692269a7d4b8c",
+            "source_hashes": {
+              "tools/model_version_audit.py": "a55aa7ef9c498ce64c9a74c1abee7345708bd4e90cc22faff8e600a4d20e8a31"
+            }
+          },
+          {
+            "id": "model_dependencies",
+            "argv": [
+              "python",
+              "tools/module_dependency_audit.py",
+              "--repo",
+              "{repo}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+            "source_hashes": {
+              "tools/module_dependency_audit.py": "0e794633a8fa9501dd70fcbe8fc22c4ef2274bf214a25f1d6946b26292ef657e"
+            }
+          },
+          {
+            "id": "model_candidate_references",
+            "argv": [
+              "python",
+              "tools/model_reference_audit.py",
+              "--repo",
+              "{repo}",
+              "--profile",
+              "candidate"
+            ],
+            "exit_code": 0,
+            "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+            "source_hashes": {
+              "tools/model_reference_audit.py": "0d7e00f78e686bf07d9ca410d69ef686fbcfce72b91eaa1a26f215e28771c009"
+            }
+          },
+          {
+            "id": "model_reference_ownership",
+            "argv": [
+              "python",
+              "tools/model_reference_ownership_audit.py",
+              "--repo",
+              "{repo}"
+            ],
+            "exit_code": 0,
+            "output_sha256": "ba701d5533fdc77e91926c82bb2618e50d425e3ebb65257f5b037282f70db38e",
+            "source_hashes": {
+              "tools/model_reference_ownership_audit.py": "a3461f1a382ad9ea5a9045daaf586e5bb0836c79e1876bb4c0baf3f8fb63a0c0"
+            }
+          },
+          {
+            "id": "model_full_regressions",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "tests.test_model_version_audit",
+              "tests.test_model_reference_audit",
+              "tests.test_model_reference_ownership_audit",
+              "tests.test_module_dependency_audit"
+            ],
+            "exit_code": 0,
+            "output_sha256": "640d498cf405807bdf5081a3f5d622c28df9671c39a4fbbff4a5131660922834",
+            "source_hashes": {
+              "tests/test_model_version_audit.py": "31d84bb04398dbc20a28a0118f843e786c1073c928f86dc507059596d68dd854",
+              "tests/test_model_reference_audit.py": "cf707c67ea2dde0f791166ec3e7301d978198cb1dfbe6c7e7ce5781d84e95966",
+              "tests/test_model_reference_ownership_audit.py": "62c91ca5eb3d28ed03bfa67e8aa51469df9594c33a04db6f8a2bd7409152c136",
+              "tests/test_module_dependency_audit.py": "4eac1960a40199bc0c29261b5c1b4353e92a641645211a23bb748bcf3c927a9a"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "candidate_freeze_reverse_completeness",
+            "status": "PASS",
+            "detail": "4 typed source records and 4 matching coverage records classified NO_MODEL_CHANGE/DIAGNOSTIC_ONLY, zero model events. 122 MODEL raw files, ten LATEST targets and immutable chains retained; no Candidate/adoption/Freeze delta.",
+            "evidence_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+            "evidence_sha256": "d351a1c835eb311320a0c6ee470a342ba3003bc52b1ec1e9ba04e7ea1aa77214"
+          }
+        ]
+      },
+      {
+        "skill": "SKILLS/data/SKILL.md",
+        "skill_sha256": "94d2ffc8caa0c6d3a07d4258576d390cbfdad71ce7890495feb62cc97bd6b4fd",
+        "checks": [],
+        "observations": [
+          {
+            "id": "source_inventory_pit_and_rebuild",
+            "status": "PASS",
+            "detail": "Exact 2017-2025 source/input/candidate fingerprint, contemporaneous timing checks and pre-slim baseline raw hashes verified. Historical V4 engine consumed from its single canonical physical owner; PIT proxy and YEARLY_RESET remain unchanged, no 2026 or new source.",
+            "evidence_path": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/closure_observations.json",
+            "evidence_sha256": "d351a1c835eb311320a0c6ee470a342ba3003bc52b1ec1e9ba04e7ea1aa77214"
+          }
+        ]
+      }
+    ],
+    "supporting_methods": []
+  }
+}

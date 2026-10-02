@@ -1,0 +1,516 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+  "plausible_next_step": true,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c00b8633d2b3b954535f80988e44d068bf187824fcd64a7bf773dcf423435b74"
+      },
+      "input_fingerprint": "c00b8633d2b3b954535f80988e44d068bf187824fcd64a7bf773dcf423435b74",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "4f5705ac3540365cd87fc37587cab20eff832c7815815440e15f122beab65160"
+      },
+      "input_fingerprint": "4f5705ac3540365cd87fc37587cab20eff832c7815815440e15f122beab65160",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "faec8c61270ef0c2e5148ff7cae1ca0f27908baab44fef102d89e92213739675"
+      },
+      "input_fingerprint": "faec8c61270ef0c2e5148ff7cae1ca0f27908baab44fef102d89e92213739675",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "01b25125180876c5a410d5d1c6ff4bb37c69b2cee172313e58899e1657f41b7c"
+      },
+      "input_fingerprint": "01b25125180876c5a410d5d1c6ff4bb37c69b2cee172313e58899e1657f41b7c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "b2f78995f3978bb96ac34536a137289094731ac8dee9cbcb0ff3feed7fd0d848"
+      },
+      "input_fingerprint": "b2f78995f3978bb96ac34536a137289094731ac8dee9cbcb0ff3feed7fd0d848",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "b106aa29b2d729fcaf7d7460715fa4027173e9a7b13ecf2d165703d731798b5c"
+      },
+      "input_fingerprint": "b106aa29b2d729fcaf7d7460715fa4027173e9a7b13ecf2d165703d731798b5c",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "7dba76436c82c67db7d0eed0773cc86d7049d94be2e23f408bebd05437acb456"
+      },
+      "input_fingerprint": "7dba76436c82c67db7d0eed0773cc86d7049d94be2e23f408bebd05437acb456",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "0346aa8d272f2dfc0bd32b6840d80d3c95abb54b2686e47ce02aaf7ee56cac9e"
+      },
+      "input_fingerprint": "0346aa8d272f2dfc0bd32b6840d80d3c95abb54b2686e47ce02aaf7ee56cac9e",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "71baeb1ec61994dd86ca5d144e0a37ce8f69b77b2e7d4da73d56969169547ccd"
+      },
+      "input_fingerprint": "71baeb1ec61994dd86ca5d144e0a37ce8f69b77b2e7d4da73d56969169547ccd",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9ea4a33eb89c215156dd211a3351b1f25102d409c9c0596828ef0a285a2fcab1"
+      },
+      "input_fingerprint": "9ea4a33eb89c215156dd211a3351b1f25102d409c9c0596828ef0a285a2fcab1",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Rank only the already authorized incident closure and subsequent separately authorized preparation.",
+        "choices": {
+          "COMPLETE_GOVERNED_ACCEPTANCE": "Finish complete selected checks and exact CI/ACK.",
+          "REQUEST_SPECIFIC_EVIDENCE": "Name a material evidence gap without granting research or destructive authority."
+        },
+        "evidence": [
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json",
+          "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json",
+          "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json"
+        ]
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "6b1a10ff61e6370117990dd8d185b6352a75d6669d62144e8911b5afcd32a838"
+      },
+      "input_fingerprint": "6b1a10ff61e6370117990dd8d185b6352a75d6669d62144e8911b5afcd32a838",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+        "one_original_lock": true,
+        "reserved_approval_separate_from_activity": true,
+        "v4_canonical_fact_equivalence": true,
+        "numeric_tolerance": 0.0,
+        "model_events": 0,
+        "no_2026_outcome_access": true,
+        "no_automatic_ready": true,
+        "final_exact_sha_ci_ack_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "cross_year_regime_robustness": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "strongest_year_dependence": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "interaction_coverage_and_unresolved_interactions": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "parameter_neighborhood_stability": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "concentration_utilization_and_structural_side_effects": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "downside_and_mdd_behavior": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "turnover_cost_and_execution_sensitivity": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "benchmark_dependence": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "hindsight_and_leakage_risk": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "candidate_uniqueness_vs_alternatives": "UNCHANGED_NOT_RESEARCH_REASSESSED_BY_THIS_TASK",
+    "reproducibility_and_lineage_state": "Exact pinned V4 canonical facts verified, 122 MODEL files unchanged.",
+    "unresolved_material_paths": "Capital Rotation requires separate Job4 reopen; historical PIT/proxy and release limits unchanged."
+  },
+  "data_readiness": {
+    "definition_complete": true,
+    "reference_complete": true,
+    "bytes_present": true,
+    "rebuildable": "Existing canonical code/data and preserved pinned engine are referenced without copying dependencies.",
+    "replay_verified": true,
+    "pit_certified": "UNCHANGED_PIT_PROXY_RESEARCH_ONLY__NOT_RECERTIFIED",
+    "restore_tested": true,
+    "source_provenance_integrity": "Exact input fingerprint and pre-slim raw snapshot baseline hashes verified.",
+    "decision_time_availability": "Inherited unchanged, no new PIT claim.",
+    "legacy_engine_or_semantic_incompatibility": "Later shared engine predates slimming; V4 exact historical pin resolved by reference.",
+    "missing_source_bytes_or_coverage": "No new missing dependencies; existing formal source/PIT limits retained.",
+    "gap_impact_classification": {
+      "proxy_pit_research_limits": "BLOCKING_PROMOTION",
+      "serialization_order": "HARMLESS_FOR_CURRENT_RESEARCH"
+    }
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "Separately authorized Job4 reopen preparation for Capital Rotation",
+    "gpt_coordinator_model_class": "GPT-6.1 Sol",
+    "gpt_reasoning_level": "xhigh",
+    "codex_execution_profile": "SOL_XHIGH",
+    "rationale": "Material historical capital-allocation research needs the Job4 envelope and exact evidence, with reserved gates retained.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "active control pair",
+      "CENTRAL/ROADMAP.md Job4",
+      "future task exact pointers"
+    ],
+    "cold_paths_to_avoid": [
+      "unrelated RESULTS/HISTORY",
+      "bootstrap archives",
+      "2026 outcomes"
+    ],
+    "expected_workload": "Substantial research only after separate exact READY and RUNNING acquisition.",
+    "escalation_condition": "New reserved decisions, material causal/PIT uncertainty or cross-Job/release authority.",
+    "jev_start_and_decision_classes": "Use existing eligible typed checkpoints and deterministic fallback when adapter unavailable.",
+    "supporting_evidence_hashes": {
+      "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json": "919f2351aa9bbe34c0469f2ff8b7f9fc8efd01577fcf1e5bb0e86e5640290654",
+      "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json": "f6cc941bdbd07fe5e415b39458888eec2c488bafdeab43d9e214d5f1abb8408d",
+      "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/manifest.json": "6210990f2386a11472bf640dfaa10fc32ce6c0b34a345e29cdb71b6ff49cb09a"
+    },
+    "advisory_only": true
+  }
+}

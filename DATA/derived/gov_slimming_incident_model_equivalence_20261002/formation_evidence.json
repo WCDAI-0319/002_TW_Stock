@@ -1,0 +1,33 @@
+{
+  "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+  "records": [
+    {
+      "record_id": "INCIDENT_CORRECTION",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "Reserved approval workflow repair and explicit historical correction; no model definition or adoption.",
+      "evidence": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/incident_correction.json"
+    },
+    {
+      "record_id": "LATEST_REFERENCE_INTEGRITY",
+      "requires_model_version": false,
+      "classification": "NO_MODEL_CHANGE",
+      "reason": "Read-only full LATEST/predecessor/owner validation; all 122 MODEL raw files remain unchanged.",
+      "evidence": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/latest_reference_integrity.json"
+    },
+    {
+      "record_id": "PINNED_V4_EQUIVALENCE",
+      "requires_model_version": false,
+      "classification": "DIAGNOSTIC_ONLY",
+      "reason": "Exact existing V4 parameters, source/input fingerprint, historical engine and 2017-2025 replay; no Candidate or baseline change.",
+      "evidence": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json"
+    },
+    {
+      "record_id": "SERIALIZATION_DIAGNOSIS",
+      "requires_model_version": false,
+      "classification": "DIAGNOSTIC_ONLY",
+      "reason": "Current shared engine additions predate slimming. Pinned V4 facts exact after proven newline/row-reduction ordering normalization; zero tolerance.",
+      "evidence": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/v4_equivalence.json"
+    }
+  ]
+}

@@ -26,6 +26,8 @@ jobs:
           git config core.symlinks true
           git checkout-index --force --all
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Recover exact committed task receipts
+        run: python tools/skill_router.py prepare-ci --repo .
       - name: Fetch the exact task base
         run: |
           $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json

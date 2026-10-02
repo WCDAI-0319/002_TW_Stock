@@ -9,12 +9,165 @@ avoid treating those internal checkpoints as control-plane terminals.
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 from collections.abc import Mapping, Sequence
 import json
 import math
 import re
 from pathlib import Path
 from typing import Any
+
+
+def _decision_json(raw):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('duplicate decision field: ' + key)
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def _request_bytes(request):
+    return json.dumps(request, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf8')
+
+
+def validate_pending_request(request, task_id, input_blob, base):
+    """Exact pending proposal only; validation never grants approval."""
+    fields = {'task_id', 'pending_decision_id', 'input_blob', 'base_commit', 'action',
+              'target', 'expected_current_identity', 'proposed_identity'}
+    if not isinstance(request, dict) or set(request) != fields:
+        raise ValueError('pending reserved request has missing or unknown fields')
+    if (request['task_id'], request['input_blob'], request['base_commit']) != (task_id, input_blob, base):
+        raise ValueError('pending reserved request task/input/base mismatch')
+    for key in ('task_id', 'pending_decision_id'):
+        if not isinstance(request[key], str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', request[key]):
+            raise ValueError('invalid exact decision identity')
+    for key in ('input_blob', 'base_commit'):
+        if not isinstance(request[key], str) or not re.fullmatch('[0-9a-f]{40}', request[key]):
+            raise ValueError('invalid decision Git binding')
+    if request['action'] not in {'DELETE_REF', 'FORCE_UPDATE_REF', 'DELETE_UNIQUE_EVIDENCE', 'FREEZE', 'PRODUCTION'}:
+        raise ValueError('unsupported reserved action')
+    if any(not isinstance(request[k], str) or not request[k] or request[k].strip() != request[k]
+           for k in ('target', 'expected_current_identity', 'proposed_identity')):
+        raise ValueError('invalid reserved target or identity')
+    git_action = request['action'] in {'DELETE_REF', 'FORCE_UPDATE_REF'}
+    width = 40 if git_action else 64
+    if not re.fullmatch('[0-9a-f]{' + str(width) + '}', request['expected_current_identity']):
+        raise ValueError('reserved current identity must be exact')
+    delete = request['action'] in {'DELETE_REF', 'DELETE_UNIQUE_EVIDENCE'}
+    if delete and request['proposed_identity'] != 'ABSENT':
+        raise ValueError('deletion proposed identity must be ABSENT')
+    if not delete and not re.fullmatch('[0-9a-f]{' + str(width) + '}', request['proposed_identity']):
+        raise ValueError('reserved proposed identity must be exact')
+    return request
+
+
+def verify_reserved_action(repo, request):
+    """Read-only gate consuming the sole remote coordinator ingress owner.
+
+    A local JSON claim, Continue, ACTIVE, a Git author name, or an advisory
+    boolean cannot substitute for the exact remote decision and user evidence.
+    Receipt publication must directly follow its durable PENDING proposal.
+    """
+    import subprocess
+    root = Path(repo).resolve()
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root, stderr=subprocess.PIPE).decode('utf8').strip()
+    def metadata(commit, path):
+        result = {}
+        for line in git('show', commit + ':' + path).splitlines():
+            match = re.fullmatch(r'([A-Za-z0-9_]+):\s*(.*)', line)
+            if match:
+                key, value = match.groups()
+                if key in result: raise ValueError('duplicate control metadata: ' + key)
+                result[key] = value
+        return result
+    def ingress_path(path, task_id):
+        if not isinstance(path, str) or '\\' in path or '..' in path.split('/') or not path.startswith('DATA/Download/' + task_id + '/'):
+            raise ValueError('decision evidence must be exact coordinator-owned task ingress')
+        return path
+    try:
+        git('fetch', 'origin', 'gpt-dispatch')
+        head = git('rev-parse', 'origin/gpt-dispatch')
+        inbox = metadata(head, 'CENTRAL/CODEX_INPUT.md')
+        state = metadata(head, 'CENTRAL/CODEX_JOB_STATE.md')
+        blob = git('rev-parse', head + ':CENTRAL/CODEX_INPUT.md')
+        base = inbox['dispatch_base_commit']; task = inbox['task_id']
+        if (inbox['status'] != 'READY' or state['status'] != 'RUNNING' or
+            state['task_id'] != task or state['running_input_blob'] != blob or state['running_main_base'] != base):
+            raise ValueError('reserved action requires the exact live RUNNING pair')
+        validate_pending_request(request, task, blob, base)
+        pending = _decision_json(base64.b64decode(state.get('pending_decision_b64', ''), validate=True))
+        if request != validate_pending_request(pending, task, blob, base):
+            raise ValueError('reserved action differs from the durable pending proposal')
+        receipt_path = 'DATA/Download/' + task + '/reserved-decision-' + request['pending_decision_id'] + '.json'
+        receipt = _decision_json(git('show', head + ':' + receipt_path))
+        if not isinstance(receipt, dict) or type(receipt.get('schema_version')) is not int or receipt.get('schema_version') != 1 or receipt.get('decision') != 'APPROVE':
+            raise ValueError('exact coordinator receipt does not APPROVE')
+        if any(receipt.get(k) != v for k, v in request.items()):
+            raise ValueError('reserved receipt action/task/ref/identity mismatch')
+        if receipt.get('request_sha256') != hashlib.sha256(_request_bytes(request)).hexdigest():
+            raise ValueError('reserved receipt proposal fingerprint mismatch')
+        publication = git('log', '-1', '--format=%H', head, '--', receipt_path)
+        parent = git('rev-parse', publication + '^')
+        if parent != receipt.get('pending_dispatch_commit'):
+            raise ValueError('stale receipt or decision not published directly after its pending proposal')
+        prior = metadata(parent, 'CENTRAL/CODEX_JOB_STATE.md')
+        if (prior.get('executor_status') != 'PENDING' or prior.get('task_id') != task or
+            prior.get('running_input_blob') != blob or prior.get('running_main_base') != base or
+            _decision_json(base64.b64decode(prior.get('pending_decision_b64', ''), validate=True)) != request or
+            git('rev-parse', parent + ':CENTRAL/CODEX_INPUT.md') != blob or
+            git('rev-parse', publication + ':CENTRAL/CODEX_INPUT.md') != blob):
+            raise ValueError('receipt has no exact PENDING task/input/base provenance')
+        changed = git('diff', '--name-only', parent, publication).splitlines()
+        authority_ref = receipt.get('user_authority_evidence', {})
+        if not isinstance(authority_ref, dict):
+            raise ValueError('malformed user authority reference')
+        authority_path = ingress_path(authority_ref.get('path'), task)
+        allowed = {receipt_path, authority_path, 'CENTRAL/CODEX_JOB_STATE.md'}
+        if receipt_path not in changed or authority_path not in changed or not set(changed).issubset(allowed):
+            raise ValueError('decision publication is outside its sole coordinator ingress scope')
+        raw = subprocess.check_output(['git','show',publication + ':' + authority_path],cwd=root,stderr=subprocess.PIPE)
+        current_raw = subprocess.check_output(['git','show',head + ':' + authority_path],cwd=root,stderr=subprocess.PIPE)
+        if current_raw != raw:
+            raise ValueError('current user authority evidence changed or was revoked')
+        if hashlib.sha256(raw).hexdigest() != authority_ref.get('sha256'):
+            raise ValueError('user authority evidence hash mismatch')
+        user = _decision_json(raw)
+        if (not isinstance(user, dict) or user.get('kind') != 'USER_EXPLICIT_RESERVED_DECISION' or user.get('decision') != 'APPROVE' or
+            any(user.get(k) != v for k, v in request.items())):
+            raise ValueError('user evidence does not explicitly approve the exact reserved proposal')
+        message = user.get('original_user_message', '')
+        if not isinstance(message, str) or re.fullmatch(r'\s*(go|continue|resume|do(?: job)?)[.!。\s]*', message, re.I):
+            raise ValueError('generic continuation is not destructive approval')
+        if not all(request[k] in message for k in ('task_id', 'pending_decision_id', 'action', 'target', 'expected_current_identity', 'proposed_identity')):
+            raise ValueError('original user decision lacks exact action/target/identity context')
+        if request['action'] in {'DELETE_REF', 'FORCE_UPDATE_REF'}:
+            target = request['target']
+            if not target.startswith(('refs/heads/', 'refs/tags/')):
+                raise ValueError('reserved target must be an exact remote branch/tag ref')
+            git('check-ref-format', target)
+            observed = git('ls-remote', '--refs', 'origin', target).splitlines()
+            if len(observed) != 1 or observed[0].split() != [request['expected_current_identity'], target]:
+                raise ValueError('reserved target current remote SHA changed')
+        else:
+            target = (root / request['target']).resolve()
+            if not target.is_relative_to(root) or not target.is_file():
+                raise ValueError('reserved path is absent or outside the repository')
+            if hashlib.sha256(target.read_bytes()).hexdigest() != request['expected_current_identity']:
+                raise ValueError('reserved path current raw SHA changed')
+        if git('ls-remote', 'origin', 'refs/heads/gpt-dispatch').split()[0] != head:
+            raise ValueError('coordinator decision changed during verification')
+        return {'decision':'PASS','task_id':task,'pending_decision_id':request['pending_decision_id'],
+                'action':request['action'],'target':request['target'],'dispatch_head':head,
+                'receipt_commit':publication,'receipt_path':receipt_path,
+                'request_sha256':hashlib.sha256(_request_bytes(request)).hexdigest(),
+                'execution_required':'Exact atomic expected-current identity check remains mandatory; this read-only verdict performs no action.'}
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        return {'decision':'STOP','reason':'RESERVED_DECISION_UNAPPROVED_OR_STALE: ' + str(exc)}
 
 
 ROADMAP_JOB = "ROADMAP_JOB"
@@ -130,7 +283,21 @@ def main() -> int:
     for name in ('repo','task','input-blob','thread','base','unit','root-cause','path'):
         attempt.add_argument('--'+name,required=True)
     attempt.add_argument('--plan',type=Path)
+    reserved = subparsers.add_parser('validate-reserved-action', help='Read-only exact coordinator decision gate')
+    reserved.add_argument('--repo', type=Path, required=True)
+    reserved.add_argument('--request', type=Path, required=True)
+    pending = subparsers.add_parser('validate-pending-request', help='Bind a pending proposal; never approval')
+    for name in ('task','input-blob','base'):
+        pending.add_argument('--' + name, required=True)
+    pending.add_argument('--request', type=Path, required=True)
     args = parser.parse_args()
+
+    if args.command == 'validate-reserved-action':
+        result = verify_reserved_action(args.repo, _decision_json(args.request.read_bytes()))
+        print(json.dumps(result)); return 0 if result['decision'] == 'PASS' else 2
+    if args.command == 'validate-pending-request':
+        validate_pending_request(_decision_json(args.request.read_bytes()), args.task, args.input_blob, args.base)
+        print(json.dumps({'status':'PASS', 'reserved_action_approved':False})); return 0
 
     if args.command == 'attempt':
         try:
@@ -232,6 +399,8 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         return result('REJECT_CONFLICT','TASK_IDENTITY_MISMATCH')
     if evidence.get('scope_expansion'):
         return result('USER_GATE','PROPOSED_SCOPE_EXPANSION')
+    if evidence.get('reserved_action') is not None:
+        return result('USER_GATE','EXACT_REMOTE_RESERVED_DECISION_RECEIPT_REQUIRED')
     if evidence.get('active_conflicting_turn') or evidence.get('stale_host_turn') or evidence.get('stale_control'):
         return result('REJECT_CONFLICT','STALE_OR_CONFLICTING_HOST_CONTROL')
     for name in ('base_commit','input_hash'):

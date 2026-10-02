@@ -1,0 +1,621 @@
+{
+  "task_id": "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002",
+  "status": "PASS",
+  "composition_owner": "MODEL/LATEST_MODEL.md",
+  "latest_raw_sha256": "cf2b55c206ee55b78147f34a12b40e3af72d3ffd493c200fbe584250772949a6",
+  "latest_targets": 10,
+  "tracked_model_raw_files": 122,
+  "raw_model_delta": 0,
+  "canonical_v4_owner": "MODEL/modules/Portfolio_Execution/V17/MODULE_VERSION.json",
+  "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+  "sequential_predecessor_chains": [
+    {
+      "latest_target": "MODEL/modules/Select/V7/MODULE_VERSION.json",
+      "latest_module": "Select",
+      "versions": [
+        {
+          "path": "MODEL/modules/Select/V7/MODULE_VERSION.json",
+          "raw_sha256": "b543450e4b461014c269a82dbbdc7fbf6171dd0ad9742632028c0e05eca841f3",
+          "module": "Select",
+          "version": "V7"
+        },
+        {
+          "path": "MODEL/modules/Select/V6/MODULE_VERSION.json",
+          "raw_sha256": "5eaf4b8fc536705c2bb4df6bf6c9d5503f7b7bfae33ea22f0fb89ccbc7abbc2c",
+          "module": "Select",
+          "version": "V6"
+        },
+        {
+          "path": "MODEL/modules/Select/V5/MODULE_VERSION.json",
+          "raw_sha256": "0aa5143b44f28d059f165837cd7426dbc2b6077de7c9f92a5761a35a42521a71",
+          "module": "Select",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/Select/V4/MODULE_VERSION.json",
+          "raw_sha256": "f44e3f9ac2a972ab9146461c96e208362a2312309fe3ed55bbf019ba65c269ad",
+          "module": "Select",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/Select/V3/MODULE_VERSION.json",
+          "raw_sha256": "1b10939c67f1cec469dcac6eaf0db14d239153f2a6cdf496ef7ef21ceb1735fd",
+          "module": "Select",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/Select/V2/MODULE_VERSION.json",
+          "raw_sha256": "cb3039c42c71b15fa60a68ae5c1f0d36c9e8096753ddfe072a87e800b20a14bf",
+          "module": "Select",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Entry/V10/MODULE_VERSION.json",
+      "latest_module": "Entry",
+      "versions": [
+        {
+          "path": "MODEL/modules/Entry/V10/MODULE_VERSION.json",
+          "raw_sha256": "7764e72d767ef563af36a986bfca2d4d2c89b736cb80b38a7ddb99e157527f42",
+          "module": "Entry",
+          "version": "V10"
+        },
+        {
+          "path": "MODEL/modules/Entry/V9/MODULE_VERSION.json",
+          "raw_sha256": "5748dfab0fa306edbf694178ddcaeab049e4aed0690e6e12c47214de7da9cea5",
+          "module": "Entry",
+          "version": "V9"
+        },
+        {
+          "path": "MODEL/modules/Entry/V8/MODULE_VERSION.json",
+          "raw_sha256": "9cdc6e7c0b0a07bf778dcbf1e98399bf0c965969363d0c9b24be9e3279636dab",
+          "module": "Entry",
+          "version": "V8"
+        },
+        {
+          "path": "MODEL/modules/Entry/V7/MODULE_VERSION.json",
+          "raw_sha256": "963d7494695b888565e94cde9a5a528d494b67e020f54cc00ee2f70eb52fe8cb",
+          "module": "Entry",
+          "version": "V7"
+        },
+        {
+          "path": "MODEL/modules/Entry/V6/MODULE_VERSION.json",
+          "raw_sha256": "ec16902d49025da873e5e0ef68946edef007289feb228d93d650765fb5ce6951",
+          "module": "Entry",
+          "version": "V6"
+        },
+        {
+          "path": "MODEL/modules/Entry/V5/MODULE_VERSION.json",
+          "raw_sha256": "d256cbb0210cc6492b177344acf3bc7418aaa7e7fec3f597d9328e0b8aa8dd09",
+          "module": "Entry",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/Entry/V4/MODULE_VERSION.json",
+          "raw_sha256": "a8a99948000dac53a1ae5ef50feb36e91c119ddd308f589b9b3ef63cfc525949",
+          "module": "Entry",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/Entry/V3/MODULE_VERSION.json",
+          "raw_sha256": "77be9b3d69bafcac9fb2b7c06be65cb1183e37cec6c1f8fc38d7c102b0cdc6c0",
+          "module": "Entry",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/Entry/V2/MODULE_VERSION.json",
+          "raw_sha256": "e324bbb8888ec8a9b749aae18657e049142c4f9862a8e393dfaab5b54e8e45d5",
+          "module": "Entry",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Profit/V2/MODULE_VERSION.json",
+      "latest_module": "Profit",
+      "versions": [
+        {
+          "path": "MODEL/modules/Profit/V2/MODULE_VERSION.json",
+          "raw_sha256": "4104108a2c2367e0f4d69486cb9afe0f440859504b615d5e9786ca72a37f2462",
+          "module": "Profit",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Exit/V15/MODULE_VERSION.json",
+      "latest_module": "Exit",
+      "versions": [
+        {
+          "path": "MODEL/modules/Exit/V15/MODULE_VERSION.json",
+          "raw_sha256": "f0edf65b448ac5ec81f5a4a33d1fc95944401655ad35ca0ecc1867edad708836",
+          "module": "Exit",
+          "version": "V15"
+        },
+        {
+          "path": "MODEL/modules/Exit/V14/MODULE_VERSION.json",
+          "raw_sha256": "6f2945219b520fa6cc0cf483f915ea6659cd1e1d344f2edd1d8ee2f5330da56b",
+          "module": "Exit",
+          "version": "V14"
+        },
+        {
+          "path": "MODEL/modules/Exit/V13/MODULE_VERSION.json",
+          "raw_sha256": "c088665b158e5dcb985bb717195195a12aebbb58dedbd4e36fdefa762e95f85f",
+          "module": "Exit",
+          "version": "V13"
+        },
+        {
+          "path": "MODEL/modules/Exit/V12/MODULE_VERSION.json",
+          "raw_sha256": "9b39abad7402a4ccd0fd9ea600c272347f7a9cc612dd2cb0c74f29dcea2fea68",
+          "module": "Exit",
+          "version": "V12"
+        },
+        {
+          "path": "MODEL/modules/Exit/V11/MODULE_VERSION.json",
+          "raw_sha256": "6f473aa293f21825f0fd8a2d3e15be2b0211b5c348a761b83ed454682896b0f9",
+          "module": "Exit",
+          "version": "V11"
+        },
+        {
+          "path": "MODEL/modules/Exit/V10/MODULE_VERSION.json",
+          "raw_sha256": "d9195d3ed3799e1e4f829251ba153bbb83cdd4ec2723195805e0455cb83cc4f0",
+          "module": "Exit",
+          "version": "V10"
+        },
+        {
+          "path": "MODEL/modules/Exit/V9/MODULE_VERSION.json",
+          "raw_sha256": "ae22ad5feca617c9edee45dcb651415207eda04ddcbf91100ed2a0fbd6c30763",
+          "module": "Exit",
+          "version": "V9"
+        },
+        {
+          "path": "MODEL/modules/Exit/V8/MODULE_VERSION.json",
+          "raw_sha256": "1260a5ae75326cec2e618aaacae587321173ae0bf91d1ee58789cdc9499e65c7",
+          "module": "Exit",
+          "version": "V8"
+        },
+        {
+          "path": "MODEL/modules/Exit/V7/MODULE_VERSION.json",
+          "raw_sha256": "fb0e515cd83d2b3593280a876daed89f539d687c2877a90665df6dc007f93d09",
+          "module": "Exit",
+          "version": "V7"
+        },
+        {
+          "path": "MODEL/modules/Exit/V6/MODULE_VERSION.json",
+          "raw_sha256": "97d50564b49cc28e0af93aa6de182e733b2856726c3256f433d841aa3c00836b",
+          "module": "Exit",
+          "version": "V6"
+        },
+        {
+          "path": "MODEL/modules/Exit/V5/MODULE_VERSION.json",
+          "raw_sha256": "a727c725e9de2acf88914e5c82bb5566391f9141bc7f670499c8b3c611b3d186",
+          "module": "Exit",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/Exit/V4/MODULE_VERSION.json",
+          "raw_sha256": "54133f53c8af2033c6156810994d04d4e7f7569ba0533c88cf977ee46b8f0a4e",
+          "module": "Exit",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/Exit/V3/MODULE_VERSION.json",
+          "raw_sha256": "5e9a2e0080b4ca9e3cc0ee15190e2557980637a46858551151b187df1f2f70b1",
+          "module": "Exit",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/Exit/V2/MODULE_VERSION.json",
+          "raw_sha256": "a626ca1ae5361d71049c7939596fa42a07098d49a485bb6c75bbc07fff051e5c",
+          "module": "Exit",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json",
+      "latest_module": "G / Market Safety",
+      "versions": [
+        {
+          "path": "MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json",
+          "raw_sha256": "38afa5b507d26e768825230c22e7a8bb8f338141be38b781b2da516b451069bd",
+          "module": "G / Market Safety",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/G_Market_Safety/V4/MODULE_VERSION.json",
+          "raw_sha256": "e40e816b4f169b563bc7cebda6e4fd9d30e3476c6a245f877f171e1a6aa650a0",
+          "module": "G / Market Safety",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/G_Market_Safety/V3/MODULE_VERSION.json",
+          "raw_sha256": "52903ca03de3c38161d915ba4b9a81e2ef1c755c00f10bf66c7e3f10bfde3c01",
+          "module": "G / Market Safety",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/G_Market_Safety/V2/MODULE_VERSION.json",
+          "raw_sha256": "75fd3cf7fb15e55b22a57f8c85202e1f8bf8f237aadd9fb285895d75c5345b4a",
+          "module": "G / Market Safety",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Crash/V2/MODULE_VERSION.json",
+      "latest_module": "Crash",
+      "versions": [
+        {
+          "path": "MODEL/modules/Crash/V2/MODULE_VERSION.json",
+          "raw_sha256": "c973248bd3e3ab4ce06762f004ccb252b1a917bc9815339bcb428f90c930a31d",
+          "module": "Crash",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Recovery/V2/MODULE_VERSION.json",
+      "latest_module": "Recovery",
+      "versions": [
+        {
+          "path": "MODEL/modules/Recovery/V2/MODULE_VERSION.json",
+          "raw_sha256": "dd6719c944f72c0b0454d3c0d82020c7809d4f9f3d1cfeb500eb1b609837e9da",
+          "module": "Recovery",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+      "latest_module": "Allocation / M",
+      "versions": [
+        {
+          "path": "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+          "raw_sha256": "9ed0897518086ff28d4e7cd31b14a4ba898eaae3487ad4a8d9d67452e4a5a966",
+          "module": "Allocation / M",
+          "version": "V23"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V22/MODULE_VERSION.json",
+          "raw_sha256": "9db3a800e5fe05fd6216e72316125d8bb1e43e93234f530a223cf5b2231b09d7",
+          "module": "Allocation / M",
+          "version": "V22"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V21/MODULE_VERSION.json",
+          "raw_sha256": "e048c3e217f9761f167e1a68b35d0e3b7e855a2b3e826454622b59f9c82d523e",
+          "module": "Allocation / M",
+          "version": "V21"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V20/MODULE_VERSION.json",
+          "raw_sha256": "71a248bedcb63065da8309077c3fb3522bed72a28b9ee3f49e31933222392bec",
+          "module": "Allocation / M",
+          "version": "V20"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V19/MODULE_VERSION.json",
+          "raw_sha256": "154d1a13f3324d109c625abec90bd145a7e87c5319099a7507ee1f3e5f8f6f9e",
+          "module": "Allocation / M",
+          "version": "V19"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V18/MODULE_VERSION.json",
+          "raw_sha256": "da0caf515e632b1e188ae47df67bbed56c9e644488223e4baa50ec7aaffd198e",
+          "module": "Allocation / M",
+          "version": "V18"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V17/MODULE_VERSION.json",
+          "raw_sha256": "7fa0f6715764617107e9daa8b9d42d085fbc399f51d3a7bda31cb63af21421bc",
+          "module": "Allocation / M",
+          "version": "V17"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V16/MODULE_VERSION.json",
+          "raw_sha256": "08196f25ce5df017d5aa1ed3e643475a0726a16107b8e0a01eab9eb142905dad",
+          "module": "Allocation / M",
+          "version": "V16"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V15/MODULE_VERSION.json",
+          "raw_sha256": "1fe927b9e16a023212c8b170676c39742634512e454700bb414e2f11614dfb81",
+          "module": "Allocation / M",
+          "version": "V15"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V14/MODULE_VERSION.json",
+          "raw_sha256": "53954fa7b852c7c2c1ff35748847472ae2b296649c65d6f94fa86ec73783c5de",
+          "module": "Allocation / M",
+          "version": "V14"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V13/MODULE_VERSION.json",
+          "raw_sha256": "71a051dade1dee2619369ccf627aa53fe4492cf7eb585ce6da211eb24d1e0ce6",
+          "module": "Allocation / M",
+          "version": "V13"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V12/MODULE_VERSION.json",
+          "raw_sha256": "f0e280956b08ae9417299c294d3ec9f764adbc80eb3fe030c9d1c92ffe1f3402",
+          "module": "Allocation / M",
+          "version": "V12"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V11/MODULE_VERSION.json",
+          "raw_sha256": "6939b15529f8ce35ec81ae57bf3ea4f78a853bdd9ba051df4716b1afea58a345",
+          "module": "Allocation / M",
+          "version": "V11"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V10/MODULE_VERSION.json",
+          "raw_sha256": "3e57de44e92c232f1cd5e13c935a23640b07cb2c36249845d3e2c55f6e7392c0",
+          "module": "Allocation / M",
+          "version": "V10"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V9/MODULE_VERSION.json",
+          "raw_sha256": "d8012fe74ec3df7de984438b753e13595076c16b0c237e6ff17d5dbfe85c84db",
+          "module": "Allocation / M",
+          "version": "V9"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V8/MODULE_VERSION.json",
+          "raw_sha256": "146ce12a7f4f9ce1c9fa8f9c96977f6d49dfd1b7058a158341f61bde1ffb1719",
+          "module": "Allocation / M",
+          "version": "V8"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V7/MODULE_VERSION.json",
+          "raw_sha256": "8bf64f8443cf15a067a2378f1689bfc974403b8a4344dbdd2d4c0e7962c3b002",
+          "module": "Allocation / M",
+          "version": "V7"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V6/MODULE_VERSION.json",
+          "raw_sha256": "0066a017ff7331c319e9dba2592bff6b7e527041325a09ca78aadf35437daa54",
+          "module": "Allocation / M",
+          "version": "V6"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V5/MODULE_VERSION.json",
+          "raw_sha256": "92c12c1b8cbe39b5ecd575db8ec02b6edbed7a7c0beb6844f4fe7740f6201b9b",
+          "module": "Allocation / M",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V4/MODULE_VERSION.json",
+          "raw_sha256": "462245b0c2dbda84335150b2b3bd40f75c28783d0755a8989a46a47a88161e56",
+          "module": "Allocation / M",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V3/MODULE_VERSION.json",
+          "raw_sha256": "dbe7b961f380a108e04fe65e66c6f44fff87ca5f71a89f5578a84fe9fa43f9df",
+          "module": "Allocation / M",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/Allocation_M/V2/MODULE_VERSION.json",
+          "raw_sha256": "5a6690c476f22bf207bed067d122d7ed8c0ee5b2ca4309b0e252c9863828e4d5",
+          "module": "Allocation / M",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+      "latest_module": "Sizing",
+      "versions": [
+        {
+          "path": "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+          "raw_sha256": "7fb8d6bc93e4fe9c7e3bc940c54be3e944f95d0015d49ff0523392b8e22bdc8f",
+          "module": "Sizing",
+          "version": "V10"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V9/MODULE_VERSION.json",
+          "raw_sha256": "202ed216564a9ce1be319bfed118c0f8e1c5135355c2a2c4f0d259c0aad0170f",
+          "module": "Sizing",
+          "version": "V9"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V8/MODULE_VERSION.json",
+          "raw_sha256": "8043d91abda2d51bba886447ab03012cc0713c84cc37f247da5b4a2a87d5f0a1",
+          "module": "Sizing",
+          "version": "V8"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V7/MODULE_VERSION.json",
+          "raw_sha256": "cf43fad0328b2a1f65435631d43025e2f7294aa430c2fe99729364e80606c2f7",
+          "module": "Sizing",
+          "version": "V7"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V6/MODULE_VERSION.json",
+          "raw_sha256": "e48d14b6b95df9f00c3ea44ea3a0cc3b2f5fc9a4bb8d67d8a25aa7e9b78e5912",
+          "module": "Sizing",
+          "version": "V6"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V5/MODULE_VERSION.json",
+          "raw_sha256": "cfb9d3f26399b55829eafc3abeaccd06bf6a0082959e30143b0cc3615db69381",
+          "module": "Sizing",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V4/MODULE_VERSION.json",
+          "raw_sha256": "17f22be815857574fdba4cf660ea90a260ae8007a580b6e0f97ca6a0efa956a1",
+          "module": "Sizing",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V3/MODULE_VERSION.json",
+          "raw_sha256": "0c9fe36f116c47e90a9fabc6f3fb1ab2397fa43ce53c24cbd9cbbc1177284b72",
+          "module": "Sizing",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/Sizing/V2/MODULE_VERSION.json",
+          "raw_sha256": "3736539decfffc14e206ee8c02e050301f2db93440afcfb5e6d64d3d81c3a0f6",
+          "module": "Sizing",
+          "version": "V2"
+        }
+      ]
+    },
+    {
+      "latest_target": "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json",
+      "latest_module": "Portfolio / Execution",
+      "versions": [
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json",
+          "raw_sha256": "7d454ffb865b06884df57b93d2a83c53f51d324defdd03c98492e61f4265ae33",
+          "module": "Portfolio / Execution",
+          "version": "V25"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V24/MODULE_VERSION.json",
+          "raw_sha256": "3c7d6cc3c15e46a243cbedabe37a27c1b30a44917f568adc03ef558cd4cbeb11",
+          "module": "Portfolio / Execution",
+          "version": "V24"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V23/MODULE_VERSION.json",
+          "raw_sha256": "78baa948bafdc3336aea210dcb5019d54d5a601f9cf0ae090bbc929a0e44a26d",
+          "module": "Portfolio / Execution",
+          "version": "V23"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V22/MODULE_VERSION.json",
+          "raw_sha256": "212bd5c07dd2fc157b1826d3367d4e1f2673097a120fe9761a564447d3161c20",
+          "module": "Portfolio / Execution",
+          "version": "V22"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V21/MODULE_VERSION.json",
+          "raw_sha256": "900eb05436abdacc1593e20c25c1e114e09ce97e915daa5a88f051630a41ef42",
+          "module": "Portfolio / Execution",
+          "version": "V21"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V20/MODULE_VERSION.json",
+          "raw_sha256": "6e27b7f2eaaf1cbd717e8efc2d4ddbddd1409278e6566fe928fe323ebd1912ff",
+          "module": "Portfolio / Execution",
+          "version": "V20"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V19/MODULE_VERSION.json",
+          "raw_sha256": "7761397997da83b32a0865576ed3466286cb171dd43114a85ed4b2d80386203b",
+          "module": "Portfolio / Execution",
+          "version": "V19"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V18/MODULE_VERSION.json",
+          "raw_sha256": "993aa173e89dd8df33ccb22ef4ccb388d8073d04573d0f9f08e78ff2db555c6b",
+          "module": "Portfolio / Execution",
+          "version": "V18"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V17/MODULE_VERSION.json",
+          "raw_sha256": "ad761616d93a3de3fd47ad5f5a433b9cd3fd59fc21f6a3200d93947bd54083e1",
+          "module": "Portfolio / Execution",
+          "version": "V17"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V16/MODULE_VERSION.json",
+          "raw_sha256": "609ad88c68e0f65bbb8c2f5b4ba96499b46c456364a0e514991645d4890f258a",
+          "module": "Portfolio / Execution",
+          "version": "V16"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V15/MODULE_VERSION.json",
+          "raw_sha256": "9ddbbf6a3d9ee7ad13d2e4fddfe3254f3f6fed287c11d1d079ab6c2598aa21ad",
+          "module": "Portfolio / Execution",
+          "version": "V15"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V14/MODULE_VERSION.json",
+          "raw_sha256": "f4177b10e2367977a8b1b43f1bb7f8623fd68adc114ca372b1e8dfc5b5f54710",
+          "module": "Portfolio / Execution",
+          "version": "V14"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V13/MODULE_VERSION.json",
+          "raw_sha256": "6b33c97330c2967aa5b3e2fde9979ef428226ec6a60e34e4d5fa03209fc71611",
+          "module": "Portfolio / Execution",
+          "version": "V13"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V12/MODULE_VERSION.json",
+          "raw_sha256": "031f3921e94727cdb17eb2b4c492b413d9879f888becb0ad6ca9e9fa545cdfbd",
+          "module": "Portfolio / Execution",
+          "version": "V12"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V11/MODULE_VERSION.json",
+          "raw_sha256": "e8f7b7ec77228504a1e2648fe916088bdb202c70b193e585cf243042ebeb49ab",
+          "module": "Portfolio / Execution",
+          "version": "V11"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V10/MODULE_VERSION.json",
+          "raw_sha256": "13704557ed07f537b122fe906bc6a041f2c859250c46eddd8e1eeeada4395779",
+          "module": "Portfolio / Execution",
+          "version": "V10"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V9/MODULE_VERSION.json",
+          "raw_sha256": "02c353cf32ae2799bfa885cb64bf812c3c1ede86883482aa5ff3bf1077becb63",
+          "module": "Portfolio / Execution",
+          "version": "V9"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V8/MODULE_VERSION.json",
+          "raw_sha256": "a62c7b92f4837fb953467ee9a33841b3a3c2b2a2fd36f2ab8338bf2dfca845e0",
+          "module": "Portfolio / Execution",
+          "version": "V8"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V7/MODULE_VERSION.json",
+          "raw_sha256": "781607c1550bcaa1d5ef77da940ffb468969130c6d270d98def470c5bf549f4d",
+          "module": "Portfolio / Execution",
+          "version": "V7"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V6/MODULE_VERSION.json",
+          "raw_sha256": "b20b53aa7cb62f860a502bf416f8042e7c5d7eee42edaaaf3724a1677ae4439d",
+          "module": "Portfolio / Execution",
+          "version": "V6"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V5/MODULE_VERSION.json",
+          "raw_sha256": "5aa90b6346b6f378f3cfad661ebbb6ccad986937b863ec74fbdd7cc5c21f2853",
+          "module": "Portfolio / Execution",
+          "version": "V5"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V4/MODULE_VERSION.json",
+          "raw_sha256": "559affb8689f940be1a768fd065dd43c737c79eda3253654591b593394be136a",
+          "module": "Portfolio / Execution",
+          "version": "V4"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V3/MODULE_VERSION.json",
+          "raw_sha256": "3e6f9de1b0060e9eab84003bf7d98c292e5337a7d56de669ddfc00049a4fb6f2",
+          "module": "Portfolio / Execution",
+          "version": "V3"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json",
+          "raw_sha256": "f0c0414cc3ee81e790e42225f0b937ab6b554925294c466d635ccf7b095f3392",
+          "module": "Portfolio / Execution",
+          "version": "V2"
+        }
+      ]
+    }
+  ],
+  "freeze_and_candidate_dispositions_unchanged": true,
+  "audit_receipts_owner": "DATA/derived/gov_slimming_incident_model_equivalence_20261002/terminal_manifest.json#skill_completion"
+}

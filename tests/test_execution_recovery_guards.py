@@ -281,6 +281,31 @@ class RunningPublicationTests(unittest.TestCase):
                 state=self._git(repo,'show','origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
                 self.assertIn('task_id: OTHER-TASK',state); self.assertIn('executor_status: ACTIVE',state)
 
+    def test_continue_preserves_pending_proposal_without_granting_destructive_approval(self):
+        import base64
+        from tools.job_controller import verify_reserved_action
+        tmp,repo,base=self._repo()
+        with tmp:
+            first,payload=self.normal(repo); self.assertEqual('EXECUTE',payload.get('decision'))
+            blob=payload['input_blob']
+            request={'task_id':'TRANSITION-TEST','pending_decision_id':'DELETE-REF-1','input_blob':blob,
+              'base_commit':base,'action':'DELETE_REF','target':'refs/heads/task/retired',
+              'expected_current_identity':base,'proposed_identity':'ABSENT'}
+            path=repo/'tools/.runtime/codex/pending.json'; path.write_text(json.dumps(request),encoding='utf8')
+            for action in ['PENDING','CONTINUE']:
+                cmd=['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/set_executor_status.ps1'),
+                    '-Action',action,'-TaskId','TRANSITION-TEST','-InputBlob',blob,'-Reason','exact reserved fixture request',
+                    '-RepoPath',str(repo)]
+                if action=='PENDING': cmd+=['-PendingDecisionPath',str(path)]
+                result=subprocess.run(cmd,cwd=repo,capture_output=True,text=True)
+                self.assertEqual(0,result.returncode,result.stdout+result.stderr)
+                text=self._git(repo,'show','origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
+                row=[s for s in text.splitlines() if s.startswith('pending_decision_b64: ')]
+                self.assertEqual(1,len(row))
+                self.assertEqual(request,json.loads(base64.b64decode(row[0].split(': ',1)[1])))
+            self.assertIn('executor_status: ACTIVE',text)
+            self.assertEqual('STOP',verify_reserved_action(repo,request)['decision'])
+
 
 class DispatchConstructionTests(unittest.TestCase):
     def test_valid_draft_and_malformed_construction_classes_are_read_only(self):

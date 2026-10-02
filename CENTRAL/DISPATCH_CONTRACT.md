@@ -76,6 +76,40 @@ existing readiness seam; it creates no lock, controller or second checker. Scope
 truth still requires semantic review of the intended owner delta. The existing
 write-scope guard checks the entire draft commit range separately.
 
+## Reserved decision receipts
+
+This procedure consumes WORKSPACE_POLICY's reserved-action rule; it grants no
+new action, lifecycle state, controller or approval owner.
+
+1. At the real user gate, bind one exact proposal with `task_id`,
+   `pending_decision_id`, `input_blob`, `base_commit`, `action`, `target`,
+   `expected_current_identity` and `proposed_identity`. Use the existing activity
+   helper's `-Action PENDING -PendingDecisionPath <request.json>` to preserve it
+   as `pending_decision_b64` in CODEX_JOB_STATE. That validation approves nothing.
+   A legacy PENDING record without this binding cannot authorize a reserved action.
+2. The coordinator publishes the separate decision at
+   `DATA/Download/<task_id>/reserved-decision-<pending_decision_id>.json`.
+   It binds the exact proposal, `schema_version: 1`, `decision: APPROVE` or DENY,
+   `request_sha256` (sorted compact UTF-8 JSON), `pending_dispatch_commit`, and
+   `user_authority_evidence` path/raw SHA256. Its commit directly follows the
+   matching durable PENDING proposal; publish only this task's receipt, its user
+   evidence and any same-lock activity transition. A new decision needs a fresh
+   pending identity. Executor-local files and Git author names are not approval.
+3. User evidence is coordinator-published task ingress JSON with the exact
+   proposal fields, `kind: USER_EXPLICIT_RESERVED_DECISION`, decision and
+   `original_user_message`. Preserve the explicit task/decision/action/target/
+   current/proposed identity context in that user decision. Generic continuation
+   text cannot substitute. The executor may consume this evidence but may never
+   construct an approving receipt or reframe continuation as user approval.
+4. Continue retains the pending proposal and restores activity only. Immediately
+   before a reserved operation run
+   `python tools/job_controller.py validate-reserved-action --repo <checkout> --request <request.json>`.
+   This read-only gate fetches the remote control pair, validates the receipt's
+   pending ancestry and user evidence, and rereads the exact live ref/path identity.
+   PASS permits only the named operation inside existing task authority; execute
+   with its atomic expected-current identity guard. STOP leaves reserved targets
+   intact while lawful diagnostics may continue. Do not cache or infer PASS.
+
 ## Common failures and prevention
 
 | Failure | Prevention before READY/handoff |
