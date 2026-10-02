@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -9,7 +9,6 @@ mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVSLIMMODELEQV
@@ -29,4 +28,9 @@ scope_paths: CENTRAL/WORKSPACE_POLICY.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/MAI
 
 skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md|SKILLS/validation/SKILL.md|SKILLS/data/SKILL.md
-governance_stage_bundle: workspace-hygiene>rule_audit>backup>validation>data>rule_audit>workspace-hygiene
+governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 460f6f8b568f0e4d71eea6cb362e453e674a1acd
+running_input_blob: d96183bafc6d0581d4461aedab5a66d490b75b56
