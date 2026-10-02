@@ -1234,10 +1234,98 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "W00_OPEN_PROBLEMS": {
+        "state": "DONE",
+        "outputs": {
+          "backlog": {
+            "path": "CENTRAL/OPEN_PROBLEMS.md",
+            "sha256": "356572ca5235c24e10e868323b90ce44d9c21b9e158830be449fe59523263633",
+            "source_git_blob": "c7da298240a59ca2f12717ad5dad4c9db0b1de48",
+            "natural_node": "PLANNER_BLOCKER_REPAIR",
+            "advice_disposition": "DETERMINISTIC_UNIQUE_RECOVERY_PATH; additional Jev call skipped",
+            "cleanup_disposition": "NO_ACTIONABLE_VALUE; explicitly outside active research scope",
+            "repair_checkpoint": "5f928e92b8bdf74823483021f78c292de51d9d92"
+          }
+        },
+        "output_fingerprint": "588fcc382f3fa873199298190482c05770528e0782dcf9d1a3e7ae5de93ef42e",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/OPEN_PROBLEMS.md"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "CENTRAL/OPEN_PROBLEMS.md": "356572ca5235c24e10e868323b90ce44d9c21b9e158830be449fe59523263633"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W00_EVIDENCE": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+            "sha256": "f7dba59170b50414a720b2a4a608018a1739d70de35a34b2cc8367fb7384b4d4",
+            "preserved_candidate_rows": 33,
+            "registry_inherited": 3
+          }
+        },
+        "output_fingerprint": "5b87686323e2700fc79b02180f66fe801e91fa477d931f9ad60981dafb1084d1",
+        "consumed_inputs": {
+          "bookkeeping": "588fcc382f3fa873199298190482c05770528e0782dcf9d1a3e7ae5de93ef42e"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json": "f7dba59170b50414a720b2a4a608018a1739d70de35a34b2cc8367fb7384b4d4"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "W00_OPEN_PROBLEMS",
+        "plan_version": 1,
+        "output_fingerprint": "588fcc382f3fa873199298190482c05770528e0782dcf9d1a3e7ae5de93ef42e",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "W00_EVIDENCE",
+        "plan_version": 1,
+        "output_fingerprint": "5b87686323e2700fc79b02180f66fe801e91fa477d931f9ad60981dafb1084d1",
+        "consumed_inputs": {
+          "bookkeeping": "588fcc382f3fa873199298190482c05770528e0782dcf9d1a3e7ae5de93ef42e"
+        }
+      }
+    ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "W0_EVIDENCE_PIN": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+        "fingerprint": "25c89865b6dcbad315b02b7ddd12717bb17e617452f420558fa125311354873e"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null
