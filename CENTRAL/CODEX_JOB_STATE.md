@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -10,7 +10,6 @@ reopen_from_job: JOB4_5
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB4CAPROT1
@@ -27,3 +26,11 @@ executor_thread_id: 01a0f953-5512-7d02-afad-80fd2b960e33
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
+skill_route_class: research
+resolved_skill_chain: SKILLS/execution-planner/SKILL.md
+architecture_review_triggers: roadmap_phase
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 6c83fd318491d3e4bc6cff2cc906c430035006ca
+running_input_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
