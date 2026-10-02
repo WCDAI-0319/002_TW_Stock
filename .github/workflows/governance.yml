@@ -40,6 +40,12 @@ jobs:
           }
           git cat-file -e "$inputBlob^{blob}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($taskPointer.current_task.intent_schema -eq 'EXECUTION_INTENT_V1') {
+            $planCommit = $taskPointer.current_task.execution_plan_dispatch_commit
+            if (-not $planCommit) { throw 'Exact execution-plan publication commit missing' }
+            git fetch --no-tags --depth=1 origin $planCommit
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - name: Recover exact committed task receipts
         run: python tools/skill_router.py prepare-ci --repo .
       - name: Fetch the exact task base
@@ -56,4 +62,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify receipts and execute only invalidated selected checks
         run: python tools/skill_router.py ci --repo .
+      - name: Verify frozen execution plan without replanning or domain reruns
+        run: |
+          $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json
+          if ($taskPointer.current_task.intent_schema -eq 'EXECUTION_INTENT_V1') {
+            python tools/execution_planner.py verify-package --repo . --manifest $taskPointer.terminal_manifest
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - run: git diff --check

@@ -1,0 +1,437 @@
+{
+  "schema_version": 2,
+  "task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
+  "plausible_next_step": true,
+  "checkpoints": [
+    {
+      "checkpoint": "NEXT_TASK_REVIEW",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1145113ce8bb22e21dc78d21b3fcba10c2a02b289a306cd9b5ea91e0b5fbcf4b"
+      },
+      "input_fingerprint": "1145113ce8bb22e21dc78d21b3fcba10c2a02b289a306cd9b5ea91e0b5fbcf4b",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE",
+      "dispositions": {
+        "JOB4_REOPEN_PREPARATION": "DEFER",
+        "ADDITIONAL_GOVERNANCE": "NO_ACTIONABLE_VALUE"
+      }
+    },
+    {
+      "checkpoint": "TASK_START_CONTEXT",
+      "decision_class": "context_relevance",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "e1ff173987f1ee3919f1abd8755be2c4a93fed06601d1ac8025eba197ef73d31"
+      },
+      "input_fingerprint": "e1ff173987f1ee3919f1abd8755be2c4a93fed06601d1ac8025eba197ef73d31",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "MULTI_PATH_NEXT_ACTION",
+      "decision_class": "lawful_next_action_ranking",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "ea7db4719e44d418912e24b34868710ed76e10c34e973e66a6d9d154d3cdfc77"
+      },
+      "input_fingerprint": "ea7db4719e44d418912e24b34868710ed76e10c34e973e66a6d9d154d3cdfc77",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "BLOCKED_PRECHECK",
+      "decision_class": "blocker_root_cause_triage",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "bf5bffb7ac0d26a585317ee1d0931e6630f7df531d412b92c2db8d29fb96266d"
+      },
+      "input_fingerprint": "bf5bffb7ac0d26a585317ee1d0931e6630f7df531d412b92c2db8d29fb96266d",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CANDIDATE_TRIAGE",
+      "decision_class": "candidate_maturity_duplicate_dominance_tradeoff",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "9e713e48bc53853734e5b610f6ed8d014efabe6009e5947fae5178b6f39ee2a6"
+      },
+      "input_fingerprint": "9e713e48bc53853734e5b610f6ed8d014efabe6009e5947fae5178b6f39ee2a6",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "MODEL_READINESS",
+      "decision_class": "model_maturity_and_readiness",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "c0524bd93ac373c9f342413cc07b774e0d1eb4a207bf1f3986dd7e9024253b41"
+      },
+      "input_fingerprint": "c0524bd93ac373c9f342413cc07b774e0d1eb4a207bf1f3986dd7e9024253b41",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "DATA_READINESS",
+      "decision_class": "data_governance_and_completeness_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d55bc3bdb25e38dae9c19254de1655de9a39c482d6e7d27e9daa83e0f40304dc"
+      },
+      "input_fingerprint": "d55bc3bdb25e38dae9c19254de1655de9a39c482d6e7d27e9daa83e0f40304dc",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "INTERACTION_REVIEW",
+      "decision_class": "interaction_coverage_review",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "73abdf39557ce0a87015ccfe6c678dfff305a3f7f9078defa1312a57a3c08d71"
+      },
+      "input_fingerprint": "73abdf39557ce0a87015ccfe6c678dfff305a3f7f9078defa1312a57a3c08d71",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "CLEANUP_QUARANTINE_TRIAGE",
+      "decision_class": "cleanup_disposition",
+      "risk_level": "HIGH",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "60c55e2303bf78aa9502f7758c3862a334e8fc861c751cdb50b04a07875b8c32"
+      },
+      "input_fingerprint": "60c55e2303bf78aa9502f7758c3862a334e8fc861c751cdb50b04a07875b8c32",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "irrelevant_to_task",
+      "state": "SKIPPED"
+    },
+    {
+      "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+      "decision_class": "terminal_maturity_and_unresolved_risk",
+      "risk_level": "MEDIUM",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "1b5272990ec92ea319943e538cb3f36aeddd946fc5e3baf7e734c31c2825458f"
+      },
+      "input_fingerprint": "1b5272990ec92ea319943e538cb3f36aeddd946fc5e3baf7e734c31c2825458f",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    {
+      "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+      "decision_class": "runtime_model_recommendation",
+      "risk_level": "LOW",
+      "jev_invoked": false,
+      "input_scope": {
+        "question": "Assess only lawful completion and remaining evidence for this approved governance product.",
+        "choices": {
+          "COMPLETE_WITH_EXISTING_GUARDS": "Complete selected checks then exact CI/ACK.",
+          "IDENTIFY_SPECIFIC_GAP": "Retain a concrete missing proof without expanding authority."
+        }
+      },
+      "input_evidence_hashes_or_compact_fingerprint": {
+        "sha256": "d5ac468cbef970f16b1b790a0d84db69304d12d10738756f4c3e5330bfe6b4a9"
+      },
+      "input_fingerprint": "d5ac468cbef970f16b1b790a0d84db69304d12d10738756f4c3e5330bfe6b4a9",
+      "result": null,
+      "confidence_or_uncertainty": null,
+      "deterministic_facts": {
+        "governance_only": true,
+        "pre_task_authority": true,
+        "single_lock": true,
+        "no_automatic_dispatch": true,
+        "original_reserved_gates_unchanged": true,
+        "product_regressions": 31,
+        "exact_CI_ACK_required": true
+      },
+      "advisory_effect": "NONE",
+      "override_or_fallback": "DETERMINISTIC_FALLBACK",
+      "material_effect": false,
+      "skip_reason": "jev_unavailable",
+      "state": "SKIPPED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    }
+  ],
+  "model_readiness": {
+    "maturity": "UNKNOWN",
+    "alpha_effect_evidence_strength": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "cross_year_regime_robustness": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "strongest_year_dependence": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "interaction_coverage_and_unresolved_interactions": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "parameter_neighborhood_stability": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "concentration_utilization_and_structural_side_effects": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "downside_and_mdd_behavior": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "turnover_cost_and_execution_sensitivity": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "benchmark_dependence": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "hindsight_and_leakage_risk": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "candidate_uniqueness_vs_alternatives": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "reproducibility_and_lineage_state": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "unresolved_material_paths": "NOT_ASSESSED_GOVERNANCE_ONLY"
+  },
+  "data_readiness": {
+    "definition_complete": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "reference_complete": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "bytes_present": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "rebuildable": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "replay_verified": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "pit_certified": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "restore_tested": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "source_provenance_integrity": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "decision_time_availability": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "legacy_engine_or_semantic_incompatibility": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "missing_source_bytes_or_coverage": "NOT_ASSESSED_GOVERNANCE_ONLY",
+    "gap_impact_classification": {}
+  },
+  "next_runtime_recommendation": {
+    "next_task_type": "Job4 reopen preparation after this task CI/ACK",
+    "gpt_coordinator_model_class": "current configured coordinator",
+    "gpt_reasoning_level": "task-appropriate advisory",
+    "codex_execution_profile": "LEVEL_4 / GPT-6.1 Sol / XHigh",
+    "rationale": "Formal authority/intent binding and bounded Capital Rotation direction; no research performed now.",
+    "context_scope": [
+      "README.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ROADMAP.md",
+      "CENTRAL/DISPATCH_CONTRACT.md"
+    ],
+    "cold_paths_to_avoid": [
+      "unrelated RESULTS",
+      "HISTORY",
+      "DATA/Initials"
+    ],
+    "expected_workload": "bounded intent preparation only",
+    "escalation_condition": "new reserved authority, missing exact evidence or native capability mismatch",
+    "jev_start_and_decision_classes": [
+      "TASK_START_CONTEXT",
+      "NEXT_TASK_REVIEW"
+    ],
+    "supporting_evidence_hashes": {
+      "evidence": "03bb76d707164d08c6ac940f1c537fd19bf3ba8070b4e41380fbc55b03355d22"
+    },
+    "advisory_only": true
+  }
+}

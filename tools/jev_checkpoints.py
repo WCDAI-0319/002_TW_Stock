@@ -152,7 +152,11 @@ def evaluate_checkpoint(
     skip_reason: str | None = None,
     deterministic_conflict: bool = False,
 ) -> dict[str, Any]:
-    """Invoke the injected Jev adapter once, reuse exact-fingerprint cache, or record skip."""
+    """Bounded advisory library seam, including Planner legal-plan optimization.
+
+    Invoke once, reuse exact-fingerprint cache, or record a deterministic skip.
+    The caller verifies every chosen alternative; this seam grants no legality.
+    """
     if checkpoint not in CHECKPOINTS:
         raise CheckpointError(f"unknown checkpoint: {checkpoint}")
     if skip_reason and skip_reason not in _SKIP_REASONS:

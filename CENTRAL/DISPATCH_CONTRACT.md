@@ -23,14 +23,28 @@ runtime, readiness and write-scope tools retain their machine enforcement roles.
    `authority_mode` from those owners and the exact user grant. ACTIVE_JOB,
    GOVERNANCE_REOPEN and GOVERNANCE_TRANSITION are distinct existing paths;
    WORKSPACE_POLICY owns their lifecycle and permitted Job relationships.
-4. Declare truthful comma-separated `scope_paths` for intended mutations only.
+4. For a newly activated ROADMAP_JOB task bind `intent_schema: EXECUTION_INTENT_V1`
+   and one `execution-intent` JSON block with goal, priorities, hard_boundaries,
+   acceptance, reserved_decisions, authority_envelope (paths/actions) and
+   dynamic_branches. These are user WHAT/limits, not an execution plan. Exact
+   mutation paths may remain unknown within a lawful bounded domain envelope;
+   Codex Planner must compile/publish them before its first canonical mutation.
+   Omit mechanically derived scope_paths/task_actions/use_skills/required_skills,
+   rollback/check schedules and per-unit runtime. Bootstrap validates intent and
+   original authority/identity only; it cannot run the Planner before RUNNING.
+   For an exact-base legacy lock or standalone bounded child task, declare
+   truthful comma-separated `scope_paths` for intended mutations only.
    Put read/evidence pointers in optional `read_paths`; reading selects no owner
    Skill. Declare explicit domain/protected actions using optional comma-separated
    `task_actions` from the one policy contract, even when targets are read-only.
    Include every intended changed owner, including governance/tooling/test/CI owners.
    Keep every metadata field in one contiguous top block before the first blank
    line or heading. Current parsers stop there. Reject duplicate keys.
-5. Derive project Skills from the exact-base task purpose, mutation owner classes
+5. Thin-task bootstrap selects only execution-planner from the exact activated
+   base. Child Skills, dependency order, rollback, runtime/reuse and checks are
+   derived after acquisition by its fixed compiler. The original intent remains
+   the scope ceiling; the compiled plan is no independent grant. For legacy or
+   standalone tasks derive project Skills from purpose, mutation owner classes
    and explicit `task_actions`
    through the existing skill_router selection functions. Task-class Skills are
    derived; owner/action Skills are included because the task requires
@@ -89,6 +103,31 @@ Omit dispatch-ingress only for a lawful task with no attachment. This extends th
 existing readiness seam; it creates no lock, controller or second checker. Scope
 truth still requires semantic review of the intended owner delta. The existing
 write-scope guard checks the entire draft commit range separately.
+
+## Thin intent shape
+
+Keep the existing contiguous identity/authority/runtime header and READY pair
+hash. Add only `intent_schema: EXECUTION_INTENT_V1`; input body has exactly one
+fenced `execution-intent` object with this shape:
+
+```json
+{
+  "goal": "Task-specific outcome",
+  "priorities": ["Task-specific preference"],
+  "hard_boundaries": ["Task-specific forbidden action or boundary"],
+  "acceptance": ["Observable completion criterion"],
+  "reserved_decisions": ["Exact reserved action class"],
+  "authority_envelope": {"paths": ["bounded/domain/**"], "actions": []},
+  "dynamic_branches": {}
+}
+```
+
+Dynamic branch entries bind class-specific paths/actions/task_type; they authorize
+a class, not concrete future Candidate IDs. The compiler still derives exact
+units/scopes before execution and cannot widen hard boundaries, acceptance or
+reserved decisions. Selected whole-task LEVEL/native executor identity remains a
+pre-lock configuration contract; per-unit recommendations are generated later.
+An unaccepted Planner migration does not activate its own execution semantics.
 
 ## Reserved decision receipts
 

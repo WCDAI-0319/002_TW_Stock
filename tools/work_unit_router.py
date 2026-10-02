@@ -1,6 +1,7 @@
 """Deterministic work-unit runtime and reuse-first routing over the Jev checkpoint seam.
 
-This module records a decision; it never creates an agent or changes job authority.
+This is a deterministic library consumed by Execution Planner in orchestrated mode.
+It records a decision; it never creates an agent or changes job authority.
 The caller must verify actual runtime handle availability before dispatch.
 """
 
@@ -115,6 +116,7 @@ def route_work_unit(
     available_profiles: Sequence[str] | None = None,
     root=None,
     retry_request=None, retry_accounting=None,
+    planner_deterministic_floor=False,
 ) -> dict[str, Any]:
     """Recommend one unit's level; activation and writer authority remain separate."""
     settings = routing_settings(root) if root else routing_settings()
@@ -165,6 +167,7 @@ def route_work_unit(
         deterministic_facts={"minimum_model_floor": floor, "floor_reasons": floor_reasons,
                              "user_runtime_override": user_runtime_override},
         adviser=adviser, cache=cache,
+        skip_reason="deterministic_unique_answer" if planner_deterministic_floor else None,
     )
     advice = checkpoint.get("result", {})
     choice = advice.get("choice") if isinstance(advice, Mapping) else None

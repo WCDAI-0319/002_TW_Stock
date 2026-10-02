@@ -105,6 +105,7 @@ CONSTRUCTION_FIELDS = {
     'recommended_runtime_display', 'input_path', 'input_hash_or_blob',
     'runtime_model', 'runtime_reasoning_effort', 'execution_profile',
     'recommended_profile', 'terminal_status_sync_required', 'terminal_status_sync_token',
+    'intent_schema',
 }
 
 
@@ -150,6 +151,9 @@ def assess_construction(repo, input_path, state_path, ingress_path=None):
                 'authority_mode', 'job_contract', 'execution_scope', 'uses_2026_outcomes',
                 'scope_paths', 'use_skills', 'executor_thread_id', 'execution_checkout',
                 'recommended_level', 'terminal_status_sync_token'}
+    if instruction.get('intent_schema') == 'EXECUTION_INTENT_V1':
+        required -= {'scope_paths', 'use_skills'}
+        required.add('intent_schema')
     missing = sorted(k for k in required if not instruction.get(k))
     if missing:
         raise ValueError('READY_REQUIRED_METADATA_MISSING:' + ','.join(missing))
@@ -185,7 +189,10 @@ def assess_construction(repo, input_path, state_path, ingress_path=None):
                 ('project_primary_skills', 'task_classes', 'path_skill_requirements', 'skill_responsibility','action_owner_routing'))):
         raise ValueError('READY_BASE_POLICY_DRIFT')
     skills = required_project_skills(instruction, policy)
-    selected = _project_tokens(_entries(instruction['use_skills']), policy)
+    try: from tools.execution_planner import bootstrap
+    except ModuleNotFoundError: from execution_planner import bootstrap
+    planner_bootstrap = bootstrap(root, instruction, Path(input_path).read_text(encoding='utf8'), base=base)
+    selected = skills if planner_bootstrap['mode'] == 'EXECUTION_INTENT_V1' else _project_tokens(_entries(instruction['use_skills']), policy)
     if len(selected) != len(set(selected)) or set(selected) != set(skills):
         raise ValueError('READY_SKILL_SELECTION_MISMATCH')
     safety = _project_tokens(_entries(instruction.get('required_skills')), policy)
@@ -193,7 +200,7 @@ def assess_construction(repo, input_path, state_path, ingress_path=None):
         raise ValueError('READY_REQUIRED_SKILL_MISMATCH')
     for relative in skills:
         git(root, 'cat-file', '-e', base + ':' + relative)
-    scopes = _entries(instruction['scope_paths'])+_entries(instruction.get('read_paths'))
+    scopes = _entries(instruction.get('scope_paths'))+_entries(instruction.get('read_paths'))
     if any(p.startswith(('/', '\\')) or ':' in p or '..' in Path(p).parts for p in scopes):
         raise ValueError('READY_INVALID_SCOPE')
     authorization = json.loads(git(root, 'show', base + ':CENTRAL/MAINLINE_AUTHORIZATION.json'))

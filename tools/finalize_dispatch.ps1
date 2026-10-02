@@ -53,6 +53,12 @@ $executionScope = Get-DispatchValue $dispatchInput 'execution_scope'
 if ((Get-DispatchValue $dispatchInput 'task_id') -cne $TaskId) { throw 'NOT_TERMINAL:task_identity_mismatch' }
 $freshInputBlob = (Invoke-PublicationGit rev-parse origin/gpt-dispatch:CENTRAL/CODEX_INPUT.md).Trim()
 if ($LASTEXITCODE -ne 0 -or $freshInputBlob -ne $InputBlob) { throw 'NOT_TERMINAL:input_identity_mismatch' }
+if ((Get-DispatchValue $dispatchInput 'intent_schema') -ceq 'EXECUTION_INTENT_V1') {
+    $plannerPointer = Get-Content -LiteralPath (Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
+    $plannerPython = Resolve-PythonExecutable
+    & $plannerPython (Join-Path $PSScriptRoot 'execution_planner.py') verify-package --repo $root --manifest (Join-Path $root $plannerPointer.terminal_manifest)
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:execution_plan_integrity_failed' }
+}
 
 $skillRouter = Join-Path $PSScriptRoot 'skill_router.py'
 $skillRoutingPolicy = Join-Path $root 'CENTRAL/SKILL_ROUTING_POLICY.json'
@@ -161,4 +167,51 @@ Invoke-PublicationGit fetch origin gpt-dispatch
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_fetch_failed' }
 $state = [string](Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
 if ($state -notmatch "status: $Status") { throw 'NOT_TERMINAL:ack_remote_verify_failed' }
+# Retire only exact consumed task transport after the existing successful CI/ACK.
+# The terminal machine manifest is the one canonical ledger/provenance owner;
+# the retained dispatch Git objects preserve transport history without live copies.
+$transportState = @(Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md)
+$transportHead = (Invoke-PublicationGit rev-parse origin/gpt-dispatch).Trim()
+$planTransport = Get-DispatchValue $transportState 'execution_plan_path'
+$grantTransport = Get-DispatchValue $transportState 'executor_handoff_grant'
+if ($planTransport -or $grantTransport) {
+    $terminalPointer = Get-Content -LiteralPath (Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
+    $terminalPackage = Get-Content -LiteralPath (Join-Path $root $terminalPointer.terminal_manifest) -Raw | ConvertFrom-Json
+    $retirePaths = @()
+    if ($planTransport) {
+        if ($planTransport -cne "TEMPORARY/$TaskId/execution-plan.json" -or -not $terminalPackage.execution_plan) { throw 'NOT_TERMINAL:plan_transport_binding_missing' }
+        $planTransportBlob = (Invoke-PublicationGit rev-parse "origin/gpt-dispatch`:$planTransport").Trim()
+        if ($terminalPointer.current_task.execution_plan_blob -cne $planTransportBlob) { throw 'NOT_TERMINAL:plan_transport_blob_changed' }
+        $retirePaths += $planTransport
+    }
+    if ($grantTransport) {
+        if ($grantTransport -cne "DATA/Download/$TaskId/executor-handoff.json") { throw 'NOT_TERMINAL:grant_transport_path_invalid' }
+        $grantTransportBlob = (Invoke-PublicationGit rev-parse "origin/gpt-dispatch`:$grantTransport").Trim()
+        $grantObject = (Invoke-PublicationGit show $grantTransportBlob | Out-String) | ConvertFrom-Json
+        if ($grantObject.task_id -cne $TaskId -or $grantObject.consumed -ne $true -or $grantObject.claims_consumed -ne 1 -or $terminalPackage.executor_handoff.grant_blob -cne $grantTransportBlob) { throw 'NOT_TERMINAL:consumed_grant_provenance_missing' }
+        $retirePaths += $grantTransport
+    }
+    $retireRoot = Join-Path ([IO.Path]::GetTempPath()) 'tw-stock-dispatch-worktrees'
+    New-Item -ItemType Directory -Force -Path $retireRoot | Out-Null
+    $retireWork = Join-Path $retireRoot ([guid]::NewGuid().ToString('N').Substring(0,8))
+    Invoke-PublicationGit worktree add --detach $retireWork $transportHead | Out-Null
+    try {
+        Invoke-PublicationGit -C $retireWork --literal-pathspecs rm -- @retirePaths | Out-Null
+        $retiredState = @($transportState | Where-Object { $_ -notmatch '^execution_plan_path:' -and $_ -notmatch '^executor_handoff_grant:' })
+        if ($planTransport) { $retiredState += "execution_plan_terminal_reference: $expectedMainOld`:$($terminalPointer.terminal_manifest)#execution_plan" }
+        if ($grantTransport) { $retiredState += "executor_handoff_grant_blob: $grantTransportBlob" }
+        [IO.File]::WriteAllLines((Join-Path $retireWork 'CENTRAL/CODEX_JOB_STATE.md'), [string[]]$retiredState, (New-Object Text.UTF8Encoding($false)))
+        Invoke-PublicationGit -C $retireWork add -- CENTRAL/CODEX_JOB_STATE.md
+        Invoke-PublicationGit -C $retireWork commit -m "retire consumed task transport $TaskId after $Status ACK" | Out-Null
+        $retireHead = (Invoke-PublicationGit -C $retireWork rev-parse HEAD).Trim()
+        Invoke-ExactGitPush $retireWork $retireHead $transportHead refs/heads/gpt-dispatch
+        Invoke-PublicationGit fetch origin gpt-dispatch
+        if ((Invoke-PublicationGit rev-parse origin/gpt-dispatch).Trim() -cne $retireHead) { throw 'NOT_TERMINAL:transport_retirement_not_durable' }
+        foreach ($path in $retirePaths) {
+            $remaining = @(Invoke-PublicationGit ls-tree --name-only origin/gpt-dispatch -- $path)
+            if ($remaining.Count) { throw 'NOT_TERMINAL:consumed_transport_remains_live' }
+        }
+        Invoke-PublicationGit worktree remove $retireWork | Out-Null
+    } catch { throw "NOT_TERMINAL:preserve transport retirement worktree $retireWork : $($_.Exception.Message)" }
+}
 'TERMINAL:' + $Status

@@ -1,0 +1,1005 @@
+"""Codex orchestration compiler. Libraries own legality; this module owns the plan.
+
+Pure compilation never acquires a lock or grants authority. The CLI reads the
+exact RUNNING control pair, verifies native ownership and publishes through the
+existing activity/CAS seam. Terminal verification is read-only, not replanning.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import fnmatch
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools import skill_router, work_unit_router, runtime_levels, jev_checkpoints
+
+INTENT_SCHEMA = 'EXECUTION_INTENT_V1'
+MIGRATION_TASK = 'GOV-CODEX-EXECUTION-PLANNER-20261002'
+PLANNER_SKILL = 'SKILLS/execution-planner/SKILL.md'
+COMPILE_STAGES = (
+    'LOAD_INTENT_AND_PIN_BASE', 'VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES',
+    'INVENTORY_MINIMUM_CONTEXT', 'CLASSIFY_READ_VALIDATE_MUTATE_RESERVED',
+    'RESOLVE_OWNER_CLASSES', 'DIVIDE_WORK_UNITS_AND_DEPENDENCIES',
+    'RESOLVE_REQUIRED_SKILLS', 'RESOLVE_ROLLBACK_BACKUP_REQUIREMENT',
+    'RESOLVE_RUNTIME_AND_AGENT_REUSE', 'BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP',
+    'BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH', 'BUILD_TERMINAL_PLAN',
+    'JEV_OPTIMIZE', 'DETERMINISTIC_VERIFY_OPTIMIZED_PLAN', 'FREEZE_PIN_PLAN_VERSION',
+)
+EXECUTION_STAGES = ('EXECUTE_UNITS', 'DELTA_REPLAN', 'TERMINAL_VERIFY', 'CI_ACK')
+DERIVED_FIELDS = ('scope_paths', 'task_actions', 'use_skills', 'required_skills',
+                  'additional_skills', 'skill_route_override')
+RESERVED_ACTIONS = {'FREEZE', 'PRODUCTION', 'HISTORY_REWRITE', 'UNIQUE_EVIDENCE_DELETE'}
+REPLAN_KINDS = {'LOCAL_RETRY', 'OUTPUT_EQUIVALENT', 'SELECTIVE_INVALIDATION',
+                'CHECKER_OR_POLICY_INVALIDATION', 'PLAN_BREAK', 'UNKNOWN_SIDE_EFFECT',
+                'RESERVED_OR_AUTHORITY_CHANGE', 'EXTERNAL_BASE_DRIFT'}
+
+
+class PlanError(ValueError):
+    """An unsafe or unprovable plan must remain non-executable."""
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
+                                     ensure_ascii=False).encode()).hexdigest()
+
+
+def path_guard(path, *, pattern=False):
+    if (not isinstance(path, str) or not path or path.startswith(('/', '\\'))
+            or ':' in path or '\\' in path or '..' in Path(path).parts
+            or (not pattern and any(c in path for c in '*?['))):
+        raise PlanError('invalid exact repo path: ' + str(path))
+    if Path(path).as_posix() != path or path.startswith('./'):
+        raise PlanError('noncanonical repo path: ' + path)
+    return path
+
+
+def inside(path, envelope):
+    path_guard(path)
+    return any(fnmatch.fnmatchcase(path, path_guard(p, pattern=True)) for p in envelope)
+
+
+def extract_intent(text):
+    blocks = re.findall(r'```execution-intent\s*\n(.*?)\n```', text, re.S)
+    if len(blocks) != 1:
+        raise PlanError('exactly one execution-intent block required')
+    return json.loads(blocks[0])
+
+
+def validate_intent(metadata, intent):
+    required = ('goal', 'priorities', 'hard_boundaries', 'acceptance',
+                'reserved_decisions', 'authority_envelope', 'dynamic_branches')
+    if not isinstance(intent, dict) or set(intent) != set(required):
+        raise PlanError('intent fields missing or unknown')
+    if not isinstance(intent['goal'], str) or not intent['goal'].strip():
+        raise PlanError('intent goal required')
+    for field in ('priorities', 'hard_boundaries', 'acceptance', 'reserved_decisions'):
+        values = intent[field]
+        if not isinstance(values, list) or any(not isinstance(x, str) or not x for x in values):
+            raise PlanError('invalid intent ' + field)
+        if len(values) != len(set(values)):
+            raise PlanError('duplicate intent ' + field)
+    if not intent['acceptance'] or not intent['hard_boundaries']:
+        raise PlanError('acceptance and hard boundaries required')
+    for field in ('task_id', 'task_class', 'dispatch_base_commit', 'input_blob',
+                  'mainline_job', 'authority_mode', 'executor_thread_id',
+                  'target_repo', 'execution_checkout'):
+        if not metadata.get(field): raise PlanError('missing task identity: ' + field)
+    for field in ('dispatch_base_commit', 'input_blob'):
+        if not re.fullmatch('[0-9a-f]{40}', metadata[field]): raise PlanError('invalid exact binding: ' + field)
+    if metadata.get('uses_2026_outcomes') not in ('false', False):
+        raise PlanError('2026 authority remains reserved')
+    if metadata.get('intent_schema') != INTENT_SCHEMA:
+        raise PlanError('unsupported intent schema')
+    if any(metadata.get(k) for k in DERIVED_FIELDS):
+        raise PlanError('mechanical execution fields are derived by Planner')
+    envelope = intent['authority_envelope']
+    if not isinstance(envelope, dict) or set(envelope) != {'paths', 'actions'}:
+        raise PlanError('authority envelope must bind paths and actions')
+    if not all(isinstance(envelope[k], list) for k in ('paths', 'actions')):
+        raise PlanError('invalid authority envelope')
+    for p in envelope['paths']: path_guard(p, pattern=True)
+    if len(envelope['paths']) != len(set(envelope['paths'])) or len(envelope['actions']) != len(set(envelope['actions'])):
+        raise PlanError('duplicate envelope')
+    if not isinstance(intent['dynamic_branches'], dict): raise PlanError('invalid dynamic classes')
+    for name, branch in intent['dynamic_branches'].items():
+        if not name or not isinstance(branch, dict) or set(branch) != {'paths', 'actions', 'task_type'}:
+            raise PlanError('invalid dynamic class')
+        for p in branch['paths']: path_guard(p, pattern=True)
+        if set(branch['actions']) - set(envelope['actions']): raise PlanError('dynamic class widens actions')
+    return copy.deepcopy(intent)
+
+
+def _policy(root):
+    return skill_router.load_policy(Path(root)/'CENTRAL/SKILL_ROUTING_POLICY.json')
+
+
+def _owner(path, policy):
+    return next((r['owner'] for r in policy['action_owner_routing']['owners']
+                 if any(fnmatch.fnmatchcase(path, p) for p in r['patterns'])), 'IMPLEMENTATION')
+
+
+def _unit_skills(row, policy):
+    metadata = {'task_class': row['task_type'], 'scope_paths': ', '.join(row['mutates']),
+                'task_actions': ', '.join(row['actions'])}
+    return skill_router.required_project_skills(metadata, policy)
+
+
+def _validate_unit(row, authority, policy):
+    if not isinstance(row, dict) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', row.get('unit_id', '')):
+        raise PlanError('invalid unit identity')
+    allowed = {'unit_id', 'goal', 'task_type', 'reads', 'validates', 'mutates', 'reserved',
+               'actions', 'inputs', 'outputs', 'side_effects', 'argv', 'output_path'}
+    if set(row) - allowed: raise PlanError('undeclared unit fields')
+    for field in ('reads', 'validates', 'mutates', 'reserved', 'actions', 'outputs', 'side_effects'):
+        if not isinstance(row.get(field), list) or len(row[field]) != len(set(row[field])):
+            raise PlanError('invalid unit classification: ' + field)
+    if not row.get('goal') or row.get('task_type') not in policy['task_classes']:
+        raise PlanError('invalid unit purpose')
+    if row['reserved']: raise PlanError('reserved operation cannot enter executable unit')
+    for path in row['reads'] + row['validates']: path_guard(path)
+    if any(not inside(p, authority['paths']) for p in row['mutates']):
+        raise PlanError('mutation exceeds authority envelope')
+    if set(row['side_effects']) != set(row['mutates']):
+        raise PlanError('unknown or unclassified material side effect')
+    if set(row['actions']) - set(authority['actions']): raise PlanError('action exceeds authority envelope')
+    if set(row['actions']) & RESERVED_ACTIONS: raise PlanError('reserved action requires existing exact user gate')
+    if any(a not in policy['action_owner_routing']['actions'] for a in row['actions']):
+        raise PlanError('unknown action')
+    if not isinstance(row.get('inputs'), dict): raise PlanError('declared input projections required')
+    for item in row['inputs'].values():
+        if not isinstance(item, dict) or set(item) != {'unit', 'projection'} or not isinstance(item['projection'], list):
+            raise PlanError('hidden or invalid dependency projection')
+        if any(not isinstance(p, str) or not p for p in item['projection']): raise PlanError('invalid projection')
+    if 'argv' in row and (not isinstance(row['argv'], list) or not row['argv'] or
+                          any(not isinstance(x, str) or not x for x in row['argv'])):
+        raise PlanError('command must be explicit shell-free argv')
+    if row.get('argv'):
+        argv = row['argv']; program = Path(argv[0]).name.lower().removesuffix('.exe')
+        flags = {x.lower() for x in argv[1:]}
+        if program in {'cmd', 'powershell', 'pwsh', 'sh', 'bash', 'python', 'python3'} and flags & {'/c', '-c', '-command', '--command', '-encodedcommand'}:
+            raise PlanError('unknown side effect: inline shell/code is not a compiled source')
+        if program == 'git' and (flags & {'push', 'reset', 'clean', 'update-ref', '--force', '--force-with-lease', '--hard'}
+                or ('branch' in flags and flags & {'-d', '-D'.lower()})):
+            raise PlanError('reserved/external Git operation belongs to the existing lifecycle guard')
+    if 'output_path' in row and row['output_path'] not in row['mutates']:
+        raise PlanError('output path must be a declared mutation')
+
+
+def _topological(rows, *, reverse=False):
+    by_id = {r['unit_id']: r for r in rows}
+    if len(by_id) != len(rows): raise PlanError('duplicate unit identity')
+    pending = {name: {i['unit'] for i in r['inputs'].values()} for name, r in by_id.items()}
+    for name, deps in pending.items():
+        if deps - set(by_id): raise PlanError('undeclared dependency')
+        for item in by_id[name]['inputs'].values():
+            if set(item['projection']) - set(by_id[item['unit']]['outputs']): raise PlanError('undeclared output projection')
+    order = []
+    while pending:
+        ready = sorted((n for n, d in pending.items() if not d), reverse=reverse)
+        if not ready: raise PlanError('dependency cycle')
+        for name in ready:
+            order.append(name); del pending[name]
+        for deps in pending.values(): deps.difference_update(ready)
+    return order
+
+
+def optimize_choices(alternatives, evidence_hashes, *, adviser=None, cache=None):
+    if not alternatives: raise PlanError('no lawful plan alternative')
+    return jev_checkpoints.evaluate_checkpoint(
+        checkpoint='MULTI_PATH_NEXT_ACTION',
+        input_scope={'question': 'Which already legal task ordering minimizes repeated context and checks?',
+                     'choices': {k: 'Legal order ' + ','.join(v) for k, v in alternatives.items()}},
+        evidence_hashes=evidence_hashes,
+        deterministic_facts={'legal_alternative_hashes': {k: digest(v) for k, v in alternatives.items()},
+                             'authority_change_permitted': False}, adviser=adviser, cache=cache,
+        skip_reason='deterministic_unique_answer' if len(alternatives) == 1 else None)
+
+
+def _sealed_payload(plan):
+    return {k: v for k, v in plan.items() if k not in ('ledger', 'plan_sha256')}
+
+
+def _seal(plan):
+    plan['plan_sha256'] = digest(_sealed_payload(plan))
+    return plan
+
+
+def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None, cache=None):
+    """The only compiler entry; callers cannot supply a stage list or skip a stage.
+
+    Inventory/work-unit facts are executor discoveries, never user authorization.
+    This pure product API cannot certify a native lock; the publication seam does.
+    """
+    root = Path(root); source = validate_intent(metadata, intent)
+    if metadata['task_id'] == MIGRATION_TASK:
+        raise PlanError('self-host migration must use pre-task governance')
+    policy = _policy(root)
+    trace = []
+    trace.append(COMPILE_STAGES[0])
+    binding = {'task_id': metadata['task_id'], 'task_class': metadata['task_class'],
+               'authority_mode': metadata['authority_mode'], 'base_commit': metadata['dispatch_base_commit'],
+               'input_blob': metadata['input_blob'], 'intent_sha256': digest(source),
+               'compiler_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               'policy_sha256': digest(policy), 'mainline_job': metadata['mainline_job'],
+               'executor_thread_id': metadata['executor_thread_id'],
+               'target_repo': metadata['target_repo'], 'execution_checkout': metadata['execution_checkout'],
+               'configured_profile': runtime_levels.resolve_level(metadata['recommended_level'], root)['profile']
+                                     if metadata.get('recommended_level') else None}
+    trace.append(COMPILE_STAGES[1])
+    authority = source['authority_envelope']
+    if any(a not in policy['action_owner_routing']['actions'] for a in authority['actions']):
+        raise PlanError('unknown authority action')
+    trace.append(COMPILE_STAGES[2])
+    if set(inventory) - {'reads', 'mutations', 'validations', 'artifacts', 'protected_rollback'}:
+        raise PlanError('undeclared inventory class')
+    for p in inventory['reads'] + inventory['validations']: path_guard(p)
+    trace.append(COMPILE_STAGES[3])
+    mutations = sorted(set(inventory['mutations']))
+    if any(not inside(p, authority['paths']) for p in mutations): raise PlanError('scope exceeds user envelope')
+    trace.append(COMPILE_STAGES[4])
+    owners = {p: _owner(p, policy) for p in mutations}
+    trace.append(COMPILE_STAGES[5])
+    if units is None:
+        groups = {}
+        for p, owner in owners.items(): groups.setdefault(owner, []).append(p)
+        if not groups: groups['READ_ONLY'] = []
+        units = [{'unit_id': 'U' + str(n), 'goal': source['goal'] + ' / ' + owner,
+                  'task_type': metadata['task_class'], 'reads': list(inventory['reads']),
+                  'validates': list(inventory['validations']), 'mutates': paths,
+                  'reserved': [], 'actions': list(authority['actions']), 'inputs': {},
+                  'outputs': ['result'], 'side_effects': list(paths)}
+                 for n, (owner, paths) in enumerate(sorted(groups.items()), 1)]
+    rows = copy.deepcopy(units)
+    for row in rows: _validate_unit(row, authority, policy)
+    forbidden = set(source['hard_boundaries']) | set(source['reserved_decisions'])
+    if any(set(row['actions']) & forbidden for row in rows):
+        raise PlanError('action conflicts with original hard boundary/reserved decision')
+    if set(mutations) != {p for r in rows for p in r['mutates']}: raise PlanError('inventory/unit scope mismatch')
+    if sum(len(r['mutates']) for r in rows) != len(mutations): raise PlanError('shared mutation requires sequential owning unit')
+    order = _topological(rows)
+    trace.append(COMPILE_STAGES[6])
+    for row in rows: row['skills'] = _unit_skills(row, policy)
+    skills = list(dict.fromkeys([PLANNER_SKILL] + [s for r in rows for s in r['skills']]))
+    trace.append(COMPILE_STAGES[7])
+    protected = bool(inventory.get('protected_rollback'))
+    if protected and 'SKILLS/backup/SKILL.md' not in skills:
+        raise PlanError('protected rollback must declare the exact protected action')
+    rollback = {'mode': 'PROTECTED_SKILL' if protected else 'PINNED_GIT',
+                'base_commit': binding['base_commit'], 'physical_copy_required': protected}
+    trace.append(COMPILE_STAGES[8])
+    cache = {} if cache is None else cache
+    for row in rows:
+        row['runtime'] = _route_unit(root, binding, row, cache=cache)
+    trace.append(COMPILE_STAGES[9])
+    artifact_map = {}
+    for artifact in inventory['artifacts']:
+        if set(artifact) != {'identity', 'path', 'fingerprint'} or not artifact['identity']:
+            raise PlanError('invalid artifact identity')
+        path_guard(artifact['path'])
+        if artifact['identity'] in artifact_map or any(a['path'] == artifact['path'] for a in artifact_map.values()):
+            raise PlanError('duplicate canonical artifact')
+        if not inside(artifact['path'], authority['paths']): raise PlanError('artifact outside authority')
+        artifact_map[artifact['identity']] = copy.deepcopy(artifact)
+    trace.append(COMPILE_STAGES[10])
+    checks = _compile_checks(root, metadata, rows, policy)
+    trace.append(COMPILE_STAGES[11])
+    terminal_plan = {'mode': 'VERIFY_ONLY', 'acceptance': source['acceptance'],
+                     'required_predicates': [c['key'] for c in checks],
+                     'fresh_or_reuse': 'Only exact PASS fingerprint; changed or unknown input requires fresh',
+                     'ci_ack': 'existing exact-SHA governance.yml / matching control-plane ACK'}
+    trace.append(COMPILE_STAGES[12])
+    reverse = _topological(rows, reverse=True)
+    alternatives = {'CANONICAL': order}
+    if reverse != order: alternatives['REVERSE_INDEPENDENT'] = reverse
+    advice = optimize_choices(alternatives, {'plan_inputs': digest([binding, rows])}, adviser=adviser, cache=cache)
+    choice = (advice.get('result') or {}).get('choice')
+    chosen = alternatives.get(choice, order)
+    trace.append(COMPILE_STAGES[13])
+    positions = {n: i for i, n in enumerate(chosen)}
+    if any(positions[i['unit']] >= positions[r['unit_id']] for r in rows for i in r['inputs'].values()):
+        raise PlanError('optimized plan violates deterministic dependency order')
+    trace.append(COMPILE_STAGES[14])
+    plan = {'schema_version': 1, 'binding': binding, 'goal': source['goal'], 'priorities': source['priorities'],
+            'hard_boundaries': source['hard_boundaries'], 'authority_envelope': authority,
+            'reserved_decisions': source['reserved_decisions'], 'dynamic_branches': source['dynamic_branches'],
+            'compiler_trace': trace, 'execution_pipeline': list(EXECUTION_STAGES), 'version': 1,
+            'amendments': [], 'units': rows, 'units_by_id': {r['unit_id']: r for r in rows},
+            'order': chosen, 'scope_paths': mutations, 'owner_classes': owners, 'skills': skills,
+            'rollback': rollback, 'artifact_map': artifact_map, 'checks': checks,
+            'terminal_plan': terminal_plan, 'jev': advice,
+            'ledger': {'units': {}, 'executions': [], 'reads': {}, 'artifacts': {},
+                       'derivations': {}, 'checks': {}, 'retry_binding': None}}
+    _seal(plan); verify_plan(plan)
+    return plan
+
+
+def _route_unit(root, binding, row, *, cache):
+    unit = work_unit_router.WorkUnit(row['unit_id'], binding['task_id'], row['goal'], row['task_type'],
+                                     governance_risk=bool('GOVERNANCE_SEMANTICS' in row['actions']),
+                                     dependencies=tuple(i['unit'] for i in row['inputs'].values()),
+                                     lineage=binding['task_id'], domain=row['task_type'],
+                                     scope_paths=tuple(row['mutates']))
+    floor, _ = work_unit_router.minimum_floor(unit, root)
+    profiles = runtime_levels.routing_settings(root)['profiles']
+    configured = binding.get('configured_profile')
+    if configured and profiles.index(configured) < profiles.index(floor):
+        raise PlanError('acquired executor below child capability floor; resolve exact-unit capability before execution')
+    # The same writer continues. No agent is spawned and no model is activated.
+    # Runtime's unique deterministic floor skips a redundant unit-level Jev call;
+    # material alternatives are optimized once at the whole-plan boundary.
+    return work_unit_router.route_work_unit(unit, root=root,
+            continuing_owner_handle=binding['executor_thread_id'], cache=cache,
+            evidence_hashes={'unit': digest(row)}, planner_deterministic_floor=True,
+            user_runtime_override=binding.get('configured_profile'))
+
+
+def _compile_checks(root, metadata, rows, policy):
+    skills = list(dict.fromkeys(s for r in rows for s in r['skills']))
+    md = {'task_class': metadata['task_class'], 'task_id': metadata['task_id'],
+          'dispatch_base_commit': metadata['dispatch_base_commit'],
+          'scope_paths': ', '.join(sorted({p for r in rows for p in r['mutates']})),
+          'task_actions': ', '.join(dict.fromkeys(a for r in rows for a in r['actions'])),
+          'use_skills': ', '.join(skills), 'required_skills': ', '.join(skills)}
+    checks = skill_router.selected_check_commands(root, md, policy)
+    return [{'key': c['skill'] + ':' + c['id'], 'skill': c['skill'], 'id': c['id'],
+             'sources': c.get('sources', []), 'inputs': c.get('inputs', []), 'argv': c['argv'],
+             'fingerprint': digest({'definition': c,
+                 'source_hashes': {p: skill_router._digest(Path(root)/p) for p in c.get('sources', [])},
+                 'skill_semantics': skill_router.skill_semantics_hash(root, c['skill'])}),
+             'unknown_inputs_fresh_required': 'inputs' not in c}
+            for c in checks]
+
+
+def verify_plan(plan):
+    if plan.get('schema_version') != 1: raise PlanError('unknown plan schema')
+    if plan.get('compiler_trace') != list(COMPILE_STAGES): raise PlanError('compiler order changed or bypassed')
+    if plan.get('execution_pipeline') != list(EXECUTION_STAGES): raise PlanError('execution pipeline changed')
+    if plan.get('version') != len(plan.get('amendments', [])) + 1:
+        raise PlanError('invalid plan version chain')
+    for n, event in enumerate(plan['amendments'], 2):
+        if event.get('version') != n or not event.get('reason') or not re.fullmatch('[0-9a-f]{64}', event.get('parent_plan_sha256', '')):
+            raise PlanError('invalid amendment version/parent binding')
+    if digest(_sealed_payload(plan)) != plan.get('plan_sha256'): raise PlanError('sealed plan content changed')
+    _topological(plan['units'])
+    if plan['units_by_id'] != {u['unit_id']: u for u in plan['units']}: raise PlanError('unit registry mismatch')
+    if set(plan['order']) != set(plan['units_by_id']): raise PlanError('undeclared unit order')
+    if set(plan['scope_paths']) != {p for r in plan['units'] for p in r['mutates']}:
+        raise PlanError('compiled scope mismatch')
+    for p in plan['scope_paths']:
+        if not inside(p, plan['authority_envelope']['paths']): raise PlanError('authority widened')
+    positions = {name: n for n, name in enumerate(plan['order'])}
+    if len(positions) != len(plan['units']): raise PlanError('duplicate execution order')
+    for row in plan['units']:
+        if any(positions[i['unit']] >= positions[row['unit_id']] for i in row['inputs'].values()):
+            raise PlanError('execution order violates dependencies')
+    return {'status': 'PASS', 'plan_sha256': plan['plan_sha256'], 'version': plan['version']}
+
+
+def verify_derived_plan(root, plan):
+    """Re-derive legality; a caller-computed content hash is not a signature."""
+    verify_plan(plan); policy = _policy(root)
+    for row in plan['units']:
+        discovered = {k: v for k, v in row.items() if k not in ('skills', 'runtime')}
+        _validate_unit(discovered, plan['authority_envelope'], policy)
+        if row['skills'] != _unit_skills(discovered, policy): raise PlanError('illegal derived Skill selection')
+        model_unit = work_unit_router.WorkUnit(row['unit_id'], plan['binding']['task_id'], row['goal'], row['task_type'],
+                        governance_risk='GOVERNANCE_SEMANTICS' in row['actions'])
+        floor, _ = work_unit_router.minimum_floor(model_unit, root)
+        profiles = runtime_levels.routing_settings(root)['profiles']
+        effective = row['runtime'].get('effective_profile')
+        if effective not in profiles or profiles.index(effective) < profiles.index(floor):
+            raise PlanError('illegal derived runtime floor/manual activation')
+    expected = list(dict.fromkeys([PLANNER_SKILL] + [s for r in plan['units'] for s in r['skills']]))
+    if plan['skills'] != expected: raise PlanError('undeclared task Skill')
+    if plan['owner_classes'] != {p: _owner(p, policy) for p in plan['scope_paths']}:
+        raise PlanError('illegal derived owner classes')
+    md = {'task_id': plan['binding']['task_id'], 'task_class': plan['binding']['task_class'],
+          'dispatch_base_commit': plan['binding']['base_commit']}
+    if plan['checks'] != _compile_checks(root, md, plan['units'], policy):
+        raise PlanError('required check definition/source changed or omitted; exact check amendment required')
+    if plan['terminal_plan']['required_predicates'] != [c['key'] for c in plan['checks']]:
+        raise PlanError('required terminal predicates omitted')
+    return {'status': 'PASS'}
+
+
+def child_contract(plan, unit_id, skill):
+    verify_plan(plan)
+    if unit_id not in plan['units_by_id']: raise PlanError('undeclared unit')
+    row = plan['units_by_id'][unit_id]
+    if skill not in row['skills']: raise PlanError('undeclared child Skill')
+    return {'mode': 'ORCHESTRATED', 'task_id': plan['binding']['task_id'], 'plan_sha256': plan['plan_sha256'],
+            'plan_version': plan['version'], 'unit_id': unit_id, 'skill': skill, 'goal': row['goal'],
+            'allowed_reads': row['reads'], 'allowed_mutations': row['mutates'],
+            'dependencies': row['inputs'], 'outputs': row['outputs'],
+            'reusable_receipts': plan['ledger']['checks'], 'acceptance': plan['terminal_plan']['acceptance']}
+
+
+def validate_child_result(contract, result):
+    if contract.get('mode') != 'ORCHESTRATED': raise PlanError('invalid child contract')
+    if any(k in result for k in ('invoke_skill', 'dispatch_skill', 'sibling', 'new_authority', 'new_scope')):
+        raise PlanError('orchestrated child cannot dispatch sibling or alter authority')
+    if result.get('status') not in {'DONE', 'LOCAL_REPAIR', 'NEED_CAPABILITY', 'REPLAN_REQUIRED'}:
+        raise PlanError('invalid child outcome')
+    return copy.deepcopy(result)
+
+
+def _project(output, projection):
+    if not projection: return output
+    try: return {key: output[key] for key in projection}
+    except (KeyError, TypeError): raise PlanError('declared input projection unavailable') from None
+
+
+class ExecutionLedger:
+    """One plan artifact contains the task ledger. No alternate controller/registry."""
+    def __init__(self, plan, *, root=None):
+        verify_plan(plan); self.plan = plan; self.root = Path(root) if root else None
+        self._read_cache = {}
+
+    def read_once(self, path, slice_bounds, *, reader=None):
+        path = Path(path)
+        if self.root:
+            try: relative = path.resolve().relative_to(self.root.resolve()).as_posix()
+            except ValueError: raise PlanError('semantic read outside checkout') from None
+            if relative not in {p for u in self.plan['units'] for p in u['reads'] + u['validates']}:
+                raise PlanError('semantic read outside compiled scope')
+        raw_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        start, end = slice_bounds
+        if start < 1 or end < start: raise PlanError('invalid read slice')
+        key = digest([str(path.resolve()), raw_hash, start, end])
+        if key in self._read_cache: return self._read_cache[key]
+        if key in self.plan['ledger']['reads']:
+            raise PlanError('semantic read receipt exists; recover the exact semantic baton instead of rereading')
+        text = (reader or (lambda p: p.read_text(encoding='utf8')))(path)
+        result = '\n'.join(text.splitlines()[start-1:end])
+        self._read_cache[key] = result
+        self.plan['ledger']['reads'][key] = {'path': str(path), 'content_sha256': raw_hash,
+                                           'slice': [start, end], 'semantic_reads': 1}
+        return result
+
+    def artifact(self, identity, path, fingerprint):
+        path_guard(path); records = self.plan['ledger']['artifacts']
+        if not inside(path, self.plan['authority_envelope']['paths']): raise PlanError('artifact outside authority')
+        if self.root:
+            registered = self.plan['artifact_map'].get(identity)
+            if registered != {'identity': identity, 'path': path, 'fingerprint': fingerprint}:
+                raise PlanError('artifact identity must be compiled before generation')
+        previous = records.get(identity)
+        if previous:
+            if previous != {'path': path, 'fingerprint': fingerprint}: raise PlanError('canonical artifact conflict')
+            return 'REUSED'
+        if any(r['path'] == path for r in records.values()): raise PlanError('one canonical path cannot own two identities')
+        records[identity] = {'path': path, 'fingerprint': fingerprint}
+        return 'CREATED'
+
+    def derive_once(self, identity, definition, inputs, path, generator):
+        key = digest([identity, definition, inputs]); records = self.plan['ledger']['derivations']
+        if key in records:
+            if records[key]['path'] != path: raise PlanError('duplicate data derivation canonical copy')
+            return {'execution': 'REUSED', **records[key]}
+        self.artifact(identity, path, key)
+        result = generator(); records[key] = {'path': path, 'output_fingerprint': digest(result)}
+        return {'execution': 'GENERATED', **records[key]}
+
+    def check_once(self, predicate, fingerprint, runner, *, sources=()):
+        key = digest([predicate, fingerprint]); records = self.plan['ledger']['checks']
+        if key in records and records[key]['state'] == 'PASS':
+            return {**records[key], 'execution': 'REUSE_PRIOR_PASS'}
+        if key in records: raise PlanError('failed check requires guarded local repair, not silent rerun')
+        result = runner()
+        records[key] = {**result, 'predicate': predicate, 'fingerprint': fingerprint,
+                        'sources': list(sources), 'state': 'PASS' if result.get('exit_code') == 0 else 'FAILED',
+                        'execution': 'EXECUTED'}
+        if records[key]['state'] != 'PASS': raise PlanError('failed check cannot be reused')
+        return records[key]
+
+    def _consumed(self, row):
+        records = self.plan['ledger']['units']; result = {}
+        for name, item in row['inputs'].items():
+            upstream = records.get(item['unit'])
+            if not upstream or upstream['state'] != 'DONE': raise PlanError('dependency not complete')
+            result[name] = digest(_project(upstream['outputs'], item['projection']))
+            for path, fingerprint in upstream.get('material_effects', {}).items():
+                if path in row['reads'] + row['validates']:
+                    result[name + ':file:' + path] = fingerprint
+        return result
+
+    def record_unit(self, unit_id, outputs, *, runtime_profile, mutations=None, skill=None):
+        if unit_id not in self.plan['units_by_id']: raise PlanError('undeclared unit')
+        row = self.plan['units_by_id'][unit_id]; records = self.plan['ledger']['units']
+        if set(outputs) != set(row['outputs']): raise PlanError('undeclared or missing output')
+        mutations = row['mutates'] if mutations is None else list(mutations)
+        if set(mutations) != set(row['mutates']): raise PlanError('undeclared or omitted material unit mutation')
+        if skill is not None and skill not in row['skills']: raise PlanError('undeclared unit Skill')
+        if runtime_profile != row['runtime']['effective_profile']: raise PlanError('illegal runtime invocation')
+        native = None
+        if self.root and (self.root/'.git').exists():
+            native = runtime_levels.native_runtime(self.plan['binding']['executor_thread_id'], self.root)
+            expected = runtime_levels.routing_settings(self.root)['details'][runtime_profile]
+            if (native['model'], native['reasoning']) != expected:
+                raise PlanError('actual native unit runtime differs from invoked profile')
+        consumed = self._consumed(row); prior = records.get(unit_id)
+        amendment = self.plan['amendments'][-1] if self.plan['amendments'] else {}
+        if prior and prior['state'] == 'DONE' and not (amendment.get('subject_unit_id') == unit_id
+                and amendment.get('kind') == 'LOCAL_RETRY' and prior['plan_version'] < self.plan['version']):
+            raise PlanError('unexplained extra execution requires replan')
+        record = {'state': 'DONE', 'outputs': copy.deepcopy(outputs), 'output_fingerprint': digest(outputs),
+                  'consumed_inputs': consumed, 'runtime_profile': runtime_profile,
+                  'mutations': list(mutations), 'skill': skill, 'plan_version': self.plan['version'],
+                  'material_effects': self._material_effects(row), 'native_runtime': native}
+        records[unit_id] = record
+        self.plan['ledger']['executions'].append({'unit_id': unit_id, 'plan_version': self.plan['version'],
+                    'output_fingerprint': record['output_fingerprint'], 'consumed_inputs': consumed})
+        self._invalidate_changed_consumers(unit_id)
+        self._reconcile_waiting()
+        return record
+
+    def _invalidate_changed_consumers(self, unit_id):
+        records = self.plan['ledger']['units']; affected = []
+        for consumer in self.plan['units']:
+            name = consumer['unit_id']; current = records.get(name)
+            if not current or not any(i['unit'] == unit_id for i in consumer['inputs'].values()): continue
+            try: changed = self._consumed(consumer) != current['consumed_inputs']
+            except PlanError: continue  # Still waiting on a different incomplete dependency.
+            if changed:
+                current['state'] = 'INVALIDATED'; affected.append(name)
+                for descendant in self._descendants(name):
+                    if records.get(descendant, {}).get('state') == 'DONE': records[descendant]['state'] = 'WAIT_INPUT'
+        return affected
+
+    def _material_effects(self, row):
+        if not self.root: return {}
+        result = {}
+        for relative in row['side_effects']:
+            path = self.root/path_guard(relative)
+            if path.is_symlink(): raise PlanError('write-through canonical reference requires explicit replacement')
+            result[relative] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else 'ABSENT'
+        return result
+
+    def guarded_execute(self, unit_id, store, cause, path, *, outputs_reader, retry_plan=None, runner=None):
+        from tools.job_controller import execute_guarded_attempt
+        row = self.plan['units_by_id'].get(unit_id)
+        if not row or not row.get('argv'): raise PlanError('unit command not compiled')
+        if any(store.binding.get(k) != v for k, v in [('task_id', self.plan['binding']['task_id']),
+                ('input_blob', self.plan['binding']['input_blob']), ('base', self.plan['binding']['base_commit'])]):
+            raise PlanError('retry store belongs to another task/input/base')
+        existing = store.read(); closed = existing['plan'] if existing else retry_plan
+        try: approved = closed[unit_id]['paths'][path]['argv']
+        except (TypeError, KeyError): raise PlanError('command absent from immutable retry authority') from None
+        if approved != row['argv']: raise PlanError('retry command differs from compiled command')
+        if set(closed[unit_id]['scope_paths']) != set(row['mutates']):
+            raise PlanError('retry command scope differs from compiled scope')
+        self._consumed(row)
+        result = execute_guarded_attempt(store, unit_id, cause, path, plan=retry_plan, runner=runner)
+        if result['exit_code'] == 0:
+            self.record_unit(unit_id, outputs_reader(), runtime_profile=row['runtime']['effective_profile'],
+                             mutations=row['mutates'])
+        self.plan['ledger']['retry_binding'] = {'store': 'existing RUNNING retry_accounting_b64',
+                                               'fingerprint': digest(store.read())}
+        return result
+
+    def _descendants(self, unit_id):
+        found = set(); frontier = {unit_id}
+        while frontier:
+            next_set = {u['unit_id'] for u in self.plan['units']
+                        if any(i['unit'] in frontier for i in u['inputs'].values())} - found
+            found.update(next_set); frontier = next_set
+        return found
+
+    def _reconcile_waiting(self):
+        records = self.plan['ledger']['units']
+        for name in self.plan['order']:
+            record = records.get(name)
+            if not record or record['state'] != 'WAIT_INPUT': continue
+            try: consumed = self._consumed(self.plan['units_by_id'][name])
+            except PlanError: continue
+            record['state'] = 'DONE' if consumed == record['consumed_inputs'] else 'INVALIDATED'
+
+    def _amend(self, reason, kind, *, subject_unit_id=None, invalidated=(), invalidated_checks=(), added=()):
+        if not reason: raise PlanError('amendment requires exact evidence reason')
+        parent = self.plan['plan_sha256']; self.plan['version'] += 1
+        event = {'version': self.plan['version'], 'parent_plan_sha256': parent, 'kind': kind,
+                 'reason': reason, 'invalidated': sorted(invalidated),
+                 'invalidated_checks': sorted(invalidated_checks), 'added': list(added), 'subject_unit_id': subject_unit_id}
+        self.plan['amendments'].append(event); _seal(self.plan)
+        return event
+
+    def replan(self, unit_id, kind, *, reason, outputs=None, sources=()):
+        if not reason: raise PlanError('replan requires exact evidence reason')
+        if kind not in REPLAN_KINDS or unit_id not in self.plan['units_by_id']:
+            raise PlanError('unknown abnormal classification/unit')
+        records = self.plan['ledger']['units']; invalidated = []
+        if kind in {'PLAN_BREAK', 'UNKNOWN_SIDE_EFFECT'}:
+            if unit_id in records: records[unit_id]['state'] = 'QUARANTINED'
+            self._amend(reason, kind, subject_unit_id=unit_id, invalidated=[unit_id] + list(self._descendants(unit_id)))
+            raise PlanError(kind + ': quarantine; prove the smallest connected boundary before broader replan')
+        if kind == 'RESERVED_OR_AUTHORITY_CHANGE': raise PlanError('authority change requires existing reserved user gate')
+        if kind == 'EXTERNAL_BASE_DRIFT': raise PlanError('external/base drift: exact affected input boundary not proved')
+        if kind == 'CHECKER_OR_POLICY_INVALIDATION':
+            affected = []
+            for name, record in self.plan['ledger']['checks'].items():
+                if set(sources) & set(record.get('sources', [])):
+                    record['state'] = 'INVALIDATED'; affected.append(name)
+            return self._amend(reason, kind, subject_unit_id=unit_id, invalidated_checks=affected)
+        if kind == 'LOCAL_RETRY': return self._amend(reason, kind, subject_unit_id=unit_id)
+        old = records.get(unit_id)
+        row = self.plan['units_by_id'][unit_id]
+        if not old or set(outputs or {}) != set(row['outputs']): raise PlanError('verified material outputs required')
+        effects = self._material_effects(row)
+        if kind == 'OUTPUT_EQUIVALENT':
+            for consumer in self.plan['units']:
+                for item in consumer['inputs'].values():
+                    if item['unit'] == unit_id and digest(_project(outputs, item['projection'])) != digest(_project(old['outputs'], item['projection'])):
+                        raise PlanError('output-equivalence claim false for consumed projection')
+                if any(effects.get(p) != old.get('material_effects', {}).get(p)
+                       for p in consumer['reads'] + consumer['validates'] if p in effects):
+                    raise PlanError('output-equivalence hides changed consumed side effect')
+        old.update(outputs=copy.deepcopy(outputs), output_fingerprint=digest(outputs), material_effects=effects)
+        invalidated = self._invalidate_changed_consumers(unit_id)
+        amendment = self._amend(reason, kind, subject_unit_id=unit_id, invalidated=invalidated)
+        old['plan_version'] = self.plan['version']
+        self.plan['ledger']['executions'].append({'unit_id': unit_id, 'plan_version': self.plan['version'],
+                         'output_fingerprint': old['output_fingerprint'], 'consumed_inputs': old['consumed_inputs']})
+        return amendment
+
+    def refresh_checks(self, *, sources, reason):
+        """Replace only changed source-bound predicates; retain unrelated receipts."""
+        root = self.root or Path(__file__).resolve().parents[1]
+        metadata = {'task_id': self.plan['binding']['task_id'],
+                    'task_class': self.plan['binding']['task_class'],
+                    'dispatch_base_commit': self.plan['binding']['base_commit']}
+        current = {c['key']: c for c in _compile_checks(root, metadata, self.plan['units'], _policy(root))}
+        if not reason: raise PlanError('check amendment requires exact evidence reason')
+        affected = []; replacements = []
+        for check in self.plan['checks']:
+            new = current.get(check['key'])
+            if not new: raise PlanError('required check removed; plan break needs exact capability repair')
+            if check['fingerprint'] == new['fingerprint']: continue
+            if not (set(sources) & (set(check['sources']) | {check['skill']})):
+                raise PlanError('changed check semantics outside proved invalidation boundary')
+            replacements.append((check, new)); affected.append(check['key'])
+        for check, new in replacements: check.update(new)
+        for record in self.plan['ledger']['checks'].values():
+            if record.get('predicate') in affected: record['state'] = 'INVALIDATED'
+        return self._amend(reason, 'CHECKER_OR_POLICY_INVALIDATION', invalidated_checks=affected)
+
+    def instantiate(self, branch_class, unit, *, reason):
+        if not reason: raise PlanError('dynamic amendment requires exact evidence reason')
+        branch = self.plan['dynamic_branches'].get(branch_class)
+        if not branch: raise PlanError('dynamic class is not authorized')
+        if unit['task_type'] != branch['task_type']: raise PlanError('dynamic task type widened')
+        if any(not inside(p, branch['paths']) for p in unit['mutates']): raise PlanError('dynamic path widened')
+        policy = _policy(self.root or Path(__file__).resolve().parents[1])
+        _validate_unit(unit, {'paths': branch['paths'], 'actions': branch['actions']}, policy)
+        _validate_unit(unit, self.plan['authority_envelope'], policy)
+        if set(unit['actions']) & (set(self.plan['hard_boundaries']) | set(self.plan['reserved_decisions'])):
+            raise PlanError('dynamic unit violates original boundary')
+        if unit['unit_id'] in self.plan['units_by_id']: raise PlanError('duplicate dynamic unit')
+        if set(unit['mutates']) & set(self.plan['scope_paths']): raise PlanError('dynamic unit duplicates canonical writer')
+        row = copy.deepcopy(unit); row['skills'] = _unit_skills(row, policy)
+        root = self.root or Path(__file__).resolve().parents[1]
+        row['runtime'] = _route_unit(root, self.plan['binding'], row, cache={})
+        _topological(self.plan['units'] + [row])
+        if row.get('output_path') and any(a['path'] == row['output_path'] for a in self.plan['artifact_map'].values()):
+            raise PlanError('dynamic output duplicates canonical artifact')
+        self.plan['units'].append(row); self.plan['units_by_id'][row['unit_id']] = row
+        self.plan['order'] = _topological(self.plan['units'])
+        self.plan['scope_paths'] = sorted(self.plan['scope_paths'] + row['mutates'])
+        self.plan['owner_classes'].update({p: _owner(p, policy) for p in row['mutates']})
+        if row.get('output_path'):
+            identity = 'OUTPUT:' + row['unit_id']
+            self.plan['artifact_map'][identity] = {'identity': identity, 'path': row['output_path'],
+                                                  'fingerprint': digest([row['inputs'], row['outputs']])}
+        self.plan['skills'] = list(dict.fromkeys(self.plan['skills'] + row['skills']))
+        metadata = {'task_id': self.plan['binding']['task_id'], 'task_class': row['task_type'],
+                    'dispatch_base_commit': self.plan['binding']['base_commit']}
+        # Rebuild only new predicates; equal existing definitions retain their records.
+        existing = {c['key']: c for c in self.plan['checks']}
+        for c in _compile_checks(root, metadata, [row], policy):
+            if c['key'] not in existing: self.plan['checks'].append(c)
+        self.plan['terminal_plan']['required_predicates'] = [c['key'] for c in self.plan['checks']]
+        return self._amend(reason, 'DYNAMIC_BRANCH', added=[row['unit_id']])
+
+
+def verify_terminal(plan, facts):
+    """Verify the ledger and exact delta without running, redesigning or replanning."""
+    verify_plan(plan)
+    if facts.get('extra_units') or facts.get('extra_skills'): raise PlanError('undeclared unit or Skill')
+    if set(facts.get('changed_paths', [])) - set(plan['scope_paths']) - set(facts.get('implicit_lifecycle_paths', [])):
+        raise PlanError('undeclared actual mutation')
+    records = plan['ledger']['units']
+    if set(records) != set(plan['units_by_id']) or any(r['state'] != 'DONE' for r in records.values()):
+        raise PlanError('work ledger/dependency incomplete')
+    seen = set()
+    for event in plan['ledger']['executions']:
+        key = (event['unit_id'], event['plan_version'], digest(event['consumed_inputs']))
+        if key in seen: raise PlanError('unexplained extra execution')
+        if event['unit_id'] not in plan['units_by_id'] or not 1 <= event['plan_version'] <= plan['version']:
+            raise PlanError('undeclared unit execution')
+        seen.add(key)
+    if set(records) != {e['unit_id'] for e in plan['ledger']['executions']}:
+        raise PlanError('DONE without execution evidence')
+    ledger = ExecutionLedger(plan)
+    for name, record in records.items():
+        row = plan['units_by_id'][name]
+        if digest(record['outputs']) != record['output_fingerprint']:
+            raise PlanError('unit output fingerprint differs from recorded output')
+        if ledger._consumed(row) != record['consumed_inputs']: raise PlanError('stale dependency receipt')
+        if record['runtime_profile'] != row['runtime']['effective_profile']: raise PlanError('illegal runtime receipt')
+        if record.get('skill') is not None and record['skill'] not in row['skills']: raise PlanError('illegal Skill receipt')
+        if set(record['mutations']) - set(row['mutates']): raise PlanError('unit mutation not declared')
+        last = next(e for e in reversed(plan['ledger']['executions']) if e['unit_id'] == name)
+        if last['output_fingerprint'] != record['output_fingerprint'] or last['consumed_inputs'] != record['consumed_inputs']:
+            raise PlanError('terminal unit output differs from execution ledger')
+    if any(facts.get('acceptance', {}).get(a) is not True for a in plan['terminal_plan']['acceptance']):
+        raise PlanError('required acceptance missing/failed')
+    receipts = facts.get('check_receipts', {})
+    for check in plan['checks']:
+        receipt = receipts.get(check['key'], {})
+        if receipt.get('state') != 'PASS' or receipt.get('fingerprint') != check['fingerprint']:
+            raise PlanError('required check/receipt missing or invalidated')
+    paths = [r['path'] for r in plan['ledger']['artifacts'].values()]
+    if len(paths) != len(set(paths)): raise PlanError('canonical artifact duplicated')
+    for identity, planned in plan['artifact_map'].items():
+        if plan['ledger']['artifacts'].get(identity) != {k: planned[k] for k in ('path', 'fingerprint')}:
+            raise PlanError('compiled canonical artifact not generated/reused with exact identity')
+    declared_checks = {c['key'] for c in plan['checks']}
+    if any(r.get('predicate') not in declared_checks for r in plan['ledger']['checks'].values()):
+        raise PlanError('unexplained extra check execution')
+    return {'status': 'PASS', 'plan_sha256': plan['plan_sha256'], 'plan_version': plan['version'],
+            'work_units': len(records), 'fresh_execution': False}
+
+
+def _git(root, *args):
+    result = subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, encoding='utf8')
+    if result.returncode: raise PlanError('native Git failed: ' + ' '.join(args))
+    return result.stdout.strip()
+
+
+def base_planner_policy(root, base):
+    policy = json.loads(_git(root, 'show', base + ':CENTRAL/SKILL_ROUTING_POLICY.json'))
+    configured = policy.get('workflow_projection', {}).get('contract', {}).get('execution_planner')
+    if not configured: return None
+    # Configuration may land while its self-hosting migration is still pending.
+    # Only a terminal product PASS at this exact base can arm future activation.
+    result = subprocess.run(['git', 'show', base + ':RESULTS/' + MIGRATION_TASK + '.json'],
+                            cwd=root, capture_output=True)
+    if result.returncode: return None
+    manifest = json.loads(result.stdout)
+    if manifest.get('task_id') != MIGRATION_TASK or manifest.get('status') != 'COMPLETE' or manifest.get('planner_product_pass') is not True:
+        raise PlanError('Planner activation product evidence invalid')
+    return configured
+
+
+def bootstrap(root, metadata, text, *, base=None):
+    """Pre-lock guard only: bind intent. Never compile, mutate or acquire RUNNING."""
+    base = base or metadata['dispatch_base_commit']
+    enabled = base_planner_policy(root, base)
+    required = bool(enabled and metadata.get('execution_scope') == 'ROADMAP_JOB')
+    if required and metadata.get('intent_schema') != INTENT_SCHEMA:
+        raise PlanError('mandatory Planner requires thin execution intent')
+    if metadata.get('intent_schema') == INTENT_SCHEMA:
+        validate_intent({**metadata, 'input_blob': metadata.get('input_blob', '0'*40)}, extract_intent(text))
+        if not enabled: raise PlanError('Planner not active at exact task base')
+        # The migration never executes using its own new product.
+        if metadata['task_id'] == MIGRATION_TASK: raise PlanError('self-host authorization forbidden')
+        ack = _git(root, 'log', 'origin/gpt-dispatch', '--format=%H', '--fixed-strings',
+                   '--grep=ack dispatch ' + MIGRATION_TASK + ' COMPLETE').splitlines()
+        if not ack: raise PlanError('Planner activation requires migration COMPLETE / exact CI / ACK')
+        state = skill_router._parse_metadata(_git(root, 'show', ack[0] + ':CENTRAL/CODEX_JOB_STATE.md'))
+        if state.get('task_id') != MIGRATION_TASK or state.get('status') != 'COMPLETE':
+            raise PlanError('migration ACK identity invalid')
+        return {'status': 'PASS', 'mode': INTENT_SCHEMA, 'selected_skills': [PLANNER_SKILL],
+                'canonical_mutations_allowed': False, 'next_entry': 'execution_planner compile'}
+    return {'status': 'PASS', 'mode': 'EXACT_BASE_LEGACY', 'selected_skills': None}
+
+
+def compiled_metadata(metadata, plan, *, root=None):
+    verify_plan(plan)
+    for field, key in [('task_id', 'task_id'), ('task_class', 'task_class'), ('authority_mode','authority_mode'),
+                       ('dispatch_base_commit', 'base_commit'),
+                       ('input_blob', 'input_blob'), ('executor_thread_id', 'executor_thread_id'),
+                       ('mainline_job', 'mainline_job'), ('target_repo', 'target_repo'),
+                       ('execution_checkout', 'execution_checkout')]:
+        if metadata.get(field) != plan['binding'][key]: raise PlanError('plan/intent identity mismatch')
+    configured = runtime_levels.resolve_level(metadata['recommended_level'], root or Path(__file__).resolve().parents[1])['profile'] if metadata.get('recommended_level') else None
+    if configured != plan['binding'].get('configured_profile'):
+        raise PlanError('plan/runtime configuration differs from original intent')
+    return {**metadata, 'scope_paths': ', '.join(plan['scope_paths']),
+            'task_actions': ', '.join(dict.fromkeys(a for u in plan['units'] for a in u['actions'])),
+            'use_skills': ', '.join(plan['skills']), 'required_skills': ', '.join(plan['skills']),
+            'planner_compiled': 'true'}
+
+
+def validate_publication(root, plan, state, input_text):
+    """Same-lock plan update guard called by the existing activity publisher."""
+    verify_derived_plan(root, plan); metadata = skill_router._parse_metadata(input_text)
+    metadata['input_blob'] = state.get('running_input_blob')
+    compiled_metadata(metadata, plan, root=root)
+    changed = _git(root, 'diff', '--name-only', plan['binding']['base_commit'], '--').splitlines()
+    changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
+    if not state.get('execution_plan_path') and changed:
+        raise PlanError('canonical mutation occurred before first plan publication')
+    policy = _policy(root); rule = policy['action_owner_routing']
+    implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + metadata['task_id'] + s for s in rule['generated_task_suffixes']}
+    if set(changed) - set(plan['scope_paths']) - implicit: raise PlanError('actual mutation outside compiled plan')
+    if state.get('status') != 'RUNNING' or state.get('executor_status') != 'ACTIVE':
+        raise PlanError('plan publication requires owned ACTIVE lock')
+    intent = validate_intent(metadata, extract_intent(input_text))
+    if plan['binding']['intent_sha256'] != digest(intent): raise PlanError('plan intent fingerprint mismatch')
+    if any(plan[field] != intent[field] for field in ('goal', 'priorities', 'authority_envelope', 'hard_boundaries', 'reserved_decisions')):
+        raise PlanError('plan cannot change original authority or intent')
+    if plan['dynamic_branches'] != intent['dynamic_branches'] or plan['terminal_plan']['acceptance'] != intent['acceptance']:
+        raise PlanError('plan cannot amend user acceptance/dynamic authority')
+    for field, key in [('task_id', 'task_id'), ('running_main_base', 'base_commit'),
+                       ('executor_thread_id', 'executor_thread_id')]:
+        if state.get(field) != plan['binding'][key]: raise PlanError('plan lock binding mismatch')
+    from tools.execution_readiness import assess_identity
+    assess_identity(root, metadata['execution_checkout'], metadata['target_repo'])
+    runtime = runtime_levels.check_runtime(metadata['recommended_level'],
+                    runtime_levels.native_runtime(metadata['executor_thread_id'], root), root)
+    if runtime['status'] != 'PASS': raise PlanError('MISS_MODEL')
+    return {'status': 'PASS', 'plan_version': plan['version'], 'plan_sha256': plan['plan_sha256']}
+
+
+def validate_plan_transition(previous, candidate):
+    """A plan amendment cannot erase completed evidence or reset another owner."""
+    verify_plan(candidate)
+    if previous is None:
+        if candidate['version'] != 1 or candidate['ledger']['executions']:
+            raise PlanError('initial plan must precede all canonical execution')
+        return {'status': 'PASS'}
+    verify_plan(previous)
+    for field in ('binding', 'authority_envelope', 'reserved_decisions', 'hard_boundaries', 'dynamic_branches'):
+        if candidate[field] != previous[field]: raise PlanError('plan amendment widens authority/binding')
+    if candidate['terminal_plan']['acceptance'] != previous['terminal_plan']['acceptance']:
+        raise PlanError('plan amendment changes acceptance')
+    if candidate['version'] < previous['version'] or candidate['amendments'][:len(previous['amendments'])] != previous['amendments']:
+        raise PlanError('plan version history reset')
+    added = candidate['amendments'][len(previous['amendments']):]
+    if added and added[0]['parent_plan_sha256'] != previous['plan_sha256']:
+        raise PlanError('plan amendment parent changed')
+    if not added and _sealed_payload(previous) != _sealed_payload(candidate):
+        raise PlanError('plan changed without amendment')
+    if set(previous['units_by_id']) - set(candidate['units_by_id']): raise PlanError('prior units erased')
+    for unit_id, row in previous['units_by_id'].items():
+        if candidate['units_by_id'][unit_id] != row: raise PlanError('existing unit authority changed')
+    for field in ('reads', 'artifacts', 'derivations', 'checks', 'units'):
+        if set(previous['ledger'][field]) - set(candidate['ledger'][field]): raise PlanError('prior ledger evidence erased')
+    for field in ('reads', 'artifacts', 'derivations'):
+        if any(candidate['ledger'][field][k] != v for k, v in previous['ledger'][field].items()):
+            raise PlanError('uniqueness evidence rewritten')
+    events = previous['ledger']['executions']
+    if candidate['ledger']['executions'][:len(events)] != events: raise PlanError('execution/retry history reset')
+    old_retry = previous['ledger']['retry_binding']; new_retry = candidate['ledger']['retry_binding']
+    if old_retry and (not new_retry or old_retry['store'] != new_retry['store']): raise PlanError('retry binding reset')
+    return {'status': 'PASS'}
+
+
+def verify_package(root, manifest, *, metadata=None, verify_checks=True):
+    """Compose frozen plan integrity with the existing selected-receipt verifier.
+
+    Selected Skill receipts still own check input/source validity; this seam only
+    binds those receipts to the plan predicates. It never executes a check.
+    """
+    if metadata is None:
+        pointer = json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+        metadata = pointer['current_task']
+    if metadata.get('intent_schema') != INTENT_SCHEMA:
+        return {'status': 'PASS', 'mode': 'EXACT_BASE_LEGACY', 'fresh_execution': False}
+    plan = manifest.get('execution_plan')
+    if not isinstance(plan, dict): raise PlanError('mandatory task execution plan missing')
+    metadata = {**metadata, 'input_blob': metadata.get('input_blob') or manifest['authorized_input_blob']}
+    compiled_metadata(metadata, plan, root=root)
+    plan_blob = metadata.get('execution_plan_blob')
+    if not re.fullmatch('[0-9a-f]{40}', plan_blob or ''):
+        raise PlanError('terminal plan must bind its exact published control-plane blob')
+    if json.loads(_git(root, 'cat-file', 'blob', plan_blob)) != plan:
+        raise PlanError('terminal plan differs from durable control-plane ledger')
+    verify_derived_plan(root, plan)
+    if manifest.get('status') == 'COMPLETE':
+        for unit_id, record in plan['ledger']['units'].items():
+            expected_effects = ExecutionLedger(plan, root=root)._material_effects(plan['units_by_id'][unit_id])
+            if expected_effects != record.get('material_effects', {}): raise PlanError('unexplained material output/side effect drift')
+            actual = record.get('native_runtime')
+            profile = plan['units_by_id'][unit_id]['runtime']['effective_profile']
+            expected = runtime_levels.routing_settings(root)['details'][profile]
+            if (not isinstance(actual, dict) or actual.get('source') != 'NATIVE_TURN_CONTEXT'
+                    or actual.get('thread_id') != plan['binding']['executor_thread_id'] or not actual.get('turn_id')
+                    or (actual.get('model'), actual.get('reasoning')) != expected):
+                raise PlanError('actual native unit runtime receipt missing/mismatched')
+    text = _git(root, 'cat-file', 'blob', metadata['input_blob']) + '\n'
+    original = skill_router._parse_metadata(text)
+    if original.get('intent_schema') != INTENT_SCHEMA: raise PlanError('thin intent not original input authority')
+    intent = validate_intent({**original, 'input_blob': metadata['input_blob']}, extract_intent(text))
+    if plan['binding']['intent_sha256'] != digest(intent): raise PlanError('plan intent hash mismatch')
+    for field in ('goal', 'priorities', 'authority_envelope', 'reserved_decisions', 'hard_boundaries', 'dynamic_branches'):
+        if plan[field] != intent[field]: raise PlanError('plan authority differs from original intent')
+    if plan['terminal_plan']['acceptance'] != intent['acceptance']: raise PlanError('plan acceptance differs from intent')
+    policy = _policy(root); action_owner = policy['action_owner_routing']
+    implicit = list(action_owner['implicit_lifecycle_paths'])
+    implicit += ['RESULTS/' + metadata['task_id'] + s for s in action_owner['generated_task_suffixes']]
+    changed = _git(root, 'diff', '--name-only', plan['binding']['base_commit'], '--').splitlines()
+    changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
+    if set(changed) - set(plan['scope_paths']) - set(implicit): raise PlanError('undeclared actual mutation')
+    if not verify_checks or manifest.get('status') != 'COMPLETE':
+        return {**verify_plan(plan), 'mode': 'STRUCTURAL_VERIFY_ONLY', 'fresh_execution': False}
+    receipts = {}
+    by_check = {r['skill'] + ':' + c['id']: c for r in manifest.get('skill_completion', {}).get('receipts', []) for c in r['checks']}
+    for check in plan['checks']:
+        record = by_check.get(check['key'], {})
+        if record.get('exit_code') == 0 and record.get('argv') == check['argv']:
+            receipts[check['key']] = {'state': 'PASS', 'fingerprint': check['fingerprint']}
+    facts = {'changed_paths': changed, 'implicit_lifecycle_paths': implicit,
+             'acceptance': manifest.get('plan_acceptance', {}), 'check_receipts': receipts}
+    return verify_terminal(plan, facts)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=['bootstrap', 'compile', 'verify-plan', 'verify-terminal', 'verify-package', 'validate-publication'])
+    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--input', type=Path); parser.add_argument('--state', type=Path)
+    parser.add_argument('--base'); parser.add_argument('--plan', type=Path)
+    parser.add_argument('--inventory', type=Path); parser.add_argument('--units', type=Path)
+    parser.add_argument('--facts', type=Path); parser.add_argument('--output', type=Path)
+    parser.add_argument('--previous-plan', type=Path); parser.add_argument('--manifest', type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == 'bootstrap':
+            text = args.input.read_text(encoding='utf8'); metadata = skill_router._parse_metadata(text)
+            result = bootstrap(args.repo, metadata, text, base=args.base)
+        elif args.command == 'compile':
+            _git(args.repo, 'fetch', 'origin', 'gpt-dispatch')
+            head = _git(args.repo, 'rev-parse', 'origin/gpt-dispatch')
+            text = _git(args.repo, 'show', head + ':CENTRAL/CODEX_INPUT.md') + '\n'
+            state = skill_router._parse_metadata(_git(args.repo, 'show', head + ':CENTRAL/CODEX_JOB_STATE.md'))
+            metadata = skill_router._parse_metadata(text); metadata['input_blob'] = _git(args.repo, 'rev-parse', head + ':CENTRAL/CODEX_INPUT.md')
+            bootstrap(args.repo, metadata, text)
+            if state.get('execution_plan_path'):
+                relative = 'TEMPORARY/' + metadata['task_id'] + '/execution-plan.json'
+                if state['execution_plan_path'] != relative: raise PlanError('noncanonical active plan pointer')
+                raw_plan = _git(args.repo, 'show', head + ':' + relative)
+                if _git(args.repo, 'rev-parse', head + ':' + relative) != state.get('execution_plan_blob'):
+                    raise PlanError('active plan blob mismatch')
+                plan = json.loads(raw_plan)
+                if args.inventory:
+                    inventory = json.loads(args.inventory.read_text(encoding='utf8'))
+                    if set(inventory['mutations']) != set(plan['scope_paths']): raise PlanError('changed inventory requires delta replan, not whole-task recompile')
+            else:
+                changed = _git(args.repo, 'diff', '--name-only', metadata['dispatch_base_commit'], '--').splitlines()
+                changed += _git(args.repo, 'ls-files', '--others', '--exclude-standard').splitlines()
+                if changed: raise PlanError('canonical mutation occurred before exact plan publication')
+                inventory = json.loads(args.inventory.read_text(encoding='utf8'))
+                units = json.loads(args.units.read_text(encoding='utf8')) if args.units else None
+                plan = compile_plan(args.repo, metadata, extract_intent(text), inventory, units=units)
+            validate_publication(args.repo, plan, state, text)
+            if not args.output or not args.output.resolve().is_relative_to((args.repo/'tools/.runtime/codex').resolve()):
+                raise PlanError('compile output must remain an ignored runtime publication payload')
+            args.output.write_text(json.dumps(plan, indent=2) + '\n', encoding='utf8')
+            result = {'status': 'PASS', 'plan_sha256': plan['plan_sha256'], 'publish_required': True,
+                      'canonical_mutations_allowed': False, 'expected_dispatch_head': head,
+                      'publish_via': 'set_executor_status.ps1 -Action PLAN_ACCOUNTING -PlanPayloadPath <payload>'}
+        elif args.command == 'verify-package':
+            result = verify_package(args.repo, json.loads(args.manifest.read_text(encoding='utf8')))
+        else:
+            plan = json.loads(args.plan.read_text(encoding='utf8'))
+            if args.command == 'verify-plan': result = verify_plan(plan)
+            elif args.command == 'validate-publication':
+                result = validate_publication(args.repo, plan, skill_router.read_metadata(args.state), args.input.read_text(encoding='utf8'))
+                previous = json.loads(args.previous_plan.read_text(encoding='utf8')) if args.previous_plan else None
+                validate_plan_transition(previous, plan)
+            else: result = verify_terminal(plan, json.loads(args.facts.read_text(encoding='utf8')))
+        print(json.dumps(result)); return 0
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(json.dumps({'status': 'STOP', 'reason': str(exc), 'canonical_mutations_allowed': False})); return 2
+
+
+if __name__ == '__main__': raise SystemExit(main())

@@ -1,0 +1,206 @@
+{
+  "task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
+  "base_commit": "116cc3d4f9498d1acd69bc9b223605c4c9e59477",
+  "input_blob": "7172f181aac7e986434820ec7559a83325162059",
+  "purpose": "Exact reachable Git rollback only; no physical copies or unavailable raw-EOL claim.",
+  "files": [
+    {
+      "path": ".github/workflows/governance.yml",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "d696197910ebcd952071d0a685878f5f3438304d",
+      "canonical_sha256": "abe7e6a6a010e8bb1a50af6b6c9677844837174e56392eea36d6e85cc48f20a3",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:.github/workflows/governance.yml"
+    },
+    {
+      "path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "ebf4914ae8fb9c86e5522f2412e8bc6bfe24cad0",
+      "canonical_sha256": "5eaccf72cf72b6a3b9ca69cc369ddff7813b285af443c882eb3c49bfe1c34ae0",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/ACTIVE_JOB_CONTRACT.json"
+    },
+    {
+      "path": "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "d23abe7782dfac7bc7b36d7ee6f8a55562f1c369",
+      "canonical_sha256": "e5cb8818556bea2e43550065c9e0bc2679618517f11ef82549491672e17c8b2a",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+    },
+    {
+      "path": "CENTRAL/CURRENT_STATUS.md",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "a233415ec104fd594e08b4137b6a63f3a488f3d8",
+      "canonical_sha256": "c17b749da29b62b3638971c8201dd622796ffa20b6f60d8a2715662084998043",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/CURRENT_STATUS.md"
+    },
+    {
+      "path": "CENTRAL/DISPATCH_CONTRACT.md",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "0c5a0439f2b130e382747be10853a429679ed435",
+      "canonical_sha256": "080142ec38ecd41f3c984456fc258e06a9cdf862f7e63349f3c9c35d333ce01e",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/DISPATCH_CONTRACT.md"
+    },
+    {
+      "path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "ca4e784cab9bdecf7da88c61e34e51d93f85b4d9",
+      "canonical_sha256": "b644e0f6207a63c22a3fa78fb746dab6bbc2d41db7a0c85453cedfaa34933b28",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/MAINLINE_AUTHORIZATION.json"
+    },
+    {
+      "path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "4cd63ffb7083c8e40b4fb200fe565d7e8b19c4ff",
+      "canonical_sha256": "6fdd2f03028171eea162b6ab00c9d72c2ba0b776f02f19be9b80d7531649b6e0",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/SKILL_ROUTING_POLICY.json"
+    },
+    {
+      "path": "CENTRAL/WORKSPACE_POLICY.md",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "8cc561d5ab0656c62b3a5f31bf40a93f09d20ec1",
+      "canonical_sha256": "d46f39b9e8d9ae9c217d388a71b7aa762ddf1f80d2b18eb1f155b1f0b9181afd",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:CENTRAL/WORKSPACE_POLICY.md"
+    },
+    {
+      "path": "RESULTS/GOV-CODEX-EXECUTION-PLANNER-20261002.jev.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "RESULTS/GOV-CODEX-EXECUTION-PLANNER-20261002.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "RESULTS/GOV-CODEX-EXECUTION-PLANNER-20261002.md",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "RESULTS/GOV-CODEX-EXECUTION-PLANNER-20261002.rollback.json",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "SKILLS/execution-planner/SKILL.md",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "tests/test_execution_planner.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "tests/test_workflow_skill_integration_v2.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "42c22b07708789cd0856db932ff6e5e401e1f8c1",
+      "canonical_sha256": "2ec9fed76abf38565b2fb8401c70849195d434818e5e91fbe333665d8253c07a",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tests/test_workflow_skill_integration_v2.py"
+    },
+    {
+      "path": "tools/do_job_preflight.ps1",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "97ef34dad8ee2e0a9a0e902fd1cf98fbda87b2b0",
+      "canonical_sha256": "d3116edf56e89606f4bbd5da514ded4f7c7e716e9cad896b1a16c7af525b7f6b",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/do_job_preflight.ps1"
+    },
+    {
+      "path": "tools/execution_planner.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": false,
+      "git_blob": null,
+      "canonical_sha256": null,
+      "restore_basis": "ABSENT_AT_BASE"
+    },
+    {
+      "path": "tools/execution_readiness.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "c54bc7bf14d7ba6157053f0ec50a9e8020e56900",
+      "canonical_sha256": "af6f419671a47bc78911ff96f95e61ca1adcb10fa768b9655b80cc71ee95bd1b",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/execution_readiness.py"
+    },
+    {
+      "path": "tools/finalize_dispatch.ps1",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "0a3295c1a3c89a3826c0c0a4dad7dd4d76da02f5",
+      "canonical_sha256": "b61267d200ab7d843670f1f27fd20f70f2dace72868154c0f07e27f051fdf7ed",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/finalize_dispatch.ps1"
+    },
+    {
+      "path": "tools/jev_checkpoints.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "c0a47af4c29e830ddfd603c4c02f9f63f4b68b8d",
+      "canonical_sha256": "af1a42705faeec6f2ab90628034341a98d9b58a34c60458e33d8b1b37528c6b6",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/jev_checkpoints.py"
+    },
+    {
+      "path": "tools/job_controller.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "5efd887a2c88e5dc400f7c0dcc375c0ace0c89db",
+      "canonical_sha256": "d8160f78c235f200d57452028f682f5a071c934b29b925940c0ffca162d76e4d",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/job_controller.py"
+    },
+    {
+      "path": "tools/set_executor_status.ps1",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "c0aac8eb671f27072148575702d45fb15a5039a1",
+      "canonical_sha256": "95a403381e5b631620478bd3a2027734938314c8f2dfd0b74737235160541609",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/set_executor_status.ps1"
+    },
+    {
+      "path": "tools/skill_router.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "59d6c5e756171623a01ba3a18315b78ec47b41bc",
+      "canonical_sha256": "955914c2f3343fc42835819e9125f498bb7a7fa53793f728e6b3d1a914d9ed1e",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/skill_router.py"
+    },
+    {
+      "path": "tools/work_unit_router.py",
+      "rollback_mode": "PINNED_GIT",
+      "original_present": true,
+      "git_blob": "4eba02dd57ee3dce557373c666b86d30ff26a51b",
+      "canonical_sha256": "fed65619982cd915a8efd629ca1fdc90553fd46619d7fb79f83478f1763f5e83",
+      "restore_basis": "116cc3d4f9498d1acd69bc9b223605c4c9e59477:tools/work_unit_router.py"
+    }
+  ],
+  "reachability": {
+    "ref": "refs/heads/main",
+    "head": "116cc3d4f9498d1acd69bc9b223605c4c9e59477",
+    "original_commit_required_reachable": true
+  },
+  "physical_copy_count": 0
+}

@@ -294,7 +294,7 @@ function Test-RoadmapNextPhase([string]$RoadmapFile, [string]$FromJob, [string]$
 if ($state.status -eq "RUNNING") { Stop-Preflight "dispatch is RUNNING for task $($state.task_id); terminal state is required before another dispatch" }
 if ($inbox.status -ne "READY" -or $state.status -ne "READY") { Stop-Preflight "dispatch is not READY" $ChangedPaths }
 if ($inbox.task_id -cne $state.task_id -or $state.input_path -ne $InboxPath -or $state.input_hash_or_blob -ne $remoteInboxBlob) { Stop-Preflight "dispatch/state mismatch" $ChangedPaths }
-foreach ($field in @('scope_paths','read_paths','task_actions')) {
+foreach ($field in @('scope_paths','read_paths','task_actions','intent_schema')) {
     if ($inbox[$field] -cne $state[$field]) { Stop-Preflight "READY_ACTION_PAIR_MISMATCH:$field" $ChangedPaths }
 }
 $executionScope = if ([string]::IsNullOrWhiteSpace($inbox.execution_scope)) { 'TASK' } else { $inbox.execution_scope.ToUpperInvariant() }
@@ -302,6 +302,11 @@ if ($executionScope -notin @('TASK', 'ROADMAP_JOB')) { Stop-Preflight "unsupport
 if (Test-Path $knownBlockersPath) {
     $known = Get-Content $knownBlockersPath -Raw | ConvertFrom-Json
     if (@($known.blockers | Where-Object {$_.task_id -eq $inbox.task_id -and $_.status -eq 'HOLD'}).Count) { Stop-Preflight "known blocker HOLD for task; resolve registry row before re-arm" $ChangedPaths }
+}
+if (Test-Path -LiteralPath (Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json')) {
+    $plannerPython = Resolve-PythonExecutable
+    $plannerBootstrap = (& $plannerPython (Join-Path $PSScriptRoot 'execution_planner.py') bootstrap --repo $RepoPath --input $runtimeInbox --base $inbox.dispatch_base_commit 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { Stop-Preflight "execution Planner bootstrap failed closed: $plannerBootstrap" $ChangedPaths }
 }
 
 $dispatchBase = $state.dispatch_base_commit
@@ -543,4 +548,4 @@ try {
 }
 $hasIngress = @($ChangedPaths | Where-Object { $_ -and $_.StartsWith("DATA/Download/") }).Count -gt 0
 $classification = if ($hasIngress) { "DISPATCH_PLUS_INGRESS" } else { "DISPATCH_ONLY" }
-[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; runtime_check = $script:runtimeCheck; stale_dispatch_runtime_display = $script:runtimeDisplayStale; changed_paths = @($ChangedPaths) } | ConvertTo-Json -Compress -Depth 8
+[pscustomobject]@{ decision = "EXECUTE"; classification = $classification; task_id = $inbox.task_id; initial_main_head = $BeforeHead; main_head = $afterHead; dispatch_head = $runningHead; input_blob = $remoteInboxBlob; ingress_runtime_path = $runtimeIngress; runtime_check = $script:runtimeCheck; stale_dispatch_runtime_display = $script:runtimeDisplayStale; changed_paths = @($ChangedPaths); planner_entry_required = ($inbox.intent_schema -ceq 'EXECUTION_INTENT_V1'); canonical_mutations_allowed = ($inbox.intent_schema -cne 'EXECUTION_INTENT_V1') } | ConvertTo-Json -Compress -Depth 8

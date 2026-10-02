@@ -2,24 +2,27 @@
 
 mainline_status: JOB4_5_ACTIVE_ENVELOPE__V4_RESEARCH_BASELINE
 job_status: JOB4_5__ACTIVE
-governance_status: GOV_ACTION_OWNER_INVALIDATION_LEAN_ROUTING__LOCAL_CLOSURE
+governance_status: GOV_CODEX_EXECUTION_PLANNER__LOCAL_CLOSURE
 
-The preceding incident/equivalence task completed at main bb59b918 with exact
-CI36968491066 and ACK0ce06142. Its correction and preserved evidence remain intact.
-This bounded governance task replaces read-path over-selection and unconditional
-full-check reruns with the one checked Action x Owner x Invalidation contract.
-Ordinary lifecycle synchronization stays generic; semantic owner actions stay
-mandatory. Exact original input authority and relevant check fingerprints bind reuse.
-Rollback uses exact reachable Git objects and compact raw EOL metadata, zero physical copies.
+The Codex Execution Planner product is implemented under the acquired pre-task
+governance contract. This migration cannot authorize itself. Future newly acquired
+ROADMAP_JOB tasks require thin intent and one published post-lock execution plan
+after terminal product PASS, exact-main-SHA CI and matching ACK.
+The kernel retains authority/control/Job/reserved/lifecycle ownership; Planner
+owns whole-task HOW and bounded selective replanning. Selected Skills retain
+their domain procedures and fingerprint-bound completion checks.
 
-Evidence: RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.md and RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.json.
-Local selected-Skill receipts plus exact-main-SHA successful CI and matching ACK
-own durable acceptance. No model/data/research/replay or reserved-action work occurred.
+Evidence: RESULTS/GOV-CODEX-EXECUTION-PLANNER-20261002.md and RESULTS/GOV-CODEX-EXECUTION-PLANNER-20261002.json.
+Local receipts own local closure; exact SHA CI and original-lock ACK own durable
+acceptance. The preceding lean routing task is preserved at main 116cc3d4,
+exact CI36982031570 and ACK7000b8cc.
 
 ## Next Gate
 
-Finish exact-SHA CI/ACK for this task. Capital Rotation still requires the separately
-authorized Job4 reopen dispatch; no automatic READY or Job4.5 research continuation.
-Job5/6, Freeze, production and 2026 remain unauthorized.
+Verify this task's accepted exact CI/ACK against live refs, then prepare the
+separately bound Job4 reopen for Capital Rotation. No automatic dispatch or
+Job4.5 research continuation.
+V4 remains the research baseline; Job5/6, Freeze, production and 2026 stay reserved.
+This task closes the governance product, not a research Job.
 
-terminal_status_sync_token: GOVLEANROUTE2
+terminal_status_sync_token: GOVEXECPLANNER1

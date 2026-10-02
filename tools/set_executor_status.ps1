@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory = $true)][ValidateSet("INTERRUPT", "PENDING", "CONTINUE", "RETRY_ACCOUNTING")][string]$Action,
+    [Parameter(Mandatory = $true)][ValidateSet("INTERRUPT", "PENDING", "CONTINUE", "RETRY_ACCOUNTING", "PLAN_ACCOUNTING")][string]$Action,
     [Parameter(Mandatory = $true)][string]$TaskId,
     [Parameter(Mandatory = $true)][string]$InputBlob,
     [string]$Reason,
@@ -10,6 +10,7 @@ param(
     [string]$ExpectedMainBase,
     [string]$RetryPayloadPath,
     [string]$PendingDecisionPath,
+    [string]$PlanPayloadPath,
     [switch]$PassThru
 )
 
@@ -66,6 +67,12 @@ if ($Action -eq 'RETRY_ACCOUNTING') {
     $retryCandidate = $retryCandidateText | ConvertFrom-Json
     if ($retryCandidate.binding.task_id -cne $TaskId -or $retryCandidate.binding.input_blob -cne $InputBlob -or $retryCandidate.binding.base -cne $ExpectedMainBase) { throw 'retry accounting exact task/input/base mismatch' }
 }
+if ($Action -eq 'PLAN_ACCOUNTING') {
+    if ($currentValue -cne 'ACTIVE' -or -not $ExpectedDispatchHead -or -not $PlanPayloadPath) { throw 'plan accounting requires exact owned ACTIVE transaction and payload' }
+    $planCandidateText = Get-Content -LiteralPath $PlanPayloadPath -Raw -Encoding UTF8
+    $planCandidate = $planCandidateText | ConvertFrom-Json
+    if ($planCandidate.binding.task_id -cne $TaskId -or $planCandidate.binding.input_blob -cne $InputBlob -or $planCandidate.binding.base_commit -cne $ExpectedMainBase -or $planCandidate.binding.executor_thread_id -cne $ExpectedThreadId) { throw 'plan accounting exact task/input/base/thread mismatch' }
+}
 if ($Action -eq "PENDING" -and $currentValue -notin @("ACTIVE", "INTERRUPTED")) { throw "executor is not at a user-decision boundary" }
 if ($PendingDecisionPath) {
     if ($Action -cne 'PENDING') { throw 'a pending proposal cannot be supplied as continuation approval' }
@@ -91,6 +98,7 @@ $next = switch ($Action) {
     "CONTINUE" { "ACTIVE" }
     "INTERRUPT" { "INTERRUPTED" }
     "RETRY_ACCOUNTING" { "ACTIVE" }
+    "PLAN_ACCOUNTING" { "ACTIVE" }
 }
 $note = if ($Action -eq "CONTINUE") { "executor resumed and continues in the current control flow" } else { ($Reason -replace '[\r\n]+', ' ').Trim() }
 if ($Action -eq 'CONTINUE' -and @($state | Select-String '^pending_decision_b64:').Count) {
@@ -108,7 +116,34 @@ try {
     foreach ($line in @('status: RUNNING', "task_id: $TaskId", "running_input_blob: $InputBlob", $ownedThread[0].Line, $ownedBase[0].Line)) {
         if (@($workState | Where-Object { $_ -ceq $line }).Count -ne 1) { throw 'executor activity pinned ownership mismatch' }
     }
-    if ($Action -eq 'RETRY_ACCOUNTING') {
+    if ($Action -eq 'PLAN_ACCOUNTING') {
+        $planRelative = "TEMPORARY/$TaskId/execution-plan.json"
+        $oldPlanRows = @($workState | Select-String '^execution_plan_path:\s*(.+)$')
+        if ($oldPlanRows.Count -gt 1 -or ($oldPlanRows.Count -eq 1 -and $oldPlanRows[0].Matches[0].Groups[1].Value -cne $planRelative)) { throw 'ambiguous or noncanonical active plan owner' }
+        $planBefore = Join-Path $work 'plan-before.json'
+        $planInput = Join-Path $work 'plan-input.md'
+        $planState = Join-Path $work 'plan-state.md'
+        $planArgs = @()
+        if ($oldPlanRows.Count -eq 1) {
+            $previousPlan = (Invoke-CheckedGit -C $work show "HEAD`:$planRelative") -join "`n"
+            [IO.File]::WriteAllText($planBefore, $previousPlan, (New-Object Text.UTF8Encoding($false)))
+            $planArgs += @('--previous-plan', $planBefore)
+        }
+        [IO.File]::WriteAllText($planInput, ($input -join "`n"), (New-Object Text.UTF8Encoding($false)))
+        [IO.File]::WriteAllText($planState, ($workState -join "`n"), (New-Object Text.UTF8Encoding($false)))
+        & $identityPython.Source -B (Join-Path $PSScriptRoot 'execution_planner.py') validate-publication --repo $RepoPath --plan $PlanPayloadPath --input $planInput --state $planState @planArgs | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'plan publication transition failed closed' }
+        $canonicalPlan = Join-Path $work $planRelative
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $canonicalPlan) | Out-Null
+        [IO.File]::WriteAllText($canonicalPlan, $planCandidateText, (New-Object Text.UTF8Encoding($false)))
+        Invoke-CheckedGit -C $work add -- $planRelative
+        $planBlob = (Invoke-CheckedGit -C $work rev-parse ":$planRelative").Trim()
+        $planLines = @($workState | Where-Object { $_ -notmatch '^execution_plan_(path|blob|version|sha256):\s*' })
+        $planLines += @("execution_plan_path: $planRelative", "execution_plan_blob: $planBlob", "execution_plan_version: $($planCandidate.version)", "execution_plan_sha256: $($planCandidate.plan_sha256)")
+        [IO.File]::WriteAllLines($statePath, [string[]]$planLines, (New-Object Text.UTF8Encoding($false)))
+        Remove-Item -LiteralPath $planInput, $planState -ErrorAction Stop
+        if (Test-Path -LiteralPath $planBefore) { Remove-Item -LiteralPath $planBefore -ErrorAction Stop }
+    } elseif ($Action -eq 'RETRY_ACCOUNTING') {
         $priorRows = @($workState | Select-String '^retry_accounting_b64:\s*(.+)$')
         if ($priorRows.Count -gt 1) { throw 'ambiguous retry accounting owner' }
         $priorText = if ($priorRows.Count -eq 1) { [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($priorRows[0].Matches[0].Groups[1].Value)) } else { 'null' }
@@ -156,6 +191,12 @@ try {
         if (@($durable | Where-Object { $_ -ceq $line }).Count -ne 1) { throw 'executor activity durable ownership mismatch' }
     }
     if ($Action -eq 'RETRY_ACCOUNTING' -and @($durable | Where-Object { $_ -ceq "retry_accounting_b64: $retryPayload" }).Count -ne 1) { throw 'retry accounting durable journal unconfirmed' }
+    if ($Action -eq 'PLAN_ACCOUNTING') {
+        foreach ($row in @("execution_plan_path: $planRelative", "execution_plan_blob: $planBlob", "execution_plan_version: $($planCandidate.version)", "execution_plan_sha256: $($planCandidate.plan_sha256)")) {
+            if (@($durable | Where-Object { $_ -ceq $row }).Count -ne 1) { throw 'plan accounting durable owner unconfirmed' }
+        }
+        if ((Invoke-CheckedGit rev-parse "origin/$branch`:$planRelative").Trim() -cne $planBlob) { throw 'plan accounting durable artifact identity moved' }
+    }
     if ($pendingDecisionPayload -and @($durable | Where-Object { $_ -ceq "pending_decision_b64: $pendingDecisionPayload" }).Count -ne 1) { throw 'pending proposal durable record unconfirmed' }
     if ($Action -eq 'RETRY_ACCOUNTING') {
         Remove-Item -LiteralPath $beforeRetry, $afterRetry, $ingressRetry -ErrorAction Stop

@@ -1,0 +1,468 @@
+"""Behavioral and adversarial tests of the Planner product, not migration authority."""
+import copy
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools import execution_planner as planner
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def metadata():
+    return {'task_id': 'PLANNER-FIXTURE', 'task_class': 'governance_repair',
+            'dispatch_base_commit': 'a' * 40, 'input_blob': 'b' * 40,
+            'mainline_job': 'JOB4_5', 'authority_mode': 'ACTIVE_JOB',
+            'uses_2026_outcomes': 'false', 'execution_scope': 'ROADMAP_JOB',
+            'executor_thread_id': 'fixture-native-thread', 'target_repo': 'WCDAI-0319/002_TW_Stock',
+            'execution_checkout': str(ROOT), 'intent_schema': planner.INTENT_SCHEMA}
+
+
+def intent():
+    return {'goal': 'Repair a bounded governance mechanism', 'priorities': ['integrity', 'reuse'],
+            'hard_boundaries': ['no research', 'no 2026'], 'acceptance': ['bounded tests PASS'],
+            'reserved_decisions': ['FREEZE', 'PRODUCTION', 'HISTORY_REWRITE'],
+            'authority_envelope': {'paths': ['tools/**', 'tests/**', 'RESULTS/**'],
+                                   'actions': ['GOVERNANCE_SEMANTICS']}, 'dynamic_branches': {}}
+
+
+def unit(name, inputs=None, mutation=None):
+    return {'unit_id': name, 'goal': 'Bounded work ' + name, 'task_type': 'governance_repair',
+            'reads': [], 'validates': [], 'mutates': [mutation] if mutation else [],
+            'reserved': [], 'actions': ['GOVERNANCE_SEMANTICS'], 'inputs': inputs or {},
+            'outputs': ['value', 'unconsumed'], 'side_effects': [mutation] if mutation else []}
+
+
+def compile_units(units=None, source=None):
+    rows = units or [unit('U1', mutation='tools/fixture.py')]
+    inventory = {'reads': [], 'mutations': sorted({p for u in rows for p in u['mutates']}),
+                 'validations': [], 'artifacts': []}
+    return planner.compile_plan(ROOT, metadata(), source or intent(), inventory, units=rows,
+                                adviser=lambda _: {'result': {'choice': 'CANONICAL'}, 'confidence': .8})
+
+
+class CompilerTests(unittest.TestCase):
+    def test_task_runtime_configuration_cannot_lower_child_capability_floor(self):
+        md = {**metadata(),'recommended_level':'LEVEL_2'}
+        with self.assertRaisesRegex(planner.PlanError,'capability floor'):
+            planner.compile_plan(ROOT,md,intent(),{'reads':[],'mutations':['tools/fixture.py'], 'validations':[],'artifacts':[]})
+
+    def test_compiled_metadata_binds_job_repo_checkout_and_runtime_level(self):
+        for field, value in [('mainline_job','JOB3'), ('target_repo','foreign/repo'),
+                             ('execution_checkout','foreign'), ('configured_profile','LUNA_MEDIUM'),
+                             ('task_class','documentation'), ('authority_mode','ACTIVE_OTHER')]:
+            plan = compile_units(); plan['binding'][field] = value; planner._seal(plan)
+            with self.subTest(field=field), self.assertRaises(planner.PlanError):
+                planner.compiled_metadata(metadata(), plan)
+
+    def test_resealed_plan_cannot_remove_required_check_or_owner(self):
+        for field in ('checks', 'owner_classes'):
+            plan = compile_units(); plan[field] = [] if field == 'checks' else {}
+            planner._seal(plan)
+            with self.subTest(field=field), self.assertRaises(planner.PlanError):
+                planner.verify_derived_plan(ROOT, plan)
+
+    def test_minimal_intent_derives_units_skills_runtime_checks_and_terminal(self):
+        plan = planner.compile_plan(ROOT, metadata(), intent(),
+                                    {'reads': ['README.md'], 'mutations': ['tools/fixture.py'],
+                                     'validations': [], 'artifacts': []},
+                                    adviser=lambda _: {'result': {'choice': 'CANONICAL'}, 'confidence': .8})
+        self.assertEqual(list(planner.COMPILE_STAGES), plan['compiler_trace'])
+        self.assertEqual(['tools/fixture.py'], plan['scope_paths'])
+        self.assertIn('SKILLS/rule_audit/SKILL.md', plan['skills'])
+        self.assertTrue(plan['units'])
+        self.assertTrue(all(u['runtime']['effective_level'] in {'LEVEL_4', 'LEVEL_5'} for u in plan['units']))
+        self.assertTrue(plan['checks'])
+        self.assertEqual('VERIFY_ONLY', plan['terminal_plan']['mode'])
+        self.assertEqual('deterministic_unique_answer', plan['jev']['skip_reason'])
+
+    def test_fixed_call_order_and_sealed_plan_cannot_be_bypassed(self):
+        plan = compile_units()
+        plan['compiler_trace'][0], plan['compiler_trace'][1] = plan['compiler_trace'][1], plan['compiler_trace'][0]
+        with self.assertRaisesRegex(planner.PlanError, 'compiler order'):
+            planner.verify_plan(plan)
+        plan = compile_units()
+        plan['scope_paths'].append('MODEL/LATEST_MODEL.md')
+        with self.assertRaises(planner.PlanError): planner.verify_plan(plan)
+
+    def test_scope_must_be_exact_and_within_user_envelope_before_mutation(self):
+        for path in ['MODEL/LATEST_MODEL.md', '../tools/x.py', 'tools/**', r'tools\x.py']:
+            with self.subTest(path=path), self.assertRaises(planner.PlanError):
+                compile_units([unit('U1', mutation=path)])
+
+    def test_cyclic_hidden_dependency_or_unclassified_side_effect_fails_closed(self):
+        rows = [unit('U1', {'x': {'unit': 'U2', 'projection': ['value']}}),
+                unit('U2', {'x': {'unit': 'U1', 'projection': ['value']}})]
+        with self.assertRaisesRegex(planner.PlanError, 'cycle'): compile_units(rows)
+        rows = [unit('U1', {'x': {'unit': 'GHOST', 'projection': ['value']}})]
+        with self.assertRaises(planner.PlanError): compile_units(rows)
+        rows = [unit('U1', mutation='tools/x.py')]; rows[0]['side_effects'] = []
+        with self.assertRaisesRegex(planner.PlanError, 'side effect'): compile_units(rows)
+
+    def test_reserved_and_unknown_action_cannot_enter_executable_units(self):
+        for action in ['FREEZE', 'HISTORY_REWRITE', 'DO_ANYTHING']:
+            rows = [unit('U1')]; rows[0]['actions'] = [action]
+            with self.subTest(action=action), self.assertRaises(planner.PlanError): compile_units(rows)
+
+    def test_reserved_git_and_inline_shell_cannot_hide_in_declared_argv(self):
+        for argv in [['git', 'push', '--force', 'origin', 'main'],
+                     ['powershell', '-Command', 'git reset --hard'],
+                     ['python', '-c', 'unknown_side_effect()']]:
+            row = unit('U1'); row['argv'] = argv
+            with self.subTest(argv=argv), self.assertRaises(planner.PlanError): compile_units([row])
+
+    def test_planner_cannot_self_host_migration_or_accept_mechanical_gpt_fields(self):
+        md = metadata(); md['task_id'] = planner.MIGRATION_TASK
+        with self.assertRaisesRegex(planner.PlanError, 'self-host'):
+            planner.compile_plan(ROOT, md, intent(), {'reads': [], 'mutations': [], 'validations': [], 'artifacts': []})
+        md = metadata(); md['use_skills'] = 'SKILLS/rule_audit/SKILL.md'
+        with self.assertRaisesRegex(planner.PlanError, 'derived'):
+            planner.validate_intent(md, intent())
+
+    def test_hard_boundary_and_resealed_undeclared_skill_remain_illegal(self):
+        source = intent(); source['hard_boundaries'].append('GOVERNANCE_SEMANTICS')
+        with self.assertRaisesRegex(planner.PlanError, 'hard boundary'): compile_units(source=source)
+        plan = compile_units(); plan['units'][0]['skills'].append('SKILLS/backup/SKILL.md')
+        planner._seal(plan)
+        with self.assertRaisesRegex(planner.PlanError, 'derived Skill'): planner.verify_derived_plan(ROOT, plan)
+
+    def test_standalone_children_unchanged_orchestrated_child_cannot_schedule_sibling(self):
+        plan = compile_units(); child = planner.child_contract(plan, 'U1', 'SKILLS/rule_audit/SKILL.md')
+        self.assertEqual('U1', child['unit_id'])
+        self.assertEqual('ORCHESTRATED', child['mode'])
+        self.assertEqual('LOCAL_REPAIR', planner.validate_child_result(child, {'status': 'LOCAL_REPAIR'})['status'])
+        with self.assertRaisesRegex(planner.PlanError, 'sibling'):
+            planner.validate_child_result(child, {'status': 'DONE', 'invoke_skill': 'SKILLS/backup/SKILL.md'})
+        from tools.skill_router import required_project_skills, load_policy
+        legacy = {'task_class': 'governance_repair', 'scope_paths': 'tools/x.py'}
+        self.assertEqual(['SKILLS/workspace-hygiene/SKILL.md', 'SKILLS/rule_audit/SKILL.md'],
+                         required_project_skills(legacy, load_policy(ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json')))
+
+
+class UniquenessTests(unittest.TestCase):
+    def test_semantic_slice_and_unchanged_context_read_once(self):
+        ledger = planner.ExecutionLedger(compile_units())
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'source'; path.write_text('one\ntwo\nthree\n')
+            count = []
+            def reader(p): count.append(p); return p.read_text()
+            self.assertEqual('one\ntwo', ledger.read_once(path, (1, 2), reader=reader))
+            self.assertEqual('one\ntwo', ledger.read_once(path, (1, 2), reader=reader))
+            self.assertEqual(1, len(count))
+            self.assertEqual('three', ledger.read_once(path, (3, 3), reader=reader))
+            self.assertEqual(2, len(count))
+            path.write_text('changed\ntwo\nthree\n')
+            self.assertEqual('changed\ntwo', ledger.read_once(path, (1, 2), reader=reader))
+
+    def test_same_artifact_and_data_derivation_reuses_one_canonical_path(self):
+        ledger = planner.ExecutionLedger(compile_units())
+        self.assertEqual('CREATED', ledger.artifact('logical', 'RESULTS/a.json', 'a'*64))
+        self.assertEqual('REUSED', ledger.artifact('logical', 'RESULTS/a.json', 'a'*64))
+        with self.assertRaisesRegex(planner.PlanError, 'canonical'):
+            ledger.artifact('logical', 'RESULTS/copy.json', 'a'*64)
+        count = []
+        for _ in range(2):
+            ledger.derive_once('data', 'definition', 'inputs', 'RESULTS/data.json', lambda: count.append(1) or {'rows': 3})
+        self.assertEqual([1], count)
+
+    def test_pass_check_same_fingerprint_once_failure_cannot_reuse(self):
+        ledger = planner.ExecutionLedger(compile_units()); count = []
+        run = lambda: count.append(1) or {'exit_code': 0, 'output_sha256': 'a'*64}
+        self.assertEqual('EXECUTED', ledger.check_once('predicate', 'fp1', run)['execution'])
+        self.assertEqual('REUSE_PRIOR_PASS', ledger.check_once('predicate', 'fp1', run)['execution'])
+        self.assertEqual([1], count)
+        ledger.check_once('predicate', 'fp2', run); self.assertEqual(2, len(count))
+        with self.assertRaisesRegex(planner.PlanError, 'failed'):
+            ledger.check_once('failure', 'fp', lambda: {'exit_code': 1, 'output_sha256': 'a'*64})
+
+    def test_jev_unchanged_evidence_reused_unique_path_skipped(self):
+        calls = []; cache = {}
+        alternatives = {'CANONICAL': ['U1', 'U2'], 'REVERSE': ['U2', 'U1']}
+        advise = lambda x: calls.append(x) or {'result': {'choice': 'REVERSE'}, 'confidence': .7}
+        first = planner.optimize_choices(alternatives, {'inputs': 'a'*64}, adviser=advise, cache=cache)
+        second = planner.optimize_choices(alternatives, {'inputs': 'a'*64}, adviser=advise, cache=cache)
+        self.assertEqual('INVOKED', first['state']); self.assertEqual('REUSED', second['state'])
+        self.assertEqual(1, len(calls))
+        planner.optimize_choices({'ONLY': ['U1']}, {}, adviser=advise, cache=cache)
+        self.assertEqual(1, len(calls))
+
+
+class InvalidationTests(unittest.TestCase):
+    def chain(self):
+        rows = [unit('U1'), unit('U2', {'x': {'unit': 'U1', 'projection': ['value']}}),
+                unit('U3', {'x': {'unit': 'U2', 'projection': ['value']}}),
+                unit('U4', {'x': {'unit': 'U3', 'projection': ['value']}}),
+                unit('U5', {'x': {'unit': 'U2', 'projection': ['unconsumed']}}), unit('U10')]
+        plan = compile_units(rows); ledger = planner.ExecutionLedger(plan)
+        for name in plan['order']:
+            ledger.record_unit(name, {'value': 1, 'unconsumed': 1}, runtime_profile=plan['units_by_id'][name]['runtime']['effective_profile'])
+        return ledger
+
+    def test_step2_local_retry_equivalent_output_keeps_all_descendants(self):
+        ledger = self.chain(); before = copy.deepcopy(ledger.plan['ledger']['units'])
+        amendment = ledger.replan('U2', 'LOCAL_RETRY', outputs=None, reason='failed before output')
+        self.assertEqual([], amendment['invalidated'])
+        self.assertEqual(before, ledger.plan['ledger']['units'])
+        amendment = ledger.replan('U2', 'OUTPUT_EQUIVALENT', outputs={'value': 1, 'unconsumed': 1}, reason='verified identical')
+        self.assertEqual([], amendment['invalidated'])
+        self.assertTrue(all(v['state'] == 'DONE' for v in ledger.plan['ledger']['units'].values()))
+
+    def test_changed_consumed_projection_only_demand_driven_true_closure(self):
+        ledger = self.chain()
+        change = ledger.replan('U2', 'SELECTIVE_INVALIDATION', outputs={'value': 2, 'unconsumed': 1}, reason='changed value')
+        self.assertEqual(['U3'], change['invalidated'])
+        self.assertEqual('WAIT_INPUT', ledger.plan['ledger']['units']['U4']['state'])
+        self.assertEqual('DONE', ledger.plan['ledger']['units']['U5']['state'])
+        self.assertEqual('DONE', ledger.plan['ledger']['units']['U10']['state'])
+        # No blanket recursive redo: when U3's recomputation is equivalent, U4 survives.
+        ledger.record_unit('U3', {'value': 1, 'unconsumed': 1}, runtime_profile=ledger.plan['units_by_id']['U3']['runtime']['effective_profile'])
+        self.assertEqual('DONE', ledger.plan['ledger']['units']['U4']['state'])
+
+    def test_checker_change_invalidates_only_bound_predicates(self):
+        ledger = self.chain()
+        ledger.plan['ledger']['checks'] = {'A': {'state': 'PASS', 'sources': ['checker-A']},
+                                         'B': {'state': 'PASS', 'sources': ['checker-B']}}
+        amendment = ledger.replan('U2', 'CHECKER_OR_POLICY_INVALIDATION', sources=['checker-A'], reason='checker changed')
+        self.assertEqual(['A'], amendment['invalidated_checks'])
+        self.assertEqual('PASS', ledger.plan['ledger']['checks']['B']['state'])
+
+    def test_unknown_side_effect_quarantines_and_reserved_change_stops(self):
+        ledger = self.chain()
+        with self.assertRaisesRegex(planner.PlanError, 'UNKNOWN_SIDE_EFFECT'):
+            ledger.replan('U2', 'UNKNOWN_SIDE_EFFECT', reason='unclassified output')
+        self.assertEqual('QUARANTINED', ledger.plan['ledger']['units']['U2']['state'])
+        with self.assertRaisesRegex(planner.PlanError, 'authority'):
+            ledger.replan('U1', 'RESERVED_OR_AUTHORITY_CHANGE', reason='requires new authority')
+
+    def test_external_drift_fails_closed_without_exact_input_boundary(self):
+        ledger = self.chain()
+        with self.assertRaisesRegex(planner.PlanError, 'drift'):
+            ledger.replan('U2', 'EXTERNAL_BASE_DRIFT', reason='unproven input change')
+
+    def test_dynamic_class_amends_only_new_portion_cannot_widen_or_reset_retry(self):
+        source = intent(); source['dynamic_branches'] = {'CANDIDATE': {'paths': ['tools/candidates/**'],
+                        'actions': ['GOVERNANCE_SEMANTICS'], 'task_type': 'governance_repair'}}
+        ledger = planner.ExecutionLedger(compile_units(source=source)); old = copy.deepcopy(ledger.plan['units'])
+        ledger.plan['ledger']['retry_binding'] = {'store': 'existing RUNNING owner', 'fingerprint': 'q'}
+        ledger.instantiate('CANDIDATE', unit('C1', mutation='tools/candidates/C1.py'), reason='lawful new candidate')
+        self.assertEqual(old, ledger.plan['units'][:len(old)])
+        self.assertEqual({'store': 'existing RUNNING owner', 'fingerprint': 'q'}, ledger.plan['ledger']['retry_binding'])
+        self.assertEqual(2, ledger.plan['version'])
+        with self.assertRaises(planner.PlanError): ledger.instantiate('CANDIDATE', unit('C2', mutation='MODEL/C2.json'), reason='widen')
+
+    def test_plan_transition_cannot_erase_ledger_or_replace_existing_authority(self):
+        ledger = self.chain(); before = copy.deepcopy(ledger.plan)
+        ledger.replan('U2', 'LOCAL_RETRY', reason='bounded repair')
+        self.assertEqual('PASS', planner.validate_plan_transition(before, ledger.plan)['status'])
+        forged = copy.deepcopy(ledger.plan); forged['ledger']['executions'] = []
+        with self.assertRaisesRegex(planner.PlanError, 'history reset'): planner.validate_plan_transition(before, forged)
+        forged = copy.deepcopy(ledger.plan); forged['units'][0]['mutates'] = ['MODEL/illegal.json']; planner._seal(forged)
+        with self.assertRaises(planner.PlanError): planner.validate_plan_transition(before, forged)
+
+    def test_changed_material_file_cannot_hide_behind_equivalent_typed_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); (root/'tools').mkdir(); file = root/'tools/x.py'; file.write_text('original')
+            rows = [unit('U1', mutation='tools/x.py'), unit('U2', {'x': {'unit': 'U1', 'projection': ['value']}})]
+            rows[1]['reads'] = ['tools/x.py']
+            ledger = planner.ExecutionLedger(compile_units(rows), root=root)
+            for row in ledger.plan['units']:
+                ledger.record_unit(row['unit_id'], {'value': 1, 'unconsumed': 1}, runtime_profile=row['runtime']['effective_profile'])
+            file.write_text('changed')
+            with self.assertRaisesRegex(planner.PlanError, 'side effect'):
+                ledger.replan('U1', 'OUTPUT_EQUIVALENT', outputs={'value': 1, 'unconsumed': 1}, reason='false equivalence')
+
+    def test_local_rerun_changed_output_invalidates_only_consuming_projection(self):
+        ledger = self.chain(); ledger.replan('U2', 'LOCAL_RETRY', reason='guarded repair')
+        row = ledger.plan['units_by_id']['U2']
+        ledger.record_unit('U2', {'value': 2, 'unconsumed': 1}, runtime_profile=row['runtime']['effective_profile'])
+        self.assertEqual('INVALIDATED', ledger.plan['ledger']['units']['U3']['state'])
+        self.assertEqual('DONE', ledger.plan['ledger']['units']['U5']['state'])
+        self.assertEqual('DONE', ledger.plan['ledger']['units']['U10']['state'])
+
+
+class TerminalTests(unittest.TestCase):
+    def test_output_fingerprint_cannot_disagree_with_recorded_output(self):
+        ledger = self.completed()
+        ledger.plan['ledger']['units']['U1']['outputs']['value'] = 99
+        facts = {'changed_paths': [], 'acceptance': {'bounded tests PASS': True},
+                 'check_receipts': {c['key']: {'state': 'PASS', 'fingerprint': c['fingerprint']} for c in ledger.plan['checks']}}
+        with self.assertRaisesRegex(planner.PlanError, 'output fingerprint'):
+            planner.verify_terminal(ledger.plan, facts)
+
+    def completed(self):
+        ledger = planner.ExecutionLedger(compile_units())
+        u = ledger.plan['units'][0]
+        ledger.record_unit(u['unit_id'], {'value': 1, 'unconsumed': 1}, runtime_profile=u['runtime']['effective_profile'])
+        return ledger
+
+    def test_terminal_verifies_not_executes_and_catches_extra_unit_skill_or_mutation(self):
+        ledger = self.completed()
+        facts = {'changed_paths': ['tools/fixture.py'], 'acceptance': {'bounded tests PASS': True},
+                 'check_receipts': {c['key']: {'state': 'PASS', 'fingerprint': c['fingerprint']} for c in ledger.plan['checks']}}
+        self.assertEqual('PASS', planner.verify_terminal(ledger.plan, facts)['status'])
+        for delta in [{'changed_paths': ['MODEL/ghost.json']}, {'extra_units': ['GHOST']}, {'extra_skills': ['SKILLS/backup/SKILL.md']}]:
+            with self.subTest(delta=delta), self.assertRaises(planner.PlanError): planner.verify_terminal(ledger.plan, {**facts, **delta})
+        ledger.plan['ledger']['executions'].append(copy.deepcopy(ledger.plan['ledger']['executions'][0]))
+        with self.assertRaisesRegex(planner.PlanError, 'extra execution'): planner.verify_terminal(ledger.plan, facts)
+
+    def test_terminal_requires_dependency_receipts_acceptance_and_sealed_version_chain(self):
+        ledger = self.completed()
+        with self.assertRaises(planner.PlanError): planner.verify_terminal(ledger.plan, {'changed_paths': [], 'acceptance': {}})
+        ledger.plan['amendments'].append({'version': 99, 'reason': 'forged'})
+        with self.assertRaisesRegex(planner.PlanError, 'version'): planner.verify_plan(ledger.plan)
+
+
+class NativePlanIntegrationTests(unittest.TestCase):
+    """Real Git/PowerShell boundaries; native journal is disposable schema data."""
+    def fixture(self):
+        from tests.test_bounded_retry_routing import StableLevelPreflightTests
+        fixture = StableLevelPreflightTests()
+        temp, repo, base, helper, journal, thread, env = fixture.fixture()
+        self.addCleanup(temp.cleanup)
+        for name in ('execution_planner.py', 'work_unit_router.py', 'jev_checkpoints.py',
+                     'set_executor_status.ps1', 'retry_guard.py', 'job_controller.py',
+                     'execution_readiness.py', 'exact_git_push.ps1'):
+            (repo/'tools'/name).write_bytes((ROOT/'tools'/name).read_bytes())
+        skill = repo/planner.PLANNER_SKILL; skill.parent.mkdir(parents=True)
+        skill.write_bytes((ROOT/planner.PLANNER_SKILL).read_bytes())
+        for check in planner.skill_router.selected_check_commands(ROOT,
+                {'task_class':'governance_repair','task_id':'PLANNER-NATIVE-FIXTURE',
+                 'scope_paths':'tools/fixture.py','task_actions':'GOVERNANCE_SEMANTICS',
+                 'use_skills':'SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md'},
+                planner._policy(ROOT)):
+            for relative in check.get('sources', []):
+                target = repo/relative; target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes((ROOT/relative).read_bytes())
+        (repo/'RESULTS').mkdir(exist_ok=True)
+        (repo/'.gitignore').write_text('tools/.runtime/\n__pycache__/\n')
+        (repo/'RESULTS'/f'{planner.MIGRATION_TASK}.json').write_text(json.dumps(
+            {'task_id': planner.MIGRATION_TASK, 'status': 'COMPLETE', 'planner_product_pass': True}))
+        helper._git(repo, 'add', 'tools', 'tests', 'SKILLS', 'RESULTS', '.gitignore')
+        helper._git(repo, 'commit', '-m', 'disposable Planner product fixture')
+        base = helper._git(repo, 'rev-parse', 'HEAD'); helper._git(repo, 'push', 'origin', 'main')
+        helper._git(repo, 'checkout', 'gpt-dispatch')
+        for name in ('CODEX_INPUT.md', 'CODEX_JOB_STATE.md'):
+            (repo/'CENTRAL'/name).write_text(f'task_id: {planner.MIGRATION_TASK}\nstatus: COMPLETE\n')
+        helper._git(repo, 'add', 'CENTRAL'); helper._git(repo, 'commit', '-m', f'ack dispatch {planner.MIGRATION_TASK} COMPLETE')
+        parent = helper._git(repo, 'rev-parse', 'HEAD')
+        md = metadata(); md.pop('input_blob'); md.update(task_id='PLANNER-NATIVE-FIXTURE',
+            dispatch_base_commit=base, mainline_job='JOB4', reopen_job='JOB4',
+            dispatch_parent_commit=parent,
+            authority_mode='GOVERNANCE_REOPEN', executor_thread_id=thread,
+            target_repo=helper._git(repo, 'remote', 'get-url', 'origin'), execution_checkout=str(repo),
+            target_branch='main', job_contract='CENTRAL/ACTIVE_JOB_CONTRACT.json',
+            ingress='DATA/Download/authorized.md', recommended_level='LEVEL_4',
+            recommended_runtime_display='GPT-6.1 Sol / XHigh',
+            terminal_status_sync_required='true', terminal_status_sync_token='FIXTUREPLAN')
+        text = 'status: READY\n' + ''.join(f'{k}: {v}\n' for k,v in md.items())
+        text += '\n```execution-intent\n' + json.dumps(intent()) + '\n```\n'
+        (repo/'CENTRAL/CODEX_INPUT.md').write_text(text)
+        ingress = repo/md['ingress']; ingress.parent.mkdir(parents=True, exist_ok=True)
+        ingress.write_text('status: USER_AUTHORIZED_REOPEN\n' + ''.join(f'{k}: {md[k]}\n' for k in
+            ('task_id','authority_mode','mainline_job','reopen_job','execution_scope','uses_2026_outcomes')))
+        blob = helper._git(repo, 'hash-object', 'CENTRAL/CODEX_INPUT.md')
+        (repo/'CENTRAL/CODEX_JOB_STATE.md').write_text('status: READY\ninput_path: CENTRAL/CODEX_INPUT.md\n' + ''.join(f'{k}: {v}\n' for k,v in md.items()) + f'input_hash_or_blob: {blob}\n')
+        helper._git(repo, 'add', 'CENTRAL', md['ingress']); helper._git(repo, 'commit', '-m', 'thin READY fixture')
+        helper._git(repo, 'push', 'origin', 'gpt-dispatch'); helper._git(repo, 'checkout', 'main')
+        fixture.context(journal, thread, repo, 'xhigh')
+        return repo, base, helper, env, {**md, 'input_blob': blob}, text, fixture
+
+    def run_cli(self, repo, env, *args):
+        result = subprocess.run([sys.executable, '-B', str(repo/'tools/execution_planner.py'), *args],
+                                cwd=repo, env=env, text=True, capture_output=True)
+        rows = [r for r in result.stdout.splitlines() if r.startswith('{')]
+        return result, json.loads(rows[-1]) if rows else {}
+
+    def publish(self, repo, helper, env, md, payload):
+        return subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+            str(repo/'tools/set_executor_status.ps1'), '-Action', 'PLAN_ACCOUNTING', '-RepoPath', str(repo),
+            '-TaskId', md['task_id'], '-InputBlob', md['input_blob'],
+            '-ExpectedDispatchHead', helper._git(repo,'rev-parse','origin/gpt-dispatch'),
+            '-ExpectedThreadId', md['executor_thread_id'], '-ExpectedMainBase', md['dispatch_base_commit'],
+            '-PlanPayloadPath', str(payload)], cwd=repo, env=env, text=True, capture_output=True)
+
+    def test_real_thin_acquisition_compile_cas_resume_and_terminal_blob(self):
+        repo, base, helper, env, md, text, fixture = self.fixture()
+        scratch = repo/'tools/.runtime/codex'
+        for name, relative in [('input.md','CENTRAL/CODEX_INPUT.md'), ('state.md','CENTRAL/CODEX_JOB_STATE.md'), ('ingress.md',md['ingress'])]:
+            (scratch/name).write_text(helper._git(repo,'show','origin/gpt-dispatch:'+relative)+'\n')
+        construction = subprocess.run([sys.executable,'-B',str(repo/'tools/execution_readiness.py'),
+            '--repo',str(repo),'--checkout',str(repo),'--target-repo',md['target_repo'],'--base',base,
+            '--dispatch-input',str(scratch/'input.md'),'--dispatch-state',str(scratch/'state.md'),
+            '--dispatch-ingress',str(scratch/'ingress.md')],cwd=repo,env=env,text=True,capture_output=True)
+        self.assertEqual(0,construction.returncode,construction.stdout+construction.stderr)
+        result, gate = fixture.run_preflight(repo, env)
+        self.assertEqual('EXECUTE', gate.get('decision'), result.stdout+result.stderr)
+        self.assertTrue(gate['planner_entry_required']); self.assertFalse(gate['canonical_mutations_allowed'])
+        scratch = repo/'tools/.runtime/codex'; inventory = scratch/'inventory.json'; payload = scratch/'payload.json'
+        inventory.write_text(json.dumps({'reads': [], 'mutations': ['tools/fixture.py'], 'validations': [], 'artifacts': []}))
+        self.assertEqual('', helper._git(repo,'status','--porcelain'), 'unplanned fixture delta')
+        result, compiled = self.run_cli(repo, env, 'compile', '--repo', str(repo), '--inventory', str(inventory), '--output', str(payload))
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+        first = self.publish(repo, helper, env, md, payload)
+        self.assertEqual(0, first.returncode, first.stdout+first.stderr)
+        relative = f'TEMPORARY/{md["task_id"]}/execution-plan.json'
+        self.assertEqual([relative], helper._git(repo, 'ls-tree', '-r', '--name-only', 'origin/gpt-dispatch', '--', f'TEMPORARY/{md["task_id"]}').splitlines())
+        (repo/'tools/fixture.py').write_text('bounded output\n')
+        plan = json.loads(payload.read_text()); ledger = planner.ExecutionLedger(plan, root=repo)
+        with patch.dict(os.environ, env):
+            ledger.record_unit('U1', {'result': 'done'}, runtime_profile=plan['units'][0]['runtime']['effective_profile'])
+        payload.write_text(json.dumps(plan))
+        final = self.publish(repo, helper, env, md, payload)
+        self.assertEqual(0, final.returncode, final.stdout+final.stderr)
+        md['execution_plan_blob'] = helper._git(repo,'rev-parse','origin/gpt-dispatch:'+relative)
+        checks = [{'skill': c['skill'], 'checks': [{'id': c['id'], 'exit_code': 0, 'argv': c['argv']}]} for c in plan['checks']]
+        manifest = {'status': 'COMPLETE', 'authorized_input_blob': md['input_blob'], 'execution_plan': plan,
+                    'plan_acceptance': {a: True for a in intent()['acceptance']}, 'skill_completion': {'receipts': checks}}
+        self.assertEqual('PASS', planner.verify_package(repo, manifest, metadata=md)['status'])
+        # A durable blob alone cannot certify another native executor's runtime.
+        bad = copy.deepcopy(manifest)
+        bad['execution_plan']['ledger']['units']['U1']['native_runtime']['thread_id'] = 'foreign'
+        forged = scratch/'forged-plan.json'; forged.write_text(json.dumps(bad['execution_plan']))
+        forged_md = {**md,'execution_plan_blob':helper._git(repo,'hash-object','-w',str(forged))}
+        with self.assertRaisesRegex(planner.PlanError,'native unit runtime'):
+            planner.verify_package(repo,bad,metadata=forged_md)
+        state = planner.skill_router._parse_metadata(helper._git(repo,'show','origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md'))
+        forged_plan = copy.deepcopy(plan); forged_plan['hard_boundaries'] = []; planner._seal(forged_plan)
+        with patch.dict(os.environ,env), self.assertRaisesRegex(planner.PlanError,'original authority'):
+            planner.validate_publication(repo,forged_plan,state,text)
+        result, resumed = self.run_cli(repo, env, 'compile', '--repo', str(repo), '--output', str(payload))
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+        self.assertEqual(plan, json.loads(payload.read_text()))
+        self.assertEqual(base, helper._git(repo,'rev-parse','HEAD'))
+        bad = copy.deepcopy(manifest); bad['execution_plan']['ledger']['units']['U1']['native_runtime']['thread_id'] = 'foreign'
+        # Exact durable blob comparison rejects any modified terminal ledger.
+        with self.assertRaises(planner.PlanError): planner.verify_package(repo,bad,metadata=md)
+
+    def test_missing_plan_and_prepublication_mutation_fail_without_remote_write(self):
+        repo, base, helper, env, md, text, fixture = self.fixture()
+        result, gate = fixture.run_preflight(repo, env)
+        self.assertEqual('EXECUTE', gate.get('decision'), result.stdout+result.stderr)
+        head = helper._git(repo,'rev-parse','origin/gpt-dispatch')
+        with self.assertRaisesRegex(planner.PlanError,'missing'):
+            planner.verify_package(repo,{'status':'COMPLETE','authorized_input_blob':md['input_blob']},metadata=md)
+        (repo/'tools/fixture.py').write_text('before plan\n')
+        inventory = repo/'tools/.runtime/codex/inventory.json'; inventory.write_text(json.dumps(
+            {'reads': [], 'mutations': ['tools/fixture.py'], 'validations': [], 'artifacts': []}))
+        result, verdict = self.run_cli(repo,env,'compile','--repo',str(repo),'--inventory',str(inventory),
+                                       '--output',str(repo/'tools/.runtime/codex/payload.json'))
+        self.assertEqual('STOP', verdict.get('status')); self.assertIn('before exact plan',verdict['reason'])
+        self.assertEqual(head, helper._git(repo,'rev-parse','origin/gpt-dispatch'))
+
+    def test_exact_base_activation_rejects_legacy_and_eol_does_not_invalidate_checks(self):
+        repo, base, helper, env, md, text, fixture = self.fixture()
+        with self.assertRaisesRegex(planner.PlanError,'mandatory Planner'):
+            planner.bootstrap(repo,{**md,'intent_schema':None},text)
+        plan = planner.compile_plan(repo,md,intent(),{'reads':[],'mutations':['tools/fixture.py'],'validations':[],'artifacts':[]})
+        source = repo/'tools/workflow_policy_projection.py'; raw = source.read_bytes()
+        source.write_bytes(raw.replace(b'\r\n',b'\n') if b'\r\n' in raw else raw.replace(b'\n',b'\r\n'))
+        self.assertEqual('PASS',planner.verify_derived_plan(repo,plan)['status'])
+
+
+if __name__ == '__main__': unittest.main()

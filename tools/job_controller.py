@@ -317,7 +317,7 @@ def main() -> int:
 
 
 def execute_guarded_attempt(store,unit,root_cause,path,*,plan=None,runner=None):
-    """Same entry for executor, supervisor and work-unit retries; no authority expansion."""
+    """Lifecycle/retry library entry, consumed by Planner; no orchestration ownership."""
     try:
         from tools.retry_guard import initialize,reserve,record_result,inspect,after_exhaustion,RetryError
     except ModuleNotFoundError:

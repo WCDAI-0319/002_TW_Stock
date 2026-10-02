@@ -461,7 +461,7 @@
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "b4bf7c0c58b8f54b1ea6447fd809c3f42f2cd3642350bcbef731a258613bb08e",
+    "sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
     "contract": {
       "skill_bundles": {
         "governance_audit": [
@@ -829,6 +829,7 @@
               "CENTRAL/AI_RUNTIME_LEVELS.json",
               "SKILLS/**",
               ".github/**",
+              "tools/execution_planner.py",
               "tools/skill_router.py",
               "tools/workflow_policy_projection.py",
               "tools/execution_readiness.py",
@@ -866,6 +867,16 @@
           }
         ],
         "reuse": "Exact task/input/base/status, Skill semantics, check/command/source and relevant input fingerprint; unknown inputs require fresh execution."
+      },
+      "execution_planner": {
+        "intent_schema": "EXECUTION_INTENT_V1",
+        "orchestration_how_owner": "SKILLS/execution-planner/SKILL.md",
+        "compiler": "tools/execution_planner.py",
+        "required_scope": "ROADMAP_JOB",
+        "activation_task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
+        "activation_gate": "TERMINAL_PRODUCT_PASS_EXACT_CI_ACK",
+        "active_plan": "gpt-dispatch:TEMPORARY/<task_id>/execution-plan.json",
+        "legacy_lock": "EXACT_ACQUIRED_BASE_ONLY"
       }
     },
     "runtime_mapping_source": "CENTRAL/AI_RUNTIME_LEVELS.json",
@@ -1110,6 +1121,7 @@
           "CENTRAL/AI_RUNTIME_LEVELS.json",
           "SKILLS/**",
           ".github/**",
+          "tools/execution_planner.py",
           "tools/skill_router.py",
           "tools/workflow_policy_projection.py",
           "tools/execution_readiness.py",

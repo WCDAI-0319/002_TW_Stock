@@ -1,4 +1,4 @@
-"""Deterministic skill routing and architecture-review lifecycle helpers."""
+"""Deterministic selection/receipt library; Execution Planner owns orchestration."""
 
 from __future__ import annotations
 
@@ -176,6 +176,8 @@ def _resolve_one(token: str, project_root: Path, global_skills_root: Path) -> Re
 def resolve_skill_chain(
     metadata: dict[str, str], policy: dict[str, Any], project_root: Path, global_skills_root: Path
 ) -> list[ResolvedSkill]:
+    if metadata.get('intent_schema') == 'EXECUTION_INTENT_V1' and metadata.get('planner_compiled') != 'true':
+        return [_resolve_one('SKILLS/execution-planner/SKILL.md', project_root, global_skills_root)]
     task_class = metadata.get("task_class")
     routes = policy["task_classes"]
     if task_class not in routes:
@@ -227,7 +229,10 @@ def required_project_skills(metadata, policy, *, changed_paths=()):
         for path in _entries(metadata.get(field)):
             if path.startswith(('/','\\')) or ':' in path or '\\' in path or '..' in Path(path).parts:
                 raise RoutingError('invalid '+field+' repo-relative path')
-    required = list(policy.get('project_primary_skills', {}).get(task_class, []))
+    planner = metadata.get('intent_schema') == 'EXECUTION_INTENT_V1'
+    if planner and metadata.get('planner_compiled') != 'true':
+        return ['SKILLS/execution-planner/SKILL.md']
+    required = (['SKILLS/execution-planner/SKILL.md'] if planner else []) + list(policy.get('project_primary_skills', {}).get(task_class, []))
     changed_paths=list(changed_paths)+_entries(metadata.get('scope_paths'))
     action_owner=policy.get('action_owner_routing')
     if action_owner:
@@ -422,10 +427,26 @@ def check_input_fingerprint(root, metadata, policy, check, context):
             'reusable':inputs is not None and not check.get('fresh_required',False)}
 
 
+def _compiled_task_metadata(root, metadata, input_blob, terminal_manifest='', *, manifest=None, verify_checks=True):
+    """Only a verified plan may derive fields absent from the exact thin input."""
+    if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1': return metadata
+    try:
+        from tools.execution_planner import compiled_metadata, verify_package
+    except ModuleNotFoundError:
+        from execution_planner import compiled_metadata, verify_package
+    if manifest is None:
+        manifest = json.loads(_repo_file(root, terminal_manifest).read_text(encoding='utf8'))
+    plan = manifest.get('execution_plan')
+    if not isinstance(plan, dict): raise RoutingError('execution plan missing for thin task')
+    verify_package(root, manifest, metadata={**metadata, 'input_blob': input_blob}, verify_checks=verify_checks)
+    return compiled_metadata({**metadata, 'input_blob': input_blob}, plan, root=root)
+
+
 def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence, terminal_manifest='', changed_paths=(), prior_completion=None):
     """Execute only commands defined by selected canonical Skills, without a shell."""
     metadata={**metadata,'terminal_status':status}
     verify_dispatch_metadata(root,metadata,input_blob)
+    metadata = _compiled_task_metadata(root, metadata, input_blob, terminal_manifest, verify_checks=False)
     checks = selected_check_commands(root, metadata, policy, changed_paths=changed_paths)
     context = {'repo': str(root), 'task_id': metadata['task_id'], 'status': status,
                'evidence': evidence, 'base': metadata.get('dispatch_base_commit', ''),
@@ -477,6 +498,7 @@ def selected_supporting_methods(metadata, policy):
 def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, status, changed_paths=(), allow_invalidated=False):
     metadata={**metadata,'terminal_status':status}
     verify_dispatch_metadata(root,metadata,input_blob)
+    metadata = _compiled_task_metadata(root, metadata, input_blob, manifest=manifest)
     completion = manifest.get('skill_completion')
     if not isinstance(completion, dict): raise RoutingError('selected skill completion receipt missing')
     binding = {'task_id': metadata['task_id'], 'input_blob': input_blob,
@@ -730,10 +752,11 @@ def prepare_ci_recovery(root):
     if any(metadata.get(k)!=pointer.get(k) for k in ('task_id','status')) or metadata.get('dispatch_base_commit')!=pointer.get('base_commit'):
         raise RoutingError('committed task recovery identity mismatch')
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
+    path=pointer['terminal_manifest'];package=committed(path)
+    metadata=_compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=package,verify_checks=False)
     selected=completion_project_skills(root,metadata,policy)
     if set(selected)!=set(_project_tokens(_entries(metadata.get('use_skills')),policy)):
         raise RoutingError('task recovery cannot bypass selected Skill ownership')
-    path=pointer['terminal_manifest'];package=committed(path)
     for key,value in [('task_id',pointer['task_id']),('status',pointer['status']),
                       ('base_commit',pointer['base_commit']),('authorized_input_blob',metadata['input_blob'])]:
         if package.get(key)!=value:raise RoutingError('task recovery receipt binding mismatch')
@@ -784,6 +807,10 @@ def _completion_command(args):
                 contract,digest=canonical_contract(human)
                 if policy['workflow_projection']['sha256']!=digest or policy['workflow_projection']['contract']!=contract or any(policy.get(k)!=contract.get(k) for k in ('project_primary_skills','task_classes','path_skill_requirements','skill_responsibility','major_task_classes','action_owner_routing')):
                     raise RoutingError('dispatch-base Skill trigger projection drift')
+                try: from tools.execution_planner import bootstrap
+                except ModuleNotFoundError: from execution_planner import bootstrap
+                bootstrap_result = bootstrap(root, metadata, Path(args.input).read_text(encoding='utf8'), base=args.base)
+                if bootstrap_result['mode'] == 'EXECUTION_INTENT_V1': return bootstrap_result
                 required=required_project_skills(metadata,policy)
                 selected=_project_tokens(_entries(metadata.get('use_skills')),policy)
                 if set(required)!=set(selected):raise RoutingError('required project skill omitted/irrelevant')
