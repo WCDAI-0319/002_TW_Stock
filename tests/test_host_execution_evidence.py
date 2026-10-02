@@ -8,7 +8,17 @@ from tools.job_authority import load_effective_authority
 from tools.job_controller import resolve_supervisor_action
 from tools.host_execution_evidence import capture_observation, verify_execution, plan_delivery
 
-AUTHORITY=load_effective_authority(Path(__file__).resolve().parents[1])
+def fixed_job45_authority():
+    """An intentional Job4.5 resolver fixture, independent of live Job reopen."""
+    authority = copy.deepcopy(load_effective_authority(Path(__file__).resolve().parents[1]))
+    authority.update(job='JOB4_5', job_active=True,
+                     job_rules=authority['roadmap']['jobs']['JOB4_5'])
+    authority['pointer'].update(mainline_job='JOB4_5', active_job='JOB4_5', job_status='ACTIVE')
+    authority['authorization'].update(mainline_job='JOB4_5', job4_5_authorized=True)
+    return authority
+
+
+AUTHORITY=fixed_job45_authority()
 UUID='01a0f154-2339-7241-9c66-3f0c503c2df4'
 
 
@@ -37,6 +47,10 @@ def host_fixture(supplied_state=None):
 
 
 class HostGuardTests(unittest.TestCase):
+    def test_fixture_keeps_foreign_job_identity_rejected(self):
+        with host_fixture() as (state, *_):
+            state['mainline_job'] = 'JOB4'
+            self.assertEqual('REJECT_CONFLICT', resolve_supervisor_action(state, AUTHORITY, {})['action'])
     def test_boolean_recovery_never_proves_resume(self):
         with host_fixture() as (state,*_):
             self.assertEqual('WAIT_EXTERNAL_OR_CI',resolve_supervisor_action(state,AUTHORITY,{'recovery_verified':True})['action'])

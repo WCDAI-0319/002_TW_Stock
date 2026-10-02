@@ -10,13 +10,14 @@ from tools.job_authority import load_effective_authority
 from tools.job_controller import resolve_supervisor_action
 from tests import test_terminal_workflow_reliability as terminal_fixture
 from tests.test_jev_checkpoints import complete_manifest
+from tests.test_host_execution_evidence import fixed_job45_authority
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ComposedAuthorityTests(unittest.TestCase):
     def test_reads_objectives_and_limits_from_canonical_owners(self):
-        authority = load_effective_authority(ROOT)
+        authority = fixed_job45_authority()
         self.assertEqual('JOB4_5', authority['job'])
         self.assertEqual(15, authority['spec']['maximum_active_holdings'])
         self.assertIsNone(authority['spec']['maximum_daily_actions'])
@@ -52,7 +53,7 @@ class ComposedAuthorityTests(unittest.TestCase):
 
 class ContinuationTests(unittest.TestCase):
     def setUp(self):
-        self.authority = load_effective_authority(ROOT)
+        self.authority = fixed_job45_authority()
         self.state = {'status':'READY','task_id':'T','mainline_job':'JOB4_5','input_hash':'a'*40,
                       'expected_input_hash':'a'*40,'base_commit':'b'*40,'expected_base_commit':'b'*40}
 

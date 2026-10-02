@@ -9,6 +9,7 @@ from tools.job_authority import load_effective_authority
 from tools.job_controller import resolve_supervisor_action
 from tools.jev_checkpoints import CheckpointError
 from tools.work_unit_router import NON_AUTOMATIC, PROFILES, PROFILE_DETAILS, WorkUnit, route_work_unit
+from tests.test_host_execution_evidence import fixed_job45_authority
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK = 'GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001'
@@ -39,7 +40,7 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
         state = state or {'task_id':TASK, 'status':'READY', 'mainline_job':'JOB4_5',
                          'base_commit':'b'*40, 'expected_base_commit':'b'*40,
                          'input_hash':'a'*40, 'expected_input_hash':'a'*40}
-        return resolve_supervisor_action(state, load_effective_authority(ROOT),
+        return resolve_supervisor_action(state, fixed_job45_authority(),
                                          {'entry':entry, **evidence})
 
     def test_01_mechanical(self):

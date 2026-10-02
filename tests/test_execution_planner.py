@@ -390,6 +390,182 @@ class InvalidationTests(unittest.TestCase):
         self.assertEqual('DONE', ledger.plan['ledger']['units']['U10']['state'])
 
 
+class BoundedRepairScopeTests(unittest.TestCase):
+    """Real Git authorization/checkpoint objects; no caller-made scope waiver."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.git('init', '--initial-branch=main')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'bounded fixture')
+        self.save('tools/first.py', 'before first\n')
+        self.save('tools/second.py', 'before second\n')
+        self.base = self.commit('base')
+        self.plan = compile_units()
+        self.plan['binding']['base_commit'] = self.base
+        self.binding = self.plan['binding']
+        self.binding['input_blob'] = self.git('hash-object', '-w', '--stdin', text='fixture input')
+        self.lock = self.base
+        self.path1 = 'DATA/Download/PLANNER-FIXTURE/first.json'
+        self.path2 = 'DATA/Download/PLANNER-FIXTURE/second.json'
+        self.first = self.grant(['tools/first.py'], self.base)
+        self.save_json(self.path1, self.first)
+        self.first_publication = self.commit('first authorization')
+        self.first_blob = self.git('rev-parse', self.first_publication + ':' + self.path1)
+        self.save('tools/first.py', 'after first\n')
+        # A checkpoint has an exact main parent, separate from control history.
+        self.git('read-tree', self.base)
+        self.git('add', 'tools/first.py')
+        tree = self.git('write-tree')
+        self.first_checkpoint = self.git('commit-tree', tree, '-p', self.base, '-m', 'first repair')
+        self.first_receipt = self.receipt(self.first, self.first_blob, self.first_checkpoint, ['tools/first.py'])
+        self.save_json(self.path1, self.first_receipt)
+        self.git('read-tree', self.first_publication)
+        self.first_consumption = self.commit('first consumption')
+        self.first_consumed_blob = self.git('rev-parse', self.first_consumption + ':' + self.path1)
+        self.second = self.grant(['tools/second.py'], self.first_checkpoint)
+        self.second.update(authorization_id='SECOND_AUTHORIZATION',
+             expected_path_identities={'tools/second.py': self.pin(self.first_checkpoint, 'tools/second.py')},
+             prior_consumed_repair={'grant_path': self.path1, 'consumed_grant_blob': self.first_consumed_blob,
+                'original_authorization_blob': self.first_blob, 'count': 1,
+                'main_checkpoint': self.first_checkpoint,
+                'preserve_original_authorization_and_consumption_unchanged': True})
+        self.second['user_authority']['approved_paths'] = ['tools/second.py']
+        input_blob = self.binding['input_blob']
+        self.save('CENTRAL/CODEX_INPUT.md', 'fixture input')
+        self.save_json(self.path2, self.second)
+        self.second_blob = self.git('hash-object', '-w', self.path2)
+        self.state = {'status': 'RUNNING', 'task_id': self.binding['task_id'],
+            'running_main_base': self.binding['base_commit'], 'running_input_blob': input_blob,
+            'executor_thread_id': self.binding['executor_thread_id'],
+            'bounded_repair_grant_blob': self.second_blob, 'bounded_repair_authorization_id': 'SECOND_AUTHORIZATION'}
+        self.save_state()
+        self.publication = self.commit('second authorization')
+        self.save('tools/second.py', 'after second\n')
+        self.git('read-tree', self.first_checkpoint)
+        self.git('add', 'tools/second.py')
+        tree = self.git('write-tree')
+        self.checkpoint = self.git('commit-tree', tree, '-p', self.first_checkpoint, '-m', 'second repair')
+        self.second_receipt = self.receipt(self.second, self.second_blob, self.checkpoint, ['tools/second.py'])
+        self.git('read-tree', self.publication)
+        self.save_json(self.path2, self.second_receipt)
+        self.receipt_blob = self.git('hash-object', '-w', self.path2)
+        self.state.update(bounded_repair_grant_blob=self.receipt_blob, bounded_repair_grant_consumed='true',
+            bounded_repair_original_authorization_blob=self.second_blob,
+            previous_bounded_repair_grant_blob=self.first_consumed_blob, previous_bounded_repair_grant_consumed='true')
+        self.save_state()
+        self.consumption = self.commit('second durable consumption')
+        self.proof = {'dispatch_lock_commit': self.lock, 'bounded_repair_grant': self.path2,
+            'bounded_repair_grant_publication_commit': self.publication,
+            'bounded_repair_original_authorization_blob': self.second_blob,
+            'bounded_repair_authorization_id': 'SECOND_AUTHORIZATION',
+            'bounded_repair_prior_authorization_commit': self.first_publication,
+            'bounded_repair_consumption_commit': self.consumption, 'bounded_repair_grant_blob': self.receipt_blob}
+
+    def tearDown(self): self.temp.cleanup()
+
+    def git(self, *args, text=None):
+        return subprocess.check_output(['git', *args], cwd=self.root,
+               input=text.encode() if text is not None else None, stderr=subprocess.PIPE).decode('utf8').strip()
+
+    def save(self, path, text):
+        p = self.root/path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text, encoding='utf8')
+
+    def save_json(self, path, data): self.save(path, json.dumps(data, indent=2) + '\n')
+
+    def save_state(self):
+        self.save('CENTRAL/CODEX_JOB_STATE.md', '\n'.join(k + ': ' + v for k, v in self.state.items()) + '\n')
+
+    def commit(self, message):
+        self.git('add', '.'); self.git('commit', '-m', message); return self.git('rev-parse', 'HEAD')
+
+    def grant(self, paths, observed):
+        b = self.binding
+        return {'kind': 'USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR', 'task_id': b['task_id'],
+            'current_input_blob': b['input_blob'], 'running_main_base': b['base_commit'],
+            'executor_thread_id': b['executor_thread_id'], 'execution_checkout': b['execution_checkout'],
+            'target_repo': b['target_repo'], 'preserve_status': 'RUNNING', 'preserve_task_id': True,
+            'preserve_research_intent': True, 'preserve_job': b['mainline_job'],
+            'original_lock_commit': self.lock, 'observed_main_head': observed,
+            'user_authority': {'source': 'DIRECT_USER_MESSAGE'},
+            'one_time_bounded_repair': {'authorized': True, 'max_consumptions': 1, 'allowed_main_paths': paths}}
+
+    def receipt(self, grant, blob, checkpoint, changed):
+        return {**copy.deepcopy(grant), 'consumption': {'count': 1, 'original_authorization_blob': blob,
+                'main_checkpoint': checkpoint, 'changed_main_paths': changed}}
+
+    def pin(self, commit, path):
+        blob = self.git('rev-parse', commit + ':' + path)
+        import hashlib
+        raw = subprocess.check_output(['git', 'cat-file', 'blob', blob], cwd=self.root)
+        return {'git_blob': blob, 'sha256_git_bytes': hashlib.sha256(raw).hexdigest()}
+
+    def verify(self):
+        with patch.object(planner, '_policy', return_value=planner._policy(ROOT)):
+            return planner._bounded_repair_scope(self.root, self.plan, self.proof)
+
+    def republish_receipt(self):
+        self.save_json(self.path2, self.second_receipt)
+        self.proof['bounded_repair_grant_blob'] = self.git('hash-object', '-w', self.path2)
+        self.state['bounded_repair_grant_blob'] = self.proof['bounded_repair_grant_blob']
+        self.save_state()
+        self.proof['bounded_repair_consumption_commit'] = self.commit('negative receipt fixture')
+
+    def test_exact_consumed_scope_and_prior_consumption_pass(self):
+        self.assertEqual({'tools/first.py', 'tools/second.py'}, self.verify())
+
+    def test_shallow_checkpoint_objects_keep_exact_parent_verification(self):
+        (self.root/'.git/shallow').write_text(self.first_checkpoint + '\n' + self.checkpoint + '\n')
+        self.assertEqual({'tools/first.py', 'tools/second.py'}, self.verify())
+
+    def test_absent_grant_gives_no_exception(self):
+        self.proof.pop('bounded_repair_grant_publication_commit')
+        self.assertEqual(set(), self.verify())
+
+    def test_foreign_task_input_base_lock_thread_rejected(self):
+        for key in ('task_id', 'current_input_blob', 'running_main_base', 'executor_thread_id', 'original_lock_commit'):
+            with self.subTest(field=key):
+                original = self.second_receipt[key]
+                self.second_receipt[key] = 'foreign'; self.republish_receipt()
+                with self.assertRaises(planner.PlanError): self.verify()
+                self.second_receipt[key] = original
+
+    def test_unconsumed_or_wrong_count_or_original_blob_rejected(self):
+        for key, bad in [('count', 0), ('count', 2), ('original_authorization_blob', 'c'*40)]:
+            with self.subTest(field=key, value=bad):
+                old = self.second_receipt['consumption'][key]
+                self.second_receipt['consumption'][key] = bad; self.republish_receipt()
+                with self.assertRaises(planner.PlanError): self.verify()
+                self.second_receipt['consumption'][key] = old
+
+    def test_wrong_checkpoint_and_extra_paths_rejected(self):
+        self.second_receipt['consumption']['main_checkpoint'] = self.base; self.republish_receipt()
+        with self.assertRaises((planner.PlanError, subprocess.CalledProcessError)): self.verify()
+        self.second_receipt['consumption']['main_checkpoint'] = self.checkpoint
+        self.second_receipt['consumption']['changed_main_paths'].append('tools/extra.py'); self.republish_receipt()
+        with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_prior_or_current_protected_byte_drift_rejected(self):
+        for path in ('tools/first.py', 'tools/second.py'):
+            with self.subTest(path=path):
+                before = (self.root/path).read_text(); self.save(path, 'drift\n')
+                with self.assertRaisesRegex(planner.PlanError, 'bytes drift'): self.verify()
+                self.save(path, before)
+
+    def test_missing_consumption_state_rejected(self):
+        self.state['bounded_repair_grant_consumed'] = 'false'; self.republish_receipt()
+        with self.assertRaisesRegex(planner.PlanError, 'consumption state'): self.verify()
+
+    def test_later_consumption_cannot_rewrite_previous_grant_or_input(self):
+        for path in (self.path1, 'CENTRAL/CODEX_INPUT.md'):
+            with self.subTest(path=path):
+                original = (self.root/path).read_text()
+                self.save(path, 'rewritten authority\n'); self.republish_receipt()
+                with self.assertRaisesRegex(planner.PlanError, 'consumption reference'): self.verify()
+                self.save(path, original)
+
+
 class TerminalTests(unittest.TestCase):
     def test_output_fingerprint_cannot_disagree_with_recorded_output(self):
         ledger = self.completed()

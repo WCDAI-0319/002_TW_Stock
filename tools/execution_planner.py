@@ -843,6 +843,158 @@ def compiled_metadata(metadata, plan, *, root=None):
             'planner_compiled': 'true'}
 
 
+def _bounded_repair_scope(root, plan, proof):
+    """Consume existing exact authorization/consumption refs, never widen intent.
+
+    These repair bytes belong to their pinned one-use checkpoints. Ordinary
+    units, dynamic branches, terminal predicates and policy scopes stay intact.
+    """
+    publication = proof.get('bounded_repair_grant_publication_commit')
+    if not publication:
+        return set()
+    from tools.job_controller import _decision_json
+    root = Path(root)
+    binding = plan['binding']
+
+    def exact_commit(commit):
+        if not re.fullmatch('[0-9a-f]{40}', commit or ''):
+            raise PlanError('bounded repair exact commit missing')
+        present = subprocess.run(['git', 'cat-file', '-e', commit + '^{commit}'],
+                                 cwd=root, capture_output=True)
+        if present.returncode:
+            # Sparse CI may lack the referenced control objects. Fetch only
+            # the immutable commit, without moving any execution/control ref.
+            subprocess.run(['git', 'fetch', '--no-tags', '--depth=1', 'origin', commit],
+                           cwd=root, check=True, capture_output=True)
+        return commit
+
+    def ingress(path):
+        path_guard(path)
+        if not path.startswith('DATA/Download/' + binding['task_id'] + '/') or not path.endswith('.json'):
+            raise PlanError('bounded repair ingress owner mismatch')
+        return path
+
+    def at(commit, path):
+        return _decision_json(_git(root, 'show', exact_commit(commit) + ':' + path))
+
+    def bound(grant):
+        if (grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR'
+                or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
+                or grant.get('preserve_status') != 'RUNNING'
+                or grant.get('preserve_task_id') is not True
+                or grant.get('preserve_research_intent') is not True):
+            raise PlanError('bounded repair authorization missing')
+        for field, key in [('task_id', 'task_id'), ('current_input_blob', 'input_blob'),
+                           ('running_main_base', 'base_commit'), ('executor_thread_id', 'executor_thread_id'),
+                           ('execution_checkout', 'execution_checkout'), ('target_repo', 'target_repo'),
+                           ('preserve_job', 'mainline_job')]:
+            if grant.get(field) != binding[key]:
+                raise PlanError('bounded repair foreign identity: ' + field)
+        if grant.get('original_lock_commit') != proof.get('dispatch_lock_commit'):
+            raise PlanError('bounded repair original lock mismatch')
+        permit = grant.get('one_time_bounded_repair', {})
+        if permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int or permit['max_consumptions'] != 1:
+            raise PlanError('bounded repair one-use authority missing')
+        paths = permit.get('allowed_main_paths', [])
+        if not paths or len(paths) != len(set(paths)):
+            raise PlanError('bounded repair duplicate/empty scope')
+        for path in paths: path_guard(path)
+        return set(paths)
+
+    path = ingress(proof.get('bounded_repair_grant'))
+    original = at(publication, path)
+    original_blob = _git(root, 'rev-parse', publication + ':' + path)
+    if (original_blob != proof.get('bounded_repair_original_authorization_blob')
+            or original.get('authorization_id') != proof.get('bounded_repair_authorization_id')
+            or not original.get('authorization_id')):
+        raise PlanError('bounded repair original authorization identity mismatch')
+    authorized = bound(original)
+    if set(original['user_authority'].get('approved_paths', [])) != authorized:
+        raise PlanError('bounded repair user path binding mismatch')
+    state_text = _git(root, 'show', publication + ':CENTRAL/CODEX_JOB_STATE.md')
+    state = skill_router._parse_metadata('\n'.join(x for x in state_text.splitlines() if re.match(r'^[a-z_0-9]+:', x)))
+    if (state.get('status') != 'RUNNING' or state.get('task_id') != binding['task_id']
+            or state.get('running_main_base') != binding['base_commit']
+            or state.get('running_input_blob') != binding['input_blob']
+            or state.get('executor_thread_id') != binding['executor_thread_id']
+            or state.get('bounded_repair_grant_blob') != original_blob
+            or state.get('bounded_repair_authorization_id') != original['authorization_id']
+            or _git(root, 'rev-parse', publication + ':CENTRAL/CODEX_INPUT.md') != binding['input_blob']):
+        raise PlanError('bounded repair coordinator publication mismatch')
+    expected = original.get('expected_path_identities', {})
+    if set(expected) != authorized:
+        raise PlanError('bounded repair source pins incomplete')
+    observed = exact_commit(original.get('observed_main_head'))
+    for relative, pin in expected.items():
+        blob = _git(root, 'rev-parse', observed + ':' + relative)
+        raw = subprocess.check_output(['git', 'cat-file', 'blob', blob], cwd=root)
+        if blob != pin.get('git_blob') or hashlib.sha256(raw).hexdigest() != pin.get('sha256_git_bytes'):
+            raise PlanError('bounded repair original source pin mismatch')
+    rule = _policy(root)['action_owner_routing']
+    implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + binding['task_id'] + s for s in rule['generated_task_suffixes']}
+
+    def consumed(grant, receipt, allowed, authorization_blob):
+        if {k: v for k, v in receipt.items() if k != 'consumption'} != grant:
+            raise PlanError('bounded repair immutable authorization changed')
+        record = receipt.get('consumption', {})
+        if (type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != authorization_blob):
+            raise PlanError('bounded repair consumed authorization missing/mismatched')
+        checkpoint = exact_commit(record.get('main_checkpoint'))
+        # Read immutable parent headers: shallow boundaries can hide ancestry
+        # from revision syntax even when both exact tree objects are fetched.
+        parents = re.findall(r'^parent ([0-9a-f]{40})$', _git(root, 'cat-file', '-p', checkpoint), re.MULTILINE)
+        if parents != [grant.get('observed_main_head')]:
+            raise PlanError('bounded repair main checkpoint parent mismatch')
+        parent = exact_commit(parents[0])
+        changed = set(_git(root, 'diff', '--name-only', parent, checkpoint).splitlines())
+        if changed != set(record.get('changed_main_paths', [])) or changed - allowed - implicit:
+            raise PlanError('bounded repair checkpoint has extra paths')
+        protected = changed - implicit
+        for relative in protected:
+            target = root / relative
+            if target.is_symlink() or not target.is_file():
+                raise PlanError('bounded repair protected path missing/redirected')
+            if _git(root, 'hash-object', '--path=' + relative, relative) != _git(root, 'rev-parse', checkpoint + ':' + relative):
+                raise PlanError('bounded repair protected bytes drift: ' + relative)
+        return protected
+
+    previous = original.get('prior_consumed_repair', {})
+    previous_path = ingress(previous.get('grant_path'))
+    previous_receipt = at(publication, previous_path)
+    if (_git(root, 'rev-parse', publication + ':' + previous_path) != previous.get('consumed_grant_blob')
+            or previous.get('count') != 1 or previous.get('preserve_original_authorization_and_consumption_unchanged') is not True):
+        raise PlanError('bounded repair prior consumption mismatch')
+    prior_publication = exact_commit(proof.get('bounded_repair_prior_authorization_commit'))
+    prior_original = at(prior_publication, previous_path)
+    prior_blob = _git(root, 'rev-parse', prior_publication + ':' + previous_path)
+    if prior_blob != previous.get('original_authorization_blob'):
+        raise PlanError('bounded repair prior authorization mismatch')
+    prior_paths = consumed(prior_original, previous_receipt, bound(prior_original), prior_blob)
+    if previous_receipt['consumption']['main_checkpoint'] != previous.get('main_checkpoint'):
+        raise PlanError('bounded repair prior checkpoint mismatch')
+    receipt_commit = exact_commit(proof.get('bounded_repair_consumption_commit'))
+    receipt = at(receipt_commit, path)
+    if (_git(root, 'rev-parse', receipt_commit + ':' + path) != proof.get('bounded_repair_grant_blob')
+            or _git(root, 'rev-parse', receipt_commit + ':' + previous_path) != previous['consumed_grant_blob']
+            or _git(root, 'rev-parse', receipt_commit + ':CENTRAL/CODEX_INPUT.md') != binding['input_blob']):
+        raise PlanError('bounded repair consumption reference mismatch')
+    receipt_state_text = _git(root, 'show', receipt_commit + ':CENTRAL/CODEX_JOB_STATE.md')
+    receipt_state = skill_router._parse_metadata('\n'.join(x for x in receipt_state_text.splitlines() if re.match(r'^[a-z_0-9]+:', x)))
+    if (receipt_state.get('status') != 'RUNNING'
+            or receipt_state.get('bounded_repair_grant_consumed') != 'true'
+            or receipt_state.get('bounded_repair_grant_blob') != proof['bounded_repair_grant_blob']
+            or receipt_state.get('bounded_repair_original_authorization_blob') != original_blob
+            or receipt_state.get('bounded_repair_authorization_id') != original['authorization_id']
+            or receipt_state.get('previous_bounded_repair_grant_blob') != previous['consumed_grant_blob']
+            or receipt_state.get('previous_bounded_repair_grant_consumed') != 'true'
+            or any(receipt_state.get(k) != binding[v] for k, v in [('task_id', 'task_id'),
+                  ('running_input_blob', 'input_blob'), ('running_main_base', 'base_commit'),
+                  ('executor_thread_id', 'executor_thread_id')])):
+        raise PlanError('bounded repair durable consumption state mismatch')
+    return prior_paths | consumed(original, receipt, authorized, original_blob)
+
+
 def validate_publication(root, plan, state, input_text):
     """Same-lock plan update guard called by the existing activity publisher."""
     verify_derived_plan(root, plan); metadata = skill_router._parse_metadata(input_text)
@@ -854,7 +1006,9 @@ def validate_publication(root, plan, state, input_text):
         raise PlanError('canonical mutation occurred before first plan publication')
     policy = _policy(root); rule = policy['action_owner_routing']
     implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + metadata['task_id'] + s for s in rule['generated_task_suffixes']}
-    if set(changed) - set(plan['scope_paths']) - implicit: raise PlanError('actual mutation outside compiled plan')
+    pointer = json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+    repair_paths = _bounded_repair_scope(root, plan, pointer.get('current_task', {}))
+    if set(changed) - set(plan['scope_paths']) - implicit - repair_paths: raise PlanError('actual mutation outside compiled plan')
     if state.get('status') != 'RUNNING' or state.get('executor_status') != 'ACTIVE':
         raise PlanError('plan publication requires owned ACTIVE lock')
     intent = validate_intent(metadata, extract_intent(input_text))
@@ -953,7 +1107,8 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True):
     implicit += ['RESULTS/' + metadata['task_id'] + s for s in action_owner['generated_task_suffixes']]
     changed = _git(root, 'diff', '--name-only', plan['binding']['base_commit'], '--').splitlines()
     changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
-    if set(changed) - set(plan['scope_paths']) - set(implicit): raise PlanError('undeclared actual mutation')
+    repair_paths = _bounded_repair_scope(root, plan, metadata)
+    if set(changed) - set(plan['scope_paths']) - set(implicit) - repair_paths: raise PlanError('undeclared actual mutation')
     if not verify_checks or manifest.get('status') != 'COMPLETE':
         return {**verify_plan(plan), 'mode': 'STRUCTURAL_VERIFY_ONLY', 'fresh_execution': False}
     receipts = {}
@@ -962,7 +1117,7 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True):
         record = by_check.get(check['key'], {})
         if record.get('exit_code') == 0 and record.get('argv') == check['argv']:
             receipts[check['key']] = {'state': 'PASS', 'fingerprint': check['fingerprint']}
-    facts = {'changed_paths': changed, 'implicit_lifecycle_paths': implicit,
+    facts = {'changed_paths': [p for p in changed if p not in repair_paths], 'implicit_lifecycle_paths': implicit,
              'acceptance': manifest.get('plan_acceptance', {}), 'check_receipts': receipts}
     return verify_terminal(plan, facts)
 
