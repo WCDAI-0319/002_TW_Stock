@@ -24,10 +24,10 @@ a live dependency now repaired to canonical historical authority files under
 17,663 old backup raw files (1,339,345,587 bytes, including ignored generations)
 were individually hash-verified and quarantined. Two unique historical authority
 records and one unique historical replay implementation moved to their canonical
-owners. The one current task rollback index covers 2,695 originals, including raw
+owners. The one current task rollback index covers 2,699 originals, including raw
 line-ending reconstruction and mixed-byte physical originals. An exact base-tree
 Git pack preserves the original task base without retaining ancestor history.
-Its six ordered parts total 115,515,698 bytes. Hash/tamper, shallow recovery and
+Its six ordered parts total 115,526,278 bytes. Hash/tamper, shallow recovery and
 connectivity regression tests pass; no control or branch ref changes in recovery.
 
 846 repeated derived payloads now use relative Git symlink references, retaining
@@ -39,9 +39,9 @@ reports, compact receipts, source/formation evidence and replay reproducibility
 inputs are retained. File inventories are gzip-compressed canonical records,
 786,687 bytes combined; no unsplit duplicate inventory is retained.
 
-Canonical tracked physical bytes: 4,220,141,121 -> 3590668077
-(reduction 629473044; 14.9%). There are
-8177 physical files and 846 references.
+Canonical tracked physical bytes: 4,220,141,121 -> 3590753456
+(reduction 629387665; 14.9%). There are
+8181 physical files and 846 references.
 These figures exclude ignored quarantine and external crash protection. Quarantine
 is retained until final acceptance; gross local filesystem reduction is not claimed.
 
@@ -52,6 +52,10 @@ construction before handoff. Existing executor STOP ownership is preserved.
 The existing dependency CLI now supports its Skill-declared `--repo` entry.
 The existing backup procedure/check supports pinned raw reconstruction and exact
 base-tree recovery; no second checker/controller/registry was introduced.
+Selected Validation sparse preparation now loads declared DATA pointers plus
+their relative reference owners through the existing Skill router. A disposable
+Git regression proves missing working copies are loaded without unrelated DATA.
+Historical authority/source blobs preserve original raw bytes on fresh checkout.
 
 ## Validation
 
@@ -62,6 +66,11 @@ passed 198/199 tests; the sole Next Gate token pointer defect in CURRENT_STATUS
 was repaired, and that exact test passed. A subsequent responsibility suite passed
 50 tests. New base-recovery/tamper tests passed. Exact command/verdict/source/output
 hashes are in the checkpoint receipt; long fixture stdout remains external.
+After sparse recovery repairs, the full responsibility suite passed 51 tests,
+the complete model major suite passed 52 tests, and three raw rollback/recovery
+regressions passed. Candidate prepublication checks still require fresh rerun;
+the original failed sparse run is retained, with its missing-pointer and raw-byte
+findings, rather than relabeled as successful.
 Task terminal reverse completeness is due with the final terminal package, not
 at an ACTIVE internal checkpoint. No Candidate/baseline/Freeze event was formed.
 
