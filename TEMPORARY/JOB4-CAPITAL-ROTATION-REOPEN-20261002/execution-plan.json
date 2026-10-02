@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 21,
+  "version": 24,
   "amendments": [
     {
       "version": 2,
@@ -371,6 +371,42 @@
       "invalidated_checks": [],
       "added": [
         "W03_SCORE_LINEAGE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 22,
+      "parent_plan_sha256": "d24eaec46ccfde13265a7e25d88d46ca73aa92dc1f38cd3dc18c34edc2396c53",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "W2 source/calendar and W3 inherited score lineage are checkpointed at f48ef050; proceed to the authorized W4 functional target solver. Component formation is material and requires complete snapshots, without adopting a baseline or inferring a performance outcome.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W04_AUCTION_ENGINE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 23,
+      "parent_plan_sha256": "42032ca0d8d6024bb5d4397c35c6b8a6c734df9f3bf78be36325b41a275c9347",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "W2 source/calendar and W3 inherited score lineage are checkpointed at f48ef050; proceed to the authorized W4 functional target solver. Component formation is material and requires complete snapshots, without adopting a baseline or inferring a performance outcome.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W04_AUCTION_MODEL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 24,
+      "parent_plan_sha256": "ab92c81a8a0267dd7373645c6408270e8678031b0c751a66e1c38399ae773787",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "W2 source/calendar and W3 inherited score lineage are checkpointed at f48ef050; proceed to the authorized W4 functional target solver. Component formation is material and requires complete snapshots, without adopting a baseline or inferring a performance outcome.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "MODEL_COMPOSITION_WRITER"
       ],
       "subject_unit_id": null
     }
@@ -4496,6 +4532,483 @@
             "sha256": "e2b081d497aeb367ece19ebfa93e479de619ecb35c05dd755cec1ef5e2956010"
           },
           "input_fingerprint": "e2b081d497aeb367ece19ebfa93e479de619ecb35c05dd755cec1ef5e2956010",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W04_AUCTION_ENGINE",
+      "goal": "Implement and fixture-validate the full target-weight auction component from explicitly bound numerical scores and actual portfolio state: legal held/new names, Cash, fixed G budget, <=15, no minimum K, endogenous deltas and untradable constraints. This forms a material research component, without NAV replay or new score-data binding.",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_capital_auction.py",
+        "tests/test_job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "lineage": {
+          "unit": "W03_SCORE_LINEAGE",
+          "projection": [
+            "score_lineage"
+          ]
+        },
+        "calendar": {
+          "unit": "W02_BENCHMARK_RECEIPT",
+          "projection": [
+            "benchmark_calendar"
+          ]
+        }
+      },
+      "outputs": [
+        "auction_component"
+      ],
+      "side_effects": [
+        "CODE/research/job4_capital_auction.py",
+        "tests/test_job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W04_AUCTION_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement and fixture-validate the full target-weight auction component from explicitly bound numerical scores and actual portfolio state: legal held/new names, Cash, fixed G budget, <=15, no minimum K, endogenous deltas and untradable constraints. This forms a material research component, without NAV replay or new score-data binding.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W03_SCORE_LINEAGE",
+          "W02_BENCHMARK_RECEIPT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_capital_auction.py",
+          "tests/test_job4_capital_auction.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W04_AUCTION_ENGINE",
+            "goal": "Implement and fixture-validate the full target-weight auction component from explicitly bound numerical scores and actual portfolio state: legal held/new names, Cash, fixed G budget, <=15, no minimum K, endogenous deltas and untradable constraints. This forms a material research component, without NAV replay or new score-data binding.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W03_SCORE_LINEAGE",
+              "W02_BENCHMARK_RECEIPT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "d229e639ebe0f2592f71608f7c5212eeef2015466ef1780686f088df9ea58fa0"
+          },
+          "input_fingerprint": "d229e639ebe0f2592f71608f7c5212eeef2015466ef1780686f088df9ea58fa0",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W04_AUCTION_MODEL",
+      "goal": "Register CAPITAL_AUCTION_CORE_V1 with one exact primary Allocation owner and downstream canonical references in complete successor snapshots. Preserve previous lanes, Freeze, still-valid Candidates and V4 research baseline; source-bind the tested numerical component and record the material formation transaction.",
+      "task_type": "optimize",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json",
+        "CODE/research/job4_capital_auction.py",
+        "tests/test_job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "component": {
+          "unit": "W04_AUCTION_ENGINE",
+          "projection": [
+            "auction_component"
+          ]
+        }
+      },
+      "outputs": [
+        "auction_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W04_AUCTION_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register CAPITAL_AUCTION_CORE_V1 with one exact primary Allocation owner and downstream canonical references in complete successor snapshots. Preserve previous lanes, Freeze, still-valid Candidates and V4 research baseline; source-bind the tested numerical component and record the material formation transaction.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W04_AUCTION_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W04_AUCTION_MODEL",
+            "goal": "Register CAPITAL_AUCTION_CORE_V1 with one exact primary Allocation owner and downstream canonical references in complete successor snapshots. Preserve previous lanes, Freeze, still-valid Candidates and V4 research baseline; source-bind the tested numerical component and record the material formation transaction.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W04_AUCTION_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "2c0a660ed72699b6ad3d4ff2cf1acd69aa710ffb33f4af3ceb198ebac42695d4"
+          },
+          "input_fingerprint": "2c0a660ed72699b6ad3d4ff2cf1acd69aa710ffb33f4af3ceb198ebac42695d4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "MODEL_COMPOSITION_WRITER",
+      "goal": "Own the sole LATEST_MODEL composition pointer throughout W4-W14 material research transactions. Point only to complete audited lawful successors, retain immutable ancestry/Freeze/current V4 baseline, and finish this writer at W14 with exact final composition and lifecycle coverage references.",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "lineage": {
+          "unit": "W03_SCORE_LINEAGE",
+          "projection": [
+            "score_lineage"
+          ]
+        }
+      },
+      "outputs": [
+        "final_model_composition"
+      ],
+      "side_effects": [
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "MODEL_COMPOSITION_WRITER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Own the sole LATEST_MODEL composition pointer throughout W4-W14 material research transactions. Point only to complete audited lawful successors, retain immutable ancestry/Freeze/current V4 baseline, and finish this writer at W14 with exact final composition and lifecycle coverage references.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W03_SCORE_LINEAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/LATEST_MODEL.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "MODEL_COMPOSITION_WRITER",
+            "goal": "Own the sole LATEST_MODEL composition pointer throughout W4-W14 material research transactions. Point only to complete audited lawful successors, retain immutable ancestry/Freeze/current V4 baseline, and finish this writer at W14 with exact final composition and lifecycle coverage references.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W03_SCORE_LINEAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b7cd8c827e0e280dc65a96df6869ad7d77a46135a82eb563ca2aa3d6650c8b3c"
+          },
+          "input_fingerprint": "b7cd8c827e0e280dc65a96df6869ad7d77a46135a82eb563ca2aa3d6650c8b3c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -8651,6 +9164,483 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W04_AUCTION_ENGINE": {
+      "unit_id": "W04_AUCTION_ENGINE",
+      "goal": "Implement and fixture-validate the full target-weight auction component from explicitly bound numerical scores and actual portfolio state: legal held/new names, Cash, fixed G budget, <=15, no minimum K, endogenous deltas and untradable constraints. This forms a material research component, without NAV replay or new score-data binding.",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_capital_auction.py",
+        "tests/test_job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "lineage": {
+          "unit": "W03_SCORE_LINEAGE",
+          "projection": [
+            "score_lineage"
+          ]
+        },
+        "calendar": {
+          "unit": "W02_BENCHMARK_RECEIPT",
+          "projection": [
+            "benchmark_calendar"
+          ]
+        }
+      },
+      "outputs": [
+        "auction_component"
+      ],
+      "side_effects": [
+        "CODE/research/job4_capital_auction.py",
+        "tests/test_job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W04_AUCTION_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement and fixture-validate the full target-weight auction component from explicitly bound numerical scores and actual portfolio state: legal held/new names, Cash, fixed G budget, <=15, no minimum K, endogenous deltas and untradable constraints. This forms a material research component, without NAV replay or new score-data binding.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W03_SCORE_LINEAGE",
+          "W02_BENCHMARK_RECEIPT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_capital_auction.py",
+          "tests/test_job4_capital_auction.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W04_AUCTION_ENGINE",
+            "goal": "Implement and fixture-validate the full target-weight auction component from explicitly bound numerical scores and actual portfolio state: legal held/new names, Cash, fixed G budget, <=15, no minimum K, endogenous deltas and untradable constraints. This forms a material research component, without NAV replay or new score-data binding.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W03_SCORE_LINEAGE",
+              "W02_BENCHMARK_RECEIPT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "d229e639ebe0f2592f71608f7c5212eeef2015466ef1780686f088df9ea58fa0"
+          },
+          "input_fingerprint": "d229e639ebe0f2592f71608f7c5212eeef2015466ef1780686f088df9ea58fa0",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W04_AUCTION_MODEL": {
+      "unit_id": "W04_AUCTION_MODEL",
+      "goal": "Register CAPITAL_AUCTION_CORE_V1 with one exact primary Allocation owner and downstream canonical references in complete successor snapshots. Preserve previous lanes, Freeze, still-valid Candidates and V4 research baseline; source-bind the tested numerical component and record the material formation transaction.",
+      "task_type": "optimize",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json",
+        "CODE/research/job4_capital_auction.py",
+        "tests/test_job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "component": {
+          "unit": "W04_AUCTION_ENGINE",
+          "projection": [
+            "auction_component"
+          ]
+        }
+      },
+      "outputs": [
+        "auction_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W04_AUCTION_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register CAPITAL_AUCTION_CORE_V1 with one exact primary Allocation owner and downstream canonical references in complete successor snapshots. Preserve previous lanes, Freeze, still-valid Candidates and V4 research baseline; source-bind the tested numerical component and record the material formation transaction.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W04_AUCTION_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W04_AUCTION_MODEL",
+            "goal": "Register CAPITAL_AUCTION_CORE_V1 with one exact primary Allocation owner and downstream canonical references in complete successor snapshots. Preserve previous lanes, Freeze, still-valid Candidates and V4 research baseline; source-bind the tested numerical component and record the material formation transaction.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W04_AUCTION_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "2c0a660ed72699b6ad3d4ff2cf1acd69aa710ffb33f4af3ceb198ebac42695d4"
+          },
+          "input_fingerprint": "2c0a660ed72699b6ad3d4ff2cf1acd69aa710ffb33f4af3ceb198ebac42695d4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "MODEL_COMPOSITION_WRITER": {
+      "unit_id": "MODEL_COMPOSITION_WRITER",
+      "goal": "Own the sole LATEST_MODEL composition pointer throughout W4-W14 material research transactions. Point only to complete audited lawful successors, retain immutable ancestry/Freeze/current V4 baseline, and finish this writer at W14 with exact final composition and lifecycle coverage references.",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "MODEL/modules/Allocation_M/V23/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V10/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V25/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "lineage": {
+          "unit": "W03_SCORE_LINEAGE",
+          "projection": [
+            "score_lineage"
+          ]
+        }
+      },
+      "outputs": [
+        "final_model_composition"
+      ],
+      "side_effects": [
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "MODEL_COMPOSITION_WRITER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Own the sole LATEST_MODEL composition pointer throughout W4-W14 material research transactions. Point only to complete audited lawful successors, retain immutable ancestry/Freeze/current V4 baseline, and finish this writer at W14 with exact final composition and lifecycle coverage references.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W03_SCORE_LINEAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/LATEST_MODEL.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "MODEL_COMPOSITION_WRITER",
+            "goal": "Own the sole LATEST_MODEL composition pointer throughout W4-W14 material research transactions. Point only to complete audited lawful successors, retain immutable ancestry/Freeze/current V4 baseline, and finish this writer at W14 with exact final composition and lifecycle coverage references.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W03_SCORE_LINEAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b7cd8c827e0e280dc65a96df6869ad7d77a46135a82eb563ca2aa3d6650c8b3c"
+          },
+          "input_fingerprint": "b7cd8c827e0e280dc65a96df6869ad7d77a46135a82eb563ca2aa3d6650c8b3c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -8675,11 +9665,15 @@
     "W02_BOOK_RECEIPT",
     "W02_BENCHMARK_HELPER",
     "W03_SCORE_LINEAGE",
+    "MODEL_COMPOSITION_WRITER",
     "W02_BENCHMARK_PATCH",
-    "W02_BENCHMARK_RECEIPT"
+    "W02_BENCHMARK_RECEIPT",
+    "W04_AUCTION_ENGINE",
+    "W04_AUCTION_MODEL"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
+    "CODE/research/job4_capital_auction.py",
     "CODE/research/job4_capital_rotation_score.py",
     "CODE/research/job4_opportunity_book.py",
     "CODE/research/job4_rotation_benchmark.py",
@@ -8698,8 +9692,13 @@
     "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
     "MODEL/ARCHITECTURE.md",
+    "MODEL/LATEST_MODEL.md",
+    "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
@@ -8707,6 +9706,9 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+    "tests/test_job4_capital_auction.py",
     "tests/test_job4_capital_rotation_score.py",
     "tests/test_job4_opportunity_book.py",
     "tests/test_job4_rotation_benchmark.py"
@@ -8742,7 +9744,16 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json": "EVIDENCE",
     "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": "DATA_AUTHORITY",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "EVIDENCE",
+    "CODE/research/job4_capital_auction.py": "MODEL_AUTHORITY",
+    "tests/test_job4_capital_auction.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "EVIDENCE",
+    "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V11/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json": "EVIDENCE",
+    "MODEL/LATEST_MODEL.md": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -8750,7 +9761,8 @@
     "SKILLS/rule_audit/SKILL.md",
     "SKILLS/research/SKILL.md",
     "SKILLS/validation/SKILL.md",
-    "SKILLS/data/SKILL.md"
+    "SKILLS/data/SKILL.md",
+    "SKILLS/optimize/SKILL.md"
   ],
   "rollback": {
     "mode": "PINNED_GIT",
@@ -8862,6 +9874,21 @@
       "identity": "OUTPUT:W03_SCORE_LINEAGE",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
       "fingerprint": "bd0363d0039b7aa4a020040fe455cc1591e3b9f4077015cb36f17fd9bffc7d6c"
+    },
+    "OUTPUT:W04_AUCTION_ENGINE": {
+      "identity": "OUTPUT:W04_AUCTION_ENGINE",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+      "fingerprint": "4563aa7ebc18906498fb03f65159922d8410511e4e695e9bf9208b7c523f6929"
+    },
+    "OUTPUT:W04_AUCTION_MODEL": {
+      "identity": "OUTPUT:W04_AUCTION_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+      "fingerprint": "165c9713c75981d5d8612a5b580a7b166f7db73c12b8199a4b694a87f5be8745"
+    },
+    "OUTPUT:MODEL_COMPOSITION_WRITER": {
+      "identity": "OUTPUT:MODEL_COMPOSITION_WRITER",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+      "fingerprint": "ea049ad69cd80450041f902acb000280a86dbde87264b3ce3f33eccfe9f3b17d"
     }
   },
   "checks": [
@@ -9151,6 +10178,25 @@
       ],
       "fingerprint": "51dfb156a51b7560dbe1bfb3a4547f85b566c25945a7855d9ea2e4932137bcd7",
       "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/research/SKILL.md:research_full_regressions",
+      "skill": "SKILLS/research/SKILL.md",
+      "id": "research_full_regressions",
+      "sources": [
+        "tests/test_research_conclusion_regression.py",
+        "tests/test_research_knowledge_ownership.py"
+      ],
+      "inputs": [],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_research_conclusion_regression",
+        "tests.test_research_knowledge_ownership"
+      ],
+      "fingerprint": "00e6360bb42ed3ce5eaa70f48a1b72e0574896dc99424320898a5acfdaf2abf4",
+      "unknown_inputs_fresh_required": true
     }
   ],
   "terminal_plan": {
@@ -9174,7 +10220,8 @@
       "SKILLS/validation/SKILL.md:model_dependencies",
       "SKILLS/validation/SKILL.md:model_candidate_references",
       "SKILLS/validation/SKILL.md:model_reference_ownership",
-      "SKILLS/validation/SKILL.md:model_full_regressions"
+      "SKILLS/validation/SKILL.md:model_full_regressions",
+      "SKILLS/research/SKILL.md:research_full_regressions"
     ],
     "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
     "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
@@ -10561,11 +11608,23 @@
       "OUTPUT:W03_SCORE_LINEAGE": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
         "fingerprint": "bd0363d0039b7aa4a020040fe455cc1591e3b9f4077015cb36f17fd9bffc7d6c"
+      },
+      "OUTPUT:W04_AUCTION_ENGINE": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+        "fingerprint": "4563aa7ebc18906498fb03f65159922d8410511e4e695e9bf9208b7c523f6929"
+      },
+      "OUTPUT:W04_AUCTION_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+        "fingerprint": "165c9713c75981d5d8612a5b580a7b166f7db73c12b8199a4b694a87f5be8745"
+      },
+      "OUTPUT:MODEL_COMPOSITION_WRITER": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+        "fingerprint": "ea049ad69cd80450041f902acb000280a86dbde87264b3ce3f33eccfe9f3b17d"
       }
     },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "d24eaec46ccfde13265a7e25d88d46ca73aa92dc1f38cd3dc18c34edc2396c53"
+  "plan_sha256": "711a439341f3d8f678fbca3f11539e1b9db71b09d3a3fb40c96b589247199395"
 }
