@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 17,
+  "version": 21,
   "amendments": [
     {
       "version": 2,
@@ -323,6 +323,54 @@
       "invalidated_checks": [],
       "added": [
         "W02_PART_2025"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 18,
+      "parent_plan_sha256": "59bc6413aa5c970fe28b8370bb0cf1d809e6284982eca517a32f9b0cf5f98e84",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Shared book foundation is checkpointed; W2 requires source-backed suspension-clock alignment and W3 requires exact inherited factor/interaction/gate/sizing lineage before novel auction formation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BENCHMARK_HELPER"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 19,
+      "parent_plan_sha256": "c75700429b79c379d97177b002380e9dbf5a98286bd38b881a220ffc504e0bc8",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Shared book foundation is checkpointed; W2 requires source-backed suspension-clock alignment and W3 requires exact inherited factor/interaction/gate/sizing lineage before novel auction formation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BENCHMARK_PATCH"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 20,
+      "parent_plan_sha256": "525ff4f28ba70f4e4dc6f636e18bef3c276d95dfb0232a957a7b566d926ad896",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Shared book foundation is checkpointed; W2 requires source-backed suspension-clock alignment and W3 requires exact inherited factor/interaction/gate/sizing lineage before novel auction formation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W02_BENCHMARK_RECEIPT"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 21,
+      "parent_plan_sha256": "5e038bc8f9a1f3115c90a1e55b8dde3f041e16cb291e16e2bf14e5367dfddb2e",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Shared book foundation is checkpointed; W2 requires source-backed suspension-clock alignment and W3 requires exact inherited factor/interaction/gate/sizing lineage before novel auction formation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W03_SCORE_LINEAGE"
       ],
       "subject_unit_id": null
     }
@@ -3846,6 +3894,608 @@
             "sha256": "00f9aea00aca5b4eb9383db9c8b9ce6bcebf607deca67ae386f9b8bf232f3a82"
           },
           "input_fingerprint": "00f9aea00aca5b4eb9383db9c8b9ce6bcebf607deca67ae386f9b8bf232f3a82",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BENCHMARK_HELPER",
+      "goal": "Implement source-clock alignment with only explicitly verified suspension carries; use the existing daily 0050 series by reference, never relabel annual reset or certify strategy data",
+      "task_type": "validation",
+      "reads": [
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+        "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+        "CODE/research/build_job3_revision_0050_total_return.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_benchmark.py",
+        "tests/test_job4_rotation_benchmark.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_RECEIPT",
+          "projection": [
+            "book_readiness"
+          ]
+        }
+      },
+      "outputs": [
+        "benchmark_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_benchmark.py",
+        "tests/test_job4_rotation_benchmark.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BENCHMARK_HELPER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement source-clock alignment with only explicitly verified suspension carries; use the existing daily 0050 series by reference, never relabel annual reset or certify strategy data",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_RECEIPT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_benchmark.py",
+          "tests/test_job4_rotation_benchmark.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BENCHMARK_HELPER",
+            "goal": "Implement source-clock alignment with only explicitly verified suspension carries; use the existing daily 0050 series by reference, never relabel annual reset or certify strategy data",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_RECEIPT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "54cd198a17cee725969546e41d3071ff6aa7472857191a3e9af3f9d119a8f71c"
+          },
+          "input_fingerprint": "54cd198a17cee725969546e41d3071ff6aa7472857191a3e9af3f9d119a8f71c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BENCHMARK_PATCH",
+      "goal": "Generate only the verified five-day suspension reference patch; retain the single canonical official daily total-return series",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+        "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+        "CODE/research/build_job3_revision_0050_total_return.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "CODE/research/job4_rotation_benchmark.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W02_BENCHMARK_HELPER",
+          "projection": [
+            "benchmark_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "benchmark_patch"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+      ],
+      "output_path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BENCHMARK_PATCH",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Generate only the verified five-day suspension reference patch; retain the single canonical official daily total-return series",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BENCHMARK_HELPER"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BENCHMARK_PATCH",
+            "goal": "Generate only the verified five-day suspension reference patch; retain the single canonical official daily total-return series",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BENCHMARK_HELPER"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "67caff70c71fca567536e40e1e888bd814cfba1f73cc1cb774fc615be5440238"
+          },
+          "input_fingerprint": "67caff70c71fca567536e40e1e888bd814cfba1f73cc1cb774fc615be5440238",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W02_BENCHMARK_RECEIPT",
+      "goal": "Verify exact source hashes, five announced suspension dates, matched 2194-session evaluation calendar and endpoint-preserving gross benchmark convention",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+        "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+        "CODE/research/build_job3_revision_0050_total_return.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "CODE/research/job4_rotation_benchmark.py",
+        "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "patch": {
+          "unit": "W02_BENCHMARK_PATCH",
+          "projection": [
+            "benchmark_patch"
+          ]
+        }
+      },
+      "outputs": [
+        "benchmark_calendar"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BENCHMARK_RECEIPT",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Verify exact source hashes, five announced suspension dates, matched 2194-session evaluation calendar and endpoint-preserving gross benchmark convention",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BENCHMARK_PATCH"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BENCHMARK_RECEIPT",
+            "goal": "Verify exact source hashes, five announced suspension dates, matched 2194-session evaluation calendar and endpoint-preserving gross benchmark convention",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BENCHMARK_PATCH"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5a5a01922da335a8ba09b56fa19ef118206383bcad2ca78245b1974f3897418c"
+          },
+          "input_fingerprint": "5a5a01922da335a8ba09b56fa19ef118206383bcad2ca78245b1974f3897418c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W03_SCORE_LINEAGE",
+      "goal": "Map inherited score ownership, interactions, admission gates and target sizing, distinguish source-native/composite/reference/final scores and identify matched causal controls without silently changing existing definitions",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job4_capital_priority.py",
+        "CODE/research/run_job4_baseline_v2_salvage.py",
+        "CODE/research/run_job3_loser_dilution_three_stage.py",
+        "CODE/research/run_job4_im_addreduce_lifecycle.py",
+        "CODE/research/job4_opportunity_book.py",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_RECEIPT",
+          "projection": [
+            "book_readiness"
+          ]
+        }
+      },
+      "outputs": [
+        "score_lineage"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W03_SCORE_LINEAGE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Map inherited score ownership, interactions, admission gates and target sizing, distinguish source-native/composite/reference/final scores and identify matched causal controls without silently changing existing definitions",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_RECEIPT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W03_SCORE_LINEAGE",
+            "goal": "Map inherited score ownership, interactions, admission gates and target sizing, distinguish source-native/composite/reference/final scores and identify matched causal controls without silently changing existing definitions",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_RECEIPT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "e2b081d497aeb367ece19ebfa93e479de619ecb35c05dd755cec1ef5e2956010"
+          },
+          "input_fingerprint": "e2b081d497aeb367ece19ebfa93e479de619ecb35c05dd755cec1ef5e2956010",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -7399,6 +8049,608 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W02_BENCHMARK_HELPER": {
+      "unit_id": "W02_BENCHMARK_HELPER",
+      "goal": "Implement source-clock alignment with only explicitly verified suspension carries; use the existing daily 0050 series by reference, never relabel annual reset or certify strategy data",
+      "task_type": "validation",
+      "reads": [
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+        "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+        "CODE/research/build_job3_revision_0050_total_return.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_benchmark.py",
+        "tests/test_job4_rotation_benchmark.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_RECEIPT",
+          "projection": [
+            "book_readiness"
+          ]
+        }
+      },
+      "outputs": [
+        "benchmark_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_benchmark.py",
+        "tests/test_job4_rotation_benchmark.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BENCHMARK_HELPER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement source-clock alignment with only explicitly verified suspension carries; use the existing daily 0050 series by reference, never relabel annual reset or certify strategy data",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_RECEIPT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_benchmark.py",
+          "tests/test_job4_rotation_benchmark.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BENCHMARK_HELPER",
+            "goal": "Implement source-clock alignment with only explicitly verified suspension carries; use the existing daily 0050 series by reference, never relabel annual reset or certify strategy data",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_RECEIPT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "54cd198a17cee725969546e41d3071ff6aa7472857191a3e9af3f9d119a8f71c"
+          },
+          "input_fingerprint": "54cd198a17cee725969546e41d3071ff6aa7472857191a3e9af3f9d119a8f71c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W02_BENCHMARK_PATCH": {
+      "unit_id": "W02_BENCHMARK_PATCH",
+      "goal": "Generate only the verified five-day suspension reference patch; retain the single canonical official daily total-return series",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+        "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+        "CODE/research/build_job3_revision_0050_total_return.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "CODE/research/job4_rotation_benchmark.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W02_BENCHMARK_HELPER",
+          "projection": [
+            "benchmark_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "benchmark_patch"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+      ],
+      "output_path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BENCHMARK_PATCH",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Generate only the verified five-day suspension reference patch; retain the single canonical official daily total-return series",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BENCHMARK_HELPER"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BENCHMARK_PATCH",
+            "goal": "Generate only the verified five-day suspension reference patch; retain the single canonical official daily total-return series",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BENCHMARK_HELPER"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "67caff70c71fca567536e40e1e888bd814cfba1f73cc1cb774fc615be5440238"
+          },
+          "input_fingerprint": "67caff70c71fca567536e40e1e888bd814cfba1f73cc1cb774fc615be5440238",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W02_BENCHMARK_RECEIPT": {
+      "unit_id": "W02_BENCHMARK_RECEIPT",
+      "goal": "Verify exact source hashes, five announced suspension dates, matched 2194-session evaluation calendar and endpoint-preserving gross benchmark convention",
+      "task_type": "research_data",
+      "reads": [
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+        "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+        "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+        "CODE/research/build_job3_revision_0050_total_return.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "CODE/research/job4_rotation_benchmark.py",
+        "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "patch": {
+          "unit": "W02_BENCHMARK_PATCH",
+          "projection": [
+            "benchmark_patch"
+          ]
+        }
+      },
+      "outputs": [
+        "benchmark_calendar"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W02_BENCHMARK_RECEIPT",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Verify exact source hashes, five announced suspension dates, matched 2194-session evaluation calendar and endpoint-preserving gross benchmark convention",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BENCHMARK_PATCH"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W02_BENCHMARK_RECEIPT",
+            "goal": "Verify exact source hashes, five announced suspension dates, matched 2194-session evaluation calendar and endpoint-preserving gross benchmark convention",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BENCHMARK_PATCH"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5a5a01922da335a8ba09b56fa19ef118206383bcad2ca78245b1974f3897418c"
+          },
+          "input_fingerprint": "5a5a01922da335a8ba09b56fa19ef118206383bcad2ca78245b1974f3897418c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W03_SCORE_LINEAGE": {
+      "unit_id": "W03_SCORE_LINEAGE",
+      "goal": "Map inherited score ownership, interactions, admission gates and target sizing, distinguish source-native/composite/reference/final scores and identify matched causal controls without silently changing existing definitions",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job4_capital_priority.py",
+        "CODE/research/run_job4_baseline_v2_salvage.py",
+        "CODE/research/run_job3_loser_dilution_three_stage.py",
+        "CODE/research/run_job4_im_addreduce_lifecycle.py",
+        "CODE/research/job4_opportunity_book.py",
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_RECEIPT",
+          "projection": [
+            "book_readiness"
+          ]
+        }
+      },
+      "outputs": [
+        "score_lineage"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W03_SCORE_LINEAGE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Map inherited score ownership, interactions, admission gates and target sizing, distinguish source-native/composite/reference/final scores and identify matched causal controls without silently changing existing definitions",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_RECEIPT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W03_SCORE_LINEAGE",
+            "goal": "Map inherited score ownership, interactions, admission gates and target sizing, distinguish source-native/composite/reference/final scores and identify matched causal controls without silently changing existing definitions",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_RECEIPT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "e2b081d497aeb367ece19ebfa93e479de619ecb35c05dd755cec1ef5e2956010"
+          },
+          "input_fingerprint": "e2b081d497aeb367ece19ebfa93e479de619ecb35c05dd755cec1ef5e2956010",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -7420,15 +8672,21 @@
     "W02_PART_2023",
     "W02_PART_2024",
     "W02_PART_2025",
-    "W02_BOOK_RECEIPT"
+    "W02_BOOK_RECEIPT",
+    "W02_BENCHMARK_HELPER",
+    "W03_SCORE_LINEAGE",
+    "W02_BENCHMARK_PATCH",
+    "W02_BENCHMARK_RECEIPT"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
     "CODE/research/job4_capital_rotation_score.py",
     "CODE/research/job4_opportunity_book.py",
+    "CODE/research/job4_rotation_benchmark.py",
     "DATA/DATA_CATALOG.md",
     "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
     "DATA/SOURCE_MANIFEST.md",
+    "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
     "DATA/derived/job4_capital_rotation_20261002/book_2017.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/book_2019.csv.gz",
@@ -7442,12 +8700,16 @@
     "MODEL/ARCHITECTURE.md",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
     "tests/test_job4_capital_rotation_score.py",
-    "tests/test_job4_opportunity_book.py"
+    "tests/test_job4_opportunity_book.py",
+    "tests/test_job4_rotation_benchmark.py"
   ],
   "owner_classes": {
     "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
@@ -7474,7 +8736,13 @@
     "DATA/derived/job4_capital_rotation_20261002/book_2022.csv.gz": "EVIDENCE",
     "DATA/derived/job4_capital_rotation_20261002/book_2023.csv.gz": "EVIDENCE",
     "DATA/derived/job4_capital_rotation_20261002/book_2024.csv.gz": "EVIDENCE",
-    "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz": "EVIDENCE"
+    "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz": "EVIDENCE",
+    "CODE/research/job4_rotation_benchmark.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_benchmark.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": "DATA_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -7574,6 +8842,26 @@
       "identity": "OUTPUT:W02_PART_2025",
       "path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
       "fingerprint": "80a81f62ca00da436b54724c56a9d01ef77973d8c7984a7cc18cd01abd837210"
+    },
+    "OUTPUT:W02_BENCHMARK_HELPER": {
+      "identity": "OUTPUT:W02_BENCHMARK_HELPER",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+      "fingerprint": "7b9d0a904a26ae55964c3ee2fe1b78b4e8c339b97c5a10750ced262beb5718ca"
+    },
+    "OUTPUT:W02_BENCHMARK_PATCH": {
+      "identity": "OUTPUT:W02_BENCHMARK_PATCH",
+      "path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+      "fingerprint": "c0067f5dd70e39ff04eaa48de1b47ef50475c1a2015a98ee2cae11de904d57c3"
+    },
+    "OUTPUT:W02_BENCHMARK_RECEIPT": {
+      "identity": "OUTPUT:W02_BENCHMARK_RECEIPT",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+      "fingerprint": "0f4c71ddf904000cc8df3cc27e7e970736979883a987cb8275851ab834758fef"
+    },
+    "OUTPUT:W03_SCORE_LINEAGE": {
+      "identity": "OUTPUT:W03_SCORE_LINEAGE",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+      "fingerprint": "bd0363d0039b7aa4a020040fe455cc1591e3b9f4077015cb36f17fd9bffc7d6c"
     }
   },
   "checks": [
@@ -9089,11 +10377,27 @@
       "OUTPUT:W02_PART_2025": {
         "path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
         "fingerprint": "80a81f62ca00da436b54724c56a9d01ef77973d8c7984a7cc18cd01abd837210"
+      },
+      "OUTPUT:W02_BENCHMARK_HELPER": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+        "fingerprint": "7b9d0a904a26ae55964c3ee2fe1b78b4e8c339b97c5a10750ced262beb5718ca"
+      },
+      "OUTPUT:W02_BENCHMARK_PATCH": {
+        "path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+        "fingerprint": "c0067f5dd70e39ff04eaa48de1b47ef50475c1a2015a98ee2cae11de904d57c3"
+      },
+      "OUTPUT:W02_BENCHMARK_RECEIPT": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "fingerprint": "0f4c71ddf904000cc8df3cc27e7e970736979883a987cb8275851ab834758fef"
+      },
+      "OUTPUT:W03_SCORE_LINEAGE": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "fingerprint": "bd0363d0039b7aa4a020040fe455cc1591e3b9f4077015cb36f17fd9bffc7d6c"
       }
     },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "59bc6413aa5c970fe28b8370bb0cf1d809e6284982eca517a32f9b0cf5f98e84"
+  "plan_sha256": "d24eaec46ccfde13265a7e25d88d46ca73aa92dc1f38cd3dc18c34edc2396c53"
 }
