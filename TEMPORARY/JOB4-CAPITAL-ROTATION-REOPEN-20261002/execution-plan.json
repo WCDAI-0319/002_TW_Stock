@@ -11704,6 +11704,51 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W04_AUCTION_MODEL": {
+        "state": "DONE",
+        "outputs": {
+          "auction_model_transaction": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+            "sha256": "bf78b9c61e9bf9a148361100da9596f716cfb56f40b7cb96d17588f4a277eeea",
+            "hash_mode": "RAW_BYTES",
+            "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W04_AUCTION_CORE_FORMED",
+            "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W04_CAPITAL_AUCTION_CORE_TRANSACTION",
+            "requires_model_version": true,
+            "economic_replay": false
+          }
+        },
+        "output_fingerprint": "329379e9b2a44495ba1f67ff211fe8476221de57e5e6ab8b3c647ba3fd5fd324",
+        "consumed_inputs": {
+          "component": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754",
+          "component:file:CODE/research/job4_capital_auction.py": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+          "component:file:tests/test_job4_capital_auction.py": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
+          "component:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+        ],
+        "skill": null,
+        "plan_version": 26,
+        "material_effects": {
+          "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json": "8453d380081ac7db4a282a22a4bbf14d4603062298cf4320ed42758944ed8f9f",
+          "MODEL/modules/Sizing/V11/MODULE_VERSION.json": "da64222998494eaaca42818256cea8832d53db7c524982497cdceadfab876c26",
+          "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json": "613e87b1fc3daee45b56e1f9e4336edb5572feba57f50821d883498358eaad8e",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json": "bf78b9c61e9bf9a148361100da9596f716cfb56f40b7cb96d17588f4a277eeea"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fdf6-8bfe-70f3-a487-554921ef8fd6",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -11942,6 +11987,17 @@
         "output_fingerprint": "d429e6144c8eb679831878cb6d111a8212da91b027a86b4fece42c930b2dff67",
         "consumed_inputs": {
           "component": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754"
+        }
+      },
+      {
+        "unit_id": "W04_AUCTION_MODEL",
+        "plan_version": 26,
+        "output_fingerprint": "329379e9b2a44495ba1f67ff211fe8476221de57e5e6ab8b3c647ba3fd5fd324",
+        "consumed_inputs": {
+          "component": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754",
+          "component:file:CODE/research/job4_capital_auction.py": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+          "component:file:tests/test_job4_capital_auction.py": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
+          "component:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499"
         }
       }
     ],

@@ -66,6 +66,6 @@ bounded_repair_checkpoint: 9b39dfdddc181b4912858bfce27b61b28e8e029e
 bounded_repair_evidence: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json
 bounded_repair_evidence_blob: 3e2528b7284359cda54ded190d57c66456b5f98d
 execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json
-execution_plan_blob: cacd8f9fcb84a0faba7597df0de5240272838bdb
+execution_plan_blob: e2176633f49c6f70bf7e8477330e719492f46513
 execution_plan_version: 26
 execution_plan_sha256: 5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548
