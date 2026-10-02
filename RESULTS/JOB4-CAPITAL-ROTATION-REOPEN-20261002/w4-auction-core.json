@@ -1,0 +1,81 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W04_AUCTION_ENGINE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "NUMERICAL_COMPONENT_FIXTURES_PASS__MODEL_REGISTRATION_PENDING_CAPABILITY_AUTHORITY",
+  "source_identity": "CAPITAL_AUCTION_CORE_V1",
+  "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CAPITAL_AUCTION_CORE_V1",
+  "requires_model_version": true,
+  "candidate_formation_count": 1,
+  "baseline_change_count": 0,
+  "formation_event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W04_AUCTION_CORE_FORMED",
+  "materiality_reason": "The new numerical target-vector solver is an executable functional research hypothesis; fixture validation cannot stand in for Module registration or economic replay.",
+  "implementation": [
+    {
+      "path": "CODE/research/job4_capital_auction.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22"
+    },
+    {
+      "path": "tests/test_job4_capital_auction.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db"
+    }
+  ],
+  "parameter_owner": "CODE/research/job4_capital_auction.py::DEFAULT_PARAMETERS; exact primary model definition pending W04_AUCTION_MODEL",
+  "predeclared_procedure": "Legal movable names compete by quality excess over Cash. Deployable fraction depends on the strongest original score, independently of raw candidate count. Excess-weight concentration is a single explicit downstream power. Sub-minimum targets return to Cash with no second normalization. <=15 is a hard guard; K is the result. Locked actual holdings reserve both weight and slots.",
+  "fixtures": {
+    "core_tests": 13,
+    "combined_model_source_book_benchmark_auction_tests": 88,
+    "exit_code": 0,
+    "command": "python -m unittest tests.test_model_version_audit tests.test_model_reference_audit tests.test_model_reference_ownership_audit tests.test_module_dependency_audit tests.test_job4_capital_rotation_score tests.test_job4_opportunity_book tests.test_job4_rotation_benchmark tests.test_job4_capital_auction",
+    "log_sha256": "9574af1d09212358e5df9dee1a74b9ef8d07e592e1a9d99613f4c13c43bbf5e9",
+    "generated_portfolio_states": 40,
+    "unknown_causes": "Explicitly unsupplied rather than invented"
+  },
+  "invariants": [
+    "Long-only actual state and target",
+    "Stocks plus Cash =1",
+    "Target stocks <= fixed G cap",
+    "Actual input and solved holdings <=15",
+    "No minimum holdings/K",
+    "RED cap0 yields Cash unless actual untradable holdings make the constraint infeasible",
+    "Invalid lifecycle -> EXIT; zero of still-legal held stock -> REPLACEMENT; G budget reductions retain their own reason",
+    "No new buy from unavailable/untradable identity"
+  ],
+  "model_registration": {
+    "state": "PENDING_CAPABILITY_AUTHORITY",
+    "planned_unit": "W04_AUCTION_MODEL",
+    "new_snapshot_written": false,
+    "LATEST_changed": false,
+    "current_V4_baseline_unchanged": true,
+    "current_Freeze_unchanged": true,
+    "blocker": "Ownership audit requires the migration after-snapshot set to remain exactly LATEST; it rejects a lawful functional successor even when its migration predecessor is retained unchanged.",
+    "isolated_original_reproduction": "PROVENANCE_MANIFEST_LATEST_SET_MISMATCH",
+    "bounded_proposal": {
+      "tracked_scope": [
+        "tools/model_reference_ownership_audit.py",
+        "tests/test_model_reference_ownership_audit.py"
+      ],
+      "patch_sha256": "42e318541f902a19447e6969cfec0a63fab4439fbff51a088ea5ec5f0193af21",
+      "proposal_runtime_path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ownership-successor-fix.patch",
+      "isolated_tests": 14,
+      "canonical_tool_modified": false,
+      "semantics": "Require all original migration anchors reachable through exact immediate same-module predecessor chains and revalidate original extraction/hash parity; retain forbidden-field/dangling-reference guards."
+    },
+    "authority_reason": "Current research envelope excludes tools; prior one-use planner repair grant is consumed. A fresh explicit bounded tool-repair authorization is needed on the same outer Task/lock."
+  },
+  "manual_check": "candidate_freeze_reverse_completeness",
+  "full_candidate_validation": "UNFINISHED_UNTIL_COMPLETE_SNAPSHOTS_AND_LATEST_PASS",
+  "limitations": [
+    "Numerical component only; no causal replay or performance evidence",
+    "External final-score definition and actual lot state remain caller-owned and must be source-bound before integration",
+    "Cash/floor/concentration/hysteresis defaults are research hypotheses, not calibrated return forecasts or certified release predicates",
+    "Execution fills, simultaneous actual order transitions and pending-state revalidation are future integrated checks",
+    "Run1 D72 exact identity/lot transfer remains unresolved"
+  ],
+  "new_NAV_replay": false,
+  "2026_outcomes_accessed": false,
+  "Freeze_or_production": false
+}
