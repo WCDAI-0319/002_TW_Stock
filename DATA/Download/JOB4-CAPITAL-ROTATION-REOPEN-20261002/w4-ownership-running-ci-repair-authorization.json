@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "current_input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "running_main_base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "observed_main_head": "ca193d5bc9d5164a3479c26b0286fca13ed9f97d",
+  "expected_dispatch_head": "3dd6463bf492c729d2df429bd3954c4c0b6eaa87",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_job": "JOB4",
+  "preserve_research_intent": true,
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "blob": "d953af2109d63c163a4c87e2385c22dd150513a9",
+    "version": 25,
+    "sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Authorize both previously identified same-lock blockers: the bounded W4 model-reference ownership successor repair, and truthful RUNNING-checkpoint CI semantics distinct from terminal CI, then continue W4 registration and W5-W14 without a new task or second preflight."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/model_reference_ownership_audit.py",
+      "tests/test_model_reference_ownership_audit.py",
+      "tools/skill_router.py",
+      ".github/workflows/governance.yml",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tests/test_terminal_workflow_reliability.py",
+      "tests/test_execution_recovery_guards.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-ownership-running-ci-repair-authorization.json"
+    ],
+    "required_repairs": [
+      "Ownership successor semantics: permit a legal functional successor whose unchanged migration ancestry remains reachable through exact same-module immediate predecessors; preserve historical hash/extraction checks and current ownership/reference guards. Do not weaken provenance, predecessor, reference or Candidate/baseline completeness gates.",
+      "RUNNING-checkpoint CI semantics: treat ACTIVE root pointer + matching RUNNING current_task as a truthful nonterminal identity when task_id, base/input, lock and execution-plan authority match. Do not require terminal_manifest or terminal_evidence for this nonterminal path.",
+      "Terminal CI remains a separate fail-closed path and must continue to require the full terminal package, terminal evidence, selected-Skill completion, status/token bindings and all existing release/freeze/model lifecycle gates.",
+      "Do not relabel ACTIVE/RUNNING states merely to satisfy CI. Branch CI deterministically by lifecycle truth; mismatched task/base/input/plan identities must still fail closed.",
+      "Add focused regressions covering valid RUNNING checkpoint recovery, RUNNING identity mismatch rejection, missing/mismatched execution-plan authority rejection where applicable, and unchanged terminal-package enforcement."
+    ],
+    "acceptance": [
+      "Focused ownership-audit regressions pass for original migration history, legal same-module successor ancestry, and rejection of broken/foreign ancestry.",
+      "A truthful RUNNING Job4 checkpoint can pass the nonterminal recovery path without a fabricated terminal manifest while preserving exact task/base/input/plan authority.",
+      "Equivalent identity mismatches still STOP.",
+      "Terminal CI behavior remains fail-closed and continues to reject missing or inconsistent terminal packages.",
+      "After the bounded repairs, register the complete W4 model successors through normal model lifecycle rules and continue W5-W14 under the existing Job4 intent."
+    ],
+    "forbidden": [
+      "CENTRAL/WORKSPACE_POLICY.md mutation",
+      "CENTRAL/SKILL_ROUTING_POLICY.json mutation",
+      "CENTRAL/DISPATCH_CONTRACT.md mutation",
+      "SKILLS/** mutation",
+      "execution planner redesign or new controller",
+      "preflight rerun or RUNNING lock reacquisition",
+      "task/status relabeling used as a CI workaround",
+      "terminal gate weakening, terminal evidence fabrication or fake COMPLETE",
+      "cleanup/slimming/history rewrite",
+      "2026 access",
+      "Freeze/production/Job5/Job6",
+      "primary KPI change or hard-guard relaxation"
+    ]
+  },
+  "required_recovery_sequence": [
+    "Verify remote gpt-dispatch still has this task RUNNING on the original lock/input/thread/checkout and this grant is unconsumed.",
+    "Apply only the authorized ownership-audit and RUNNING-versus-terminal CI repairs in the allowed main paths; keep unrelated governance untouched.",
+    "Run the focused ownership and lifecycle/CI regressions, including negative identity tests and unchanged terminal enforcement.",
+    "Commit bounded repair checkpoints to main without changing the original task_id, RUNNING lock, dispatch input/base identity or research intent.",
+    "Record concise repair evidence and mark this grant consumed exactly once.",
+    "Complete W4 model registration through the normal lifecycle, then continue W5-W14 continuously until a genuine existing stop condition."
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true
+}
