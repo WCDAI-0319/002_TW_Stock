@@ -1,0 +1,58 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "2026_outcomes_accessed": false,
+  "new_strategy_performance_replay": false,
+  "unit_id": "W02_BENCHMARK_HELPER",
+  "status": "EVALUATION_CLOCK_ADAPTER_DEFINED",
+  "canonical_source": {
+    "path": "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+    "sha256": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "manifest_path": "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+    "manifest_sha256": "44261e54a7655a79de412dcad0c522bd59a83d25e2e83d17306f9ed10cba647c"
+  },
+  "allowed_carry_dates": [
+    "2025-06-11",
+    "2025-06-12",
+    "2025-06-13",
+    "2025-06-16",
+    "2025-06-17"
+  ],
+  "source_quote_date": "2025-06-10",
+  "announcement": {
+    "path": "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/splits/0050_2025_4_for_1_official_announcement.html",
+    "sha256": "f4de1fb6598ec234b38e34dcbd45d2ec753c93aafaee68e8c8dccb2525216521",
+    "verified_fields": {
+      "last_trade": true,
+      "suspension_start": true,
+      "suspension_end": true,
+      "resumption": true,
+      "split_four": true
+    }
+  },
+  "convention": "Mark-to-last-traded gross total-return index only during the five announced suspension sessions; continuous normalization at first evaluation close, with no annual reset. This does not infer official fund NAV.",
+  "source_return_convention": "Official daily close; each official cash distribution is reinvested at the ex-date close; official 2025-06-18 1:4 split multiplies units without adding return.",
+  "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+  "adapter_sources": [
+    {
+      "path": "CODE/research/job4_rotation_benchmark.py",
+      "sha256": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775"
+    },
+    {
+      "path": "tests/test_job4_rotation_benchmark.py",
+      "sha256": "224e76de2eb71db4bdf3a84db322f757cc597d0f9d8ca68c2e38bc28f76d3b32"
+    }
+  ],
+  "checks": {
+    "unit_tests": 7,
+    "exit_code": 0,
+    "unknown_missing_quote": "FAIL_CLOSED",
+    "year_boundary": "CONTINUOUS",
+    "quoted_values": "UNCHANGED"
+  },
+  "materiality_reason": "Evaluation calendar representation only; no strategy definition, score, Candidate, baseline, source trust or release change.",
+  "matched_cost_convention": "Deferred to the registered integrated evaluation; this adapter retains the existing gross benchmark source."
+}
