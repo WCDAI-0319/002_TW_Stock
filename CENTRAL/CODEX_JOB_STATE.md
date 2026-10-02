@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Recoverable execution blocker: mandatory Planner cannot compile research units because policy task_classes and runtime task_floors intersect only at governance_repair; legitimate partial bookkeeping also fails outer research versus child Skill check composition. No canonical mutations or plan publication. Await exact authorized Planner compatibility repair outside the current tools-excluding envelope; preserve this same task/input/base/lock. Evidence: tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/recovery-blocker.json
+executor_status: ACTIVE
+executor_note: User-authorized one-time same-lock Planner blocker repair grant published; continue only through the exact repair/rebind/replan sequence, then resume Job4 W0-W14.
 executor_checkpoint: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
@@ -35,3 +35,10 @@ architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
 running_main_base: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 running_input_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
+
+planner_repair_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/planner-blocker-repair-authorization.json
+planner_repair_grant_blob: 313f1bad05f17e0c482a46fd676e835df63cd53f
+planner_repair_grant_consumed: false
+open_problems_payload: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/OPEN_PROBLEMS_UPDATE.md
+open_problems_payload_blob: c7da298240a59ca2f12717ad5dad4c9db0b1de48
+authority_amendment: USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR

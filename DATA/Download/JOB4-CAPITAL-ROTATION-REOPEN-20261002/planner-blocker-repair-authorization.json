@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "current_input_blob": "5d415bd10b272fc5078a97b730a5a40cb18dda67",
+  "running_main_base": "6c83fd318491d3e4bc6cff2cc906c430035006ca",
+  "expected_dispatch_head": "897d63c588efa9f40f5f38747005f550c75e9931",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_job": "JOB4",
+  "preserve_research_intent": true,
+  "planner_plan_published": false,
+  "reason": "Mandatory Planner cannot compile legitimate Job4 research units before W0 because project task classes are passed directly to runtime task floors and outer research check composition rejects lawful child Skill bundles.",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Ok go",
+    "approved_context": "Proceed with the blocker-driven Planner repair and the Open Problems natural-node review discussed immediately before this command."
+  },
+  "one_time_pre_plan_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tools/work_unit_router.py",
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tests/test_lean_validation.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/planner-blocker-repair-authorization.json",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/OPEN_PROBLEMS_UPDATE.md"
+    ],
+    "required_repairs": [
+      "Separate project task/Skill classification from runtime work-unit classification; do not solve by duplicating project task names into runtime task_floors.",
+      "Compile selected Skill checks per child unit/task owner semantics, then deduplicate exact equivalent predicates; outer research class must not reject lawful bookkeeping/validation/optimize child bundles.",
+      "Add regression coverage for research, optimize, validation and bookkeeping units under one research outer task.",
+      "Preserve deterministic capability floors, manual-only runtime gates, child Skill ownership and all original Job4 hard boundaries."
+    ],
+    "forbidden": [
+      "CENTRAL/WORKSPACE_POLICY.md mutation",
+      "CENTRAL/SKILL_ROUTING_POLICY.json mutation",
+      "SKILLS/** mutation",
+      "cleanup/slimming/history rewrite",
+      "model/data/research result execution before Planner repair completes",
+      "2026 access",
+      "Freeze/production/Job5/Job6",
+      "new controller or parallel governance framework"
+    ]
+  },
+  "required_recovery_sequence": [
+    "Verify remote remains same task RUNNING/INTERRUPTED, same current_input_blob, same running_main_base, same executor thread/checkout.",
+    "Perform only the exact Planner compatibility repair and direct regression tests within allowed_main_paths.",
+    "Run targeted Planner/routing regressions plus any directly invalidated existing Planner tests. Do not run unrelated domain replay.",
+    "Commit the repair to main as one bounded blocker-repair checkpoint.",
+    "Atomically rebind the same task lock to that exact new main commit: update CODEX_INPUT.dispatch_base_commit only as needed for the new base, recompute the input blob, and update CODEX_JOB_STATE.dispatch_base_commit, input_hash_or_blob, running_main_base and running_input_blob to match. Preserve task_id, Job4, executor identity, research intent and all hard boundaries.",
+    "Record prior base/input and this grant path/blob in CODEX_JOB_STATE; mark the grant consumed exactly once.",
+    "Ensure the worktree is clean at the rebound base, then run the repaired mandatory Planner and publish its first execution plan normally.",
+    "Write the complete Open Problems payload into CENTRAL/OPEN_PROBLEMS.md as the first lawful bookkeeping work, recording the current natural-node review/fallback without opening cleanup.",
+    "Resume W0-W14 under the original Job4 research intent."
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true
+}
