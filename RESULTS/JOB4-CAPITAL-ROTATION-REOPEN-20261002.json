@@ -1,0 +1,220 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "status": "RUNNING",
+  "grant_blob": "d426db071fae7e8b8705592075df95ff2f858e4b",
+  "dispatch_commit": "b6c5e8a695344483cc0598684f7295843ce33318",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "original_plan_version": 25,
+  "original_plan_sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7",
+  "in_memory_check_refresh": {
+    "version": 26,
+    "parent_plan_sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7",
+    "kind": "CHECKER_OR_POLICY_INVALIDATION",
+    "reason": "Exact user bounded repair grant d426db071fae7e8b8705592075df95ff2f858e4b changes only declared validator and focused regression sources; retain existing intent, owners, units and counters.",
+    "invalidated": [],
+    "invalidated_checks": [
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/validation/SKILL.md:model_full_regressions",
+      "SKILLS/validation/SKILL.md:model_reference_ownership"
+    ],
+    "added": [],
+    "subject_unit_id": null
+  },
+  "in_memory_derived_plan": {
+    "status": "PASS"
+  },
+  "publication_rejection": "actual mutation outside compiled plan",
+  "out_of_compiled_scope": [
+    ".github/workflows/governance.yml",
+    "tests/test_model_reference_ownership_audit.py",
+    "tests/test_workflow_skill_integration_v2.py",
+    "tools/model_reference_ownership_audit.py",
+    "tools/skill_router.py"
+  ],
+  "tracked_planner_unchanged": true,
+  "canonical_plan_unmodified": true,
+  "required_decision": "Add an explicit same-lock bounded grant for only the six follow-up paths in followup_proposal. Preserve original task/input/base/lock, plan unit history, counters and all checks; no Planner redesign, general scope exception, policy change or terminal weakening.",
+  "bounded_repair_status": "FOCUSED_REPAIR_PASS__FULL_GOVERNANCE_NG__REMOTE_CI_PENDING",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "plan_publication_commit": "897b0ba380e68e3a72bd9066d1c2d8038d965b98",
+  "execution_plan_blob": "d953af2109d63c163a4c87e2385c22dd150513a9",
+  "source_hash_mode": "UTF8_LF",
+  "changed_sources": {
+    "tools/model_reference_ownership_audit.py": "b92c884bfbd4788fa51c34c4106174cd49617c115549715a04537fd93e68bc53",
+    "tests/test_model_reference_ownership_audit.py": "6225cf077f783d6a03d39f570bf295419986e9c0a187e704b8ce68abfc091da3",
+    "tools/skill_router.py": "69394d5febc285bc88888c9774bc88082928be5dcf2019e4b264bf716712489a",
+    ".github/workflows/governance.yml": "604f03a9607ece636d4a910ecd1154c789a2582cc97c62ae040d268ba26f73d4",
+    "tests/test_workflow_skill_integration_v2.py": "6f08cd1fbd8a0abea14514a5f98e510a4961d2e6112b1a62c2f7f27760591690"
+  },
+  "validation": {
+    "ownership_original_and_successor_tests": {
+      "status": "PASS",
+      "tests": 14,
+      "red_reproduced": "PROVENANCE_MANIFEST_LATEST_SET_MISMATCH"
+    },
+    "running_checkpoint_focused_regressions": {
+      "status": "PASS",
+      "tests": 13
+    },
+    "responsibility_model_terminal_regressions": {
+      "status": "PASS",
+      "tests": 178,
+      "note": "Full suite completed before the final existing-job-authorization guard; focused 13 tests cover the final guard."
+    },
+    "universal_lifecycle_regressions": {
+      "status": "PASS",
+      "tests": 46,
+      "note": "Final exact-SHA remote run remains required."
+    },
+    "existing_composition_checks": {
+      "status": "PASS",
+      "checks": [
+        "model_version_audit --mode cutover",
+        "module_dependency_audit",
+        "model_reference_audit --profile candidate",
+        "model_reference_ownership_audit"
+      ]
+    },
+    "workflow_projection": "PASS",
+    "responsibility_audit": {
+      "status": "PASS",
+      "total_unresolved": 0
+    },
+    "governance_major_regressions": {
+      "status": "FAIL",
+      "tests": 214,
+      "failures": 39,
+      "errors": 1,
+      "focused_source_diagnosis": {
+        "test_modules": [
+          "tests.test_host_execution_evidence",
+          "tests.test_jev_checkpoints",
+          "tests.test_gov_ai_routing_dot",
+          "tests.test_govauto2_continuation"
+        ],
+        "tests": 82,
+        "failures": 39,
+        "errors": 1,
+        "failure_ids": [
+          "tests.test_host_execution_evidence.HostGuardTests.test_boolean_recovery_never_proves_resume",
+          "tests.test_host_execution_evidence.HostGuardTests.test_consumption_runtime_turn_control_and_tool_all_required",
+          "tests.test_jev_checkpoints.JevCheckpointTests.test_job4_or_job45_keeps_freeze_and_2026_closed",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_16_exact_user_command_allows_unit",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_17_manual_authorization_cannot_carry",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_18_manual_runtime_unavailable_keeps_useful_work",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_19_dot_cannot_bypass_runtime",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_20_manual_codex_cannot_bypass_runtime",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_24_single_writer_running_lock",
+          "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests.test_26_2026_sealed_and_existing_hard_guards",
+          "tests.test_govauto2_continuation.ComposedAuthorityTests.test_reads_objectives_and_limits_from_canonical_owners",
+          "tests.test_govauto2_continuation.ContinuationTests.test_annual_deficit_candidate_continues_then_exhaustion_is_user_gate",
+          "tests.test_govauto2_continuation.ContinuationTests.test_blocked_job_is_not_misreported_as_completed",
+          "tests.test_govauto2_continuation.ContinuationTests.test_capability_backlog_does_not_block_existing_lawful_research",
+          "tests.test_govauto2_continuation.ContinuationTests.test_evidence_dominant_same_job_baseline_adoption_is_lawful",
+          "tests.test_govauto2_continuation.ContinuationTests.test_exhaustion_requires_independent_evidence_and_review",
+          "tests.test_govauto2_continuation.ContinuationTests.test_g_defense_classification_and_matched_evidence (disposition='G_DEFENSE_TRADEOFF_REQUIRES_USER')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_g_defense_classification_and_matched_evidence (disposition='G_DEFENSE_EQUIVALENT_OR_BETTER')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_governance_terminals_cannot_automatically_chain (status='COMPLETE', entry='manual')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_governance_terminals_cannot_automatically_chain (status='COMPLETE', entry='DOT')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_governance_terminals_cannot_automatically_chain (status='BLOCKED', entry='manual')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_governance_terminals_cannot_automatically_chain (status='BLOCKED', entry='DOT')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_governance_terminals_cannot_automatically_chain (status='FAILED', entry='manual')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_governance_terminals_cannot_automatically_chain (status='FAILED', entry='DOT')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_holdings_ceiling_and_uncapped_daily_actions",
+          "tests.test_govauto2_continuation.ContinuationTests.test_job45_material_return_sacrifice_requires_user",
+          "tests.test_govauto2_continuation.ContinuationTests.test_pending_external_and_ci_are_waits (kind='external_pending')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_pending_external_and_ci_are_waits (kind='ci_pending')",
+          "tests.test_govauto2_continuation.ContinuationTests.test_ready_valid_job_starts",
+          "tests.test_govauto2_continuation.ContinuationTests.test_repairable_failure_continues_inside_running_lock",
+          "tests.test_govauto2_continuation.ContinuationTests.test_research_continuation_does_not_authorize_governance_expansion",
+          "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026 (change={'primary_kpi_change': True})",
+          "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026 (change={'freeze_or_production': True})",
+          "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026 (change={'requested_job': 'JOB5'})",
+          "tests.test_govauto2_continuation.ContinuationTests.test_reserved_kpi_freeze_cross_job_and_2026 (change={'request_2026_outcomes': True})",
+          "tests.test_govauto2_continuation.ContinuationTests.test_resume_recoverable_same_task",
+          "tests.test_govauto2_continuation.ContinuationTests.test_running_never_starts_second_writer",
+          "tests.test_govauto2_continuation.ContinuationTests.test_task_complete_can_publish_same_job_delta",
+          "tests.test_govauto2_continuation.ContinuationTests.test_terminal_job_never_silently_reactivates"
+        ],
+        "error_ids": [
+          "tests.test_govauto2_continuation.ContinuationTests.test_jackpot_dependence_is_candidate_only_with_exhausted_tradeoff_gate"
+        ],
+        "unchanged_since_pre_repair_main": "ca193d5bc9d5164a3479c26b0286fca13ed9f97d",
+        "source_identity": {
+          "tools/job_authority.py": true,
+          "tools/job_controller.py": true,
+          "tools/host_execution_evidence.py": true,
+          "tools/work_unit_router.py": true,
+          "tools/gov_ai_routing_audit.py": true,
+          "tools/jev_checkpoints.py": true,
+          "tools/runtime_levels.py": true,
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": true,
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": true,
+          "CENTRAL/ROADMAP.md": true,
+          "CENTRAL/SPEC.md": true,
+          "CENTRAL/SKILL_ROUTING_POLICY.json": true,
+          "CENTRAL/AI_RUNTIME_LEVELS.json": true,
+          "tests/test_host_execution_evidence.py": true,
+          "tests/test_jev_checkpoints.py": true,
+          "tests/test_gov_ai_routing_dot.py": true,
+          "tests/test_govauto2_continuation.py": true
+        },
+        "classification": "PREEXISTING_JOB4_REOPEN_VS_HARDCODED_JOB4_5_FIXTURE_MISMATCH",
+        "cause": "These unchanged tests use live JOB4 authority with hardcoded JOB4_5 state, and one expects job4_5_authorized to become false on prior Job reopen. Existing controller correctly REJECT_CONFLICT on their mismatched identity. No unrelated tool/test/authority repair is authorized."
+      }
+    }
+  },
+  "repairs_applied": [
+    "migration ancestry stays reachable through exact immediate same-module predecessors, with original extraction/hash proof retained",
+    "truthful ACTIVE root / RUNNING current_task CI with exact input, original lock/rebind and published plan; terminal gates retained"
+  ],
+  "research_formation": {
+    "W4_numerical_component": "FORMED_REQUIRES_MODEL_VERSION",
+    "W4_model_registration": "NOT_STARTED_BLOCKED_AT_PLAN_PUBLICATION",
+    "economic_NAV_replay": "NOT_PERFORMED",
+    "LATEST_and_existing_baseline": "UNCHANGED"
+  },
+  "rule_audit": {
+    "Semantic Conflicts": 0,
+    "Logic Conflicts": 1,
+    "AGENTS Conflicts": 0,
+    "WORKSPACE_POLICY Conflicts": 0,
+    "README Responsibility Violations": 0,
+    "Rule/Authority Duplications": 0,
+    "Responsibility Overlaps": 0,
+    "Legacy Residues": 1,
+    "Wrong-location Artifacts": 0,
+    "Version/Generation Conflicts": 0,
+    "Dead/Stale References": 0,
+    "Missing Registrations/Documentation": 0,
+    "Orphan/Redundant Artifacts": 0,
+    "Unexpected Conflicts": 0,
+    "Repairs Applied": 2,
+    "User Decisions Required": 1,
+    "Total Unresolved": 2,
+    "Status": "NG",
+    "finding": "The seven-path bounded repair allowlist excludes execution_planner.py. Its publication/package guards do not consume this separate grant delta. Unchanged major-suite fixtures also hardcode JOB4_5 against current Job4 authority."
+  },
+  "protected": {
+    "policy_skill_routing_dispatch_contract_skills_planner": "UNCHANGED",
+    "original_task_input_base_lock_plan_and_retry_budget": "UNCHANGED",
+    "no_second_preflight": true,
+    "no_new_writer_or_task": true,
+    "uses_2026_outcomes": false,
+    "Freeze_production_Job5_Job6": "NOT_OPENED"
+  },
+  "followup_proposal": {
+    "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/bounded-plan-scope-amendment-proposal.json",
+    "status": "PROPOSAL_ONLY",
+    "additional_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_govauto2_continuation.py"
+    ],
+    "purpose": "Consume the exact already approved bounded delta in the existing scope verifiers, and isolate the four stale governance fixture modules from live active Job assumptions while preserving identity-mismatch and terminal guards."
+  }
+}

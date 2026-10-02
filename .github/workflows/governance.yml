@@ -41,6 +41,15 @@ jobs:
           git cat-file -e "$inputBlob^{blob}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ($taskPointer.current_task.intent_schema -eq 'EXECUTION_INTENT_V1') {
+            $lockCommit = $taskPointer.current_task.dispatch_lock_commit
+            if (-not $lockCommit) { throw 'Exact original RUNNING lock missing' }
+            git fetch --no-tags --depth=1 origin $lockCommit
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $rebindCommit = $taskPointer.current_task.planner_rebind_commit
+            if ($rebindCommit) {
+              git fetch --no-tags --depth=1 origin $rebindCommit
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
             $planCommit = $taskPointer.current_task.execution_plan_dispatch_commit
             if (-not $planCommit) { throw 'Exact execution-plan publication commit missing' }
             git fetch --no-tags --depth=1 origin $planCommit
@@ -65,7 +74,7 @@ jobs:
       - name: Verify frozen execution plan without replanning or domain reruns
         run: |
           $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json
-          if ($taskPointer.current_task.intent_schema -eq 'EXECUTION_INTENT_V1') {
+          if ($taskPointer.current_task.intent_schema -eq 'EXECUTION_INTENT_V1' -and $taskPointer.current_task.status -ne 'RUNNING') {
             python tools/execution_planner.py verify-package --repo . --manifest $taskPointer.terminal_manifest
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }

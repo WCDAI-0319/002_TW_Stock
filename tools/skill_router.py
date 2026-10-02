@@ -727,6 +727,99 @@ def _command_bind_review_sha(args: argparse.Namespace) -> dict[str, Any]:
     return {"bound": True, "task_id": args.task_id, "main_sha": args.main_sha}
 
 
+def verify_running_checkpoint(root, pointer):
+    """Verify nonterminal authority without claiming selected-Skill completion.
+
+    ACTIVE is the Job pointer's truthful lifecycle; RUNNING is the acquired
+    task's lifecycle. Terminal package checks remain in the terminal path.
+    """
+    root = Path(root).resolve()
+    metadata = pointer.get('current_task', {})
+    if (pointer.get('status') != 'ACTIVE' or metadata.get('status') != 'RUNNING'
+            or not pointer.get('task_id') or metadata.get('task_id') != pointer['task_id']
+            or metadata.get('dispatch_base_commit') != pointer.get('base_commit')):
+        raise RoutingError('RUNNING checkpoint task/status/base identity mismatch')
+    if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1':
+        raise RoutingError('RUNNING checkpoint requires exact execution-plan authority')
+    for field in ('input_blob', 'dispatch_lock_commit', 'execution_plan_blob', 'execution_plan_dispatch_commit'):
+        if not re.fullmatch('[0-9a-f]{40}', metadata.get(field, '')):
+            raise RoutingError('RUNNING checkpoint exact authority missing: ' + field)
+    if metadata.get('dispatch_input_blob') != metadata['input_blob']:
+        raise RoutingError('RUNNING checkpoint dispatch input identity mismatch')
+    path = metadata.get('execution_plan_path')
+    if path != 'TEMPORARY/' + pointer['task_id'] + '/execution-plan.json':
+        raise RoutingError('RUNNING checkpoint execution-plan path mismatch')
+
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root, stderr=subprocess.PIPE).decode('utf8').strip()
+
+    def state_at(commit):
+        text = git('show', commit + ':CENTRAL/CODEX_JOB_STATE.md')
+        # Historical same-lock amendments have blank-separated state fields.
+        # Input headers remain contiguous; state ownership covers the full file.
+        return _parse_metadata('\n'.join(line for line in text.splitlines()
+                              if re.match(r'^[a-z_0-9]+:', line)))
+
+    original_text = git('cat-file', 'blob', metadata['input_blob']) + '\n'
+    original = _parse_metadata(original_text)
+    if any(metadata.get(key) != value for key, value in original.items() if key != 'status'):
+        raise RoutingError('RUNNING checkpoint differs from exact dispatch input')
+    publication = metadata['execution_plan_dispatch_commit']
+    published = state_at(publication)
+    if (published.get('status') != 'RUNNING' or published.get('task_id') != pointer['task_id']
+            or published.get('running_main_base') != pointer['base_commit']
+            or published.get('running_input_blob') != metadata['input_blob']
+            or published.get('executor_thread_id') != metadata.get('executor_thread_id')):
+        raise RoutingError('RUNNING checkpoint publication identity mismatch')
+    for field in ('execution_plan_path', 'execution_plan_blob', 'execution_plan_version', 'execution_plan_sha256'):
+        if not metadata.get(field) or metadata[field] != published.get(field):
+            raise RoutingError('RUNNING checkpoint publication plan mismatch: ' + field)
+    if (git('rev-parse', publication + ':' + path) != metadata['execution_plan_blob']
+            or git('rev-parse', publication + ':CENTRAL/CODEX_INPUT.md') != metadata['input_blob']):
+        raise RoutingError('RUNNING checkpoint exact published object mismatch')
+    lock = state_at(metadata['dispatch_lock_commit'])
+    identity = ('task_id', 'task_class', 'target_repo', 'target_branch', 'executor_thread_id', 'execution_checkout')
+    if lock.get('status') != 'RUNNING' or any(lock.get(key) != metadata.get(key) for key in identity):
+        raise RoutingError('RUNNING checkpoint original lock identity mismatch')
+    if (lock.get('running_input_blob') != metadata['input_blob']
+            or lock.get('running_main_base') != pointer['base_commit']):
+        # An explicitly published same-lock rebind is an exact reference, not
+        # an executor-authored replacement input or a second acquisition.
+        rebind = metadata.get('planner_rebind_commit', '')
+        if not re.fullmatch('[0-9a-f]{40}', rebind):
+            raise RoutingError('RUNNING checkpoint lacks exact original-lock rebind')
+        rebound = state_at(rebind)
+        if (rebound.get('status') != 'RUNNING'
+                or any(rebound.get(key) != metadata.get(key) for key in identity)
+                or rebound.get('running_input_blob') != metadata['input_blob']
+                or rebound.get('running_main_base') != pointer['base_commit']
+                or rebound.get('planner_repair_original_lock_commit') != metadata['dispatch_lock_commit']
+                or git('rev-parse', rebind + ':CENTRAL/CODEX_INPUT.md') != metadata['input_blob']):
+            raise RoutingError('RUNNING checkpoint original-lock rebind mismatch')
+    try:
+        from tools import execution_planner as planner
+    except ModuleNotFoundError:
+        import execution_planner as planner
+    plan = json.loads(git('cat-file', 'blob', metadata['execution_plan_blob']))
+    planner.verify_plan(plan)
+    planner.compiled_metadata(metadata, plan, root=root)
+    if (str(plan['version']) != metadata['execution_plan_version']
+            or plan['plan_sha256'] != metadata['execution_plan_sha256']):
+        raise RoutingError('RUNNING checkpoint plan version/hash mismatch')
+    intent = planner.validate_intent({**original, 'input_blob': metadata['input_blob']},
+                                     planner.extract_intent(original_text))
+    if (plan['binding']['intent_sha256'] != planner.digest(intent)
+            or any(plan[field] != intent[field] for field in ('goal', 'priorities', 'authority_envelope',
+                         'hard_boundaries', 'reserved_decisions', 'dynamic_branches'))
+            or plan['terminal_plan']['acceptance'] != intent['acceptance']):
+        raise RoutingError('RUNNING checkpoint plan differs from original intent')
+    return {'status': 'PASS', 'mode': 'RUNNING_CHECKPOINT', 'task_id': pointer['task_id'],
+            'input_blob': metadata['input_blob'], 'base_commit': pointer['base_commit'],
+            'dispatch_lock_commit': metadata['dispatch_lock_commit'],
+            'execution_plan_blob': metadata['execution_plan_blob'], 'plan_version': plan['version'],
+            'terminal_completion_verified': False}
+
+
 def prepare_ci_recovery(root):
     """Materialize exact committed task receipts before selected Backup recovery.
 
@@ -749,6 +842,8 @@ def prepare_ci_recovery(root):
             raise RoutingError('task recovery pointer is not an exact tracked JSON owner: '+str(relative))
         return json.loads(subprocess.check_output(['git','cat-file','blob',entries[relative][1]],cwd=root))
     pointer=committed('CENTRAL/ACTIVE_JOB_CONTRACT.json');metadata=pointer['current_task']
+    if metadata.get('status') == 'RUNNING':
+        return {**verify_running_checkpoint(root, pointer), 'sparse': True, 'materialized_paths': []}
     if any(metadata.get(k)!=pointer.get(k) for k in ('task_id','status')) or metadata.get('dispatch_base_commit')!=pointer.get('base_commit'):
         raise RoutingError('committed task recovery identity mismatch')
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
@@ -826,6 +921,17 @@ def _completion_command(args):
     if args.command=='ci':
         pointer=json.loads((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'))
         metadata=pointer.get('current_task',{})
+        if metadata.get('status') == 'RUNNING':
+            try:
+                from tools.job_authority import load_effective_authority
+            except ModuleNotFoundError:
+                from job_authority import load_effective_authority
+            load_effective_authority(root)
+            verdict = verify_running_checkpoint(root, pointer)
+            result = subprocess.run([sys.executable, '-m', 'unittest', *policy['universal_ci_tests']], cwd=root)
+            if result.returncode: raise RoutingError('universal lifecycle CI failed')
+            return {**verdict, 'universal_lifecycle_integrity': 'PASS',
+                    'selected_skill_completion': 'DEFERRED_TO_TERMINAL'}
         if any(metadata.get(k)!=pointer.get(k) for k in ('task_id','status')) or metadata.get('dispatch_base_commit')!=pointer.get('base_commit'):
             raise RoutingError('CI committed task/status/base identity mismatch')
         manifest_path=pointer['terminal_manifest'];status=pointer['status'];input_blob=metadata['input_blob']

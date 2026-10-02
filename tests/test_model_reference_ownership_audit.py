@@ -18,6 +18,10 @@ from model_reference_ownership_audit import (  # noqa: E402
 )
 
 
+import tempfile
+import model_reference_ownership_audit as ownership
+
+
 class ReferenceOwnershipTests(unittest.TestCase):
     def test_sparse_projection_includes_declared_git_data_without_working_copy(self):
         import subprocess,sys,tempfile
@@ -93,6 +97,64 @@ class ReferenceOwnershipTests(unittest.TestCase):
         corrupt["snapshots"][0]["candidate_entries"][0]["removed"][0]["value"] = "lost"
         self.assertIn("PROVENANCE_EXTRACTION_MISMATCH:" + self.after_path,
                       validate_successor(ROOT, self.before, self.after, self.after_path, corrupt))
+
+
+class OwnershipSuccessorContinuationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory()
+        self.root=Path(self.temporary.name);self.rows=[];snapshots=[]
+        def save(p,data):
+            target=self.root/p;target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(ownership.encoded(data))
+        self.save=save
+        for i in range(10):
+            module=f'M{i}';before_path=f'MODEL/modules/{module}/V1/MODULE_VERSION.json'
+            before={'schema':'MODULE_VERSION_V1','module':module,'version':'V1','architecture_version':'fixture',
+                    'freeze':{'identity':'fixture-freeze'},'lanes':{'Core':{}},'reference_dependencies':{'Core':[]},
+                    'candidates':[],'validation':{'status':'PASS','reference_completeness':'PASS','transaction_id':'fixture-initial'}}
+            save(before_path,before)
+            if i<7:
+                after,row=ownership.slim_snapshot(self.root,before,before_path)
+                save(row['after_snapshot'],after);snapshots.append(row);latest=row['after_snapshot']
+            else:latest=before_path
+            self.rows.append((module,latest))
+        self.manifest={'task_id':ownership.TASK_ID,'canonical_data_authority':ownership.DATA_AUTHORITY,'snapshots':snapshots}
+        save(ownership.MANIFEST,self.manifest)
+        self.latest()
+    def tearDown(self):self.temporary.cleanup()
+    def latest(self):
+        (self.root/'MODEL/LATEST_MODEL.md').write_text('\n'.join(f'| {m} | `{p}` |' for m,p in self.rows),encoding='utf8')
+    def successor(self):
+        prior=self.rows[0][1];data=json.loads((self.root/prior).read_text(encoding='utf8'))
+        data['version']='V3';data['previous_version']=prior
+        data['validation']={'kind':'CANDIDATE_FORMATION','status':'PASS','reference_completeness':'PASS','transaction_id':'fixture-formation'}
+        data['candidates'].append({'candidate_id':'fixture-candidate','identity':'fixture','lifecycle':'CANDIDATE'})
+        out='MODEL/modules/M0/V3/MODULE_VERSION.json';self.save(out,data)
+        self.rows[0]=('M0',out);self.latest()
+        return out,data
+    def test_functional_successor_retains_valid_migration_ancestry(self):
+        self.assertEqual([],ownership.audit(self.root));self.successor()
+        self.assertEqual([],audit(self.root))
+    def test_unchanged_migration_still_passes(self):self.assertEqual([],audit(self.root))
+    def test_severed_or_skipped_predecessor_fails(self):
+        out,data=self.successor();data['previous_version']='MODEL/modules/M0/V1/MODULE_VERSION.json';self.save(out,data)
+        self.assertTrue(any('PREDECESSOR_MISMATCH' in x for x in audit(self.root)))
+    def test_foreign_module_fails(self):
+        out,data=self.successor();data['module']='M1';self.save(out,data)
+        self.assertTrue(any('MODULE_MISMATCH' in x for x in audit(self.root)))
+    def test_ancestor_byte_tamper_fails(self):
+        self.successor();anchor='MODEL/modules/M0/V2/MODULE_VERSION.json'
+        data=json.loads((self.root/anchor).read_text(encoding='utf8'));data['freeze']['identity']='tampered';self.save(anchor,data)
+        self.assertTrue(any('PARITY_MISMATCH' in x or 'HASH_MISMATCH' in x for x in audit(self.root)))
+    def test_orphan_manifest_anchor_fails(self):
+        self.manifest['snapshots'][0]['module']='Absent';self.save(ownership.MANIFEST,self.manifest)
+        self.assertIn('PROVENANCE_MANIFEST_LATEST_SET_MISMATCH',audit(self.root))
+    def test_duplicate_manifest_anchor_fails(self):
+        self.manifest['snapshots'].append(copy.deepcopy(self.manifest['snapshots'][0]));self.save(ownership.MANIFEST,self.manifest)
+        self.assertIn('DUPLICATE_PROVENANCE_SNAPSHOT',audit(self.root))
+    def test_forbidden_current_detail_still_fails(self):
+        out,data=self.successor();data['candidates'][0]['source_hash']='a'*64;self.save(out,data)
+        self.assertTrue(any('FORBIDDEN' in x for x in audit(self.root)))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,11 @@
 import json
+import copy
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +87,196 @@ class WorkflowSkillIntegrationV2Tests(unittest.TestCase):
         self.assertFalse(result.failures, result.failures)
         self.assertFalse(result.errors, result.errors)
         print('execution_planner_product: ' + str(result.testsRun) + ' PASS')
+
+
+class RunningCheckpointCITests(unittest.TestCase):
+    """Use real Git authority objects; terminal completion is a separate path."""
+
+    def setUp(self):
+        from tests.test_execution_planner import compile_units, metadata, intent
+        from tools import execution_planner as ep
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.git('init', '--initial-branch=main')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'checkpoint fixture')
+        self.save('base.txt', 'base')
+        self.git('add', '.')
+        self.git('commit', '-m', 'base')
+        self.base = self.git('rev-parse', 'HEAD')
+        self.md = {**metadata(), 'dispatch_base_commit': self.base}
+        self.source = intent()
+        text = '\n'.join(f'{k}: {v}' for k, v in self.md.items() if k != 'input_blob')
+        text += '\n\n```execution-intent\n' + json.dumps(self.source) + '\n```\n'
+        self.save('CENTRAL/CODEX_INPUT.md', text)
+        self.md['input_blob'] = self.git('hash-object', '-w', 'CENTRAL/CODEX_INPUT.md')
+        lock = {**self.md, 'status': 'RUNNING', 'executor_status': 'ACTIVE',
+                'running_input_blob': self.md['input_blob'], 'running_main_base': self.base}
+        self.state = lock
+        self.save_state()
+        self.git('add', '.')
+        self.git('commit', '-m', 'original lock')
+        self.lock = self.git('rev-parse', 'HEAD')
+        plan = compile_units()
+        plan['binding']['base_commit'] = self.base
+        plan['binding']['input_blob'] = self.md['input_blob']
+        ep._seal(plan)
+        self.plan = plan
+        path = 'TEMPORARY/PLANNER-FIXTURE/execution-plan.json'
+        self.save(path, json.dumps(plan))
+        blob = self.git('hash-object', '-w', path)
+        self.state.update(execution_plan_path=path, execution_plan_blob=blob,
+                          execution_plan_version=str(plan['version']),
+                          execution_plan_sha256=plan['plan_sha256'])
+        self.save_state()
+        self.git('add', '.')
+        self.git('commit', '-m', 'exact plan publication')
+        self.publication = self.git('rev-parse', 'HEAD')
+        self.md.update(status='RUNNING', dispatch_input_blob=self.md['input_blob'],
+                       dispatch_lock_commit=self.lock,
+                       execution_plan_dispatch_commit=self.publication)
+        for k in ('execution_plan_path', 'execution_plan_blob', 'execution_plan_version', 'execution_plan_sha256'):
+            self.md[k] = self.state[k]
+        self.pointer = {'status': 'ACTIVE', 'task_id': self.md['task_id'],
+                        'base_commit': self.base, 'current_task': self.md}
+        self.save_pointer()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.PIPE).decode('utf8').strip()
+
+    def save(self, path, text):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding='utf8')
+
+    def save_pointer(self):
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json', json.dumps(self.pointer))
+
+    def save_state(self):
+        self.save('CENTRAL/CODEX_JOB_STATE.md', '\n'.join(f'{k}: {v}' for k, v in self.state.items()) + '\n')
+
+    def verify(self):
+        from tools import skill_router
+        return skill_router.verify_running_checkpoint(self.root, self.pointer)
+
+    def test_true_running_checkpoint_needs_no_terminal_package(self):
+        result = self.verify()
+        self.assertEqual('RUNNING_CHECKPOINT', result['mode'])
+        self.assertFalse(result['terminal_completion_verified'])
+        self.assertNotIn('terminal_manifest', self.pointer)
+
+    def test_sparse_recovery_accepts_running_without_materializing_terminal(self):
+        from tools import skill_router
+        self.git('add', 'CENTRAL/ACTIVE_JOB_CONTRACT.json')
+        self.git('commit', '-m', 'running checkpoint')
+        self.git('sparse-checkout', 'init', '--no-cone')
+        self.git('sparse-checkout', 'set', '/CENTRAL/')
+        result = skill_router.prepare_ci_recovery(self.root)
+        self.assertEqual('RUNNING_CHECKPOINT', result['mode'])
+        self.assertEqual([], result['materialized_paths'])
+
+    def test_root_task_base_or_status_mismatch_rejected(self):
+        for key, value in [('task_id', 'foreign'), ('base_commit', 'c' * 40), ('status', 'COMPLETE')]:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.pointer)
+                self.pointer[key] = value
+                with self.assertRaises(ValueError): self.verify()
+                self.pointer = original
+
+    def test_dispatch_input_alias_or_exact_input_mismatch_rejected(self):
+        for key in ('input_blob', 'dispatch_input_blob'):
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.pointer)
+                self.pointer['current_task'][key] = 'c' * 40
+                with self.assertRaises((ValueError, subprocess.CalledProcessError)): self.verify()
+                self.pointer = original
+
+    def test_missing_each_plan_authority_field_rejected(self):
+        for key in ('execution_plan_dispatch_commit', 'execution_plan_path', 'execution_plan_blob',
+                    'execution_plan_version', 'execution_plan_sha256'):
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.pointer)
+                self.pointer['current_task'].pop(key)
+                with self.assertRaises(ValueError): self.verify()
+                self.pointer = original
+
+    def test_mismatched_plan_blob_version_or_hash_rejected(self):
+        for key, value in [('execution_plan_blob', 'c' * 40), ('execution_plan_version', '99'),
+                           ('execution_plan_sha256', 'c' * 64)]:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.pointer)
+                self.pointer['current_task'][key] = value
+                with self.assertRaises(ValueError): self.verify()
+                self.pointer = original
+
+    def test_foreign_original_lock_rejected(self):
+        self.pointer['current_task']['dispatch_lock_commit'] = self.base
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)): self.verify()
+
+    def test_publication_with_mismatched_running_identity_rejected(self):
+        self.state['running_input_blob'] = 'c' * 40
+        self.save_state()
+        self.git('add', 'CENTRAL/CODEX_JOB_STATE.md')
+        self.git('commit', '-m', 'foreign publication identity')
+        self.pointer['current_task']['execution_plan_dispatch_commit'] = self.git('rev-parse', 'HEAD')
+        with self.assertRaises(ValueError): self.verify()
+
+    def test_exact_same_lock_rebind_with_historical_blank_fields(self):
+        current = copy.deepcopy(self.state)
+        self.state.update(running_input_blob='c' * 40, running_main_base='d' * 40)
+        self.save_state()
+        self.git('add', 'CENTRAL/CODEX_JOB_STATE.md')
+        self.git('commit', '-m', 'original pre-repair lock fixture')
+        original_lock = self.git('rev-parse', 'HEAD')
+        self.state = current
+        self.save_state()
+        with (self.root / 'CENTRAL/CODEX_JOB_STATE.md').open('a', encoding='utf8') as stream:
+            stream.write('\nplanner_repair_original_lock_commit: ' + original_lock + '\n')
+        self.git('add', 'CENTRAL/CODEX_JOB_STATE.md')
+        self.git('commit', '-m', 'exact same-lock rebind fixture')
+        self.pointer['current_task'].update(dispatch_lock_commit=original_lock,
+                                           planner_rebind_commit=self.git('rev-parse', 'HEAD'))
+        self.assertEqual('PASS', self.verify()['status'])
+        self.pointer['current_task']['planner_rebind_commit'] = self.publication
+        with self.assertRaises(ValueError): self.verify()
+
+    def test_ci_running_executes_universal_integrity_without_terminal_completion(self):
+        from tools import skill_router
+        native_run = subprocess.run
+        def integrity_run(argv, **kwargs):
+            if 'fixture.integrity' in argv:
+                return SimpleNamespace(returncode=0)
+            return native_run(argv, **kwargs)
+        with patch('tools.workflow_policy_projection.verify'), patch('tools.job_authority.load_effective_authority'), patch.object(skill_router, 'load_policy',
+                return_value={'universal_ci_tests': ['fixture.integrity']}), patch.object(skill_router.subprocess, 'run',
+                side_effect=integrity_run) as run:
+            result = skill_router._completion_command(SimpleNamespace(command='ci', repo=str(self.root)))
+        self.assertEqual('RUNNING_CHECKPOINT', result['mode'])
+        self.assertIn('fixture.integrity', run.call_args.args[0])
+        self.assertFalse(result['terminal_completion_verified'])
+
+    def test_running_ci_keeps_existing_job_authorization_gate(self):
+        from tools import skill_router
+        with patch('tools.workflow_policy_projection.verify'), patch.object(skill_router, 'load_policy', return_value={}), \
+                patch('tools.job_authority.load_effective_authority', side_effect=ValueError('active task mismatch')):
+            with self.assertRaisesRegex(ValueError, 'active task mismatch'):
+                skill_router._completion_command(SimpleNamespace(command='ci', repo=str(self.root)))
+
+    def test_terminal_missing_package_is_still_rejected(self):
+        from tools import skill_router
+        self.pointer['status'] = self.pointer['current_task']['status'] = 'COMPLETE'
+        self.save_pointer()
+        with patch('tools.workflow_policy_projection.verify'), patch.object(skill_router, 'load_policy', return_value={}):
+            with self.assertRaises((KeyError, ValueError)):
+                skill_router._completion_command(SimpleNamespace(command='ci', repo=str(self.root)))
+
+    def test_workflow_terminal_plan_verification_remains_lifecycle_guarded(self):
+        text = (ROOT / '.github/workflows/governance.yml').read_text(encoding='utf8')
+        self.assertIn("$taskPointer.current_task.status -ne 'RUNNING'", text)
+        self.assertIn('verify-package --repo . --manifest $taskPointer.terminal_manifest', text)
 
 
 if __name__ == "__main__":

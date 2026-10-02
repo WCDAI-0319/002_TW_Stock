@@ -365,9 +365,51 @@ def audit(root: Path) -> list[str]:
     if manifest is not None:
         if manifest.get("task_id") != TASK_ID or manifest.get("canonical_data_authority") != DATA_AUTHORITY:
             issues.append("PROVENANCE_MANIFEST_IDENTITY_INVALID")
-        declared = {row["after_snapshot"] for row in manifest.get("snapshots", [])}
-        current = {rel for _, rel in rows if json.loads((root / rel).read_text(encoding="utf-8")).get("validation", {}).get("kind") == "REFERENCE_OWNERSHIP_SLIM_ONLY"}
-        if declared != current:
+        declared_rows = manifest.get("snapshots", [])
+        declared = {row["after_snapshot"] for row in declared_rows}
+        if len(declared) != len(declared_rows):
+            issues.append("DUPLICATE_PROVENANCE_SNAPSHOT")
+        reached = set()
+        for module, relative in rows:
+            anchors = {row["after_snapshot"] for row in declared_rows if row["module"] == module}
+            if not anchors:
+                continue
+            seen = set()
+            while relative not in seen:
+                seen.add(relative)
+                target = root / relative
+                if not target.is_file():
+                    issues.append("ANCESTOR_SNAPSHOT_MISSING:" + relative)
+                    break
+                snapshot = json.loads(target.read_text(encoding="utf-8"))
+                if snapshot.get("module") != module:
+                    issues.append("ANCESTOR_MODULE_MISMATCH:" + relative)
+                    break
+                if relative in anchors:
+                    reached.add(relative)
+                    # A future functional successor does not erase migration proof.
+                    # Validate the original extraction against its exact predecessor.
+                    prior = snapshot.get("previous_version")
+                    if not isinstance(prior, str) or not (root / prior).is_file():
+                        issues.append("BEFORE_SNAPSHOT_MISSING:" + relative)
+                        break
+                    before = json.loads((root / prior).read_text(encoding="utf-8"))
+                    if relative != dict(rows).get(module):
+                        issues.extend(validate_successor(root, before, snapshot, relative, manifest))
+                    break
+                match = re.fullmatch(r"(MODEL/modules/[^/]+)/V([1-9][0-9]*)/MODULE_VERSION\.json", relative)
+                prior = snapshot.get("previous_version")
+                if not match or snapshot.get("version") != "V" + match.group(2):
+                    issues.append("ANCESTOR_VERSION_MISMATCH:" + relative)
+                    break
+                expected = match.group(1) + "/V" + str(int(match.group(2)) - 1) + "/MODULE_VERSION.json"
+                if prior != expected:
+                    issues.append("ANCESTOR_PREDECESSOR_MISMATCH:" + relative)
+                    break
+                relative = prior
+            if not anchors <= reached:
+                issues.append("PROVENANCE_ANCHOR_UNREACHABLE:" + module)
+        if declared != reached:
             issues.append("PROVENANCE_MANIFEST_LATEST_SET_MISMATCH")
     return sorted(set(issues))
 
