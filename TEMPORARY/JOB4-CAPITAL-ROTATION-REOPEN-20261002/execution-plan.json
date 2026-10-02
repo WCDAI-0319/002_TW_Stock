@@ -10121,6 +10121,139 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W02_BENCHMARK_HELPER": {
+        "state": "DONE",
+        "outputs": {
+          "benchmark_definition": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+            "sha256": "1a6a458abee2592fd2790c26dadf64b71ca287ff7f47be28fee089f8ad42cee0"
+          }
+        },
+        "output_fingerprint": "f941f4c70a07dc8d6463af16cc0fbff5a00765f8a343c0ed8c0b1860a9a893cc",
+        "consumed_inputs": {
+          "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9",
+          "book:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json": "a697dcc11cf32bf397061c9ba996b6df5459da32b2c9b050ee23150068f626c3"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_rotation_benchmark.py",
+          "tests/test_job4_rotation_benchmark.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+        ],
+        "skill": null,
+        "plan_version": 21,
+        "material_effects": {
+          "CODE/research/job4_rotation_benchmark.py": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775",
+          "tests/test_job4_rotation_benchmark.py": "224e76de2eb71db4bdf3a84db322f757cc597d0f9d8ca68c2e38bc28f76d3b32",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json": "1a6a458abee2592fd2790c26dadf64b71ca287ff7f47be28fee089f8ad42cee0"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W02_BENCHMARK_PATCH": {
+        "state": "DONE",
+        "outputs": {
+          "benchmark_patch": {
+            "path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+            "sha256": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36",
+            "rows": 5,
+            "full_source_copied": false
+          }
+        },
+        "output_fingerprint": "c91245a0a1323b4db0c4b4a218a73c247bcace1ee04662166be24e655a3065bc",
+        "consumed_inputs": {
+          "definition": "f941f4c70a07dc8d6463af16cc0fbff5a00765f8a343c0ed8c0b1860a9a893cc",
+          "definition:file:CODE/research/job4_rotation_benchmark.py": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv"
+        ],
+        "skill": null,
+        "plan_version": 21,
+        "material_effects": {
+          "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W02_BENCHMARK_RECEIPT": {
+        "state": "DONE",
+        "outputs": {
+          "benchmark_calendar": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+            "sha256": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b"
+          }
+        },
+        "output_fingerprint": "d6a70c486e7bb43c0bbbcdb71150f2f7c22527f18ffdb9fc6047bc4751a895d0",
+        "consumed_inputs": {
+          "patch": "c91245a0a1323b4db0c4b4a218a73c247bcace1ee04662166be24e655a3065bc",
+          "patch:file:DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json"
+        ],
+        "skill": null,
+        "plan_version": 21,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W03_SCORE_LINEAGE": {
+        "state": "DONE",
+        "outputs": {
+          "score_lineage": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+            "sha256": "e25fe0d56e8d7d11305358dcc854960d8a47c38058a98e874a7612e7300a427d"
+          }
+        },
+        "output_fingerprint": "55926de25e027ceef69bba7aafbd276e6e963918ea204d7d8a7f71885496123d",
+        "consumed_inputs": {
+          "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+        ],
+        "skill": null,
+        "plan_version": 21,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "e25fe0d56e8d7d11305358dcc854960d8a47c38058a98e874a7612e7300a427d"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -10305,6 +10438,41 @@
         "consumed_inputs": {
           "book": "fad40bb2c1cc9aa38591585e5e765c2e90065657263cf026243748bf5debeba0",
           "book:file:DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574"
+        }
+      },
+      {
+        "unit_id": "W02_BENCHMARK_HELPER",
+        "plan_version": 21,
+        "output_fingerprint": "f941f4c70a07dc8d6463af16cc0fbff5a00765f8a343c0ed8c0b1860a9a893cc",
+        "consumed_inputs": {
+          "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9",
+          "book:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json": "a697dcc11cf32bf397061c9ba996b6df5459da32b2c9b050ee23150068f626c3"
+        }
+      },
+      {
+        "unit_id": "W02_BENCHMARK_PATCH",
+        "plan_version": 21,
+        "output_fingerprint": "c91245a0a1323b4db0c4b4a218a73c247bcace1ee04662166be24e655a3065bc",
+        "consumed_inputs": {
+          "definition": "f941f4c70a07dc8d6463af16cc0fbff5a00765f8a343c0ed8c0b1860a9a893cc",
+          "definition:file:CODE/research/job4_rotation_benchmark.py": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775"
+        }
+      },
+      {
+        "unit_id": "W02_BENCHMARK_RECEIPT",
+        "plan_version": 21,
+        "output_fingerprint": "d6a70c486e7bb43c0bbbcdb71150f2f7c22527f18ffdb9fc6047bc4751a895d0",
+        "consumed_inputs": {
+          "patch": "c91245a0a1323b4db0c4b4a218a73c247bcace1ee04662166be24e655a3065bc",
+          "patch:file:DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36"
+        }
+      },
+      {
+        "unit_id": "W03_SCORE_LINEAGE",
+        "plan_version": 21,
+        "output_fingerprint": "55926de25e027ceef69bba7aafbd276e6e963918ea204d7d8a7f71885496123d",
+        "consumed_inputs": {
+          "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9"
         }
       }
     ],
