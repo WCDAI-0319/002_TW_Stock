@@ -1,0 +1,30 @@
+name: governance
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m unittest tests.test_gpt_dispatch_write_scope tests.test_dispatch_payload_limits tests.test_dispatch_running_lock tests.test_preflight_governance_transition tests.test_remote_governance_verification tests.test_terminal_workflow_reliability tests.test_jev_checkpoints tests.test_model_version_audit tests.test_model_reference_audit tests.test_module_dependency_audit
+      - run: python -m unittest tests.test_preflight_governance_reopen
+      - run: python -m unittest tests.test_research_conclusion_regression tests.test_research_knowledge_ownership tests.test_repository_ownership_audit
+      - run: python -m unittest tests.test_jev_adapter
+      - run: python -m pip install numpy==2.5.3 pandas==3.0.6
+      - run: python -m unittest tests.test_job4_corrective_research tests.test_job4_target_weight_portfolio tests.test_job4_factorial_accounting tests.test_job4_corrective_packaging tests.test_job4_baseline_v2_yellow75 tests.test_job4_baseline_v3_state_beta tests.test_job4_v3_strong_market tests.test_job4_capital_priority tests.test_job4_signal_time_repeat_metadata tests.test_job4_capital_target_reconstruction tests.test_job45_source_unblock tests.test_job45_execution_abstraction tests.test_job45_action10 tests.test_job45_action10_research tests.test_job45_action10_summary
+      - name: Audit conclusions against the push or pull-request base
+        env:
+          CI_AUDIT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if (-not $env:CI_AUDIT_BASE -or $env:CI_AUDIT_BASE -eq ('0' * 40)) { $env:CI_AUDIT_BASE = 'HEAD^' }
+          git cat-file -e "$env:CI_AUDIT_BASE^{commit}" 2>$null
+          if ($LASTEXITCODE -ne 0) { git fetch --no-tags origin $env:CI_AUDIT_BASE }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/research_conclusion_regression_audit.py
+      - run: python tools/model_version_audit.py --repo . --mode governance
+      - run: python tools/model_version_audit.py --repo . --mode cutover
+      - run: python tools/model_reference_audit.py --repo . --profile candidate
+      - run: python tools/repository_ownership_audit.py
+      - run: git diff --check

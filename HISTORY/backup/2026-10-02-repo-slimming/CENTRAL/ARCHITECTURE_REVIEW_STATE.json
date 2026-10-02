@@ -1,0 +1,42 @@
+{
+  "architecture_review_due": false,
+  "architecture_review_due_at": null,
+  "architecture_review_due_reasons": [],
+  "completed_boundary_review": {
+    "baseline_main_sha": "c5ff3aed2138df194506a8946adcc24493f3528a",
+    "branch": "task/govauto2-20261001",
+    "covered_due_reasons": [
+      "roadmap_phase"
+    ],
+    "evidence": "RESULTS/GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930.md",
+    "findings": [
+      "SPEC owns project objectives/limits, ROADMAP owns Job rules; thin pointer runtime only.",
+      "Supervisor is pure permission resolver; all hosts share canonical input, lock and guards.",
+      "No new scheduler, background service, AI routing policy, Model/DATA owner or Jev authority.",
+      "Historical terminal pointer hash verified; model representation and research conclusions preserved."
+    ],
+    "integrated_main_sha": "c138152c232f840a477a3b2856176fabfabbe584",
+    "reset_policy": "Completed embedded review consumes the existing DUE signals; the same outer governance terminal is not self-counted or rearmed from pre-lock cache.",
+    "reviewed_at": "2026-09-30T23:35:39.984203+00:00",
+    "status": "COMPLETE",
+    "task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930"
+  },
+  "counted_task_ids_since_review": [
+    "GOV-AI-ROUTING-61SOL-DOT-SUPERVISOR-20261001",
+    "GOV-AI-DOT61-POSTCHECK-20261001",
+    "GOV-EXECUTION-HANDOFF-RECOVERY-GUARDS-20261001",
+    "GOV-RECOVERY-GUARDS-FINAL-ACCEPTANCE-20261001",
+    "GOV-EXACT-REF-PUBLICATION-GUARDS-20261001",
+    "GOV-GOVERNANCE-RECONCILE-RETENTION-CLEANUP-20261001",
+    "GOV-BOUNDED-AUTO-RETRY-ROOTCAUSE-20261001",
+    "GOV-AI-WORKUNIT-ROUTING-SMOKE-20261002",
+    "GOV-SINGLE-RESPONSIBILITY-LEAN-VALIDATION-20261002",
+    "GOV-PRIOR-JOB-REOPEN-PATH-20261002"
+  ],
+  "last_architecture_review_at": "2026-09-30T23:35:39.984203Z",
+  "last_architecture_review_main_sha": "c138152c232f840a477a3b2856176fabfabbe584",
+  "last_architecture_review_task_id": "GOV-AUTONOMOUS-JOB-GOVERNANCE-V2-20260930",
+  "last_reviewed_roadmap_phase": "JOB4_5",
+  "qualifying_dispatch_count_since_review": 10,
+  "schema_version": 2
+}

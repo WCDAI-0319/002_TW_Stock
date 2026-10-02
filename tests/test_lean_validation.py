@@ -309,6 +309,53 @@ class SelectedValidationDomainGuardTests(unittest.TestCase):
 
 
 class BackupPostcheckTests(unittest.TestCase):
+    def test_exact_base_tree_pack_restores_without_retaining_ancestor_history(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            outer=Path(temporary);source=outer/'source';source.mkdir()
+            def git(root,*a,**kw):return subprocess.check_output(['git',*a],cwd=root,**kw)
+            for name in ('source','fresh'):
+                root=outer/name;root.mkdir(exist_ok=True)
+                git(root,'init','--initial-branch=main');git(root,'config','core.autocrlf','false')
+                git(root,'config','user.name','fixture');git(root,'config','user.email','fixture@example.invalid')
+            original=source/'original.txt';original.write_bytes(b'parent\n')
+            git(source,'add','.');git(source,'commit','-m','parent')
+            parent=git(source,'rev-parse','HEAD',text=True).strip()
+            raw=b'exact original\n';original.write_bytes(raw)
+            git(source,'add','.');git(source,'commit','-m','base')
+            base=git(source,'rev-parse','HEAD',text=True).strip();tree=git(source,'rev-parse','HEAD^{tree}',text=True).strip()
+            blob=git(source,'rev-parse','HEAD:original.txt',text=True).strip()
+            pack=git(source,'pack-objects','--stdout',input=(base+'\n'+tree+'\n'+blob+'\n').encode())
+            fresh=outer/'fresh';(fresh/'current.txt').write_bytes(b'current canonical\n')
+            git(fresh,'add','.');git(fresh,'commit','-m','current root')
+            folder=fresh/'HISTORY/backup/current';folder.mkdir(parents=True)
+            archive=folder/'base-tree.pack';archive.write_bytes(pack)
+            record={'source':'original.txt','rollback_mode':'PINNED_GIT','git_blob':blob,'raw_representation':'GIT_BYTES','bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+            backup={'task_id':'FIXTURE','base_commit':base,'input_blob':'b'*40,'files':[record],
+                'base_archive':{'path':'HISTORY/backup/current/base-tree.pack','bytes':len(pack),'sha256':hashlib.sha256(pack).hexdigest(),'base_tree':tree,'history_boundary':base}}
+            (folder/'manifest.json').write_text(json.dumps(backup))
+            terminal={'task_id':'FIXTURE','base_commit':base,'authorized_input_blob':'b'*40,'backup_manifest':'HISTORY/backup/current/manifest.json'}
+            (fresh/'terminal.json').write_text(json.dumps(terminal))
+            spec=importlib.util.spec_from_file_location('backup_restore',ROOT/'SKILLS/backup/check.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            archive.write_bytes(pack+b'tamper')
+            with self.assertRaisesRegex(ValueError,'archive'):
+                module.restore_base(fresh,'terminal.json')
+            archive.write_bytes(pack)
+            self.assertTrue(module.restore_base(fresh,'terminal.json')['restored'])
+            self.assertEqual(raw,git(fresh,'show',base+':original.txt'))
+            self.assertNotEqual(0,subprocess.run(['git','cat-file','-e',parent],cwd=fresh,capture_output=True).returncode)
+            self.assertEqual(0,subprocess.run(['git','fsck','--connectivity-only'],cwd=fresh,capture_output=True).returncode)
+            self.assertEqual('PASS',module.verify(fresh,'terminal.json')['status'])
+            parts=[]
+            for index,content in enumerate((pack[:len(pack)//2],pack[len(pack)//2:])):
+                part=folder/('base-tree.part'+str(index));part.write_bytes(content)
+                parts.append({'path':part.relative_to(fresh).as_posix(),'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()})
+            backup['base_archive'].pop('path');backup['base_archive']['parts']=parts
+            (folder/'manifest.json').write_text(json.dumps(backup));archive.unlink()
+            self.assertFalse(module.restore_base(fresh,'terminal.json')['restored'])
+            (fresh/parts[0]['path']).write_bytes(b'wrong part')
+            with self.assertRaisesRegex(ValueError,'archive part'):
+                module.restore_base(fresh,'terminal.json')
+
     def test_raw_restore_passes_but_same_hash_external_path_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             outer=Path(temporary);root=outer/'repo';root.mkdir()
@@ -325,6 +372,20 @@ class BackupPostcheckTests(unittest.TestCase):
             (root/'terminal.json').write_text(json.dumps(terminal))
             spec=importlib.util.spec_from_file_location('backup_skill',ROOT/'SKILLS/backup/check.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             self.assertEqual('PASS',module.verify(root,'terminal.json')['status'])
+            # A classified redundant generation has one pinned rollback index,
+            # rather than another physical backup copy. Raw CRLF must survive.
+            pinned_raw=raw.replace(b'\n',b'\r\n')
+            row.pop('backup');row.update(rollback_mode='PINNED_GIT',
+                git_blob=git('rev-parse',base+':original.txt'),
+                raw_representation='LF_TO_CRLF',bytes=len(pinned_raw),
+                sha256=hashlib.sha256(pinned_raw).hexdigest())
+            path.write_text(json.dumps(backup))
+            self.assertEqual('PASS',module.verify(root,'terminal.json')['status'])
+            row['git_blob']='a'*40;path.write_text(json.dumps(backup))
+            with self.assertRaisesRegex(ValueError,'blob'):
+                module.verify(root,'terminal.json')
+            row.pop('rollback_mode');row.pop('git_blob');row.pop('raw_representation')
+            row.update(backup='HISTORY/backup/current/original.txt',bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
             (outer/'external.txt').write_bytes(raw);row['backup']='../external.txt';path.write_text(json.dumps(backup))
             with self.assertRaisesRegex(ValueError,'outside|relative'):
                 module.verify(root,'terminal.json')

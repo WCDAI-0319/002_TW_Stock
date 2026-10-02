@@ -1,12 +1,24 @@
 import csv
 import tempfile
 import unittest
+import subprocess
+import sys
 from pathlib import Path
 
 from tools.module_dependency_audit import audit_dependencies
 
 
 class ModuleDependencyAuditTests(unittest.TestCase):
+    def test_skill_repo_cli_preserves_effective_set_fail_closed(self):
+        repo = Path(__file__).resolve().parents[1]
+        result = subprocess.run([sys.executable, '-B', str(repo / 'tools/module_dependency_audit.py'),
+                                 '--repo', str(repo)], capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        with tempfile.TemporaryDirectory() as missing:
+            result = subprocess.run([sys.executable, '-B', str(repo / 'tools/module_dependency_audit.py'),
+                                     '--repo', missing], capture_output=True, text=True)
+            self.assertNotEqual(0, result.returncode)
+
     def manifest(self, root):
         path = Path(root) / 'manifest.csv'
         with path.open('w', newline='', encoding='utf-8') as f:

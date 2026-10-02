@@ -20,6 +20,28 @@ Backup verifies that every listed source can be restored byte-for-byte. Governan
 
 Current pre-lock/aborted external snapshots and canonical post-lock backups remain distinct. A validator grants no movement authority. For approved redundant-backup deduplication, exact retained bytes and a pinned Git rollback may replace another physical copy; retain the row inventory and raw-byte verification. Other governance edits keep the scoped originals and manifest.
 
+A pinned row uses `rollback_mode: PINNED_GIT`, its exact base `git_blob`, raw
+byte count/SHA256, and `raw_representation: GIT_BYTES` or `LF_TO_CRLF`. The owned
+post-check reconstructs and hashes the raw original from that exact base object;
+it never accepts an unverified external path. Mixed raw bytes that cannot be
+reconstructed keep a physical scoped original. This index is the current task's
+rollback artifact, not another copy of retired backup generations.
+
+When an authorized history rewrite removes the original base from remote refs,
+the same current rollback index may bind one `base_archive`: an exact Git pack
+containing the original base commit/tree and originals missing from the retained
+canonical tree. Bind its repo-relative path, byte count/SHA256, exact `base_tree`
+and `history_boundary` (the unchanged task base). A large pack is one serialized
+archive in ordered `parts`, each with its own path/bytes/SHA256 and a combined
+bytes/SHA256 binding; do not retain an additional unsplit pack. Retained canonical Git objects
+supply the other tree payloads. The selected Backup procedure may explicitly run
+`check.py --restore-base` before the normal check in a fresh recovery checkout.
+It verifies the binding, restores Git objects, bounds that original commit as a
+shallow root, checks connectivity, and changes no branch/control ref or authority.
+The full earlier history remains in the verified external pre-slim snapshot.
+Normal tasks keep the existing exact-base fetch. This mechanism preserves raw
+rollback checks without retaining obsolete ancestor history on GitHub.
+
 ## Complete procedure and completion evidence
 
 Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.md`.

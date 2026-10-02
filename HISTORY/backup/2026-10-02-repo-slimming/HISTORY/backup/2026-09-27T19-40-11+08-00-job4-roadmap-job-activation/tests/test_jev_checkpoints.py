@@ -1,0 +1,239 @@
+import json
+import unittest
+from pathlib import Path
+
+from tools.jev_checkpoints import (
+    CHECKPOINTS,
+    DATA_READINESS_FIELDS,
+    MODEL_READINESS_FIELDS,
+    CheckpointError,
+    audit_manifest,
+    evaluate_checkpoint,
+    fingerprint_input,
+    load_jev_policy,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def complete_manifest():
+    records = []
+    for name, spec in CHECKPOINTS.items():
+        records.append(
+            {
+                "checkpoint": name,
+                "decision_class": spec["decision_class"],
+                "risk_level": spec["risk_level"],
+                "state": "SKIPPED",
+                "jev_invoked": False,
+                "input_scope": "test fixture only",
+                "input_evidence_hashes_or_compact_fingerprint": {"sha256": "a" * 64},
+                "input_fingerprint": "a" * 64,
+                "result": None,
+                "confidence_or_uncertainty": None,
+                "deterministic_facts": {"fixture": True},
+                "advisory_effect": "NONE",
+                "override_or_fallback": "DETERMINISTIC_FALLBACK",
+                "material_effect": False,
+                "skip_reason": "jev_unavailable",
+            }
+        )
+    return {
+        "schema_version": 1,
+        "task_id": "TEST-TASK",
+        "plausible_next_step": True,
+        "checkpoints": records,
+        "model_readiness": {key: "UNKNOWN" for key in MODEL_READINESS_FIELDS},
+        "data_readiness": {
+            key: ({"PIT_PROXY_RESEARCH_ONLY": "MATERIAL_TO_INTERPRETATION"} if key == "gap_impact_classification" else "UNKNOWN")
+            for key in DATA_READINESS_FIELDS
+        },
+        "next_runtime_recommendation": {
+            "next_task_type": "bounded_governance_followup",
+            "gpt_coordinator_model_class": "Sol",
+            "gpt_reasoning_level": "high",
+            "codex_execution_profile": "high_reasoning_governance",
+            "rationale": "fixture recommendation",
+            "context_scope": ["CENTRAL/CURRENT_STATUS.md"],
+            "cold_paths_to_avoid": ["DATA/Initials/"],
+            "expected_workload": "semantic",
+            "escalation_condition": "scope changes materially",
+            "jev_start_and_decision_classes": ["TASK_START_CONTEXT"],
+            "supporting_evidence_hashes": {},
+            "advisory_only": True,
+        },
+    }
+
+
+class JevCheckpointTests(unittest.TestCase):
+    def test_low_confidence_low_risk_advice_is_retained_with_uncertainty(self):
+        record = evaluate_checkpoint(
+            checkpoint="TASK_START_CONTEXT",
+            input_scope={"paths": ["README.md"]},
+            evidence_hashes={"README.md": "1" * 64},
+            deterministic_facts={"lawful_path": "incremental_read"},
+            adviser=lambda _: {"result": "prioritize README", "confidence": 0.42},
+        )
+
+        self.assertEqual("INVOKED", record["state"])
+        self.assertEqual(0.42, record["confidence_or_uncertainty"])
+        self.assertEqual("ADVISORY_MAY_INFORM_ROUTING", record["advisory_effect"])
+        self.assertTrue(record["jev_invoked"])
+
+    def test_high_risk_advice_is_triage_only_and_cannot_authorize_action(self):
+        record = evaluate_checkpoint(
+            checkpoint="CLEANUP_QUARANTINE_TRIAGE",
+            input_scope={"items": ["unique-evidence"]},
+            evidence_hashes={"manifest": "2" * 64},
+            deterministic_facts={"approval_required": True},
+            adviser=lambda _: {"result": "delete it", "confidence": 0.99, "authorizes_deletion": True},
+        )
+
+        self.assertEqual("FLAG_OR_TRIAGE_ONLY", record["advisory_effect"])
+        self.assertEqual("DETERMINISTIC_WINS", record["override_or_fallback"])
+        self.assertIn("authorizes_deletion", record["deterministic_facts"]["rejected_advisory_fields"])
+
+    def test_exact_deterministic_conflict_wins_over_jev(self):
+        record = evaluate_checkpoint(
+            checkpoint="MODEL_READINESS",
+            input_scope={"candidate": "C1"},
+            evidence_hashes={"lineage": "3" * 64},
+            deterministic_facts={"pit_status": "PIT_PROXY_RESEARCH_ONLY"},
+            adviser=lambda _: {"result": "PIT certified", "confidence": 0.91},
+            deterministic_conflict=True,
+        )
+
+        self.assertEqual("DETERMINISTIC_WINS", record["override_or_fallback"])
+        self.assertEqual("ADVISORY_RETAINED_NONAUTHORITATIVE", record["advisory_effect"])
+
+    def test_unavailable_or_malformed_adviser_uses_nonblocking_fallback(self):
+        unavailable = evaluate_checkpoint(
+            checkpoint="MULTI_PATH_NEXT_ACTION", input_scope={"paths": ["a", "b"]},
+            evidence_hashes={}, deterministic_facts={"both_lawful": True}, adviser=None,
+        )
+        malformed = evaluate_checkpoint(
+            checkpoint="MULTI_PATH_NEXT_ACTION", input_scope={"paths": ["a", "b"]},
+            evidence_hashes={}, deterministic_facts={"both_lawful": True}, adviser=lambda _: {"confidence": 4},
+        )
+
+        self.assertEqual("jev_unavailable", unavailable["skip_reason"])
+        self.assertEqual("malformed_output", malformed["skip_reason"])
+        self.assertEqual("DETERMINISTIC_FALLBACK", malformed["override_or_fallback"])
+
+    def test_identical_class_and_evidence_reuses_cached_result(self):
+        calls = []
+        cache = {}
+        args = {
+            "checkpoint": "TASK_START_CONTEXT",
+            "input_scope": {"files": ["README.md"]},
+            "evidence_hashes": {"README.md": "4" * 64},
+            "deterministic_facts": {"scope": "bounded"},
+            "adviser": lambda _: (calls.append(1) or {"result": "read README", "confidence": 0.7}),
+            "cache": cache,
+        }
+        first = evaluate_checkpoint(**args)
+        second = evaluate_checkpoint(**args)
+
+        self.assertEqual("INVOKED", first["state"])
+        self.assertEqual("REUSED", second["state"])
+        self.assertEqual(1, len(calls))
+        self.assertEqual(first["result"], second["result"])
+
+    def test_changed_evidence_invalidates_cached_result(self):
+        calls = []
+        cache = {}
+        common = {
+            "checkpoint": "TASK_START_CONTEXT",
+            "input_scope": {"files": ["README.md"]},
+            "deterministic_facts": {},
+            "adviser": lambda _: (calls.append(1) or {"result": "read README", "confidence": 0.7}),
+            "cache": cache,
+        }
+        evaluate_checkpoint(**common, evidence_hashes={"README.md": "5" * 64})
+        changed = evaluate_checkpoint(**common, evidence_hashes={"README.md": "6" * 64})
+
+        self.assertEqual("INVOKED", changed["state"])
+        self.assertEqual(2, len(calls))
+
+    def test_changed_deterministic_facts_invalidate_cached_result(self):
+        calls = []
+        cache = {}
+        common = {
+            "checkpoint": "TASK_START_CONTEXT",
+            "input_scope": {"files": ["README.md"]},
+            "evidence_hashes": {},
+            "adviser": lambda _: (calls.append(1) or {"result": "read README", "confidence": 0.7}),
+            "cache": cache,
+        }
+        evaluate_checkpoint(**common, deterministic_facts={"gate": "A"})
+        changed = evaluate_checkpoint(**common, deterministic_facts={"gate": "B"})
+
+        self.assertEqual("INVOKED", changed["state"])
+        self.assertEqual(2, len(calls))
+
+    def test_skip_must_name_an_explicit_reason_and_keep_deterministic_fallback(self):
+        record = evaluate_checkpoint(
+            checkpoint="BLOCKED_PRECHECK", input_scope={"blocker": "CI pending"},
+            evidence_hashes={}, deterministic_facts={"retry_possible": True},
+            skip_reason="deterministic_unique_answer",
+        )
+        self.assertEqual("SKIPPED", record["state"])
+        self.assertEqual("deterministic_unique_answer", record["skip_reason"])
+        self.assertEqual("DETERMINISTIC_FALLBACK", record["override_or_fallback"])
+
+    def test_manifest_requires_every_lifecycle_checkpoint(self):
+        manifest = complete_manifest()
+        manifest["checkpoints"].pop()
+        with self.assertRaisesRegex(CheckpointError, "checkpoint coverage"):
+            audit_manifest(manifest)
+
+    def test_manifest_keeps_readiness_dimensions_independent(self):
+        manifest = complete_manifest()
+        manifest["data_readiness"].pop("pit_certified")
+        with self.assertRaisesRegex(CheckpointError, "pit_certified"):
+            audit_manifest(manifest)
+
+    def test_manifest_requires_next_runtime_recommendation_for_plausible_next_step(self):
+        manifest = complete_manifest()
+        manifest["next_runtime_recommendation"].pop("context_scope")
+        with self.assertRaisesRegex(CheckpointError, "context_scope"):
+            audit_manifest(manifest)
+
+    def test_policy_load_has_no_universal_confidence_permission_gate(self):
+        policy = load_jev_policy(ROOT / "CENTRAL" / "SKILL_ROUTING_POLICY.json")
+        self.assertIsNone(policy["confidence"].get("universal_threshold"))
+        self.assertEqual("metadata_only", policy["confidence"]["semantics"])
+
+    def test_completed_roadmap_rephase_preserves_completed_job3(self):
+        contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
+        authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
+
+        self.assertEqual("COMPLETE", contract["status"])
+        self.assertEqual("GOV-ROADMAP-JOB45-BENCHMARK-CAPTURE-REPHASE-20260927", contract["task_id"])
+        self.assertEqual("JOB3", contract["mainline_job"])
+        self.assertNotIn("active_task_id", authorization)
+        self.assertFalse(authorization["job4_authorized"])
+        self.assertFalse(authorization["job4_5_authorized"])
+        self.assertEqual("COMPLETE", authorization["last_completed_task_status"])
+
+    def test_terminal_governance_keeps_job4_job45_and_2026_closed(self):
+        authorization = json.loads((ROOT / "CENTRAL" / "MAINLINE_AUTHORIZATION.json").read_text(encoding="utf-8"))
+
+        self.assertNotIn("job3_5_authorized", authorization)
+        self.assertFalse(authorization["job4_authorized"])
+        self.assertFalse(authorization["job4_5_authorized"])
+        self.assertFalse(authorization["uses_2026_outcomes"])
+        current = (ROOT / "CENTRAL" / "CURRENT_STATUS.md").read_text(encoding="utf-8")
+        self.assertIn("JOB3FBM", current.split("## Next Gate", 1)[1])
+        self.assertIn("No Job4 or Job4.5 READY was published", current)
+
+    def test_fingerprint_is_stable_under_object_key_order(self):
+        first = fingerprint_input("TASK_START_CONTEXT", {"b": 2, "a": 1}, {"x": "7" * 64})
+        second = fingerprint_input("TASK_START_CONTEXT", {"a": 1, "b": 2}, {"x": "7" * 64})
+        self.assertEqual(first, second)
+        self.assertEqual(64, len(first))
+
+
+if __name__ == "__main__":
+    unittest.main()

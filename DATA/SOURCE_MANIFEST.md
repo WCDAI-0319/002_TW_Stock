@@ -1,5 +1,22 @@
 # Source Manifest
 
+## Repository representation cleanup (2026-10-02)
+
+`DATA/derived/gov_repo_github_slimming_20261002/` records the task-bound,
+file-level retention and raw-hash inventories. Derived-payload consumers use
+relative references to the retained canonical payload; their original paths,
+schemas, availability rules, fingerprints and research meanings are unchanged.
+Separately timed forward-PIT observations remain separate evidence identities.
+No source adoption, PIT certification, replay or 2026 outcome access occurs.
+
+The preserved historical Job4 replay implementation now has one physical owner:
+`CODE/research/historical/job4_baseline_v2_run_job4_target_weight_portfolio.py`.
+Its original backup path in immutable snapshots is a historical Git-source pin;
+the move and exact raw hash are recorded in the task's backup disposition.
+The original event bytes/commit graph are recoverable from the verified external
+pre-slim snapshot. That implementation is historical evidence, not a current
+engine/default or a Job4 reopen authorization.
+
 ## T86 observed-version source evidence (2026-09-25)
 
 Official TWSE T86 source identity and semantics are in

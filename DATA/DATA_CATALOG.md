@@ -1,5 +1,19 @@
 # Data Catalog
 
+## Repository slimming inventories (2026-10-02)
+
+- Source: approved `GOV-REPO-GITHUB-SLIMMING-20261002` retention transaction.
+- Path: `DATA/derived/gov_repo_github_slimming_20261002/`.
+- Period/frequency: one governance event on 2026-10-02; no market observations.
+- Schema: task-bound file paths, raw size/SHA256, disposition, canonical owner,
+  evidence identity and rollback mapping; existing model validation receipts.
+- Availability/revision/PIT: governance-time evidence only, research inputs and
+  their original PIT/revision status are unchanged; not decision-time alpha.
+- Provenance: the exact task/input/base, verified external full snapshot and
+  current rollback index recorded in the terminal package.
+- Limitations: identical bytes alone do not merge independently timed evidence
+  or immutable Module Version identities. No model formation or Freeze occurs.
+
 ## T86 observed-version evidence (2026-09-25)
 
 `SRC_TWG_P3_8` has prospective observed-version reconstruction capability, not a

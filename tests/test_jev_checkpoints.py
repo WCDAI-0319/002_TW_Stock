@@ -256,7 +256,7 @@ class JevCheckpointTests(unittest.TestCase):
             self.assertEqual(contract['task_id'], contract['current_task']['task_id'])
             self.assertEqual(contract['mainline_job'], authority['job'])
             contract = preserved_terminal_contract(ROOT, contract)
-            authorization = json.loads((ROOT / 'HISTORY/backup/2026-10-01-govauto2-isolated/CENTRAL/MAINLINE_AUTHORIZATION.json').read_text(encoding='utf-8'))
+            authorization = json.loads((ROOT / 'HISTORY/decisions/2026-10-01-govauto2-incumbent-authorization.json').read_text(encoding='utf-8'))
         self.assertIn(contract["status"], {"ACTIVE", "COMPLETE", "BLOCKED", "FAILED"})
         self.assertEqual(contract["task_id"], contract["contract_id"])
         self.assertIn(contract["mainline_job"], {"JOB4", "JOB4_5"})

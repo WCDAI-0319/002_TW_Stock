@@ -1,0 +1,24 @@
+{
+  "task_id": "JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929",
+  "purpose": "Preserve exact pre-change routing policy before finalizing W3 governance delta",
+  "scope": [
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "HISTORY/backup/BACKUP_HISTORY.md"
+  ],
+  "backup_timing": "RECOVERED_AFTER_INITIAL_W3_EDIT_FROM_UNMODIFIED_HEAD_BLOB; NOT_CLAIMED_PRE_MUTATION",
+  "source_path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+  "backup_path": "HISTORY/backup/2026-09-29-job45-dsm-router-policy/CENTRAL/SKILL_ROUTING_POLICY.json",
+  "action": "PRE_CHANGE_GIT_BLOB_COPY",
+  "pre_change_sha256": "8c30b961a753f411f14cb1b67b3d8ec85b04eec78bb2de04faecdbf16d21b90f",
+  "pre_change_git_blob": "39c882c3fbcccb6afb064dff24d07f3dee644fa4",
+  "rollback_note": "Restore backup bytes to the policy only through a separately reviewed governance repair; preserve this backup and W3 test evidence.",
+  "post_change_verification_status": "PASS_SCOPED_RULE_AUDIT",
+  "post_change_verification_report": "RESULTS/JOB4_5-DSM-W3-ROUTING-SCOPED-RULE-AUDIT-20260929.md",
+  "post_change_verification_sha256": "497f1b1ef71510e70a3a96fdb87353d1da54a32c674838402f93ddc6f318c405",
+  "additional_backup": {
+    "source_path": "HISTORY/backup/BACKUP_HISTORY.md",
+    "backup_path": "HISTORY/backup/2026-09-29-job45-dsm-router-policy/HISTORY/backup/BACKUP_HISTORY.md",
+    "pre_change_sha256": "17559ba0d28f129a54dbb0d374e7d25d881b45509b2600514b88141b1751deb8",
+    "pre_change_git_blob": "623f57a37245bdbf6ac3d6ab0d1aab116ea5bf21"
+  }
+}

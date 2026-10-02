@@ -3,6 +3,8 @@ import json
 import subprocess
 import unittest
 import tempfile
+import shutil
+from unittest.mock import patch
 from pathlib import Path
 from tests import test_preflight_governance_reopen as reopen_fixtures
 
@@ -278,6 +280,122 @@ class RunningPublicationTests(unittest.TestCase):
                 self.assertEqual(foreign,self._git(repo,'rev-parse','origin/gpt-dispatch'))
                 state=self._git(repo,'show','origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md')
                 self.assertIn('task_id: OTHER-TASK',state); self.assertIn('executor_status: ACTIVE',state)
+
+
+class DispatchConstructionTests(unittest.TestCase):
+    def test_valid_draft_and_malformed_construction_classes_are_read_only(self):
+        from tools.execution_readiness import assess_construction
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / 'executor'; root.mkdir()
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+            git('init', '-b', 'main'); git('config', 'user.name', 'Fixture')
+            git('config', 'user.email', 'fixture@example.invalid')
+            for rel in ('CENTRAL/WORKSPACE_POLICY.md', 'CENTRAL/SKILL_ROUTING_POLICY.json',
+                        'CENTRAL/AI_RUNTIME_LEVELS.json', 'CENTRAL/ROADMAP.md'):
+                destination = root / rel; destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / rel, destination)
+            for name in ('workspace-hygiene', 'rule_audit', 'backup', 'cleanup', 'validation', 'data'):
+                target = root / 'SKILLS' / name / 'SKILL.md'
+                target.parent.mkdir(parents=True); target.write_text('# Fixture\n', encoding='utf-8')
+            (root / '.gitignore').write_text('tools/.runtime/\n', encoding='utf-8')
+            auth = {'mainline_job': 'JOB4_5', 'active_task_id': None, 'uses_2026_outcomes': False}
+            pointer = {'mainline_job': 'JOB4_5', 'task_id': 'OLD', 'status': 'COMPLETE', 'uses_2026_outcomes': False}
+            (root / 'CENTRAL/MAINLINE_AUTHORIZATION.json').write_text(json.dumps(auth))
+            (root / 'CENTRAL/ACTIVE_JOB_CONTRACT.json').write_text(json.dumps(pointer))
+            git('add', '-A'); git('commit', '-m', 'base'); base = git('rev-parse', 'HEAD')
+            remote = Path(folder) / 'origin.git'
+            git('init', '--bare', str(remote)); git('remote', 'add', 'origin', str(remote))
+            git('push', 'origin', 'main'); git('checkout', '-b', 'gpt-dispatch')
+            (root / 'CENTRAL/CODEX_JOB_STATE.md').write_text('status: COMPLETE\ntask_id: OLD\n')
+            git('add', '-A'); git('commit', '-m', 'prior control'); git('push', 'origin', 'gpt-dispatch')
+            parent = git('rev-parse', 'HEAD'); git('checkout', 'main')
+            runtime = root / 'tools/.runtime/codex'; runtime.mkdir(parents=True)
+            input_path, state_path, ingress_path = [runtime / name for name in ('input.md', 'state.md', 'grant.md')]
+            skills = ', '.join('SKILLS/' + n + '/SKILL.md' for n in
+                               ('workspace-hygiene', 'rule_audit', 'backup', 'cleanup', 'validation', 'data'))
+            metadata = {
+                'status': 'READY', 'task_id': 'NEW', 'task_class': 'repository_cleanup',
+                'target_repo': str(remote), 'target_branch': 'main',
+                'dispatch_base_commit': base, 'dispatch_parent_commit': parent,
+                'mainline_job': 'JOB4_5', 'reopen_job': 'JOB4_5',
+                'authority_mode': 'GOVERNANCE_REOPEN', 'job_contract': 'CENTRAL/ACTIVE_JOB_CONTRACT.json',
+                'execution_scope': 'ROADMAP_JOB', 'uses_2026_outcomes': 'false',
+                'scope_paths': 'MODEL/**, CODE/**, DATA/**', 'use_skills': skills, 'required_skills': skills,
+                'executor_thread_id': 'fixture-thread', 'execution_checkout': str(root),
+                'recommended_level': 'LEVEL_4', 'recommended_runtime_display': 'GPT-6.1 Sol / XHigh',
+                'terminal_status_sync_token': 'FIXTURE', 'ingress': 'DATA/Download/grant.md'}
+            grant = {k: metadata[k] for k in ('task_id', 'authority_mode', 'reopen_job', 'mainline_job',
+                                             'execution_scope', 'uses_2026_outcomes')}
+            grant['status'] = 'USER_AUTHORIZED_REOPEN'
+            native = {'model': 'gpt-6.1-sol', 'reasoning': 'xhigh', 'source': 'NATIVE_TURN_CONTEXT'}
+            def write(values, authorization, *, bad_blob=False, pair_override=None):
+                input_path.write_text(''.join(k + ': ' + v + '\n' for k, v in values.items()) + '\n# Task\n', encoding='utf-8')
+                blob = git('hash-object', '--path=CENTRAL/CODEX_INPUT.md', str(input_path))
+                state = {**values, 'input_path': 'CENTRAL/CODEX_INPUT.md',
+                         'input_hash_or_blob': '0' * 40 if bad_blob else blob, **(pair_override or {})}
+                state_path.write_text(''.join(k + ': ' + v + '\n' for k, v in state.items()), encoding='utf-8')
+                ingress_path.write_text(''.join(k + ': ' + v + '\n' for k, v in authorization.items()) + '\n# Grant\n', encoding='utf-8')
+            before = git('rev-parse', 'origin/gpt-dispatch')
+            write(metadata, grant)
+            with patch('tools.runtime_levels.native_runtime', return_value=native):
+                self.assertEqual('PASS', assess_construction(root, input_path, state_path, ingress_path)['construction'])
+                cases = [
+                    ({k: v for k, v in metadata.items() if k != 'scope_paths'}, grant, False, None),
+                    ({k: v for k, v in metadata.items() if k != 'executor_thread_id'}, grant, False, None),
+                    ({**metadata, 'use_skills': skills.replace(', SKILLS/data/SKILL.md', '')}, grant, False, None),
+                    ({**metadata, 'use_skills': skills + ', SKILLS/research/SKILL.md'}, grant, False, None),
+                    ({**metadata, 'use_skills': skills + ', SKILLS/data/SKILL.md'}, grant, False, None),
+                    (metadata, {**grant, 'task_id': 'OTHER'}, False, None),
+                    (metadata, {**grant, 'status': 'READY'}, False, None),
+                    (metadata, grant, True, None),
+                    (metadata, grant, False, {'execution_checkout': str(root / 'missing')}),
+                    ({**metadata, 'dispatch_base_commit': '0' * 40}, grant, False, None),
+                    ({**metadata, 'uses_2026_outcomes': 'true'}, grant, False, None),
+                    ({**metadata, 'authority_mode': 'ACTIVE_JOB'}, grant, False, None),
+                    ({**metadata, 'reopen_job': 'JOB3'}, {**grant, 'reopen_job': 'JOB3'}, False, None),
+                ]
+                for values, authorization, bad_blob, pair_override in cases:
+                    with self.subTest(values=values, bad_blob=bad_blob, pair_override=pair_override):
+                        write(values, authorization, bad_blob=bad_blob, pair_override=pair_override)
+                        with self.assertRaises(ValueError):
+                            assess_construction(root, input_path, state_path, ingress_path)
+                write(metadata, grant)
+                with self.assertRaises(ValueError):
+                    assess_construction(root, input_path, state_path)
+                dirty = root / 'user-evidence.txt'; dirty.write_text('preserve')
+                with self.assertRaises(ValueError):
+                    assess_construction(root, input_path, state_path, ingress_path)
+                self.assertEqual('preserve', dirty.read_text()); dirty.unlink()
+            with patch('tools.runtime_levels.native_runtime', return_value={**native, 'model': 'wrong'}):
+                with self.assertRaisesRegex(ValueError, 'MISS_MODEL'):
+                    assess_construction(root, input_path, state_path, ingress_path)
+            self.assertEqual(before, git('rev-parse', 'origin/gpt-dispatch'))
+            self.assertEqual('', git('status', '--porcelain'))
+
+    def test_header_scope_and_duplicate_fields_fail_before_ready(self):
+        from tools.execution_readiness import construction_header
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'input.md'
+            for text in ('status: READY\n\nscope_paths: MODEL/**\n',
+                         'status: READY\ntask_id: A\ntask_id: B\n\n# Task\n'):
+                with self.subTest(text=text):
+                    path.write_text(text, encoding='utf-8')
+                    with self.assertRaises(ValueError):
+                        construction_header(path)
+            path.write_text('status: READY\nscope_paths: MODEL/**, DATA/**\n\n# Task\n', encoding='utf-8')
+            self.assertEqual('MODEL/**, DATA/**', construction_header(path)['scope_paths'])
+
+    def test_repository_cleanup_exact_owner_skill_derivation(self):
+        from tools.skill_router import required_project_skills, load_policy
+        policy = load_policy(ROOT / 'CENTRAL/SKILL_ROUTING_POLICY.json')
+        metadata = {'task_class': 'repository_cleanup',
+                    'scope_paths': 'MODEL/**, CODE/**, DATA/**, CENTRAL/WORKSPACE_POLICY.md'}
+        self.assertEqual({
+            'SKILLS/workspace-hygiene/SKILL.md', 'SKILLS/rule_audit/SKILL.md',
+            'SKILLS/backup/SKILL.md', 'SKILLS/cleanup/SKILL.md',
+            'SKILLS/validation/SKILL.md', 'SKILLS/data/SKILL.md'},
+            set(required_project_skills(metadata, policy)))
 
 
 class HandoffTests(unittest.TestCase):

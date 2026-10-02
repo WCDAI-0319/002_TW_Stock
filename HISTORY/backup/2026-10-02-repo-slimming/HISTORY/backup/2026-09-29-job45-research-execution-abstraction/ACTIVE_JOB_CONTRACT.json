@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+  "contract_id": "JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929",
+  "task_id": "JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929",
+  "status": "BLOCKED",
+  "mainline_job": "JOB4_5",
+  "uses_2026_outcomes": false,
+  "approved_by_user_on": "2026-09-29",
+  "phase": "JOB4_5_EXECUTION_SOURCE_UNBLOCK_BLOCKED__PAID_OR_CUSTOM_SOURCE_AND_ORDER_UNIT_GATE",
+  "objective": "With JOB4_RESEARCH_BASELINE_V4 fixed, rank and validate the minimum lawful historical execution-time liquidity/cost source bundle for the actual TWSE/TPEx actions, then rerun only the necessary matched Job4.5 cells if and only if a source passes coverage, licence, PIT, unit and provenance acceptance.",
+  "incumbent": {
+    "candidate_id": "FRONT_MIDDLE_BACK",
+    "maturity": "RESEARCH_CANDIDATE",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "role": "PRIOR_INCUMBENT_CHAMPION_EVIDENCE"
+  },
+  "research_baseline": {
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+    "inherits_reference": "V3_SELECT075_REPLACEMENT",
+    "g_variant": "FALSE_BRAKE_YELLOW75",
+    "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "source_decision": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "adoption_authority": "2026-09-29 user autonomy-envelope correction; task-bound USER_AUTHORIZED_REOPEN ingress consumed at terminal ACK"
+  },
+  "prior_research_baseline": {
+    "candidate_id": "SALVAGE_COMPOSITE_RET20_GREEN_MIDDLE130_YELLOW75_G",
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V3",
+    "g_variant": "FALSE_BRAKE_YELLOW75",
+    "maturity": "PRE_EXECUTION_RESEARCH_BASELINE",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "source_decision": "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/decision_record.json",
+    "adoption_authority": "DATA/Download/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md on origin/gpt-dispatch; transient transport consumed at terminal ACK",
+    "role": "PRIOR_CANONICAL_RESEARCH_BASELINE_EVIDENCE"
+  },
+  "finalist": {
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+    "decision_record": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "prior_incumbent_evidence": "JOB4_RESEARCH_BASELINE_V3",
+    "replacement_decision": "USER_AUTHORIZED_RESEARCH_BASELINE_AUTONOMY__DETERMINISTIC_AND_JEV_GATED",
+    "maturity": "PRE_EXECUTION_RESEARCH_FINALIST",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
+  },
+  "authority_pointers": [
+    "CENTRAL/ROADMAP.md",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "MODEL/ARCHITECTURE.md",
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "RESULTS/JOB4_PREEXECUTION_INTEGRATION_20260927.md",
+    "DATA/derived/job4_preexecution_integration_20260927/terminal_manifest.json",
+    "DATA/derived/job4_preexecution_integration_20260927/exact_lineage_source_manifest.csv",
+    "RESULTS/JOB4_CORRECTIVE_GCOND_JEV_REOPEN_20260927.md",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/terminal_manifest.json",
+    "RESULTS/JOB4_BASELINE_V2_YELLOW75_INTERACTION_20260928.md",
+    "DATA/derived/job4_baseline_v2_yellow75_interaction_20260928/terminal_manifest.json",
+    "RESULTS/JOB4_BASELINE_V3_STATE_BETA_RESOLVER_20260928.md",
+    "DATA/derived/job4_baseline_v3_state_beta_resolver_20260928/terminal_manifest.json",
+    "RESULTS/JOB4_V3_STRONG_MARKET_CAPTURE_2024_2025_20260928.md",
+    "DATA/derived/job4_v3_strong_market_capture_20260928/terminal_manifest.json",
+    "RESULTS/JOB4_V3_CAPITAL_PRIORITY_COVERAGE_CLOSURE_20260928.md",
+    "DATA/derived/job4_v3_capital_priority_coverage_20260928/terminal_manifest.json",
+    "RESULTS/JOB4-BASELINE-AUTONOMY-EVIDENCE-CORRECTION-20260929.md",
+    "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "DATA/derived/job4_baseline_autonomy_20260929/terminal_manifest.json",
+    "RESULTS/JOB4-JOB45-SKILL-ROUTER-COMPAT-REPAIR-20260929.md",
+    "DATA/derived/job45_skill_router_compat_20260929/terminal_manifest.json",
+    "DATA/derived/job45_skill_router_compat_20260929/jev_lifecycle_checkpoints.json"
+  ],
+  "execution_scope": {
+    "outer_transaction": "ROADMAP_JOB",
+    "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "required_blocks": [
+      "FIXED_TARGET_REPRODUCTION_AND_ACTION_LEDGER",
+      "TRACK_A_EXECUTION_EFFICIENCY_PARETO",
+      "TRACK_B_MATCHED_ADD_REDUCE_OVERLAY",
+      "COST_LIQUIDITY_AND_PIT_SOURCE_AUDIT",
+      "2017_2025_YEARLY_RESET_DOWNSIDE_ROBUSTNESS",
+      "FINAL_INTEGRATED_RESEARCH_MODEL_OR_PARETO_FINALISTS",
+      "KNOWLEDGE_NON_REGRESSION_AND_INDEPENDENT_REVIEW",
+      "TERMINAL_EXACT_SHA_CI"
+    ],
+    "terminal_gate": "JOB4_5_EXECUTION_SOURCE_UNBLOCK_BLOCKED__PAID_OR_CUSTOM_SOURCE_AND_ORDER_UNIT_GATE"
+  },
+  "frozen_boundaries": [
+    "Preserve Job4 V4 target-weight alpha/exposure architecture unless a measured implementation defect is proven.",
+    "No G, Select, I/M or major lifecycle redesign in Job4.5.",
+    "No production Freeze or promotion without separate user approval.",
+    "No Job5 or Job6.",
+    "No 2026 strategy outcomes.",
+    "No calendar-year identity as a live rule; decision-time chronology only.",
+    "No leverage; preserve G cap and RED zero-new-deployment.",
+    "No paid transaction, subscription, account creation requiring user action, new user-supplied credential, hard-guard change, irreversible deletion or material architecture change without a true user gate."
+  ],
+  "decision_summary": [
+    "User authorized Job4.5 transition on 2026-09-29 after deterministic research-only adoption of Job4 V4.",
+    "Track A measures execution efficiency and action burden against the exact V4 target; Track B is a separate labeled alpha/execution overlay matched to exact-target and efficiency-only controls.",
+    "The Job4 pre-execution architecture remains fixed; this task does not Freeze, promote production, access 2026, or enter Job5/6.",
+    "Bounded Track A/B replays found exact-target orders above full-session proxy volume and prior-session liquidity caps breaching the hard opening G limit; no execution finalist adopted.",
+    "The source reopen found no retained/free complete TWSE+TPEx execution-time bundle and no relevant available credential. Official routes are paid/custom, with pre-2022-11 TPEx and applicable 2025-tail coverage requiring dated confirmation. The exact action ledger also uses continuous float-share accounting without exchange-valid order-unit rounding; paid source acquisition or any execution-unit architecture change remains a user gate."
+  ],
+  "reserved_user_decisions": [
+    "Formal production Freeze/adoption of the Job4.5 Final Integrated Model.",
+    "Opening Job5, Job6, or 2026 outcomes.",
+    "Paid/custom source acquisition, account action, new user-supplied credential, hard-guard or material execution-architecture change if required."
+  ],
+  "terminal_evidence": "RESULTS/JOB4_5-EXECUTION-SOURCE-UNBLOCK-REOPEN-20260929.md",
+  "provenance": "USER_AUTHORIZED GOVERNANCE_REOPEN READY at main d070872dc215d9e56613cbbd2de1d2e725dc09fe; RUNNING dispatch 35b0d776731e55b55b76ac898c03f844c7091b3d; prior Job4.5 source-blocked evidence and fixed V4 preserved.",
+  "prior_terminal": {
+    "task_id": "JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929",
+    "status": "BLOCKED_JOB4_5_EXECUTION_FEASIBILITY_SOURCE_GATE",
+    "evidence": "RESULTS/JOB4_5-EXECUTION-OPTIMIZATION-TRANSITION-REARM-20260929.md"
+  },
+  "research_knowledge_required": false,
+  "terminal_status_sync_token": "JOB45SRC",
+  "terminal_manifest": "DATA/derived/job45_execution_source_unblock_20260929/terminal_manifest.json",
+  "prior_provisional_research_challenger": {
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
+    "role": "PRIOR_UNADOPTED_STATE_NOW_ADOPTED_AS_RESEARCH_BASELINE",
+    "source_task_id": "JOB4-V3-CAPITAL-PRIORITY-COVERAGE-CLOSURE-20260928"
+  },
+  "fixed_preexecution_architecture": {
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
+    "source_decision": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "status": "FIXED_UNLESS_PROVEN_IMPLEMENTATION_DEFECT",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
+  }
+}

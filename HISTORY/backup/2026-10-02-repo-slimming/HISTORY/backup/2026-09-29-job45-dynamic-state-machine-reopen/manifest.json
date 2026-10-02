@@ -1,0 +1,35 @@
+{
+  "created": "2026-09-29T15:56:39+08:00",
+  "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+  "purpose": "Rollback snapshot before same-Job GOVERNANCE_REOPEN activation",
+  "scope": "ACTIVE_JOB_CONTRACT, CURRENT_STATUS, MAINLINE_AUTHORIZATION and backup index",
+  "files": [
+    {
+      "source_path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "backup_path": "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "action": "COPY_PRECHANGE",
+      "sha256": "a180a7de64deea0cf865ea01a04f54e329032a424e82c2d59cd36404e5f55046"
+    },
+    {
+      "source_path": "CENTRAL/CURRENT_STATUS.md",
+      "backup_path": "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/CENTRAL/CURRENT_STATUS.md",
+      "action": "COPY_PRECHANGE",
+      "sha256": "d5acbb1f5c951036dbef8827e9a8d0190cb6050f3bc6484e655177a9c70ef265"
+    },
+    {
+      "source_path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "backup_path": "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "action": "COPY_PRECHANGE",
+      "sha256": "b7a9548d5d01d276b1cec238d3b19798d2e5305f41753c959da84e24d65a4950"
+    },
+    {
+      "source_path": "HISTORY/backup/BACKUP_HISTORY.md",
+      "backup_path": "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/HISTORY/backup/BACKUP_HISTORY.md",
+      "action": "COPY_PRECHANGE",
+      "sha256": "1151647c75f3ce9c1ced59ade01cb1455748470088e269110ebf5cd8122342ce"
+    }
+  ],
+  "rollback": "Restore only the listed canonical owners from this snapshot if activation fails before substantive research; preserve later evidence and same-task lock.",
+  "post_change_verification": "PASS",
+  "post_change_verification_note": "All four scoped backup files match recorded SHA256 and normalized base-commit content. Local terminal evidence, conclusion-regression, Jev, model/reference/ownership audits and the governance workflow test groups passed. Exact pushed-SHA CI remains the terminal publication gate."
+}

@@ -61,11 +61,40 @@ def audit_dependencies(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument('--repo', type=Path)
     parser.add_argument('--manifest', default='DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv')
-    parser.add_argument('--module', required=True)
-    parser.add_argument('--declared-json', required=True)
-    parser.add_argument('--known-lanes-json', required=True)
+    parser.add_argument('--module')
+    parser.add_argument('--declared-json')
+    parser.add_argument('--known-lanes-json')
     args = parser.parse_args()
+    if args.repo:
+        if any((args.module, args.declared_json, args.known_lanes_json)):
+            parser.error('--repo cannot be combined with explicit Module declarations')
+        try:
+            from model_version_audit import TOPOLOGY, VERSION_ROW, _dependency_corrections
+            root = args.repo.resolve()
+            topology = TOPOLOGY.search((root / 'MODEL/ARCHITECTURE.md').read_text(encoding='utf-8'))
+            if topology is None:
+                raise ValueError('MISSING_ARCHITECTURE_TOPOLOGY')
+            known = {k: set(v) for k, v in json.loads(topology.group(1)).items()}
+            versions = VERSION_ROW.findall((root / 'MODEL/LATEST_MODEL.md').read_text(encoding='utf-8'))
+            corrections, issues = _dependency_corrections(root)
+            seen = set()
+            for module, relative in versions:
+                if module in seen:
+                    issues.append('DUPLICATE_LATEST_MODULE:' + module)
+                seen.add(module)
+                snapshot = json.loads((root / relative).read_text(encoding='utf-8'))
+                declared = {lane: corrections.get((module, lane), values)
+                            for lane, values in snapshot['reference_dependencies'].items()}
+                issues.extend(audit_dependencies(root / args.manifest, module, declared, known))
+            issues.extend('MISSING_LATEST_MODULE:' + module for module in sorted(set(known) - seen))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            issues = ['DEPENDENCY_AUTHORITY_UNAVAILABLE:' + str(error)]
+        print('\n'.join(issues) or 'PASS')
+        return 0 if not issues else 2
+    if not all((args.module, args.declared_json, args.known_lanes_json)):
+        parser.error('provide --repo or --module, --declared-json and --known-lanes-json')
     known_lanes = {
         key: set(value)
         for key, value in json.loads(args.known_lanes_json).items()

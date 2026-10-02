@@ -1,12 +1,15 @@
 # Current Status
 
-mainline_status: `JOB4_5_ACTIVE_ENVELOPE__V4_RESEARCH_BASELINE`
-governance_status: `GOV_PRIOR_JOB_REOPEN_PATH__COMPLETE`
-job_status: `JOB4_5__ACTIVE`
-terminal_status_sync_token: GOVPRIORJOBREOPEN
+mainline_status: JOB4_5_ACTIVE_ENVELOPE__V4_RESEARCH_BASELINE
+job_status: JOB4_5__ACTIVE
+governance_status: GOV_REPO_GITHUB_SLIMMING__RUNNING
 
-`GOV-PRIOR-JOB-REOPEN-PATH-20261002` repairs the existing exact user-bound immediate-prior-Job reopen path. Same-Job reopen and explicit forward transition remain intact; current authority stays JOB4_5. Evidence: `RESULTS/GOV-PRIOR-JOB-REOPEN-PATH-20261002.md`.
+Task GOV-REPO-GITHUB-SLIMMING-20261002 owns the existing RUNNING lock. External full rollback snapshot is verified; the task continues through sparse recovery, cleanup, both validation checkpoints and history slimming. Current JOB4_5 and V4 remain unchanged. Capital Rotation remains HOLD for a separate authoritative Job4 reopen/research dispatch. 2026, Job5/6, Freeze and production remain unauthorized.
 
 ## Next Gate
 
-`GOVPRIORJOBREOPEN`: exact-main governance CI, matching COMPLETE ACK and clean actual checkout handoff. Capital Rotation remains HOLD pending separate authoritative Job4 attachment and task-bound reopen/research dispatch. This task does not reopen research, clear reserved gates, publish a follow-on governance/research READY or perform repo slimming. V4, strategy/Candidate/KPI/G/<=15 holdings and historical evidence remain unchanged; 2026, Job5/6, Freeze/production remain unauthorized. Runtime evidence does not certify secure idle/released writer ownership.
+Continue this same slimming lock through the required checks and publication.
+Resolve only an actual ref outside the declared main scope with the user before
+changing it; no follow-on research READY.
+
+terminal_status_sync_token: REPOSLIM20261002

@@ -9,6 +9,9 @@ Read order for normal recovery:
 3. the active `origin/gpt-dispatch` control pair, when a task is active
 4. only the exact authority or evidence pointers needed for that task
 
+For dispatch creation, modification, repair, resume or readiness validation,
+`CENTRAL/DISPATCH_CONTRACT.md` is a mandatory exact pointer in step 4.
+
 `CENTRAL/CURRENT_STATUS.md` provides concise current conclusions and blockers;
 follow its evidence pointers only when the active gate requires underlying
 proof. `RESULTS/` is cold completed evidence/history, not a normal recovery
@@ -25,6 +28,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json` owns durable research conclusions, exact evidence and allowed conditions for reopening them; task batons inherit applicable conclusions.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
+- `CENTRAL/DISPATCH_CONTRACT.md` owns READY construction, publication and prevention of dispatch preparation failures; read it for dispatch creation, modification, repair, resume or readiness validation.
 - `CENTRAL/AI_RUNTIME_LEVELS.json` owns concrete runtime mappings for stable capability levels; `CENTRAL/SKILL_ROUTING_POLICY.json` is a checked machine projection of the workflow policy for deterministic skill/runtime/Jev routing; `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` owns deferred review cadence; `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns only the thin active Job pointer/runtime; the effective Decision Envelope composes SPEC, active ROADMAP Job, MAINLINE_AUTHORIZATION, the thin pointer and task delta.
 - `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.
 - `MODEL/LATEST_MODEL.md` is the sole current Module Version composition owner.

@@ -1,0 +1,67 @@
+param(
+    [Parameter(Mandatory = $true)][string]$TaskId,
+    [Parameter(Mandatory = $true)][ValidateSet('COMPLETE', 'BLOCKED', 'FAILED')][string]$Status,
+    [Parameter(Mandatory = $true)][string]$Evidence,
+    [string]$TerminalStatusSyncToken,
+    [string]$RepoPath
+)
+
+if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path }
+$evidencePath = if ([System.IO.Path]::IsPathRooted($Evidence)) { $Evidence } else { Join-Path $RepoPath $Evidence }
+if (-not (Test-Path -LiteralPath $evidencePath -PathType Leaf)) { throw 'NOT_TERMINAL:evidence_missing' }
+
+$text = Get-Content -LiteralPath $evidencePath -Raw
+if ($text -notmatch [regex]::Escape($TaskId) -or $text -notmatch [regex]::Escape($Status)) {
+    throw 'NOT_TERMINAL:evidence_invalid'
+}
+
+if ($TerminalStatusSyncToken) {
+    try {
+        & (Join-Path $PSScriptRoot 'validate_terminal_current_status.ps1') -Token $TerminalStatusSyncToken -RepoPath $RepoPath
+    } catch {
+        throw 'NOT_TERMINAL:current_status_sync_failed'
+    }
+}
+
+$runtimeInput = Join-Path $RepoPath 'tools/.runtime/codex/CODEX_INPUT.md'
+$routingPolicyPath = Join-Path $RepoPath 'CENTRAL/SKILL_ROUTING_POLICY.json'
+if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -LiteralPath $routingPolicyPath -PathType Leaf)) {
+    $metadata = Get-Content -LiteralPath $runtimeInput
+    $taskClassRows = @($metadata | Select-String '^task_class:\s*(.+)$')
+    if ($taskClassRows.Count -gt 1) { throw 'NOT_TERMINAL:jev_task_class_ambiguous' }
+    if ($taskClassRows.Count -eq 1) {
+        $taskClass = $taskClassRows[0].Matches[0].Groups[1].Value.Trim()
+        $routingPolicy = Get-Content -LiteralPath $routingPolicyPath -Raw | ConvertFrom-Json
+        $requiredClasses = @($routingPolicy.jev_advisory.required_for_terminal_task_classes)
+        if ($taskClass -in $requiredClasses) {
+            $manifestRows = @($text -split "`r?`n" | Select-String '^jev_checkpoint_manifest:\s*(.+)$')
+            if ($manifestRows.Count -ne 1) { throw 'NOT_TERMINAL:jev_checkpoint_manifest_missing' }
+            $manifestRelative = $manifestRows[0].Matches[0].Groups[1].Value.Trim()
+            if ([System.IO.Path]::IsPathRooted($manifestRelative)) { throw 'NOT_TERMINAL:jev_checkpoint_manifest_outside_repo' }
+            $manifestCandidate = Join-Path $RepoPath $manifestRelative
+            if (-not (Test-Path -LiteralPath $manifestCandidate -PathType Leaf)) { throw 'NOT_TERMINAL:jev_checkpoint_manifest_missing' }
+            $resolvedManifest = (Resolve-Path -LiteralPath $manifestCandidate).Path
+            $rootPrefix = $RepoPath.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+            if (-not $resolvedManifest.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+                throw 'NOT_TERMINAL:jev_checkpoint_manifest_outside_repo'
+            }
+            $python = (Get-Command python -ErrorAction SilentlyContinue).Source
+            if (-not $python) {
+                $bundled = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+                if (Test-Path -LiteralPath $bundled -PathType Leaf) { $python = $bundled }
+            }
+            if (-not $python) { throw 'NOT_TERMINAL:jev_checkpoint_python_unavailable' }
+            $auditOutput = & $python (Join-Path $RepoPath 'tools/jev_checkpoints.py') --validate-policy $routingPolicyPath --audit-manifest $resolvedManifest 2>&1 | Out-String
+            if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:jev_checkpoint_audit_failed:$($auditOutput.Trim())" }
+        }
+    }
+}
+
+$knowledgeRegistry = Join-Path $RepoPath 'CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'
+if (Test-Path -LiteralPath $knowledgeRegistry -PathType Leaf) {
+    $knowledgePython = (Get-Command python -ErrorAction Stop).Source
+    $knowledgeOutput = & $knowledgePython (Join-Path $RepoPath 'tools/research_conclusion_regression_audit.py') --repo $RepoPath 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:research_conclusion_regression:$($knowledgeOutput.Trim())" }
+}
+
+'PASS'

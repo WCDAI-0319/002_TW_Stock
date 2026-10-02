@@ -41,6 +41,11 @@ Run One evidence access should use metadata/path/hash first, targeted semantic r
 
 ## Skill-First Dispatch Contract
 
+READY construction/publication and prevention of preparation failures are owned
+by `CENTRAL/DISPATCH_CONTRACT.md`. Read that exact pointer for dispatch creation,
+modification, repair, resume or readiness validation. This policy retains lifecycle,
+authority and WHEN ownership; selected Skills retain procedure ownership.
+
 WORKSPACE_POLICY is the sole WHEN owner. Selected project Skills solely own HOW: reads, pre-checks, work, post-checks, major/full checks, evidence and fail-closed procedure. Dispatch states WHAT and references the selected procedures; global skills are supporting methods, never competing project trigger owners.
 
 | Situation / task_class | Required project Skills |
@@ -447,6 +452,22 @@ Governance may diagnose, repair, retry, resume and wait for CI inside the same e
 Default durable output is one human result, one machine manifest, necessary code/tests/policy/contract, a minimal required rollback manifest and unique non-rebuildable evidence. Existing lifecycle-required typed checkpoint/source records are permitted; do not duplicate their facts into derived packages. Disposable Git repositories, fixture stdout, repeated red/green logs, CI excerpts and reviewer scratch belong in temporary/CI/external storage unless uniquely necessary. Keep only a compact command/verdict/hash pointer when sufficient.
 
 Whole-repo cleanup uses exact file rows KEEP / COMPACT / DELETE / NEEDS_REVIEW, never age or DATA location alone. Record owner, live references, uniqueness, rebuildability, current model/Job reproducibility, PIT/source/lineage/registry dependency, supersession and rollback. NEEDS_REVIEW remains intact. Delete a directory only after every contained file is individually DELETE. Preserve current source/model/replay authority, major rollback checkpoints and unique evidence. Redundant backup bytes may be deduplicated only against retained exact bytes and a pinned Git rollback; no large duplicate backup is required merely to remove a duplicate. Preserve non-Git local bytes externally with readback/restore before destructive cleanup. A clean starting tree requires no gratuitous snapshot. Download remains transport-only and completed TEMPORARY artifacts need an explicit disposition/expiry.
+
+### Single Canonical Artifact Rule
+
+One logical artifact has exactly one canonical physical repository copy. Every
+other consumer references that owner; copy-as-dependency is prohibited. Relative
+symlinks are references when Git records mode 120000, they resolve inside the
+repository, and consumers read the owner's verified bytes. Recovery and CI must
+materialize these references rather than treating their target text as payload.
+An immutable historical snapshot or a separately timed source observation has
+its own identity; identical bytes alone do not prove identical artifacts.
+References are read-only consumers. A writer forming a distinct new artifact
+must replace its reference before writing, preserving the prior canonical bytes;
+it must not write through a reference and silently mutate other consumers.
+The one task-owned rollback copy/index and the verified external crash snapshot
+serve rollback only and do not create another current artifact owner. Historical
+citations retain their event meaning; they do not make old backups live authority.
 
 ## Agent Reuse And Parallel Dispatch
 

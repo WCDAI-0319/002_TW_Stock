@@ -1,0 +1,61 @@
+{
+  "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "status": "RUNNING",
+  "phase": "CANDIDATE_PREPUBLICATION",
+  "base_commit": "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+  "authorized_input_blob": "7a2d159cad5afd4ddcda7c8d4be998515d1ef994",
+  "before": {
+    "tracked_files": 10674,
+    "physical_bytes": 4220141121
+  },
+  "after_working_canonical": {
+    "tracked_paths": 9023,
+    "physical_files": 8177,
+    "references": 846,
+    "physical_bytes": 3590668077
+  },
+  "removed": {
+    "obsolete_backup_raw_files": 17663,
+    "obsolete_backup_raw_bytes": 1339345587,
+    "duplicate_references": 846,
+    "duplicate_physical_bytes": 493554972,
+    "low_value_byproducts": 45,
+    "low_value_bytes": 90377
+  },
+  "external_snapshot": {
+    "manifest": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\snapshot-manifest.json",
+    "manifest_sha256": "9c6b76121c2ffc7a4c92e838a11f52f11a2c1982fdc903ea4b3375f623854c7c",
+    "inventory_sha256": "5c8ddc1e15d62e85466b227500b641d52bfe26d69a4c7c96bee0423ecb848385",
+    "files": 72824,
+    "bytes": 17917064533,
+    "restore_readback": "README raw bytes plus original HEAD object; every copied file raw SHA256 matched"
+  },
+  "current_rollback": {
+    "manifest": "HISTORY/backup/2026-10-02-repo-slimming/manifest.json",
+    "covered_originals": 2695,
+    "base_tree_pack_bytes": 115515698,
+    "purpose": "One current rollback index/archive, not a current artifact owner"
+  },
+  "checkpoint1": "PASS_AFTER_CURRENT_STATUS_CORRECTION",
+  "checkpoint2": "NOT_RUN_REQUIRES_ACTUAL_REMOTE_REWRITE_AND_REFETCH",
+  "protected": {
+    "job": "JOB4_5",
+    "research_baseline": "V4",
+    "model_snapshots_changed": 0,
+    "candidate_events": 0,
+    "freeze_promotions": 0,
+    "research_replays": 0,
+    "uses_2026_outcomes": false,
+    "capital_rotation": "HOLD_FOR_SEPARATE_JOB4_REOPEN"
+  },
+  "remote_ref_decision": {
+    "ref": "refs/heads/task/govauto2-20261001",
+    "expected_old": "c138152c232f840a477a3b2856176fabfabbe584",
+    "already_ancestor_of_original_main": true,
+    "proposed_action": "DELETE_WITH_EXACT_LEASE_AFTER_APPROVAL",
+    "reason": "Outside dispatch target_branch main; retains 3,714,170,963 raw blob bytes despite main-only rewrite",
+    "rollback": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\pre-slim-full\\.git"
+  },
+  "control_plane": "RUNNING task/input/base/thread unchanged; gpt-dispatch will not be history-rewritten",
+  "quarantine": "Ignored tools/.runtime/codex/quarantine/GOV-REPO-GITHUB-SLIMMING-20261002; purge after final verified acceptance; excluded from canonical-size figures"
+}

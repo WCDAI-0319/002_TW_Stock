@@ -1,0 +1,20 @@
+name: governance
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Fetch the exact task base
+        run: |
+          $taskBase = (Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json).base_commit
+          if (-not $taskBase) { throw 'Exact committed task base missing' }
+          git cat-file -e "$taskBase^{commit}" 2>$null
+          if ($LASTEXITCODE -ne 0) { git fetch --no-tags origin $taskBase }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Universal integrity and selected Skill completion
+        run: python tools/skill_router.py ci --repo .
+      - run: git diff --check

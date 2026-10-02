@@ -5,13 +5,36 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2}
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/DATA/
+            !/HISTORY/
+            /DATA/*.md
+            /DATA/*.csv
+            /DATA/derived/gov_model_lifecycle_reconcile_20260930/
+            /DATA/derived/gov_model_reference_ownership_slim_20260930/
+            /DATA/derived/gov_repo_github_slimming_20261002/
+            /HISTORY/decisions/
+            /HISTORY/backup/2026-10-02-repo-slimming/
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Materialize canonical artifact references
+        run: |
+          git config core.symlinks true
+          git checkout-index --force --all
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Fetch the exact task base
         run: |
-          $taskBase = (Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json).base_commit
+          $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json
+          $taskBase = $taskPointer.base_commit
           if (-not $taskBase) { throw 'Exact committed task base missing' }
+          if ($taskPointer.terminal_manifest -and $taskPointer.current_task.use_skills -match 'SKILLS/backup/SKILL\.md') {
+            python SKILLS/backup/check.py --repo . --manifest $taskPointer.terminal_manifest --restore-base
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           git cat-file -e "$taskBase^{commit}" 2>$null
           if ($LASTEXITCODE -ne 0) { git fetch --no-tags origin $taskBase }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

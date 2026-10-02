@@ -1,0 +1,282 @@
+{
+  "schema_version": 2,
+  "owner": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+  "contract_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+  "status": "COMPLETE",
+  "mainline_job": "JOB4_5",
+  "uses_2026_outcomes": false,
+  "approved_by_user_on": "2026-09-30",
+  "phase": "JOB4_5_INTEGRATED_REOPEN_RESEARCH_DECISION__AWAITING_USER_DECISION",
+  "objective": "Integrate Run1 exact semantics, correct I/M ownership and duplicate rewards, attribute every capital increase, compare strict dual-pool activation and emergent soft K, and replay 2017-2025 on one wallet under strict total Action10/G/RED guards without changing fixed V4.",
+  "incumbent": {
+    "candidate_id": "FRONT_MIDDLE_BACK",
+    "maturity": "RESEARCH_CANDIDATE",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN",
+    "role": "PRESERVED_COMPLETED_JOB3_INCUMBENT"
+  },
+  "research_baseline": {
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+    "inherits_reference": "V3_SELECT075_REPLACEMENT",
+    "g_variant": "FALSE_BRAKE_YELLOW75",
+    "source_decision": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "status": "FIXED_UNLESS_PROVEN_IMPLEMENTATION_DEFECT",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
+  },
+  "prior_action10_incumbent": {
+    "task_id": "JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929",
+    "candidate_id": "A10_Q90_D10_ADV25",
+    "compounded_terminal_wealth_2017_2025": 5.37205626623512,
+    "same_chain_geometric_return": 0.20538762381827302,
+    "maximum_routine_human_actions_per_day": 10,
+    "action_budget_scope": "ROUTINE_ONLY_WITH_INHERITED_MANDATORY_EXCEPTIONS; NOT_COMPLIANT_WITH_CURRENT_STRICT_TOTAL_ACTION10",
+    "status": "RESEARCH_ONLY_NOT_FROZEN",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "evidence": "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md"
+  },
+  "dynamic_state_machine_scope": {
+    "opportunity_capacity": "Decision-time opportunity and strong-ignition breadth; no year/index identity or future outcomes.",
+    "risk_capacity": "Inherited G/RED exposure limits; opportunity breadth cannot override G.",
+    "base_slots": "Search coarse-to-fine in 1..10; allow zero positions where G/opportunity state requires.",
+    "bull_expansion_slots": "Test conditional expansion up to 15 only when observable opportunity breadth supports it.",
+    "holding_states": [
+      "STRONG",
+      "NORMAL",
+      "WEAK",
+      "DETERIORATING"
+    ],
+    "entry_hold_exit": "Asymmetric decision-time Entry/Hold hysteresis; weak/no-follow-through proof is bounded; true deterioration, lifecycle failure or G contraction can exit.",
+    "weak_proof_semantics": "Original D72 D5/guarded-D3 Exit source is verified, but accepted-identity/lot semantics cannot transfer to the current pooled-code wallet. The current weak Entry proof and score-drop Exit are separate proxies; BALANCED_ADDON remains unmapped and is not inferred.",
+    "replacement": "Require tested decision-time challenger margin; respect shared cash, G and Action10.",
+    "capital": "Compare equal and bounded strength weighting; explicitly classify G_REQUIRED_CASH, OPPORTUNITY_REQUIRED_CASH and AVOIDABLE_IDLE_CASH; no leverage or user 1-percent ceiling.",
+    "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
+    "total_human_actions_per_day_max": 10,
+    "mandatory_action_exclusion": false,
+    "uses_2026_outcomes": false,
+    "freeze_status": "NOT_FROZEN"
+  },
+  "research_execution_abstraction": {
+    "accounting": "CONTINUOUS_FRACTIONAL_EQUIVALENT",
+    "integer_or_board_lot_rounding_required": false,
+    "exact_share_capacity_queue_or_fill_hard_gate": false,
+    "daily_liquidity_role": "DIAGNOSTIC_AND_SENSITIVITY_ONLY",
+    "cost_slippage_maturity": "UNCALIBRATED_RESEARCH_SENSITIVITY",
+    "primary_ranking_cost_bps": 10,
+    "production_execution_certified": false
+  },
+  "prior_terminal_finalist": {
+    "set_type": "UNIQUE_COMPOUND_RETURN_WINNER_AFTER_ACTION10_FILTER",
+    "candidate_ids": [
+      "A10_Q90_D10_ADV25"
+    ],
+    "sole_ranking_kpi": "COMPOUNDED_TERMINAL_WEALTH_2017_2025_SAME_CHAIN",
+    "compounded_terminal_wealth": 5.37205626623512,
+    "same_chain_geometric_return": 0.20538762381827302,
+    "maximum_routine_actions_per_day": 10,
+    "routine_days_over_10": 0,
+    "maturity": "RESEARCH_FINALIST",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
+  },
+  "authority_pointers": [
+    "CENTRAL/ROADMAP.md",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "MODEL/ARCHITECTURE.md",
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+    "DATA/derived/job45_action10_reopen_20260929/terminal_manifest.json",
+    "DATA/derived/job45_action10_reopen_20260929/jev_lifecycle_checkpoints.json",
+    "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+    "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+    "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+    "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+    "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml",
+    "RESULTS/RUN1_FINAL_AUTHORITY_RESOLUTION_DETAIL_20260909.md",
+    "RESULTS/JOB2_BLOCK_E_D63_D65_D72_RECONSTRUCTION_20260920.md",
+    "DATA/derived/job2_block_e/d63_d65_d72_reconstruction_20260920/",
+    "DATA/derived/job3_third_revision/run1_full_recovery_20260923/current_carrier_state_ledger.csv.gz",
+    "HISTORY/backup/2026-09-29-job45-dynamic-state-machine-reopen/manifest.json",
+    "RESULTS/JOB4_5-DSM-COMPLETENESS-G-INTERACTION-JEV-WORKUNIT-ROUTER-REOPEN-20260929.md",
+    "DATA/derived/job45_dsm_reopen_20260929/terminal_manifest.json",
+    "DATA/derived/job45_dsm_reopen_20260929/jev_lifecycle_checkpoints.json",
+    "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md",
+    "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+    "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+    "DATA/derived/job45_integrated_reopen_20260930/terminal_manifest.json",
+    "DATA/derived/job45_integrated_reopen_20260930/jev_lifecycle_checkpoints.json",
+    "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+    "HISTORY/backup/2026-09-30-job45-integrated-reopen/manifest.json"
+  ],
+  "execution_scope": {
+    "outer_transaction": "ROADMAP_JOB",
+    "controller_authority": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "active_task_id": "JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930",
+    "completed_blocks": [
+      "W0_ROUTING_AND_REUSE_MANIFEST",
+      "W1_RUN1_SEMANTIC_CLOSURE",
+      "W2_I_M_OWNERSHIP_AND_BRIDGE",
+      "W3_RANKING_AND_ADD_ATTRIBUTION",
+      "W4_DUAL_POOL",
+      "W5_SOFT_K_ACTION10_G",
+      "W6_MECHANISM_ABLATIONS",
+      "W7_FULL_CHAIN_ROBUSTNESS",
+      "TERMINAL_JEV_AND_INDEPENDENT_REVIEW"
+    ],
+    "terminal_gate": "JOB4_5_INTEGRATED_REOPEN_RESEARCH_DECISION__AWAITING_USER_DECISION"
+  },
+  "frozen_boundaries": [
+    "Preserve Job3 research and JOB3FBM without reopening Job3.",
+    "Preserve Job4 V4 alpha/signal architecture.",
+    "No production Freeze or promotion without separate user approval.",
+    "No Job5 or Job6 and no 2026 strategy outcomes.",
+    "No calendar-year identity as a live rule and no holdings-count cap.",
+    "No leverage; preserve shared cash and G/RED accounting.",
+    "Mandatory exceptions are limited to genuine inherited lifecycle full reductions and G/RED cap reductions; entry, replacement, profit-taking and discretionary Add/Reduce remain routine."
+  ],
+  "prior_terminal_decision_summary": [
+    "The prior Action10 study selected A10_Q90_D10_ADV25 as a 5.372056x research finalist; this remains incumbent evidence for matched comparison.",
+    "The prior package remains PIT_PROXY_RESEARCH_ONLY and NOT_FROZEN, with exact fills, capacity, integer routing and calibrated costs unresolved."
+  ],
+  "reserved_user_decisions": [
+    "Choose whether to retain fixed V4 (default), explicitly adopt any integrated research-only challenger as a research baseline, or request additional source/architecture validation.",
+    "Separately authorize any formal source/cost/fill intake, Freeze or production promotion.",
+    "Separately authorize Job5, Job6 or 2026 outcome access."
+  ],
+  "decision_summary": [
+    "Original Run1 D72 base-D5 and weak-repeat guarded-D3 source is recovered and verified; exact accepted-identity/lot Exit and BALANCED_ADDON transfer to the current pooled-code wallet is unavailable and no effect is invented.",
+    "Proposed noncanonical I/M ownership makes independent I neutral without a verified feed; the bridge preserves 125285 fixed-Select identities, ranks, orders, targets and daily NAV. Duplicate revenue reward removal alone has negligible fixed-K1 effect, whereas the repeat interaction is K-dependent.",
+    "Strict no-main activation has zero overlapping candidate support and zero funded orders; forced activation is lower-wealth. Soft K funds up to 12 names on 55 sessions above ten holdings while preserving at most ten total daily orders, but reaches 14.687992x versus top-equivalent K1 bridge 72.246382x.",
+    "Nineteen primary 10-bps cells pass G/RED, strict total Action10, shared cash, no leverage and accounting; seven exact paths fail hard lifecycle/action guards. Eight further 5/25-bps serious-survivor cells pass. Strongest-year dependence, weak years, concentration, source PIT and execution calibration remain open.",
+    "Jev was invoked or validly skipped at ten lifecycle checkpoints; credentials unavailable means deterministic fallback, with model/data readiness and next-runtime recommendation recorded but no fabricated advice.",
+    "Fixed V4 remains canonical research baseline. No research-baseline adoption, Freeze, production promotion, Job5/6 transition, 2026 access or deferred invalid-replay cleanup is authorized."
+  ],
+  "terminal_evidence": "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+  "provenance": "User-authorized same-Job4.5 ROADMAP_JOB at fixed main c87a71af9b955f1a5f62422f56062c540e8f1207; sole gpt-dispatch RUNNING lock 3c0a74ff50048e88a559f02c92182c8e44b40cd4; input blob 2d80ac48e409c9f333bc765398e179ebe0b89509; fixed V4 and prior evidence preserved; exact source/replay hashes in terminal manifest.",
+  "prior_terminal": {
+    "task_id": "JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929",
+    "status": "COMPLETE",
+    "evidence": "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+    "current_disposition": "FORMALLY_CORRECTED_K8_K10_OVERBROAD_REJECTION; K1_RETAINED_AS_MATCHED_PRIOR_EVIDENCE"
+  },
+  "research_knowledge_required": true,
+  "terminal_status_sync_token": "JOB45IMDPK",
+  "terminal_manifest": "DATA/derived/job45_integrated_reopen_20260930/terminal_manifest.json",
+  "fixed_preexecution_architecture": {
+    "baseline_id": "JOB4_RESEARCH_BASELINE_V4",
+    "candidate_id": "TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT",
+    "reference_candidate_id": "V3_SELECT075_REPLACEMENT",
+    "source_decision": "DATA/derived/job4_baseline_autonomy_20260929/decision_record.json",
+    "status": "FIXED_UNLESS_PROVEN_IMPLEMENTATION_DEFECT",
+    "pit_status": "PIT_PROXY_RESEARCH_ONLY",
+    "freeze_status": "NOT_FROZEN"
+  },
+  "governance_reopen": {
+    "task_id": "GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930",
+    "status": "COMPLETE",
+    "mainline_job": "JOB4_5",
+    "execution_scope": "ROADMAP_JOB",
+    "scope": "MODEL reference ownership representation-only slim; no new research",
+    "reserved_gates": [
+      "freeze_or_production",
+      "job_transition",
+      "2026_outcomes",
+      "hard_guard_relaxation",
+      "new_paid_access_or_credential",
+      "unique_evidence_deletion",
+      "irreversible_action",
+      "unresolved_material_strategy_choice",
+      "ASTRA_XHIGH",
+      "ASTRA_MAX",
+      "PRO",
+      "research_baseline_adoption"
+    ],
+    "scenario_inventory": [
+      {
+        "scenario": "reference_classification",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Classify current latest MODEL reference/detail by canonical owner",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "unique_reference_extraction",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Preserve historical provenance/hash/fingerprint detail in DATA before slimming",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "successor_representation_migration",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Create one complete next snapshot per affected Module; preserve Candidate/Freeze/parameters/dependencies",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "latest_composition_sync",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Point only to validated slim successor snapshots",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "reference_ownership_guard",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Reject current MODEL duplication of DATA-owned provenance",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "reference_compliance_audit",
+        "classification": "PREAUTHORIZED_WITH_GUARDS",
+        "actor": "Codex",
+        "permitted_scope": "Verify exact dependencies, identities, pointers and no semantic change",
+        "guards": "No Candidate/disposition/parameter/Freeze or I/M semantic change; no 2026; single RUNNING lock",
+        "evidence": "Before/after snapshot hashes, extracted fragments, parity and deterministic audits",
+        "rollback": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+        "escalation": "Unresolved provenance loss or reserved user gate"
+      },
+      {
+        "scenario": "reserved_actions",
+        "classification": "RESERVED_USER_DECISION",
+        "actor": "User",
+        "permitted_scope": "Not authorized by this transaction",
+        "guards": "Explicit task-bound authority required",
+        "evidence": "New durable user authorization",
+        "rollback": "Do not act",
+        "escalation": "freeze_or_production;job_transition;2026_outcomes;hard_guard_relaxation;new_paid_access_or_credential;unique_evidence_deletion;irreversible_action;unresolved_material_strategy_choice;ASTRA_XHIGH;ASTRA_MAX;PRO;research_baseline_adoption"
+      }
+    ],
+    "prior_governance_task": "GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930",
+    "prior_governance_evidence": "RESULTS/GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930.md",
+    "terminal_status_sync_token": "GOVREF1",
+    "terminal_evidence": "RESULTS/GOV-MODEL-REFERENCE-OWNERSHIP-SLIM-20260930.md",
+    "terminal_manifest": "DATA/derived/gov_model_reference_ownership_slim_20260930/terminal_manifest.json",
+    "backup_manifest": "HISTORY/backup/2026-09-30-gov-model-reference-ownership-slim/manifest.json",
+    "model_lifecycle_evidence": [
+      "DATA/derived/gov_model_reference_ownership_slim_20260930/reference_migration_source.json",
+      "DATA/derived/gov_model_reference_ownership_slim_20260930/formation_coverage.json"
+    ],
+    "terminal_outcome": "REFERENCE_OWNERSHIP_SLIM_ONLY__NO_RESEARCH_CHANGE",
+    "research_decision": "PRESERVED_PENDING_USER_DECISION"
+  }
+}

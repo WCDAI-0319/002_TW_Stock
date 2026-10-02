@@ -1,0 +1,259 @@
+{
+  "task_id": "GOV-REPO-GITHUB-SLIMMING-20261002",
+  "base_commit": "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
+  "authorized_input_blob": "7a2d159cad5afd4ddcda7c8d4be998515d1ef994",
+  "backup_manifest": "HISTORY/backup/2026-10-02-repo-slimming/manifest.json",
+  "status": "PASS_AFTER_CURRENT_STATUS_CORRECTION",
+  "internal_checkpoint": true,
+  "checks": [
+    {
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "48e1c0defd416a9049e1439ea624b0bca6747605e5567bb443a959c655c58e39",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-workspace_diff.log",
+      "source_hashes": {}
+    },
+    {
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "exit_code": 0,
+      "output_sha256": "4bb15fb0642f2b2ddda42deefaa08fc605f33cd0220826260d52d7bae378989d",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-workflow_projection.log",
+      "source_hashes": {
+        "tools/workflow_policy_projection.py": "9e87f6ccc7634031c8fab57c1381001eaf48a5da184e14a12de2896699f5885e"
+      }
+    },
+    {
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d5d5f02cb94f36ac4114a9582d8875f5061f317fc2474add0fe5614967dcb24c",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-responsibility_audit.log",
+      "source_hashes": {
+        "tools/gov_ai_routing_audit.py": "b3418d104a1cf9e0f482e717c3ad8b5dd86ab0c10ce28de0b582c2242899146e"
+      }
+    },
+    {
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review"
+      ],
+      "exit_code": 0,
+      "output_sha256": "7fce280f9c56a86b1b46b8a5d31e912d4dfa126cfe8d7771a7be733c4063ab7d",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-responsibility_regressions.log",
+      "source_hashes": {
+        "tests/test_lean_validation.py": "8cbed16158afbf06267b024ff9f7f2127cf5bbe1f8f33d4b175875ce71392f77",
+        "tests/test_workflow_policy_projection.py": "29671d8fea4e5c6eb38f4996c07d623e1cb73149298e5031e420af03164efe55",
+        "tests/test_skill_router_architecture_review.py": "2879d14a8398912adbe7cf3696044acd364d3d2e0895d16ab9ee82ca69ed3158"
+      }
+    },
+    {
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "governance_full_regressions",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract"
+      ],
+      "exit_code": 1,
+      "output_sha256": "33bae6ddcc9b0428a3981af58120eba10f6c329d6f5ce8d4e30e7c82d8018dad",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-governance_full_regressions.log",
+      "source_hashes": {
+        "tests/test_preflight_governance_transition.py": "b853e266a87fbd36c4819874bfd0c80b0a1feea35a5d1e008e4b617f3c688797",
+        "tests/test_preflight_governance_reopen.py": "02f5ada40ea8f8f85ae4088b351ff958ec0f9b98925feaff6ff1d0ed58383583",
+        "tests/test_execution_recovery_guards.py": "9292af2ac3511e6533f8d12ea9aff57e0d217e5474743a870a662304b154b907",
+        "tests/test_host_execution_evidence.py": "e0f3bfdaf1a50af52af9f38aa8f84181fc04afff8441531681cd3a2c04748774",
+        "tests/test_relocation_validation.py": "e193af78332006c34a585fdbf4ae67c4174cb0168f9bcec60fae86d0a8031e08",
+        "tests/test_preflight_owned_interruption.py": "dbbd0586d2e6a93762c5819d3bce3ff3d5d642bcd4b5559e414959a52befa943",
+        "tests/test_governance_reconcile.py": "a443cda186d73fa8bfc250399f6618f0f8d4a593f634eb17a9d0dd0be263030e",
+        "tests/test_jev_checkpoints.py": "796cb2ae502940fd8e7258fc61c30e35da170a8afef8f85cb4191037f1841dff",
+        "tests/test_jev_adapter.py": "0b9dbdd059eaebb73b0b94dd7faeaa5ca59f40102d6d8e8f40a383775f426e06",
+        "tests/test_jev_delegation.py": "8fe2a1336ab246e91ebe230835bd5cdc8e3d6ede563dd1af5e3445e7947b2b50",
+        "tests/test_gov_ai_routing_dot.py": "a225a42e842c60c13c92094062198e26d0fb4a5a8c457c023fe35f1f5de726c4",
+        "tests/test_bounded_retry_routing.py": "74549c9cbbfde5a64d4f00d91253aed9ec4afe1ec6fceb1fa94e62a2436263ec",
+        "tests/test_work_unit_router.py": "40b755e9dd10616d3c55e5031fee341e96e9579f435b0a81b7df90fe29f68e2e",
+        "tests/test_governance_contract_audit.py": "e626dc5ff8f0df1579bfecdc1f89ddf0b49e05c2c227af78d62cc739ef741e40",
+        "tests/test_govauto2_continuation.py": "2b80a1a44b4e01b330e62732e417c1a9f77feab72867abd9ad5abf60658f57b3",
+        "tests/test_job_scoped_controller.py": "8403c32dafbe3aeec964db2cb0062048d18efe32acc40e5b4d47ea1a4a7ff40f",
+        "tests/test_job2_autonomy_contract.py": "1281c0145152d3578c58e2747976fb49a635ca9e762c6157d8b46f5608a540c4"
+      }
+    },
+    {
+      "skill": "SKILLS/backup/SKILL.md",
+      "id": "raw_rollback_coverage",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "SKILLS/backup/check.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--manifest",
+        "DATA/derived/gov_repo_github_slimming_20261002/checkpoint1-scope.json"
+      ],
+      "exit_code": 0,
+      "output_sha256": "799535c2140cdfcb714e8641f5fc44adcb215074f37f539b8e2d165afe3ccbf8",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-raw_rollback_coverage.log",
+      "source_hashes": {
+        "SKILLS/backup/check.py": "0c1ddd14800c44661d96fd132ad59a33267f70563f84d0f850c475dbe7ea06dd"
+      }
+    },
+    {
+      "skill": "SKILLS/cleanup/SKILL.md",
+      "id": "cleanup_protections",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "tests.test_relocation_validation"
+      ],
+      "exit_code": 0,
+      "output_sha256": "bdb17a821aefd52e731dd1b9626410f4c8b4dcd2bc97519159b92d6a8e1af816",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-cleanup_protections.log",
+      "source_hashes": {
+        "tests/test_relocation_validation.py": "e193af78332006c34a585fdbf4ae67c4174cb0168f9bcec60fae86d0a8031e08"
+      }
+    },
+    {
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_lifecycle",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/model_version_audit.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--mode",
+        "cutover",
+        "--task-id",
+        "GOV-REPO-GITHUB-SLIMMING-20261002",
+        "--base",
+        "ccd22f4375d3233f2261aa22a47f4a7837e0317e"
+      ],
+      "exit_code": 0,
+      "output_sha256": "89f6b413b70c5f82b88adbe442625c720c96833a65ce554d05df314916dcbf11",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-model_lifecycle.log",
+      "source_hashes": {
+        "tools/model_version_audit.py": "a55aa7ef9c498ce64c9a74c1abee7345708bd4e90cc22faff8e600a4d20e8a31"
+      }
+    },
+    {
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_dependencies",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/module_dependency_audit.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-model_dependencies.log",
+      "source_hashes": {
+        "tools/module_dependency_audit.py": "0e794633a8fa9501dd70fcbe8fc22c4ef2274bf214a25f1d6946b26292ef657e"
+      }
+    },
+    {
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_candidate_references",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/model_reference_audit.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--profile",
+        "candidate"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-model_candidate_references.log",
+      "source_hashes": {
+        "tools/model_reference_audit.py": "0d7e00f78e686bf07d9ca410d69ef686fbcfce72b91eaa1a26f215e28771c009"
+      }
+    },
+    {
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_reference_ownership",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/model_reference_ownership_audit.py",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "exit_code": 0,
+      "output_sha256": "7299db7de3e97721020a42cdf22ad4250e7b7803cf2d5f3a61021280a46e5058",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-model_reference_ownership.log",
+      "source_hashes": {
+        "tools/model_reference_ownership_audit.py": "dafcdacb739fda196d5b2e45cd90fe697717980a16b5b440882bf81f0fed6e83"
+      }
+    },
+    {
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_full_regressions",
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "tests.test_model_version_audit",
+        "tests.test_model_reference_audit",
+        "tests.test_model_reference_ownership_audit",
+        "tests.test_module_dependency_audit"
+      ],
+      "exit_code": 0,
+      "output_sha256": "dd0038a17b479ee10fb955bc679662c103aa14b9025a18f151bc8b11c9aee7d8",
+      "log": "C:\\Users\\User\\Documents\\Codex\\2026-10-02\\TW_Stock-slimming\\checkpoint1-model_full_regressions.log",
+      "source_hashes": {
+        "tests/test_model_version_audit.py": "31d84bb04398dbc20a28a0118f843e786c1073c928f86dc507059596d68dd854",
+        "tests/test_model_reference_audit.py": "cf707c67ea2dde0f791166ec3e7301d978198cb1dfbe6c7e7ce5781d84e95966",
+        "tests/test_model_reference_ownership_audit.py": "a4890d9b81c27cdcf19cab9f35bb71cb04cb6650eea81cd423d4bd03cd6ac816",
+        "tests/test_module_dependency_audit.py": "4eac1960a40199bc0c29261b5c1b4353e92a641645211a23bb748bcf3c927a9a"
+      }
+    }
+  ],
+  "model_terminal_reverse_completeness": "Not yet applicable: no terminal formation package; full terminal reverse audit required at closure",
+  "manual_checks": "Recorded in task report; this executable receipt does not imply task COMPLETE",
+  "correction": {
+    "cause": "CURRENT_STATUS activation lacked required Next Gate token pointer",
+    "focused_command": "python -B -m unittest tests.test_jev_checkpoints.JevCheckpointTests.test_job4_or_job45_keeps_freeze_and_2026_closed -v",
+    "exit_code": 0,
+    "coverage": "Initial 199-test full suite: 198 PASS; corrected sole failed test: PASS. No test/tool/source changes to the other 198 cases."
+  }
+}

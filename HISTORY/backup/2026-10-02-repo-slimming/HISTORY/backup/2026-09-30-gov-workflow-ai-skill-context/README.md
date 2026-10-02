@@ -1,0 +1,58 @@
+# TW Stock
+
+## Start Here
+
+Read order for normal recovery:
+
+1. `README.md`
+2. `CENTRAL/CURRENT_STATUS.md`
+3. the active `origin/gpt-dispatch` control pair, when a task is active
+4. only the exact authority or evidence pointers needed for that task
+
+`CENTRAL/CURRENT_STATUS.md` provides concise current conclusions and blockers;
+follow its evidence pointers only when the active gate requires underlying
+proof. `RESULTS/` is cold completed evidence/history, not a normal recovery
+read: do not open result files by default.
+
+Do not read bootstrap archives or raw initial packages during normal recovery
+unless a task explicitly requires a cited legacy artifact.
+
+## Authority Map
+
+- `CENTRAL/SPEC.md` owns the project objective, success criteria, and global hard constraints.
+- `CENTRAL/ROADMAP.md` owns the approved mainline sequence.
+- `CENTRAL/CURRENT_STATUS.md` owns current mainline state and blockers.
+- `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
+- `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json` owns durable research conclusions, exact evidence and allowed conditions for reopening them; task batons inherit applicable conclusions.
+- `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
+- `CENTRAL/SKILL_ROUTING_POLICY.json` owns deterministic generic-skill routing; `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` owns its deferred review cadence; `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns the one active pointer-based Job Decision Envelope.
+- `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.
+- `MODEL/LATEST_MODEL.md` is the sole current Module Version composition owner.
+- `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
+- Managed Module Version snapshots declare their data requirements through `MODULE_VERSION.json` `reference_dependencies`; DATA catalog, source manifest, and trust policy own the underlying facts.
+
+## Folder Map
+
+- `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
+- `DATA/` contains data catalogs, source manifests, canonical raw/derived data, and local-only bootstrap archives; derived audit matrices are evidence, not parallel policy.
+- `MODEL/` contains `ARCHITECTURE.md`, the active `LATEST_MODEL.md` composition, complete functional Module Version snapshots under `modules/`, and legacy detail/pins that are non-authoritative for current Version selection.
+- `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
+- `CODE/` contains implementation.
+- `tests/` contains verification.
+- `SKILLS/` contains repo-local skills after explicit inheritance audit.
+- `tools/` contains repository-operational tooling only, including PGT/Codex communication and ownership-audit helpers. Model/research runners live with their modules under `CODE/`.
+- `HISTORY/` contains archived decisions, execution streams, legacy ingress records, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
+- `docs/` contains non-authoritative implementation planning notes and project documentation; a dated plan may preserve superseded context but cannot direct current work.
+
+## Local Tooling
+
+- `do job` is the sole manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it.
+- A RUNNING task is `ACTIVE` only while the executor is continuing in the current control flow. It must not intentionally return a progress-only response while ACTIVE.
+- `PENDING` is only for a genuine user decision/input. `INTERRUPTED` is only for an unavailable external result/dependency, an unavoidable session ending, or a recoverable blocker; phase completion, backup, checkpoint, duration, and preference to stop are not valid reasons. `Continue` resumes either genuine state to ACTIVE on the same lock without a second preflight. Detailed lifecycle semantics are owned by `CENTRAL/WORKSPACE_POLICY.md`.
+- An involuntary hard termination cannot always publish an activity transition; the normal intentional path must therefore transition before yielding.
+- Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
+- `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
+
+## Bootstrap State
+
+Bootstrap is complete. Active project truth lives in the formal authority files above; archived bootstrap inputs are provenance only.
