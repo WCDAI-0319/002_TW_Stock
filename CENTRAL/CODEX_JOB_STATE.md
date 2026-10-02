@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: User-authorized one-time same-lock Planner blocker repair grant published; continue only through the exact repair/rebind/replan sequence, then resume Job4 W0-W14.
-executor_checkpoint: 5f928e92b8bdf74823483021f78c292de51d9d92
+executor_status: PENDING
+executor_note: BOUNDED_OWNERSHIP_AUDIT_SUCCESSOR_REPAIR_AUTHORIZATION_REQUIRED; reviewed two-file proposal; prior one-use repair grant consumed; no Module/LATEST mutation
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
