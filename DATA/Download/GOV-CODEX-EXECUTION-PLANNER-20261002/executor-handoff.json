@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_EXECUTOR_SELF_CLAIM",
+  "task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
+  "current_input_blob": "05f7aab1c807833b921cc3f8e4a493fcaa7b72c1",
+  "running_main_base": "116cc3d4f9498d1acd69bc9b223605c4c9e59477",
+  "old_executor_thread_id": "01a0fbc3-aa42-78d3-a6d1-5048f6289125",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "required_runtime_level": "LEVEL_4",
+  "claim_policy": "NEXT_VERIFIED_EXECUTOR_ON_SAME_CHECKOUT",
+  "max_claims": 1,
+  "preserve_status": "RUNNING",
+  "preserve_executor_status": "INTERRUPTED_UNTIL_CLAIM",
+  "no_preflight": true,
+  "no_main_mutation": true,
+  "no_task_scope_change": true,
+  "no_authority_change": true,
+  "claim_requirements": [
+    "same task_id",
+    "same running_main_base",
+    "same execution_checkout",
+    "same target_repo",
+    "native runtime satisfies required_runtime_level",
+    "current remote state remains RUNNING/INTERRUPTED",
+    "claim transaction updates CODEX_INPUT.executor_thread_id and CODEX_JOB_STATE.executor_thread_id atomically",
+    "claim transaction refreshes input_hash_or_blob and running_input_blob to the new CODEX_INPUT blob",
+    "claim records previous owner and claimant in CODEX_JOB_STATE",
+    "grant is consumed exactly once"
+  ],
+  "user_authority": "User explicitly requested repair and same-lock handoff; generic Continue alone is insufficient."
+}
