@@ -80,5 +80,34 @@
   ],
   "no_new_top_level_task": true,
   "no_second_preflight": true,
-  "no_retry_budget_reset": true
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 1,
+    "status": "CONSUMED_REPAIRS_PUBLISHED__CHECKPOINT_CI_PENDING",
+    "original_authorization_blob": "d426db071fae7e8b8705592075df95ff2f858e4b",
+    "main_checkpoint": "6791ebf2a9186d96f6bab1e747d25bae5cadf171",
+    "changed_main_paths": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/CURRENT_STATUS.md",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+      "tests/test_model_reference_ownership_audit.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/model_reference_ownership_audit.py",
+      "tools/skill_router.py"
+    ],
+    "evidence_reference": {
+      "main_commit": "6791ebf2a9186d96f6bab1e747d25bae5cadf171",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+      "blob": "869e18c5d73181497fb3c5c497a179f52b4ade4f"
+    },
+    "checkpoint_ci": {
+      "run_id": 37045184186,
+      "head_sha": "6791ebf2a9186d96f6bab1e747d25bae5cadf171",
+      "status": "PENDING"
+    },
+    "full_governance_status": "NG_PREEXISTING_FIXTURES",
+    "continuation_blocker": "PLANNER_PUBLICATION_SCOPE_DOES_NOT_CONSUME_THIS_EXACT_SEPARATE_GRANT; ADDITIONAL_EXPLICIT_SCOPE_DECISION_REQUIRED",
+    "original_plan_preserved": true,
+    "no_second_preflight": true
+  }
 }
