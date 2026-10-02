@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: e592e5f24d67a9ef7ef89c9f28d84c128e14418a
+executor_status: PENDING
+executor_note: CI_REFERENCE_REPAIR_DONE; ORIGINAL_OWNERSHIP_TOOL_REPAIR_REMAINS_UNAPPROVED; RUNNING_CHECKPOINT_VS_TERMINAL_CI_GOVERNANCE_DECISION_RECORDED; no authority or gate change
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
