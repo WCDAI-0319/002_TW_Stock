@@ -1,32 +1,34 @@
-status: COMPLETE
-task_id: GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002
+status: READY
+task_id: GOV-CODEX-EXECUTION-PLANNER-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: bb59b9187005e5694000ffb3bc3479f8687acf49
-dispatch_parent_commit: 0ce06142cf43f8a6c2877bd178505e2bedd2efbd
+dispatch_base_commit: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
+dispatch_parent_commit: 7000b8cc5740b6514f21c6c088f2b192990fa736
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
+execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVLEANROUTE2
-ingress: DATA/Download/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.md
+terminal_status_sync_token: GOVEXECPLANNER1
+ingress: DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002.md
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: cross-cutting governance routing, rollback-minimization and terminal receipt-invalidation architecture
+recommended_profile_reason: governance architecture migration introducing a mandatory Codex-side execution-plan compiler with dynamic selective invalidation
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a0f154-2339-7241-9c66-3f0c503c2df4
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: c62109f982ac621b1f6059616013bc293a94d4ab
-scope_paths: CENTRAL/WORKSPACE_POLICY.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/DISPATCH_CONTRACT.md, SKILLS/backup/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/data/SKILL.md, tools/skill_router.py, tools/workflow_policy_projection.py, tools/execution_readiness.py, tools/do_job_preflight.ps1, tools/finalize_dispatch.ps1, .github/workflows/governance.yml, tests/test_lean_validation.py, tests/test_skill_router_architecture_review.py, tests/test_workflow_skill_integration_v2.py, tests/test_execution_recovery_guards.py, tests/test_skill_routing_minimality.py, RESULTS/GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002.md
+input_hash_or_blob: 574831a27d790aa873d601b18b3fa677bdcf58f5
+task_actions: GOVERNANCE_SEMANTICS
+scope_paths: CENTRAL/WORKSPACE_POLICY.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/DISPATCH_CONTRACT.md, SKILLS/execution-planner/SKILL.md, tools/execution_planner.py, tools/skill_router.py, tools/work_unit_router.py, tools/job_controller.py, tools/jev_checkpoints.py, tools/execution_readiness.py, tools/do_job_preflight.ps1, tools/set_executor_status.ps1, tools/finalize_dispatch.ps1, .github/workflows/governance.yml, tests/test_execution_planner.py, tests/test_execution_recovery_guards.py, tests/test_lean_validation.py, tests/test_workflow_skill_integration_v2.py, tests/test_dispatch_content_compliance.py, tests/test_dispatch_running_lock.py
+read_paths: CENTRAL/AI_RUNTIME_LEVELS.json, tools/runtime_levels.py, tools/retry_guard.py, SKILLS/backup/SKILL.md, SKILLS/cleanup/SKILL.md, SKILLS/data/SKILL.md, SKILLS/optimize/SKILL.md, SKILLS/performance/SKILL.md, SKILLS/profit_sum/SKILL.md, SKILLS/release/SKILL.md, SKILLS/research/SKILL.md, SKILLS/rule_audit/SKILL.md, SKILLS/validation/SKILL.md, SKILLS/workspace-hygiene/SKILL.md
 
 skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md|SKILLS/backup/SKILL.md
-governance_stage_bundle: workspace-hygiene>rule_audit>backup>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
+resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md
+governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
