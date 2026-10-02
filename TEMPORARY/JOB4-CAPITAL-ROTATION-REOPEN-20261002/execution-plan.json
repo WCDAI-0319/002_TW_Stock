@@ -8793,6 +8793,46 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W02_BOOK_RECEIPT": {
+        "state": "DONE",
+        "outputs": {
+          "book_readiness": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+            "sha256": "a697dcc11cf32bf397061c9ba996b6df5459da32b2c9b050ee23150068f626c3",
+            "rows": 3766335,
+            "sessions": 2194,
+            "research_proxy_only": true,
+            "raw_issuer_rebuild_exact": true
+          }
+        },
+        "output_fingerprint": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9",
+        "consumed_inputs": {
+          "book": "fad40bb2c1cc9aa38591585e5e765c2e90065657263cf026243748bf5debeba0",
+          "book:file:DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+          "DATA/DATA_CATALOG.md",
+          "DATA/SOURCE_MANIFEST.md"
+        ],
+        "skill": null,
+        "plan_version": 17,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json": "a697dcc11cf32bf397061c9ba996b6df5459da32b2c9b050ee23150068f626c3",
+          "DATA/DATA_CATALOG.md": "26bbc595680ae00a9b8ca2c2faf987f7ca14a644d1c4f2110342902e65db827f",
+          "DATA/SOURCE_MANIFEST.md": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -8968,6 +9008,15 @@
           "definition:file:CODE/research/job4_opportunity_book.py": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
           "request": "b1057b42cbd8bd1d879b337e2051f74d6e7a98cde87432742f9c471b2c959dec",
           "request:file:DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md": "356f8b78d7b14f8f606eb8ca059b1824d10aaa944284a161fee2f31453566545"
+        }
+      },
+      {
+        "unit_id": "W02_BOOK_RECEIPT",
+        "plan_version": 17,
+        "output_fingerprint": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9",
+        "consumed_inputs": {
+          "book": "fad40bb2c1cc9aa38591585e5e765c2e90065657263cf026243748bf5debeba0",
+          "book:file:DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574"
         }
       }
     ],
