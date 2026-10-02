@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "SIX_FILE_REPAIR_LOCAL_CHECKS_PASS__EXACT_PUBLICATION_AND_CI_PENDING",
+  "latest_stage": "EXACT_CONSUMPTION_AND_PLAN_SCOPE_PASS__EXACT_MAIN_CI_PENDING",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -14,7 +14,7 @@
     "publication_commit": "21b7a6e9357ab44a16eb477dfa26e82ba78808e7",
     "original_blob": "65cdce5b474d5f50e827513ecbfc68fd9070606b",
     "authorization_id": "JOB4_SCOPE_FIXTURE_20261002_182502",
-    "consumption": "NOT_YET_PUBLISHED",
+    "consumption": "PUBLISHED_ONCE",
     "allowed_implementation_paths": [
       "tools/execution_planner.py",
       "tests/test_execution_planner.py",
@@ -22,7 +22,13 @@
       "tests/test_jev_checkpoints.py",
       "tests/test_gov_ai_routing_dot.py",
       "tests/test_govauto2_continuation.py"
-    ]
+    ],
+    "expected_dispatch_head": "57fe31a0a7ba9ac45da532151795674eb5d2b094",
+    "consumption_commit": "86d0fcf2afd01088e1a0c198750abe4e3b46854a",
+    "main_checkpoint": "9b39dfdddc181b4912858bfce27b61b28e8e029e",
+    "original_grant_blob": "65cdce5b474d5f50e827513ecbfc68fd9070606b",
+    "consumed_grant_blob": "3f5eb6ff55f572b181a453f50c0828d9e1454dfb",
+    "count": 1
   },
   "repair_source_identity": {
     "tools/execution_planner.py": {
@@ -63,7 +69,32 @@
     ],
     "shallow_checkout": "Exact commit parent headers and exact fetched tree objects preserve parent checking at shallow boundaries.",
     "ordinary_scope_dynamic_authority_and_terminal_enforcement": "UNCHANGED",
-    "actual_task_publication_package": "PENDING_DURABLE_CONSUMPTION_PROOF"
+    "actual_task_publication_package": "PASS__RUNNING_STRUCTURAL_VERIFICATION",
+    "exact_protected_paths": [
+      ".github/workflows/governance.yml",
+      "tests/test_execution_planner.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_govauto2_continuation.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_model_reference_ownership_audit.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/execution_planner.py",
+      "tools/model_reference_ownership_audit.py",
+      "tools/skill_router.py"
+    ],
+    "actual_publication_result": {
+      "status": "PASS",
+      "plan_version": 26,
+      "plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548"
+    },
+    "actual_package_result": {
+      "status": "PASS",
+      "plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548",
+      "version": 26,
+      "mode": "STRUCTURAL_VERIFY_ONLY",
+      "fresh_execution": false
+    }
   },
   "validation": {
     "planner": {
@@ -379,5 +410,21 @@
       "original_authorization_blob": "d426db071fae7e8b8705592075df95ff2f858e4b",
       "count": 1
     }
+  },
+  "normal_check_refresh": {
+    "version": 26,
+    "parent_plan_sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7",
+    "kind": "CHECKER_OR_POLICY_INVALIDATION",
+    "reason": "Exact six-file grant 65cdce5b consumed once at 86d0fcf2afd01088e1a0c198750abe4e3b46854a; preserve original research intent, unit/evidence history and counters, and refresh only affected checker/source fingerprints for the pinned prior/new repair bytes.",
+    "invalidated": [],
+    "invalidated_checks": [
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/validation/SKILL.md:model_full_regressions",
+      "SKILLS/validation/SKILL.md:model_reference_ownership"
+    ],
+    "added": [],
+    "subject_unit_id": null,
+    "publication": "80f6f14ea36905f3344493415f5f79c8a08ef876",
+    "published_blob": "cacd8f9fcb84a0faba7597df0de5240272838bdb"
   }
 }
