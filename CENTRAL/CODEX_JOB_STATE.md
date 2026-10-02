@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Exact-SHA governance workflow 37001154828 is pending for published main 6c83fd318491d3e4bc6cff2cc906c430035006ca; same-lock external verification wait
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 executor_handoff_grant: DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json
 executor_handoff_previous_thread_id: 01a0fc0f-7277-7201-9151-b3f635c12761
