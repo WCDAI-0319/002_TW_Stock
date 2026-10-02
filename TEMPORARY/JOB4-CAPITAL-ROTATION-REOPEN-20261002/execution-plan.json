@@ -11656,6 +11656,40 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "CI_EXACT_PUBLICATION_REFERENCE": {
+        "state": "DONE",
+        "outputs": {
+          "exact_ci_publication_evidence": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
+            "sha256": "212018a2e4cb98487dc06a5adb3acb6a948fc6fc2b767e63db3659a0b4873499",
+            "reference_repair": "PASS",
+            "exact_ci": "FAIL",
+            "domain_checks": "SKIPPED"
+          }
+        },
+        "output_fingerprint": "d429e6144c8eb679831878cb6d111a8212da91b027a86b4fece42c930b2dff67",
+        "consumed_inputs": {
+          "component": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json"
+        ],
+        "skill": null,
+        "plan_version": 25,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json": "212018a2e4cb98487dc06a5adb3acb6a948fc6fc2b767e63db3659a0b4873499"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fd52-7713-7c40-a393-a0547de8a632",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -11886,6 +11920,14 @@
           "lineage:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "e25fe0d56e8d7d11305358dcc854960d8a47c38058a98e874a7612e7300a427d",
           "calendar": "d6a70c486e7bb43c0bbbcdb71150f2f7c22527f18ffdb9fc6047bc4751a895d0",
           "calendar:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b"
+        }
+      },
+      {
+        "unit_id": "CI_EXACT_PUBLICATION_REFERENCE",
+        "plan_version": 25,
+        "output_fingerprint": "d429e6144c8eb679831878cb6d111a8212da91b027a86b4fece42c930b2dff67",
+        "consumed_inputs": {
+          "component": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754"
         }
       }
     ],
