@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: BOUNDED_OWNERSHIP_AUDIT_SUCCESSOR_REPAIR_AUTHORIZATION_REQUIRED; reviewed two-file proposal; prior one-use repair grant consumed; no Module/LATEST mutation
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: e592e5f24d67a9ef7ef89c9f28d84c128e14418a
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
