@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: explicit user-authorized same-lock executor transfer verified; executor continues in current control flow
-executor_checkpoint: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
+executor_status: INTERRUPTED
+executor_note: Exact-SHA governance workflow 37001154828 is pending for published main 6c83fd318491d3e4bc6cff2cc906c430035006ca; same-lock external verification wait
+executor_checkpoint: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 executor_handoff_grant: DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json
 executor_handoff_previous_thread_id: 01a0fc0f-7277-7201-9151-b3f635c12761
 executor_handoff_claimant_thread_id: 01a0f953-5512-7d02-afad-80fd2b960e33
