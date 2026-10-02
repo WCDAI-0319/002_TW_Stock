@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-CODEX-EXECUTION-PLANNER-20261002
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -9,7 +9,6 @@ mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVEXECPLANNER1
@@ -32,3 +31,8 @@ read_paths: CENTRAL/AI_RUNTIME_LEVELS.json, tools/runtime_levels.py, tools/retry
 skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 116cc3d4f9498d1acd69bc9b223605c4c9e59477
+running_input_blob: 574831a27d790aa873d601b18b3fa677bdcf58f5
