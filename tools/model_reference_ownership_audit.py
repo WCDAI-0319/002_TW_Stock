@@ -11,7 +11,9 @@ import argparse
 import copy
 import hashlib
 import json
+import posixpath
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +60,69 @@ def latest_rows(root: Path) -> list[tuple[str, str]]:
     if len(rows) != 10 or len({module for module, _ in rows}) != 10:
         raise ValueError("LATEST_COMPOSITION_INVALID")
     return rows
+
+
+def sparse_paths(root: Path) -> list[str]:
+    """Project tracked DATA pointers from existing snapshot/provenance owners.
+
+    A missing working copy is expected in a sparse checkout. Git identity, not
+    local file existence, determines whether a declared pointer can be loaded.
+    Ordinary audits remain responsible for dangling or invalid declarations.
+    """
+    entries = {}
+    for record in subprocess.check_output(["git", "ls-files", "-s", "-z"], cwd=root).split(b"\0"):
+        if record:
+            metadata, path = record.split(b"\t", 1)
+            mode, blob, stage = metadata.decode("ascii").split()
+            if stage != "0":
+                raise ValueError("UNMERGED_TRACKED_REFERENCE:" + path.decode("utf-8"))
+            entries[path.decode("utf-8")] = (mode, blob)
+    tracked = set(entries)
+    paths: set[str] = set()
+
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            for child in value.values():
+                collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+        elif isinstance(value, str):
+            path = value.split("#", 1)[0]
+            if path.startswith("DATA/") and not path.startswith("DATA/Download/") and path in tracked:
+                paths.add("/" + path)
+
+    pending = [path for _, path in latest_rows(root)]
+    seen: set[str] = set()
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        if path not in tracked or not path.startswith("MODEL/modules/"):
+            raise ValueError("UNTRACKED_SNAPSHOT_POINTER:" + path)
+        seen.add(path)
+        snapshot = json.loads((root / path).read_text(encoding="utf-8"))
+        collect(snapshot)
+        prior = snapshot.get("previous_version")
+        if prior is not None:
+            if not isinstance(prior, str):
+                raise ValueError("INVALID_PREVIOUS_VERSION:" + path)
+            pending.append(prior)
+    if MANIFEST in tracked:
+        collect(json.loads((root / MANIFEST).read_text(encoding="utf-8")))
+    pending_references = list(paths)
+    while pending_references:
+        path = pending_references.pop()[1:]
+        mode, blob = entries[path]
+        if mode == "120000":
+            target = subprocess.check_output(["git", "cat-file", "blob", blob], cwd=root).decode("utf-8")
+            owner = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
+            if owner not in tracked or not owner.startswith("DATA/") or owner.startswith("DATA/Download/"):
+                raise ValueError("INVALID_CANONICAL_DATA_REFERENCE:" + path)
+            if "/" + owner not in paths:
+                paths.add("/" + owner)
+                pending_references.append("/" + owner)
+    return sorted(paths)
 
 
 def category(pointer: str, value: Any) -> str:
@@ -332,17 +397,21 @@ def migrate(root: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", default=".")
-    parser.add_argument("--migrate", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--migrate", action="store_true")
+    mode.add_argument("--sparse-paths", action="store_true")
     args = parser.parse_args()
     root = Path(args.repo).resolve()
     try:
-        if args.migrate:
+        if args.sparse_paths:
+            print("\n".join(sparse_paths(root)))
+        elif args.migrate:
             migrate(root)
         else:
             issues = audit(root)
             print(json.dumps({"status": "PASS" if not issues else "NG", "issues": issues}, sort_keys=True))
             return 0 if not issues else 2
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+    except (OSError, ValueError, KeyError, json.JSONDecodeError, subprocess.CalledProcessError) as error:
         print(json.dumps({"status": "NG", "reason": str(error)}, sort_keys=True))
         return 2
     return 0

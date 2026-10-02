@@ -7,6 +7,8 @@ description: Procedure for validation after selection by CENTRAL/WORKSPACE_POLIC
 
 This skill owns procedure only. A module-local Version snapshot owns candidate/freeze truth; `MODEL/LATEST_MODEL.md` composes exact latest snapshots. `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` owns canonical dependency identities, while catalog, source manifest, and trust policy own underlying data/provenance/PIT facts.
 
+For a sparse recovery, use the existing ownership audit's `--sparse-paths` read mode to load exact Git-tracked DATA pointers declared by LATEST, its predecessor snapshots, and the provenance owner before validation. The normal checks below still reject invalid or dangling pointers; the projection does not create data or replace a check.
+
 ## Candidate profile
 
 Any Candidate created within an authorized active Job Contract may run this profile; no separate user approval is required. Capture its identity, purpose/benefit, exact reproducible definition/parameters, evidence, blockers, and complete effective dependency identities. Validate structure, reproducibility, exact definition, Module Version transaction where applicable, dependency equality, PIT/trust/reference integrity, audits, and CI. Where a snapshot is required, create the next complete Module Version with unchanged lanes, the prior Freeze, and still-valid Candidates; add the Candidate, validate the completed snapshot, update `LATEST_MODEL`, and reverse-check the intended delta.

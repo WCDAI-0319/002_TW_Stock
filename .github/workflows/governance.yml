@@ -26,6 +26,17 @@ jobs:
           git config core.symlinks true
           git checkout-index --force --all
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Load selected Validation reference pointers
+        run: |
+          $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json
+          if ($taskPointer.current_task.use_skills -match 'SKILLS/validation/SKILL\.md') {
+            $dataPointers = python tools/model_reference_ownership_audit.py --repo . --sparse-paths
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($dataPointers) {
+              $dataPointers | git sparse-checkout add --no-cone --stdin
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+          }
       - name: Fetch the exact task base
         run: |
           $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json

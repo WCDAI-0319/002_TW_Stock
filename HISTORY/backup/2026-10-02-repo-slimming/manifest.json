@@ -21250,6 +21250,24 @@
       "rollback_mode": "PINNED_GIT",
       "git_blob": "56414826e095acda81f6a3baf87ff419438e2dab",
       "raw_representation": "LF_TO_CRLF"
+    },
+    {
+      "source": "tools/model_reference_ownership_audit.py",
+      "bytes": 16123,
+      "sha256": "dafcdacb739fda196d5b2e45cd90fe697717980a16b5b440882bf81f0fed6e83",
+      "backup": "HISTORY/backup/2026-10-02-repo-slimming/tools/model_reference_ownership_audit.py"
+    },
+    {
+      "source": "tests/test_model_reference_ownership_audit.py",
+      "bytes": 2846,
+      "sha256": "a4890d9b81c27cdcf19cab9f35bb71cb04cb6650eea81cd423d4bd03cd6ac816",
+      "backup": "HISTORY/backup/2026-10-02-repo-slimming/tests/test_model_reference_ownership_audit.py"
+    },
+    {
+      "source": "SKILLS/validation/SKILL.md",
+      "bytes": 10881,
+      "sha256": "b45b03e5ffddf929e301836ca33f9ef50f701dcf0cdf96f147f6d654a69f3c5f",
+      "backup": "HISTORY/backup/2026-10-02-repo-slimming/SKILLS/validation/SKILL.md"
     }
   ],
   "purpose": "Scoped task-owner rollback; full deletion rollback is the verified external snapshot",
@@ -21260,40 +21278,40 @@
       {
         "path": "HISTORY/backup/2026-10-02-repo-slimming/exact-base-tree.pack.part000",
         "bytes": 20000000,
-        "sha256": "1365171c13beb733f7c1a66b94834ff7595f50fc043a11af31231c005f1c9082"
+        "sha256": "f51494750cb87efaf2e45c7425f188a9e6994302478b2d65389263ddc28ca5c7"
       },
       {
         "path": "HISTORY/backup/2026-10-02-repo-slimming/exact-base-tree.pack.part001",
         "bytes": 20000000,
-        "sha256": "03536b3c7dcd4323914c7add1c544842ef3e03e8247aed77b367fc20711bbf51"
+        "sha256": "18abb12ed15a6e8274551c7fae1059d74da55be9ec3db45c69fcf2094872777b"
       },
       {
         "path": "HISTORY/backup/2026-10-02-repo-slimming/exact-base-tree.pack.part002",
         "bytes": 20000000,
-        "sha256": "ecf9c23dbd789849d43926ab2c11858ada0c3cc090450d7c0c3e4d59ab7ef84a"
+        "sha256": "ddd66e7bf56d82bcd524f568d590c86245d5b4e2cfb1014bc51577c6ba5be538"
       },
       {
         "path": "HISTORY/backup/2026-10-02-repo-slimming/exact-base-tree.pack.part003",
         "bytes": 20000000,
-        "sha256": "983d88b502cd8d3d5c8294f9b372a5c8627821967e29e68b91a62a6cbbbc9b86"
+        "sha256": "f142ba62ae9d8e685d43ff4c776bdc06b76df77ff0e8586bb519ed20d0e6341f"
       },
       {
         "path": "HISTORY/backup/2026-10-02-repo-slimming/exact-base-tree.pack.part004",
         "bytes": 20000000,
-        "sha256": "b0a09c7e33db5dd93295c647e3a5ab95af6355efffa5309c8fa558b541cd03a8"
+        "sha256": "2881fe4ce18ada86ecccbdd59a1d94657fb42caa864d52fca3c9c91451dc210a"
       },
       {
         "path": "HISTORY/backup/2026-10-02-repo-slimming/exact-base-tree.pack.part005",
-        "bytes": 15515698,
-        "sha256": "2ffb09d5a94e6c2ba23c21803d32510a5dcfc107e8f3b189217a067fa924440b"
+        "bytes": 15518390,
+        "sha256": "111b3f70963e55bb77c06df57f0401593b47cbcbb53c1828168c07154952d4b9"
       }
     ],
-    "bytes": 115515698,
-    "sha256": "80955a0c37362c791dc492eca8d799eec613f501a623a27bb0f198fd37d99012",
+    "bytes": 115518390,
+    "sha256": "de142d9555c27e883f12c9083185f190e52e7f238b053efa9d2ee16166b2e7a0",
     "base_tree": "07509f484ca0893e86506c84b003030fb4928496",
     "history_boundary": "ccd22f4375d3233f2261aa22a47f4a7837e0317e",
-    "packed_objects": 2816,
-    "retained_tree_at_construction": "35492e138708e3e71b2e2d9225620cab7e265665",
+    "packed_objects": 2818,
+    "retained_tree_at_construction": "187b463edc0ce55cc41e8e3d1426e41647c620a6",
     "purpose": "Exact original base tree and rollback bytes, without obsolete ancestors; retained canonical objects supply unchanged payloads"
   }
 }

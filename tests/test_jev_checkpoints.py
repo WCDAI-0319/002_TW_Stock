@@ -69,6 +69,14 @@ def complete_manifest():
 
 
 class JevCheckpointTests(unittest.TestCase):
+    def test_preserved_terminal_contract_git_blob_matches_raw_reference(self):
+        import hashlib, subprocess
+        pointer = json.loads((ROOT / 'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'))
+        reference = pointer['prior_terminal_reference']
+        raw = subprocess.check_output(['git', 'show', ':' + reference['path']], cwd=ROOT)
+        self.assertEqual(reference['sha256'], hashlib.sha256(raw).hexdigest(),
+                         'fresh checkout must retain the exact historical contract bytes')
+
     def test_single_lawful_next_action_still_invokes_jev(self):
         calls=[]
         def adviser(payload):

@@ -18,6 +18,30 @@ from model_reference_ownership_audit import (  # noqa: E402
 
 
 class ReferenceOwnershipTests(unittest.TestCase):
+    def test_sparse_projection_includes_declared_git_data_without_working_copy(self):
+        import subprocess,sys,tempfile
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'MODEL').mkdir();(root/'DATA/derived').mkdir(parents=True)
+            def git(*args):return subprocess.check_output(['git',*args],cwd=root)
+            git('init','--initial-branch=main');git('config','user.name','fixture');git('config','user.email','fixture@example.invalid')
+            rows=[]
+            for i in range(10):
+                path=f'MODEL/modules/M{i}/V1/MODULE_VERSION.json';target=root/path;target.parent.mkdir(parents=True)
+                target.write_text(json.dumps({'definition':{'source':'DATA/derived/needed.csv#row'},'previous_version':None}))
+                rows.append(f'| M{i} | `{path}` |')
+            (root/'MODEL/LATEST_MODEL.md').write_text('\n'.join(rows))
+            source=root/'DATA/derived/needed.csv';source.write_text('fixture,value\nrow,1\n')
+            canonical=root/'DATA/derived/canonical.csv';canonical.write_bytes(source.read_bytes())
+            git('add','.');source.unlink()
+            blob=subprocess.check_output(
+                ['git','hash-object','-w','--stdin'],cwd=root,input=b'canonical.csv').decode().strip()
+            git('update-index','--cacheinfo','120000',blob,'DATA/derived/needed.csv')
+            git('commit','-m','fixture');canonical.unlink()
+            result=subprocess.run([sys.executable,str(ROOT/'tools/model_reference_ownership_audit.py'),'--repo',str(root),'--sparse-paths'],capture_output=True,text=True)
+            self.assertEqual(0,result.returncode,result.stdout+result.stderr)
+            self.assertEqual(['/DATA/derived/canonical.csv','/DATA/derived/needed.csv'],result.stdout.splitlines())
+            self.assertFalse(source.exists(),'projection does not itself materialize or mutate data')
+
     def setUp(self):
         self.before_path = "MODEL/modules/Select/V6/MODULE_VERSION.json"
         self.after_path = "MODEL/modules/Select/V7/MODULE_VERSION.json"
