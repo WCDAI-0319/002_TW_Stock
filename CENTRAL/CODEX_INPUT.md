@@ -21,7 +21,7 @@ recommended_profile_reason: governance architecture migration introducing a mand
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
-executor_thread_id: 01a0fbc3-aa42-78d3-a6d1-5048f6289125
+executor_thread_id: 01a0fc0f-7277-7201-9151-b3f635c12761
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 task_actions: GOVERNANCE_SEMANTICS
 use_skills: SKILLS/workspace-hygiene/SKILL.md, SKILLS/rule_audit/SKILL.md
