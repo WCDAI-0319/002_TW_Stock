@@ -1,5 +1,4 @@
 status: COMPLETE
-executor_handoff_grant: DATA/Download/GOV-CODEX-EXECUTION-PLANNER-20261002/executor-handoff.json
 executor_handoff_previous_thread_id: 01a0fc0f-7277-7201-9151-b3f635c12761
 executor_handoff_claimant_thread_id: 01a0f953-5512-7d02-afad-80fd2b960e33
 executor_handoff_grant_consumed: true
@@ -37,3 +36,4 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/workspace-hygiene/SKILL.md|SKILLS/rule_audit/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
+executor_handoff_grant_blob: d6bdb5c733711571fc348300ed7a305c7d20be08
