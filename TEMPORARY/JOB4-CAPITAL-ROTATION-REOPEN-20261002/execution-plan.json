@@ -11301,6 +11301,47 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W04_AUCTION_ENGINE": {
+        "state": "DONE",
+        "outputs": {
+          "auction_component": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+            "sha256": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499",
+            "requires_model_version": true,
+            "model_registration": "PENDING_CAPABILITY_AUTHORITY",
+            "new_NAV_replay": false
+          }
+        },
+        "output_fingerprint": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754",
+        "consumed_inputs": {
+          "lineage": "55926de25e027ceef69bba7aafbd276e6e963918ea204d7d8a7f71885496123d",
+          "lineage:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "e25fe0d56e8d7d11305358dcc854960d8a47c38058a98e874a7612e7300a427d",
+          "calendar": "d6a70c486e7bb43c0bbbcdb71150f2f7c22527f18ffdb9fc6047bc4751a895d0",
+          "calendar:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_capital_auction.py",
+          "tests/test_job4_capital_auction.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json"
+        ],
+        "skill": null,
+        "plan_version": 24,
+        "material_effects": {
+          "CODE/research/job4_capital_auction.py": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+          "tests/test_job4_capital_auction.py": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -11520,6 +11561,17 @@
         "output_fingerprint": "55926de25e027ceef69bba7aafbd276e6e963918ea204d7d8a7f71885496123d",
         "consumed_inputs": {
           "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9"
+        }
+      },
+      {
+        "unit_id": "W04_AUCTION_ENGINE",
+        "plan_version": 24,
+        "output_fingerprint": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754",
+        "consumed_inputs": {
+          "lineage": "55926de25e027ceef69bba7aafbd276e6e963918ea204d7d8a7f71885496123d",
+          "lineage:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "e25fe0d56e8d7d11305358dcc854960d8a47c38058a98e874a7612e7300a427d",
+          "calendar": "d6a70c486e7bb43c0bbbcdb71150f2f7c22527f18ffdb9fc6047bc4751a895d0",
+          "calendar:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b"
         }
       }
     ],
