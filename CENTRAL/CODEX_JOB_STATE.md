@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Recoverable execution blocker: mandatory Planner cannot compile research units because policy task_classes and runtime task_floors intersect only at governance_repair; legitimate partial bookkeeping also fails outer research versus child Skill check composition. No canonical mutations or plan publication. Await exact authorized Planner compatibility repair outside the current tools-excluding envelope; preserve this same task/input/base/lock. Evidence: tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/recovery-blocker.json
+executor_checkpoint: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -30,7 +33,5 @@ skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 running_input_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
