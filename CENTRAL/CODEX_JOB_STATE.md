@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: PENDING
-executor_note: EXACT_RUNNING_CHECKPOINT_CI_37045184186_PASS_AT_6791ebf2; consumed original bounded grant once; NEED_EXPLICIT_SAME_LOCK_SIX_PATH_SCOPE: tools/execution_planner.py + tests/test_execution_planner.py for exact grant-aware publication/package scope; tests/test_host_execution_evidence.py, tests/test_jev_checkpoints.py, tests/test_gov_ai_routing_dot.py, tests/test_govauto2_continuation.py for unchanged JOB4_5 fixtures against current JOB4. Evidence RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json; original Task/input/base/lock/v25/counters retained, W4 registration and W5-W14 not complete.
+executor_note: USER_APPROVED_EXACT_SIX_PATH_PLAN_SCOPE_AND_FIXTURE_REPAIR; same original Task/lock/input/base; prior bounded grant remains consumed; resume only original TW_10 without preflight
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -41,10 +41,6 @@ open_problems_payload: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/OPEN_
 open_problems_payload_blob: c7da298240a59ca2f12717ad5dad4c9db0b1de48
 prior_authority_amendment: USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR
 authority_amendment: USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR
-bounded_repair_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-ownership-running-ci-repair-authorization.json
-bounded_repair_grant_blob: 2e3348412a7d7cc43648667624fda1378c2484bc
-bounded_repair_grant_consumed: true
-bounded_repair_observed_main_head: ca193d5bc9d5164a3479c26b0286fca13ed9f97d
 planner_repair_prior_base: 6c83fd318491d3e4bc6cff2cc906c430035006ca
 planner_repair_prior_input_blob: 5d415bd10b272fc5078a97b730a5a40cb18dda67
 planner_repair_checkpoint: 5f928e92b8bdf74823483021f78c292de51d9d92
@@ -54,8 +50,18 @@ execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-p
 execution_plan_blob: d953af2109d63c163a4c87e2385c22dd150513a9
 execution_plan_version: 25
 execution_plan_sha256: 846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7
-bounded_repair_original_authorization_blob: d426db071fae7e8b8705592075df95ff2f858e4b
-bounded_repair_checkpoint: 6791ebf2a9186d96f6bab1e747d25bae5cadf171
-bounded_repair_evidence: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json
-bounded_repair_evidence_blob: 869e18c5d73181497fb3c5c497a179f52b4ade4f
-bounded_repair_ci_run: 37045184186
+previous_bounded_repair_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-ownership-running-ci-repair-authorization.json
+previous_bounded_repair_grant_blob: 2e3348412a7d7cc43648667624fda1378c2484bc
+previous_bounded_repair_grant_consumed: true
+previous_bounded_repair_observed_main_head: ca193d5bc9d5164a3479c26b0286fca13ed9f97d
+previous_bounded_repair_original_authorization_blob: d426db071fae7e8b8705592075df95ff2f858e4b
+previous_bounded_repair_checkpoint: 6791ebf2a9186d96f6bab1e747d25bae5cadf171
+previous_bounded_repair_evidence: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json
+previous_bounded_repair_evidence_blob: 869e18c5d73181497fb3c5c497a179f52b4ade4f
+previous_bounded_repair_ci_run: 37045184186
+bounded_repair_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/plan-scope-fixture-repair-authorization.json
+bounded_repair_grant_blob: 65cdce5b474d5f50e827513ecbfc68fd9070606b
+bounded_repair_grant_consumed: false
+bounded_repair_original_authorization_blob: 65cdce5b474d5f50e827513ecbfc68fd9070606b
+bounded_repair_observed_main_head: a83b44a007a36545a4ada0177a6e146b2bb067ac
+bounded_repair_authorization_id: JOB4_SCOPE_FIXTURE_20261002_182502

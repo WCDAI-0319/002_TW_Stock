@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "JOB4_SCOPE_FIXTURE_20261002_182502",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "current_input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "running_main_base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "observed_main_head": "a83b44a007a36545a4ada0177a6e146b2bb067ac",
+  "expected_dispatch_head": "75950a3fc4aeefb4e2c08697750692fed4b801fe",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_job": "JOB4",
+  "preserve_research_intent": true,
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "blob": "d953af2109d63c163a4c87e2385c22dd150513a9",
+    "version": 25,
+    "sha256": "846eeaf6b80b0c55188e34015b75ea5f5f589caae01539cc7bb30f6177cf8cb7"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "source_thread_id": "01a0f90e-a438-77e8-8e4c-ad1720116004",
+    "message_id": "Sentinel_e5255b75baac8191b692b71bbb10519d",
+    "timestamp_utc": "2026-10-02T18:25:02Z",
+    "original_user_message": "Go",
+    "approved_context": "Direct approval of the previously presented six-file bounded repair: exact-task acceptance of the already approved repair delta by the existing Planner scope verifiers, and isolation of the four fixed JOB4_5 governance test fixtures. Preserve this Task, original TW_10, lock, input/base, counters and research intent; verify the repair, then continue W4-W14. No general governance optimization or guard relaxation.",
+    "approved_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_govauto2_continuation.py"
+    ],
+    "assistant_request_message_id": "Sentinel_0c22fa62b2c88191a66d7d8c0ae0c8e8",
+    "assistant_request_timestamp_utc": "2026-10-02T18:10:00Z",
+    "assistant_request_original": "已核實：研究卡住，普通Continue無法排除。這次checkpoint的CI已通過，但整單驗收還沒過。\n\n下一步需新增修改6個檔案：Planner程式、它的測試，以及4個治理測試檔；現有授權沒有涵蓋。W0～W3與W4元件成果都已保留。\n\n你是否批准這6檔的限定修補，完成驗證後沿原TW_10接續研究？"
+  },
+  "prior_consumed_repair": {
+    "grant_path": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-ownership-running-ci-repair-authorization.json",
+    "consumed_grant_blob": "2e3348412a7d7cc43648667624fda1378c2484bc",
+    "original_authorization_blob": "d426db071fae7e8b8705592075df95ff2f858e4b",
+    "count": 1,
+    "main_checkpoint": "6791ebf2a9186d96f6bab1e747d25bae5cadf171",
+    "evidence_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+    "evidence_blob": "869e18c5d73181497fb3c5c497a179f52b4ade4f",
+    "checkpoint_ci_run": 37045184186,
+    "preserve_original_authorization_and_consumption_unchanged": true
+  },
+  "expected_path_identities": {
+    "tools/execution_planner.py": {
+      "git_blob": "062cb16eba9ea6457bc2766e794ca303f14b9626",
+      "sha256_git_bytes": "3aae6c49801c70b03a6f6d17010a1e93ee3501a2070437a85025f17431e2f601"
+    },
+    "tests/test_execution_planner.py": {
+      "git_blob": "cd32c9c3c6974e54412a111e6514b8139dafddd4",
+      "sha256_git_bytes": "14b29b09d614794a4adbf7ba333c11801b8016353d2ce4b0ab8ef1bb1bc091fe"
+    },
+    "tests/test_host_execution_evidence.py": {
+      "git_blob": "63889dfa8c0c037be6f614bbabbd9af88708bcfc",
+      "sha256_git_bytes": "e0f3bfdaf1a50af52af9f38aa8f84181fc04afff8441531681cd3a2c04748774"
+    },
+    "tests/test_jev_checkpoints.py": {
+      "git_blob": "480bfff945d5b1200c6586b84519bf9a9c23d2d9",
+      "sha256_git_bytes": "590257243f8b806c89d8a77950ae634f42d2d6f011d4266e1671b967e867e6b5"
+    },
+    "tests/test_gov_ai_routing_dot.py": {
+      "git_blob": "6ee5040b6fff38f8ced8f045e051abdc7de6f33b",
+      "sha256_git_bytes": "a225a42e842c60c13c92094062198e26d0fb4a5a8c457c023fe35f1f5de726c4"
+    },
+    "tests/test_govauto2_continuation.py": {
+      "git_blob": "22fe123fe268a1dea0bfa2350686f4b36f6e0e24",
+      "sha256_git_bytes": "2b80a1a44b4e01b330e62732e417c1a9f77feab72867abd9ad5abf60658f57b3"
+    }
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_govauto2_continuation.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/plan-scope-fixture-repair-authorization.json"
+    ],
+    "required_repairs": [
+      "Existing validate_publication and verify_package may accept only the exact consumed task-bound prior repair delta after verifying its immutable coordinator authorization/consumption, original Task/input/base/lock/thread, main checkpoint, allowlisted path set and exact protected path bytes.",
+      "Preserve the original intent ceiling and rejection of arbitrary additional paths for ordinary units and dynamic branches. Preserve original unit/ledger history, retry owner/counters and terminal enforcement; use only normal affected-source check refresh.",
+      "Isolate the four named fixed JOB4_5 governance test modules from live Job4 mainline assumptions using deliberate fixtures; retain identity-mismatch, historical reopen authorization, 2026, Freeze and terminal negative checks."
+    ],
+    "acceptance": [
+      "Reject foreign Task/input/base/lock/thread, missing or mismatched consumed authorization, wrong checkpoint, extra paths and subsequent drift beyond the exact protected repair bytes.",
+      "The currently reproduced exact bounded delta can pass existing publication/package scope verification without widening the ordinary research intent.",
+      "Focused Planner and four-module fixture regressions plus the full required governance suite pass; retain every genuine failure and error.",
+      "Obtain exact pushed-SHA CI, complete normal W4 model registration, then continue W5-W14 and the final matching terminal ACK under the existing task."
+    ],
+    "forbidden": [
+      "Any implementation outside the six exact approved paths for this repair",
+      "Global policy, Skills, dispatch-contract or workflow changes",
+      "Planner redesign, new controller or new grant mechanism",
+      "Any general scope exception, path wildcard approval or removal of boundary checks",
+      "Suppressing failures, lowering test standards or fabricating terminal evidence",
+      "Changing strategy, KPI, source/data truth, 2026, Freeze or production rules",
+      "New Task, second writer, preflight rerun, lock reacquisition or retry-counter reset",
+      "Reopening or enlarging the already consumed prior seven-path repair grant"
+    ]
+  },
+  "required_recovery_sequence": [
+    "Verify the fresh canonical Task/input/base/lock/thread/checkout/plan and this new authorization identity, with no active competing writer.",
+    "Continue the original TW_10 on its current lock using the existing activity entry, without acquisition preflight.",
+    "Implement only the exact six-path repair under the existing project procedures; report any necessary seventh implementation path instead of widening scope.",
+    "Validate positive and negative Planner scope/fixture behavior and the full required governance checks; publish exact repair evidence and consume this authorization once while preserving prior consumption.",
+    "Resume W4-W14 through the normal research and model lifecycle until final exact-SHA CI and matching COMPLETE ACK or a genuine reserved gate."
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true
+}
