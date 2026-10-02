@@ -1874,6 +1874,45 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W01_SEMANTIC_RESTORE": {
+        "state": "DONE",
+        "outputs": {
+          "semantic_parity": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+            "sha256": "b9d27a7722d7817809dcd1051f54f4b60244eba72ce8c90c727ab4a725d87db1",
+            "behavior_changed": false,
+            "new_replay_required": false
+          }
+        },
+        "output_fingerprint": "2fd47b1a742becc6e3a9ddac841458282bf5cf3f63ab54e342e85d6b7c3e4737",
+        "consumed_inputs": {
+          "discovery": "c4b9dbab5131a1c14637bf743cfc389da06446a0c28c458adb3e974381fd33bc"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/ARCHITECTURE.md",
+          "CODE/research/job4_capital_rotation_score.py",
+          "tests/test_job4_capital_rotation_score.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json"
+        ],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {
+          "MODEL/ARCHITECTURE.md": "e030e907deea39cf98ef241d4a89cd2603cf8bd6c6cd050e2df24facac5c7617",
+          "CODE/research/job4_capital_rotation_score.py": "415db6aee9b327e416538c09f3fa4b9502f17ffa126521b910709bad694d710d",
+          "tests/test_job4_capital_rotation_score.py": "d182acb7d464fdff3991e030ec5dfe110047b153b6080069d34bd6795cd9de8e",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json": "b9d27a7722d7817809dcd1051f54f4b60244eba72ce8c90c727ab4a725d87db1"
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0fca2-d410-7422-96b7-4d80ab083ec3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -1898,6 +1937,14 @@
         "consumed_inputs": {
           "w0": "5b87686323e2700fc79b02180f66fe801e91fa477d931f9ad60981dafb1084d1"
         }
+      },
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "plan_version": 2,
+        "output_fingerprint": "2fd47b1a742becc6e3a9ddac841458282bf5cf3f63ab54e342e85d6b7c3e4737",
+        "consumed_inputs": {
+          "discovery": "c4b9dbab5131a1c14637bf743cfc389da06446a0c28c458adb3e974381fd33bc"
+        }
       }
     ],
     "reads": {},
@@ -1905,6 +1952,10 @@
       "W0_EVIDENCE_PIN": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
         "fingerprint": "25c89865b6dcbad315b02b7ddd12717bb17e617452f420558fa125311354873e"
+      },
+      "OUTPUT:W01_SEMANTIC_RESTORE": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "fingerprint": "525bc2b88a7b25e5387f5f8a22d1f64e6de4de8f7eb5916584c2c55b7e89c825"
       }
     },
     "derivations": {},
