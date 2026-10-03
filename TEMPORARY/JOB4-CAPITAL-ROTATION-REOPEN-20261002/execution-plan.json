@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 95,
+  "version": 97,
   "amendments": [
     {
       "version": 2,
@@ -1199,6 +1199,26 @@
         "W14_DECISION_PACKAGE"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 96,
+      "parent_plan_sha256": "60ccd08baa60021ae498c482623e5111606dc99fdf3470b734b91926e8083ffc",
+      "kind": "LOCAL_RETRY",
+      "reason": "Author reference-only synthesis of actual evidence is complete; independent review,reserved reference transport and terminal validation remain explicitly unresolved.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_ROBUSTNESS_SYNTHESIS"
+    },
+    {
+      "version": 97,
+      "parent_plan_sha256": "7b93ca9f9d8908a6b2f2aaaaafa1560777766429cbfd6686d723cdc147979610",
+      "kind": "LOCAL_RETRY",
+      "reason": "Author reference-only synthesis of actual evidence is complete; independent review,reserved reference transport and terminal validation remain explicitly unresolved.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_DECISION_PACKAGE"
     }
   ],
   "units": [
@@ -29045,6 +29065,113 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_ROBUSTNESS_SYNTHESIS": {
+        "state": "DONE",
+        "outputs": {
+          "robustness_synthesis": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "c61a9e52a60c81abde4ee746ae3f6b572b80a76e0e821c4bb661d1a8806fb8c1",
+            "requires_model_version": false,
+            "source_reports": 8,
+            "metric_records": 257,
+            "annual_records": 2313,
+            "neighborhood_pairs": 521,
+            "economic_replay_performed": false,
+            "independent_review_performed": false
+          }
+        },
+        "output_fingerprint": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+        "consumed_inputs": {
+          "W13_MATCHED_INTERACTION_COMPARISON": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+          "W13_MATCHED_INTERACTION_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+          "W13_SURVIVOR_COST_STRESS": "14f72fcda2f97732f9dddb602683cd2517818cff1144fe58598d71ca249c1b3c",
+          "W13_SURVIVOR_COST_STRESS:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json": "6697e29994dd4454547f15cedc48b4ae3b883fcfab3dbf100f1678b0ffde9617",
+          "W13_MAIN_ROUTING_COMPARISON": "49bd77ef92fb0804dcfd9e65b8723dabc9684e805cc2646320efe27a040d82ac",
+          "W13_MAIN_ROUTING_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d",
+          "W13_FEASIBLE_BAND_COMPARISON": "75a54016a5df0939fec3bfa671abf58cf2a07d496391616dfe3d1731c1b3d5a4",
+          "W13_FEASIBLE_BAND_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+          "W13_MAIN_ROUTING_SURVIVOR_COST": "b16d7b227df8084fc3c36ef7776eb88bf263c35f7fe3d0e3f3c14cd12e446d83",
+          "W13_MAIN_ROUTING_SURVIVOR_COST:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "0ff39124e57a97d0da25db4a33f388760c1ed5f26d0003c1b88dd9cdb94e9521",
+          "W13_BAND_NEIGHBORHOOD_COMPARISON": "a2696fc108f918058d7e9940962222fd54b6cb50341f3f5a03c12c99110ad87a",
+          "W13_BAND_NEIGHBORHOOD_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "8e54077ad6f86c684d8978238bca5f72697b514accc365036594e92d03647b81",
+          "W13_H35_COMPARISON": "e5afb852d2bf8e5f9b3389aa5a38c64042b13458dfe04a81a7760c3735f6dda7",
+          "W13_H35_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json": "216e3cd0261a11b1d7f37c523b0a672bc6db12f935801a188c67922bf27fa2df",
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION": "7d51814d48a5c7aaa46a801ac344315ea734fa0cb16a5d44d61c27327353b7ad",
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": "bb254c60f58d1b0fa48aed27ac469c5d44cd7b3feb2c643654c7f0bb61f121cc",
+          "W14_ECONOMIC_CANDIDATE_DISPOSITIONS": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "W14_ECONOMIC_CANDIDATE_DISPOSITIONS:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 95,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c61a9e52a60c81abde4ee746ae3f6b572b80a76e0e821c4bb661d1a8806fb8c1"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W14_DECISION_PACKAGE": {
+        "state": "DONE",
+        "outputs": {
+          "decision_package": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1",
+            "requires_model_version": false,
+            "integrated_definitions": 83,
+            "independent_review_performed": false,
+            "job_complete": false
+          }
+        },
+        "output_fingerprint": "4dfffe94bbc789466e62312e476022d9a12b003c485c90d5478caccbcd9ba49a",
+        "consumed_inputs": {
+          "robustness": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+          "robustness:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501",
+          "dispositions": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "dispositions:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 96,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "3087c8cdfe3d2b92c269c9c6824a8a7c5b11a10adf35243927590531addc9547"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -29793,6 +29920,42 @@
           "w13_h35_comparison": "e5afb852d2bf8e5f9b3389aa5a38c64042b13458dfe04a81a7760c3735f6dda7",
           "w13_h35_comparison:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json": "216e3cd0261a11b1d7f37c523b0a672bc6db12f935801a188c67922bf27fa2df"
         }
+      },
+      {
+        "unit_id": "W13_ROBUSTNESS_SYNTHESIS",
+        "plan_version": 95,
+        "output_fingerprint": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+        "consumed_inputs": {
+          "W13_MATCHED_INTERACTION_COMPARISON": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+          "W13_MATCHED_INTERACTION_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+          "W13_SURVIVOR_COST_STRESS": "14f72fcda2f97732f9dddb602683cd2517818cff1144fe58598d71ca249c1b3c",
+          "W13_SURVIVOR_COST_STRESS:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json": "6697e29994dd4454547f15cedc48b4ae3b883fcfab3dbf100f1678b0ffde9617",
+          "W13_MAIN_ROUTING_COMPARISON": "49bd77ef92fb0804dcfd9e65b8723dabc9684e805cc2646320efe27a040d82ac",
+          "W13_MAIN_ROUTING_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d",
+          "W13_FEASIBLE_BAND_COMPARISON": "75a54016a5df0939fec3bfa671abf58cf2a07d496391616dfe3d1731c1b3d5a4",
+          "W13_FEASIBLE_BAND_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+          "W13_MAIN_ROUTING_SURVIVOR_COST": "b16d7b227df8084fc3c36ef7776eb88bf263c35f7fe3d0e3f3c14cd12e446d83",
+          "W13_MAIN_ROUTING_SURVIVOR_COST:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "0ff39124e57a97d0da25db4a33f388760c1ed5f26d0003c1b88dd9cdb94e9521",
+          "W13_BAND_NEIGHBORHOOD_COMPARISON": "a2696fc108f918058d7e9940962222fd54b6cb50341f3f5a03c12c99110ad87a",
+          "W13_BAND_NEIGHBORHOOD_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "8e54077ad6f86c684d8978238bca5f72697b514accc365036594e92d03647b81",
+          "W13_H35_COMPARISON": "e5afb852d2bf8e5f9b3389aa5a38c64042b13458dfe04a81a7760c3735f6dda7",
+          "W13_H35_COMPARISON:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json": "216e3cd0261a11b1d7f37c523b0a672bc6db12f935801a188c67922bf27fa2df",
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION": "7d51814d48a5c7aaa46a801ac344315ea734fa0cb16a5d44d61c27327353b7ad",
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": "bb254c60f58d1b0fa48aed27ac469c5d44cd7b3feb2c643654c7f0bb61f121cc",
+          "W14_ECONOMIC_CANDIDATE_DISPOSITIONS": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "W14_ECONOMIC_CANDIDATE_DISPOSITIONS:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        }
+      },
+      {
+        "unit_id": "W14_DECISION_PACKAGE",
+        "plan_version": 96,
+        "output_fingerprint": "4dfffe94bbc789466e62312e476022d9a12b003c485c90d5478caccbcd9ba49a",
+        "consumed_inputs": {
+          "robustness": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+          "robustness:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501",
+          "dispositions": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "dispositions:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        }
       }
     ],
     "reads": {},
@@ -30033,5 +30196,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "60ccd08baa60021ae498c482623e5111606dc99fdf3470b734b91926e8083ffc"
+  "plan_sha256": "ff45446fa815ecaf0e503447e647a888420d45ea5ad229f2c5de130950c42297"
 }
