@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_RETRY_JOURNAL_APPEND_REGISTRATION_REPAIR; SAME_LOCK_CONTINUE; NO_SECOND_PREFLIGHT; PRESERVE_ALL_EXISTING_RETRY_UNITS_EVENTS_COUNTERS_CEILINGS
+executor_status: PENDING
+executor_note: W14 author decision package exact main cf5e2d3f9101cb620f8c8025121734b39cde0d28 CI 37148869150 success. Explicit user decision needed for one read-only independent reviewer and coordinator-issued bounded four-file canonical-reference terminal transport grant. Existing readers reject historical v55 versus current canonical v97; no protected repair, new Task, lock, writer, preflight, adoption or gate change authorized.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
