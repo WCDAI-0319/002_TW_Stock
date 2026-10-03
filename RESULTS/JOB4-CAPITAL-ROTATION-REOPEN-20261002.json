@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W13_INITIAL_STOPPED_NATIVE_EXIT_CLOCK_LOOKAHEAD__CAUSAL_CLOCK_SUCCESSORS_VALIDATED__EXACT_CI_PENDING",
+  "latest_stage": "W13_CAUSAL_CLOCK_RETRY1_RUNNING__W14_PRETERMINAL_SOURCE_COVERAGE_PASS",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -909,7 +909,7 @@
       "TERMINAL_VERIFY",
       "CI_ACK"
     ],
-    "version": 49,
+    "version": 51,
     "amendments": [
       {
         "version": 2,
@@ -1470,6 +1470,28 @@
         "invalidated_checks": [],
         "added": [],
         "subject_unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+      },
+      {
+        "version": 50,
+        "parent_plan_sha256": "4146740e760019e303d2f571fd6d7608a6ef3c2f837f9f669e8fdcc078c03dcb",
+        "kind": "DYNAMIC_BRANCH",
+        "reason": "While corrected original33-cell retry runs, prepare disjoint preterminal source/event coverage using existing Validation mechanisms. No new writer/controller/checker and no Task/Job terminal assertion.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [
+          "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT"
+        ],
+        "subject_unit_id": null
+      },
+      {
+        "version": 51,
+        "parent_plan_sha256": "ca63eb1898d7a578ffe0235e474ba9a9838ed0976563961075fd3e028396b42b",
+        "kind": "LOCAL_RETRY",
+        "reason": "Current80-event/25-snapshot source-coverage checkpoint verified with existing Validation helpers,866 exact source dispositions; full terminal/economic/independent review still pending. Original immutable retry journal includes failed initial plus in-flight retry1, without reset.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [],
+        "subject_unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT"
       }
     ],
     "units": [
@@ -8545,6 +8567,186 @@
               "sha256": "f00fff559785f53459d23501a161b3d2e251ade04b0e141b535a5d755feb190c"
             },
             "input_fingerprint": "f00fff559785f53459d23501a161b3d2e251ade04b0e141b535a5d755feb190c",
+            "result": null,
+            "confidence_or_uncertainty": null,
+            "deterministic_facts": {
+              "minimum_model_floor": "SOL_XHIGH",
+              "floor_reasons": [
+                "task_type:pit_semantics"
+              ],
+              "user_runtime_override": "SOL_XHIGH"
+            },
+            "advisory_effect": "NONE",
+            "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+            "material_effect": false,
+            "skip_reason": "deterministic_unique_answer",
+            "state": "SKIPPED"
+          }
+        }
+      },
+      {
+        "unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+        "goal": "Prepare nonterminal current-model Validation formation/source coverage for47 original Candidate formations and33 causal-clock definition changes, bound to25 immutable Task snapshots and exact original output sources. Use existing Validation schema/helpers and full model audit results; retain materiality/event types and prior Freeze/current V4. This is a preterminal source-coverage checkpoint; no economic completion, independent/Jev completion or research exhaustion claim.",
+        "task_type": "validation",
+        "reads": [
+          "MODEL/LATEST_MODEL.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json"
+        ],
+        "validates": [],
+        "mutates": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+        ],
+        "reserved": [],
+        "actions": [
+          "MODEL_VALIDATE"
+        ],
+        "inputs": {
+          "clock_model": {
+            "unit": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "projection": [
+              "causal_exit_correction"
+            ]
+          },
+          "model": {
+            "unit": "W12_INTEGRATED_SOURCE_MODEL",
+            "projection": [
+              "integrated_model_transaction"
+            ]
+          }
+        },
+        "outputs": [
+          "model_source_coverage_checkpoint"
+        ],
+        "side_effects": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+        ],
+        "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+        "skills": [
+          "SKILLS/validation/SKILL.md"
+        ],
+        "runtime": {
+          "work_unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+          "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "goal": "Prepare nonterminal current-model Validation formation/source coverage for47 original Candidate formations and33 causal-clock definition changes, bound to25 immutable Task snapshots and exact original output sources. Use existing Validation schema/helpers and full model audit results; retain materiality/event types and prior Freeze/current V4. This is a preterminal source-coverage checkpoint; no economic completion, independent/Jev completion or research exhaustion claim.",
+          "task_type": "pit_semantics",
+          "complexity": "bounded",
+          "semantic_ambiguity": false,
+          "interaction_depth": 1,
+          "governance_risk": false,
+          "evidence_conflict": false,
+          "dependencies": [
+            "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "W12_INTEGRATED_SOURCE_MODEL"
+          ],
+          "recommended_model_class": "gpt-6.1-sol",
+          "recommended_reasoning": "xhigh",
+          "minimum_model_floor": "SOL_XHIGH",
+          "downgrade_allowed": false,
+          "escalation_triggers": [
+            "task_type:pit_semantics"
+          ],
+          "jev_confidence_or_uncertainty": null,
+          "deterministic_override": "USER_RUNTIME_OVERRIDE",
+          "effective_model_and_reasoning": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "recommended_level": "LEVEL_4",
+          "recommendation_is_permission_gate": false,
+          "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+          "resolved_recommended_runtime": {
+            "profile": "SOL_XHIGH",
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "display": "GPT-6.1 Sol / XHigh",
+            "automatic": true
+          },
+          "effective_level": "LEVEL_4",
+          "actual_runtime_receipt": {
+            "runtime": {
+              "model": null,
+              "reasoning": null,
+              "verified": false
+            },
+            "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "reused": false
+          },
+          "retry_disposition": null,
+          "requested_profile": "SOL_XHIGH",
+          "effective_profile": "SOL_XHIGH",
+          "manual_escalation_recommended": null,
+          "manual_escalation_reason": null,
+          "manual_authorization_present": false,
+          "manual_authorization_scope": null,
+          "manual_runtime_unavailable_verified": false,
+          "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+          "reused_agent_or_thread": false,
+          "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "new_agent_reason_if_any": null,
+          "continuing_owner": true,
+          "parallel_with": [],
+          "scope_paths": [
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+          ],
+          "jev_checkpoint": {
+            "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+            "decision_class": "runtime_model_recommendation",
+            "risk_level": "LOW",
+            "jev_invoked": false,
+            "input_scope": {
+              "question": "Which lawful runtime profile is appropriate for this work unit?",
+              "choices": {
+                "LEVEL_4": "GPT-6.1 Sol / XHigh",
+                "LEVEL_5": "GPT-6 Astra / High",
+                "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+                "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+                "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+                "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+              },
+              "work_unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+              "goal": "Prepare nonterminal current-model Validation formation/source coverage for47 original Candidate formations and33 causal-clock definition changes, bound to25 immutable Task snapshots and exact original output sources. Use existing Validation schema/helpers and full model audit results; retain materiality/event types and prior Freeze/current V4. This is a preterminal source-coverage checkpoint; no economic completion, independent/Jev completion or research exhaustion claim.",
+              "task_type": "pit_semantics",
+              "dependencies": [
+                "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+                "W12_INTEGRATED_SOURCE_MODEL"
+              ],
+              "escalation_triggers": []
+            },
+            "input_evidence_hashes_or_compact_fingerprint": {
+              "sha256": "8396f8a43caf7443e4c2a9f244d30d31e26e62dd31cdd7c976d4ea9536ec63ca"
+            },
+            "input_fingerprint": "8396f8a43caf7443e4c2a9f244d30d31e26e62dd31cdd7c976d4ea9536ec63ca",
             "result": null,
             "confidence_or_uncertainty": null,
             "deterministic_facts": {
@@ -15652,6 +15854,186 @@
             "state": "SKIPPED"
           }
         }
+      },
+      "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT": {
+        "unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+        "goal": "Prepare nonterminal current-model Validation formation/source coverage for47 original Candidate formations and33 causal-clock definition changes, bound to25 immutable Task snapshots and exact original output sources. Use existing Validation schema/helpers and full model audit results; retain materiality/event types and prior Freeze/current V4. This is a preterminal source-coverage checkpoint; no economic completion, independent/Jev completion or research exhaustion claim.",
+        "task_type": "validation",
+        "reads": [
+          "MODEL/LATEST_MODEL.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json"
+        ],
+        "validates": [],
+        "mutates": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+        ],
+        "reserved": [],
+        "actions": [
+          "MODEL_VALIDATE"
+        ],
+        "inputs": {
+          "clock_model": {
+            "unit": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "projection": [
+              "causal_exit_correction"
+            ]
+          },
+          "model": {
+            "unit": "W12_INTEGRATED_SOURCE_MODEL",
+            "projection": [
+              "integrated_model_transaction"
+            ]
+          }
+        },
+        "outputs": [
+          "model_source_coverage_checkpoint"
+        ],
+        "side_effects": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+        ],
+        "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+        "skills": [
+          "SKILLS/validation/SKILL.md"
+        ],
+        "runtime": {
+          "work_unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+          "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "goal": "Prepare nonterminal current-model Validation formation/source coverage for47 original Candidate formations and33 causal-clock definition changes, bound to25 immutable Task snapshots and exact original output sources. Use existing Validation schema/helpers and full model audit results; retain materiality/event types and prior Freeze/current V4. This is a preterminal source-coverage checkpoint; no economic completion, independent/Jev completion or research exhaustion claim.",
+          "task_type": "pit_semantics",
+          "complexity": "bounded",
+          "semantic_ambiguity": false,
+          "interaction_depth": 1,
+          "governance_risk": false,
+          "evidence_conflict": false,
+          "dependencies": [
+            "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "W12_INTEGRATED_SOURCE_MODEL"
+          ],
+          "recommended_model_class": "gpt-6.1-sol",
+          "recommended_reasoning": "xhigh",
+          "minimum_model_floor": "SOL_XHIGH",
+          "downgrade_allowed": false,
+          "escalation_triggers": [
+            "task_type:pit_semantics"
+          ],
+          "jev_confidence_or_uncertainty": null,
+          "deterministic_override": "USER_RUNTIME_OVERRIDE",
+          "effective_model_and_reasoning": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "recommended_level": "LEVEL_4",
+          "recommendation_is_permission_gate": false,
+          "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+          "resolved_recommended_runtime": {
+            "profile": "SOL_XHIGH",
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "display": "GPT-6.1 Sol / XHigh",
+            "automatic": true
+          },
+          "effective_level": "LEVEL_4",
+          "actual_runtime_receipt": {
+            "runtime": {
+              "model": null,
+              "reasoning": null,
+              "verified": false
+            },
+            "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "reused": false
+          },
+          "retry_disposition": null,
+          "requested_profile": "SOL_XHIGH",
+          "effective_profile": "SOL_XHIGH",
+          "manual_escalation_recommended": null,
+          "manual_escalation_reason": null,
+          "manual_authorization_present": false,
+          "manual_authorization_scope": null,
+          "manual_runtime_unavailable_verified": false,
+          "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+          "reused_agent_or_thread": false,
+          "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "new_agent_reason_if_any": null,
+          "continuing_owner": true,
+          "parallel_with": [],
+          "scope_paths": [
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+          ],
+          "jev_checkpoint": {
+            "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+            "decision_class": "runtime_model_recommendation",
+            "risk_level": "LOW",
+            "jev_invoked": false,
+            "input_scope": {
+              "question": "Which lawful runtime profile is appropriate for this work unit?",
+              "choices": {
+                "LEVEL_4": "GPT-6.1 Sol / XHigh",
+                "LEVEL_5": "GPT-6 Astra / High",
+                "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+                "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+                "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+                "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+              },
+              "work_unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+              "goal": "Prepare nonterminal current-model Validation formation/source coverage for47 original Candidate formations and33 causal-clock definition changes, bound to25 immutable Task snapshots and exact original output sources. Use existing Validation schema/helpers and full model audit results; retain materiality/event types and prior Freeze/current V4. This is a preterminal source-coverage checkpoint; no economic completion, independent/Jev completion or research exhaustion claim.",
+              "task_type": "pit_semantics",
+              "dependencies": [
+                "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+                "W12_INTEGRATED_SOURCE_MODEL"
+              ],
+              "escalation_triggers": []
+            },
+            "input_evidence_hashes_or_compact_fingerprint": {
+              "sha256": "8396f8a43caf7443e4c2a9f244d30d31e26e62dd31cdd7c976d4ea9536ec63ca"
+            },
+            "input_fingerprint": "8396f8a43caf7443e4c2a9f244d30d31e26e62dd31cdd7c976d4ea9536ec63ca",
+            "result": null,
+            "confidence_or_uncertainty": null,
+            "deterministic_facts": {
+              "minimum_model_floor": "SOL_XHIGH",
+              "floor_reasons": [
+                "task_type:pit_semantics"
+              ],
+              "user_runtime_override": "SOL_XHIGH"
+            },
+            "advisory_effect": "NONE",
+            "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+            "material_effect": false,
+            "skip_reason": "deterministic_unique_answer",
+            "state": "SKIPPED"
+          }
+        }
       }
     },
     "order": [
@@ -15695,7 +16077,8 @@
       "W12_INTEGRATED_SOURCE_MODEL",
       "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
       "W13_METRICS_IMPLEMENTATION",
-      "W13_MATCHED_INTERACTION_COMPARISON"
+      "W13_MATCHED_INTERACTION_COMPARISON",
+      "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT"
     ],
     "scope_paths": [
       "CENTRAL/OPEN_PROBLEMS.md",
@@ -15769,7 +16152,10 @@
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
@@ -15893,7 +16279,10 @@
       "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json": "MODEL_AUTHORITY",
       "MODEL/modules/Sizing/V16/MODULE_VERSION.json": "MODEL_AUTHORITY",
       "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json": "MODEL_AUTHORITY",
-      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json": "EVIDENCE"
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json": "EVIDENCE",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json": "EVIDENCE",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json": "EVIDENCE",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json": "EVIDENCE"
     },
     "skills": [
       "SKILLS/execution-planner/SKILL.md",
@@ -16104,6 +16493,11 @@
         "identity": "OUTPUT:W13_CAUSAL_NATIVE_EXIT_CORRECTION",
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
         "fingerprint": "28f73cb1058bb03c1cb13fec288e8e990c1c2a91b7aa96649a30a2c43b2e7d9c"
+      },
+      "OUTPUT:W14_MODEL_SOURCE_COVERAGE_CHECKPOINT": {
+        "identity": "OUTPUT:W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+        "fingerprint": "274a421a9fc55136b9463130d707c10aa6110313b1c925c4b01c9fc79f5375bb"
       }
     },
     "checks": [
@@ -18479,6 +18873,63 @@
             "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
             "writer_ownership_certified": false
           }
+        },
+        "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT": {
+          "state": "DONE",
+          "outputs": {
+            "model_source_coverage_checkpoint": {
+              "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+              "sha256": "2154df9857655f088783757f07f39b1fa7265edf8d1628c45c81e2138ceed492",
+              "hash_mode": "RAW_BYTES",
+              "requires_model_version": false,
+              "events": 80,
+              "source_pairs": 866,
+              "terminal": false
+            }
+          },
+          "output_fingerprint": "3e0df76687586af4e98ad8656d335bb2700f80a2939d9d2844b6c6f3b54d7811",
+          "consumed_inputs": {
+            "clock_model": "31a3ba4ebaab37b8b4754abf523a698c5eef275742a45307d39acc2029df1a3d",
+            "clock_model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json": "205780246cc2476f529bc5e8a65ebe56a866f592743791bfdd290dcde843d441",
+            "model": "fa2613b0e46f7ed1e4715f94fd2baccafade173a8812d255d7acc417cb52a9c2",
+            "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003"
+          },
+          "runtime_profile": "SOL_XHIGH",
+          "mutations": [
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+          ],
+          "skill": "SKILLS/validation/SKILL.md",
+          "plan_version": 50,
+          "material_effects": {
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json": "5c626e8ef2bf018db6c842864999a25925fdc3dc151484d7adeae97b99dbd182",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json": "8a01bb9c7aea4ccc91f557d7adced590e963f5807eec1862b9a9f76d7b78f6ea",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json": "2154df9857655f088783757f07f39b1fa7265edf8d1628c45c81e2138ceed492"
+          },
+          "material_text_identities": {
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "b8e54b8dc3673debadf5f8d5a035df56148990da6c164ec04a955c4eb4e1bf7c"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "5b7950681c5d23d7043500d574871814ef0bea96e6659d0f439499b2e57a4005"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "4a8b47129af187d3ca23a2642ffba9fe486f9179d545dbd4ca90cdde195a4063"
+            }
+          },
+          "native_runtime": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+            "source": "NATIVE_TURN_CONTEXT",
+            "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+            "writer_ownership_certified": false
+          }
         }
       },
       "executions": [
@@ -18907,6 +19358,17 @@
             "previous_model:file:MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json": "8f08bc5e3802bfe9e64e05ae4ec6b25af9de87057aace02d2318a93fc34b0a91",
             "previous_model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003"
           }
+        },
+        {
+          "unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+          "plan_version": 50,
+          "output_fingerprint": "3e0df76687586af4e98ad8656d335bb2700f80a2939d9d2844b6c6f3b54d7811",
+          "consumed_inputs": {
+            "clock_model": "31a3ba4ebaab37b8b4754abf523a698c5eef275742a45307d39acc2029df1a3d",
+            "clock_model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json": "205780246cc2476f529bc5e8a65ebe56a866f592743791bfdd290dcde843d441",
+            "model": "fa2613b0e46f7ed1e4715f94fd2baccafade173a8812d255d7acc417cb52a9c2",
+            "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003"
+          }
         }
       ],
       "reads": {},
@@ -19064,10 +19526,10 @@
       "checks": {},
       "retry_binding": {
         "store": "existing RUNNING retry_accounting_b64",
-        "fingerprint": "47a4ea9a786912255960198f629055934dd1b5b9ae88a752fed10b5564440f89"
+        "fingerprint": "58d5cf23bae99283863065e0a041ba892119322a3b5da3255999881166fcac93"
       }
     },
-    "plan_sha256": "4146740e760019e303d2f571fd6d7608a6ef3c2f837f9f669e8fdcc078c03dcb"
+    "plan_sha256": "5409a5c1481c2aab2c2f4951a9aacd3c4b2cae7254167af44a5206a6344e3506"
   },
   "causal_exit_clock_checkpoint": {
     "evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
@@ -19077,7 +19539,14 @@
     "original_comparison_not_done": true,
     "guarded_initial_exit_code": 4294967295,
     "retry_counters_preserved": true,
-    "next": "Exact pushed-SHA CI then original fixed33 guarded retry1 at unchanged command/Task/lock."
+    "next": "Exact pushed-SHA CI then original fixed33 guarded retry1 at unchanged command/Task/lock.",
+    "exact_ci": {
+      "id": 37093511576,
+      "head_sha": "3f50cf270dad1299a877ed9f378776f06ffefd42",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37093511576"
+    }
   },
   "remaining_retry_plan_limit": {
     "status": "FUTURE_UNIT_CAPABILITY_MISSING__ORIGINAL_UNIT_RETRY1_AVAILABLE",
@@ -19091,5 +19560,15 @@
     "error": "cannot replace a durable plan or reset counters",
     "no_tool_change": true,
     "not_research_exhaustion": true
+  },
+  "model_source_coverage_checkpoint": {
+    "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+    "events": 80,
+    "snapshots": 25,
+    "source_pairs": 866,
+    "selected_existing_helpers": "PASS",
+    "terminal_lifecycle_audit": "PENDING",
+    "independent_review": "PENDING",
+    "job_complete": false
   }
 }
