@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "87da080c2575be5363a29042c5aeaed8f257d431",
-    "execution_plan_version": "72",
-    "execution_plan_sha256": "977aa91218c1a05a9ba0951510e57307dd96c6530abb17322b1fcbe939c01d6f",
-    "execution_plan_dispatch_commit": "16f77d5fffb7d3a257308892755d404e8f379087"
+    "execution_plan_blob": "bdbff7d94c23c4c4957f6a36c6c7d83e55f4aa7b",
+    "execution_plan_version": "73",
+    "execution_plan_sha256": "fa5fe2710c63bff859b71807b48ce5477e819bf9bbd4d9a01886abd88e0ff936",
+    "execution_plan_dispatch_commit": "96360c807b95f85f79a95202851413644e932cc6"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21613,5 +21613,123 @@
     "full_economic_result": false,
     "candidate_adoption": false,
     "job_complete": false
+  },
+  "w13_main_routing_cost_result": {
+    "state": "DONE_48_FULL_SOURCE_BOUND_CASES_REVIEW_REMAINS",
+    "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+    "report_sha256": "0ff39124e57a97d0da25db4a33f388760c1ed5f26d0003c1b88dd9cdb94e9521",
+    "guarded_result": {
+      "exit_code": 0,
+      "receipt": {
+        "kind": "RESERVE",
+        "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+        "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+        "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+        "attempt": 0,
+        "attempt_name": "INITIAL",
+        "reservation_id": "09eb56ec54274578a48bc19f9542fe35",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_extended_study",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+          "--study",
+          "routing_cost"
+        ],
+        "generation": "initial"
+      },
+      "budget_state": "SUCCEEDED"
+    },
+    "result_control_commit": "23adfae651613778387d0755d81ef679cf6ab6cd",
+    "plan_publication": "96360c807b95f85f79a95202851413644e932cc6",
+    "journal_events": 16,
+    "prior_entire_event_prefix_and_counters_preserved": true,
+    "verification": {
+      "state": "READ_ONLY_OUTPUT_OBSERVATION_PASS",
+      "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+      "compared_cases": 48,
+      "completed_full_cases": 48,
+      "failed_case_count": 0,
+      "all_cases_complete": true,
+      "protocol_sessions": 2194,
+      "max_holdings": 15,
+      "max_attribution_absolute_error": 8.642673492431641e-07,
+      "metric_owner": "CODE/research/job4_rotation_metrics.py",
+      "new_scientific_invocation": false,
+      "adoption": false,
+      "job_complete": false
+    },
+    "observations": {
+      "5": {
+        "cases": 24,
+        "CAGR_at_least30": 20,
+        "leader": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+          "same_chain_cagr": 0.651442615295942,
+          "terminal_wealth": 91363217.58360478,
+          "mdd": -0.30521588975420877,
+          "actions": 28914,
+          "annual": {
+            "2017": 0.46708857530921977,
+            "2018": 0.2793857633641763,
+            "2019": 0.24406829926104145,
+            "2020": 2.861182004343238,
+            "2021": 1.1690335864007984,
+            "2022": -0.030313885112962846,
+            "2023": 0.6894549347204699,
+            "2024": 0.6085390171286806,
+            "2025": 0.7728556456332063
+          },
+          "benchmark_deficit_years": [
+            2019
+          ]
+        }
+      },
+      "25": {
+        "cases": 24,
+        "CAGR_at_least30": 14,
+        "leader": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+          "same_chain_cagr": 0.4966155259607994,
+          "terminal_wealth": 37669704.7883886,
+          "mdd": -0.34592669630202033,
+          "actions": 28914,
+          "annual": {
+            "2017": 0.34493305125543205,
+            "2018": 0.16657817313413803,
+            "2019": 0.12561968192118167,
+            "2020": 2.445309026234911,
+            "2021": 0.9554905207708821,
+            "2022": -0.09758002793350329,
+            "2023": 0.5380765854809921,
+            "2024": 0.4401104401889697,
+            "2025": 0.5838705017627008
+          },
+          "benchmark_deficit_years": [
+            2019,
+            2024
+          ]
+        }
+      }
+    },
+    "exact_prior_checkpoint_ci": {
+      "main_sha": "848fdb78b825794777adeb6f0b3cc7dc7020af9c",
+      "run_id": 37126106279,
+      "conclusion": "success"
+    },
+    "data_state": "PIT_UNVERIFIED",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "candidate_adoption": false,
+    "job_complete": false,
+    "remaining": [
+      "Declared local band parameter neighborhood",
+      "Exact canonical H35 integration",
+      "Actual contributor funding removal",
+      "Robustness/economic dispositions/full W14 source and lifecycle",
+      "Independent/Jev review/terminal CI/ACK"
+    ]
   }
 }
