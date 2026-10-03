@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 45,
+  "version": 47,
   "amendments": [
     {
       "version": 2,
@@ -650,6 +650,28 @@
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 46,
+      "parent_plan_sha256": "0e1fa97c90c8579ec73d7de9654c52f7a1b225f7bc4a14db944e7676224f0b4a",
+      "kind": "LOCAL_RETRY",
+      "reason": "W13 fixed matched comparison result and original same-lock immutable retry receipt; no old counter reset.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_MATCHED_INTERACTION_COMPARISON"
+    },
+    {
+      "version": 47,
+      "parent_plan_sha256": "f58d7c69b315a77bec5562620aa8fa09c5a7e492fef96b81cf3828dc21cf75b0",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Read-only source timing evidence finds16 unextended native target events whose execution open is below target while high reaches target. Stop original initial attempt and preserve journal; implement an attributable scientific Exit-availability correction with new complete versions before original-unit retry1. Tools/policies/grants/counters untouched.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -7550,6 +7572,182 @@
             "sha256": "fb01fb8c291b969a6c5e191ecc52a13d1f2c5a7874c310e6503f8caf284aff60"
           },
           "input_fingerprint": "fb01fb8c291b969a6c5e191ecc52a13d1f2c5a7874c310e6503f8caf284aff60",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+      "goal": "Correct proven native same-day intraday Exit lookahead with one conservative close-released source clock: retain native row identity/metadata/date and consume its Exit no earlier than the following observed session open. Form complete successor definitions for the fixed33 existing cells under exact changed-definition events, preserve all other Candidate/lane/Freeze/dependency truth and retain failed initial reservation. Full existing model and accounting checks precede any original guarded retry; no future outcomes, source copies or new capital parameters.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_replay.py",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Select/V9/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_exit_clock.py",
+        "tests/test_job4_rotation_exit_clock.py",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "previous_model": {
+          "unit": "W12_INTEGRATED_SOURCE_MODEL",
+          "projection": [
+            "integrated_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "causal_exit_correction"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_exit_clock.py",
+        "tests/test_job4_rotation_exit_clock.py",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Correct proven native same-day intraday Exit lookahead with one conservative close-released source clock: retain native row identity/metadata/date and consume its Exit no earlier than the following observed session open. Form complete successor definitions for the fixed33 existing cells under exact changed-definition events, preserve all other Candidate/lane/Freeze/dependency truth and retain failed initial reservation. Full existing model and accounting checks precede any original guarded retry; no future outcomes, source copies or new capital parameters.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_INTEGRATED_SOURCE_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_exit_clock.py",
+          "tests/test_job4_rotation_exit_clock.py",
+          "MODEL/modules/Select/V10/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "goal": "Correct proven native same-day intraday Exit lookahead with one conservative close-released source clock: retain native row identity/metadata/date and consume its Exit no earlier than the following observed session open. Form complete successor definitions for the fixed33 existing cells under exact changed-definition events, preserve all other Candidate/lane/Freeze/dependency truth and retain failed initial reservation. Full existing model and accounting checks precede any original guarded retry; no future outcomes, source copies or new capital parameters.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_INTEGRATED_SOURCE_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f00fff559785f53459d23501a161b3d2e251ade04b0e141b535a5d755feb190c"
+          },
+          "input_fingerprint": "f00fff559785f53459d23501a161b3d2e251ade04b0e141b535a5d755feb190c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -14481,6 +14679,182 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W13_CAUSAL_NATIVE_EXIT_CORRECTION": {
+      "unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+      "goal": "Correct proven native same-day intraday Exit lookahead with one conservative close-released source clock: retain native row identity/metadata/date and consume its Exit no earlier than the following observed session open. Form complete successor definitions for the fixed33 existing cells under exact changed-definition events, preserve all other Candidate/lane/Freeze/dependency truth and retain failed initial reservation. Full existing model and accounting checks precede any original guarded retry; no future outcomes, source copies or new capital parameters.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_replay.py",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Select/V9/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_exit_clock.py",
+        "tests/test_job4_rotation_exit_clock.py",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "previous_model": {
+          "unit": "W12_INTEGRATED_SOURCE_MODEL",
+          "projection": [
+            "integrated_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "causal_exit_correction"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_exit_clock.py",
+        "tests/test_job4_rotation_exit_clock.py",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Correct proven native same-day intraday Exit lookahead with one conservative close-released source clock: retain native row identity/metadata/date and consume its Exit no earlier than the following observed session open. Form complete successor definitions for the fixed33 existing cells under exact changed-definition events, preserve all other Candidate/lane/Freeze/dependency truth and retain failed initial reservation. Full existing model and accounting checks precede any original guarded retry; no future outcomes, source copies or new capital parameters.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_INTEGRATED_SOURCE_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_exit_clock.py",
+          "tests/test_job4_rotation_exit_clock.py",
+          "MODEL/modules/Select/V10/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "goal": "Correct proven native same-day intraday Exit lookahead with one conservative close-released source clock: retain native row identity/metadata/date and consume its Exit no earlier than the following observed session open. Form complete successor definitions for the fixed33 existing cells under exact changed-definition events, preserve all other Candidate/lane/Freeze/dependency truth and retain failed initial reservation. Full existing model and accounting checks precede any original guarded retry; no future outcomes, source copies or new capital parameters.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_INTEGRATED_SOURCE_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f00fff559785f53459d23501a161b3d2e251ade04b0e141b535a5d755feb190c"
+          },
+          "input_fingerprint": "f00fff559785f53459d23501a161b3d2e251ade04b0e141b535a5d755feb190c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -14522,6 +14896,7 @@
     "W12_SOURCE_BOUND_REPLAY_ENGINE",
     "W12_INTEGRATED_DEPENDENCY_LINEAGE",
     "W12_INTEGRATED_SOURCE_MODEL",
+    "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
     "W13_METRICS_IMPLEMENTATION",
     "W13_MATCHED_INTERACTION_COMPARISON"
   ],
@@ -14534,6 +14909,7 @@
     "CODE/research/job4_opportunity_book.py",
     "CODE/research/job4_rotation_benchmark.py",
     "CODE/research/job4_rotation_execution.py",
+    "CODE/research/job4_rotation_exit_clock.py",
     "CODE/research/job4_rotation_metrics.py",
     "CODE/research/job4_rotation_replay.py",
     "DATA/DATA_CATALOG.md",
@@ -14563,15 +14939,20 @@
     "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+    "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
     "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+    "MODEL/modules/Entry/V13/MODULE_VERSION.json",
     "MODEL/modules/Exit/V16/MODULE_VERSION.json",
     "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V18/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+    "MODEL/modules/Select/V10/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
     "MODEL/modules/Select/V9/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
@@ -14579,6 +14960,7 @@
     "MODEL/modules/Sizing/V13/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
@@ -14587,6 +14969,7 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
@@ -14612,6 +14995,7 @@
     "tests/test_job4_opportunity_book.py",
     "tests/test_job4_rotation_benchmark.py",
     "tests/test_job4_rotation_execution.py",
+    "tests/test_job4_rotation_exit_clock.py",
     "tests/test_job4_rotation_metrics.py",
     "tests/test_job4_rotation_replay.py"
   ],
@@ -14703,7 +15087,16 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/accepted.csv.gz": "EVIDENCE",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/annual.csv": "DATA_AUTHORITY",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "EVIDENCE",
+    "CODE/research/job4_rotation_exit_clock.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_exit_clock.py": "IMPLEMENTATION",
+    "MODEL/modules/Select/V10/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Entry/V13/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Exit/V18/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V16/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -14909,6 +15302,11 @@
       "identity": "OUTPUT:W13_MATCHED_INTERACTION_COMPARISON",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
       "fingerprint": "a571a39ac4656f7de6ad05b559a16cc9630a93dd08b36639a62f775c71b773f8"
+    },
+    "OUTPUT:W13_CAUSAL_NATIVE_EXIT_CORRECTION": {
+      "identity": "OUTPUT:W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+      "fingerprint": "28f73cb1058bb03c1cb13fec288e8e990c1c2a91b7aa96649a30a2c43b2e7d9c"
     }
   },
   "checks": [
@@ -17741,7 +18139,10 @@
     },
     "derivations": {},
     "checks": {},
-    "retry_binding": null
+    "retry_binding": {
+      "store": "existing RUNNING retry_accounting_b64",
+      "fingerprint": "47a4ea9a786912255960198f629055934dd1b5b9ae88a752fed10b5564440f89"
+    }
   },
-  "plan_sha256": "0e1fa97c90c8579ec73d7de9654c52f7a1b225f7bc4a14db944e7676224f0b4a"
+  "plan_sha256": "b635fe3a748071b62698bc15b8831621b4a01170e0be3df446c6f912503ce1ed"
 }
