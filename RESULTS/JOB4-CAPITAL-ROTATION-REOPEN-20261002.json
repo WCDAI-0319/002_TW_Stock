@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W13_MAIN_ROUTING_INITIAL_RUNNING__12_BAND_CASES_FAIL_CLOSED__24_ACTIVE",
+  "latest_stage": "W13_G_FEASIBLE_BAND36_ACTUAL_RESULT_VERIFIED__REVIEW_REMAINS",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "64935abc9de16a5b93eff0a8304a78304e4a6862",
-    "execution_plan_version": "68",
-    "execution_plan_sha256": "75c2c24cadf03f2b99d014ac8ca8b9374ccfd3878ac23beb6500d95b1e8ed524",
-    "execution_plan_dispatch_commit": "fe921b37badb36adf06d5fec51ba09fab492a134"
+    "execution_plan_blob": "e1e091650e502984e601388f6be087b2b486fc6c",
+    "execution_plan_version": "69",
+    "execution_plan_sha256": "c75eae514214c07426d96306bea9c9849f9fa959b3961cd7f7eff7f90fbdd53c",
+    "execution_plan_dispatch_commit": "a93675aaae9222c7384c522219f5770f44c67a51"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21380,5 +21380,146 @@
     "checker_owner": "tools/model_lifecycle_audit.py",
     "procedure": "Existing source_ids,checked_formation_coverage,checked_bytes,latest_chains plus exact source-disposition and LATEST event union observations. No terminal status synthesized.",
     "immutable_prior_checkpoint_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
+  },
+  "w13_feasible_band_result": {
+    "state": "DONE_36_FULL_SOURCE_BOUND_CASES_REVIEW_REMAINS",
+    "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+    "report_sha256": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+    "guarded_result": {
+      "exit_code": 0,
+      "receipt": {
+        "kind": "RESERVE",
+        "unit": "W13_FEASIBLE_BAND_COMPARISON",
+        "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+        "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+        "attempt": 0,
+        "attempt_name": "INITIAL",
+        "reservation_id": "2bdfe5bc39ac4ae8bd509ba57a1b8c24",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_feasible_band_study",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+        ],
+        "generation": "initial"
+      },
+      "budget_state": "SUCCEEDED"
+    },
+    "result_control_commit": "4ecc21b26ac4f5551201c518aadbb30b04489406",
+    "plan_publication": "a93675aaae9222c7384c522219f5770f44c67a51",
+    "journal_events": 13,
+    "prior_entire_event_prefix_and_counters_preserved": true,
+    "verification": {
+      "state": "READ_ONLY_OUTPUT_OBSERVATION_PASS",
+      "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "compared_cases": 36,
+      "completed_full_cases": 36,
+      "failed_case_count": 0,
+      "all_cases_complete": true,
+      "protocol_sessions": 2194,
+      "max_holdings": 15,
+      "max_attribution_absolute_error": 5.513429641723633e-07,
+      "metric_owner": "CODE/research/job4_rotation_metrics.py",
+      "new_scientific_invocation": false,
+      "adoption": false,
+      "job_complete": false
+    },
+    "observations": {
+      "5": {
+        "cases": 12,
+        "CAGR_at_least30": 12,
+        "leader": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+          "same_chain_cagr": 0.6510659043991387,
+          "terminal_wealth": 91175820.70486513,
+          "mdd": -0.3048360173936291,
+          "actions": 22238,
+          "annual": {
+            "2017": 0.4653515282857237,
+            "2018": 0.28076798904154265,
+            "2019": 0.243194777499681,
+            "2020": 2.855287116253489,
+            "2021": 1.1663164811980589,
+            "2022": -0.03148626250747444,
+            "2023": 0.686903976744851,
+            "2024": 0.6100296659473543,
+            "2025": 0.7787690399828244
+          },
+          "benchmark_deficit_years": [
+            2019
+          ]
+        }
+      },
+      "10": {
+        "cases": 12,
+        "CAGR_at_least30": 12,
+        "leader": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+          "same_chain_cagr": 0.6115358151573478,
+          "terminal_wealth": 73309398.53787944,
+          "mdd": -0.31517852350681375,
+          "actions": 22229,
+          "annual": {
+            "2017": 0.43444926483919843,
+            "2018": 0.25189353532330516,
+            "2019": 0.2129724217496003,
+            "2020": 2.7478383251945275,
+            "2021": 1.111557308710314,
+            "2022": -0.048471146998229186,
+            "2023": 0.6485188529147876,
+            "2024": 0.567308474880474,
+            "2025": 0.7298245550392697
+          },
+          "benchmark_deficit_years": [
+            2019
+          ]
+        }
+      },
+      "25": {
+        "cases": 12,
+        "CAGR_at_least30": 11,
+        "leader": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+          "same_chain_cagr": 0.4984140980952647,
+          "terminal_wealth": 38079098.196458675,
+          "mdd": -0.34529421789997694,
+          "actions": 22191,
+          "annual": {
+            "2017": 0.34587334903685973,
+            "2018": 0.1691102489241585,
+            "2019": 0.12664676388363372,
+            "2020": 2.443162235971557,
+            "2021": 0.9565347789216658,
+            "2022": -0.09816245856695527,
+            "2023": 0.5387610624876813,
+            "2024": 0.4442577334859288,
+            "2025": 0.5909259342623094
+          },
+          "benchmark_deficit_years": [
+            2019,
+            2024
+          ]
+        }
+      }
+    },
+    "exact_prior_checkpoint_ci": {
+      "main_sha": "c442aa4caf1bf8a64e3a3d67a78d9ef5adb8e500",
+      "run_id": 37119797367,
+      "conclusion": "success"
+    },
+    "data_state": "PIT_UNVERIFIED",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "candidate_adoption": false,
+    "job_complete": false,
+    "remaining": [
+      "Healthy routing5/25bps costs",
+      "Actual largest-contributor exclusion",
+      "Neighborhood/jackpot/annual benchmark robustness",
+      "Final economic disposition/model source coverage",
+      "Full W14 lifecycle and independent/Jev review/terminal CI/ACK"
+    ]
   }
 }
