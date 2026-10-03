@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W13_CAUSAL_CLOCK_RETRY1_RUNNING__W14_PRETERMINAL_SOURCE_COVERAGE_PASS",
+  "latest_stage": "W13_FIXED33_10BPS_SCREEN_COMPLETE__COST_PROTOCOL_PREPARED__NEW_UNIT_REGISTRATION_AUTHORITY_REQUIRED",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -175,7 +175,12 @@
     "W10_RUN1_LOT_FEASIBILITY": "DONE__EXACT_D72_TRANSFER_UNRESOLVED",
     "W09_W11_EXECUTION_ENGINE": "DONE",
     "W09_W11_EXECUTION_MODEL": "DONE",
-    "W12_W13_next": "EXACT_SOURCE_CELL_BINDING_AND_CONTINUOUS_REPLAY"
+    "W12_W13_next": "EXACT_SOURCE_CELL_BINDING_AND_CONTINUOUS_REPLAY",
+    "W13_MATCHED_INTERACTION_COMPARISON": "DONE_10BPS_SCREEN_ONLY",
+    "W13_SURVIVOR_COST_PROTOCOL": "DONE_NO_REPLAY",
+    "W13_SURVIVOR_COST_STRESS": "NEW_GUARDED_REGISTRATION_CAPABILITY_REQUIRED",
+    "W14": "PRETERMINAL_CURRENT_MODEL_SOURCE_COVERAGE_PASS__FULL_ROBUSTNESS_INDEPENDENT_JEV_TERMINAL_PENDING",
+    "next_gate": "PROPOSED_SCOPE_EXPANSION_EXACT_FOUR_FILE_SAME_LOCK_CAPABILITY_DECISION"
   },
   "protected": {
     "original_plan_v25": "d953af2109d63c163a4c87e2385c22dd150513a9",
@@ -909,7 +914,7 @@
       "TERMINAL_VERIFY",
       "CI_ACK"
     ],
-    "version": 51,
+    "version": 55,
     "amendments": [
       {
         "version": 2,
@@ -1492,6 +1497,50 @@
         "invalidated_checks": [],
         "added": [],
         "subject_unit_id": "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT"
+      },
+      {
+        "version": 52,
+        "parent_plan_sha256": "5409a5c1481c2aab2c2f4951a9aacd3c4b2cae7254167af44a5206a6344e3506",
+        "kind": "LOCAL_RETRY",
+        "reason": "W13 fixed matched comparison result and original same-lock immutable retry receipt; no old counter reset.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [],
+        "subject_unit_id": "W13_MATCHED_INTERACTION_COMPARISON"
+      },
+      {
+        "version": 53,
+        "parent_plan_sha256": "5949647962d30dc8f5f26c638809d1c5dd15bde2e4f219776775b85bc991557b",
+        "kind": "DYNAMIC_BRANCH",
+        "reason": "Completed33-cell full2194-session research screen and exact output reconciliation allow already-authorized serious-survivor cost protocol preparation; future guarded registration capability remains unresolved.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [
+          "W13_SURVIVOR_COST_PROTOCOL"
+        ],
+        "subject_unit_id": null
+      },
+      {
+        "version": 54,
+        "parent_plan_sha256": "b9d451681b1c8f78dedbd034f438baaa039e6b16b0b48e9e912f1795cd865a36",
+        "kind": "DYNAMIC_BRANCH",
+        "reason": "Declare the actual already-authorized future cost study and exact distinct canonical outputs before source-code preparation; no replay reservation or command execution is attempted while retry registration is unavailable.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [
+          "W13_SURVIVOR_COST_STRESS"
+        ],
+        "subject_unit_id": null
+      },
+      {
+        "version": 55,
+        "parent_plan_sha256": "954bc23acf54547faa9fd4dcf1b9239d063d257afd657e22055a3958ef1df0c7",
+        "kind": "LOCAL_RETRY",
+        "reason": "Prepared exact25 retained cells and50 exogenous5/25bps cases using canonical source/clock/quantity/metric implementations.189 full model/Rotation regressions pass; no new scientific command or retry reservation.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [],
+        "subject_unit_id": "W13_SURVIVOR_COST_PROTOCOL"
       }
     ],
     "units": [
@@ -8747,6 +8796,349 @@
               "sha256": "8396f8a43caf7443e4c2a9f244d30d31e26e62dd31cdd7c976d4ea9536ec63ca"
             },
             "input_fingerprint": "8396f8a43caf7443e4c2a9f244d30d31e26e62dd31cdd7c976d4ea9536ec63ca",
+            "result": null,
+            "confidence_or_uncertainty": null,
+            "deterministic_facts": {
+              "minimum_model_floor": "SOL_XHIGH",
+              "floor_reasons": [
+                "task_type:pit_semantics"
+              ],
+              "user_runtime_override": "SOL_XHIGH"
+            },
+            "advisory_effect": "NONE",
+            "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+            "material_effect": false,
+            "skip_reason": "deterministic_unique_answer",
+            "state": "SKIPPED"
+          }
+        }
+      },
+      {
+        "unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+        "goal": "Prepare serious-survivor5/25bps source-bound cost stress under the completed fixed33 screen. Retain Pareto CAGR/drawdown/2024/2025 tradeoffs, five concentration families and matched I2/repeat controls with exact predeclared identities. Costs are exogenous diagnostic scenarios of existing formed Candidate definitions; reuse canonical clock/quantity/G/attribution/benchmark functions and sources, no10bps rerun, source regeneration, new alpha rule, baseline/adoption or exhaustion. Validate incomplete-run classification and scope guards before any study reservation.",
+        "task_type": "validation",
+        "reads": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json"
+        ],
+        "validates": [],
+        "mutates": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "tests/test_job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+        ],
+        "reserved": [],
+        "actions": [
+          "MODEL_VALIDATE"
+        ],
+        "inputs": {
+          "screen": {
+            "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+            "projection": [
+              "matched_interaction_comparison"
+            ]
+          },
+          "clock": {
+            "unit": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "projection": [
+              "causal_exit_correction"
+            ]
+          }
+        },
+        "outputs": [
+          "survivor_cost_protocol"
+        ],
+        "side_effects": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "tests/test_job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+        ],
+        "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "skills": [
+          "SKILLS/validation/SKILL.md"
+        ],
+        "runtime": {
+          "work_unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+          "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "goal": "Prepare serious-survivor5/25bps source-bound cost stress under the completed fixed33 screen. Retain Pareto CAGR/drawdown/2024/2025 tradeoffs, five concentration families and matched I2/repeat controls with exact predeclared identities. Costs are exogenous diagnostic scenarios of existing formed Candidate definitions; reuse canonical clock/quantity/G/attribution/benchmark functions and sources, no10bps rerun, source regeneration, new alpha rule, baseline/adoption or exhaustion. Validate incomplete-run classification and scope guards before any study reservation.",
+          "task_type": "pit_semantics",
+          "complexity": "bounded",
+          "semantic_ambiguity": false,
+          "interaction_depth": 1,
+          "governance_risk": false,
+          "evidence_conflict": false,
+          "dependencies": [
+            "W13_MATCHED_INTERACTION_COMPARISON",
+            "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+          ],
+          "recommended_model_class": "gpt-6.1-sol",
+          "recommended_reasoning": "xhigh",
+          "minimum_model_floor": "SOL_XHIGH",
+          "downgrade_allowed": false,
+          "escalation_triggers": [
+            "task_type:pit_semantics"
+          ],
+          "jev_confidence_or_uncertainty": null,
+          "deterministic_override": "USER_RUNTIME_OVERRIDE",
+          "effective_model_and_reasoning": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "recommended_level": "LEVEL_4",
+          "recommendation_is_permission_gate": false,
+          "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+          "resolved_recommended_runtime": {
+            "profile": "SOL_XHIGH",
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "display": "GPT-6.1 Sol / XHigh",
+            "automatic": true
+          },
+          "effective_level": "LEVEL_4",
+          "actual_runtime_receipt": {
+            "runtime": {
+              "model": null,
+              "reasoning": null,
+              "verified": false
+            },
+            "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "reused": false
+          },
+          "retry_disposition": null,
+          "requested_profile": "SOL_XHIGH",
+          "effective_profile": "SOL_XHIGH",
+          "manual_escalation_recommended": null,
+          "manual_escalation_reason": null,
+          "manual_authorization_present": false,
+          "manual_authorization_scope": null,
+          "manual_runtime_unavailable_verified": false,
+          "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+          "reused_agent_or_thread": false,
+          "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "new_agent_reason_if_any": null,
+          "continuing_owner": true,
+          "parallel_with": [],
+          "scope_paths": [
+            "CODE/research/job4_rotation_cost_stress.py",
+            "tests/test_job4_rotation_cost_stress.py",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+          ],
+          "jev_checkpoint": {
+            "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+            "decision_class": "runtime_model_recommendation",
+            "risk_level": "LOW",
+            "jev_invoked": false,
+            "input_scope": {
+              "question": "Which lawful runtime profile is appropriate for this work unit?",
+              "choices": {
+                "LEVEL_4": "GPT-6.1 Sol / XHigh",
+                "LEVEL_5": "GPT-6 Astra / High",
+                "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+                "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+                "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+                "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+              },
+              "work_unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+              "goal": "Prepare serious-survivor5/25bps source-bound cost stress under the completed fixed33 screen. Retain Pareto CAGR/drawdown/2024/2025 tradeoffs, five concentration families and matched I2/repeat controls with exact predeclared identities. Costs are exogenous diagnostic scenarios of existing formed Candidate definitions; reuse canonical clock/quantity/G/attribution/benchmark functions and sources, no10bps rerun, source regeneration, new alpha rule, baseline/adoption or exhaustion. Validate incomplete-run classification and scope guards before any study reservation.",
+              "task_type": "pit_semantics",
+              "dependencies": [
+                "W13_MATCHED_INTERACTION_COMPARISON",
+                "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+              ],
+              "escalation_triggers": []
+            },
+            "input_evidence_hashes_or_compact_fingerprint": {
+              "sha256": "a4e591105a37e377f9dea594767a51ff7c50d2d493fbc4179596f49d0d2fa48b"
+            },
+            "input_fingerprint": "a4e591105a37e377f9dea594767a51ff7c50d2d493fbc4179596f49d0d2fa48b",
+            "result": null,
+            "confidence_or_uncertainty": null,
+            "deterministic_facts": {
+              "minimum_model_floor": "SOL_XHIGH",
+              "floor_reasons": [
+                "task_type:pit_semantics"
+              ],
+              "user_runtime_override": "SOL_XHIGH"
+            },
+            "advisory_effect": "NONE",
+            "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+            "material_effect": false,
+            "skip_reason": "deterministic_unique_answer",
+            "state": "SKIPPED"
+          }
+        }
+      },
+      {
+        "unit_id": "W13_SURVIVOR_COST_STRESS",
+        "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+        "task_type": "optimize",
+        "reads": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+        ],
+        "validates": [],
+        "mutates": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+        ],
+        "reserved": [],
+        "actions": [
+          "MODEL_VALIDATE"
+        ],
+        "inputs": {
+          "protocol": {
+            "unit": "W13_SURVIVOR_COST_PROTOCOL",
+            "projection": [
+              "survivor_cost_protocol"
+            ]
+          },
+          "screen": {
+            "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+            "projection": [
+              "matched_interaction_comparison"
+            ]
+          },
+          "bindings": {
+            "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+            "projection": [
+              "dependency_bindings"
+            ]
+          }
+        },
+        "outputs": [
+          "survivor_cost_stress"
+        ],
+        "side_effects": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+        ],
+        "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "skills": [
+          "SKILLS/research/SKILL.md",
+          "SKILLS/optimize/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          "SKILLS/data/SKILL.md"
+        ],
+        "runtime": {
+          "work_unit_id": "W13_SURVIVOR_COST_STRESS",
+          "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+          "task_type": "pit_semantics",
+          "complexity": "bounded",
+          "semantic_ambiguity": false,
+          "interaction_depth": 1,
+          "governance_risk": false,
+          "evidence_conflict": false,
+          "dependencies": [
+            "W13_SURVIVOR_COST_PROTOCOL",
+            "W13_MATCHED_INTERACTION_COMPARISON",
+            "W12_SOURCE_DEPENDENCY_BINDINGS"
+          ],
+          "recommended_model_class": "gpt-6.1-sol",
+          "recommended_reasoning": "xhigh",
+          "minimum_model_floor": "SOL_XHIGH",
+          "downgrade_allowed": false,
+          "escalation_triggers": [
+            "task_type:pit_semantics"
+          ],
+          "jev_confidence_or_uncertainty": null,
+          "deterministic_override": "USER_RUNTIME_OVERRIDE",
+          "effective_model_and_reasoning": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "recommended_level": "LEVEL_4",
+          "recommendation_is_permission_gate": false,
+          "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+          "resolved_recommended_runtime": {
+            "profile": "SOL_XHIGH",
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "display": "GPT-6.1 Sol / XHigh",
+            "automatic": true
+          },
+          "effective_level": "LEVEL_4",
+          "actual_runtime_receipt": {
+            "runtime": {
+              "model": null,
+              "reasoning": null,
+              "verified": false
+            },
+            "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "reused": false
+          },
+          "retry_disposition": null,
+          "requested_profile": "SOL_XHIGH",
+          "effective_profile": "SOL_XHIGH",
+          "manual_escalation_recommended": null,
+          "manual_escalation_reason": null,
+          "manual_authorization_present": false,
+          "manual_authorization_scope": null,
+          "manual_runtime_unavailable_verified": false,
+          "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+          "reused_agent_or_thread": false,
+          "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "new_agent_reason_if_any": null,
+          "continuing_owner": true,
+          "parallel_with": [],
+          "scope_paths": [
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+          ],
+          "jev_checkpoint": {
+            "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+            "decision_class": "runtime_model_recommendation",
+            "risk_level": "LOW",
+            "jev_invoked": false,
+            "input_scope": {
+              "question": "Which lawful runtime profile is appropriate for this work unit?",
+              "choices": {
+                "LEVEL_4": "GPT-6.1 Sol / XHigh",
+                "LEVEL_5": "GPT-6 Astra / High",
+                "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+                "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+                "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+                "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+              },
+              "work_unit_id": "W13_SURVIVOR_COST_STRESS",
+              "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+              "task_type": "pit_semantics",
+              "dependencies": [
+                "W13_SURVIVOR_COST_PROTOCOL",
+                "W13_MATCHED_INTERACTION_COMPARISON",
+                "W12_SOURCE_DEPENDENCY_BINDINGS"
+              ],
+              "escalation_triggers": []
+            },
+            "input_evidence_hashes_or_compact_fingerprint": {
+              "sha256": "775f75212b8a9929a8b554a73ccc2374fe6a6909d5975c7542b1506b2dc9db20"
+            },
+            "input_fingerprint": "775f75212b8a9929a8b554a73ccc2374fe6a6909d5975c7542b1506b2dc9db20",
             "result": null,
             "confidence_or_uncertainty": null,
             "deterministic_facts": {
@@ -16034,6 +16426,349 @@
             "state": "SKIPPED"
           }
         }
+      },
+      "W13_SURVIVOR_COST_PROTOCOL": {
+        "unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+        "goal": "Prepare serious-survivor5/25bps source-bound cost stress under the completed fixed33 screen. Retain Pareto CAGR/drawdown/2024/2025 tradeoffs, five concentration families and matched I2/repeat controls with exact predeclared identities. Costs are exogenous diagnostic scenarios of existing formed Candidate definitions; reuse canonical clock/quantity/G/attribution/benchmark functions and sources, no10bps rerun, source regeneration, new alpha rule, baseline/adoption or exhaustion. Validate incomplete-run classification and scope guards before any study reservation.",
+        "task_type": "validation",
+        "reads": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json"
+        ],
+        "validates": [],
+        "mutates": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "tests/test_job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+        ],
+        "reserved": [],
+        "actions": [
+          "MODEL_VALIDATE"
+        ],
+        "inputs": {
+          "screen": {
+            "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+            "projection": [
+              "matched_interaction_comparison"
+            ]
+          },
+          "clock": {
+            "unit": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+            "projection": [
+              "causal_exit_correction"
+            ]
+          }
+        },
+        "outputs": [
+          "survivor_cost_protocol"
+        ],
+        "side_effects": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "tests/test_job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+        ],
+        "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "skills": [
+          "SKILLS/validation/SKILL.md"
+        ],
+        "runtime": {
+          "work_unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+          "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "goal": "Prepare serious-survivor5/25bps source-bound cost stress under the completed fixed33 screen. Retain Pareto CAGR/drawdown/2024/2025 tradeoffs, five concentration families and matched I2/repeat controls with exact predeclared identities. Costs are exogenous diagnostic scenarios of existing formed Candidate definitions; reuse canonical clock/quantity/G/attribution/benchmark functions and sources, no10bps rerun, source regeneration, new alpha rule, baseline/adoption or exhaustion. Validate incomplete-run classification and scope guards before any study reservation.",
+          "task_type": "pit_semantics",
+          "complexity": "bounded",
+          "semantic_ambiguity": false,
+          "interaction_depth": 1,
+          "governance_risk": false,
+          "evidence_conflict": false,
+          "dependencies": [
+            "W13_MATCHED_INTERACTION_COMPARISON",
+            "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+          ],
+          "recommended_model_class": "gpt-6.1-sol",
+          "recommended_reasoning": "xhigh",
+          "minimum_model_floor": "SOL_XHIGH",
+          "downgrade_allowed": false,
+          "escalation_triggers": [
+            "task_type:pit_semantics"
+          ],
+          "jev_confidence_or_uncertainty": null,
+          "deterministic_override": "USER_RUNTIME_OVERRIDE",
+          "effective_model_and_reasoning": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "recommended_level": "LEVEL_4",
+          "recommendation_is_permission_gate": false,
+          "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+          "resolved_recommended_runtime": {
+            "profile": "SOL_XHIGH",
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "display": "GPT-6.1 Sol / XHigh",
+            "automatic": true
+          },
+          "effective_level": "LEVEL_4",
+          "actual_runtime_receipt": {
+            "runtime": {
+              "model": null,
+              "reasoning": null,
+              "verified": false
+            },
+            "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "reused": false
+          },
+          "retry_disposition": null,
+          "requested_profile": "SOL_XHIGH",
+          "effective_profile": "SOL_XHIGH",
+          "manual_escalation_recommended": null,
+          "manual_escalation_reason": null,
+          "manual_authorization_present": false,
+          "manual_authorization_scope": null,
+          "manual_runtime_unavailable_verified": false,
+          "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+          "reused_agent_or_thread": false,
+          "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "new_agent_reason_if_any": null,
+          "continuing_owner": true,
+          "parallel_with": [],
+          "scope_paths": [
+            "CODE/research/job4_rotation_cost_stress.py",
+            "tests/test_job4_rotation_cost_stress.py",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+          ],
+          "jev_checkpoint": {
+            "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+            "decision_class": "runtime_model_recommendation",
+            "risk_level": "LOW",
+            "jev_invoked": false,
+            "input_scope": {
+              "question": "Which lawful runtime profile is appropriate for this work unit?",
+              "choices": {
+                "LEVEL_4": "GPT-6.1 Sol / XHigh",
+                "LEVEL_5": "GPT-6 Astra / High",
+                "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+                "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+                "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+                "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+              },
+              "work_unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+              "goal": "Prepare serious-survivor5/25bps source-bound cost stress under the completed fixed33 screen. Retain Pareto CAGR/drawdown/2024/2025 tradeoffs, five concentration families and matched I2/repeat controls with exact predeclared identities. Costs are exogenous diagnostic scenarios of existing formed Candidate definitions; reuse canonical clock/quantity/G/attribution/benchmark functions and sources, no10bps rerun, source regeneration, new alpha rule, baseline/adoption or exhaustion. Validate incomplete-run classification and scope guards before any study reservation.",
+              "task_type": "pit_semantics",
+              "dependencies": [
+                "W13_MATCHED_INTERACTION_COMPARISON",
+                "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+              ],
+              "escalation_triggers": []
+            },
+            "input_evidence_hashes_or_compact_fingerprint": {
+              "sha256": "a4e591105a37e377f9dea594767a51ff7c50d2d493fbc4179596f49d0d2fa48b"
+            },
+            "input_fingerprint": "a4e591105a37e377f9dea594767a51ff7c50d2d493fbc4179596f49d0d2fa48b",
+            "result": null,
+            "confidence_or_uncertainty": null,
+            "deterministic_facts": {
+              "minimum_model_floor": "SOL_XHIGH",
+              "floor_reasons": [
+                "task_type:pit_semantics"
+              ],
+              "user_runtime_override": "SOL_XHIGH"
+            },
+            "advisory_effect": "NONE",
+            "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+            "material_effect": false,
+            "skip_reason": "deterministic_unique_answer",
+            "state": "SKIPPED"
+          }
+        }
+      },
+      "W13_SURVIVOR_COST_STRESS": {
+        "unit_id": "W13_SURVIVOR_COST_STRESS",
+        "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+        "task_type": "optimize",
+        "reads": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+        ],
+        "validates": [],
+        "mutates": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+        ],
+        "reserved": [],
+        "actions": [
+          "MODEL_VALIDATE"
+        ],
+        "inputs": {
+          "protocol": {
+            "unit": "W13_SURVIVOR_COST_PROTOCOL",
+            "projection": [
+              "survivor_cost_protocol"
+            ]
+          },
+          "screen": {
+            "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+            "projection": [
+              "matched_interaction_comparison"
+            ]
+          },
+          "bindings": {
+            "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+            "projection": [
+              "dependency_bindings"
+            ]
+          }
+        },
+        "outputs": [
+          "survivor_cost_stress"
+        ],
+        "side_effects": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+        ],
+        "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "skills": [
+          "SKILLS/research/SKILL.md",
+          "SKILLS/optimize/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          "SKILLS/data/SKILL.md"
+        ],
+        "runtime": {
+          "work_unit_id": "W13_SURVIVOR_COST_STRESS",
+          "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+          "task_type": "pit_semantics",
+          "complexity": "bounded",
+          "semantic_ambiguity": false,
+          "interaction_depth": 1,
+          "governance_risk": false,
+          "evidence_conflict": false,
+          "dependencies": [
+            "W13_SURVIVOR_COST_PROTOCOL",
+            "W13_MATCHED_INTERACTION_COMPARISON",
+            "W12_SOURCE_DEPENDENCY_BINDINGS"
+          ],
+          "recommended_model_class": "gpt-6.1-sol",
+          "recommended_reasoning": "xhigh",
+          "minimum_model_floor": "SOL_XHIGH",
+          "downgrade_allowed": false,
+          "escalation_triggers": [
+            "task_type:pit_semantics"
+          ],
+          "jev_confidence_or_uncertainty": null,
+          "deterministic_override": "USER_RUNTIME_OVERRIDE",
+          "effective_model_and_reasoning": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "recommended_level": "LEVEL_4",
+          "recommendation_is_permission_gate": false,
+          "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+          "resolved_recommended_runtime": {
+            "profile": "SOL_XHIGH",
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "display": "GPT-6.1 Sol / XHigh",
+            "automatic": true
+          },
+          "effective_level": "LEVEL_4",
+          "actual_runtime_receipt": {
+            "runtime": {
+              "model": null,
+              "reasoning": null,
+              "verified": false
+            },
+            "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "reused": false
+          },
+          "retry_disposition": null,
+          "requested_profile": "SOL_XHIGH",
+          "effective_profile": "SOL_XHIGH",
+          "manual_escalation_recommended": null,
+          "manual_escalation_reason": null,
+          "manual_authorization_present": false,
+          "manual_authorization_scope": null,
+          "manual_runtime_unavailable_verified": false,
+          "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+          "reused_agent_or_thread": false,
+          "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "new_agent_reason_if_any": null,
+          "continuing_owner": true,
+          "parallel_with": [],
+          "scope_paths": [
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+            "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+          ],
+          "jev_checkpoint": {
+            "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+            "decision_class": "runtime_model_recommendation",
+            "risk_level": "LOW",
+            "jev_invoked": false,
+            "input_scope": {
+              "question": "Which lawful runtime profile is appropriate for this work unit?",
+              "choices": {
+                "LEVEL_4": "GPT-6.1 Sol / XHigh",
+                "LEVEL_5": "GPT-6 Astra / High",
+                "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+                "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+                "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+                "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+              },
+              "work_unit_id": "W13_SURVIVOR_COST_STRESS",
+              "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+              "task_type": "pit_semantics",
+              "dependencies": [
+                "W13_SURVIVOR_COST_PROTOCOL",
+                "W13_MATCHED_INTERACTION_COMPARISON",
+                "W12_SOURCE_DEPENDENCY_BINDINGS"
+              ],
+              "escalation_triggers": []
+            },
+            "input_evidence_hashes_or_compact_fingerprint": {
+              "sha256": "775f75212b8a9929a8b554a73ccc2374fe6a6909d5975c7542b1506b2dc9db20"
+            },
+            "input_fingerprint": "775f75212b8a9929a8b554a73ccc2374fe6a6909d5975c7542b1506b2dc9db20",
+            "result": null,
+            "confidence_or_uncertainty": null,
+            "deterministic_facts": {
+              "minimum_model_floor": "SOL_XHIGH",
+              "floor_reasons": [
+                "task_type:pit_semantics"
+              ],
+              "user_runtime_override": "SOL_XHIGH"
+            },
+            "advisory_effect": "NONE",
+            "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+            "material_effect": false,
+            "skip_reason": "deterministic_unique_answer",
+            "state": "SKIPPED"
+          }
+        }
       }
     },
     "order": [
@@ -16078,7 +16813,9 @@
       "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
       "W13_METRICS_IMPLEMENTATION",
       "W13_MATCHED_INTERACTION_COMPARISON",
-      "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT"
+      "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
+      "W13_SURVIVOR_COST_PROTOCOL",
+      "W13_SURVIVOR_COST_STRESS"
     ],
     "scope_paths": [
       "CENTRAL/OPEN_PROBLEMS.md",
@@ -16088,6 +16825,7 @@
       "CODE/research/job4_concentration.py",
       "CODE/research/job4_opportunity_book.py",
       "CODE/research/job4_rotation_benchmark.py",
+      "CODE/research/job4_rotation_cost_stress.py",
       "CODE/research/job4_rotation_execution.py",
       "CODE/research/job4_rotation_exit_clock.py",
       "CODE/research/job4_rotation_metrics.py",
@@ -16113,6 +16851,12 @@
       "DATA/derived/job4_capital_rotation_20261002/w13_interactions/attribution.csv.gz",
       "DATA/derived/job4_capital_rotation_20261002/w13_interactions/daily.csv.gz",
       "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
       "MODEL/ARCHITECTURE.md",
       "MODEL/LATEST_MODEL.md",
       "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
@@ -16152,6 +16896,8 @@
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
@@ -16177,6 +16923,7 @@
       "tests/test_job4_concentration.py",
       "tests/test_job4_opportunity_book.py",
       "tests/test_job4_rotation_benchmark.py",
+      "tests/test_job4_rotation_cost_stress.py",
       "tests/test_job4_rotation_execution.py",
       "tests/test_job4_rotation_exit_clock.py",
       "tests/test_job4_rotation_metrics.py",
@@ -16282,7 +17029,17 @@
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json": "EVIDENCE",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json": "EVIDENCE",
       "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json": "EVIDENCE",
-      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json": "EVIDENCE"
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json": "EVIDENCE",
+      "CODE/research/job4_rotation_cost_stress.py": "MODEL_AUTHORITY",
+      "tests/test_job4_rotation_cost_stress.py": "IMPLEMENTATION",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json": "EVIDENCE",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz": "EVIDENCE",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz": "EVIDENCE",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz": "EVIDENCE",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz": "EVIDENCE",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv": "DATA_AUTHORITY",
+      "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv": "DATA_AUTHORITY",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json": "EVIDENCE"
     },
     "skills": [
       "SKILLS/execution-planner/SKILL.md",
@@ -16498,6 +17255,16 @@
         "identity": "OUTPUT:W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
         "fingerprint": "274a421a9fc55136b9463130d707c10aa6110313b1c925c4b01c9fc79f5375bb"
+      },
+      "OUTPUT:W13_SURVIVOR_COST_PROTOCOL": {
+        "identity": "OUTPUT:W13_SURVIVOR_COST_PROTOCOL",
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "fingerprint": "d06682104b111f2d119637fdba622a00fad540ea03e4067604e0200716e66553"
+      },
+      "OUTPUT:W13_SURVIVOR_COST_STRESS": {
+        "identity": "OUTPUT:W13_SURVIVOR_COST_STRESS",
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "fingerprint": "490f7ae1d46dc09a04113efe65af40624da4da92848361bd500086e89f95bfc6"
       }
     },
     "checks": [
@@ -17703,8 +18470,8 @@
                   "C:/Users/User/Desktop/OPEN_AI/TW_Stock/DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv": "b9417386bd18ff89dab8ee2358a5f71c6503d65d49ed2294aafb7655662f9f08",
                   "C:/Users/User/Desktop/OPEN_AI/TW_Stock/DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv": "545564906cbb4d792af2a65a6f9a93372ab53067e9545042ba5f9b407f596d9b",
                   "C:/Users/User/Desktop/OPEN_AI/TW_Stock/DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv": "ab95d01257389bf8419245dcfd395158ad223569d0ce2556c9546257ed841b6d",
-                  "C:/Users/User/Desktop/OPEN_AI/飆股/HISTORY/legacy_sources/01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
-                  "C:/Users/User/Desktop/OPEN_AI/飆股/HISTORY/legacy_sources/02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a"
+                  "C:/Users/User/Desktop/OPEN_AI/\u98c6\u80a1/HISTORY/legacy_sources/01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+                  "C:/Users/User/Desktop/OPEN_AI/\u98c6\u80a1/HISTORY/legacy_sources/02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a"
                 },
                 "storage": "DISJOINT_ANNUAL_PARTS_ONE_REFERENCE_INDEX",
                 "annual_strategy_reset": false
@@ -18930,6 +19697,130 @@
             "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
             "writer_ownership_certified": false
           }
+        },
+        "W13_MATCHED_INTERACTION_COMPARISON": {
+          "state": "DONE",
+          "outputs": {
+            "matched_interaction_comparison": {
+              "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+              "sha256": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+              "requires_model_version": false,
+              "completed_cells": 33,
+              "full_development_sessions": 2194,
+              "cost_bps": 10.0
+            }
+          },
+          "output_fingerprint": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+          "consumed_inputs": {
+            "metrics": "fb81d36095bcf2e2033efe509741e28f5a19939d2167d94af31281b4af1a7642",
+            "metrics:file:CODE/research/job4_rotation_metrics.py": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829",
+            "model": "fa2613b0e46f7ed1e4715f94fd2baccafade173a8812d255d7acc417cb52a9c2",
+            "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003",
+            "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423"
+          },
+          "runtime_profile": "SOL_XHIGH",
+          "mutations": [
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/daily.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/actions.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/attribution.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/accepted.csv.gz",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/annual.csv",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json"
+          ],
+          "skill": "SKILLS/optimize/SKILL.md",
+          "plan_version": 51,
+          "material_effects": {
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/daily.csv.gz": "a4954960154c7ca03983f2788eefa179af0eabca6667e454508fb5a4e2b9de2b",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/actions.csv.gz": "960c69726f3c511a9c461afcc43767eec43fa7f438d2a4afa29f3f41c0ea9d28",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/attribution.csv.gz": "5ce87b27f9a47a674135610f18e2d4477767d438b23986791bb1323f3a1203d4",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/accepted.csv.gz": "489283517e4d95e8616cf0b53134f549eb5e598b38aa3c5eafb30abdf9063c2e",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv": "0365ab13edd07d207f2d920fce5ab75f215d8de12ac9a4014aa103c94469cf39",
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/annual.csv": "37f65034521ef3f608c41b805f483a85103de96d243477e756f1552b9686d67e",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930"
+          },
+          "material_text_identities": {
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "8cc5c83d2d95e849d645fd6b7297c23b0153836defd33c548d069ab85c499bf9"
+            },
+            "DATA/derived/job4_capital_rotation_20261002/w13_interactions/annual.csv": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "3c498165144e39ec783a1ec6fd825418e99077508231ba9fd7ab1109bbbc1f58"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+            }
+          },
+          "native_runtime": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+            "source": "NATIVE_TURN_CONTEXT",
+            "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+            "writer_ownership_certified": false
+          }
+        },
+        "W13_SURVIVOR_COST_PROTOCOL": {
+          "state": "DONE",
+          "outputs": {
+            "survivor_cost_protocol": {
+              "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "5b86a19a3abf9195091768e9ab42f1029a8005096e713019e4cf48cb7a85d451",
+              "requires_model_version": false,
+              "selected_cells": 25,
+              "cost_cases": 50,
+              "scientific_replay_performed": false,
+              "full_regressions": 189
+            }
+          },
+          "output_fingerprint": "d43540470b5a846da79d8f6742ebe099828befd080a4394d200b925c2c1728bd",
+          "consumed_inputs": {
+            "screen": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+            "screen:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+            "clock": "31a3ba4ebaab37b8b4754abf523a698c5eef275742a45307d39acc2029df1a3d",
+            "clock:file:CODE/research/job4_rotation_exit_clock.py": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e",
+            "clock:file:MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json": "9f333ea20bac380004bbd623bd53e37aca47d6863a9d1482a680bddbfbf43a09"
+          },
+          "runtime_profile": "SOL_XHIGH",
+          "mutations": [
+            "CODE/research/job4_rotation_cost_stress.py",
+            "tests/test_job4_rotation_cost_stress.py",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+          ],
+          "skill": "SKILLS/validation/SKILL.md",
+          "plan_version": 54,
+          "material_effects": {
+            "CODE/research/job4_rotation_cost_stress.py": "be5c3071b6d0ebc5aa06a420ae8ba9eb1cbd5f201fc1e3a8e3f9fe8dc2c57445",
+            "tests/test_job4_rotation_cost_stress.py": "8cccd4175b2e683f7ba7e0090892e31b0c12035e3e2691ad2e9ad472b24f52b5",
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json": "23c49cb10c9acde4c7c73879a18aa1763e147a423ec5cdf2d41d2b1e407616b3"
+          },
+          "material_text_identities": {
+            "CODE/research/job4_rotation_cost_stress.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "be5c3071b6d0ebc5aa06a420ae8ba9eb1cbd5f201fc1e3a8e3f9fe8dc2c57445"
+            },
+            "tests/test_job4_rotation_cost_stress.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "8cccd4175b2e683f7ba7e0090892e31b0c12035e3e2691ad2e9ad472b24f52b5"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "5b86a19a3abf9195091768e9ab42f1029a8005096e713019e4cf48cb7a85d451"
+            }
+          },
+          "native_runtime": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh",
+            "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+            "source": "NATIVE_TURN_CONTEXT",
+            "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+            "writer_ownership_certified": false
+          }
         }
       },
       "executions": [
@@ -19369,6 +20260,30 @@
             "model": "fa2613b0e46f7ed1e4715f94fd2baccafade173a8812d255d7acc417cb52a9c2",
             "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003"
           }
+        },
+        {
+          "unit_id": "W13_MATCHED_INTERACTION_COMPARISON",
+          "plan_version": 51,
+          "output_fingerprint": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+          "consumed_inputs": {
+            "metrics": "fb81d36095bcf2e2033efe509741e28f5a19939d2167d94af31281b4af1a7642",
+            "metrics:file:CODE/research/job4_rotation_metrics.py": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829",
+            "model": "fa2613b0e46f7ed1e4715f94fd2baccafade173a8812d255d7acc417cb52a9c2",
+            "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003",
+            "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423"
+          }
+        },
+        {
+          "unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+          "plan_version": 54,
+          "output_fingerprint": "d43540470b5a846da79d8f6742ebe099828befd080a4394d200b925c2c1728bd",
+          "consumed_inputs": {
+            "screen": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+            "screen:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+            "clock": "31a3ba4ebaab37b8b4754abf523a698c5eef275742a45307d39acc2029df1a3d",
+            "clock:file:CODE/research/job4_rotation_exit_clock.py": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e",
+            "clock:file:MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json": "9f333ea20bac380004bbd623bd53e37aca47d6863a9d1482a680bddbfbf43a09"
+          }
         }
       ],
       "reads": {},
@@ -19526,10 +20441,10 @@
       "checks": {},
       "retry_binding": {
         "store": "existing RUNNING retry_accounting_b64",
-        "fingerprint": "58d5cf23bae99283863065e0a041ba892119322a3b5da3255999881166fcac93"
+        "fingerprint": "22f269f6486126c6d88b07885904d1592d8a64b78d3f9314670b2de607e39957"
       }
     },
-    "plan_sha256": "5409a5c1481c2aab2c2f4951a9aacd3c4b2cae7254167af44a5206a6344e3506"
+    "plan_sha256": "e85a78c9c62196260ef6645d53a55898ed81048a19ce828dcf241c916a6755f1"
   },
   "causal_exit_clock_checkpoint": {
     "evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
@@ -19549,7 +20464,7 @@
     }
   },
   "remaining_retry_plan_limit": {
-    "status": "FUTURE_UNIT_CAPABILITY_MISSING__ORIGINAL_UNIT_RETRY1_AVAILABLE",
+    "status": "ACTUAL_COMPILED_NEW_UNIT_REGISTRATION_REJECTED__ORIGINAL_RETRY1_SUCCEEDED",
     "registered_unit": "W13_MATCHED_INTERACTION_COMPARISON",
     "missing_paths": [
       "serious survivor5/25bps",
@@ -19559,7 +20474,168 @@
     "source": "tools/retry_guard.py::validate_transition and tools/job_controller.py::execute_guarded_attempt",
     "error": "cannot replace a durable plan or reset counters",
     "no_tool_change": true,
-    "not_research_exhaustion": true
+    "not_research_exhaustion": true,
+    "original_state": "SUCCEEDED",
+    "events_preserved": 4,
+    "probe": {
+      "probe_kind": "READ_ONLY_ACTUAL_COMPILED_UNIT_AND_IN_MEMORY_TRANSITION__NO_RESERVATION_EXECUTION_OR_PUBLICATION",
+      "binding": {
+        "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+        "base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+        "ingress_blob": "74d3493414691ab5491013849c2ce40126e99768"
+      },
+      "control_head": "f319510d1118756001fd4ebb1b1d3a22bbfb549a",
+      "original_journal_sha256": "a648206ca7f11c8f244238d1f36c4529a515fbace1d774059cc3c65ecaedcc24",
+      "events_preserved": 4,
+      "original_plan_units": [
+        "W13_MATCHED_INTERACTION_COMPARISON"
+      ],
+      "original_state": "SUCCEEDED",
+      "original_initial_exit_code": 4294967295,
+      "original_retry1_exit_code": 0,
+      "known_actual_result_transition": "PASS",
+      "errors": {
+        "actual_compiled_future_unit_lookup": "unknown/ambiguous identity; cosmetic label cannot create a tuple",
+        "append_only_registration_lookup": "unknown retry journal action"
+      },
+      "future_unit": {
+        "unit_id": "W13_SURVIVOR_COST_STRESS",
+        "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+        ],
+        "exact_argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_cost_stress",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+        ],
+        "selected_cells": 25,
+        "cost_cases": 50,
+        "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+      },
+      "not_exhaustion": true,
+      "governance_tools_modified": false
+    },
+    "required_governance_decision": {
+      "kind": "READ_ONLY_BOUNDED_CAPABILITY_DECISION_PROPOSAL__NOT_AUTHORIZATION",
+      "binding": {
+        "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "task_class": "research",
+        "authority_mode": "GOVERNANCE_REOPEN",
+        "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+        "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+        "intent_sha256": "4a8302599457d7a310d021eb932946b996fcbbe2ee37f2e8d12c1f0c6031277f",
+        "compiler_sha256": "3aae6c49801c70b03a6f6d17010a1e93ee3501a2070437a85025f17431e2f601",
+        "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+        "mainline_job": "JOB4",
+        "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "target_repo": "WCDAI-0319/002_TW_Stock",
+        "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+        "configured_profile": "SOL_XHIGH"
+      },
+      "token": "JOB4CAPROT1",
+      "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+      "observed_main_head": "41ba5b1b50e9094f69d355ccf9f4de21b5256573",
+      "current_plan_version": 55,
+      "current_plan_publication": "f319510d1118756001fd4ebb1b1d3a22bbfb549a",
+      "scope_required": [
+        "tools/retry_guard.py",
+        "tests/test_bounded_retry_routing.py",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py"
+      ],
+      "expected_current_git_identities": {
+        "tools/retry_guard.py": {
+          "git_blob": "ba6679094c389cf48409fd9315c1a7ed2adaaf01",
+          "sha256_git_bytes": "287050a3ed171941d92c556208159d986c5978bb1cfc4b2fb2a8b19208269299"
+        },
+        "tests/test_bounded_retry_routing.py": {
+          "git_blob": "08e1f8ef3ffaac4599cedd311b5f6fc4a92ac34b",
+          "sha256_git_bytes": "e01dc06051f7e6d85380beabc2f1368808e68172002879517ae1e115be09f25a"
+        },
+        "tools/execution_planner.py": {
+          "git_blob": "f2639eaa9b97fa1271cd8dd2509609c11b495917",
+          "sha256_git_bytes": "9a41913edb95d91a8aaabb1ab6397454d521b637ec4996a741e520d3b768ec5f"
+        },
+        "tests/test_execution_planner.py": {
+          "git_blob": "77aa034c6c6baf56e5030840e680079d1285b5f7",
+          "sha256_git_bytes": "4e98344b3d4e387512979826b0a5da9a05763def838ea36712f82e0fc1dd1272"
+        }
+      },
+      "why_four_paths": {
+        "tools/retry_guard.py": "Add only checked append-only journal registration of genuinely new already compiled-intent-legal study units, bound to their exact publication and original owner/task/input/base. Preserve original immutable plan and every old unit/root/path/argv/goal/scope/alias/input fact and all old events/budgets; reject budget laundering.",
+        "tests/test_bounded_retry_routing.py": "Adversarial new-unit journal transitions, foreign/stale bindings, goal/path/alias laundering, immutable old counters and failed-result preservation.",
+        "tools/execution_planner.py": "Current _bounded_repair_scope only consumes original grants and pins their exact protected bytes. New library scope and exact supersession of already protected Planner bytes need an explicitly authorized additional-stage integration; preserve every old grant/consumption and original legacy receipts.",
+        "tests/test_execution_planner.py": "Exact grant/publication/consumption/scope/source identity tests, including absent/stale/extra-file/foreign owner/old-grant-or-counter alteration rejection."
+      },
+      "preserve": [
+        "original Task/input/base/lock/token/thread/checkout/research intent",
+        "gpt-6.1-sol/xhigh/LEVEL_4 and current permissions",
+        "one gpt-dispatch control plane and one original writer",
+        "all consumed repair grants and exact consumption refs",
+        "all original12 legacy receipts, existing complete unit records and ledger prefixes",
+        "all original retry events/reservations/results/counts and ceiling",
+        "strict source/PIT,2026 seal,hard portfolio guards and existing terminal CI/ACK gate",
+        "original immutable retry plan itself; additive registration must not replace the base plan"
+      ],
+      "not_authorized": [
+        "preflight/new writer/new Task/new lock",
+        "policy/validator/workflow/ROADMAP/SPEC/global gate changes",
+        "old command changed to new cost/routing or reused under a cosmetic identity",
+        "reset/reinitialize durable retry state",
+        "Job4 closure/exhaustion/Freeze/production"
+      ],
+      "acceptance": [
+        "current owner under same ACTIVE RUNNING lock",
+        "new gpt-dispatch bound one-use grant and exact main parent/path/byte identity pins",
+        "append-only real new already compiled research units",
+        "all adversarial retry+Planner and existing full required governance/model checks",
+        "exact publication consumption and exact-SHA remote CI"
+      ],
+      "initial_probe_reference": "retry-plan-append-blocker.json",
+      "job_complete": false,
+      "exhaustion_proven": false,
+      "required_append_semantics": "Keep original retry plan dictionary, all old unit/root/path/argv/alias/input facts and old event prefix byte-for-byte unchanged. Register genuinely new compiled research units only through a checked append-only journal extension with a pinned execution-plan publication; each new definition becomes immutable before any durable reservation.",
+      "classification": "CAPABILITY_GAP_WITH_ACTUAL_NEW_UNIT_REJECTION__PROPOSED_SCOPE_EXPANSION",
+      "policy_exact_pointer": "CENTRAL/WORKSPACE_POLICY.md:40-52 and :584-588",
+      "actual_future_unit": {
+        "unit_id": "W13_SURVIVOR_COST_STRESS",
+        "goal": "Execute exactly the prepared serious-survivor and causal-control cost protocol at5/25bps across the full2017-2025 continuous actual wallet, with existing source-close native Exit, quote/tradability/G/cash/lot/15-holding guards and matched0050. Original fixed33/10bps outcomes are reference-only. Retain cost/annual/CAGR/wealth/MDD/contributor/action tradeoffs and precise incomplete cell evidence; no new alpha parameter, Candidate adoption, source certification, W14 completion or exhaustion assertion.",
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json"
+        ],
+        "exact_argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_cost_stress",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+        ],
+        "selected_cells": 25,
+        "cost_cases": 50,
+        "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+      }
+    },
+    "next": "Coordinator publishes a fresh exact same-lock one-use bounded capability grant; this proposal is not approval. No new reservation or scientific command until current deterministic authority admits the new compiled unit."
   },
   "model_source_coverage_checkpoint": {
     "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
@@ -19575,7 +20651,192 @@
       "main": "1be3eb0a68656b8a4462cc16c728d341d4021fdd",
       "exact_error": "thin pointer duplicates rule ownership: model_lifecycle_checkpoint",
       "repair": "Remove the unsupported pointer key. Existing CURRENT_STATUS/RESULTS evidence pointers and model_lifecycle_evidence retain the checkpoint. No checker/schema/policy change.",
-      "new_exact_ci": "PENDING"
+      "new_exact_ci": {
+        "id": 37094319962,
+        "head_sha": "41ba5b1b50e9094f69d355ccf9f4de21b5256573",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37094319962"
+      }
     }
+  },
+  "w13_matched_screen_checkpoint": {
+    "report_reference": {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+    },
+    "state": "DONE_FIXED33_10BPS_RESEARCH_SCREEN_ONLY",
+    "completed_cells": 33,
+    "sessions": 2194,
+    "guarded_result": {
+      "exit_code": 0,
+      "receipt": {
+        "kind": "RESERVE",
+        "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+        "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+        "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+        "attempt": 1,
+        "attempt_name": "RETRY_1",
+        "reservation_id": "b80a2f779f4145d988ae7832dfa87f7a",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_metrics",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+        ],
+        "generation": "initial"
+      },
+      "budget_state": "SUCCEEDED"
+    },
+    "original_initial_failure_preserved": true,
+    "output_verification": {
+      "status": "PASS_EXISTING_METRICS_RECALCULATION_AND_OUTPUT_RECONCILIATION",
+      "new_replay": false,
+      "new_model_checker": false,
+      "calendar_sessions": 2194,
+      "cells": 33,
+      "daily_rows": 72402,
+      "calendar_first": "2017-01-03",
+      "calendar_last": "2025-12-31",
+      "attribution_grain_rows": {
+        "CODE_DATE": 801809,
+        "CURRENT_POOL_DATE": 56874,
+        "ORIGIN_POOL_DATE": 56874,
+        "ACCEPTED_IDENTITY_YEAR": 226203
+      },
+      "max_net_pnl_reconciliation_absolute_error": 5.960464477539062e-07,
+      "existing_metric_function": "CODE.research.job4_rotation_metrics::performance_summary",
+      "max_holdings": 15,
+      "artifacts": [
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w13_interactions/daily.csv.gz",
+          "rows": 72402,
+          "bytes": 6969699
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w13_interactions/actions.csv.gz",
+          "rows": 802442,
+          "bytes": 38267882
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w13_interactions/attribution.csv.gz",
+          "rows": 1141760,
+          "bytes": 23465209
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w13_interactions/accepted.csv.gz",
+          "rows": 226178,
+          "bytes": 2964935
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv",
+          "rows": 33,
+          "bytes": 8482
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w13_interactions/annual.csv",
+          "rows": 297,
+          "bytes": 30645
+        }
+      ],
+      "uses_2026_outcomes": false
+    },
+    "co_primary_leader": {
+      "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "concentration": "adaptive_gap",
+      "channel": "none",
+      "i2": true,
+      "repeat": false,
+      "same_chain_cagr": 0.5629465763977619,
+      "terminal_wealth": 55654104.809963055,
+      "mdd": -0.3109198520131288,
+      "capital_utilization": 0.6111775721928828,
+      "actions": 25495,
+      "fees": 8030879.542990487,
+      "largest_contributor": "2344",
+      "top1_net_pnl_share": 0.22909316960805715,
+      "top3_net_pnl_share": 0.35808985387148223,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.43064474575171974,
+      "annual_2019": 0.30919455366087845,
+      "annual_2024": 0.4157221644148006,
+      "annual_2025": 0.6820565084737014,
+      "benchmark_deficit_years": [
+        2017,
+        2019,
+        2024
+      ]
+    },
+    "meaningful_strong_year_comparator": {
+      "cell": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "concentration": "broad",
+      "channel": "hurdle_only",
+      "i2": false,
+      "repeat": true,
+      "same_chain_cagr": 0.4848146040379049,
+      "terminal_wealth": 35079231.7827767,
+      "mdd": -0.31129988312060863,
+      "capital_utilization": 0.6043868911559626,
+      "actions": 23990,
+      "fees": 3327641.781937236,
+      "largest_contributor": "2344",
+      "top1_net_pnl_share": 0.16729698786696987,
+      "top3_net_pnl_share": 0.37205443146445005,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.33960837761876017,
+      "annual_2019": 0.16774637455426245,
+      "annual_2024": 0.5684270745446645,
+      "annual_2025": 0.8583281730242169,
+      "benchmark_deficit_years": [
+        2017,
+        2019
+      ]
+    },
+    "benchmark_reference": {
+      "same_chain_cagr": 0.19259799273100175,
+      "owner": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json::metrics::<cell>::benchmark"
+    },
+    "matched_factor_summary": {
+      "I2": {
+        "positive_pairs": 10,
+        "negative_pairs": 0,
+        "min_delta_cagr": 0.017549383633912008,
+        "max_delta_cagr": 0.16138681612693784
+      },
+      "REPEAT_FULL_SCORE": {
+        "positive_pairs": 3,
+        "negative_pairs": 7,
+        "min_delta_cagr": -0.14252022985017287,
+        "max_delta_cagr": 0.03348912998205433
+      }
+    },
+    "pareto_inventory_reference": {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+      "key": "protocol.pareto_cells"
+    },
+    "candidate_adopted": false,
+    "job_complete": false,
+    "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "data_state": "PIT_UNVERIFIED",
+    "limitations": [
+      "Raw-price vintage/revision/corporate-action entitlement/universe/source truth remain unverified.",
+      "Contributor subtraction and strongest-year exclusion are diagnostic calculations, not actual removal replay.",
+      "No5/25bps economic results or routing/Activation/hysteresis/bands/neighborhood/independent-Jev completion evidence yet."
+    ]
+  },
+  "w13_survivor_cost_preparation": {
+    "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+    "state": "DONE_PREPARATION_ONLY",
+    "selected_cells": 25,
+    "cost_cases": 50,
+    "full_model_rotation_regressions": 189,
+    "four_existing_complete_model_audits": "PASS",
+    "scientific_replay_performed": false,
+    "governance_source_changed": false,
+    "next_compiled_unit": "W13_SURVIVOR_COST_STRESS"
   }
 }

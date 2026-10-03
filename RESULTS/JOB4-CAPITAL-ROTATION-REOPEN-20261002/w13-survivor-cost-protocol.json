@@ -1,0 +1,123 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+  "source_identity": "W13_PREPARED_EXOGENOUS_COST_PROTOCOL",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "materiality_reason": "Diagnostic driver composes existing formed Candidate score/routing/sizing/clock and quantity definitions at already-authorized exogenous modeled cost scenarios. No Candidate definition or baseline is created/changed/adopted.",
+  "state": "PREPARED_FIXTURE_VALIDATED__GUARDED_REGISTRATION_REQUIRED__NO_COST_REPLAY",
+  "screen_reference": {
+    "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+    "hash_mode": "UTF8_LF",
+    "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+  },
+  "protocol": {
+    "selected_cells": [
+      "BOOK_I20_R0_BROAD_NONE_V1",
+      "BOOK_I20_R0_MEDIUM_NONE_V1",
+      "BOOK_I20_R0_CONCENTRATED_NONE_V1",
+      "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+      "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+      "BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+      "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+      "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "BOOK_I21_R0_BROAD_NONE_V1",
+      "BOOK_I21_R0_MEDIUM_NONE_V1",
+      "BOOK_I21_R0_CONCENTRATED_NONE_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+      "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+      "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1"
+    ],
+    "pareto_cells": [
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+      "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "BOOK_I21_R0_BROAD_NONE_V1",
+      "BOOK_I21_R0_MEDIUM_NONE_V1"
+    ],
+    "factorial_controls": [
+      "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+      "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+      "BOOK_I20_R0_BROAD_NONE_V1",
+      "BOOK_I20_R0_CONCENTRATED_NONE_V1",
+      "BOOK_I20_R0_MEDIUM_NONE_V1",
+      "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+      "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "BOOK_I21_R0_BROAD_NONE_V1",
+      "BOOK_I21_R0_CONCENTRATED_NONE_V1",
+      "BOOK_I21_R0_MEDIUM_NONE_V1",
+      "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+      "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1"
+    ],
+    "pareto_dimensions": [
+      "same_chain_cagr",
+      "mdd",
+      "annual_2024",
+      "annual_2025"
+    ],
+    "cost_bps": [
+      5.0,
+      25.0
+    ],
+    "reference_cost_bps": 10.0,
+    "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+    "candidate_adoption": false,
+    "requires_model_version": false,
+    "purpose": "Exogenous modeled cost sensitivity of the same formed definitions; original10bps is reference-only.",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "uses_2026_outcomes": false
+  },
+  "canonical_definition_reference": "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+  "implementation": "CODE/research/job4_rotation_cost_stress.py",
+  "fixture_validation": {
+    "new_cost_protocol_tests": 10,
+    "cost_metrics_clock_tests": 28,
+    "TDD": "Red import failure before implementation; green exact selection/source/clock/cost/incomplete-result guards.",
+    "full_model_and_rotation_regressions": 189
+  },
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "data_state": "PIT_UNVERIFIED",
+  "scientific_replay_performed": false,
+  "job_complete": false,
+  "freeze_authorized": false,
+  "uses_2026_outcomes": false,
+  "limitations": [
+    "No5/25bps performance exists yet.",
+    "PIT/raw-price vendor/revision/corporate-action entitlement truth remain unverified.",
+    "2017-2025 development Pareto selection is diagnostic; actual contributor exclusion/neighborhood/Main/Activation/hysteresis/bands and independent/Jev review remain."
+  ],
+  "exact_future_command": [
+    "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "CODE.research.job4_rotation_cost_stress",
+    "--repo",
+    "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+  ]
+}
