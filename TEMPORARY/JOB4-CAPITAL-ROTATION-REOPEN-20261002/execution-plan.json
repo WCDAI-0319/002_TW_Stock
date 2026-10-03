@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 73,
+  "version": 76,
   "amendments": [
     {
       "version": 2,
@@ -955,6 +955,42 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST"
+    },
+    {
+      "version": 74,
+      "parent_plan_sha256": "fa5fe2710c63bff859b71807b48ce5477e819bf9bbd4d9a01886abd88e0ff936",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Original W13 parameter-neighborhood robustness remains material: ACT m65/m70-I band25 has full cost evidence,but corresponding10/50bands are untested. Predeclare12 local parameter cells(2existinganchors;ACT m65/m70-I at10/50 plusFull/HybridOff50) at5/10/25bps. Reuse exact G-feasible policy and every engine/guard; no oldcontrol rerun or fixed search cap. New numerical variants get12 explicit formations and6complete successors. No new governance,adoption/source certification/exhaustion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_BAND_NEIGHBORHOOD_DEFINITION"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 75,
+      "parent_plan_sha256": "743f35ea842648e62f34fa04828b5635587c52c43fc1d610ee0cfed6197bb82f",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Original W13 parameter-neighborhood robustness remains material: ACT m65/m70-I band25 has full cost evidence,but corresponding10/50bands are untested. Predeclare12 local parameter cells(2existinganchors;ACT m65/m70-I at10/50 plusFull/HybridOff50) at5/10/25bps. Reuse exact G-feasible policy and every engine/guard; no oldcontrol rerun or fixed search cap. New numerical variants get12 explicit formations and6complete successors. No new governance,adoption/source certification/exhaustion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_BAND_NEIGHBORHOOD_MODEL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 76,
+      "parent_plan_sha256": "20892595231b77be01f7d9e87d059925248e08ce573d5a71801020047592774d",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Original W13 parameter-neighborhood robustness remains material: ACT m65/m70-I band25 has full cost evidence,but corresponding10/50bands are untested. Predeclare12 local parameter cells(2existinganchors;ACT m65/m70-I at10/50 plusFull/HybridOff50) at5/10/25bps. Reuse exact G-feasible policy and every engine/guard; no oldcontrol rerun or fixed search cap. New numerical variants get12 explicit formations and6complete successors. No new governance,adoption/source certification/exhaustion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_BAND_NEIGHBORHOOD_COMPARISON"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -10042,6 +10078,566 @@
             "sha256": "b9776dfd228dce1c196904f676f9a2ec646fe4201aee0e24ab41e0585505a15a"
           },
           "input_fingerprint": "b9776dfd228dce1c196904f676f9a2ec646fe4201aee0e24ab41e0585505a15a",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+      "goal": "Declare12 explicit local band-parameter variants on2existing anchors:ACT m65/m70-I at10/50bps routine band andFull/HybridOff50,each at5/10/25cost. Thin isolated transport reuses existing band study owner and unique output identity; exact policy/G/clock/wallet/fees/15/source remain unchanged. Original0/10/25controls reference-only.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_feasible_band_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V12/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V15/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V20/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "tests/test_job4_rotation_band_neighborhood_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "band": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        }
+      },
+      "outputs": [
+        "band_neighborhood_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "tests/test_job4_rotation_band_neighborhood_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare12 explicit local band-parameter variants on2existing anchors:ACT m65/m70-I at10/50bps routine band andFull/HybridOff50,each at5/10/25cost. Thin isolated transport reuses existing band study owner and unique output identity; exact policy/G/clock/wallet/fees/15/source remain unchanged. Original0/10/25controls reference-only.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_band_neighborhood_study.py",
+          "tests/test_job4_rotation_band_neighborhood_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+            "goal": "Declare12 explicit local band-parameter variants on2existing anchors:ACT m65/m70-I at10/50bps routine band andFull/HybridOff50,each at5/10/25cost. Thin isolated transport reuses existing band study owner and unique output identity; exact policy/G/clock/wallet/fees/15/source remain unchanged. Original0/10/25controls reference-only.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9e5a24bba3c2caf3e98cfe9892a84eb3c459ff4e97d8a593d80892d4795c3a4b"
+          },
+          "input_fingerprint": "9e5a24bba3c2caf3e98cfe9892a84eb3c459ff4e97d8a593d80892d4795c3a4b",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+      "goal": "Form12 numerical parameter-neighborhood identities with unique primary PortfolioExecutionV34 definition and canonical downstream refs. Six immediate complete successors preserve every prior Candidate/Freeze/lane/dependency and V4 baseline; generic G-feasible component remains original canonicalV33 reference. Sole existing sharedLATEST writer; no adoption.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_feasible_band_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V12/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V15/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V20/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+          "projection": [
+            "band_neighborhood_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "band_neighborhood_model"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form12 numerical parameter-neighborhood identities with unique primary PortfolioExecutionV34 definition and canonical downstream refs. Six immediate complete successors preserve every prior Candidate/Freeze/lane/dependency and V4 baseline; generic G-feasible component remains original canonicalV33 reference. Sole existing sharedLATEST writer; no adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V13/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+            "goal": "Form12 numerical parameter-neighborhood identities with unique primary PortfolioExecutionV34 definition and canonical downstream refs. Six immediate complete successors preserve every prior Candidate/Freeze/lane/dependency and V4 baseline; generic G-feasible component remains original canonicalV33 reference. Sole existing sharedLATEST writer; no adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "95ab8e34ef1596e3efbeb88f3efb31a9f2d591dba5819315d907d83bb4ff6791"
+          },
+          "input_fingerprint": "95ab8e34ef1596e3efbeb88f3efb31a9f2d591dba5819315d907d83bb4ff6791",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+      "goal": "Replay12 formed local-band variants at5/10/25bps36cases2194sessions2017-2025 same actual wallet. Reuse existing canonical sources/G-feasible/clock/fee/quantity/15/Cash/accepted/promotion/benchmark/four-grain owners. Report parameter-neighborhood/cost/action/capture tradeoffs and exactfailures; no oldcontrols replay,adoption,2026,source certification or exhaustive closure.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_feasible_band_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+          "projection": [
+            "band_neighborhood_definition"
+          ]
+        },
+        "model": {
+          "unit": "W13_BAND_NEIGHBORHOOD_MODEL",
+          "projection": [
+            "band_neighborhood_model"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "band_neighborhood_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_band_neighborhood_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Replay12 formed local-band variants at5/10/25bps36cases2194sessions2017-2025 same actual wallet. Reuse existing canonical sources/G-feasible/clock/fee/quantity/15/Cash/accepted/promotion/benchmark/four-grain owners. Report parameter-neighborhood/cost/action/capture tradeoffs and exactfailures; no oldcontrols replay,adoption,2026,source certification or exhaustive closure.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_DEFINITION",
+          "W13_BAND_NEIGHBORHOOD_MODEL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+            "goal": "Replay12 formed local-band variants at5/10/25bps36cases2194sessions2017-2025 same actual wallet. Reuse existing canonical sources/G-feasible/clock/fee/quantity/15/Cash/accepted/promotion/benchmark/four-grain owners. Report parameter-neighborhood/cost/action/capture tradeoffs and exactfailures; no oldcontrols replay,adoption,2026,source certification or exhaustive closure.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_DEFINITION",
+              "W13_BAND_NEIGHBORHOOD_MODEL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5f2ef4115a57c5fa1d9a084b55133b5f430e1e4bded37fd10ccbb7df5dbdbb45"
+          },
+          "input_fingerprint": "5f2ef4115a57c5fa1d9a084b55133b5f430e1e4bded37fd10ccbb7df5dbdbb45",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -19161,6 +19757,566 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W13_BAND_NEIGHBORHOOD_DEFINITION": {
+      "unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+      "goal": "Declare12 explicit local band-parameter variants on2existing anchors:ACT m65/m70-I at10/50bps routine band andFull/HybridOff50,each at5/10/25cost. Thin isolated transport reuses existing band study owner and unique output identity; exact policy/G/clock/wallet/fees/15/source remain unchanged. Original0/10/25controls reference-only.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_feasible_band_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V12/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V15/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V20/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "tests/test_job4_rotation_band_neighborhood_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "band": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        }
+      },
+      "outputs": [
+        "band_neighborhood_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "tests/test_job4_rotation_band_neighborhood_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare12 explicit local band-parameter variants on2existing anchors:ACT m65/m70-I at10/50bps routine band andFull/HybridOff50,each at5/10/25cost. Thin isolated transport reuses existing band study owner and unique output identity; exact policy/G/clock/wallet/fees/15/source remain unchanged. Original0/10/25controls reference-only.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_band_neighborhood_study.py",
+          "tests/test_job4_rotation_band_neighborhood_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+            "goal": "Declare12 explicit local band-parameter variants on2existing anchors:ACT m65/m70-I at10/50bps routine band andFull/HybridOff50,each at5/10/25cost. Thin isolated transport reuses existing band study owner and unique output identity; exact policy/G/clock/wallet/fees/15/source remain unchanged. Original0/10/25controls reference-only.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9e5a24bba3c2caf3e98cfe9892a84eb3c459ff4e97d8a593d80892d4795c3a4b"
+          },
+          "input_fingerprint": "9e5a24bba3c2caf3e98cfe9892a84eb3c459ff4e97d8a593d80892d4795c3a4b",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_BAND_NEIGHBORHOOD_MODEL": {
+      "unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+      "goal": "Form12 numerical parameter-neighborhood identities with unique primary PortfolioExecutionV34 definition and canonical downstream refs. Six immediate complete successors preserve every prior Candidate/Freeze/lane/dependency and V4 baseline; generic G-feasible component remains original canonicalV33 reference. Sole existing sharedLATEST writer; no adoption.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_feasible_band_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V12/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V15/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V20/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+          "projection": [
+            "band_neighborhood_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "band_neighborhood_model"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form12 numerical parameter-neighborhood identities with unique primary PortfolioExecutionV34 definition and canonical downstream refs. Six immediate complete successors preserve every prior Candidate/Freeze/lane/dependency and V4 baseline; generic G-feasible component remains original canonicalV33 reference. Sole existing sharedLATEST writer; no adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V13/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+            "goal": "Form12 numerical parameter-neighborhood identities with unique primary PortfolioExecutionV34 definition and canonical downstream refs. Six immediate complete successors preserve every prior Candidate/Freeze/lane/dependency and V4 baseline; generic G-feasible component remains original canonicalV33 reference. Sole existing sharedLATEST writer; no adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "95ab8e34ef1596e3efbeb88f3efb31a9f2d591dba5819315d907d83bb4ff6791"
+          },
+          "input_fingerprint": "95ab8e34ef1596e3efbeb88f3efb31a9f2d591dba5819315d907d83bb4ff6791",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_BAND_NEIGHBORHOOD_COMPARISON": {
+      "unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+      "goal": "Replay12 formed local-band variants at5/10/25bps36cases2194sessions2017-2025 same actual wallet. Reuse existing canonical sources/G-feasible/clock/fee/quantity/15/Cash/accepted/promotion/benchmark/four-grain owners. Report parameter-neighborhood/cost/action/capture tradeoffs and exactfailures; no oldcontrols replay,adoption,2026,source certification or exhaustive closure.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_feasible_band_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "CODE/research/job4_rotation_band_neighborhood_study.py",
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+          "projection": [
+            "band_neighborhood_definition"
+          ]
+        },
+        "model": {
+          "unit": "W13_BAND_NEIGHBORHOOD_MODEL",
+          "projection": [
+            "band_neighborhood_model"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "band_neighborhood_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_band_neighborhood_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Replay12 formed local-band variants at5/10/25bps36cases2194sessions2017-2025 same actual wallet. Reuse existing canonical sources/G-feasible/clock/fee/quantity/15/Cash/accepted/promotion/benchmark/four-grain owners. Report parameter-neighborhood/cost/action/capture tradeoffs and exactfailures; no oldcontrols replay,adoption,2026,source certification or exhaustive closure.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_DEFINITION",
+          "W13_BAND_NEIGHBORHOOD_MODEL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+            "goal": "Replay12 formed local-band variants at5/10/25bps36cases2194sessions2017-2025 same actual wallet. Reuse existing canonical sources/G-feasible/clock/fee/quantity/15/Cash/accepted/promotion/benchmark/four-grain owners. Report parameter-neighborhood/cost/action/capture tradeoffs and exactfailures; no oldcontrols replay,adoption,2026,source certification or exhaustive closure.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_DEFINITION",
+              "W13_BAND_NEIGHBORHOOD_MODEL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5f2ef4115a57c5fa1d9a084b55133b5f430e1e4bded37fd10ccbb7df5dbdbb45"
+          },
+          "input_fingerprint": "5f2ef4115a57c5fa1d9a084b55133b5f430e1e4bded37fd10ccbb7df5dbdbb45",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -19215,7 +20371,10 @@
     "W13_MAIN_ROUTING_COST_PROTOCOL",
     "W13_FEASIBLE_BAND_MODEL",
     "W13_MAIN_ROUTING_SURVIVOR_COST",
-    "W13_FEASIBLE_BAND_COMPARISON"
+    "W13_FEASIBLE_BAND_COMPARISON",
+    "W13_BAND_NEIGHBORHOOD_DEFINITION",
+    "W13_BAND_NEIGHBORHOOD_MODEL",
+    "W13_BAND_NEIGHBORHOOD_COMPARISON"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -19224,6 +20383,7 @@
     "CODE/research/job4_capital_routing.py",
     "CODE/research/job4_concentration.py",
     "CODE/research/job4_opportunity_book.py",
+    "CODE/research/job4_rotation_band_neighborhood_study.py",
     "CODE/research/job4_rotation_benchmark.py",
     "CODE/research/job4_rotation_cost_stress.py",
     "CODE/research/job4_rotation_execution.py",
@@ -19250,6 +20410,13 @@
     "DATA/derived/job4_capital_rotation_20261002/book_2024.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/accepted.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/annual.csv",
@@ -19292,16 +20459,19 @@
     "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
+    "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
     "MODEL/modules/Entry/V12/MODULE_VERSION.json",
     "MODEL/modules/Entry/V13/MODULE_VERSION.json",
     "MODEL/modules/Entry/V14/MODULE_VERSION.json",
     "MODEL/modules/Entry/V15/MODULE_VERSION.json",
+    "MODEL/modules/Entry/V16/MODULE_VERSION.json",
     "MODEL/modules/Exit/V16/MODULE_VERSION.json",
     "MODEL/modules/Exit/V17/MODULE_VERSION.json",
     "MODEL/modules/Exit/V18/MODULE_VERSION.json",
     "MODEL/modules/Exit/V19/MODULE_VERSION.json",
     "MODEL/modules/Exit/V20/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V21/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
@@ -19310,9 +20480,11 @@
     "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
     "MODEL/modules/Select/V10/MODULE_VERSION.json",
     "MODEL/modules/Select/V11/MODULE_VERSION.json",
     "MODEL/modules/Select/V12/MODULE_VERSION.json",
+    "MODEL/modules/Select/V13/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
     "MODEL/modules/Select/V9/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
@@ -19323,6 +20495,7 @@
     "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
@@ -19331,6 +20504,9 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
@@ -19368,6 +20544,7 @@
     "tests/test_job4_capital_routing.py",
     "tests/test_job4_concentration.py",
     "tests/test_job4_opportunity_book.py",
+    "tests/test_job4_rotation_band_neighborhood_study.py",
     "tests/test_job4_rotation_benchmark.py",
     "tests/test_job4_rotation_cost_stress.py",
     "tests/test_job4_rotation_execution.py",
@@ -19541,7 +20718,25 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "EVIDENCE",
+    "CODE/research/job4_rotation_band_neighborhood_study.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_band_neighborhood_study.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json": "EVIDENCE",
+    "MODEL/modules/Select/V13/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Entry/V16/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Exit/V21/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V19/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -19807,6 +21002,21 @@
       "identity": "OUTPUT:W13_MAIN_ROUTING_SURVIVOR_COST",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
       "fingerprint": "e35a3b6dda00e1fcb07076c6ec499619890c8876c4f4563102179f740bbea3c9"
+    },
+    "OUTPUT:W13_BAND_NEIGHBORHOOD_DEFINITION": {
+      "identity": "OUTPUT:W13_BAND_NEIGHBORHOOD_DEFINITION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "fingerprint": "4323fbd27f9861e01db2767de8561d617691013d8db86f6d039128ca8f29a7ae"
+    },
+    "OUTPUT:W13_BAND_NEIGHBORHOOD_MODEL": {
+      "identity": "OUTPUT:W13_BAND_NEIGHBORHOOD_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+      "fingerprint": "31d0fdf8f3e814f3dd45b4482d89b2b6f145928a26aa45c93d13c9ac43cd2347"
+    },
+    "OUTPUT:W13_BAND_NEIGHBORHOOD_COMPARISON": {
+      "identity": "OUTPUT:W13_BAND_NEIGHBORHOOD_COMPARISON",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "fingerprint": "913ba70c63afb49fc762d788268f80f56542517821dae3ab8b671137897f68c5"
     }
   },
   "checks": [
@@ -23901,6 +25111,18 @@
       "OUTPUT:W13_MAIN_ROUTING_SURVIVOR_COST": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
         "fingerprint": "e35a3b6dda00e1fcb07076c6ec499619890c8876c4f4563102179f740bbea3c9"
+      },
+      "OUTPUT:W13_BAND_NEIGHBORHOOD_DEFINITION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "fingerprint": "4323fbd27f9861e01db2767de8561d617691013d8db86f6d039128ca8f29a7ae"
+      },
+      "OUTPUT:W13_BAND_NEIGHBORHOOD_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+        "fingerprint": "31d0fdf8f3e814f3dd45b4482d89b2b6f145928a26aa45c93d13c9ac43cd2347"
+      },
+      "OUTPUT:W13_BAND_NEIGHBORHOOD_COMPARISON": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "fingerprint": "913ba70c63afb49fc762d788268f80f56542517821dae3ab8b671137897f68c5"
       }
     },
     "derivations": {},
@@ -23910,5 +25132,5 @@
       "fingerprint": "89a83ccb17a25312afd33b9426fffd79be83f469f542cabfd4d13fafc1036bb0"
     }
   },
-  "plan_sha256": "fa5fe2710c63bff859b71807b48ce5477e819bf9bbd4d9a01886abd88e0ff936"
+  "plan_sha256": "f2fe58da0c4be9b5045f6852ba555cfa3846394bdcb1ba3c2d841df760db1024"
 }
