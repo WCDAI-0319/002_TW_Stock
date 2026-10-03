@@ -1,0 +1,1242 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+  "source_identity": "W13_ROUTING_COST_DECLARED_EXISTING24",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "state": "DEFINITION_VALIDATED_FOR_EXECUTION",
+  "protocol": {
+    "cells": [
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "refill",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "refill",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.1,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "refill",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "refill",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.1,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    ],
+    "cases": [
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "refill",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "refill",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "refill",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "refill",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.1,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.1,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "off",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "off",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "m65",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "m65",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "m70_i",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "m70_i",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "refill",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "refill",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "refill",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "refill",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.1,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.1,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "hybrid",
+          "activation": "off",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "hybrid",
+          "activation": "off",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m65",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "hybrid",
+          "activation": "m65",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "hybrid",
+          "activation": "m65",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "m70_i",
+          "hurdle": 0.0,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "hybrid",
+          "activation": "m70_i",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "hybrid",
+          "activation": "m70_i",
+          "hurdle": 0.2,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      }
+    ],
+    "cost_bps": [
+      5.0,
+      25.0
+    ],
+    "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "uses_2026_outcomes": false,
+    "original_10bps_reference_only": true,
+    "failed_original_band_cells_excluded_by_exact_guard_evidence": true,
+    "candidate_creation": false,
+    "exhaustion": false
+  },
+  "input_references": [
+    {
+      "path": "CODE/research/job4_rotation_extended_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+    },
+    {
+      "path": "CODE/research/job4_rotation_seed_refill.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4d55996c96474b9085c281d1e6a4ac1bede4275316e384a40504e16ebb73e603"
+    },
+    {
+      "path": "CODE/research/job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_metrics.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+    },
+    {
+      "path": "CODE/research/job4_rotation_exit_clock.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "957fdce0929c99b8ee7537cf5e950ebba7154e4ab6f80807cef16478a2e5a969"
+    }
+  ],
+  "manual_definition_check": "24exact unchanged formed identities cover all completed routing families,all19floor-survivors and low-burden/strong-market tradeoffs; retain4weakliteralcontrols,not promoted.12failedbandidentities retained in original evidence; no10bps rerun. Actual5/25 replay uses existing HOW.",
+  "uses_2026_outcomes": false,
+  "job_complete": false,
+  "adoption": false
+}

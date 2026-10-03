@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W13_G_FEASIBLE_BAND36_ACTUAL_RESULT_VERIFIED__REVIEW_REMAINS",
+  "latest_stage": "W13_HEALTHY_ROUTING48_COST_PROTOCOL_VALIDATED__ECONOMIC_REPLAY_PENDING",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "e1e091650e502984e601388f6be087b2b486fc6c",
-    "execution_plan_version": "69",
-    "execution_plan_sha256": "c75eae514214c07426d96306bea9c9849f9fa959b3961cd7f7eff7f90fbdd53c",
-    "execution_plan_dispatch_commit": "a93675aaae9222c7384c522219f5770f44c67a51"
+    "execution_plan_blob": "87da080c2575be5363a29042c5aeaed8f257d431",
+    "execution_plan_version": "72",
+    "execution_plan_sha256": "977aa91218c1a05a9ba0951510e57307dd96c6530abb17322b1fcbe939c01d6f",
+    "execution_plan_dispatch_commit": "16f77d5fffb7d3a257308892755d404e8f379087"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21521,5 +21521,29 @@
       "Final economic disposition/model source coverage",
       "Full W14 lifecycle and independent/Jev review/terminal CI/ACK"
     ]
+  },
+  "w13_main_routing_cost_preparation": {
+    "state": "DEFINITION_VALIDATED_FOR_EXECUTION__ECONOMIC_REPLAY_PENDING",
+    "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+    "scope_publication": "5c076502960c06106bd9cde10be7030dcbb586df",
+    "current_publication": "16f77d5fffb7d3a257308892755d404e8f379087",
+    "exact_existing_cells": 24,
+    "declared_cost_cases": 48,
+    "cost_bps": [
+      5,
+      25
+    ],
+    "original10bps_reference_only": true,
+    "new_candidate_formations": 0,
+    "baseline_changes": 0,
+    "exact_cell_and_read_fingerprints": "PASS",
+    "source_model_checks_reference": {
+      "main": "8940e838e5481188b47b7635461d45bbbc307052",
+      "regressions": 225,
+      "four_complete_model_audits": "PASS",
+      "scientific_source_changed": false
+    },
+    "scientific_execution": false,
+    "job_complete": false
   }
 }
