@@ -74,5 +74,114 @@
   ],
   "no_new_top_level_task": true,
   "no_second_preflight": true,
-  "no_retry_budget_reset": true
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "67426127b3ad0ada7097c268f2206e4622a41122",
+    "main_checkpoint": "d96d3188c1421d487a6db89a9e46cd75515cc503",
+    "changed_main_paths": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "legacy_text_bindings": [
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "path": "MODEL/ARCHITECTURE.md",
+        "original_raw_sha256": "e030e907deea39cf98ef241d4a89cd2603cf8bd6c6cd050e2df24facac5c7617",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "5b0109fd7ed64a74d94ec7982be19493e78eced9",
+        "canonical_sha256": "c1b41ca2a37e78840c16cbc0dbea14bbbd9046a735cef5747b80a357a09c33eb"
+      },
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "path": "CODE/research/job4_capital_rotation_score.py",
+        "original_raw_sha256": "415db6aee9b327e416538c09f3fa4b9502f17ffa126521b910709bad694d710d",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "fcb8ceae4a580e8055439010167fdbf77545fa1c",
+        "canonical_sha256": "415db6aee9b327e416538c09f3fa4b9502f17ffa126521b910709bad694d710d"
+      },
+      {
+        "unit_id": "W01_SEMANTIC_RESTORE",
+        "path": "tests/test_job4_capital_rotation_score.py",
+        "original_raw_sha256": "d182acb7d464fdff3991e030ec5dfe110047b153b6080069d34bd6795cd9de8e",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "4a890826d10c7da207e9cd08b88bae8b5ce9b6d4",
+        "canonical_sha256": "d182acb7d464fdff3991e030ec5dfe110047b153b6080069d34bd6795cd9de8e"
+      },
+      {
+        "unit_id": "W02_BOOK_BUILDER",
+        "path": "CODE/research/job4_opportunity_book.py",
+        "original_raw_sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "59faa6b6c5d3f45ecbd885d11e3f774c40736097",
+        "canonical_sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec"
+      },
+      {
+        "unit_id": "W02_BOOK_BUILDER",
+        "path": "tests/test_job4_opportunity_book.py",
+        "original_raw_sha256": "6c79e082a930158b7c8ed5d51db31df497b76774159685adeee5822cbb8aa289",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "b4d80d3d386a9eadd6a51bc5b26e75688687623b",
+        "canonical_sha256": "6c79e082a930158b7c8ed5d51db31df497b76774159685adeee5822cbb8aa289"
+      },
+      {
+        "unit_id": "W02_BOOK_RECEIPT",
+        "path": "DATA/DATA_CATALOG.md",
+        "original_raw_sha256": "26bbc595680ae00a9b8ca2c2faf987f7ca14a644d1c4f2110342902e65db827f",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "c9f61480fa6270c582eb13b91fe21da0070dd7d1",
+        "canonical_sha256": "b17981f4f626f0d395ee4d1d31fb962bba0df3e747efd7ed25e74c9a3a398da3"
+      },
+      {
+        "unit_id": "W02_BOOK_RECEIPT",
+        "path": "DATA/SOURCE_MANIFEST.md",
+        "original_raw_sha256": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "a464c4da838d6da385f8bdeb2c4786dae6474067",
+        "canonical_sha256": "12e971280cf0b06204c43473d62067b8406a9d70ed3a601334dc8696ac55afe9"
+      },
+      {
+        "unit_id": "W02_BENCHMARK_HELPER",
+        "path": "CODE/research/job4_rotation_benchmark.py",
+        "original_raw_sha256": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "7cd62d560f5409cfc79ea384d1213a89e6b6f591",
+        "canonical_sha256": "b92c68810808971a379a2fbea3fb4a756c1f273a62bb9e4e83e88073308f6775"
+      },
+      {
+        "unit_id": "W02_BENCHMARK_HELPER",
+        "path": "tests/test_job4_rotation_benchmark.py",
+        "original_raw_sha256": "224e76de2eb71db4bdf3a84db322f757cc597d0f9d8ca68c2e38bc28f76d3b32",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "0af9e6a4211b99394368afb36c55d0b9aec9844a",
+        "canonical_sha256": "224e76de2eb71db4bdf3a84db322f757cc597d0f9d8ca68c2e38bc28f76d3b32"
+      },
+      {
+        "unit_id": "W02_BENCHMARK_PATCH",
+        "path": "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
+        "original_raw_sha256": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "fb8d7d71b328e98e0d178e7041c46257cfdf153e",
+        "canonical_sha256": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36"
+      },
+      {
+        "unit_id": "W04_AUCTION_ENGINE",
+        "path": "CODE/research/job4_capital_auction.py",
+        "original_raw_sha256": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "72ae71aec137f9219135864fbeb6f3806755aee9",
+        "canonical_sha256": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22"
+      },
+      {
+        "unit_id": "W04_AUCTION_ENGINE",
+        "path": "tests/test_job4_capital_auction.py",
+        "original_raw_sha256": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
+        "hash_mode": "UTF8_LF",
+        "canonical_git_blob": "0d6788d05c5d7caf2e6e5db9def2ac9dfb252b63",
+        "canonical_sha256": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db"
+      }
+    ]
+  }
 }
