@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_TERMINAL_TEXT_IDENTITY_REPAIR; SAME_LOCK_CONTINUE; NO_SECOND_PREFLIGHT; PRESERVE_RECEIPTS_COUNTERS_AND_BINARY_RAW_BYTE_GUARDS
+executor_status: PENDING
+executor_note: Exact main ec890e214cfe5ba1fac6139bfa6278c159f27a89 / CI37099790932 succeeds; original fixed33 retry1 SUCCEEDED,189 model/Rotation regressions and four full model audits pass. PENDING exact outside-Contract PROPOSED_SCOPE_EXPANSION decision: fresh same-lock one-use gpt-dispatch grant for tools/retry_guard.py,tests/test_bounded_retry_routing.py,tools/execution_planner.py,tests/test_execution_planner.py to register genuinely new already-compiled W13_SURVIVOR_COST_STRESS through checked append-only journal extensions while preserving original immutable retry plan,all old units/commands/aliases/events/counters/ceilings,consumed grants and12 legacy receipts. Actual lookup and new registration reject; exact proof/command/pins in RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json. No new cost replay/reservation,governance source change,preflight,new writer/task/lock,exhaustion or Job completion. Continue alone does not approve this scope.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
