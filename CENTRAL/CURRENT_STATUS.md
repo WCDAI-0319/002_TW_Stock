@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W13_LARGEST_CONTRIBUTOR_EXCLUSION_INITIAL_INFLIGHT__SAME_LOCK_ACTIVE
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W13_LARGEST_CONTRIBUTOR_EXCLUSION_DONE__SAME_LOCK_ACTIVE
 job_status: JOB4__ACTIVE
 
 Task `JOB4-CAPITAL-ROTATION-REOPEN-20261002` / token JOB4CAPROT1 continues on original RUNNING lock ac1177d1, input cf889a94, base 5f928e92 and TW_10 thread 01a0f953 with gpt-6.1-sol/xhigh. The coordinator's six-file grant 65cdce5b at 21b7a6e9 authorizes exact scope receipt verification and four fixed Job4.5 governance fixture modules. No acquisition preflight or new writer was used.
@@ -88,3 +88,5 @@ W13_H35_COMPARISON actual original INITIAL RESULT completes6/6cases,2194sessions
 Actual contributor funding exclusion caller/protocol validated:10fixtures plus245regressions and existing4full model auditsPASS. Four distinct costed axis representatives,24predeclared Top1/Top3 x5/10/25bps cases; unchanged formed parameters and original Main witnesses. Normal10bps stagefloor selects;25bps pressure is separately retained. Planv90 exact12f09e471da260e33112ebb9d292806862a5fdb5. Actual replay pending exact-SHA CI. OriginalTask/input/base/lock/TW_10 remains ACTIVE; diagnostic only,no alpha/adoption/exhaustion/Job completion.
 
 W13_LARGEST_CONTRIBUTOR_EXCLUSION: actual originalINITIAL reservation2bb75aeaef654d10889036681a2853db atdispatch3fc992bb,PID31584,observed175sessions. Original eventprefix/immutableplan/counters preserved; exactsource main60508d3e CI37142993837PASS. Full result not yet observed; originalTask/input/base/lock/TW_10 remains ACTIVE. No new preflight,writer,adoption,exhaustion or terminal claim.
+
+W13_LARGEST_CONTRIBUTOR_EXCLUSION actual original INITIAL RESULT completes24/24cases,2194sessions,exit0,zero failures. Seven canonical output hashes/rows/fees/actions/15/G/Cash/promotion/metric/benchmark/four-grain observations PASS(max NAV error5.364418e-07). Exact result journal8717d4cc,events25; old immutableplan/eventprefix/counters preserved. Planv91 exact publication1863b9c8. Prior mainefc3764d exactCI37143520986 succeeds. Results remainPIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY; diagnostic removal never becomes decision-time alpha. OriginalTask/input/base/lock/TW_10 ACTIVE; remaining research/robustness/economicdispositions/fullW14 independent/lifecycle/terminaltransport/CI/ACK continue. No adoption,source certification,exhaustion orJob completion.
