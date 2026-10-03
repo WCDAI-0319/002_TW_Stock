@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 69,
+  "version": 71,
   "amendments": [
     {
       "version": 2,
@@ -911,6 +911,30 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_FEASIBLE_BAND_COMPARISON"
+    },
+    {
+      "version": 70,
+      "parent_plan_sha256": "c75eae514214c07426d96306bea9c9849f9fa959b3961cd7f7eff7f90fbdd53c",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "24routing cases actually completed10bps; cost stress every completed family/control at5/25bps(48cases),including all19floor-survivors and low-burden/strong-market trades. Four weak literal controls remain explicit comparisons,not serious promoted Candidates.12originalbandfailedcells retained and handled by a separately formed policy. No rerun10bps,old definition/counter reset,source certification or adoption.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_MAIN_ROUTING_COST_PROTOCOL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 71,
+      "parent_plan_sha256": "a7ef3364442da59e87a3f31b0692f9ab26f33b013997cec1f8dd212420137bfe",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "24routing cases actually completed10bps; cost stress every completed family/control at5/25bps(48cases),including all19floor-survivors and low-burden/strong-market trades. Four weak literal controls remain explicit comparisons,not serious promoted Candidates.12originalbandfailedcells retained and handled by a separately formed policy. No rerun10bps,old definition/counter reset,source certification or adoption.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_MAIN_ROUTING_SURVIVOR_COST"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -9648,6 +9672,356 @@
             "sha256": "e5708efe3fe6aff7ba0f93d70930a067c8c6c8f4bf03c562187af57500bdb459"
           },
           "input_fingerprint": "e5708efe3fe6aff7ba0f93d70930a067c8c6c8f4bf03c562187af57500bdb459",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+      "goal": "Declare all24 actual completed10bps routing cells at5/25bps with exact existing definitions,original10bps reference-only and12failedoriginalband identities excluded by precise guard evidence. No new Candidate or numerical definition; preserve accepted-lot/promotion/source-close/G/Cash/15/fee/attribution and0050 owners.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "routing": {
+          "unit": "W13_MAIN_ROUTING_COMPARISON",
+          "projection": [
+            "main_routing_comparison"
+          ]
+        },
+        "definition": {
+          "unit": "W13_MAIN_ROUTING_DEFINITION",
+          "projection": [
+            "routing_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_cost_protocol"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare all24 actual completed10bps routing cells at5/25bps with exact existing definitions,original10bps reference-only and12failedoriginalband identities excluded by precise guard evidence. No new Candidate or numerical definition; preserve accepted-lot/promotion/source-close/G/Cash/15/fee/attribution and0050 owners.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_COMPARISON",
+          "W13_MAIN_ROUTING_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+            "goal": "Declare all24 actual completed10bps routing cells at5/25bps with exact existing definitions,original10bps reference-only and12failedoriginalband identities excluded by precise guard evidence. No new Candidate or numerical definition; preserve accepted-lot/promotion/source-close/G/Cash/15/fee/attribution and0050 owners.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_COMPARISON",
+              "W13_MAIN_ROUTING_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "34db4da3d1dcda79d8909205a0e3df9e29eef24a9bb478dcd2aaa302fcb097fe"
+          },
+          "input_fingerprint": "34db4da3d1dcda79d8909205a0e3df9e29eef24a9bb478dcd2aaa302fcb097fe",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+      "goal": "Evaluate all24 completed routing/control cells at5/25bps(48cases) across2194 sessions2017-2025 actual wallet. Preserve canonical source/clock/quantity/fees/G/15/promotion and four-grain attribution. Report costs,annual/CAGR/wealth/MDD/actions and exact failures; no forced liquidation or2026,adoption,source certification or exhaustion.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "protocol": {
+          "unit": "W13_MAIN_ROUTING_COST_PROTOCOL",
+          "projection": [
+            "routing_cost_protocol"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_survivor_cost"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_extended_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--study",
+        "routing_cost"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Evaluate all24 completed routing/control cells at5/25bps(48cases) across2194 sessions2017-2025 actual wallet. Preserve canonical source/clock/quantity/fees/G/15/promotion and four-grain attribution. Report costs,annual/CAGR/wealth/MDD/actions and exact failures; no forced liquidation or2026,adoption,source certification or exhaustion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_COST_PROTOCOL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+            "goal": "Evaluate all24 completed routing/control cells at5/25bps(48cases) across2194 sessions2017-2025 actual wallet. Preserve canonical source/clock/quantity/fees/G/15/promotion and four-grain attribution. Report costs,annual/CAGR/wealth/MDD/actions and exact failures; no forced liquidation or2026,adoption,source certification or exhaustion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_COST_PROTOCOL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b9776dfd228dce1c196904f676f9a2ec646fe4201aee0e24ab41e0585505a15a"
+          },
+          "input_fingerprint": "b9776dfd228dce1c196904f676f9a2ec646fe4201aee0e24ab41e0585505a15a",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -18417,6 +18791,356 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W13_MAIN_ROUTING_COST_PROTOCOL": {
+      "unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+      "goal": "Declare all24 actual completed10bps routing cells at5/25bps with exact existing definitions,original10bps reference-only and12failedoriginalband identities excluded by precise guard evidence. No new Candidate or numerical definition; preserve accepted-lot/promotion/source-close/G/Cash/15/fee/attribution and0050 owners.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "routing": {
+          "unit": "W13_MAIN_ROUTING_COMPARISON",
+          "projection": [
+            "main_routing_comparison"
+          ]
+        },
+        "definition": {
+          "unit": "W13_MAIN_ROUTING_DEFINITION",
+          "projection": [
+            "routing_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_cost_protocol"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare all24 actual completed10bps routing cells at5/25bps with exact existing definitions,original10bps reference-only and12failedoriginalband identities excluded by precise guard evidence. No new Candidate or numerical definition; preserve accepted-lot/promotion/source-close/G/Cash/15/fee/attribution and0050 owners.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_COMPARISON",
+          "W13_MAIN_ROUTING_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+            "goal": "Declare all24 actual completed10bps routing cells at5/25bps with exact existing definitions,original10bps reference-only and12failedoriginalband identities excluded by precise guard evidence. No new Candidate or numerical definition; preserve accepted-lot/promotion/source-close/G/Cash/15/fee/attribution and0050 owners.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_COMPARISON",
+              "W13_MAIN_ROUTING_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "34db4da3d1dcda79d8909205a0e3df9e29eef24a9bb478dcd2aaa302fcb097fe"
+          },
+          "input_fingerprint": "34db4da3d1dcda79d8909205a0e3df9e29eef24a9bb478dcd2aaa302fcb097fe",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_MAIN_ROUTING_SURVIVOR_COST": {
+      "unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+      "goal": "Evaluate all24 completed routing/control cells at5/25bps(48cases) across2194 sessions2017-2025 actual wallet. Preserve canonical source/clock/quantity/fees/G/15/promotion and four-grain attribution. Report costs,annual/CAGR/wealth/MDD/actions and exact failures; no forced liquidation or2026,adoption,source certification or exhaustion.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "protocol": {
+          "unit": "W13_MAIN_ROUTING_COST_PROTOCOL",
+          "projection": [
+            "routing_cost_protocol"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_survivor_cost"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_extended_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--study",
+        "routing_cost"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Evaluate all24 completed routing/control cells at5/25bps(48cases) across2194 sessions2017-2025 actual wallet. Preserve canonical source/clock/quantity/fees/G/15/promotion and four-grain attribution. Report costs,annual/CAGR/wealth/MDD/actions and exact failures; no forced liquidation or2026,adoption,source certification or exhaustion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_COST_PROTOCOL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+            "goal": "Evaluate all24 completed routing/control cells at5/25bps(48cases) across2194 sessions2017-2025 actual wallet. Preserve canonical source/clock/quantity/fees/G/15/promotion and four-grain attribution. Report costs,annual/CAGR/wealth/MDD/actions and exact failures; no forced liquidation or2026,adoption,source certification or exhaustion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_COST_PROTOCOL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b9776dfd228dce1c196904f676f9a2ec646fe4201aee0e24ab41e0585505a15a"
+          },
+          "input_fingerprint": "b9776dfd228dce1c196904f676f9a2ec646fe4201aee0e24ab41e0585505a15a",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -18468,7 +19192,9 @@
     "W13_MAIN_ROUTING_MODEL",
     "W13_MAIN_ROUTING_COMPARISON",
     "W13_FEASIBLE_BAND_DEFINITION",
+    "W13_MAIN_ROUTING_COST_PROTOCOL",
     "W13_FEASIBLE_BAND_MODEL",
+    "W13_MAIN_ROUTING_SURVIVOR_COST",
     "W13_FEASIBLE_BAND_COMPARISON"
   ],
   "scope_paths": [
@@ -18524,6 +19250,13 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
@@ -18585,6 +19318,8 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
@@ -18777,7 +19512,16 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/promotions.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/annual.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing_cost/promotions.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -19033,6 +19777,16 @@
       "identity": "OUTPUT:W13_FEASIBLE_BAND_COMPARISON",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
       "fingerprint": "9c73e1dafcf6545315e55b051f9790e008d72ad28c52ebac736e70e5f77d32a9"
+    },
+    "OUTPUT:W13_MAIN_ROUTING_COST_PROTOCOL": {
+      "identity": "OUTPUT:W13_MAIN_ROUTING_COST_PROTOCOL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+      "fingerprint": "67fed74a8988ccdf849c36a36bef671a0422180304be025498528845aa437bca"
+    },
+    "OUTPUT:W13_MAIN_ROUTING_SURVIVOR_COST": {
+      "identity": "OUTPUT:W13_MAIN_ROUTING_SURVIVOR_COST",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+      "fingerprint": "e35a3b6dda00e1fcb07076c6ec499619890c8876c4f4563102179f740bbea3c9"
     }
   },
   "checks": [
@@ -22980,6 +23734,14 @@
       "OUTPUT:W13_FEASIBLE_BAND_COMPARISON": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
         "fingerprint": "9c73e1dafcf6545315e55b051f9790e008d72ad28c52ebac736e70e5f77d32a9"
+      },
+      "OUTPUT:W13_MAIN_ROUTING_COST_PROTOCOL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+        "fingerprint": "67fed74a8988ccdf849c36a36bef671a0422180304be025498528845aa437bca"
+      },
+      "OUTPUT:W13_MAIN_ROUTING_SURVIVOR_COST": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "fingerprint": "e35a3b6dda00e1fcb07076c6ec499619890c8876c4f4563102179f740bbea3c9"
       }
     },
     "derivations": {},
@@ -22989,5 +23751,5 @@
       "fingerprint": "770aeae134369c2c78fd725501aceade74893dba02f252c1d7002f64809c4c21"
     }
   },
-  "plan_sha256": "c75eae514214c07426d96306bea9c9849f9fa959b3961cd7f7eff7f90fbdd53c"
+  "plan_sha256": "df9d927c00ed48b4a335bb07aed51876ff3e43dfede77c0de851aeb3553d7be2"
 }
