@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 90,
+  "version": 91,
   "amendments": [
     {
       "version": 2,
@@ -1143,6 +1143,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL"
+    },
+    {
+      "version": 91,
+      "parent_plan_sha256": "17f993a5697973e363723828cbdebb01e2d78e3d0296fcf5ce54a5e275c68c9a",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual registered initial result recorded without changing old journal,commands,events,counters or ceilings.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION"
     }
   ],
   "units": [
@@ -27526,6 +27536,77 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_LARGEST_CONTRIBUTOR_EXCLUSION": {
+        "state": "DONE",
+        "outputs": {
+          "contributor_exclusion": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "RAW_BYTES",
+            "sha256": "bb254c60f58d1b0fa48aed27ac469c5d44cd7b3feb2c643654c7f0bb61f121cc",
+            "requires_model_version": false,
+            "completed_cases": 24,
+            "sessions": 2194,
+            "original_controls_reference_only": true,
+            "actual_exit_code": 0
+          }
+        },
+        "output_fingerprint": "7d51814d48a5c7aaa46a801ac344315ea734fa0cb16a5d44d61c27327353b7ad",
+        "consumed_inputs": {
+          "protocol": "c0619081a491e99eabc0b053ec0b6003542f7b4a70e8f979419f97021b8da9fe",
+          "protocol:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json": "686777403ac4eeae5f6cf47ef5458e610025b478f5d9b83701f22a08d22eb1e9",
+          "caller": "246dc32d9453bd5517be6185e252c3d02657431ac3143c0cd5c305e8c7487850",
+          "caller:file:CODE/research/job4_rotation_actual_exclusion.py": "9bcba8990e12cc9aaf03a461c6ff80220fb72378e7d34ddf35a9e946a21366de",
+          "caller:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json": "e1bf32ae6affcd13f451922d62dc87ea41677ebe4eca4e2cc3e2550e62ba9509",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 90,
+        "material_effects": {
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz": "f8e2eeed207c8f881fa5386c325beaa9d61b4d41c1389399f4173c20d2b99b7e",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz": "3dfa9833ac6ae015c0aca191c46c9be74c3f62f17b79401cdd522e8acc58b200",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz": "472a5e64aff27ce21b996e326035532ef53d7e96acccb235a90aaceddb428839",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz": "04efb4a4ace4bca680a34fc7ef7a300fce3fff55295462782fe63be42e622e73",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv": "0b1bf5c1fc3a9d718cce51c7139f8889eefc31f2c640cfe788e7490a9e7d223d",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv": "ceab3e3775d891a4ba94b1753d641aecf0fdf279c4d5aa62dda2889d60bbdf51",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz": "5f410988b45cc885a2cbae85634c02f70115111ee29337ea790a4fedaef05ed1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": "bb254c60f58d1b0fa48aed27ac469c5d44cd7b3feb2c643654c7f0bb61f121cc"
+        },
+        "material_text_identities": {
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e853ff6630145f3674a3074119ba3f9d1662b631403cb3ad8f447a5250de862f"
+          },
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b41e94fc861f61ae1bb86c8a20861ae7719517b6a1b77bd2ef32a9864fbd1614"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -28241,6 +28322,20 @@
           "caller:file:tests/test_job4_rotation_actual_exclusion.py": "d751c02686f4c9f75f71515aee515839ec060bbba396ead2eb91bf5624dbc037",
           "caller:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json": "e1bf32ae6affcd13f451922d62dc87ea41677ebe4eca4e2cc3e2550e62ba9509"
         }
+      },
+      {
+        "unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+        "plan_version": 90,
+        "output_fingerprint": "7d51814d48a5c7aaa46a801ac344315ea734fa0cb16a5d44d61c27327353b7ad",
+        "consumed_inputs": {
+          "protocol": "c0619081a491e99eabc0b053ec0b6003542f7b4a70e8f979419f97021b8da9fe",
+          "protocol:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json": "686777403ac4eeae5f6cf47ef5458e610025b478f5d9b83701f22a08d22eb1e9",
+          "caller": "246dc32d9453bd5517be6185e252c3d02657431ac3143c0cd5c305e8c7487850",
+          "caller:file:CODE/research/job4_rotation_actual_exclusion.py": "9bcba8990e12cc9aaf03a461c6ff80220fb72378e7d34ddf35a9e946a21366de",
+          "caller:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json": "e1bf32ae6affcd13f451922d62dc87ea41677ebe4eca4e2cc3e2550e62ba9509",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        }
       }
     ],
     "reads": {},
@@ -28466,8 +28561,8 @@
     "checks": {},
     "retry_binding": {
       "store": "existing RUNNING retry_accounting_b64",
-      "fingerprint": "c6c59b7ec149c9858a044d553066c59aa7d343e024ef16591e30a48135520460"
+      "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "17f993a5697973e363723828cbdebb01e2d78e3d0296fcf5ce54a5e275c68c9a"
+  "plan_sha256": "d6670ffdfac42c4049913218a7bd340537ec7e42eaa9d092ca207b4f0db5c92d"
 }
