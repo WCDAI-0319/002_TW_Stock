@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 82,
+  "version": 84,
   "amendments": [
     {
       "version": 2,
@@ -1057,6 +1057,26 @@
         "W13_H35_COMPARISON"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 83,
+      "parent_plan_sha256": "92cc1458b161e82c9bfcc8b6aaddd541c090d4cbc2f69f783f3264de680876ce",
+      "kind": "LOCAL_RETRY",
+      "reason": "Exact canonicalH35 integratedcontrols on2anchors validated by5caller isolation fixtures,no economic execution.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_H35_DEFINITION"
+    },
+    {
+      "version": 84,
+      "parent_plan_sha256": "574bebf8d54a5e9f5fcf51a07bfea34ecf49afd24946f7a022d24163297d276c",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual complete six model successors and existing four full audits/regressions PASS; original fields/controls preserved, no economic replay or adoption.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_H35_MODEL"
     }
   ],
   "units": [
@@ -25807,6 +25827,180 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_H35_DEFINITION": {
+        "state": "DONE",
+        "outputs": {
+          "h35_definition": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "63fc2a871505b8ffa477d0f14077c2f271185d6df71df7b90c75d389dfa94486",
+            "requires_model_version": true,
+            "formation_events": 2,
+            "fixture_tests": 5,
+            "economic_replay_performed": false
+          }
+        },
+        "output_fingerprint": "a7d557f086321f8171445aa24648c857f606a1c6b6ce6fba786f0db56033d165",
+        "consumed_inputs": {
+          "neighbors": "a2696fc108f918058d7e9940962222fd54b6cb50341f3f5a03c12c99110ad87a",
+          "neighbors:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "8e54077ad6f86c684d8978238bca5f72697b514accc365036594e92d03647b81"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_rotation_h35_study.py",
+          "tests/test_job4_rotation_h35_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 82,
+        "material_effects": {
+          "CODE/research/job4_rotation_h35_study.py": "e913db9dc05df42bd9de071a91c3985c583d6a4bd317aa38293ee37f6864cc93",
+          "tests/test_job4_rotation_h35_study.py": "db866a75b4ea81f26618d071e95f43d5e0d2680037aff0cd6c09f9e8b394ff1c",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json": "69f92d4a062c829160174afdcd72d7900b0df31b329f5cd326ed3db4e658657b"
+        },
+        "material_text_identities": {
+          "CODE/research/job4_rotation_h35_study.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6c68cded739f3fdf2bcbe1944f411813b050cced3fae0766b675e5f530062ef7"
+          },
+          "tests/test_job4_rotation_h35_study.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8cbc702c22f476531e5a2797d9dd92bbc4aac70dcc5a8ed97b2188d557fdfa0e"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "63fc2a871505b8ffa477d0f14077c2f271185d6df71df7b90c75d389dfa94486"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W13_H35_MODEL": {
+        "state": "DONE",
+        "outputs": {
+          "h35_model": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "64c9539b14cf8929293bb35f065d7a97bc6e488e7b78239a3cfb49ed9d312879",
+            "requires_model_version": true,
+            "formation_events": 2,
+            "disposition_events": 0,
+            "snapshots": [
+              {
+                "module": "Select",
+                "path": "MODEL/modules/Select/V14/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "359ac170c0714a5d1163b1f53dc95ce2d1b36bed2bedd5af9131a052bdef32fc"
+              },
+              {
+                "module": "Entry",
+                "path": "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "e744bcdbc59eaa7b1b886928fcdf083ff91fe751b2324a87175e32f7f247978d"
+              },
+              {
+                "module": "Exit",
+                "path": "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "caeb65213c91aa70d70a7c79ae4024884d9efbc99c60f7259a4544bdfee7cef0"
+              },
+              {
+                "module": "Allocation / M",
+                "path": "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "c10fefd51dd1c2cdd30d52aa7b51163f7f13d2cd0acef96af67ecad59ba3fe98"
+              },
+              {
+                "module": "Sizing",
+                "path": "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "38cdcd81b5e9db57f84105f0f9497f8ebfbdbeeac91688e741a66f8d8941a565"
+              },
+              {
+                "module": "Portfolio / Execution",
+                "path": "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "90271d5213b1a61380137d94f97929890bb6cdfcd117f7ba07463fe25e0aaae5"
+              }
+            ],
+            "validation": "PASS",
+            "economic_replay_performed": false
+          }
+        },
+        "output_fingerprint": "378d1c6c396a594c952d4584835e6fbb2802770cd71d60186d3404c8d7de5731",
+        "consumed_inputs": {
+          "definition": "a7d557f086321f8171445aa24648c857f606a1c6b6ce6fba786f0db56033d165",
+          "definition:file:CODE/research/job4_rotation_h35_study.py": "e913db9dc05df42bd9de071a91c3985c583d6a4bd317aa38293ee37f6864cc93",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json": "69f92d4a062c829160174afdcd72d7900b0df31b329f5cd326ed3db4e658657b"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/modules/Select/V14/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 83,
+        "material_effects": {
+          "MODEL/modules/Select/V14/MODULE_VERSION.json": "06df1a37b14397f63537b2e0848c8148e90fc5467425069d55be84cb9415b8f0",
+          "MODEL/modules/Entry/V17/MODULE_VERSION.json": "f39b8a8cdb4cd6cca7758bbed2c5070cd6204ec1c9640987895ebc732407d3de",
+          "MODEL/modules/Exit/V22/MODULE_VERSION.json": "8fe00bae557f6c6b64027402f6df34f3151e3a38b4ce2bad1e7813e3532f63d0",
+          "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json": "4e59bdd4e0497b8bc29f76e9a8362bab30c2cf71fffdb536fc164af375c14c2c",
+          "MODEL/modules/Sizing/V20/MODULE_VERSION.json": "da0b2caf1d84aa8ceee0e0d62948e3a425d511db3d695768319c74df312896ec",
+          "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json": "27b0c384dbe6d33d8c564e818daf92afe1e04f67139682b7479ef79a0b182638",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json": "fe7052fd452a0101df2e0e0105ae49a4bf3bb521090413b35b562fff311f3396"
+        },
+        "material_text_identities": {
+          "MODEL/modules/Select/V14/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "359ac170c0714a5d1163b1f53dc95ce2d1b36bed2bedd5af9131a052bdef32fc"
+          },
+          "MODEL/modules/Entry/V17/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e744bcdbc59eaa7b1b886928fcdf083ff91fe751b2324a87175e32f7f247978d"
+          },
+          "MODEL/modules/Exit/V22/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "caeb65213c91aa70d70a7c79ae4024884d9efbc99c60f7259a4544bdfee7cef0"
+          },
+          "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c10fefd51dd1c2cdd30d52aa7b51163f7f13d2cd0acef96af67ecad59ba3fe98"
+          },
+          "MODEL/modules/Sizing/V20/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "38cdcd81b5e9db57f84105f0f9497f8ebfbdbeeac91688e741a66f8d8941a565"
+          },
+          "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "90271d5213b1a61380137d94f97929890bb6cdfcd117f7ba07463fe25e0aaae5"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "64c9539b14cf8929293bb35f065d7a97bc6e488e7b78239a3cfb49ed9d312879"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -26445,6 +26639,25 @@
           "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
           "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
         }
+      },
+      {
+        "unit_id": "W13_H35_DEFINITION",
+        "plan_version": 82,
+        "output_fingerprint": "a7d557f086321f8171445aa24648c857f606a1c6b6ce6fba786f0db56033d165",
+        "consumed_inputs": {
+          "neighbors": "a2696fc108f918058d7e9940962222fd54b6cb50341f3f5a03c12c99110ad87a",
+          "neighbors:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "8e54077ad6f86c684d8978238bca5f72697b514accc365036594e92d03647b81"
+        }
+      },
+      {
+        "unit_id": "W13_H35_MODEL",
+        "plan_version": 83,
+        "output_fingerprint": "378d1c6c396a594c952d4584835e6fbb2802770cd71d60186d3404c8d7de5731",
+        "consumed_inputs": {
+          "definition": "a7d557f086321f8171445aa24648c857f606a1c6b6ce6fba786f0db56033d165",
+          "definition:file:CODE/research/job4_rotation_h35_study.py": "e913db9dc05df42bd9de071a91c3985c583d6a4bd317aa38293ee37f6864cc93",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json": "69f92d4a062c829160174afdcd72d7900b0df31b329f5cd326ed3db4e658657b"
+        }
       }
     ],
     "reads": {},
@@ -26661,5 +26874,5 @@
       "fingerprint": "1dedbb9d8af86f2f38c4bd87d7f7e9ff4892862c0d9da50e2d3147f98f85f05e"
     }
   },
-  "plan_sha256": "92cc1458b161e82c9bfcc8b6aaddd541c090d4cbc2f69f783f3264de680876ce"
+  "plan_sha256": "bf1fb3a129d028c3f56c572494da92e0bba937428d0521e6ca5165d984be03e8"
 }
