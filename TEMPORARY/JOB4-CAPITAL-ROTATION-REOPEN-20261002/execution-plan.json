@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 76,
+  "version": 78,
   "amendments": [
     {
       "version": 2,
@@ -991,6 +991,26 @@
         "W13_BAND_NEIGHBORHOOD_COMPARISON"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 77,
+      "parent_plan_sha256": "f2fe58da0c4be9b5045f6852ba555cfa3846394bdcb1ba3c2d841df760db1024",
+      "kind": "LOCAL_RETRY",
+      "reason": "12 explicit local parameter neighborhoods on unchanged canonicalG/ACT owners validated by5caller isolation fixtures,no economic execution.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION"
+    },
+    {
+      "version": 78,
+      "parent_plan_sha256": "8629e152936789699e1e4a1ad984e421a867765a666ba447c816826806cea402",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual complete six model successors and existing four full audits/regressions PASS; original fields/controls preserved, no economic replay or adoption.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_BAND_NEIGHBORHOOD_MODEL"
     }
   ],
   "units": [
@@ -24331,6 +24351,181 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_BAND_NEIGHBORHOOD_DEFINITION": {
+        "state": "DONE",
+        "outputs": {
+          "band_neighborhood_definition": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "48210d78a05941b19431fe2bc65bb94f4659e3574a027d7b6940f4ff67f7b04c",
+            "requires_model_version": true,
+            "formation_events": 12,
+            "fixture_tests": 5,
+            "economic_replay_performed": false
+          }
+        },
+        "output_fingerprint": "50484035967872d3b6ce488ec60bd98d0cc3fce2dad742d740c5c6af9a31da5f",
+        "consumed_inputs": {
+          "band": "75a54016a5df0939fec3bfa671abf58cf2a07d496391616dfe3d1731c1b3d5a4",
+          "band:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+          "cost": "b16d7b227df8084fc3c36ef7776eb88bf263c35f7fe3d0e3f3c14cd12e446d83",
+          "cost:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "0ff39124e57a97d0da25db4a33f388760c1ed5f26d0003c1b88dd9cdb94e9521"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_rotation_band_neighborhood_study.py",
+          "tests/test_job4_rotation_band_neighborhood_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 76,
+        "material_effects": {
+          "CODE/research/job4_rotation_band_neighborhood_study.py": "f41c9df8a5176fa1a7bf91a30f59f0181949a8d052c32c5b05ba60936888f0e0",
+          "tests/test_job4_rotation_band_neighborhood_study.py": "3a2c1e22f8066868aba4a52ec5074e9171396fca0ac7673234fc7666fbab456a",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json": "f4b7608ca3761c7ddfc60883042e59b5a1952bcdaf6421debdc519fe2722173c"
+        },
+        "material_text_identities": {
+          "CODE/research/job4_rotation_band_neighborhood_study.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7d6123cc4c609bc3d1b62c49454613165f1823dba7ab1181fa212d09265701af"
+          },
+          "tests/test_job4_rotation_band_neighborhood_study.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8931483ec0d52ee901a39bac3bb33839c38f2be83ac2fd76d9c09e5ef85515a6"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "48210d78a05941b19431fe2bc65bb94f4659e3574a027d7b6940f4ff67f7b04c"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W13_BAND_NEIGHBORHOOD_MODEL": {
+        "state": "DONE",
+        "outputs": {
+          "band_neighborhood_model": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b61dd804e953907b09c85f83cf6a6b91eceea555c6e66c59079f2d6a86c2c1cc",
+            "requires_model_version": true,
+            "formation_events": 12,
+            "snapshots": [
+              {
+                "module": "Select",
+                "path": "MODEL/modules/Select/V13/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "4dd6f0b7d4e41d2ca891fe83b3e2f216c73b27bf59550e8e379106433cd3fdfe"
+              },
+              {
+                "module": "Entry",
+                "path": "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "de737ecb22f372ccbb8486f4f18a48cf680902905b7696e599c95847698d25ef"
+              },
+              {
+                "module": "Exit",
+                "path": "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "42a2423f0e204b8ad7fa6cbed5856f82768343374d667aad93b630938d52c11e"
+              },
+              {
+                "module": "Allocation / M",
+                "path": "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "e0423f72c0acbfb265ccc83db05f43299cfe38b084686b75b069acb4c85539d1"
+              },
+              {
+                "module": "Sizing",
+                "path": "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "77978ca247006c6d5c78feee0f359a268185515494743f75f16ffc54e9ccd893"
+              },
+              {
+                "module": "Portfolio / Execution",
+                "path": "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "5c6cabbe37d9e56fd4fb8d4f63fa979d97127f3aa20ee951978d63d0a302dfe5"
+              }
+            ],
+            "validation": "PASS",
+            "economic_replay_performed": false
+          }
+        },
+        "output_fingerprint": "90d044f68f01423f0b2a4dcd077c5a868c13e2c3eb37f94d2b68b5254ffa7c9e",
+        "consumed_inputs": {
+          "definition": "50484035967872d3b6ce488ec60bd98d0cc3fce2dad742d740c5c6af9a31da5f",
+          "definition:file:CODE/research/job4_rotation_band_neighborhood_study.py": "f41c9df8a5176fa1a7bf91a30f59f0181949a8d052c32c5b05ba60936888f0e0",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json": "f4b7608ca3761c7ddfc60883042e59b5a1952bcdaf6421debdc519fe2722173c"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/modules/Select/V13/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 77,
+        "material_effects": {
+          "MODEL/modules/Select/V13/MODULE_VERSION.json": "86e7eec7b0664286ec7e223b98dfc1bc9d3ef3566c56dbcaa64e092380d79570",
+          "MODEL/modules/Entry/V16/MODULE_VERSION.json": "68c8b43346ad7546ca1784358000647db2ccc6b96d2e9dad454464e3c3672779",
+          "MODEL/modules/Exit/V21/MODULE_VERSION.json": "828ab1788563bca69d1b366ac733fab5c7534d2bca26ca343071788c7629c385",
+          "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json": "992c659dd824063289e6dc15ec03f4f3ae05d9f873eeae6fbf4ad1b729232c66",
+          "MODEL/modules/Sizing/V19/MODULE_VERSION.json": "a73b2df693743b6a9e92fb5ac68fa1a735dbd80c83bd5bc88bbbc97c54988cd2",
+          "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json": "e0b74f992ae1b2e17a7e76244bbdfc3e7855b6c2f760df0f35c921bfb3972e5c",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json": "0d4affbe42d284ba2bba586e569d4da9de26d052112e8319b8e7150f750626ef"
+        },
+        "material_text_identities": {
+          "MODEL/modules/Select/V13/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4dd6f0b7d4e41d2ca891fe83b3e2f216c73b27bf59550e8e379106433cd3fdfe"
+          },
+          "MODEL/modules/Entry/V16/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "de737ecb22f372ccbb8486f4f18a48cf680902905b7696e599c95847698d25ef"
+          },
+          "MODEL/modules/Exit/V21/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "42a2423f0e204b8ad7fa6cbed5856f82768343374d667aad93b630938d52c11e"
+          },
+          "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e0423f72c0acbfb265ccc83db05f43299cfe38b084686b75b069acb4c85539d1"
+          },
+          "MODEL/modules/Sizing/V19/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "77978ca247006c6d5c78feee0f359a268185515494743f75f16ffc54e9ccd893"
+          },
+          "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c6cabbe37d9e56fd4fb8d4f63fa979d97127f3aa20ee951978d63d0a302dfe5"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b61dd804e953907b09c85f83cf6a6b91eceea555c6e66c59079f2d6a86c2c1cc"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -24928,6 +25123,27 @@
           "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
           "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
         }
+      },
+      {
+        "unit_id": "W13_BAND_NEIGHBORHOOD_DEFINITION",
+        "plan_version": 76,
+        "output_fingerprint": "50484035967872d3b6ce488ec60bd98d0cc3fce2dad742d740c5c6af9a31da5f",
+        "consumed_inputs": {
+          "band": "75a54016a5df0939fec3bfa671abf58cf2a07d496391616dfe3d1731c1b3d5a4",
+          "band:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+          "cost": "b16d7b227df8084fc3c36ef7776eb88bf263c35f7fe3d0e3f3c14cd12e446d83",
+          "cost:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json": "0ff39124e57a97d0da25db4a33f388760c1ed5f26d0003c1b88dd9cdb94e9521"
+        }
+      },
+      {
+        "unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+        "plan_version": 77,
+        "output_fingerprint": "90d044f68f01423f0b2a4dcd077c5a868c13e2c3eb37f94d2b68b5254ffa7c9e",
+        "consumed_inputs": {
+          "definition": "50484035967872d3b6ce488ec60bd98d0cc3fce2dad742d740c5c6af9a31da5f",
+          "definition:file:CODE/research/job4_rotation_band_neighborhood_study.py": "f41c9df8a5176fa1a7bf91a30f59f0181949a8d052c32c5b05ba60936888f0e0",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json": "f4b7608ca3761c7ddfc60883042e59b5a1952bcdaf6421debdc519fe2722173c"
+        }
       }
     ],
     "reads": {},
@@ -25132,5 +25348,5 @@
       "fingerprint": "89a83ccb17a25312afd33b9426fffd79be83f469f542cabfd4d13fafc1036bb0"
     }
   },
-  "plan_sha256": "f2fe58da0c4be9b5045f6852ba555cfa3846394bdcb1ba3c2d841df760db1024"
+  "plan_sha256": "23e6ea9826f779d991280ee4b1f688f430f981ca13384a57ee6bbe00d469d334"
 }
