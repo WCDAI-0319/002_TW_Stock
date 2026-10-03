@@ -1,0 +1,67 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W12_PORTFOLIO_DEPENDENCY_FORWARD_LINEAGE",
+  "requires_model_version": false,
+  "state": "COMPLETE_MODEL_REFERENCE_CHECKS_PASS",
+  "previous_canonical_reference": {
+    "commit": "a0f00d8df4388f11add68673ca172ad7c6984d33",
+    "path": "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+    "blob": "ccd5c41ea075607dbfe5cd9154cac779aa9bf80d",
+    "row_selector": {
+      "module": "Portfolio / Execution",
+      "lane": "Core"
+    }
+  },
+  "new_snapshot": "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+  "effective_dependencies": [
+    "EXECUTION_ACCOUNTING",
+    "EXECUTION_TRADING_CALENDAR",
+    "JOB4_ROTATION_BOOK_RESEARCH",
+    "JOB4_ROTATION_FIXED_G_RESEARCH",
+    "JOB4_ROTATION_NATIVE_CURRENT_LIFECYCLE"
+  ],
+  "snapshot_sha256": "8f08bc5e3802bfe9e64e05ae4ec6b25af9de87057aace02d2318a93fc34b0a91",
+  "actual_precheck_failure": [
+    "MISSING_EFFECTIVE:Portfolio / Execution:Core:JOB4_ROTATION_BOOK_RESEARCH",
+    "MISSING_EFFECTIVE:Portfolio / Execution:Core:JOB4_ROTATION_FIXED_G_RESEARCH",
+    "MISSING_EFFECTIVE:Portfolio / Execution:Core:JOB4_ROTATION_NATIVE_CURRENT_LIFECYCLE"
+  ],
+  "preserved": [
+    "Crash and Recovery correction rows exact",
+    "Portfolio V2 snapshot exact and historical correction reachable by immutable Git blob",
+    "V30 declared dependency set is checked by the unchanged validator",
+    "No policy/validator/workflow/permission/gate/governance rule modified"
+  ],
+  "manual_check": "candidate_freeze_reverse_completeness",
+  "new_candidate_formation": false,
+  "new_baseline": false,
+  "uses_2026_outcomes": false,
+  "validation": {
+    "postcheck": "EXISTING_FULL_MODEL_CHECKS_PASS",
+    "checks": {
+      "model_version_cutover": {
+        "exit_code": 0,
+        "result": "CUTOVER"
+      },
+      "model_dependency": {
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      "model_candidate_references": {
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      "model_reference_ownership": {
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      "model_and_scientific_regressions": {
+        "exit_code": 0,
+        "tests": 138
+      }
+    }
+  }
+}

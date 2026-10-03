@@ -1,0 +1,131 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "JOB4_ROTATION_CANONICAL_DEPENDENCY_REFERENCES",
+  "requires_model_version": false,
+  "state": "DATA_REFERENCES_BOUND__MODEL_DECLARATIONS_PENDING_W12_TRANSACTION",
+  "dependency_ids": [
+    "JOB4_ROTATION_BOOK_RESEARCH",
+    "JOB4_ROTATION_NATIVE_CURRENT_LIFECYCLE",
+    "JOB4_ROTATION_FIXED_G_RESEARCH"
+  ],
+  "source_bindings": [
+    {
+      "dependency_id": "JOB4_ROTATION_BOOK_RESEARCH",
+      "path": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+      "sha256": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574",
+      "hash_mode": "RAW_BYTES",
+      "physical_copy": "EXISTING_CANONICAL_ONLY"
+    },
+    {
+      "dependency_id": "JOB4_ROTATION_NATIVE_CURRENT_LIFECYCLE",
+      "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+      "sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+      "hash_mode": "RAW_BYTES",
+      "physical_copy": "EXISTING_CANONICAL_ONLY"
+    },
+    {
+      "dependency_id": "JOB4_ROTATION_FIXED_G_RESEARCH",
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+      "sha256": "b213db4f31236204e252a3cab1f45b525f587df0d7ad122dea23178422fc3c10",
+      "hash_mode": "RAW_BYTES",
+      "physical_copy": "EXISTING_CANONICAL_ONLY"
+    }
+  ],
+  "book_partitions": [
+    {
+      "year": "2017",
+      "rows": "393722",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2017.csv.gz",
+      "sha256": "4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2018",
+      "rows": "403179",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz",
+      "sha256": "f1ca2ff372b1966d48604b913ef7474c50957bd9df890c4acce7349c625e8d5d",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2019",
+      "rows": "402879",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2019.csv.gz",
+      "sha256": "4b7f370b7e7e4846fdb37bfc15829c7064121612d5b65b23db9394d6d6e9813b",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2020",
+      "rows": "413017",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2020.csv.gz",
+      "sha256": "7b26e1b619fa7747406172b7cf0316b9e83821c924411357bd2f83ff2170871d",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2021",
+      "rows": "417359",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2021.csv.gz",
+      "sha256": "fd79ca08e86b51c3e32f3cf0f4a7dd9105e33582fdb5a10c711c97ba8e9d6197",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2022",
+      "rows": "424877",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2022.csv.gz",
+      "sha256": "e5e326ff30e1ac7cda1251abc8092e1e686de3d6c126582a8304c23b4439cc5a",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2023",
+      "rows": "420297",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2023.csv.gz",
+      "sha256": "391499048a31c6dc21d06983de0b1e707e0471fe2cfec568e3ee5c4dcb7d7b80",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2024",
+      "rows": "438802",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2024.csv.gz",
+      "sha256": "293ec0149c212c7a8b1bce3fb6f950f0eaa931bb72971a63dc18cf17e157a625",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    },
+    {
+      "year": "2025",
+      "rows": "452203",
+      "path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+      "sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+      "definition_input_fingerprint": "fc222c988ff3b1d3075e03c9ab6f00ef6c14657f4c6b783921dff0b1bd417678"
+    }
+  ],
+  "catalog_source_authorities": [
+    "DATA/DATA_CATALOG.md",
+    "DATA/SOURCE_MANIFEST.md",
+    "DATA/PROJECT_DATA_TRUST_POLICY.md"
+  ],
+  "preserved_manifest_prefix_sha256": "73a49c5234760592fe809b0178445949f287b38c7867c68be07be1b87b51bb1d",
+  "consumer_scopes": [
+    "Select",
+    "Entry",
+    "Exit",
+    "Allocation / M",
+    "Sizing",
+    "Portfolio / Execution"
+  ],
+  "data_state": "PIT_UNVERIFIED",
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "available_at_rules": {
+    "book": "DATE_CLOSE; source features only; revenue no earlier than M+1/11; next observed open for fills",
+    "native_current_lifecycle": "Native source-row namespace; future exit/PnL withheld from admission and score; exact exit release stream only",
+    "G": "Original fixed Yellow75 source; missing or RED caps fail closed to zero"
+  },
+  "limitations": [
+    "No official stock entitlement/CA accounting certification",
+    "2017 contains no native Main entries; Activation is a separate formed hypothesis",
+    "Native tier/Run1 accepted identity transfer unavailable; missing tiers remain explicit",
+    "Native exit stream retains inherited year-bounded lifecycle truth; no wallet reset or capital injection",
+    "No economic replay, adoption, Freeze, or 2026 outcome access"
+  ],
+  "manual_check": "Exact canonical paths and RAW_BYTES hashes; nine partitions verified against unique canonical index; all prior dependency rows/catalog/source bytes untouched; six model consumer modules declared; existing completeness audits run after successor transaction."
+}

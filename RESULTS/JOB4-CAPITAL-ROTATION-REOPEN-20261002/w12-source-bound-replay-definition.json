@@ -1,0 +1,729 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "JOB4_FULL_OBSERVED_BOOK_I1_NATIVE_PRIOR_ACTUAL_REPEAT_V1",
+  "requires_model_version": true,
+  "state": "SOURCE_BOUND_FIXTURES_PASS__MODEL_REGISTRATION_PENDING",
+  "candidate_formation_count": 33,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "source_identity": "BOOK_I20_R0_BROAD_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_BROAD_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_BROAD_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R0_BROAD_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": false,
+        "concentration": "broad",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R0_MEDIUM_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_MEDIUM_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_MEDIUM_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R0_MEDIUM_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": false,
+        "concentration": "medium",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R0_CONCENTRATED_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_CONCENTRATED_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_CONCENTRATED_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R0_CONCENTRATED_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": false,
+        "concentration": "concentrated",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": false,
+        "concentration": "adaptive_hhi",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "medium",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "concentrated",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "adaptive_gap",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "adaptive_hhi",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R0_BROAD_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_BROAD_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_BROAD_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R0_BROAD_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "broad",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R0_MEDIUM_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_MEDIUM_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_MEDIUM_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R0_MEDIUM_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "medium",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R0_CONCENTRATED_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_CONCENTRATED_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_CONCENTRATED_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R0_CONCENTRATED_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "concentrated",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_hhi",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_BROAD_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_MEDIUM_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": true,
+        "concentration": "medium",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": true,
+        "concentration": "concentrated",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": true,
+        "concentration": "adaptive_gap",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+        "stage": "I2_REPEAT_CONCENTRATION",
+        "i2": true,
+        "repeat": true,
+        "concentration": "adaptive_hhi",
+        "channel": "full_score",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_RANKING_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "ranking_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_TARGET_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "target_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "medium",
+        "channel": "ranking_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "medium",
+        "channel": "target_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "medium",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "concentrated",
+        "channel": "ranking_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "concentrated",
+        "channel": "target_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+        "stage": "IGNITION_CHANNEL_ABLATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "concentrated",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+        "stage": "SELECTED_CHANNEL_COMBINATIONS",
+        "i2": false,
+        "repeat": true,
+        "concentration": "adaptive_gap",
+        "channel": "rank_target",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+        "stage": "SELECTED_CHANNEL_COMBINATIONS",
+        "i2": false,
+        "repeat": true,
+        "concentration": "adaptive_gap",
+        "channel": "all",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+        "stage": "SELECTED_CHANNEL_COMBINATIONS",
+        "i2": false,
+        "repeat": true,
+        "concentration": "adaptive_hhi",
+        "channel": "rank_target",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    },
+    {
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+      "requires_model_version": true,
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "parameters": {
+        "identity": "BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+        "stage": "SELECTED_CHANNEL_COMBINATIONS",
+        "i2": false,
+        "repeat": true,
+        "concentration": "adaptive_hhi",
+        "channel": "all",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0
+      }
+    }
+  ],
+  "feature_allowlist": [
+    "date",
+    "code",
+    "open",
+    "close",
+    "ret20_percentile",
+    "M_ret20",
+    "M_green_interaction",
+    "i_revenue_available",
+    "i_revenue_confirmed",
+    "I_revenue_layer1",
+    "I_revenue_layer2",
+    "research_feature_eligible",
+    "trend_valid",
+    "observed_tradability_proxy",
+    "main_entry_eligible",
+    "tier_identity",
+    "G_deployable_cap",
+    "G_state",
+    "revenue_available_at"
+  ],
+  "implementation": [
+    {
+      "path": "CODE/research/job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+    },
+    {
+      "path": "tests/test_job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8599407b0ab35ec50ae4788e4d4415652729c0d0d4c94de45daecb193dafe1ce"
+    }
+  ],
+  "sources": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+  "score_definition": {
+    "identity": "JOB4_FULL_OBSERVED_BOOK_I1_NATIVE_PRIOR_ACTUAL_REPEAT_V1",
+    "I1": "confirmed 1.4^1.3; available unconfirmed .5^1.3; unavailable 1",
+    "I2": "ON confirmed1.25/unconfirmed.75/unavailable1; OFF1",
+    "M": "canonical full-observed ret20 percentile (.5+p)^1.3 times original GREEN interaction; no revenue inside M",
+    "native_prior": "referenced ALLOCATION034^1.3 * RADAR(.5 else1) * native tier(HP1.25/RADAR.75/other1); unavailable full-Universe prior neutral1; actual Main carries exact accepted native tier",
+    "repeat": "prior actual funded admissions of same code/lane/native-tier in10calendar days; ordinal0 neutral,1=1.5,>1=1.25 only with current I confirmation; held accepted ordinal retained; not Run1/native precomputed counterfactual labels"
+  },
+  "channel_contract": {
+    "full_score": "U acts on final quality score; matched base cells",
+    "ranking_only": "U changes admissible priority top15 selection; selected original quality and weight excess retained; still-lawful displaced held name is Replacement",
+    "target_only": "Raw selection retained; U changes within-selection excess weights once; operational cap rescaled to raw quality budget beneath unchanged source G",
+    "hurdle_only": "up to .1 extra incumbent priority using confirmed actual-repeat held U; cannot manufacture original quality",
+    "rank_target": "U selects and weights; raw selected-quality deployment retained",
+    "all": "rank_target plus explicitly bounded incumbent hurdle"
+  },
+  "clock_and_lifecycle": {
+    "decision": "prior source date CLOSE features only",
+    "execution": "next observed calendar OPEN repricing and current-positive-open quote proxy; current volume/high/low/close cannot decide that fill",
+    "wallet": "one Cash/quantity/accepted-lot/basis/fill sequence across entire2017-2025; no annual wallet reset/injection",
+    "native_identity": "source raw SHA+original row ordinal; missing entry_tier explicit; no Run1 equivalence",
+    "native_exit": "inherited C_DYNAMIC_TREND20 source release clock consumed only when reached; future outcome columns never enter score/admission",
+    "year_boundary": "original source year-bounded lifecycle events retained; wallet itself never resets",
+    "promotion": "immutable Activation accepted identity/origin/date/basis retained; separate current native lifecycle link for exact source Exit",
+    "pending": "missing current quote preserves dated mark and quantity; infeasible fixed G fails closed, no phantom sale"
+  },
+  "fixtures": {
+    "source_replay_tests": 18,
+    "all_capital_rotation_component_tests": 78,
+    "exit_code": 0,
+    "covered": [
+      "I1/I2 exact ablation and neutral missing prior",
+      "future revenue/outcome isolation",
+      "33 unique matched cells",
+      "actual funded repeat namespace/window",
+      "ranking/target/hurdle channel isolation",
+      "global Main-empty trigger preserved during compact solver",
+      "exact source lot Exit timing",
+      "accepted metadata/year-boundary wallet carry",
+      "current open-only quote decision",
+      "Activation promotion identity and native lifecycle link",
+      "source SHA drift rejection",
+      "untradable fixed-G failure instead of fabricated fill"
+    ]
+  },
+  "manual_check": "candidate_freeze_reverse_completeness",
+  "limitations": [
+    "PIT_PROXY_RESEARCH_ONLY; unverified raw-price entitlement/CA/universe/source truth",
+    "No V4 parity claim; different full-observed live book scoring is a new explicit recipe",
+    "No exact Run1 D72/accepted-tier reconstruction or news/EPS fabrication",
+    "Continuous fractional equivalent execution is not exchange fill/lot certification",
+    "Full economic replay and independent review still required"
+  ],
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false
+}

@@ -747,5 +747,22 @@
       "added": [],
       "subject_unit_id": null
     }
+  },
+  "w12_source_bound_checkpoint": {
+    "state": "FOUR_MODEL_AUDITS_AND_138_REGRESSIONS_PASS",
+    "definition": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+    "model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+    "source_bindings": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+    "dependency_lineage": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+    "formed_cells": 33,
+    "full_economic_replay": "W13_PENDING",
+    "independent_review": "W14_PENDING",
+    "W9_W11_exact_CI": {
+      "main": "a0f00d8df4388f11add68673ca172ad7c6984d33",
+      "run_id": 37086737539,
+      "conclusion": "success"
+    },
+    "2026_outcomes": false,
+    "Freeze_or_production": false
   }
 }
