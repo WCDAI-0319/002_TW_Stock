@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "1f3b7644988990bfc2ae5f8143b8a58163622b08",
-    "execution_plan_version": "85",
-    "execution_plan_sha256": "3877e0533da3e022900e3a205180237f6844f27de758b791d7fe6ad3dd376f8d",
-    "execution_plan_dispatch_commit": "807d8aef7db5c3e09465a5076bc89a99a14d7157"
+    "execution_plan_blob": "b180828c6796e9c5ea0b0a82e9a17c22c0f10617",
+    "execution_plan_version": "90",
+    "execution_plan_sha256": "17f993a5697973e363723828cbdebb01e2d78e3d0296fcf5ce54a5e275c68c9a",
+    "execution_plan_dispatch_commit": "12f09e471da260e33112ebb9d292806862a5fdb5"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -22294,5 +22294,326 @@
       "Actual independent review",
       "Lawful terminal reference transport and selected checks/exact-SHA CI/ACK"
     ]
+  },
+  "w13_actual_exclusion_preparation": {
+    "state": "ACTUAL_FUNDING_EXCLUSION_PROTOCOL_VALIDATED__REPLAY_PENDING",
+    "caller_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+    "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+    "plan_publication": "12f09e471da260e33112ebb9d292806862a5fdb5",
+    "validation": {
+      "checks": [
+        {
+          "name": "model-version",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_version_audit.py",
+            "--repo",
+            ".",
+            "--mode",
+            "cutover"
+          ],
+          "exit_code": 0,
+          "log": "actual-exclusion-caller-model-version.log"
+        },
+        {
+          "name": "model-dependency",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/module_dependency_audit.py",
+            "--repo",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "actual-exclusion-caller-model-dependency.log"
+        },
+        {
+          "name": "model-reference",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_reference_audit.py",
+            "--repo",
+            ".",
+            "--profile",
+            "candidate"
+          ],
+          "exit_code": 0,
+          "log": "actual-exclusion-caller-model-reference.log"
+        },
+        {
+          "name": "model-ownership",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_reference_ownership_audit.py",
+            "--repo",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "actual-exclusion-caller-model-ownership.log"
+        },
+        {
+          "name": "regressions",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "unittest",
+            "tests.test_model_version_audit",
+            "tests.test_model_reference_audit",
+            "tests.test_model_reference_ownership_audit",
+            "tests.test_module_dependency_audit",
+            "tests.test_job4_rotation_feasible_band",
+            "tests.test_job4_rotation_feasible_band_study",
+            "tests.test_job4_rotation_seed_refill",
+            "tests.test_job4_rotation_routing_protocol",
+            "tests.test_job4_rotation_extended_study",
+            "tests.test_job4_rotation_replay",
+            "tests.test_job4_rotation_metrics",
+            "tests.test_job4_rotation_exit_clock",
+            "tests.test_job4_rotation_execution",
+            "tests.test_job4_rotation_cost_stress",
+            "tests.test_job4_rotation_benchmark",
+            "tests.test_job4_capital_auction",
+            "tests.test_job4_capital_routing",
+            "tests.test_job4_capital_rotation_score",
+            "tests.test_job4_concentration",
+            "tests.test_job4_opportunity_book",
+            "tests.test_job4_rotation_band_neighborhood_study",
+            "tests.test_job4_rotation_h35_study",
+            "tests.test_job4_rotation_actual_exclusion"
+          ],
+          "exit_code": 0,
+          "log": "actual-exclusion-caller-regressions.log"
+        }
+      ],
+      "test_count": 245,
+      "expected_test_count": 245,
+      "existing_validation_owners": true,
+      "new_checker": false
+    },
+    "representatives": [
+      {
+        "formed_base_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+        "selection_axes": [
+          "strong_market_factor2024_2025"
+        ],
+        "original_10bps_reference": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_10"
+        },
+        "top_positive_net_code_contributors": [
+          {
+            "code": "2344",
+            "pnl": 2714257.437999314
+          },
+          {
+            "code": "4991",
+            "pnl": 2258129.701237749
+          },
+          {
+            "code": "2408",
+            "pnl": 1955581.6706852578
+          }
+        ],
+        "ranking_cost_bps": 10.0,
+        "ranking_role": "POSTHOC_ROBUSTNESS_ONLY",
+        "cost_baseline_references": [
+          {
+            "cost_bps": 5.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_5"
+          },
+          {
+            "cost_bps": 10.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_10"
+          },
+          {
+            "cost_bps": 25.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_25"
+          }
+        ]
+      },
+      {
+        "formed_base_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+        "selection_axes": [
+          "low_action_burden"
+        ],
+        "original_10bps_reference": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_10"
+        },
+        "top_positive_net_code_contributors": [
+          {
+            "code": "8032",
+            "pnl": 3241667.216248176
+          },
+          {
+            "code": "2344",
+            "pnl": 2785688.1961146845
+          },
+          {
+            "code": "3321",
+            "pnl": 2229729.8983201543
+          }
+        ],
+        "ranking_cost_bps": 10.0,
+        "ranking_role": "POSTHOC_ROBUSTNESS_ONLY",
+        "cost_baseline_references": [
+          {
+            "cost_bps": 5.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+            "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_5"
+          },
+          {
+            "cost_bps": 10.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+            "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_10"
+          },
+          {
+            "cost_bps": 25.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+            "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_25"
+          }
+        ]
+      },
+      {
+        "formed_base_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+        "selection_axes": [
+          "mdd_risk_tradeoff"
+        ],
+        "original_10bps_reference": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_10"
+        },
+        "top_positive_net_code_contributors": [
+          {
+            "code": "2344",
+            "pnl": 10283918.011473734
+          },
+          {
+            "code": "2609",
+            "pnl": 4019970.406075709
+          },
+          {
+            "code": "8043",
+            "pnl": 2698779.81708254
+          }
+        ],
+        "ranking_cost_bps": 10.0,
+        "ranking_role": "POSTHOC_ROBUSTNESS_ONLY",
+        "cost_baseline_references": [
+          {
+            "cost_bps": 5.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+            "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_5"
+          },
+          {
+            "cost_bps": 10.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+            "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_10"
+          },
+          {
+            "cost_bps": 25.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+            "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_25"
+          }
+        ]
+      },
+      {
+        "formed_base_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "selection_axes": [
+          "same_chain_cagr",
+          "terminal_wealth"
+        ],
+        "original_10bps_reference": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_10"
+        },
+        "top_positive_net_code_contributors": [
+          {
+            "code": "2344",
+            "pnl": 15488314.782691471
+          },
+          {
+            "code": "2609",
+            "pnl": 5269836.885348372
+          },
+          {
+            "code": "6593",
+            "pnl": 4764250.82241767
+          }
+        ],
+        "ranking_cost_bps": 10.0,
+        "ranking_role": "POSTHOC_ROBUSTNESS_ONLY",
+        "cost_baseline_references": [
+          {
+            "cost_bps": 5.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_5"
+          },
+          {
+            "cost_bps": 10.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_10"
+          },
+          {
+            "cost_bps": 25.0,
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_25"
+          }
+        ]
+      }
+    ],
+    "selection_axes": {
+      "same_chain_cagr": {
+        "value": 0.6115358151573478,
+        "representatives": [
+          "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"
+        ]
+      },
+      "terminal_wealth": {
+        "value": 73309398.53787944,
+        "representatives": [
+          "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"
+        ]
+      },
+      "strong_market_factor2024_2025": {
+        "value": 3.3869776030548517,
+        "representatives": [
+          "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3"
+        ]
+      },
+      "low_action_burden": {
+        "value": -8950,
+        "representatives": [
+          "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2"
+        ]
+      },
+      "mdd_risk_tradeoff": {
+        "value": -0.27805945555710065,
+        "representatives": [
+          "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2"
+        ]
+      }
+    },
+    "cases": 24,
+    "original_Main_witnesses_preserved": true,
+    "normal10bps_floor_is_selection_owner": true,
+    "stress25bps_is_not_a_new_selection_gate": true,
+    "new_numerical_candidate": false,
+    "economic_replay_performed": false,
+    "decision_time_alpha": false,
+    "exhaustion": false,
+    "job_complete": false
   }
 }

@@ -1,0 +1,226 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+  "source_identity": "W13_ACTUAL_FUNDING_EXCLUSION_DIAGNOSTIC_CALLER",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "state": "DIAGNOSTIC_CALLER_AND_FIXTURES_VALIDATED",
+  "input_references": [
+    {
+      "path": "CODE/research/job4_rotation_extended_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+    },
+    {
+      "path": "CODE/research/job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_metrics.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+    },
+    {
+      "path": "CODE/research/job4_rotation_exit_clock.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_feasible_band.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+    },
+    {
+      "path": "CODE/research/job4_rotation_seed_refill.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4d55996c96474b9085c281d1e6a4ac1bede4275316e384a40504e16ebb73e603"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "957fdce0929c99b8ee7537cf5e950ebba7154e4ab6f80807cef16478a2e5a969"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "0a4e31bb01dfdb49bf51e34fec8f3cf26025330c5955bcc5cbcdb81960bccbea"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "9bef825710585ab6215966bf9db4f830cb3111ae8ddae935ff021caf967f2317"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "48210d78a05941b19431fe2bc65bb94f4659e3574a027d7b6940f4ff67f7b04c"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "871a599870280b4bf81ffdd5e7f0f397d3932028477e449d68c9f636a1ccb746"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "63fc2a871505b8ffa477d0f14077c2f271185d6df71df7b90c75d389dfa94486"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c3b2656ea5f5a403e566ff1554098f4cda7966f30a4b04f0575876c25caa747c"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "CODE/research/job4_rotation_actual_exclusion.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5b66b6324ee760cfeb41b073e2479c17493c89ec950d4f4e315d1fe5df9788c5"
+    },
+    {
+      "path": "tests/test_job4_rotation_actual_exclusion.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "713f10f922cc2c3d15d4a7474f969f4e504abda806b57d26d284878d40585106"
+    }
+  ],
+  "diagnostic_context": "TOP1/TOP3 posthoc contributor funding perturbation of unchanged formed definitions,not new alpha/Candidate.",
+  "deterministic_owners_unchanged": true,
+  "full_economic_replay": false,
+  "adoption": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false,
+  "fixture_preparation": {
+    "final_checks": 10,
+    "ignored_fixture_errors_retained": [
+      "exclusion-draft10-tests.log",
+      "exclusion-draft10-tests-corrected.log"
+    ],
+    "correction": "Fixture wallet rows use lot.accepted.code; original Main witness blocks ACT only on that decision date. Genuine next-date Main-empty ACT remains allowed. No production owner change."
+  },
+  "validation": {
+    "checks": [
+      {
+        "name": "model-version",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "tools/model_version_audit.py",
+          "--repo",
+          ".",
+          "--mode",
+          "cutover"
+        ],
+        "exit_code": 0,
+        "log": "actual-exclusion-caller-model-version.log"
+      },
+      {
+        "name": "model-dependency",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "tools/module_dependency_audit.py",
+          "--repo",
+          "."
+        ],
+        "exit_code": 0,
+        "log": "actual-exclusion-caller-model-dependency.log"
+      },
+      {
+        "name": "model-reference",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "tools/model_reference_audit.py",
+          "--repo",
+          ".",
+          "--profile",
+          "candidate"
+        ],
+        "exit_code": 0,
+        "log": "actual-exclusion-caller-model-reference.log"
+      },
+      {
+        "name": "model-ownership",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "tools/model_reference_ownership_audit.py",
+          "--repo",
+          "."
+        ],
+        "exit_code": 0,
+        "log": "actual-exclusion-caller-model-ownership.log"
+      },
+      {
+        "name": "regressions",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "unittest",
+          "tests.test_model_version_audit",
+          "tests.test_model_reference_audit",
+          "tests.test_model_reference_ownership_audit",
+          "tests.test_module_dependency_audit",
+          "tests.test_job4_rotation_feasible_band",
+          "tests.test_job4_rotation_feasible_band_study",
+          "tests.test_job4_rotation_seed_refill",
+          "tests.test_job4_rotation_routing_protocol",
+          "tests.test_job4_rotation_extended_study",
+          "tests.test_job4_rotation_replay",
+          "tests.test_job4_rotation_metrics",
+          "tests.test_job4_rotation_exit_clock",
+          "tests.test_job4_rotation_execution",
+          "tests.test_job4_rotation_cost_stress",
+          "tests.test_job4_rotation_benchmark",
+          "tests.test_job4_capital_auction",
+          "tests.test_job4_capital_routing",
+          "tests.test_job4_capital_rotation_score",
+          "tests.test_job4_concentration",
+          "tests.test_job4_opportunity_book",
+          "tests.test_job4_rotation_band_neighborhood_study",
+          "tests.test_job4_rotation_h35_study",
+          "tests.test_job4_rotation_actual_exclusion"
+        ],
+        "exit_code": 0,
+        "log": "actual-exclusion-caller-regressions.log"
+      }
+    ],
+    "test_count": 245,
+    "expected_test_count": 245,
+    "existing_validation_owners": true,
+    "new_checker": false
+  }
+}
