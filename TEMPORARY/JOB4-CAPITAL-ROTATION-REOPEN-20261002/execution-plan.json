@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 61,
+  "version": 63,
   "amendments": [
     {
       "version": 2,
@@ -825,6 +825,26 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_MAIN_ROUTING_MODEL"
+    },
+    {
+      "version": 62,
+      "parent_plan_sha256": "e8b39f91b603ec922e6f1aa6a2780489f6559bb5d13291fc098d4cad6a4607e0",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual registered routing initial result recorded without changing old journal,commands,events,counters or ceilings.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_MAIN_ROUTING_COMPARISON"
+    },
+    {
+      "version": 63,
+      "parent_plan_sha256": "d3195463d1e5340226be3ad52842be837e4ddffd6a08815aa6dc5c9bf51ef99a",
+      "kind": "LOCAL_RETRY",
+      "reason": "Evidence collection of the actual initial comparison closes:24 full cases and12 correct guard-rejected paths. Scientific result remains INCOMPLETE/exit2, no36-case PASS, no retry/reset. Continue the explicitly formed G-feasible-band alternative and healthy routing cost/actual exclusion work.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_MAIN_ROUTING_COMPARISON"
     }
   ],
   "units": [
@@ -20648,6 +20668,91 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_MAIN_ROUTING_COMPARISON": {
+        "state": "DONE",
+        "outputs": {
+          "main_routing_comparison": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+            "hash_mode": "RAW_BYTES",
+            "sha256": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d",
+            "requires_model_version": false,
+            "scientific_result_state": "INCOMPLETE_EXACT_GUARD_OR_SOURCE",
+            "evidence_disposition": "EVIDENCE_CLOSED_NEGATIVE_BAND_PATH_WITH24_FULL_OTHER_CASES",
+            "actual_exit_code": 2,
+            "compared_cases": 36,
+            "completed_cases": 24,
+            "guard_rejected_cases": 12,
+            "sessions": 2194,
+            "all_cases_complete": false,
+            "no_full_performance_for_failed_prefixes": true,
+            "in_envelope_alternative": "Separate explicitly formed G-feasible routine-band policy; unchanged guards; retain original failed definitions and remaining retry budget."
+          }
+        },
+        "output_fingerprint": "49bd77ef92fb0804dcfd9e65b8723dabc9684e805cc2646320efe27a040d82ac",
+        "consumed_inputs": {
+          "definition": "d1e8f5ed8ae92e4d43e2f816e13efca77b9aaa39ef476de4ad5b3cabd8c57392",
+          "definition:file:CODE/research/job4_rotation_seed_refill.py": "f1d7b95d62a2cf7a5cc767de4937dd05976cf2d2e498468b75905922d5d9464e",
+          "definition:file:CODE/research/job4_rotation_routing_protocol.py": "fe2f7c82f4cc04411d83167b094f906833b9c75a88b7de005be3111f4dcefa57",
+          "definition:file:CODE/research/job4_rotation_extended_study.py": "aaf77edd393b21bf12ef7fc89c66629309d63c7e192c6a21f6daf860ca91faa6",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "5d97bcc72a945dc4444cab7dca6cb34bf4175932348b883a6cd42822cac06209",
+          "model": "4b6242f46391b74cda07d24011efdf8b2d250e697bb3f610b821a9e5a0761072",
+          "model:file:MODEL/modules/Select/V11/MODULE_VERSION.json": "4f064e0a70501f266e73264aed0f3edf6abd386221b1ac2c7868cf1d2709ef5e",
+          "model:file:MODEL/modules/Entry/V14/MODULE_VERSION.json": "f8b855d2d4c74ce0e9ee79266a73828092573d3b7db5a8f8c20c227f9f32537e",
+          "model:file:MODEL/modules/Exit/V19/MODULE_VERSION.json": "7ec8bf4bbc604cd7afbfb6719562fadeb0ea5133ee2533e3a16ab30239626f88",
+          "model:file:MODEL/modules/Allocation_M/V28/MODULE_VERSION.json": "7d8fc9328d871beb4e9cc7b49eb7e64344dbe2b87812adb019bd45e717564d4a",
+          "model:file:MODEL/modules/Sizing/V17/MODULE_VERSION.json": "e4cad0e1034b7f2f75016042ba68de47ab9b7deb050625bd79caa9b197e08ee7",
+          "model:file:MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json": "d6f2807f1fc9088306cf780f0e77a19c2e91e1cbd37f5880391a71900a225459",
+          "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json": "a9ae17f1e7d7c7e51ab72843d8bce904d0aca3df0cafa924cb883d757afc48d1",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 62,
+        "material_effects": {
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz": "608f74efc6cb57b87c5c60d4cfcec6b461948d519490ec797db634be39cf3804",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz": "dcaa835df79b5d1bf4e080c88a9238314341d5495ff6fdf287247e19ef0557f3",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz": "50b0606a29dc8e3a738b82158091cc627a012c130d0c3075d232eb8128538378",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz": "25e9b6a6f81b964dccf1116f16114b24ac87f9cde00603f332ff2cc0ecf68183",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv": "175a42f791a192b40cc6e2be23455f3e9d7cc9ae36a2b31c14a67ed974568723",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv": "6512a373ec1bb38b8d86d34a9af874634c5aa5823483154892d521aa6a162c74",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz": "4070f9012cf68c14c31ddbcb9f4ebad6a64f4118a12fb59c01f16e753b9f79d1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d"
+        },
+        "material_text_identities": {
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8b6cf4ea1daf0b163641bf447d9af92a865b6493b497d935b631c9ee3b399522"
+          },
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "01da85d5ad2381c05318035e63ab4800b3ee4f542970606c90e963e2a6d8011e"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -21156,6 +21261,28 @@
           "definition:file:CODE/research/job4_rotation_extended_study.py": "aaf77edd393b21bf12ef7fc89c66629309d63c7e192c6a21f6daf860ca91faa6",
           "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "5d97bcc72a945dc4444cab7dca6cb34bf4175932348b883a6cd42822cac06209"
         }
+      },
+      {
+        "unit_id": "W13_MAIN_ROUTING_COMPARISON",
+        "plan_version": 62,
+        "output_fingerprint": "49bd77ef92fb0804dcfd9e65b8723dabc9684e805cc2646320efe27a040d82ac",
+        "consumed_inputs": {
+          "definition": "d1e8f5ed8ae92e4d43e2f816e13efca77b9aaa39ef476de4ad5b3cabd8c57392",
+          "definition:file:CODE/research/job4_rotation_seed_refill.py": "f1d7b95d62a2cf7a5cc767de4937dd05976cf2d2e498468b75905922d5d9464e",
+          "definition:file:CODE/research/job4_rotation_routing_protocol.py": "fe2f7c82f4cc04411d83167b094f906833b9c75a88b7de005be3111f4dcefa57",
+          "definition:file:CODE/research/job4_rotation_extended_study.py": "aaf77edd393b21bf12ef7fc89c66629309d63c7e192c6a21f6daf860ca91faa6",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "5d97bcc72a945dc4444cab7dca6cb34bf4175932348b883a6cd42822cac06209",
+          "model": "4b6242f46391b74cda07d24011efdf8b2d250e697bb3f610b821a9e5a0761072",
+          "model:file:MODEL/modules/Select/V11/MODULE_VERSION.json": "4f064e0a70501f266e73264aed0f3edf6abd386221b1ac2c7868cf1d2709ef5e",
+          "model:file:MODEL/modules/Entry/V14/MODULE_VERSION.json": "f8b855d2d4c74ce0e9ee79266a73828092573d3b7db5a8f8c20c227f9f32537e",
+          "model:file:MODEL/modules/Exit/V19/MODULE_VERSION.json": "7ec8bf4bbc604cd7afbfb6719562fadeb0ea5133ee2533e3a16ab30239626f88",
+          "model:file:MODEL/modules/Allocation_M/V28/MODULE_VERSION.json": "7d8fc9328d871beb4e9cc7b49eb7e64344dbe2b87812adb019bd45e717564d4a",
+          "model:file:MODEL/modules/Sizing/V17/MODULE_VERSION.json": "e4cad0e1034b7f2f75016042ba68de47ab9b7deb050625bd79caa9b197e08ee7",
+          "model:file:MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json": "d6f2807f1fc9088306cf780f0e77a19c2e91e1cbd37f5880391a71900a225459",
+          "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json": "a9ae17f1e7d7c7e51ab72843d8bce904d0aca3df0cafa924cb883d757afc48d1",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        }
       }
     ],
     "reads": {},
@@ -21325,8 +21452,8 @@
     "checks": {},
     "retry_binding": {
       "store": "existing RUNNING retry_accounting_b64",
-      "fingerprint": "930244a1f36d0005c9831da8947618515e87a578597c8a842ed4c445b0866a67"
+      "fingerprint": "9026f1603f29284365968be55ea493a317178e6068bef97903a33d7007584bca"
     }
   },
-  "plan_sha256": "e8b39f91b603ec922e6f1aa6a2780489f6559bb5d13291fc098d4cad6a4607e0"
+  "plan_sha256": "e0f167a8b135fe6c9a452e728e72f1d9beae8befc0d701ef23e0b6318905c12c"
 }
