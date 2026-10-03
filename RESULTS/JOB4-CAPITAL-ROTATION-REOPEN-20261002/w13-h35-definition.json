@@ -1,0 +1,277 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_H35_DEFINITION",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W13_EXACT_PREDECLARED_H35_INTEGRATED_DEFINITION",
+  "requires_model_version": true,
+  "candidate_formation_count": 2,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_H35_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "candidate_id": "JOB4_H35_INTEGRATED_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+        "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_H35_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "candidate_id": "JOB4_H35_INTEGRATED_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+        "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    }
+  ],
+  "protocol": {
+    "cells": [
+      {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+        "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      },
+      {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+        "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    ],
+    "cases": [
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+          "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+          "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 10.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+          "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+          "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 5.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+          "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 10.0
+      },
+      {
+        "cell": {
+          "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+          "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+          "i2": false,
+          "repeat": true,
+          "concentration": "broad",
+          "channel": "hurdle_only",
+          "main": "fullmarket",
+          "activation": "off",
+          "hurdle": 0.35,
+          "band": 0.0,
+          "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+        },
+        "cost_bps": 25.0
+      }
+    ],
+    "cost_bps": [
+      5.0,
+      10.0,
+      25.0
+    ],
+    "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "uses_2026_outcomes": false,
+    "original_controls_reference_only": true,
+    "exhaustion": false
+  },
+  "canonical_policy_reference": {
+    "path": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+    "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_H35_V1"
+  },
+  "state": "DEFINITION_VALIDATED_FOR_EXECUTION",
+  "input_references": [
+    {
+      "path": "CODE/research/job4_rotation_h35_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6c68cded739f3fdf2bcbe1944f411813b050cced3fae0766b675e5f530062ef7"
+    },
+    {
+      "path": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "42fc4bd1bc7d3403fa4ce2ec995581da51873475682a95ef79b6fc620cc33e31"
+    },
+    {
+      "path": "CODE/research/job4_capital_routing.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "94e15533fb5f42ecf91ce16ebd00e7492e394050192ed5353c5a913a4ba6fb9b"
+    },
+    {
+      "path": "CODE/research/job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_extended_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "79e3f99349005916d9d4e7adbbc8c185ebc310e5d45a3f56676fee31035bcc95"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "871a599870280b4bf81ffdd5e7f0f397d3932028477e449d68c9f636a1ccb746"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "957fdce0929c99b8ee7537cf5e950ebba7154e4ab6f80807cef16478a2e5a969"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "CODE/research/job4_rotation_h35_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6c68cded739f3fdf2bcbe1944f411813b050cced3fae0766b675e5f530062ef7"
+    },
+    {
+      "path": "tests/test_job4_rotation_h35_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8cbc702c22f476531e5a2797d9dd92bbc4aac70dcc5a8ed97b2188d557fdfa0e"
+    }
+  ],
+  "validation": {
+    "fixture_tests": 5,
+    "result": "PASS",
+    "manual_definition_check": "2 explicit integrated compositions reuse exact fullmarket/0.35 canonicalV25 parameters. ACT_OFF/band0,unchanged2anchors/scores/concentration/clock/wallet/fees/source. Isolated common owner restores context; original0/.1/.2 controls reference-only,not relabeledH35."
+  },
+  "parameter_delta": "Exact canonical fullmarket/incumbent_hurdle0.35 on2existing anchors,ACT_OFF/band0. All score,repeat,concentration and source-close definitions remain unchanged; reference-only old0/.1/.2controls.",
+  "limitations": [
+    "Development proxy local-neighborhood evidence,not a complete search boundary.",
+    "No source/PIT certification,adoption,Run1 D72 parity or2026."
+  ],
+  "uses_2026_outcomes": false,
+  "job_complete": false,
+  "adoption": false
+}

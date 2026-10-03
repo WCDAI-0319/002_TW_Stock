@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "486939fae955b39ce417b6646cfdf1eeb3bb5ac4",
-    "execution_plan_version": "79",
-    "execution_plan_sha256": "7e6bab08f2882b1a6c054c14e86a4725dbc2fe69473464a95c15712b8c37d456",
-    "execution_plan_dispatch_commit": "8d9892e367a16ca06eb1e820177e074212710638"
+    "execution_plan_blob": "1883294810db40e40d726f892c8ded0e59d983f3",
+    "execution_plan_version": "84",
+    "execution_plan_sha256": "bf1fb3a129d028c3f56c572494da92e0bba937428d0521e6ca5165d984be03e8",
+    "execution_plan_dispatch_commit": "906ae8749ce9173ce77ccf77362d08f661ec5162"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -22017,5 +22017,77 @@
       "Actual independent review",
       "Lawful terminal reference transport and selected checks/exact-SHA CI/ACK"
     ]
+  },
+  "w13_h35_formation": {
+    "state": "DEFINED_AND_MODEL_REGISTERED_FULL_REPLAY_REMAINS",
+    "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+    "transaction_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+    "plan_publication": "906ae8749ce9173ce77ccf77362d08f661ec5162",
+    "candidate_formation_count": 2,
+    "snapshots": [
+      {
+        "module": "Select",
+        "path": "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "359ac170c0714a5d1163b1f53dc95ce2d1b36bed2bedd5af9131a052bdef32fc"
+      },
+      {
+        "module": "Entry",
+        "path": "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "e744bcdbc59eaa7b1b886928fcdf083ff91fe751b2324a87175e32f7f247978d"
+      },
+      {
+        "module": "Exit",
+        "path": "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "caeb65213c91aa70d70a7c79ae4024884d9efbc99c60f7259a4544bdfee7cef0"
+      },
+      {
+        "module": "Allocation / M",
+        "path": "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "c10fefd51dd1c2cdd30d52aa7b51163f7f13d2cd0acef96af67ecad59ba3fe98"
+      },
+      {
+        "module": "Sizing",
+        "path": "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "38cdcd81b5e9db57f84105f0f9497f8ebfbdbeeac91688e741a66f8d8941a565"
+      },
+      {
+        "module": "Portfolio / Execution",
+        "path": "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "90271d5213b1a61380137d94f97929890bb6cdfcd117f7ba07463fe25e0aaae5"
+      }
+    ],
+    "verification": {
+      "precheck": "5caller fixtures PASS; exact oldH35 generic rule/parameters/owner unchanged.",
+      "postcheck": {
+        "state": "PASS",
+        "existing_complete_model_checks": [
+          "model-version",
+          "model-dependency",
+          "model-reference",
+          "model-ownership"
+        ],
+        "regressions": 235,
+        "actual_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reverse_completeness": "2new unique primary definitions with5refs each;6complete immediate successors;all inherited fields/Candidates/Freeze/deps exactly preserved."
+    },
+    "cases_declared": 6,
+    "original_controls_reference_only": true,
+    "economic_replay_performed": false,
+    "source_qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "adoption": false,
+    "job_complete": false
   }
 }

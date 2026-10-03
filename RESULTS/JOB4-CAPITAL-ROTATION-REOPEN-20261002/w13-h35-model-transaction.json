@@ -1,0 +1,120 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_H35_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W13_EXACT_H35_INTEGRATED_FORMATION",
+  "requires_model_version": true,
+  "candidate_formation_count": 2,
+  "baseline_change_count": 0,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_H35_FORMATION",
+  "primary_owner": "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+  "snapshots": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V14/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "359ac170c0714a5d1163b1f53dc95ce2d1b36bed2bedd5af9131a052bdef32fc"
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e744bcdbc59eaa7b1b886928fcdf083ff91fe751b2324a87175e32f7f247978d"
+    },
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "caeb65213c91aa70d70a7c79ae4024884d9efbc99c60f7259a4544bdfee7cef0"
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c10fefd51dd1c2cdd30d52aa7b51163f7f13d2cd0acef96af67ecad59ba3fe98"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "38cdcd81b5e9db57f84105f0f9497f8ebfbdbeeac91688e741a66f8d8941a565"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "90271d5213b1a61380137d94f97929890bb6cdfcd117f7ba07463fe25e0aaae5"
+    }
+  ],
+  "records": [
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_H35_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "candidate_id": "JOB4_H35_INTEGRATED_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+        "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_H35_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "candidate_id": "JOB4_H35_INTEGRATED_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+        "stage": "EXACT_PREDECLARED_H35_INTEGRATION",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    }
+  ],
+  "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+  "state": "COMPLETE_MODEL_TRANSACTION__EXISTING_POSTCHECKS_PASS",
+  "validation": {
+    "precheck": "5caller fixtures PASS; exact oldH35 generic rule/parameters/owner unchanged.",
+    "postcheck": {
+      "state": "PASS",
+      "existing_complete_model_checks": [
+        "model-version",
+        "model-dependency",
+        "model-reference",
+        "model-ownership"
+      ],
+      "regressions": 235,
+      "actual_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reverse_completeness": "2new unique primary definitions with5refs each;6complete immediate successors;all inherited fields/Candidates/Freeze/deps exactly preserved."
+  },
+  "uses_2026_outcomes": false,
+  "job_complete": false,
+  "adoption": false
+}

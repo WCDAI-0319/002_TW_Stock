@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W13_BAND_NEIGHBORHOOD_COMPARISON_DONE__SAME_LOCK_ACTIVE
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W13_H35_MODEL_FORMED__SAME_LOCK_ACTIVE
 job_status: JOB4__ACTIVE
 
 Task `JOB4-CAPITAL-ROTATION-REOPEN-20261002` / token JOB4CAPROT1 continues on original RUNNING lock ac1177d1, input cf889a94, base 5f928e92 and TW_10 thread 01a0f953 with gpt-6.1-sol/xhigh. The coordinator's six-file grant 65cdce5b at 21b7a6e9 authorizes exact scope receipt verification and four fixed Job4.5 governance fixture modules. No acquisition preflight or new writer was used.
@@ -78,3 +78,5 @@ W13 local band-parameter neighborhood:12 new integrated numerical identities on2
 Routing48cost result main5c759718 exactCI37133592282 succeeds; band-neighborhood formation main3b3018b3 exactCI37133832728 succeeds. Checked registrationb7ff9162 and INITIAL reservationf18cad27202d4689b315c3753f39599e at dispatch106d5550 preserve old eventprefix/immutableplan/counters,journal18events INFLIGHT. Actual child34416 currently50/2194sessions(2017-03-22),36active,0blocked. Scientific source frozen at3b3018b3,planv78; full result unobserved. Same originalTask/input/base/lock/TW_10 ACTIVE; no re-preflight,new writer,guard relaxation oradoption. Remaining exactH35,actualfundingexclusion,robustness/economicdispositions/fullW14review proceed after genuine result; ignored preparation is not execution.
 
 W13_BAND_NEIGHBORHOOD_COMPARISON actual original INITIAL RESULT completes36/36cases,2194sessions,exit0,zero failures. Seven canonical output hashes/rows/fees/actions/15/G/Cash/promotion/metric/benchmark/four-grain observations PASS(max NAV error8.046627e-07). Exact result journalf7e9c390,events19; old immutableplan/eventprefix/counters preserved. Planv79 exact publication8d9892e3. Prior main94fe5c77 exactCI37134221656 succeeds. Results remainPIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY; diagnostic removal never becomes decision-time alpha. OriginalTask/input/base/lock/TW_10 ACTIVE; remaining research/robustness/economicdispositions/fullW14 independent/lifecycle/terminaltransport/CI/ACK continue. No adoption,source certification,exhaustion orJob completion.
+
+W13_H35_MODEL: actual2integrated formations,six complete adjacent snapshots and existing four full audits/235 regressions PASS. Planv84 exact906ae8749ce9173ce77ccf77362d08f661ec5162; actual6same-wallet cases remain. Prior definitions/negative evidence/guards/source qualifications/V4 incumbent unchanged. OriginalTask/input/base/lock/TW_10 ACTIVE; no adoption,exhaustion,Job completion or governance change.
