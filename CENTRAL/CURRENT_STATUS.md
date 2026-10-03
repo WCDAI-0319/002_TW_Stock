@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W13_H35_COMPARISON_INITIAL_INFLIGHT__SAME_LOCK_ACTIVE
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W13_H35_COMPARISON_DONE__SAME_LOCK_ACTIVE
 job_status: JOB4__ACTIVE
 
 Task `JOB4-CAPITAL-ROTATION-REOPEN-20261002` / token JOB4CAPROT1 continues on original RUNNING lock ac1177d1, input cf889a94, base 5f928e92 and TW_10 thread 01a0f953 with gpt-6.1-sol/xhigh. The coordinator's six-file grant 65cdce5b at 21b7a6e9 authorizes exact scope receipt verification and four fixed Job4.5 governance fixture modules. No acquisition preflight or new writer was used.
@@ -82,3 +82,5 @@ W13_BAND_NEIGHBORHOOD_COMPARISON actual original INITIAL RESULT completes36/36ca
 W13_H35_MODEL: actual2integrated formations,six complete adjacent snapshots and existing four full audits/235 regressions PASS. Planv84 exact906ae8749ce9173ce77ccf77362d08f661ec5162; actual6same-wallet cases remain. Prior definitions/negative evidence/guards/source qualifications/V4 incumbent unchanged. OriginalTask/input/base/lock/TW_10 ACTIVE; no adoption,exhaustion,Job completion or governance change.
 
 W13_H35_COMPARISON: actual originalINITIAL reservation1e7a05ddef32462687c187f278f09f73 atdispatch764175bc,PID30332,observed600sessions. Original eventprefix/immutableplan/counters preserved; exactsource maina506d411 CI37141402876PASS. Full result not yet observed; originalTask/input/base/lock/TW_10 remains ACTIVE. No new preflight,writer,adoption,exhaustion or terminal claim.
+
+W13_H35_COMPARISON actual original INITIAL RESULT completes6/6cases,2194sessions,exit0,zero failures. Seven canonical output hashes/rows/fees/actions/15/G/Cash/promotion/metric/benchmark/four-grain observations PASS(max NAV error2.1420419e-07). Exact result journal21f6a11f,events22; old immutableplan/eventprefix/counters preserved. Planv85 exact publication807d8aef. Prior maindbf94f74 exactCI37141905174 succeeds. Results remainPIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY; diagnostic removal never becomes decision-time alpha. OriginalTask/input/base/lock/TW_10 ACTIVE; remaining research/robustness/economicdispositions/fullW14 independent/lifecycle/terminaltransport/CI/ACK continue. No adoption,source certification,exhaustion orJob completion.
