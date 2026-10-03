@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "bdbff7d94c23c4c4957f6a36c6c7d83e55f4aa7b",
-    "execution_plan_version": "73",
-    "execution_plan_sha256": "fa5fe2710c63bff859b71807b48ce5477e819bf9bbd4d9a01886abd88e0ff936",
-    "execution_plan_dispatch_commit": "96360c807b95f85f79a95202851413644e932cc6"
+    "execution_plan_blob": "ca03386bde04f8f0c79e0e03e5d24af75ccd117c",
+    "execution_plan_version": "78",
+    "execution_plan_sha256": "23e6ea9826f779d991280ee4b1f688f430f981ca13384a57ee6bbe00d469d334",
+    "execution_plan_dispatch_commit": "189d8a7d77a23bda0fe41daf4495b34e30c96ccf"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21731,5 +21731,77 @@
       "Robustness/economic dispositions/full W14 source and lifecycle",
       "Independent/Jev review/terminal CI/ACK"
     ]
+  },
+  "w13_band_neighborhood_formation": {
+    "state": "DEFINED_AND_MODEL_REGISTERED_FULL_REPLAY_REMAINS",
+    "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+    "transaction_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+    "plan_publication": "189d8a7d77a23bda0fe41daf4495b34e30c96ccf",
+    "candidate_formation_count": 12,
+    "snapshots": [
+      {
+        "module": "Select",
+        "path": "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "4dd6f0b7d4e41d2ca891fe83b3e2f216c73b27bf59550e8e379106433cd3fdfe"
+      },
+      {
+        "module": "Entry",
+        "path": "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "de737ecb22f372ccbb8486f4f18a48cf680902905b7696e599c95847698d25ef"
+      },
+      {
+        "module": "Exit",
+        "path": "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "42a2423f0e204b8ad7fa6cbed5856f82768343374d667aad93b630938d52c11e"
+      },
+      {
+        "module": "Allocation / M",
+        "path": "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "e0423f72c0acbfb265ccc83db05f43299cfe38b084686b75b069acb4c85539d1"
+      },
+      {
+        "module": "Sizing",
+        "path": "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "77978ca247006c6d5c78feee0f359a268185515494743f75f16ffc54e9ccd893"
+      },
+      {
+        "module": "Portfolio / Execution",
+        "path": "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "5c6cabbe37d9e56fd4fb8d4f63fa979d97127f3aa20ee951978d63d0a302dfe5"
+      }
+    ],
+    "verification": {
+      "precheck": "5caller fixtures PASS; original G-feasible component canonical owner unchanged.",
+      "postcheck": {
+        "state": "PASS",
+        "existing_complete_model_checks": [
+          "model-version",
+          "model-dependency",
+          "model-reference",
+          "model-ownership"
+        ],
+        "regressions": 230,
+        "actual_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reverse_completeness": "12new unique primary definitions with5refs each;6complete immediate successors;all inherited fields/Candidates/Freeze/deps exactly preserved."
+    },
+    "cases_declared": 36,
+    "original_controls_reference_only": true,
+    "economic_replay_performed": false,
+    "source_qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "adoption": false,
+    "job_complete": false
   }
 }

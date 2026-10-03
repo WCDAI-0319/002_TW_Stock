@@ -1,0 +1,354 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_BAND_NEIGHBORHOOD_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W13_LOCAL_BAND_NEIGHBORHOOD_FORMATION",
+  "requires_model_version": true,
+  "candidate_formation_count": 12,
+  "baseline_change_count": 0,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMATION",
+  "primary_owner": "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+  "snapshots": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V13/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4dd6f0b7d4e41d2ca891fe83b3e2f216c73b27bf59550e8e379106433cd3fdfe"
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "de737ecb22f372ccbb8486f4f18a48cf680902905b7696e599c95847698d25ef"
+    },
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "42a2423f0e204b8ad7fa6cbed5856f82768343374d667aad93b630938d52c11e"
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e0423f72c0acbfb265ccc83db05f43299cfe38b084686b75b069acb4c85539d1"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77978ca247006c6d5c78feee0f359a268185515494743f75f16ffc54e9ccd893"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5c6cabbe37d9e56fd4fb8d4f63fa979d97127f3aa20ee951978d63d0a302dfe5"
+    }
+  ],
+  "records": [
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 50.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 50.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 10.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 50.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 10.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 50.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 50.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 50.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 10.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 50.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 10.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_BAND_NEIGHBORHOOD_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 50.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+        "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+        "neighborhood_parent_definition": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"
+      }
+    }
+  ],
+  "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+  "state": "COMPLETE_MODEL_TRANSACTION__EXISTING_POSTCHECKS_PASS",
+  "validation": {
+    "precheck": "5caller fixtures PASS; original G-feasible component canonical owner unchanged.",
+    "postcheck": {
+      "state": "PASS",
+      "existing_complete_model_checks": [
+        "model-version",
+        "model-dependency",
+        "model-reference",
+        "model-ownership"
+      ],
+      "regressions": 230,
+      "actual_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reverse_completeness": "12new unique primary definitions with5refs each;6complete immediate successors;all inherited fields/Candidates/Freeze/deps exactly preserved."
+  },
+  "uses_2026_outcomes": false,
+  "job_complete": false,
+  "adoption": false
+}

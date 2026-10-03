@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V12/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V15/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V13/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V16/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V20/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V21/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V29/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V18/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V30/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V19/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -70,3 +70,5 @@ W13 source-clock correction retains the fixed33 research identities and records3
 W13 separately forms post-native-Exit Main seed/refill in Allocation V28 and36 initial matched routing/Activation/hysteresis/band cells in Portfolio Execution V32. Other module occurrences reference those unique definitions. The literal V1 refill,all prior Candidates/lanes/Freeze/dependencies and V4 baseline remain unchanged. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json`. Economic evidence remains pending.
 
 W13 separately forms the G-feasible routine-band execution component and12 integrated cells in Portfolio Execution V33,with canonical module references. Twelve prior nominal band Candidates retain exact definitions and receive source-evidenced fail-closed dispositions. All other prior truth/Freeze/dependencies and V4 baseline remain unchanged. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json`. Full new5/10/25bps evidence remains pending.
+
+W13 local band-parameter neighborhoods form12 new identities in PortfolioExecutionV34 with canonical downstream refs. Canonical G-feasible component remains originalV33 reference; every inherited Candidate/Freeze/lane/dependency and V4 baseline unchanged. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json`. Full5/10/25bps replay pending.
