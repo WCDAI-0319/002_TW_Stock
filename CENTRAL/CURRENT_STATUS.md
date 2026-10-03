@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W4_MODEL_CI_PASS__TEXT_IDENTITY_LOCAL_PASS__PUBLICATION_PENDING__W5_NEXT
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W4_MODEL_CI_PASS__TEXT_IDENTITY_PUBLICATION_PASS__EXACT_CI_PENDING__W5_NEXT
 job_status: JOB4__ACTIVE
 
 Task `JOB4-CAPITAL-ROTATION-REOPEN-20261002` / token JOB4CAPROT1 continues on original RUNNING lock ac1177d1, input cf889a94, base 5f928e92 and TW_10 thread 01a0f953 with gpt-6.1-sol/xhigh. The coordinator's six-file grant 65cdce5b at 21b7a6e9 authorizes exact scope receipt verification and four fixed Job4.5 governance fixture modules. No acquisition preflight or new writer was used.
@@ -17,4 +17,4 @@ Executor boundary: ACTIVE on the original RUNNING lock. Coordinator grant JOB4_T
 
 Final local verification: Planner 51, responsibility 106 and governance 215 PASS; the real 12-effect checkout projection PASS and seven authority/hash/receipt negative cases reject. The existing terminal verifier clears the byte mismatch and still rejects the unfinished work ledger. Exact W4 main 41e7feaaf187b69b36fa60b3ac517d58abc0026b CI 37054668082 succeeds. Original blocker findings remain historical evidence in the canonical task report.
 
-Next: publish this two-file repair, consume its exact one-use grant, refresh affected source checks through the existing Planner publication, then continue W5-W14. Task COMPLETE is not Job COMPLETE; research/economic replay and terminal gates remain outstanding.
+Repair main d96d3188c1421d487a6db89a9e46cd75515cc503 is published. Grant consumption is dispatch 0bae9ff1b9d16cda57fe02ecf6e13fe803f631d4, count one; normal source refresh publishes v27 at dfe4266fe2ba97f4bcf6ffe7783bcc86a9147f92. Actual RUNNING package verification passes. Next: obtain exact pushed-SHA CI, then continue W5-W14. Task COMPLETE is not Job COMPLETE; research/economic replay and terminal gates remain outstanding.

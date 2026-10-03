@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "TERMINAL_TEXT_IDENTITY_REPAIR_LOCAL_PASS__PUBLICATION_PENDING__W5_NEXT",
+  "latest_stage": "TERMINAL_TEXT_IDENTITY_PUBLICATION_PASS__EXACT_CI_PENDING__W5_NEXT",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -591,7 +591,7 @@
       "tools/execution_planner.py",
       "tests/test_execution_planner.py"
     ],
-    "status": "LOCAL_PASS__CONSUMPTION_PENDING",
+    "status": "EXACT_CONSUMPTION_AND_PLAN_PUBLICATION_PASS__EXACT_CI_PENDING",
     "identity_rule": "Valid UTF-8 known text suffixes normalize CRLF to LF only; binary, NUL and invalid UTF-8 remain raw exact. Substantive text changes fail closed.",
     "legacy_receipt_rule": "12 original raw receipts and complete original unit records remain unchanged. Exact task-bound canonical Git blob and text hash references are owned only by this grant consumption receipt; no content copy or second checker.",
     "local_validation": {
@@ -630,7 +630,31 @@
       "binary raw identity",
       "governance/policy/workflow/Git settings"
     ],
-    "next": "Consume exact grant once, normal affected-source check refresh/publication, obtain exact-SHA CI, continue W5-W14 on original RUNNING lock."
+    "next": "Consume exact grant once, normal affected-source check refresh/publication, obtain exact-SHA CI, continue W5-W14 on original RUNNING lock.",
+    "main_checkpoint": "d96d3188c1421d487a6db89a9e46cd75515cc503",
+    "consumption_commit": "0bae9ff1b9d16cda57fe02ecf6e13fe803f631d4",
+    "consumed_grant_blob": "89b6458d75229db15cedaa7e80bcdea9a51c8b13",
+    "count": 1,
+    "normal_check_refresh": {
+      "version": 27,
+      "parent_plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact terminal text grant 67426127 consumed once at 0bae9ff1b9d16cda57fe02ecf6e13fe803f631d4; refresh affected source checks only, preserve original unit records, raw receipts, histories, counters and all acceptance predicates.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": null
+    },
+    "plan_publication": "dfe4266fe2ba97f4bcf6ffe7783bcc86a9147f92",
+    "plan_blob": "959f4f79c3c071463ed88768529cbdf4334d9b01",
+    "plan_version": 27,
+    "actual_running_package": {
+      "status": "PASS",
+      "plan_sha256": "d83aa2d4a98bc5d6d4e45121e9e8402866b83c16fe26160e64275a1053ed9830",
+      "version": 27,
+      "mode": "STRUCTURAL_VERIFY_ONLY",
+      "fresh_execution": false
+    }
   },
   "w4_checkpoint_ci": {
     "id": 37054668082,
