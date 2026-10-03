@@ -19569,6 +19569,13 @@
     "selected_existing_helpers": "PASS",
     "terminal_lifecycle_audit": "PENDING",
     "independent_review": "PENDING",
-    "job_complete": false
+    "job_complete": false,
+    "ci_failure_and_repair": {
+      "run": 37094119541,
+      "main": "1be3eb0a68656b8a4462cc16c728d341d4021fdd",
+      "exact_error": "thin pointer duplicates rule ownership: model_lifecycle_checkpoint",
+      "repair": "Remove the unsupported pointer key. Existing CURRENT_STATUS/RESULTS evidence pointers and model_lifecycle_evidence retain the checkpoint. No checker/schema/policy change.",
+      "new_exact_ci": "PENDING"
+    }
   }
 }
