@@ -4,8 +4,10 @@ Pure transitions do not grant command, writer, research or reset authority.
 Production reservations use the checked, exact-ref activity publisher.
 """
 from __future__ import annotations
-import base64,copy,hashlib,json,re,subprocess,unicodedata,uuid
+import base64,copy,hashlib,json,re,subprocess,sys,unicodedata,uuid
 from pathlib import Path
+if __package__ in (None,''):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 try:
     from tools.runtime_levels import routing_settings,native_runtime
     from tools.execution_readiness import assess_identity
@@ -82,14 +84,49 @@ def initialize(binding,plan,retry_limit=None):
     return {'schema_version':1,'binding':dict(binding),'plan':copy.deepcopy(plan),'automatic_retries':ceiling,'events':[]}
 
 
+def effective_plan(ledger):
+    """Project registered definitions without rewriting the original plan."""
+    result=copy.deepcopy(ledger['plan'])
+    for event in ledger['events']:
+        if event['kind']=='REGISTER_WORK_UNIT':
+            name=event['unit']
+            if name in result:raise RetryError('duplicate registered unit')
+            result[name]=copy.deepcopy(event['definition'])
+    return result
+
+
+def register_work_unit(ledger,unit,publication,grant_publication,argv,repo):
+    """Append one checked compiled unit; this is never a new retry-plan owner."""
+    from tools.execution_planner import checked_retry_registration
+    proof=checked_retry_registration(repo,ledger,unit,publication,grant_publication,argv)
+    definition=proof['definition'];existing=effective_plan(ledger)
+    if unit in existing:raise RetryError('duplicate registered unit')
+    candidate={**existing,unit:definition}
+    initialize(ledger['binding'],candidate,ledger['automatic_retries'])
+    # A renamed goal, output or command cannot launder an existing budget.
+    commands={tuple(x.replace('\\','/').casefold() for x in p['argv'])
+        for row in existing.values() for p in row['paths'].values() if p.get('argv')}
+    for row in existing.values():
+        if (normalize(row['goal'])==normalize(definition['goal']) or
+                _scope_identity(row['scope_paths'])==_scope_identity(definition['scope_paths'])):
+            raise RetryError('cosmetic work/goal/scope registration')
+    if any(tuple(x.replace('\\','/').casefold() for x in p['argv']) in commands
+           for p in definition['paths'].values() if p.get('argv')):
+        raise RetryError('existing command cannot acquire another unit budget')
+    return _append(ledger,{'kind':'REGISTER_WORK_UNIT','unit':unit,
+        'publication_commit':publication,'grant_publication_commit':grant_publication,
+        'argv':list(argv),**copy.deepcopy(proof)})
+
+
 def identity(ledger,unit,root,path):
-    unit=_names(ledger['plan'],unit);plan=ledger['plan'][unit]
+    rows=effective_plan(ledger);unit=_names(rows,unit);plan=rows[unit]
     return unit,_names(plan['roots'],root),_names(plan['paths'],path)
 
 
 def inspect(ledger,unit,root,path):
     unit,root,path=identity(ledger,unit,root,path);generation='initial';attempts=[];pending=None
     for event in ledger['events']:
+        if event['kind']=='REGISTER_WORK_UNIT':continue
         if (event['unit'],event['root'])!=(unit,root):continue
         if event['kind']=='CAUSAL_INPUT_CHANGED':
             generation=digest(event);attempts=[];pending=None
@@ -102,12 +139,12 @@ def inspect(ledger,unit,root,path):
     state='INFLIGHT' if pending else ('SUCCEEDED' if attempts and attempts[-1]['result']['exit_code']==0 else
         'EXHAUSTED' if len(attempts)>=ledger['automatic_retries']+1 else 'AVAILABLE')
     return {'unit':unit,'root':root,'path':path,'generation':generation,'state':state,'attempts':attempts,
-            'cause':ledger['plan'][unit]['roots'][root]['cause']}
+            'cause':effective_plan(ledger)[unit]['roots'][root]['cause']}
 
 
 def _require_unit_idle(ledger,unit):
-    for root_id in ledger['plan'][unit]['roots']:
-        for path_id in ledger['plan'][unit]['paths']:
+    for root_id in effective_plan(ledger)[unit]['roots']:
+        for path_id in effective_plan(ledger)[unit]['paths']:
             if inspect(ledger,unit,root_id,path_id)['state']=='INFLIGHT':
                 raise RetryError('INFLIGHT work-unit action must be resolved before replacement/retry/reset')
 
@@ -129,7 +166,7 @@ def reserve(ledger,unit,root,path):
     state=inspect(ledger,unit,root,path)
     _require_unit_idle(ledger,state['unit'])
     if state['state']!='AVAILABLE':raise RetryError(state['state']+'; no same-path attempt')
-    plan=ledger['plan'][state['unit']]['paths'][state['path']]
+    plan=effective_plan(ledger)[state['unit']]['paths'][state['path']]
     if plan['disposition']!='AUTHORIZED_ACTIONABLE':raise RetryError('path is not already-authorized/actionable')
     event={'kind':'RESERVE','unit':state['unit'],'root':state['root'],'path':state['path'],
         'attempt':len(state['attempts']),'attempt_name':'INITIAL' if not state['attempts'] else 'RETRY_'+str(len(state['attempts'])),
@@ -150,7 +187,7 @@ def record_result(ledger,receipt,exit_code,evidence):
 def causal_input_changed(ledger,unit,root,path,input_path,observed_hash,observed_value,reason):
     state=inspect(ledger,unit,root,path)
     _require_unit_idle(ledger,state['unit'])
-    facts=ledger['plan'][state['unit']]['roots'][state['root']].get('causal_inputs',{})
+    facts=effective_plan(ledger)[state['unit']]['roots'][state['root']].get('causal_inputs',{})
     if input_path not in facts or not reason:raise RetryError('new evidence must be a plan-declared causal input')
     prior=facts[input_path]
     for event in ledger['events']:
@@ -195,7 +232,7 @@ def user_reopen(ledger,unit,root,path,ingress_text,grant_blob,nonce):
 def after_exhaustion(ledger,unit,root,path):
     state=inspect(ledger,unit,root,path)
     if state['state']!='EXHAUSTED':raise RetryError('path not exhausted')
-    paths=ledger['plan'][state['unit']]['paths'];alternatives=[]
+    paths=effective_plan(ledger)[state['unit']]['paths'];alternatives=[]
     for name,item in paths.items():
         if name==state['path']:continue
         other=inspect(ledger,state['unit'],state['root'],name)
@@ -232,15 +269,19 @@ def validate_transition(before,after,repo,ingress_text=''):
     else:
         if after['events'][:-1]!=before['events'] or len(after['events'])!=len(before['events'])+1:
             raise RetryError('one immutable journal append required')
-        event=after['events'][-1];args=[event['unit'],event['root'],event['path']]
-        if event['kind']=='RESERVE':
+        event=after['events'][-1]
+        args=[event['unit'],event.get('root'),event.get('path')]
+        if event['kind']=='REGISTER_WORK_UNIT':
+            expected=register_work_unit(before,event['unit'],event['publication_commit'],
+                event['grant_publication_commit'],event['argv'],repo)
+        elif event['kind']=='RESERVE':
             expected,receipt=reserve(before,*args);expected['events'][-1]['reservation_id']=event['reservation_id']
             if not re.fullmatch('[0-9a-f]{32}',event['reservation_id']):raise RetryError('invalid reservation')
         elif event['kind']=='RESULT':
             prior=inspect(before,*args)['attempts'][-1]['reservation']
             expected=record_result(before,prior,event['exit_code'],event['evidence'])
         elif event['kind']=='CAUSAL_INPUT_CHANGED':
-            fact=before['plan'][args[0]]['roots'][args[1]]['causal_inputs'][event['input_path']]
+            fact=effective_plan(before)[args[0]]['roots'][args[1]]['causal_inputs'][event['input_path']]
             actual_hash,value=_causal_fact(repo,event['input_path'],fact)
             if actual_hash!=event['observed_hash'] or json.dumps(value,sort_keys=True)!=json.dumps(event['observed_value'],sort_keys=True):
                 raise RetryError('new causal fact/bytes not independently verified')

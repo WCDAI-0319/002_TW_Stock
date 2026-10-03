@@ -2,6 +2,7 @@
 import unittest
 import copy,hashlib,json,subprocess,sys,tempfile,os,re
 from pathlib import Path
+from unittest.mock import patch
 from tools import job_controller
 from tools.work_unit_router import WorkUnit, route_work_unit, PROFILES, NON_AUTOMATIC
 from tools.retry_guard import (RetryError,initialize,reserve,record_result,inspect,
@@ -207,6 +208,67 @@ class DurableRetryTests(unittest.TestCase):
         self.assertEqual('EVIDENCE_BLOCKER',retry_disposition(ledger,request)['action'])
         routed=route_work_unit(WorkUnit('U','FIXTURE','Route retry','governance_repair'),continuing_owner_handle='original',retry_request=request,retry_accounting=ledger)
         self.assertEqual('EVIDENCE_BLOCKER',routed['retry_disposition']['action'])
+
+
+class AppendRegistrationTests(unittest.TestCase):
+    def setUp(self):
+        self.ledger=failed(initialize(BINDING,plan()))
+        self.definition={'goal':'Evaluate a distinct compiled protocol', 'scope_paths':['distinct.json'],
+            'roots':{'R':{'cause':'Execute distinct source-bound protocol'}},
+            'paths':{'A':{'mechanism':'distinct compiled source','assumption':'exact legal inputs',
+                'disposition':'AUTHORIZED_ACTIONABLE','unblock':'lawful scoped causal repair',
+                'argv':[sys.executable,'-m','CODE.research.distinct','--repo',str(ROOT)]}}}
+        self.proof={'definition':self.definition,'plan_blob':'d'*40}
+
+    def register(self,ledger=None):
+        from tools.retry_guard import register_work_unit
+        with patch('tools.execution_planner.checked_retry_registration',return_value=self.proof):
+            return register_work_unit(ledger or self.ledger,'NEW','e'*40,'f'*40,
+                self.definition['paths']['A']['argv'],ROOT)
+
+    def test_append_preserves_original_plan_and_failed_event_prefix(self):
+        after=self.register()
+        self.assertEqual(self.ledger['plan'],after['plan'])
+        self.assertEqual(self.ledger['events'],after['events'][:-1])
+        with patch('tools.execution_planner.checked_retry_registration',return_value=self.proof):
+            self.assertTrue(validate_transition(self.ledger,after,ROOT))
+        proposed,receipt=reserve(after,'NEW','R','A')
+        self.assertEqual('INITIAL',receipt['attempt_name'])
+        self.assertTrue(validate_transition(after,proposed,ROOT))
+        self.assertEqual(1,len(inspect(proposed,'U','R','A')['attempts']))
+        self.assertEqual('INFLIGHT',inspect(proposed,'NEW','R','A')['state'])
+
+    def test_old_plan_events_and_ceiling_mutations_fail_closed(self):
+        for mutate in (lambda x:x['plan']['U'].update(goal='replacement'),
+                       lambda x:x['events'][0].update(attempt=0,argv=['changed']),
+                       lambda x:x.update(automatic_retries=999)):
+            after=self.register();mutate(after)
+            with patch('tools.execution_planner.checked_retry_registration',return_value=self.proof),self.assertRaises(RetryError):
+                validate_transition(self.ledger,after,ROOT)
+
+    def test_duplicate_identity_goal_scope_alias_and_command_rejected(self):
+        for field,value in [('aliases',['same work']),('goal',' Verify fixture cause!!! '),
+                            ('scope_paths',['./FIXTURE.JSON'])]:
+            with self.subTest(field=field):
+                old=copy.deepcopy(self.definition);self.definition[field]=value
+                with self.assertRaises(RetryError):self.register()
+                self.definition.clear();self.definition.update(old)
+        self.definition['paths']['A']['argv']=plan()['U']['paths']['A']['argv']
+        with self.assertRaises(RetryError):self.register()
+
+    def test_registered_definition_cannot_be_replaced_or_renamed(self):
+        after=self.register()
+        with self.assertRaises(RetryError):self.register(after)
+        proposed,receipt=reserve(after,'NEW','R','A')
+        proposed['events'][2]['definition']['paths']['A']['argv']=['changed']
+        with self.assertRaises(RetryError):validate_transition(after,proposed,ROOT)
+
+    def test_registered_unit_retains_exact_three_attempt_ceiling(self):
+        ledger=self.register()
+        for _ in range(3):ledger=failed(ledger,'NEW','R','A')
+        self.assertEqual('EXHAUSTED',inspect(ledger,'NEW','R','A')['state'])
+        with self.assertRaises(RetryError):reserve(ledger,'NEW','R','A')
+        self.assertEqual('AVAILABLE',inspect(ledger,'U','R','A')['state'])
 
 
 class LevelMappingTests(unittest.TestCase):

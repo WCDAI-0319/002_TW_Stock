@@ -648,6 +648,164 @@ class BoundedRepairScopeTests(unittest.TestCase):
                 self.save(path, original)
 
 
+class RetryAppendAuthorityTests(unittest.TestCase):
+    """Disposable Git objects prove exact grant, journal and four-file scope."""
+    def setUp(self):
+        from tools.retry_guard import initialize,register_work_unit,encode,digest
+        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
+        self.git('init','-b','main');self.git('config','user.email','fixture@example.invalid')
+        self.git('config','user.name','retry append fixture');self.git('config','core.autocrlf','false')
+        self.save('CENTRAL/CODEX_INPUT.md','fixture exact input')
+        for path in planner.RETRY_APPEND_PATHS:self.save(path,'original source\n')
+        self.base=self.commit('initial exact source');blob=self.git('rev-parse',self.base+':CENTRAL/CODEX_INPUT.md')
+        self.binding={**metadata(),'base_commit':self.base,'input_blob':blob,'execution_checkout':str(self.root)}
+        self.state={'status':'RUNNING','executor_status':'ACTIVE','task_id':self.binding['task_id'],
+            'running_input_blob':blob,'running_main_base':self.base,'executor_thread_id':self.binding['executor_thread_id'],
+            'execution_checkout':str(self.root)}
+        self.save_state();self.lock=self.commit('original RUNNING')
+        row=unit('NEW',mutation='RESULTS/new.json');row['argv']=[sys.executable,'fixture-command.py']
+        md={**metadata(),'dispatch_base_commit':self.base,'input_blob':blob,'execution_checkout':str(self.root)}
+        self.plan=planner.compile_plan(ROOT,md,intent(),{'reads':[],'validations':[],'artifacts':[],
+            'mutations':row['mutates']},units=[row])
+        self.binding=self.plan['binding']
+        self.plan_path='TEMPORARY/'+self.binding['task_id']+'/execution-plan.json'
+        self.save_json(self.plan_path,self.plan);plan_blob=self.git('hash-object','-w',self.plan_path)
+        journal=initialize({'task_id':self.binding['task_id'],'input_blob':blob,'base':self.base,'ingress_blob':'c'*40},
+            {'OLD':{'goal':'Old protocol','scope_paths':['old.json'],'roots':{'R':{'cause':'old cause'}},
+                'paths':{'A':{'mechanism':'old','assumption':'old inputs','disposition':'AUTHORIZED_ACTIONABLE',
+                    'argv':['old-command'],'unblock':'old unblock'}}}},2)
+        self.before=journal;self.state.update(execution_plan_path=self.plan_path,execution_plan_blob=plan_blob,
+            execution_plan_version=str(self.plan['version']),execution_plan_sha256=self.plan['plan_sha256'],retry_accounting_b64=encode(journal))
+        self.save_state();self.parent=self.commit('pending original journal')
+        self.path='DATA/Download/'+self.binding['task_id']+'/retry-append.json'
+        self.grant={'schema_version':1,'kind':'USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR','authorization_id':'FIXTURE_APPEND',
+            'task_id':self.binding['task_id'],'current_input_blob':blob,'running_main_base':self.base,
+            'executor_thread_id':self.binding['executor_thread_id'],'execution_checkout':str(self.root),
+            'target_repo':self.binding['target_repo'],'preserve_status':'RUNNING','preserve_research_intent':True,
+            'preserve_job':self.binding['mainline_job'],'original_lock_commit':self.lock,
+            'observed_main_head':self.base,'expected_dispatch_head':self.parent,
+            'user_authority':{'source':'DIRECT_USER_MESSAGE','original_user_message':'Go'},
+            'no_new_top_level_task':True,'no_second_preflight':True,'no_retry_budget_reset':True,
+            'preserve_execution_plan':{'path':self.plan_path,'blob':plan_blob,'version':self.plan['version'],'sha256':self.plan['plan_sha256']},
+            'one_time_bounded_repair':{'authorized':True,'max_consumptions':1,
+                'allowed_main_paths':sorted(planner.RETRY_APPEND_PATHS),
+                'allowed_control_plane_paths':['CENTRAL/CODEX_JOB_STATE.md',self.path]}}
+        self.save_json(self.path,self.grant);self.original_blob=self.git('hash-object','-w',self.path)
+        self.state.update(retry_journal_append_grant=self.path,retry_journal_append_grant_blob=self.original_blob,
+            retry_journal_append_grant_consumed='false',retry_journal_append_authorization_id='FIXTURE_APPEND')
+        self.save_state();self.publication=self.commit('exact append authorization')
+        with patch.object(planner,'_policy',return_value=planner._policy(ROOT)):
+            definition=planner._compiled_retry_definition(self.root,self.plan,'NEW',row['argv'])
+        self.event={'kind':'REGISTER_WORK_UNIT','unit':'NEW','definition':definition,'argv':row['argv'],
+            'publication_commit':self.publication,'grant_publication_commit':self.publication,
+            'plan_blob':plan_blob,'plan_sha256':self.plan['plan_sha256'],
+            'unit_sha256':planner.digest(self.plan['units_by_id']['NEW']),
+            'original_lock_commit':self.lock,'authorization_blob':self.original_blob}
+        self.after=copy.deepcopy(journal);self.after['events'].append(self.event)
+        self.git('read-tree',self.base)
+        for path in planner.RETRY_APPEND_PATHS:self.save(path,'repaired source\n');self.git('add',path)
+        tree=self.git('write-tree');self.checkpoint=self.git('commit-tree',tree,'-p',self.base,'-m','four file repair')
+        self.git('read-tree',self.publication)
+        self.receipt={**copy.deepcopy(self.grant),'consumption':{'count':1,'original_authorization_blob':self.original_blob,
+            'main_checkpoint':self.checkpoint,'changed_main_paths':sorted(planner.RETRY_APPEND_PATHS),
+            'retry_journal_before_sha256':digest(self.before),'retry_journal_registered_sha256':digest(self.after),
+            'registered_unit':'NEW'}}
+        self.proof={'dispatch_lock_commit':self.lock,'retry_journal_append_grant_publication_commit':self.publication,
+            'retry_journal_append_original_authorization_blob':self.original_blob,
+            'retry_journal_append_authorization_id':'FIXTURE_APPEND'}
+        self.republish()
+
+    def tearDown(self):self.temp.cleanup()
+    def git(self,*args):return subprocess.check_output(['git',*args],cwd=self.root,stderr=subprocess.PIPE).decode().strip()
+    def save(self,path,text):
+        p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf8')
+    def save_json(self,path,value):self.save(path,json.dumps(value,indent=2)+'\n')
+    def save_state(self):self.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+    def commit(self,message):self.git('add','.');self.git('commit','-m',message);return self.git('rev-parse','HEAD')
+    def republish(self):
+        from tools.retry_guard import encode
+        self.save_json(self.path,self.receipt);blob=self.git('hash-object','-w',self.path)
+        self.state.update(retry_journal_append_grant_blob=blob,retry_journal_append_grant_consumed='true',
+            retry_accounting_b64=encode(self.after));self.save_state()
+        self.proof.update(retry_journal_append_grant_blob=blob,
+            retry_journal_append_consumption_commit=self.commit('consumption fixture'))
+    def verify(self):
+        with patch.object(planner,'_policy',return_value=planner._policy(ROOT)):
+            return planner._retry_append_repair(self.root,self.plan,self.proof)
+
+    def test_exact_four_file_consumption_passes(self):
+        replacements,base,paths=self.verify()
+        self.assertEqual(planner.RETRY_APPEND_PATHS,paths);self.assertEqual(self.base,base)
+        self.assertEqual(4,len(replacements))
+
+    def test_absent_grant_does_not_add_scope(self):
+        self.assertEqual(({},None,set()),planner._retry_append_repair(self.root,self.plan,{}))
+
+    def test_foreign_authority_identity_and_duplicate_consumption_reject(self):
+        for field,bad in [('task_id','foreign'),('current_input_blob','e'*40),('executor_thread_id','foreign'),
+                          ('original_lock_commit','e'*40)]:
+            with self.subTest(field=field):
+                old=self.receipt[field];self.receipt[field]=bad;self.republish()
+                with self.assertRaises(planner.PlanError):self.verify()
+                self.receipt[field]=old
+        self.receipt['consumption']['count']=2;self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_old_plan_counter_events_and_new_event_tampering_reject(self):
+        for mutate in (lambda x:x['plan']['OLD'].update(goal='changed'),
+                       lambda x:x.update(automatic_retries=99),lambda x:x['events'].append({'kind':'RESULT'})):
+            old=copy.deepcopy(self.after);mutate(self.after);self.republish()
+            with self.assertRaises(planner.PlanError):self.verify()
+            self.after=old
+
+    def test_seventh_path_or_wrong_parent_and_byte_drift_reject(self):
+        self.receipt['consumption']['changed_main_paths'].append('tools/extra.py');self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+        self.receipt['consumption']['changed_main_paths'].pop();self.republish()
+        self.save('tools/retry_guard.py','drift')
+        with self.assertRaisesRegex(planner.PlanError,'bytes drift'):self.verify()
+
+    def test_registered_definition_and_published_intent_drift_reject(self):
+        from tools.retry_guard import digest
+        for field,bad in [('argv',['changed']),('plan_blob','e'*40),('authorization_blob','e'*40),
+                          ('grant_publication_commit','e'*40),('unit_sha256','e'*64)]:
+            with self.subTest(field=field):
+                old=copy.deepcopy(self.after);self.after['events'][-1][field]=bad
+                self.receipt['consumption']['retry_journal_registered_sha256']=digest(self.after);self.republish()
+                with self.assertRaises((planner.PlanError,subprocess.CalledProcessError)):self.verify()
+                self.after=old
+
+
+class RetryCompiledDefinitionTests(unittest.TestCase):
+    def setUp(self):
+        self.plan=compile_units();self.row=self.plan['units_by_id']['U1']
+        self.argv=[sys.executable,'-X','utf8','-m','CODE.research.job4_rotation_cost_stress','--repo',str(ROOT)]
+        self.row['reads']=['CODE/research/job4_rotation_cost_stress.py']
+
+    def test_exact_declared_source_command_passes(self):
+        d=planner._compiled_retry_definition(ROOT,self.plan,'U1',self.argv)
+        self.assertEqual(self.argv,d['paths']['CANONICAL_SOURCE_BOUND_ENGINE']['argv'])
+
+    def test_historical_definition_verification_is_independent_of_ci_checkout_and_python(self):
+        self.plan['binding']['execution_checkout']='C:/original-owner/repo'
+        argv=[r'C:\original-owner\python.exe',*self.argv[1:-1],r'C:\original-owner\repo']
+        d=planner._compiled_retry_definition(ROOT,self.plan,'U1',argv)
+        self.assertEqual(argv,d['paths']['CANONICAL_SOURCE_BOUND_ENGINE']['argv'])
+
+    def test_extra_knob_shell_unknown_source_and_foreign_checkout_reject(self):
+        for argv in (self.argv+['--cost','99'],[sys.executable,'-c','print(1)'],
+                     self.argv[:4]+['CODE.research.undeclared']+self.argv[5:],self.argv[:-1]+['foreign']):
+            with self.subTest(argv=argv),self.assertRaises(planner.PlanError):
+                planner._compiled_retry_definition(ROOT,self.plan,'U1',argv)
+
+    def test_out_of_intent_reserved_completed_and_unknown_unit_reject(self):
+        self.row['mutates']=['CENTRAL/WORKSPACE_POLICY.md'];self.row['side_effects']=self.row['mutates']
+        with self.assertRaises(planner.PlanError):planner._compiled_retry_definition(ROOT,self.plan,'U1',self.argv)
+        self.plan=compile_units();self.plan['ledger']['units']['U1']={'state':'DONE'}
+        for uid in ('U1','RENAMED'):
+            with self.assertRaises(planner.PlanError):planner._compiled_retry_definition(ROOT,self.plan,uid,self.argv)
+
+
 class TerminalTests(unittest.TestCase):
     def test_output_fingerprint_cannot_disagree_with_recorded_output(self):
         ledger = self.completed()
