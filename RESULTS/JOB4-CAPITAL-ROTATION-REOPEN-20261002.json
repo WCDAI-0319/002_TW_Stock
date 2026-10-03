@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W13_HEALTHY_ROUTING48_COST_PROTOCOL_VALIDATED__ECONOMIC_REPLAY_PENDING",
+  "latest_stage": "W13_HEALTHY_ROUTING48_COST_INITIAL_RUNNING__SAME_LOCK_ACTIVE",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -21520,7 +21520,13 @@
       "Neighborhood/jackpot/annual benchmark robustness",
       "Final economic disposition/model source coverage",
       "Full W14 lifecycle and independent/Jev review/terminal CI/ACK"
-    ]
+    ],
+    "exact_output_checkpoint_ci": {
+      "main_sha": "fa9a96f91242374fda5227b8304647430b6dcb96",
+      "run_id": 37124856773,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37124856773"
+    }
   },
   "w13_main_routing_cost_preparation": {
     "state": "DEFINITION_VALIDATED_FOR_EXECUTION__ECONOMIC_REPLAY_PENDING",
@@ -21544,6 +21550,68 @@
       "scientific_source_changed": false
     },
     "scientific_execution": false,
+    "job_complete": false,
+    "exact_output_checkpoint_ci": {
+      "main_sha": "0ea7a66c7fbd052b2041ef8bee9e26766141a8dc",
+      "run_id": 37125084561,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37125084561"
+    }
+  },
+  "w13_main_routing_cost_initial_launch": {
+    "state": "INITIAL_RUNNING_NOT_COMPLETE",
+    "source_main_sha": "0ea7a66c7fbd052b2041ef8bee9e26766141a8dc",
+    "exact_protocol_ci": {
+      "run_id": 37125084561,
+      "conclusion": "success"
+    },
+    "registration": {
+      "unit_id": "W13_MAIN_ROUTING_SURVIVOR_COST",
+      "plan_publication": "16f77d5fffb7d3a257308892755d404e8f379087",
+      "grant_publication": "492c665b11a919a885d7326196b14fa6e1dfb31a",
+      "registration_dispatch_commit": "3955aa7b82e66e662311974665b45c6aaf18c150",
+      "journal_sha256": "8a7ace8b0b24bc68155294d947bcb8517849d4b867375222a4a82ccaf7b77ad1",
+      "events": 14,
+      "original_events_and_plan_unchanged": true,
+      "state": "AVAILABLE",
+      "scientific_command_executed": false
+    },
+    "reservation": {
+      "kind": "RESERVE",
+      "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+      "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+      "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+      "attempt": 0,
+      "attempt_name": "INITIAL",
+      "reservation_id": "09eb56ec54274578a48bc19f9542fe35",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_extended_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--study",
+        "routing_cost"
+      ],
+      "generation": "initial"
+    },
+    "reservation_dispatch_commit": "70daf3339ee0f98b1540b5f176da70766469b230",
+    "journal_events": 15,
+    "journal_observation_sha256": "247d92b4e19e71cbbe785725d153630a0439abebfce2bdc22d72a04db603c8ec",
+    "prior_events_commands_and_counters_preserved": true,
+    "progress_observation": {
+      "event": "EXTENDED_STUDY_PROGRESS",
+      "study": "routing_cost",
+      "sessions": 300,
+      "date": "2018-03-27",
+      "active_cases": 48,
+      "blocked_cases": 0
+    },
+    "all48_alive_at_observation": true,
+    "full_economic_result": false,
+    "candidate_adoption": false,
     "job_complete": false
   }
 }
