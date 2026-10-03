@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W13_FIXED33_10BPS_SCREEN_COMPLETE__COST_PROTOCOL_PREPARED__NEW_UNIT_REGISTRATION_AUTHORITY_REQUIRED",
+  "latest_stage": "W13_COST_UNIT_REGISTERED__RETRY_APPEND_REPAIR_CONSUMED_ONCE__EXACT_CI_PENDING",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -159,29 +159,7 @@
     "Status": "PASS",
     "scope": "Six-file scope receipt and fixed Job4.5 fixture isolation; terminal research remains unfinished"
   },
-  "research_next": {
-    "W04_AUCTION_MODEL": "DONE",
-    "MODEL_COMPOSITION_WRITER": "OPEN_UNTIL_W14",
-    "W5_W14": "CONTINUING_SAME_LOCK",
-    "W0_W3_and_W4_numerical_component": "PRESERVED_NO_REPLAY",
-    "2026_outcomes_accessed": false,
-    "W4_model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
-    "W05_CONCENTRATION_ENGINE": "DONE",
-    "W05_CONCENTRATION_MODEL": "DONE",
-    "W6_next": "MAIN_IDLE_CAPITAL_ROUTING",
-    "W06_W08_ROUTING_ENGINE": "DONE",
-    "W06_W08_ROUTING_MODEL": "DONE",
-    "W9_W11_next": "TARGET_DELTA_CAUSES__EXACT_LOT_FEASIBILITY__EXECUTION_ENGINE",
-    "W10_RUN1_LOT_FEASIBILITY": "DONE__EXACT_D72_TRANSFER_UNRESOLVED",
-    "W09_W11_EXECUTION_ENGINE": "DONE",
-    "W09_W11_EXECUTION_MODEL": "DONE",
-    "W12_W13_next": "EXACT_SOURCE_CELL_BINDING_AND_CONTINUOUS_REPLAY",
-    "W13_MATCHED_INTERACTION_COMPARISON": "DONE_10BPS_SCREEN_ONLY",
-    "W13_SURVIVOR_COST_PROTOCOL": "DONE_NO_REPLAY",
-    "W13_SURVIVOR_COST_STRESS": "NEW_GUARDED_REGISTRATION_CAPABILITY_REQUIRED",
-    "W14": "PRETERMINAL_CURRENT_MODEL_SOURCE_COVERAGE_PASS__FULL_ROBUSTNESS_INDEPENDENT_JEV_TERMINAL_PENDING",
-    "next_gate": "PROPOSED_SCOPE_EXPANSION_EXACT_FOUR_FILE_SAME_LOCK_CAPABILITY_DECISION"
-  },
+  "research_next": "Execute the registered W13_SURVIVOR_COST_STRESS initial attempt only after exact-SHA CI for the bounded repair/evidence checkpoint; then continue remaining lawful W13/W14 under unchanged Job4 intent.",
   "protected": {
     "original_plan_v25": "d953af2109d63c163a4c87e2385c22dd150513a9",
     "completed_units_and_counters": "UNCHANGED",
@@ -20826,7 +20804,13 @@
       "Raw-price vintage/revision/corporate-action entitlement/universe/source truth remain unverified.",
       "Contributor subtraction and strongest-year exclusion are diagnostic calculations, not actual removal replay.",
       "No5/25bps economic results or routing/Activation/hysteresis/bands/neighborhood/independent-Jev completion evidence yet."
-    ]
+    ],
+    "exact_ci": {
+      "main_sha": "ec890e214cfe5ba1fac6139bfa6278c159f27a89",
+      "run_id": 37099790932,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37099790932"
+    }
   },
   "w13_survivor_cost_preparation": {
     "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
@@ -20838,5 +20822,82 @@
     "scientific_replay_performed": false,
     "governance_source_changed": false,
     "next_compiled_unit": "W13_SURVIVOR_COST_STRESS"
+  },
+  "retry_journal_append_registration_repair": {
+    "authorization_id": "JOB4_RETRY_JOURNAL_APPEND_REGISTRATION_20261003",
+    "expected_dispatch_head": "60ae06407e61f15348d23bb4b6989c2a5ebd9520",
+    "consumption_commit": "4a2831afdf6375aeb7d4e80c58ffb329da9ae49f",
+    "main_checkpoint": "c5394e748c030c34ebbbec6e287e752f72ca9382",
+    "original_grant_blob": "77b7181d9ad25a61d85b74a04350ff6f83c73e91",
+    "consumed_grant_blob": "ac4ccd0c469bdccc72c2574d9aca83ab5beea2e1",
+    "count": 1,
+    "proof": {
+      "dispatch_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+      "retry_journal_append_grant": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/retry-journal-append-registration-authorization.json",
+      "retry_journal_append_grant_publication_commit": "492c665b11a919a885d7326196b14fa6e1dfb31a",
+      "retry_journal_append_original_authorization_blob": "77b7181d9ad25a61d85b74a04350ff6f83c73e91",
+      "retry_journal_append_authorization_id": "JOB4_RETRY_JOURNAL_APPEND_REGISTRATION_20261003",
+      "retry_journal_append_consumption_commit": "4a2831afdf6375aeb7d4e80c58ffb329da9ae49f",
+      "retry_journal_append_grant_blob": "ac4ccd0c469bdccc72c2574d9aca83ab5beea2e1"
+    },
+    "scope": [
+      "tests/test_bounded_retry_routing.py",
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py",
+      "tools/retry_guard.py"
+    ],
+    "validation": {
+      "final_retry_planner_tests": 96,
+      "final_retry_planner_exit_code": 0,
+      "integration_tests": 144,
+      "integration_exit_code": 0,
+      "governance_contract": "PASS",
+      "workflow_projection": "PASS",
+      "responsibility_audit": "PASS",
+      "full_model_audits": {
+        "model_version_cutover": "PASS",
+        "module_dependency": "PASS",
+        "model_reference_candidate": "PASS",
+        "model_reference_ownership": "PASS"
+      },
+      "running_package": "STRUCTURAL_VERIFY_ONLY_PASS"
+    },
+    "actual_registration_proof": {
+      "kind": "READ_ONLY_ACTUAL_CHECKED_REGISTRATION_PROOF",
+      "old_journal_sha256": "22f269f6486126c6d88b07885904d1592d8a64b78d3f9314670b2de607e39957",
+      "registered_journal_sha256": "04b95ad5163f101fe2be61624ddf5c25aa4c9cfa7f72755873cc54a5948be343",
+      "old_plan_stable": true,
+      "old_events": 4,
+      "old_event_prefix_stable": true,
+      "ceiling": 2,
+      "exact_publication": "f319510d1118756001fd4ebb1b1d3a22bbfb549a",
+      "grant_publication": "492c665b11a919a885d7326196b14fa6e1dfb31a",
+      "negative_rejections": {
+        "extra-knob": "retry registration command is not an exact source module",
+        "undeclared-source": "retry registration undeclared/redirected command source",
+        "foreign-root": "retry registration command is not an exact source module",
+        "old-event": "one immutable journal append required",
+        "old-plan": "retry snapshot does not reproduce the checked transition",
+        "ceiling": "retry ceiling differs from checked policy"
+      }
+    },
+    "new_unit_state": "AVAILABLE_INITIAL_NOT_EXECUTED",
+    "immutable_original_retry_plan_preserved": true,
+    "old_retry_event_prefix_preserved": 4,
+    "new_registration_events": 1,
+    "automatic_retries": 2,
+    "original_plan_version": 55,
+    "original_plan_blob": "f263e06190f758fa82bc156660de5bd4ea6459a4",
+    "original_plan_unchanged": true,
+    "review": "Author self-review under original no-delegation instruction; no new writer or agent.",
+    "publisher_initial_failure": {
+      "exit_code": 1,
+      "retry_transition_published": false,
+      "correction": "Existing bundled Python placed on PATH; identical payload successfully published once; no reserve/result or counter reset."
+    },
+    "pending_recovery_wording": "Coordinator publication directly restored the previous same-lock PENDING to ACTIVE; its pinned original publication and parent verified.",
+    "ci_required_before_new_scientific_command": true,
+    "job_complete": false,
+    "w14_complete": false
   }
 }
