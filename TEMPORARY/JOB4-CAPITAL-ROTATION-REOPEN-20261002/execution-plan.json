@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 37,
+  "version": 40,
   "amendments": [
     {
       "version": 2,
@@ -558,6 +558,42 @@
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 38,
+      "parent_plan_sha256": "3d99c47f1aaa4f9d0efeeffab13737b4f4b8c8577ac98bf696648d470efa91b6",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W12-W13 source-binding boundary: source/cell registration and one continuous same-wallet replay caller; preserve original raw/data receipts and original Job4 intent.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W12_SOURCE_DEPENDENCY_BINDINGS"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 39,
+      "parent_plan_sha256": "1237f03d3c9fae6b564a3b39c8e12f5946b1bce07245dc59213044c3f24c701e",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W12-W13 source-binding boundary: source/cell registration and one continuous same-wallet replay caller; preserve original raw/data receipts and original Job4 intent.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W12_SOURCE_BOUND_REPLAY_ENGINE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 40,
+      "parent_plan_sha256": "d850cce039f302e46b601dda812b3a9da5b10f1675b0d9c03e9a01e557c4d632",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W12-W13 source-binding boundary: source/cell registration and one continuous same-wallet replay caller; preserve original raw/data receipts and original Job4 intent.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W12_INTEGRATED_SOURCE_MODEL"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -6420,6 +6456,536 @@
             "sha256": "001dd3920a122bfc683113f9c69c6c775d93d8357165b5b9d22a9c4518e9c1e3"
           },
           "input_fingerprint": "001dd3920a122bfc683113f9c69c6c775d93d8357165b5b9d22a9c4518e9c1e3",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+      "goal": "Register necessary canonical effective dependency identities for the integrated research book/native-current-lifecycle/fixed-G inputs, with explicit research proxy states and existing catalog/source pointers. Reference existing physical artifacts only, preserve original data bytes/catalog receipts and existing dependency rows; no source certification or new acquisition.",
+      "task_type": "research_data",
+      "reads": [
+        "CODE/research/job4_opportunity_book.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_execution.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_RECEIPT",
+          "projection": [
+            "book_readiness"
+          ]
+        },
+        "execution": {
+          "unit": "W09_W11_EXECUTION_ENGINE",
+          "projection": [
+            "execution_component"
+          ]
+        }
+      },
+      "outputs": [
+        "dependency_bindings"
+      ],
+      "side_effects": [
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register necessary canonical effective dependency identities for the integrated research book/native-current-lifecycle/fixed-G inputs, with explicit research proxy states and existing catalog/source pointers. Reference existing physical artifacts only, preserve original data bytes/catalog receipts and existing dependency rows; no source certification or new acquisition.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_RECEIPT",
+          "W09_W11_EXECUTION_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+            "goal": "Register necessary canonical effective dependency identities for the integrated research book/native-current-lifecycle/fixed-G inputs, with explicit research proxy states and existing catalog/source pointers. Reference existing physical artifacts only, preserve original data bytes/catalog receipts and existing dependency rows; no source certification or new acquisition.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_RECEIPT",
+              "W09_W11_EXECUTION_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "fbd44edc79715a1636cc3fad8723c5800c3ddd30594e0c52bb4e3841d3c8330e"
+          },
+          "input_fingerprint": "fbd44edc79715a1636cc3fad8723c5800c3ddd30594e0c52bb4e3841d3c8330e",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+      "goal": "Implement and fixture-validate the source-bound continuous 2017-2025 one-wallet caller over canonical annual book partitions, native current lifecycle, fixed G, W5-W8 routing and W9-W11 accepted-lot accounting. Form the predeclared I1-retained I2/repeat matched concentration matrix; keep native signal/per-lot provenance, decision-close/next-open clocks, no future score fields, exact year carry and benchmark/cost conventions. Actual full economic replay is separate W13 evidence.",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job4_opportunity_book.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_execution.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job4_im_addreduce_lifecycle.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job4_rotation_replay.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        },
+        "execution": {
+          "unit": "W09_W11_EXECUTION_ENGINE",
+          "projection": [
+            "execution_component"
+          ]
+        },
+        "routing": {
+          "unit": "W06_W08_ROUTING_ENGINE",
+          "projection": [
+            "routing_family"
+          ]
+        }
+      },
+      "outputs": [
+        "source_bound_replay_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job4_rotation_replay.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement and fixture-validate the source-bound continuous 2017-2025 one-wallet caller over canonical annual book partitions, native current lifecycle, fixed G, W5-W8 routing and W9-W11 accepted-lot accounting. Form the predeclared I1-retained I2/repeat matched concentration matrix; keep native signal/per-lot provenance, decision-close/next-open clocks, no future score fields, exact year carry and benchmark/cost conventions. Actual full economic replay is separate W13 evidence.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "W09_W11_EXECUTION_ENGINE",
+          "W06_W08_ROUTING_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job4_rotation_replay.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+            "goal": "Implement and fixture-validate the source-bound continuous 2017-2025 one-wallet caller over canonical annual book partitions, native current lifecycle, fixed G, W5-W8 routing and W9-W11 accepted-lot accounting. Form the predeclared I1-retained I2/repeat matched concentration matrix; keep native signal/per-lot provenance, decision-close/next-open clocks, no future score fields, exact year carry and benchmark/cost conventions. Actual full economic replay is separate W13 evidence.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_SOURCE_DEPENDENCY_BINDINGS",
+              "W09_W11_EXECUTION_ENGINE",
+              "W06_W08_ROUTING_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5cb6ab15246821beb85dd0456634787efffd333877dd5d1d02350dc8b2b12665"
+          },
+          "input_fingerprint": "5cb6ab15246821beb85dd0456634787efffd333877dd5d1d02350dc8b2b12665",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W12_INTEGRATED_SOURCE_MODEL",
+      "goal": "Register source-bound matched score/concentration research cells with unique Portfolio Execution primary definitions, complete six affected successor snapshots and canonical downstream references. Declare effective canonical book/native/fixed-G dependency sets without changing frozen definitions or prior Candidate truth. Full model checks precede economic evaluation; no V4 equivalence, Run1 D72 transfer, source certification or adoption is inferred.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Select/V8/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V11/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+        "CODE/research/job4_opportunity_book.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_execution.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job4_rotation_replay.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "MODEL/LATEST_MODEL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V9/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "engine": {
+          "unit": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+          "projection": [
+            "source_bound_replay_definition"
+          ]
+        },
+        "prior_model": {
+          "unit": "W09_W11_EXECUTION_MODEL",
+          "projection": [
+            "execution_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "integrated_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V9/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_INTEGRATED_SOURCE_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register source-bound matched score/concentration research cells with unique Portfolio Execution primary definitions, complete six affected successor snapshots and canonical downstream references. Declare effective canonical book/native/fixed-G dependency sets without changing frozen definitions or prior Candidate truth. Full model checks precede economic evaluation; no V4 equivalence, Run1 D72 transfer, source certification or adoption is inferred.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_SOURCE_BOUND_REPLAY_ENGINE",
+          "W09_W11_EXECUTION_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V9/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_INTEGRATED_SOURCE_MODEL",
+            "goal": "Register source-bound matched score/concentration research cells with unique Portfolio Execution primary definitions, complete six affected successor snapshots and canonical downstream references. Declare effective canonical book/native/fixed-G dependency sets without changing frozen definitions or prior Candidate truth. Full model checks precede economic evaluation; no V4 equivalence, Run1 D72 transfer, source certification or adoption is inferred.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_SOURCE_BOUND_REPLAY_ENGINE",
+              "W09_W11_EXECUTION_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "ea21f445a9c0cfa916fde343441a3872796c897608881fd6dc2c852a288fafd4"
+          },
+          "input_fingerprint": "ea21f445a9c0cfa916fde343441a3872796c897608881fd6dc2c852a288fafd4",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -12313,6 +12879,536 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W12_SOURCE_DEPENDENCY_BINDINGS": {
+      "unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+      "goal": "Register necessary canonical effective dependency identities for the integrated research book/native-current-lifecycle/fixed-G inputs, with explicit research proxy states and existing catalog/source pointers. Reference existing physical artifacts only, preserve original data bytes/catalog receipts and existing dependency rows; no source certification or new acquisition.",
+      "task_type": "research_data",
+      "reads": [
+        "CODE/research/job4_opportunity_book.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_execution.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "book": {
+          "unit": "W02_BOOK_RECEIPT",
+          "projection": [
+            "book_readiness"
+          ]
+        },
+        "execution": {
+          "unit": "W09_W11_EXECUTION_ENGINE",
+          "projection": [
+            "execution_component"
+          ]
+        }
+      },
+      "outputs": [
+        "dependency_bindings"
+      ],
+      "side_effects": [
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register necessary canonical effective dependency identities for the integrated research book/native-current-lifecycle/fixed-G inputs, with explicit research proxy states and existing catalog/source pointers. Reference existing physical artifacts only, preserve original data bytes/catalog receipts and existing dependency rows; no source certification or new acquisition.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W02_BOOK_RECEIPT",
+          "W09_W11_EXECUTION_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+            "goal": "Register necessary canonical effective dependency identities for the integrated research book/native-current-lifecycle/fixed-G inputs, with explicit research proxy states and existing catalog/source pointers. Reference existing physical artifacts only, preserve original data bytes/catalog receipts and existing dependency rows; no source certification or new acquisition.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W02_BOOK_RECEIPT",
+              "W09_W11_EXECUTION_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "fbd44edc79715a1636cc3fad8723c5800c3ddd30594e0c52bb4e3841d3c8330e"
+          },
+          "input_fingerprint": "fbd44edc79715a1636cc3fad8723c5800c3ddd30594e0c52bb4e3841d3c8330e",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W12_SOURCE_BOUND_REPLAY_ENGINE": {
+      "unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+      "goal": "Implement and fixture-validate the source-bound continuous 2017-2025 one-wallet caller over canonical annual book partitions, native current lifecycle, fixed G, W5-W8 routing and W9-W11 accepted-lot accounting. Form the predeclared I1-retained I2/repeat matched concentration matrix; keep native signal/per-lot provenance, decision-close/next-open clocks, no future score fields, exact year carry and benchmark/cost conventions. Actual full economic replay is separate W13 evidence.",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job4_opportunity_book.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_execution.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "CODE/research/job45_integrated_score.py",
+        "CODE/research/run_job4_im_addreduce_lifecycle.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job4_rotation_replay.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        },
+        "execution": {
+          "unit": "W09_W11_EXECUTION_ENGINE",
+          "projection": [
+            "execution_component"
+          ]
+        },
+        "routing": {
+          "unit": "W06_W08_ROUTING_ENGINE",
+          "projection": [
+            "routing_family"
+          ]
+        }
+      },
+      "outputs": [
+        "source_bound_replay_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job4_rotation_replay.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement and fixture-validate the source-bound continuous 2017-2025 one-wallet caller over canonical annual book partitions, native current lifecycle, fixed G, W5-W8 routing and W9-W11 accepted-lot accounting. Form the predeclared I1-retained I2/repeat matched concentration matrix; keep native signal/per-lot provenance, decision-close/next-open clocks, no future score fields, exact year carry and benchmark/cost conventions. Actual full economic replay is separate W13 evidence.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "W09_W11_EXECUTION_ENGINE",
+          "W06_W08_ROUTING_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job4_rotation_replay.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+            "goal": "Implement and fixture-validate the source-bound continuous 2017-2025 one-wallet caller over canonical annual book partitions, native current lifecycle, fixed G, W5-W8 routing and W9-W11 accepted-lot accounting. Form the predeclared I1-retained I2/repeat matched concentration matrix; keep native signal/per-lot provenance, decision-close/next-open clocks, no future score fields, exact year carry and benchmark/cost conventions. Actual full economic replay is separate W13 evidence.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_SOURCE_DEPENDENCY_BINDINGS",
+              "W09_W11_EXECUTION_ENGINE",
+              "W06_W08_ROUTING_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5cb6ab15246821beb85dd0456634787efffd333877dd5d1d02350dc8b2b12665"
+          },
+          "input_fingerprint": "5cb6ab15246821beb85dd0456634787efffd333877dd5d1d02350dc8b2b12665",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W12_INTEGRATED_SOURCE_MODEL": {
+      "unit_id": "W12_INTEGRATED_SOURCE_MODEL",
+      "goal": "Register source-bound matched score/concentration research cells with unique Portfolio Execution primary definitions, complete six affected successor snapshots and canonical downstream references. Declare effective canonical book/native/fixed-G dependency sets without changing frozen definitions or prior Candidate truth. Full model checks precede economic evaluation; no V4 equivalence, Run1 D72 transfer, source certification or adoption is inferred.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Select/V8/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V11/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+        "CODE/research/job4_opportunity_book.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_execution.py",
+        "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/DATA_CATALOG.md",
+        "DATA/SOURCE_MANIFEST.md",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job4_rotation_replay.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "MODEL/LATEST_MODEL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V9/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "engine": {
+          "unit": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+          "projection": [
+            "source_bound_replay_definition"
+          ]
+        },
+        "prior_model": {
+          "unit": "W09_W11_EXECUTION_MODEL",
+          "projection": [
+            "execution_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "integrated_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V9/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_INTEGRATED_SOURCE_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register source-bound matched score/concentration research cells with unique Portfolio Execution primary definitions, complete six affected successor snapshots and canonical downstream references. Declare effective canonical book/native/fixed-G dependency sets without changing frozen definitions or prior Candidate truth. Full model checks precede economic evaluation; no V4 equivalence, Run1 D72 transfer, source certification or adoption is inferred.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_SOURCE_BOUND_REPLAY_ENGINE",
+          "W09_W11_EXECUTION_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V9/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V12/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V17/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_INTEGRATED_SOURCE_MODEL",
+            "goal": "Register source-bound matched score/concentration research cells with unique Portfolio Execution primary definitions, complete six affected successor snapshots and canonical downstream references. Declare effective canonical book/native/fixed-G dependency sets without changing frozen definitions or prior Candidate truth. Full model checks precede economic evaluation; no V4 equivalence, Run1 D72 transfer, source certification or adoption is inferred.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_SOURCE_BOUND_REPLAY_ENGINE",
+              "W09_W11_EXECUTION_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "ea21f445a9c0cfa916fde343441a3872796c897608881fd6dc2c852a288fafd4"
+          },
+          "input_fingerprint": "ea21f445a9c0cfa916fde343441a3872796c897608881fd6dc2c852a288fafd4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -12349,7 +13445,10 @@
     "W06_W08_ROUTING_ENGINE",
     "W06_W08_ROUTING_MODEL",
     "W09_W11_EXECUTION_ENGINE",
-    "W09_W11_EXECUTION_MODEL"
+    "W09_W11_EXECUTION_MODEL",
+    "W12_SOURCE_DEPENDENCY_BINDINGS",
+    "W12_SOURCE_BOUND_REPLAY_ENGINE",
+    "W12_INTEGRATED_SOURCE_MODEL"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -12360,7 +13459,9 @@
     "CODE/research/job4_opportunity_book.py",
     "CODE/research/job4_rotation_benchmark.py",
     "CODE/research/job4_rotation_execution.py",
+    "CODE/research/job4_rotation_replay.py",
     "DATA/DATA_CATALOG.md",
+    "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
     "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
     "DATA/SOURCE_MANIFEST.md",
     "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv",
@@ -12378,21 +13479,30 @@
     "MODEL/LATEST_MODEL.md",
     "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+    "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
+    "MODEL/modules/Entry/V12/MODULE_VERSION.json",
     "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V17/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
+    "MODEL/modules/Select/V9/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V13/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
@@ -12415,7 +13525,8 @@
     "tests/test_job4_concentration.py",
     "tests/test_job4_opportunity_book.py",
     "tests/test_job4_rotation_benchmark.py",
-    "tests/test_job4_rotation_execution.py"
+    "tests/test_job4_rotation_execution.py",
+    "tests/test_job4_rotation_replay.py"
   ],
   "owner_classes": {
     "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
@@ -12481,7 +13592,19 @@
     "MODEL/modules/Exit/V16/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "MODEL/modules/Sizing/V14/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json": "MODEL_AUTHORITY",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json": "EVIDENCE",
+    "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv": "DATA_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "EVIDENCE",
+    "CODE/research/job4_rotation_replay.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_replay.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json": "EVIDENCE",
+    "MODEL/modules/Select/V9/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Entry/V12/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Exit/V17/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V15/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -12657,6 +13780,21 @@
       "identity": "OUTPUT:W09_W11_EXECUTION_MODEL",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
       "fingerprint": "c88e19c22556b8a130ed99dfb588e2cec1985304e2b1e2dd8fd10ecc5cbc62e5"
+    },
+    "OUTPUT:W12_SOURCE_DEPENDENCY_BINDINGS": {
+      "identity": "OUTPUT:W12_SOURCE_DEPENDENCY_BINDINGS",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "fingerprint": "85f1a694d73410f18725272ce51d0519cf4fe9de7ad29ff605b17bb856f344d5"
+    },
+    "OUTPUT:W12_SOURCE_BOUND_REPLAY_ENGINE": {
+      "identity": "OUTPUT:W12_SOURCE_BOUND_REPLAY_ENGINE",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "fingerprint": "502811bc58ed4e583588a2c74c50de9177e51ba11ff97a06a65b45b090560c6e"
+    },
+    "OUTPUT:W12_INTEGRATED_SOURCE_MODEL": {
+      "identity": "OUTPUT:W12_INTEGRATED_SOURCE_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+      "fingerprint": "9cd2f6b2d9c5f20c6fad29f9bc4cc6b432ba42d38023acd029cb133e642a1ad4"
     }
   },
   "checks": [
@@ -15098,11 +16236,23 @@
       "OUTPUT:W09_W11_EXECUTION_MODEL": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
         "fingerprint": "c88e19c22556b8a130ed99dfb588e2cec1985304e2b1e2dd8fd10ecc5cbc62e5"
+      },
+      "OUTPUT:W12_SOURCE_DEPENDENCY_BINDINGS": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "fingerprint": "85f1a694d73410f18725272ce51d0519cf4fe9de7ad29ff605b17bb856f344d5"
+      },
+      "OUTPUT:W12_SOURCE_BOUND_REPLAY_ENGINE": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "fingerprint": "502811bc58ed4e583588a2c74c50de9177e51ba11ff97a06a65b45b090560c6e"
+      },
+      "OUTPUT:W12_INTEGRATED_SOURCE_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+        "fingerprint": "9cd2f6b2d9c5f20c6fad29f9bc4cc6b432ba42d38023acd029cb133e642a1ad4"
       }
     },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "3d99c47f1aaa4f9d0efeeffab13737b4f4b8c8577ac98bf696648d470efa91b6"
+  "plan_sha256": "9fcb8ac145140edad904a4923092fe5d21bd2b888fc235e23a53496a4c179a7e"
 }
