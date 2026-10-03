@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 27,
+  "version": 29,
   "amendments": [
     {
       "version": 2,
@@ -444,6 +444,30 @@
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 28,
+      "parent_plan_sha256": "d83aa2d4a98bc5d6d4e45121e9e8402866b83c16fe26160e64275a1053ed9830",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W5 Concentration Controller after locally verified and consumed two-file terminal identity repair; original W0-W14 Job4 envelope unchanged.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W05_CONCENTRATION_ENGINE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 29,
+      "parent_plan_sha256": "d66f2b1271b28a881eeda6204528d0cad6c782b244c11d78a8e0e0dc8432ea71",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W5 Concentration Controller after locally verified and consumed two-file terminal identity repair; original W0-W14 Job4 envelope unchanged.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W05_CONCENTRATION_MODEL"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -5192,6 +5216,318 @@
             "sha256": "dd04694bdaf104276f4674bfc398b8c25a90f016737259487b43dbad280f0cf3"
           },
           "input_fingerprint": "dd04694bdaf104276f4674bfc398b8c25a90f016737259487b43dbad280f0cf3",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W05_CONCENTRATION_ENGINE",
+      "goal": "Form and fixture-validate one matched concentration policy family over the existing W4 auction: broad p1, medium p2, concentrated p4, adaptive quality gap and adaptive quality HHI. Preserve identical score identity, Cash deployment, fixed G, locked holdings and <=15; no candidate-count minimum, score recalibration or economic claim.",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_concentration.py",
+        "tests/test_job4_concentration.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "auction": {
+          "unit": "W04_AUCTION_ENGINE",
+          "projection": [
+            "auction_component"
+          ]
+        }
+      },
+      "outputs": [
+        "concentration_family"
+      ],
+      "side_effects": [
+        "CODE/research/job4_concentration.py",
+        "tests/test_job4_concentration.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W05_CONCENTRATION_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form and fixture-validate one matched concentration policy family over the existing W4 auction: broad p1, medium p2, concentrated p4, adaptive quality gap and adaptive quality HHI. Preserve identical score identity, Cash deployment, fixed G, locked holdings and <=15; no candidate-count minimum, score recalibration or economic claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W04_AUCTION_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_concentration.py",
+          "tests/test_job4_concentration.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W05_CONCENTRATION_ENGINE",
+            "goal": "Form and fixture-validate one matched concentration policy family over the existing W4 auction: broad p1, medium p2, concentrated p4, adaptive quality gap and adaptive quality HHI. Preserve identical score identity, Cash deployment, fixed G, locked holdings and <=15; no candidate-count minimum, score recalibration or economic claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W04_AUCTION_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "fa9c30ecb718756f897abaf1c76a0c8fc50786126779342bdf764c256f89c4be"
+          },
+          "input_fingerprint": "fa9c30ecb718756f897abaf1c76a0c8fc50786126779342bdf764c256f89c4be",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W05_CONCENTRATION_MODEL",
+      "goal": "Register the five matched concentration Candidates in complete Sizing V12 and canonical downstream Portfolio Execution V27 snapshots, with unique exact definitions and immutable predecessors. Preserve W4 owner, all prior lanes/Freeze/Candidates/dependencies and current V4 baseline; existing complete validation checks own acceptance.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+        "CODE/research/job4_concentration.py",
+        "tests/test_job4_concentration.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+        "MODEL/LATEST_MODEL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "family": {
+          "unit": "W05_CONCENTRATION_ENGINE",
+          "projection": [
+            "concentration_family"
+          ]
+        },
+        "auction_model": {
+          "unit": "W04_AUCTION_MODEL",
+          "projection": [
+            "auction_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "concentration_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W05_CONCENTRATION_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register the five matched concentration Candidates in complete Sizing V12 and canonical downstream Portfolio Execution V27 snapshots, with unique exact definitions and immutable predecessors. Preserve W4 owner, all prior lanes/Freeze/Candidates/dependencies and current V4 baseline; existing complete validation checks own acceptance.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W05_CONCENTRATION_ENGINE",
+          "W04_AUCTION_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W05_CONCENTRATION_MODEL",
+            "goal": "Register the five matched concentration Candidates in complete Sizing V12 and canonical downstream Portfolio Execution V27 snapshots, with unique exact definitions and immutable predecessors. Preserve W4 owner, all prior lanes/Freeze/Candidates/dependencies and current V4 baseline; existing complete validation checks own acceptance.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W05_CONCENTRATION_ENGINE",
+              "W04_AUCTION_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9d895dd48a4318dcfc6b67aabc8b9d75fbc33f682725f12b51b399b4d7646739"
+          },
+          "input_fingerprint": "9d895dd48a4318dcfc6b67aabc8b9d75fbc33f682725f12b51b399b4d7646739",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -9971,6 +10307,318 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W05_CONCENTRATION_ENGINE": {
+      "unit_id": "W05_CONCENTRATION_ENGINE",
+      "goal": "Form and fixture-validate one matched concentration policy family over the existing W4 auction: broad p1, medium p2, concentrated p4, adaptive quality gap and adaptive quality HHI. Preserve identical score identity, Cash deployment, fixed G, locked holdings and <=15; no candidate-count minimum, score recalibration or economic claim.",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job4_capital_auction.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_concentration.py",
+        "tests/test_job4_concentration.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "auction": {
+          "unit": "W04_AUCTION_ENGINE",
+          "projection": [
+            "auction_component"
+          ]
+        }
+      },
+      "outputs": [
+        "concentration_family"
+      ],
+      "side_effects": [
+        "CODE/research/job4_concentration.py",
+        "tests/test_job4_concentration.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W05_CONCENTRATION_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form and fixture-validate one matched concentration policy family over the existing W4 auction: broad p1, medium p2, concentrated p4, adaptive quality gap and adaptive quality HHI. Preserve identical score identity, Cash deployment, fixed G, locked holdings and <=15; no candidate-count minimum, score recalibration or economic claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W04_AUCTION_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_concentration.py",
+          "tests/test_job4_concentration.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W05_CONCENTRATION_ENGINE",
+            "goal": "Form and fixture-validate one matched concentration policy family over the existing W4 auction: broad p1, medium p2, concentrated p4, adaptive quality gap and adaptive quality HHI. Preserve identical score identity, Cash deployment, fixed G, locked holdings and <=15; no candidate-count minimum, score recalibration or economic claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W04_AUCTION_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "fa9c30ecb718756f897abaf1c76a0c8fc50786126779342bdf764c256f89c4be"
+          },
+          "input_fingerprint": "fa9c30ecb718756f897abaf1c76a0c8fc50786126779342bdf764c256f89c4be",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W05_CONCENTRATION_MODEL": {
+      "unit_id": "W05_CONCENTRATION_MODEL",
+      "goal": "Register the five matched concentration Candidates in complete Sizing V12 and canonical downstream Portfolio Execution V27 snapshots, with unique exact definitions and immutable predecessors. Preserve W4 owner, all prior lanes/Freeze/Candidates/dependencies and current V4 baseline; existing complete validation checks own acceptance.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+        "CODE/research/job4_concentration.py",
+        "tests/test_job4_concentration.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+        "MODEL/LATEST_MODEL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "family": {
+          "unit": "W05_CONCENTRATION_ENGINE",
+          "projection": [
+            "concentration_family"
+          ]
+        },
+        "auction_model": {
+          "unit": "W04_AUCTION_MODEL",
+          "projection": [
+            "auction_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "concentration_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W05_CONCENTRATION_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register the five matched concentration Candidates in complete Sizing V12 and canonical downstream Portfolio Execution V27 snapshots, with unique exact definitions and immutable predecessors. Preserve W4 owner, all prior lanes/Freeze/Candidates/dependencies and current V4 baseline; existing complete validation checks own acceptance.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W05_CONCENTRATION_ENGINE",
+          "W04_AUCTION_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W05_CONCENTRATION_MODEL",
+            "goal": "Register the five matched concentration Candidates in complete Sizing V12 and canonical downstream Portfolio Execution V27 snapshots, with unique exact definitions and immutable predecessors. Preserve W4 owner, all prior lanes/Freeze/Candidates/dependencies and current V4 baseline; existing complete validation checks own acceptance.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W05_CONCENTRATION_ENGINE",
+              "W04_AUCTION_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9d895dd48a4318dcfc6b67aabc8b9d75fbc33f682725f12b51b399b4d7646739"
+          },
+          "input_fingerprint": "9d895dd48a4318dcfc6b67aabc8b9d75fbc33f682725f12b51b399b4d7646739",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -10000,12 +10648,15 @@
     "W02_BENCHMARK_RECEIPT",
     "W04_AUCTION_ENGINE",
     "CI_EXACT_PUBLICATION_REFERENCE",
-    "W04_AUCTION_MODEL"
+    "W04_AUCTION_MODEL",
+    "W05_CONCENTRATION_ENGINE",
+    "W05_CONCENTRATION_MODEL"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
     "CODE/research/job4_capital_auction.py",
     "CODE/research/job4_capital_rotation_score.py",
+    "CODE/research/job4_concentration.py",
     "CODE/research/job4_opportunity_book.py",
     "CODE/research/job4_rotation_benchmark.py",
     "DATA/DATA_CATALOG.md",
@@ -10026,7 +10677,9 @@
     "MODEL/LATEST_MODEL.md",
     "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
@@ -10040,8 +10693,11 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
     "tests/test_job4_capital_auction.py",
     "tests/test_job4_capital_rotation_score.py",
+    "tests/test_job4_concentration.py",
     "tests/test_job4_opportunity_book.py",
     "tests/test_job4_rotation_benchmark.py"
   ],
@@ -10086,7 +10742,13 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json": "EVIDENCE",
     "MODEL/LATEST_MODEL.md": "MODEL_AUTHORITY",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json": "EVIDENCE",
+    "CODE/research/job4_concentration.py": "MODEL_AUTHORITY",
+    "tests/test_job4_concentration.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json": "EVIDENCE",
+    "MODEL/modules/Sizing/V12/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -10227,6 +10889,16 @@
       "identity": "OUTPUT:CI_EXACT_PUBLICATION_REFERENCE",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
       "fingerprint": "885cdf5a974cc4a8ef3a9f072976ab04e26a25a0f560f0cb3034f807674c1084"
+    },
+    "OUTPUT:W05_CONCENTRATION_ENGINE": {
+      "identity": "OUTPUT:W05_CONCENTRATION_ENGINE",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+      "fingerprint": "1e44a83ec49b15694c8e98e814e16652a8af43839572e263b6012994624dd9f3"
+    },
+    "OUTPUT:W05_CONCENTRATION_MODEL": {
+      "identity": "OUTPUT:W05_CONCENTRATION_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+      "fingerprint": "6e68723f000fdc29c899fe9602a7163c2cb030bec32e17813e3bb720c4c8c8fa"
     }
   },
   "checks": [
@@ -12112,11 +12784,19 @@
       "OUTPUT:CI_EXACT_PUBLICATION_REFERENCE": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
         "fingerprint": "885cdf5a974cc4a8ef3a9f072976ab04e26a25a0f560f0cb3034f807674c1084"
+      },
+      "OUTPUT:W05_CONCENTRATION_ENGINE": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+        "fingerprint": "1e44a83ec49b15694c8e98e814e16652a8af43839572e263b6012994624dd9f3"
+      },
+      "OUTPUT:W05_CONCENTRATION_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+        "fingerprint": "6e68723f000fdc29c899fe9602a7163c2cb030bec32e17813e3bb720c4c8c8fa"
       }
     },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "d83aa2d4a98bc5d6d4e45121e9e8402866b83c16fe26160e64275a1053ed9830"
+  "plan_sha256": "bda84156cffa36dd34ebb68a32931e741c779f0cc7bdc26ef1e2e68453d3ef72"
 }
