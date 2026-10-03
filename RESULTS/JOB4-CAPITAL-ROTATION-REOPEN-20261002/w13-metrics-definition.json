@@ -1,0 +1,53 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_METRICS_IMPLEMENTATION",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W13_DIAGNOSTIC_ACCOUNTING_METRICS_V1",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "state": "METRIC_FIXTURES_PASS__ECONOMIC_COMPARISON_PENDING",
+  "implementation": [
+    {
+      "path": "CODE/research/job4_rotation_metrics.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "dc0c6f2a1d6d44039af28e492c284d6d4ec5863e3e2eb6a1ab46b190d13c0650"
+    },
+    {
+      "path": "tests/test_job4_rotation_metrics.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f6c1cdd6a072309d525126320e82d5fd99c858854f4a22616cf46eb8c5fc4562"
+    }
+  ],
+  "metric_contract": {
+    "PnL": "Before-open accepted lots/quantity carry overnight mark movement; after-open actual lots/quantity own intraday mark movement; real fees attributed by exact action lotIDs and accepted identity/currentPool/originPool. Each grain must exactly reconcile actual delta NAV, with bounded floating tolerance.",
+    "CAGR": "Continuous terminal/initial factor^(1/9)-1 for full2017-2025 ninecalendar years; no yearly Cash reset/injection.",
+    "0050": "Original gross reinvested total-return index on identical2194sessions; five original source-backed suspension marks only; no source copy/rebuild or strategy-feedback.",
+    "year_robustness": "Annual boundary NAV carries prior wallet; strongest-year-excluded product is attribution diagnostic, not a new causal replay.",
+    "contributors": "Top1/top3 realised dailyNAV code contribution; subtraction remains labelled diagnostic until actual exclusion replay.",
+    "cash_execution": "Actual average stocks/Cash, structuralGcash, unusedGopen, holdings/effectiveholdings, changed-notional costs and uncapped action burden."
+  },
+  "fixtures": {
+    "metric_tests": 10,
+    "all_rotation_component_tests": 88,
+    "exit_code": 0,
+    "guards": [
+      "Four-grain PnL exact quantity/price/fee reconciliation",
+      "Exact Exit fee ownership",
+      "Prorata lot reduction",
+      "Promotion immutable origin/currentPool distinction",
+      "Hidden Cash injection rejected",
+      "Same-chain annual carry/CAGR/MDD",
+      "Contributor subtraction correctly qualified",
+      "Benchmark exact daily clock",
+      "Missing full development range and2026/duplicate calendar rejected"
+    ]
+  },
+  "scientific_boundary": "No Candidate parameter/score/eligibility/target/lifecycle/data-source truth change; this implementation is diagnostic economic evidence only.",
+  "manual_check": "candidate_freeze_reverse_completeness",
+  "data_state": "PIT_UNVERIFIED",
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "uses_2026_outcomes": false,
+  "job_complete": false
+}
