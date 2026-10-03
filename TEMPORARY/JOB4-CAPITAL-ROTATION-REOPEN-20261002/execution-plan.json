@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 71,
+  "version": 72,
   "amendments": [
     {
       "version": 2,
@@ -935,6 +935,16 @@
         "W13_MAIN_ROUTING_SURVIVOR_COST"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 72,
+      "parent_plan_sha256": "df9d927c00ed48b4a335bb07aed51876ff3e43dfede77c0de851aeb3553d7be2",
+      "kind": "LOCAL_RETRY",
+      "reason": "Exact existing24routingcells declared for48newcostcases.No Candidate or baseline creation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL"
     }
   ],
   "units": [
@@ -22986,6 +22996,53 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_MAIN_ROUTING_COST_PROTOCOL": {
+        "state": "DONE",
+        "outputs": {
+          "routing_cost_protocol": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "343840f2dd11008a5b3ddcf6edea9d6e8c2d3becfbfd3d82ee517f84cbb40c9b",
+            "requires_model_version": false,
+            "existing_cells": 24,
+            "declared_cases": 48,
+            "economic_replay_performed": false
+          }
+        },
+        "output_fingerprint": "2c255816110af06d88a2d2dcb785a24e246631df30524b7e0a9da1ffc29cd91c",
+        "consumed_inputs": {
+          "routing": "49bd77ef92fb0804dcfd9e65b8723dabc9684e805cc2646320efe27a040d82ac",
+          "routing:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d",
+          "definition": "d1e8f5ed8ae92e4d43e2f816e13efca77b9aaa39ef476de4ad5b3cabd8c57392",
+          "definition:file:CODE/research/job4_rotation_seed_refill.py": "f1d7b95d62a2cf7a5cc767de4937dd05976cf2d2e498468b75905922d5d9464e",
+          "definition:file:CODE/research/job4_rotation_extended_study.py": "aaf77edd393b21bf12ef7fc89c66629309d63c7e192c6a21f6daf860ca91faa6",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "5d97bcc72a945dc4444cab7dca6cb34bf4175932348b883a6cd42822cac06209"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 71,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json": "bee5144d6f0187682a7dee6285aac395675c54cd7bc3e95a6b49505dffe2131d"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "343840f2dd11008a5b3ddcf6edea9d6e8c2d3becfbfd3d82ee517f84cbb40c9b"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -23559,6 +23616,19 @@
           "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
           "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
         }
+      },
+      {
+        "unit_id": "W13_MAIN_ROUTING_COST_PROTOCOL",
+        "plan_version": 71,
+        "output_fingerprint": "2c255816110af06d88a2d2dcb785a24e246631df30524b7e0a9da1ffc29cd91c",
+        "consumed_inputs": {
+          "routing": "49bd77ef92fb0804dcfd9e65b8723dabc9684e805cc2646320efe27a040d82ac",
+          "routing:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d",
+          "definition": "d1e8f5ed8ae92e4d43e2f816e13efca77b9aaa39ef476de4ad5b3cabd8c57392",
+          "definition:file:CODE/research/job4_rotation_seed_refill.py": "f1d7b95d62a2cf7a5cc767de4937dd05976cf2d2e498468b75905922d5d9464e",
+          "definition:file:CODE/research/job4_rotation_extended_study.py": "aaf77edd393b21bf12ef7fc89c66629309d63c7e192c6a21f6daf860ca91faa6",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "5d97bcc72a945dc4444cab7dca6cb34bf4175932348b883a6cd42822cac06209"
+        }
       }
     ],
     "reads": {},
@@ -23751,5 +23821,5 @@
       "fingerprint": "770aeae134369c2c78fd725501aceade74893dba02f252c1d7002f64809c4c21"
     }
   },
-  "plan_sha256": "df9d927c00ed48b4a335bb07aed51876ff3e43dfede77c0de851aeb3553d7be2"
+  "plan_sha256": "977aa91218c1a05a9ba0951510e57307dd96c6530abb17322b1fcbe939c01d6f"
 }
