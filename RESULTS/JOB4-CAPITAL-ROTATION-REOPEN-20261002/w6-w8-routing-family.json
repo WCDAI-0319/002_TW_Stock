@@ -1,0 +1,704 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W06_W08_ROUTING_ENGINE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "NUMERICAL_ROUTING_FAMILY_FIXTURES_PASS__MATCHED_ECONOMIC_REPLAY_PENDING",
+  "source_identity": "W06_W08_ROUTING_FAMILY_V1",
+  "requires_model_version": true,
+  "candidate_formation_count": 7,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "source_identity": "MAIN_REFILL_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_REFILL_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_REFILL_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_RERANK_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_HYBRID_H20_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_HYBRID_H20_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_HYBRID_H20_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_RERANK_H10_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_H10_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H10_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_RERANK_H35_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_H35_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H35_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "ACTIVATION_M65_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::ACTIVATION_M65_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Select/V8/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "ACTIVATION_M70_I_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::ACTIVATION_M70_I_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Select/V8/MODULE_VERSION.json"
+    }
+  ],
+  "candidates": [
+    {
+      "identity": "MAIN_REFILL_V1",
+      "kind": "MAIN",
+      "parameters": {
+        "main_policy": "refill",
+        "incumbent_hurdle": 0.0
+      },
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "identity": "MAIN_RERANK_V1",
+      "kind": "MAIN",
+      "parameters": {
+        "main_policy": "fullmarket",
+        "incumbent_hurdle": 0.0
+      },
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "identity": "MAIN_HYBRID_H20_V1",
+      "kind": "MAIN",
+      "parameters": {
+        "main_policy": "hybrid",
+        "incumbent_hurdle": 0.2
+      },
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "identity": "MAIN_RERANK_H10_V1",
+      "kind": "MAIN",
+      "parameters": {
+        "main_policy": "fullmarket",
+        "incumbent_hurdle": 0.1
+      },
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "identity": "MAIN_RERANK_H35_V1",
+      "kind": "MAIN",
+      "parameters": {
+        "main_policy": "fullmarket",
+        "incumbent_hurdle": 0.35
+      },
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "identity": "ACTIVATION_M65_V1",
+      "kind": "ACTIVATION",
+      "parameters": {
+        "activation_policy": "m65",
+        "ret20_floor": 0.65,
+        "trend_required": true,
+        "revenue_confirmation_required": false
+      },
+      "primary_owner": "MODEL/modules/Select/V8/MODULE_VERSION.json"
+    },
+    {
+      "identity": "ACTIVATION_M70_I_V1",
+      "kind": "ACTIVATION",
+      "parameters": {
+        "activation_policy": "m70_i",
+        "ret20_floor": 0.7,
+        "trend_required": true,
+        "revenue_confirmation_required": true
+      },
+      "primary_owner": "MODEL/modules/Select/V8/MODULE_VERSION.json"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "CODE/research/job4_capital_routing.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "94e15533fb5f42ecf91ce16ebd00e7492e394050192ed5353c5a913a4ba6fb9b"
+    },
+    {
+      "path": "tests/test_job4_capital_routing.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5f3d9462306e2505e030d0ae25f6030353a78af6c95d62a5c9223df1a5618e0f"
+    }
+  ],
+  "hypothesis": "Compare held-only refill, complete Main rerank and held-priority hybrid without changing Cash/G/score truth. Compare true Main-empty wider quality floors separately, and use attributable score hysteresis to reduce micro-rank churn while permitting multi-name overtake.",
+  "exact_definition": "True Main-empty = no actual MAIN weight AND no explicit main_entry_eligible flag, regardless of residual cash or pending Main legality. Main refill admits actual Main holdings only; rerank admits Main holdings OR Main entry flags; hybrid uses the same competition with held-priority hurdle .2. Auction priority hurdle multiplies held score only and cannot manufacture original-quality deployment. Activation only on true-empty: original legal/tradable observable-feature/trend-valid full Universe, ret20 percentile >=.65, or >=.70 AND revenue confirmation, competing with Cash. On Main return, legal Main-admitted Activation holdings propose pool promotion; remaining Activation holdings surrender, with untradable capital/slots retained pending. Actual lot identity/cost/age never change in this component.",
+  "hysteresis_family": {
+    "h0": "MAIN_RERANK_V1",
+    "h10": "MAIN_RERANK_H10_V1",
+    "h20": "MAIN_HYBRID_H20_V1",
+    "h35": "MAIN_RERANK_H35_V1",
+    "h20_equivalence": "Fullmarket override .2 and hybrid default .2 have exactly equal target DataFrames; one canonical Candidate is reused."
+  },
+  "diagnostic_fixtures": [
+    {
+      "fixture": "Main_idle",
+      "main_policy": "refill",
+      "activation_policy": "off",
+      "phase": "MAIN_REFILL",
+      "K": 1,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.6000000000000001,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "refill",
+      "activation_policy": "m65",
+      "phase": "MAIN_REFILL",
+      "K": 1,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.6000000000000001,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "refill",
+      "activation_policy": "m70_i",
+      "phase": "MAIN_REFILL",
+      "K": 1,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.6000000000000001,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "fullmarket",
+      "activation_policy": "off",
+      "phase": "MAIN_FULLMARKET",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.06666666666666665,
+        "challenger_entry_weight": 0.5333333333333333,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "fullmarket",
+      "activation_policy": "m65",
+      "phase": "MAIN_FULLMARKET",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.06666666666666665,
+        "challenger_entry_weight": 0.5333333333333333,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "fullmarket",
+      "activation_policy": "m70_i",
+      "phase": "MAIN_FULLMARKET",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.06666666666666665,
+        "challenger_entry_weight": 0.5333333333333333,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "hybrid",
+      "activation_policy": "off",
+      "phase": "MAIN_HYBRID",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.11515151515151512,
+        "challenger_entry_weight": 0.4848484848484849,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "hybrid",
+      "activation_policy": "m65",
+      "phase": "MAIN_HYBRID",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.11515151515151512,
+        "challenger_entry_weight": 0.4848484848484849,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_idle",
+      "main_policy": "hybrid",
+      "activation_policy": "m70_i",
+      "phase": "MAIN_HYBRID",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.6000000000000001,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.11515151515151512,
+        "challenger_entry_weight": 0.4848484848484849,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "refill",
+      "activation_policy": "off",
+      "phase": "TRUE_MAIN_EMPTY_CASH",
+      "K": 0,
+      "stock_weight": 0.0,
+      "cash_weight": 1.0,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.8,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "refill",
+      "activation_policy": "m65",
+      "phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.8
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "refill",
+      "activation_policy": "m70_i",
+      "phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+      "K": 1,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.8
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "fullmarket",
+      "activation_policy": "off",
+      "phase": "TRUE_MAIN_EMPTY_CASH",
+      "K": 0,
+      "stock_weight": 0.0,
+      "cash_weight": 1.0,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.8,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "fullmarket",
+      "activation_policy": "m65",
+      "phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.8
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "fullmarket",
+      "activation_policy": "m70_i",
+      "phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+      "K": 1,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.8
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "hybrid",
+      "activation_policy": "off",
+      "phase": "TRUE_MAIN_EMPTY_CASH",
+      "K": 0,
+      "stock_weight": 0.0,
+      "cash_weight": 1.0,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.8,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "hybrid",
+      "activation_policy": "m65",
+      "phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.8
+      }
+    },
+    {
+      "fixture": "True_empty",
+      "main_policy": "hybrid",
+      "activation_policy": "m70_i",
+      "phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+      "K": 1,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [],
+      "surrender_codes": [],
+      "attribution": {
+        "unused_G_before": 0.8,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.8
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "refill",
+      "activation_policy": "off",
+      "phase": "MAIN_REFILL",
+      "K": 0,
+      "stock_weight": 0.0,
+      "cash_weight": 1.0,
+      "promotion_codes": [],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.8,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "refill",
+      "activation_policy": "m65",
+      "phase": "MAIN_REFILL",
+      "K": 0,
+      "stock_weight": 0.0,
+      "cash_weight": 1.0,
+      "promotion_codes": [],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.8,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "refill",
+      "activation_policy": "m70_i",
+      "phase": "MAIN_REFILL",
+      "K": 0,
+      "stock_weight": 0.0,
+      "cash_weight": 1.0,
+      "promotion_codes": [],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.8,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.0,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "fullmarket",
+      "activation_policy": "off",
+      "phase": "MAIN_FULLMARKET",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [
+        "1000"
+      ],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.5333333333333333,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "fullmarket",
+      "activation_policy": "m65",
+      "phase": "MAIN_FULLMARKET",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [
+        "1000"
+      ],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.5333333333333333,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "fullmarket",
+      "activation_policy": "m70_i",
+      "phase": "MAIN_FULLMARKET",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [
+        "1000"
+      ],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.5333333333333333,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "hybrid",
+      "activation_policy": "off",
+      "phase": "MAIN_HYBRID",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [
+        "1000"
+      ],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.4848484848484849,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "hybrid",
+      "activation_policy": "m65",
+      "phase": "MAIN_HYBRID",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [
+        "1000"
+      ],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.4848484848484849,
+        "activation_target_weight": 0.0
+      }
+    },
+    {
+      "fixture": "Main_return",
+      "main_policy": "hybrid",
+      "activation_policy": "m70_i",
+      "phase": "MAIN_HYBRID",
+      "K": 2,
+      "stock_weight": 0.8,
+      "cash_weight": 0.19999999999999996,
+      "promotion_codes": [
+        "1000"
+      ],
+      "surrender_codes": [
+        "1001"
+      ],
+      "attribution": {
+        "unused_G_before": 0.4,
+        "unused_G_target": 0.0,
+        "held_main_refill_weight": 0.0,
+        "challenger_entry_weight": 0.4848484848484849,
+        "activation_target_weight": 0.0
+      }
+    }
+  ],
+  "validation": {
+    "command": "python -W error::DeprecationWarning -m unittest tests.test_job4_capital_routing tests.test_job4_concentration tests.test_job4_capital_auction",
+    "tests": 40,
+    "exit_code": 0,
+    "generated_routing_states": 18,
+    "invariants": [
+      "Actual Main/entry trigger excludes residual-cash Activation",
+      "Daily full-Universe quality revalidation",
+      "Main priority with pool-change proposals only",
+      "Cash plus targets=1; targets<=fixed G; <=15 including locked holdings",
+      "Multiple overtake without action cap",
+      "Small-gap hysteresis suppression preserves original-quality deployment",
+      "H20 exact numeric Candidate reuse",
+      "No accepted signal/lot reconstruction"
+    ]
+  },
+  "matched_replays": "PENDING_W13_A_B_C_CONCENTRATION_ACTIVATION_HYSTERESIS_COMPARISONS",
+  "lot_promotion_boundary": "Promotion changes proposed pool only. Executor must preserve accepted identity, quantity, age, entry tier, repeat key and cost basis; no D72 identity transfer is certified.",
+  "limitations": [
+    "Fixture-only numerical policy formation; no PnL/CAGR/final-wealth attribution yet",
+    "Main entry flags and explicit final scores remain source-bound caller authority; no silent Main eligibility expansion",
+    "Fullmarket means full daily supplied Universe rank among explicit Main-eligible names, not hindsight additions",
+    "Hybrid hypothesis is a priority hurdle, not a guaranteed fixed incumbent capital percentage",
+    "Observable tradability/PIT features remain research proxies at later integration"
+  ],
+  "2026_outcomes_accessed": false,
+  "Freeze_or_adoption": false
+}

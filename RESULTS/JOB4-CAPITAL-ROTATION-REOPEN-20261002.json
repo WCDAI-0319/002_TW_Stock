@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W05_CONCENTRATION_COMPONENT_AND_MODEL_VALIDATED__W6_NEXT",
+  "latest_stage": "W06_W08_ROUTING_COMPONENT_AND_MODEL_VALIDATED__W9_W11_NEXT",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -168,7 +168,10 @@
     "W4_model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
     "W05_CONCENTRATION_ENGINE": "DONE",
     "W05_CONCENTRATION_MODEL": "DONE",
-    "W6_next": "MAIN_IDLE_CAPITAL_ROUTING"
+    "W6_next": "MAIN_IDLE_CAPITAL_ROUTING",
+    "W06_W08_ROUTING_ENGINE": "DONE",
+    "W06_W08_ROUTING_MODEL": "DONE",
+    "W9_W11_next": "TARGET_DELTA_CAUSES__EXACT_LOT_FEASIBILITY__EXECUTION_ENGINE"
   },
   "protected": {
     "original_plan_v25": "d953af2109d63c163a4c87e2385c22dd150513a9",
@@ -686,6 +689,30 @@
       "parent_plan_sha256": "bda84156cffa36dd34ebb68a32931e741c779f0cc7bdc26ef1e2e68453d3ef72",
       "kind": "CHECKER_OR_POLICY_INVALIDATION",
       "reason": "Formal W5 family complete snapshots and LATEST transaction validated with 85 tests and four existing model audits; invalidate only changed model/input check fingerprints.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": null
+    },
+    "checkpoint_ci": {
+      "id": 37084384786,
+      "head_sha": "1016e4855c9ecf065297939ccbd0d363e1eede42",
+      "conclusion": "success",
+      "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37084384786"
+    }
+  },
+  "w6_w8_checkpoint": {
+    "component_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+    "model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
+    "candidates": 7,
+    "model_and_component_tests": 100,
+    "full_model_audits": "PASS",
+    "economic_replay": "PENDING_W13",
+    "normal_check_refresh": {
+      "version": 33,
+      "parent_plan_sha256": "5885b79eafd15bbbce3dabdbc3ea81a4b19853a429a63b910c21191de650762f",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Formal W6-W8 routing/activation/hysteresis complete snapshots validated by 100 regressions and four existing full model audits; refresh only changed source-bound predicates.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],

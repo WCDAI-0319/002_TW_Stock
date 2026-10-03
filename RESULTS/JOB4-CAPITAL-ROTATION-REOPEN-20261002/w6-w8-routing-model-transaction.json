@@ -1,0 +1,162 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W06_W08_ROUTING_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W06_W08_ROUTING_MODEL_TRANSACTION",
+  "requires_model_version": true,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ROUTING_TRANSACTION",
+  "records": [
+    {
+      "source_identity": "MAIN_REFILL_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_REFILL_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_REFILL_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_RERANK_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_HYBRID_H20_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_HYBRID_H20_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_HYBRID_H20_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_RERANK_H10_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_H10_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H10_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "MAIN_RERANK_H35_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::MAIN_RERANK_H35_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H35_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "ACTIVATION_M65_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::ACTIVATION_M65_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Select/V8/MODULE_VERSION.json"
+    },
+    {
+      "source_identity": "ACTIVATION_M70_I_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::ACTIVATION_M70_I_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "primary_owner": "MODEL/modules/Select/V8/MODULE_VERSION.json"
+    }
+  ],
+  "snapshots": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V8/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "1d0a262a00adc717755a298552f99742cdcc28bc7717081d0ddc5b3fe461a804",
+      "event_ids": [
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED"
+      ]
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V11/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "76f4e6a080f9b37f2d6cb0baafa0a7619ec2097a7a404944cc6261137fa8e483",
+      "event_ids": [
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED"
+      ]
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "42fc4bd1bc7d3403fa4ce2ec995581da51873475682a95ef79b6fc620cc33e31",
+      "event_ids": [
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_REFILL_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_HYBRID_H20_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H10_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H35_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED"
+      ]
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V13/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "16a29d3c270d77e6a85fc9679f905072a2d7d9fc25ae74c9ad1f99c76659cba5",
+      "event_ids": [
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_REFILL_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_HYBRID_H20_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H10_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H35_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED"
+      ]
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "12e483ea02ca713ff32910f18c5dba3918987b2c324e28e1dc51a4391a04b388",
+      "event_ids": [
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_REFILL_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_HYBRID_H20_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H10_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_MAIN_RERANK_H35_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M65_V1_FORMED",
+        "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W06_W08_ACTIVATION_M70_I_V1_FORMED"
+      ]
+    }
+  ],
+  "state": "COMPLETE_CANDIDATE_SNAPSHOTS_AND_COMPOSITION_VALIDATED",
+  "component_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+  "validation": {
+    "profile": "candidate",
+    "precheck": "W5 complete model audits and 85 regressions PASS; exact main CI 37084384786 success",
+    "postcheck": "PASS",
+    "manual_reverse_completeness": "Five Main policy/hysteresis Candidates each have one Allocation primary; two true-empty Activation Candidates each have one Select primary; all affected modules reference these owners. Prior lanes/Freeze/Candidates/dependencies and V4 baseline preserved.",
+    "check_commands": [
+      "model_version_audit --mode cutover",
+      "module_dependency_audit --repo .",
+      "model_reference_audit --profile candidate",
+      "model_reference_ownership_audit"
+    ],
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "regression_tests": 100,
+    "regression_exit_code": 0
+  },
+  "protected": {
+    "baseline": "UNCHANGED",
+    "Freeze": "UNCHANGED",
+    "2026_outcomes": false,
+    "economic_replay": false
+  }
+}

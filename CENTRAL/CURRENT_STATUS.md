@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W4_MODEL_CI_PASS__TEXT_IDENTITY_CI_PASS__W5_CONCENTRATION_MODEL_VALIDATED__W6_NEXT
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__W4_MODEL_CI_PASS__TEXT_IDENTITY_CI_PASS__W6_W8_ROUTING_MODEL_VALIDATED__W9_W11_NEXT
 job_status: JOB4__ACTIVE
 
 Task `JOB4-CAPITAL-ROTATION-REOPEN-20261002` / token JOB4CAPROT1 continues on original RUNNING lock ac1177d1, input cf889a94, base 5f928e92 and TW_10 thread 01a0f953 with gpt-6.1-sol/xhigh. The coordinator's six-file grant 65cdce5b at 21b7a6e9 authorizes exact scope receipt verification and four fixed Job4.5 governance fixture modules. No acquisition preflight or new writer was used.
@@ -18,3 +18,5 @@ Executor boundary: ACTIVE on the original RUNNING lock. Coordinator grant JOB4_T
 Final local verification: Planner 51, responsibility 106 and governance 215 PASS; the real 12-effect checkout projection PASS and seven authority/hash/receipt negative cases reject. The existing terminal verifier clears the byte mismatch and still rejects the unfinished work ledger. Exact W4 main 41e7feaaf187b69b36fa60b3ac517d58abc0026b CI 37054668082 succeeds. Original blocker findings remain historical evidence in the canonical task report.
 
 Repair main d96d3188c1421d487a6db89a9e46cd75515cc503 is published. Grant consumption is dispatch 0bae9ff1b9d16cda57fe02ecf6e13fe803f631d4, count one; normal source refresh publishes v27 at dfe4266fe2ba97f4bcf6ffe7783bcc86a9147f92. Actual RUNNING package verification passes. Exact main 09b12e7fb82c514886f274e03faec0f883953939 CI 37083758108 succeeds. W5 forms broad/medium/concentrated/adaptive-gap/adaptive-HHI Candidates with one primary Sizing V12 owner and canonical Portfolio Execution V27 references. Four complete model audits and 85 model/auction/concentration tests pass; no economic benefit, adoption or Freeze is asserted. Next: W6 Main idle-capital routing, followed by the remaining formal units and W13 economic comparisons. Task COMPLETE is not Job COMPLETE; research/economic replay and terminal gates remain outstanding.
+
+W5 exact main 1016e4855c9ecf065297939ccbd0d363e1eede42 CI 37084384786 succeeds. W6-W8 numerical family is registered in Select V8 / Entry V11 / Allocation V25 / Sizing V13 / Portfolio Execution V28. Five Main routing/hysteresis Candidates and two strict Main-empty Activation Candidates each retain a unique primary owner; H20 reuses the hybrid numerical identity. Four complete model audits and 100 regressions pass. Economic attribution remains W13. Next: formal W9 target-delta causes, W10 exact lot/Run1 D72 feasibility and W11 execution burden; no fixed daily action cap.

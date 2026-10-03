@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V7/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V10/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V8/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V11/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
 | Exit | `MODEL/modules/Exit/V15/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V24/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V12/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V25/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V13/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -58,3 +58,5 @@ The seven updated latest pointers above are representation-only reference-owners
 The planned W4 Capital Auction numerical component is registered as a research Candidate in Allocation V24, with canonical downstream references in Sizing V11 and Portfolio Execution V26. It has fixture validation and no economic replay or baseline adoption. Transaction evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json`.
 
 W5 adds five matched concentration research Candidates in complete Sizing V12, referenced by Portfolio Execution V27. Existing current/Freeze definitions and the V4 baseline are preserved. Family fixture diagnostics are not economic performance evidence. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json`.
+
+W6-W8 add matched Main refill/rerank/hybrid/hysteresis research Candidates owned in Allocation V25 and true Main-empty Activation Candidates owned in Select V8; Entry V11, Sizing V13 and Portfolio Execution V28 retain canonical references and complete prior state. Economic comparisons remain pending W13. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json`.
