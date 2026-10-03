@@ -558,7 +558,8 @@ class ExecutionLedger:
         record = {'state': 'DONE', 'outputs': copy.deepcopy(outputs), 'output_fingerprint': digest(outputs),
                   'consumed_inputs': consumed, 'runtime_profile': runtime_profile,
                   'mutations': list(mutations), 'skill': skill, 'plan_version': self.plan['version'],
-                  'material_effects': self._material_effects(row), 'native_runtime': native}
+                  'material_effects': self._material_effects(row),
+                  'material_text_identities': self._material_text_identities(row), 'native_runtime': native}
         records[unit_id] = record
         self.plan['ledger']['executions'].append({'unit_id': unit_id, 'plan_version': self.plan['version'],
                     'output_fingerprint': record['output_fingerprint'], 'consumed_inputs': consumed})
@@ -587,6 +588,63 @@ class ExecutionLedger:
             if path.is_symlink(): raise PlanError('write-through canonical reference requires explicit replacement')
             result[relative] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else 'ABSENT'
         return result
+
+    @staticmethod
+    def _canonical_text(path, raw):
+        # Known code/document/tabular text only. NUL or invalid UTF-8 remains
+        # raw even with a text suffix; binary suffixes never get this mode.
+        if path.suffix.lower() not in {'.py', '.ps1', '.md', '.txt', '.json', '.csv', '.yaml', '.yml', '.html', '.css', '.js', '.ts'} or b'\x00' in raw:
+            return None
+        try:
+            raw.decode('utf8')
+        except UnicodeDecodeError:
+            return None
+        return raw.replace(b'\r\n', b'\n')
+
+    def _material_text_identities(self, row):
+        if not self.root: return {}
+        result = {}
+        for relative in row['side_effects']:
+            path = self.root/path_guard(relative)
+            if path.is_symlink(): raise PlanError('write-through canonical reference requires explicit replacement')
+            if not path.is_file(): continue
+            text = self._canonical_text(path, path.read_bytes())
+            if text is not None:
+                result[relative] = {'hash_mode': 'UTF8_LF', 'sha256': hashlib.sha256(text).hexdigest()}
+        return result
+
+    def _material_effects_match(self, row, record, *, legacy_text_bindings=None):
+        actual = self._material_effects(row)
+        expected = record.get('material_effects', {})
+        text_identities = record.get('material_text_identities', {})
+        if set(actual) != set(expected) or not isinstance(text_identities, dict) or set(text_identities) - set(actual):
+            return False
+        for relative, original_hash in expected.items():
+            path = self.root/path_guard(relative)
+            text = self._canonical_text(path, path.read_bytes()) if path.is_file() else None
+            identity = text_identities.get(relative)
+            if identity is not None:
+                if (text is None or not isinstance(identity, dict) or set(identity) != {'hash_mode', 'sha256'}
+                        or identity['hash_mode'] != 'UTF8_LF'
+                        or identity['sha256'] != hashlib.sha256(text).hexdigest()):
+                    return False
+                continue
+            if actual[relative] == original_hash: continue
+            if text is None: return False
+            # Old raw receipts stay immutable. A candidate serialization must
+            # hash to the original SHA256; canonical content alone is no waiver.
+            variants = [text, text.replace(b'\n', b'\r\n')]
+            if any(hashlib.sha256(value).hexdigest() == original_hash for value in variants):
+                continue
+            # Mixed historical originals need the exact task-bound consumption
+            # proof supplied by the existing authorization verifier. The raw
+            # receipt stays unchanged; a bare canonical hash is insufficient.
+            bridge = (legacy_text_bindings or {}).get(relative, {})
+            if (bridge.get('original_raw_sha256') != original_hash
+                    or bridge.get('hash_mode') != 'UTF8_LF'
+                    or bridge.get('canonical_sha256') != hashlib.sha256(text).hexdigest()):
+                return False
+        return True
 
     def guarded_execute(self, unit_id, store, cause, path, *, outputs_reader, retry_plan=None, runner=None):
         from tools.job_controller import execute_guarded_attempt
@@ -666,7 +724,8 @@ class ExecutionLedger:
                 if any(effects.get(p) != old.get('material_effects', {}).get(p)
                        for p in consumer['reads'] + consumer['validates'] if p in effects):
                     raise PlanError('output-equivalence hides changed consumed side effect')
-        old.update(outputs=copy.deepcopy(outputs), output_fingerprint=digest(outputs), material_effects=effects)
+        old.update(outputs=copy.deepcopy(outputs), output_fingerprint=digest(outputs), material_effects=effects,
+                   material_text_identities=self._material_text_identities(row))
         invalidated = self._invalidate_changed_consumers(unit_id)
         amendment = self._amend(reason, kind, subject_unit_id=unit_id, invalidated=invalidated)
         old['plan_version'] = self.plan['version']
@@ -843,7 +902,7 @@ def compiled_metadata(metadata, plan, *, root=None):
             'planner_compiled': 'true'}
 
 
-def _bounded_repair_scope(root, plan, proof):
+def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
     """Consume existing exact authorization/consumption refs, never widen intent.
 
     These repair bytes belong to their pinned one-use checkpoints. Ordinary
@@ -877,11 +936,11 @@ def _bounded_repair_scope(root, plan, proof):
     def at(commit, path):
         return _decision_json(_git(root, 'show', exact_commit(commit) + ':' + path))
 
-    def bound(grant):
+    def bound(grant, *, explicit_task_preservation=True):
         if (grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR'
                 or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
                 or grant.get('preserve_status') != 'RUNNING'
-                or grant.get('preserve_task_id') is not True
+                or (explicit_task_preservation and grant.get('preserve_task_id') is not True)
                 or grant.get('preserve_research_intent') is not True):
             raise PlanError('bounded repair authorization missing')
         for field, key in [('task_id', 'task_id'), ('current_input_blob', 'input_blob'),
@@ -933,7 +992,7 @@ def _bounded_repair_scope(root, plan, proof):
     rule = _policy(root)['action_owner_routing']
     implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + binding['task_id'] + s for s in rule['generated_task_suffixes']}
 
-    def consumed(grant, receipt, allowed, authorization_blob):
+    def consumed(grant, receipt, allowed, authorization_blob, *, replacements=None, replacement_base=None):
         if {k: v for k, v in receipt.items() if k != 'consumption'} != grant:
             raise PlanError('bounded repair immutable authorization changed')
         record = receipt.get('consumption', {})
@@ -955,9 +1014,86 @@ def _bounded_repair_scope(root, plan, proof):
             target = root / relative
             if target.is_symlink() or not target.is_file():
                 raise PlanError('bounded repair protected path missing/redirected')
-            if _git(root, 'hash-object', '--path=' + relative, relative) != _git(root, 'rev-parse', checkpoint + ':' + relative):
+            expected_blob = _git(root, 'rev-parse', checkpoint + ':' + relative)
+            if relative in (replacements or {}):
+                if _git(root, 'rev-parse', replacement_base + ':' + relative) != expected_blob:
+                    raise PlanError('bounded repair replacement before-source drift: ' + relative)
+                expected_blob = replacements[relative]
+            if _git(root, 'hash-object', '--path=' + relative, relative) != expected_blob:
                 raise PlanError('bounded repair protected bytes drift: ' + relative)
         return protected
+
+    replacements = {}; replacement_base = None; text_paths = set()
+    text_publication = proof.get('terminal_text_identity_grant_publication_commit')
+    if text_publication:
+        text_path = ingress(proof.get('terminal_text_identity_grant'))
+        text_grant = at(text_publication, text_path)
+        text_blob = _git(root, 'rev-parse', text_publication + ':' + text_path)
+        text_paths = bound(text_grant, explicit_task_preservation=False)
+        if (text_paths != {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+                or text_blob != proof.get('terminal_text_identity_original_authorization_blob')
+                or text_grant.get('authorization_id') != proof.get('terminal_text_identity_authorization_id')):
+            raise PlanError('terminal text identity exact authorization mismatch')
+        text_state = skill_router._parse_metadata(_git(root, 'show', text_publication + ':CENTRAL/CODEX_JOB_STATE.md'))
+        if (text_state.get('status') != 'RUNNING'
+                or text_state.get('terminal_text_identity_grant_blob') != text_blob
+                or text_state.get('terminal_text_identity_grant_consumed') != 'false'
+                or text_state.get('terminal_text_identity_authorization_id') != text_grant['authorization_id']
+                or any(text_state.get(k) != binding[v] for k, v in [('task_id', 'task_id'),
+                    ('running_input_blob', 'input_blob'), ('running_main_base', 'base_commit'),
+                    ('executor_thread_id', 'executor_thread_id')])
+                or _git(root, 'rev-parse', text_publication + ':CENTRAL/CODEX_INPUT.md') != binding['input_blob']):
+            raise PlanError('terminal text identity coordinator publication mismatch')
+        text_commit = exact_commit(proof.get('terminal_text_identity_consumption_commit'))
+        text_receipt = at(text_commit, text_path)
+        if _git(root, 'rev-parse', text_commit + ':' + text_path) != proof.get('terminal_text_identity_grant_blob'):
+            raise PlanError('terminal text identity consumption reference mismatch')
+        text_consumed_state = skill_router._parse_metadata(_git(root, 'show', text_commit + ':CENTRAL/CODEX_JOB_STATE.md'))
+        if (text_consumed_state.get('status') != 'RUNNING'
+                or text_consumed_state.get('terminal_text_identity_grant_blob') != proof['terminal_text_identity_grant_blob']
+                or text_consumed_state.get('terminal_text_identity_grant_consumed') != 'true'
+                or text_consumed_state.get('terminal_text_identity_authorization_id') != text_grant['authorization_id']
+                or _git(root, 'rev-parse', text_commit + ':CENTRAL/CODEX_INPUT.md') != binding['input_blob']
+                or any(text_consumed_state.get(k) != binding[v] for k, v in [('task_id', 'task_id'),
+                    ('running_input_blob', 'input_blob'), ('running_main_base', 'base_commit'),
+                    ('executor_thread_id', 'executor_thread_id')])):
+            raise PlanError('terminal text identity durable consumption mismatch')
+        if consumed(text_grant, text_receipt, text_paths, text_blob) != text_paths:
+            raise PlanError('terminal text identity exact repair delta incomplete')
+        replacement_base = exact_commit(text_grant['observed_main_head'])
+        replacement_checkpoint = text_receipt['consumption']['main_checkpoint']
+        replacements = {p: _git(root, 'rev-parse', replacement_checkpoint + ':' + p) for p in text_paths}
+        original_plan = at(text_publication, text_state['execution_plan_path'])
+        if (_git(root, 'rev-parse', text_publication + ':' + text_state['execution_plan_path']) != text_state['execution_plan_blob']
+                or original_plan['binding'] != binding
+                or plan['ledger']['executions'][:len(original_plan['ledger']['executions'])] != original_plan['ledger']['executions']):
+            raise PlanError('terminal text identity original plan/history mismatch')
+        findings = at(replacement_base, 'RESULTS/' + binding['task_id'] + '.json')['terminal_guard_blocker']['findings']
+        required = {(f['unit_id'], f['path']): f['recorded_raw_sha256'] for f in findings}
+        bridges = text_receipt['consumption'].get('legacy_text_bindings', [])
+        if len(required) != len(findings) or len(bridges) != len(required):
+            raise PlanError('terminal text identity legacy coverage mismatch')
+        covered = set(); verified_bindings = {}
+        for bridge in bridges:
+            unit_id, relative = bridge.get('unit_id'), bridge.get('path')
+            key = (unit_id, relative)
+            if key in covered or key not in required: raise PlanError('terminal text identity extra/duplicate legacy effect')
+            covered.add(key); path_guard(relative)
+            old_record = original_plan['ledger']['units'][unit_id]
+            if (old_record.get('state') != 'DONE' or plan['ledger']['units'].get(unit_id) != old_record
+                    or relative not in original_plan['units_by_id'][unit_id]['side_effects']
+                    or old_record['material_effects'].get(relative) != required[key]
+                    or bridge.get('original_raw_sha256') != required[key]
+                    or bridge.get('hash_mode') != 'UTF8_LF'):
+                raise PlanError('terminal text identity original receipt rewritten/mismatched')
+            blob = _git(root, 'rev-parse', replacement_base + ':' + relative)
+            raw = subprocess.check_output(['git', 'cat-file', 'blob', blob], cwd=root)
+            canonical = ExecutionLedger._canonical_text(Path(relative), raw)
+            if (canonical is None or bridge.get('canonical_git_blob') != blob
+                    or bridge.get('canonical_sha256') != hashlib.sha256(canonical).hexdigest()):
+                raise PlanError('terminal text identity canonical source mismatch')
+            verified_bindings.setdefault(unit_id, {})[relative] = bridge
+        if text_bindings is not None: text_bindings.update(verified_bindings)
 
     previous = original.get('prior_consumed_repair', {})
     previous_path = ingress(previous.get('grant_path'))
@@ -970,7 +1106,8 @@ def _bounded_repair_scope(root, plan, proof):
     prior_blob = _git(root, 'rev-parse', prior_publication + ':' + previous_path)
     if prior_blob != previous.get('original_authorization_blob'):
         raise PlanError('bounded repair prior authorization mismatch')
-    prior_paths = consumed(prior_original, previous_receipt, bound(prior_original), prior_blob)
+    prior_paths = consumed(prior_original, previous_receipt, bound(prior_original), prior_blob,
+        replacements=replacements, replacement_base=replacement_base)
     if previous_receipt['consumption']['main_checkpoint'] != previous.get('main_checkpoint'):
         raise PlanError('bounded repair prior checkpoint mismatch')
     receipt_commit = exact_commit(proof.get('bounded_repair_consumption_commit'))
@@ -992,7 +1129,12 @@ def _bounded_repair_scope(root, plan, proof):
                   ('running_input_blob', 'input_blob'), ('running_main_base', 'base_commit'),
                   ('executor_thread_id', 'executor_thread_id')])):
         raise PlanError('bounded repair durable consumption state mismatch')
-    return prior_paths | consumed(original, receipt, authorized, original_blob)
+    if text_publication:
+        if (_git(root, 'rev-parse', text_commit + ':' + path) != proof['bounded_repair_grant_blob']
+                or _git(root, 'rev-parse', text_commit + ':' + previous_path) != previous['consumed_grant_blob']):
+            raise PlanError('terminal text identity prior consumed grants rewritten')
+    return prior_paths | consumed(original, receipt, authorized, original_blob,
+        replacements=replacements, replacement_base=replacement_base) | text_paths
 
 
 def validate_publication(root, plan, state, input_text):
@@ -1083,10 +1225,13 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True):
     if json.loads(_git(root, 'cat-file', 'blob', plan_blob)) != plan:
         raise PlanError('terminal plan differs from durable control-plane ledger')
     verify_derived_plan(root, plan)
+    legacy_text_bindings = {}
+    repair_paths = _bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
     if manifest.get('status') == 'COMPLETE':
         for unit_id, record in plan['ledger']['units'].items():
-            expected_effects = ExecutionLedger(plan, root=root)._material_effects(plan['units_by_id'][unit_id])
-            if expected_effects != record.get('material_effects', {}): raise PlanError('unexplained material output/side effect drift')
+            if not ExecutionLedger(plan, root=root)._material_effects_match(plan['units_by_id'][unit_id], record,
+                    legacy_text_bindings=legacy_text_bindings.get(unit_id)):
+                raise PlanError('unexplained material output/side effect drift')
             actual = record.get('native_runtime')
             profile = plan['units_by_id'][unit_id]['runtime']['effective_profile']
             expected = runtime_levels.routing_settings(root)['details'][profile]
@@ -1107,7 +1252,6 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True):
     implicit += ['RESULTS/' + metadata['task_id'] + s for s in action_owner['generated_task_suffixes']]
     changed = _git(root, 'diff', '--name-only', plan['binding']['base_commit'], '--').splitlines()
     changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
-    repair_paths = _bounded_repair_scope(root, plan, metadata)
     if set(changed) - set(plan['scope_paths']) - set(implicit) - repair_paths: raise PlanError('undeclared actual mutation')
     if not verify_checks or manifest.get('status') != 'COMPLETE':
         return {**verify_plan(plan), 'mode': 'STRUCTURAL_VERIFY_ONLY', 'fresh_execution': False}

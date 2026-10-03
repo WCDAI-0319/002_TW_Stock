@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "SIX_FILE_REPAIR_EXACT_CI_PASS__W4_MODEL_REGISTERED__PENDING_TERMINAL_BYTE_IDENTITY_DECISION",
+  "latest_stage": "TERMINAL_TEXT_IDENTITY_REPAIR_LOCAL_PASS__PUBLICATION_PENDING__W5_NEXT",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -581,5 +581,63 @@
     ],
     "required_evidence": "Exact LF/CRLF positive compatibility plus substantive text/binary mutation negatives and unchanged receipts/counters, then full existing checks and exact terminal CI/ACK.",
     "task_terminal_published": false
+  },
+  "terminal_text_identity_repair": {
+    "authorization_id": "JOB4_TERMINAL_TEXT_IDENTITY_20261003",
+    "grant_path": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/terminal-text-byte-identity-repair-authorization.json",
+    "authorization_publication": "b66624deec1817911631dab21faa1f441a1c1f26",
+    "original_authorization_blob": "67426127b3ad0ada7097c268f2206e4622a41122",
+    "allowed_implementation_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "status": "LOCAL_PASS__CONSUMPTION_PENDING",
+    "identity_rule": "Valid UTF-8 known text suffixes normalize CRLF to LF only; binary, NUL and invalid UTF-8 remain raw exact. Substantive text changes fail closed.",
+    "legacy_receipt_rule": "12 original raw receipts and complete original unit records remain unchanged. Exact task-bound canonical Git blob and text hash references are owned only by this grant consumption receipt; no content copy or second checker.",
+    "local_validation": {
+      "planner_unittest": {
+        "tests": 51,
+        "status": "PASS"
+      },
+      "responsibility_regressions": {
+        "tests": 106,
+        "status": "PASS"
+      },
+      "governance_regressions": {
+        "tests": 215,
+        "status": "PASS"
+      },
+      "real_original_effects_checkout_projection": {
+        "effects": 12,
+        "status": "PASS"
+      },
+      "exact_authority_negative_cases": {
+        "cases": 7,
+        "status": "ALL_REJECTED"
+      },
+      "workflow_projection": "PASS",
+      "responsibility_audit_unresolved": 0,
+      "git_diff_check": "PASS"
+    },
+    "existing_terminal_guard_next_failure": "work ledger/dependency incomplete",
+    "task_terminal_published": false,
+    "preserved": [
+      "Task/input/base/lock/thread",
+      "original DONE unit receipts and histories",
+      "all prior consumed grants",
+      "retry counters",
+      "terminal/lifecycle/Skill acceptance predicates",
+      "binary raw identity",
+      "governance/policy/workflow/Git settings"
+    ],
+    "next": "Consume exact grant once, normal affected-source check refresh/publication, obtain exact-SHA CI, continue W5-W14 on original RUNNING lock."
+  },
+  "w4_checkpoint_ci": {
+    "id": 37054668082,
+    "head_sha": "41e7feaaf187b69b36fa60b3ac517d58abc0026b",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37054668082",
+    "terminal_completion_verified": false
   }
 }

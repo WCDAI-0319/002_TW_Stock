@@ -390,6 +390,88 @@ class InvalidationTests(unittest.TestCase):
         self.assertEqual('DONE', ledger.plan['ledger']['units']['U10']['state'])
 
 
+class MaterialTextIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.ledger = planner.ExecutionLedger(compile_units(), root=self.root)
+
+    def effect(self, path, raw):
+        target = self.root/path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        return {'side_effects': [path]}
+
+    def matches(self, row, record, bindings=None):
+        return self.ledger._material_effects_match(row, record, legacy_text_bindings=bindings)
+
+    def test_original_raw_receipt_survives_lf_crlf_and_legacy_appended_markdown(self):
+        for original in (b'a\nb\nc\n', b'a\r\nb\r\nc\r\n'):
+            row = self.effect('RESULTS/effect.md', original)
+            record = {'material_effects': self.ledger._material_effects(row)}
+            untouched = copy.deepcopy(record)
+            for projection in (b'a\nb\nc\n', b'a\r\nb\r\nc\r\n'):
+                self.effect('RESULTS/effect.md', projection)
+                self.assertTrue(self.matches(row, record))
+            self.assertEqual(untouched, record)
+
+    def test_mixed_original_requires_exact_verified_legacy_binding(self):
+        import hashlib
+        row = self.effect('RESULTS/effect.md', b'a\r\nb\nc\r\n')
+        record = {'material_effects': self.ledger._material_effects(row)}
+        old = copy.deepcopy(record)
+        self.effect('RESULTS/effect.md', b'a\nb\nc\n')
+        self.assertFalse(self.matches(row, record))
+        binding = {'RESULTS/effect.md': {'hash_mode': 'UTF8_LF',
+            'original_raw_sha256': record['material_effects']['RESULTS/effect.md'],
+            'canonical_sha256': hashlib.sha256(b'a\nb\nc\n').hexdigest()}}
+        self.assertTrue(self.matches(row, record, binding))
+        binding['RESULTS/effect.md']['original_raw_sha256'] = 'f'*64
+        self.assertFalse(self.matches(row, record, binding))
+        self.assertEqual(old, record)
+
+    def test_new_text_binding_accepts_arbitrary_mixed_line_endings(self):
+        row = self.effect('RESULTS/effect.json', b'{\r\n"a": 1,\n"b": 2\r\n}\n')
+        record = {'material_effects': self.ledger._material_effects(row),
+                  'material_text_identities': self.ledger._material_text_identities(row)}
+        self.effect('RESULTS/effect.json', b'{\n"a": 1,\r\n"b": 2\n}\r\n')
+        self.assertTrue(self.matches(row, record))
+        self.effect('RESULTS/effect.json', b'{\n"a": 9,\r\n"b": 2\n}\r\n')
+        self.assertFalse(self.matches(row, record))
+
+    def test_real_text_drift_still_fails_for_original_receipts(self):
+        row = self.effect('RESULTS/effect.md', b'a\r\nb\n')
+        record = {'material_effects': self.ledger._material_effects(row)}
+        self.effect('RESULTS/effect.md', b'a\r\nc\r\n')
+        self.assertFalse(self.matches(row, record))
+
+    def test_binary_and_invalid_text_remain_raw_exact(self):
+        for path, original, drift in [('DATA/effect.bin', b'a\nb\n', b'a\r\nb\r\n'),
+                ('DATA/effect.txt', b'a\x00\nb', b'a\x00\r\nb'),
+                ('DATA/effect.csv', b'a\xff\nb', b'a\xff\r\nb')]:
+            with self.subTest(path=path):
+                row = self.effect(path, original)
+                record = {'material_effects': self.ledger._material_effects(row),
+                          'material_text_identities': self.ledger._material_text_identities(row)}
+                self.assertEqual({}, record['material_text_identities'])
+                self.assertTrue(self.matches(row, record))
+                self.effect(path, drift)
+                self.assertFalse(self.matches(row, record))
+
+    def test_deletion_extra_effect_and_forged_text_mode_fail(self):
+        row = self.effect('RESULTS/effect.txt', b'a\n')
+        record = {'material_effects': self.ledger._material_effects(row)}
+        (self.root/'RESULTS/effect.txt').unlink()
+        self.assertFalse(self.matches(row, record))
+        self.effect('RESULTS/effect.txt', b'a\n')
+        record['material_effects']['RESULTS/extra.txt'] = 'ABSENT'
+        self.assertFalse(self.matches(row, record))
+        row = self.effect('DATA/effect.bin', b'a\n')
+        record = {'material_effects': self.ledger._material_effects(row),
+                  'material_text_identities': {'DATA/effect.bin': {'hash_mode': 'UTF8_LF', 'sha256': 'a'*64}}}
+        self.assertFalse(self.matches(row, record))
+
 class BoundedRepairScopeTests(unittest.TestCase):
     """Real Git authorization/checkpoint objects; no caller-made scope waiver."""
 
@@ -701,6 +783,16 @@ class NativePlanIntegrationTests(unittest.TestCase):
         manifest = {'status': 'COMPLETE', 'authorized_input_blob': md['input_blob'], 'execution_plan': plan,
                     'plan_acceptance': {a: True for a in intent()['acceptance']}, 'skill_completion': {'receipts': checks}}
         self.assertEqual('PASS', planner.verify_package(repo, manifest, metadata=md)['status'])
+        # The complete native package still verifies after a text checkout
+        # projection; substantive edits retain the original terminal failure.
+        effect = repo/'tools/fixture.py'
+        original_bytes = effect.read_bytes()
+        effect.write_bytes(original_bytes.replace(b'\r\n', b'\n'))
+        self.assertEqual('PASS', planner.verify_package(repo, manifest, metadata=md)['status'])
+        effect.write_bytes(b'changed native effect\n')
+        with self.assertRaisesRegex(planner.PlanError, 'material output/side effect drift'):
+            planner.verify_package(repo, manifest, metadata=md)
+        effect.write_bytes(original_bytes)
         # A durable blob alone cannot certify another native executor's runtime.
         bad = copy.deepcopy(manifest)
         bad['execution_plan']['ledger']['units']['U1']['native_runtime']['thread_id'] = 'foreign'
