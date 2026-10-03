@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "TERMINAL_TEXT_IDENTITY_PUBLICATION_PASS__EXACT_CI_PENDING__W5_NEXT",
+  "latest_stage": "W05_CONCENTRATION_COMPONENT_AND_MODEL_VALIDATED__W6_NEXT",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -162,10 +162,13 @@
   "research_next": {
     "W04_AUCTION_MODEL": "DONE",
     "MODEL_COMPOSITION_WRITER": "OPEN_UNTIL_W14",
-    "W5_W14": "HELD_AT_REAL_TERMINAL_GUARD_DECISION",
+    "W5_W14": "CONTINUING_SAME_LOCK",
     "W0_W3_and_W4_numerical_component": "PRESERVED_NO_REPLAY",
     "2026_outcomes_accessed": false,
-    "W4_model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json"
+    "W4_model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+    "W05_CONCENTRATION_ENGINE": "DONE",
+    "W05_CONCENTRATION_MODEL": "DONE",
+    "W6_next": "MAIN_IDLE_CAPITAL_ROUTING"
   },
   "protected": {
     "original_plan_v25": "d953af2109d63c163a4c87e2385c22dd150513a9",
@@ -591,7 +594,7 @@
       "tools/execution_planner.py",
       "tests/test_execution_planner.py"
     ],
-    "status": "EXACT_CONSUMPTION_AND_PLAN_PUBLICATION_PASS__EXACT_CI_PENDING",
+    "status": "EXACT_PUBLICATION_AND_CI_PASS",
     "identity_rule": "Valid UTF-8 known text suffixes normalize CRLF to LF only; binary, NUL and invalid UTF-8 remain raw exact. Substantive text changes fail closed.",
     "legacy_receipt_rule": "12 original raw receipts and complete original unit records remain unchanged. Exact task-bound canonical Git blob and text hash references are owned only by this grant consumption receipt; no content copy or second checker.",
     "local_validation": {
@@ -654,6 +657,13 @@
       "version": 27,
       "mode": "STRUCTURAL_VERIFY_ONLY",
       "fresh_execution": false
+    },
+    "checkpoint_ci": {
+      "id": 37083758108,
+      "head_sha": "09b12e7fb82c514886f274e03faec0f883953939",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37083758108"
     }
   },
   "w4_checkpoint_ci": {
@@ -663,5 +673,23 @@
     "conclusion": "success",
     "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37054668082",
     "terminal_completion_verified": false
+  },
+  "w5_checkpoint": {
+    "component_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+    "model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+    "candidates": 5,
+    "model_and_component_tests": 85,
+    "full_model_audits": "PASS",
+    "economic_replay": "PENDING_W13",
+    "normal_check_refresh": {
+      "version": 30,
+      "parent_plan_sha256": "bda84156cffa36dd34ebb68a32931e741c779f0cc7bdc26ef1e2e68453d3ef72",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Formal W5 family complete snapshots and LATEST transaction validated with 85 tests and four existing model audits; invalidate only changed model/input check fingerprints.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": null
+    }
   }
 }

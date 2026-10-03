@@ -1,0 +1,89 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W05_CONCENTRATION_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W05_CONCENTRATION_MODEL_TRANSACTION",
+  "requires_model_version": true,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_CONCENTRATION_TRANSACTION",
+  "records": [
+    {
+      "source_identity": "CONCENTRATION_BROAD_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_BROAD_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_BROAD_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_MEDIUM_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_MEDIUM_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_MEDIUM_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_CONCENTRATED_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_CONCENTRATED_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_CONCENTRATED_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_ADAPTIVE_GAP_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_ADAPTIVE_GAP_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_ADAPTIVE_GAP_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_ADAPTIVE_HHI_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_ADAPTIVE_HHI_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_ADAPTIVE_HHI_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    }
+  ],
+  "primary_owner": "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+  "snapshots": [
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "68db344331dc59fe7b0edae3bceac4246f3060c2da1e38881a719c6a5b88a1b2"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f06e9eb421d32530389b02d9c3a12ea7de6374cfa37a27e970634f94399de7c6"
+    }
+  ],
+  "state": "COMPLETE_CANDIDATE_SNAPSHOTS_AND_COMPOSITION_VALIDATED",
+  "component_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+  "validation": {
+    "profile": "candidate",
+    "precheck": "Full preserved W4 composition and tests PASS",
+    "postcheck": "PASS",
+    "manual_reverse_completeness": "Five formed Candidates each have one primary definition in complete Sizing V12, with canonical downstream references in Portfolio Execution V27; prior lanes/Freeze/Candidates/dependencies and V4 baseline preserved.",
+    "check_commands": [
+      "model_version_audit --mode cutover",
+      "module_dependency_audit --repo .",
+      "model_reference_audit --profile candidate",
+      "model_reference_ownership_audit"
+    ],
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "regression_tests": 85,
+    "regression_exit_code": 0
+  },
+  "protected": {
+    "baseline": "UNCHANGED",
+    "Freeze": "UNCHANGED",
+    "2026_outcomes": false,
+    "economic_replay": false
+  }
+}

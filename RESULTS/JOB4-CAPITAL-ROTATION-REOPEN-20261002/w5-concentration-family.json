@@ -1,0 +1,533 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W05_CONCENTRATION_ENGINE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "NUMERICAL_FAMILY_FIXTURES_PASS__ECONOMIC_REPLAY_PENDING",
+  "source_identity": "W05_CONCENTRATION_FAMILY_V1",
+  "requires_model_version": true,
+  "candidate_formation_count": 5,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "source_identity": "CONCENTRATION_BROAD_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_BROAD_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_BROAD_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_MEDIUM_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_MEDIUM_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_MEDIUM_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_CONCENTRATED_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_CONCENTRATED_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_CONCENTRATED_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_ADAPTIVE_GAP_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_ADAPTIVE_GAP_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_ADAPTIVE_GAP_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    },
+    {
+      "source_identity": "CONCENTRATION_ADAPTIVE_HHI_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_ADAPTIVE_HHI_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_ADAPTIVE_HHI_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    }
+  ],
+  "primary_model_owner": "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+  "canonical_auction_candidate_snapshot": "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
+  "policy_family": {
+    "broad": {
+      "kind": "FIXED_POWER",
+      "power": 1.0
+    },
+    "medium": {
+      "kind": "FIXED_POWER",
+      "power": 2.0
+    },
+    "concentrated": {
+      "kind": "FIXED_POWER",
+      "power": 4.0
+    },
+    "adaptive_gap": {
+      "kind": "EXCESS_GAP_POWER",
+      "minimum": 1.0,
+      "maximum": 4.0
+    },
+    "adaptive_hhi": {
+      "kind": "EXCESS_HHI_POWER",
+      "minimum": 1.0,
+      "maximum": 4.0
+    }
+  },
+  "hypothesis": "Few exceptional positive quality excesses should concentrate; genuinely strong peers should broaden; weak quality retains Cash. Candidate count cannot manufacture deployment. All policies are matched on the same auction/score/G/actual state.",
+  "definition": "Fixed p=1/2/4; adaptive gap p=1+3*(top1_excess-top2_excess)/top1_excess, missing top2=0; adaptive HHI p=1+3*sum(excess_share^2). Quality uses legal tradable original score minus Cash, top available 15 slots after locked holdings. Zero excess uses p1. Power acts exactly once in the unchanged W4 auction.",
+  "diagnostic_fixtures": [
+    {
+      "fixture": "exceptional",
+      "policy": "broad",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.8888888888888888,
+        "top1_topN_excess_ratio": 0.5294117647058824,
+        "scaled_excess_dispersion": 1.3310245292923244,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 2.0,
+        "quality_effective_names": 3.247191011235955,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 3.2471910112359557,
+        "target_stock_weight": 0.8,
+        "cash_weight": 0.19999999999999996
+      }
+    },
+    {
+      "fixture": "exceptional",
+      "policy": "medium",
+      "power": 2.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.8888888888888888,
+        "top1_topN_excess_ratio": 0.5294117647058824,
+        "scaled_excess_dispersion": 1.3310245292923244,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 2.0,
+        "quality_effective_names": 3.247191011235955,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 1,
+        "target_effective_holdings": 1.0,
+        "target_stock_weight": 0.7280898876404494,
+        "cash_weight": 0.27191011235955065
+      }
+    },
+    {
+      "fixture": "exceptional",
+      "policy": "concentrated",
+      "power": 4.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.8888888888888888,
+        "top1_topN_excess_ratio": 0.5294117647058824,
+        "scaled_excess_dispersion": 1.3310245292923244,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 2.0,
+        "quality_effective_names": 3.247191011235955,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 1,
+        "target_effective_holdings": 1.0,
+        "target_stock_weight": 0.7990257268990714,
+        "cash_weight": 0.20097427310092864
+      }
+    },
+    {
+      "fixture": "exceptional",
+      "policy": "adaptive_gap",
+      "power": 3.6666666666666665,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.8888888888888888,
+        "top1_topN_excess_ratio": 0.5294117647058824,
+        "scaled_excess_dispersion": 1.3310245292923244,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 2.0,
+        "quality_effective_names": 3.247191011235955,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 1,
+        "target_effective_holdings": 1.0,
+        "target_stock_weight": 0.7979760924723256,
+        "cash_weight": 0.2020239075276744
+      }
+    },
+    {
+      "fixture": "exceptional",
+      "policy": "adaptive_hhi",
+      "power": 1.9238754325259515,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.8888888888888888,
+        "top1_topN_excess_ratio": 0.5294117647058824,
+        "scaled_excess_dispersion": 1.3310245292923244,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 2.0,
+        "quality_effective_names": 3.247191011235955,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 1.2450030267012149,
+        "target_stock_weight": 0.8000000000000003,
+        "cash_weight": 0.19999999999999973
+      }
+    },
+    {
+      "fixture": "strong_peers",
+      "policy": "broad",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.1111111111111111,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 3.0,
+        "quality_effective_names": 9.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 9.000000000000002,
+        "target_stock_weight": 0.8,
+        "cash_weight": 0.19999999999999996
+      }
+    },
+    {
+      "fixture": "strong_peers",
+      "policy": "medium",
+      "power": 2.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.1111111111111111,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 3.0,
+        "quality_effective_names": 9.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 9.000000000000002,
+        "target_stock_weight": 0.8,
+        "cash_weight": 0.19999999999999996
+      }
+    },
+    {
+      "fixture": "strong_peers",
+      "policy": "concentrated",
+      "power": 4.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.1111111111111111,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 3.0,
+        "quality_effective_names": 9.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 9.000000000000002,
+        "target_stock_weight": 0.8,
+        "cash_weight": 0.19999999999999996
+      }
+    },
+    {
+      "fixture": "strong_peers",
+      "policy": "adaptive_gap",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.1111111111111111,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 3.0,
+        "quality_effective_names": 9.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 9.000000000000002,
+        "target_stock_weight": 0.8,
+        "cash_weight": 0.19999999999999996
+      }
+    },
+    {
+      "fixture": "strong_peers",
+      "policy": "adaptive_hhi",
+      "power": 1.3333333333333333,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.1111111111111111,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 9,
+        "marginal_score_to_cash": 3.0,
+        "quality_effective_names": 9.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 9,
+        "target_effective_holdings": 9.000000000000002,
+        "target_stock_weight": 0.8,
+        "cash_weight": 0.19999999999999996
+      }
+    },
+    {
+      "fixture": "ordinary",
+      "policy": "broad",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.08333333333333333,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": 1.2,
+        "quality_effective_names": 11.999999999999998,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 12,
+        "target_effective_holdings": 12.0,
+        "target_stock_weight": 0.15999999999999998,
+        "cash_weight": 0.8400000000000001
+      }
+    },
+    {
+      "fixture": "ordinary",
+      "policy": "medium",
+      "power": 2.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.08333333333333333,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": 1.2,
+        "quality_effective_names": 11.999999999999998,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 12,
+        "target_effective_holdings": 12.0,
+        "target_stock_weight": 0.15999999999999998,
+        "cash_weight": 0.8400000000000001
+      }
+    },
+    {
+      "fixture": "ordinary",
+      "policy": "concentrated",
+      "power": 4.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.08333333333333333,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": 1.2,
+        "quality_effective_names": 11.999999999999998,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 12,
+        "target_effective_holdings": 12.0,
+        "target_stock_weight": 0.15999999999999998,
+        "cash_weight": 0.8400000000000001
+      }
+    },
+    {
+      "fixture": "ordinary",
+      "policy": "adaptive_gap",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.08333333333333333,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": 1.2,
+        "quality_effective_names": 11.999999999999998,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 12,
+        "target_effective_holdings": 12.0,
+        "target_stock_weight": 0.15999999999999998,
+        "cash_weight": 0.8400000000000001
+      }
+    },
+    {
+      "fixture": "ordinary",
+      "policy": "adaptive_hhi",
+      "power": 1.25,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.08333333333333333,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": 1.2,
+        "quality_effective_names": 11.999999999999998,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 12,
+        "target_effective_holdings": 12.0,
+        "target_stock_weight": 0.15999999999999998,
+        "cash_weight": 0.8400000000000001
+      }
+    },
+    {
+      "fixture": "weak",
+      "policy": "broad",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.0,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": null,
+        "quality_effective_names": 0.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 0,
+        "target_effective_holdings": 0.0,
+        "target_stock_weight": 0.0,
+        "cash_weight": 1.0
+      }
+    },
+    {
+      "fixture": "weak",
+      "policy": "medium",
+      "power": 2.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.0,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": null,
+        "quality_effective_names": 0.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 0,
+        "target_effective_holdings": 0.0,
+        "target_stock_weight": 0.0,
+        "cash_weight": 1.0
+      }
+    },
+    {
+      "fixture": "weak",
+      "policy": "concentrated",
+      "power": 4.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.0,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": null,
+        "quality_effective_names": 0.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 0,
+        "target_effective_holdings": 0.0,
+        "target_stock_weight": 0.0,
+        "cash_weight": 1.0
+      }
+    },
+    {
+      "fixture": "weak",
+      "policy": "adaptive_gap",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.0,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": null,
+        "quality_effective_names": 0.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 0,
+        "target_effective_holdings": 0.0,
+        "target_stock_weight": 0.0,
+        "cash_weight": 1.0
+      }
+    },
+    {
+      "fixture": "weak",
+      "policy": "adaptive_hhi",
+      "power": 1.0,
+      "diagnostics": {
+        "top1_top2_excess_gap": 0.0,
+        "top1_topN_excess_ratio": 0.0,
+        "scaled_excess_dispersion": 0.0,
+        "strong_breadth": 0,
+        "marginal_score_to_cash": null,
+        "quality_effective_names": 0.0,
+        "actual_stock_load": 0.0,
+        "held_score_weighted_mean": null,
+        "G_cap": 0.8,
+        "locked_stock_weight": 0.0,
+        "target_K": 0,
+        "target_effective_holdings": 0.0,
+        "target_stock_weight": 0.0,
+        "cash_weight": 1.0
+      }
+    }
+  ],
+  "implementation": [
+    {
+      "path": "CODE/research/job4_concentration.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c337d69f7e8f7a5f542a611074d54345fe34564e6b6685c11bef0e7f6d74f9e6"
+    },
+    {
+      "path": "tests/test_job4_concentration.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f5550d7bc1dd3b38bb7a578723c69fd28b92e6dc69ca97ebbdd44e326426b08e"
+    }
+  ],
+  "validation": {
+    "command": "python -m unittest tests.test_job4_concentration tests.test_job4_capital_auction",
+    "tests": 25,
+    "exit_code": 0,
+    "generated_states": 125,
+    "adverse_cases": [
+      "Actual G blocked by locked holdings",
+      "Unknown policy/power override/nonboolean legality reject",
+      "Illegal or untradable exceptional score cannot drive concentration",
+      "Weak/no names retain Cash",
+      "Permutation and lexical ties stable"
+    ]
+  },
+  "precheck": "W4 exact component registration and 73 regressions PASS; source/Freeze/baseline unchanged",
+  "matched_economic_candidates": "PENDING_W13_CONTINUOUS_SAME_WALLET_REPLAY",
+  "limitations": [
+    "Generic numerical component: caller must bind exact final-score and actual holdings timing",
+    "Fixture diagnostics do not establish CAGR, wealth or ranking of family members",
+    "Parameter family is a research hypothesis; no Candidate adoption or Freeze",
+    "2017-2025 source remains PIT_PROXY_RESEARCH_ONLY at later integration"
+  ],
+  "2026_outcomes_accessed": false,
+  "fills_performed": false
+}
