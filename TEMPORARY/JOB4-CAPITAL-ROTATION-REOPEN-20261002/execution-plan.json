@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 56,
+  "version": 59,
   "amendments": [
     {
       "version": 2,
@@ -769,6 +769,42 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_SURVIVOR_COST_STRESS"
+    },
+    {
+      "version": 57,
+      "parent_plan_sha256": "5af668c71d67fdd853b30cb766060e1c7cf772594f0bf0afbdfedca34d84d507",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Full fixed33/10bps and25-existing-cell5/25bps outputs now complete and verified. Original W6-W8/W13 paths remain open. Preserve literal V1 refill and form a separate post-Exit seed/refill Candidate plus initial matched routing/Activation/hysteresis/band cells; no adoption, source certification, exhaustive closure or new authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_MAIN_ROUTING_DEFINITION"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 58,
+      "parent_plan_sha256": "ec431cb9fd8820b2acaed1041105fe294b725fa4663aab69fedb2abc64efadfe",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Full fixed33/10bps and25-existing-cell5/25bps outputs now complete and verified. Original W6-W8/W13 paths remain open. Preserve literal V1 refill and form a separate post-Exit seed/refill Candidate plus initial matched routing/Activation/hysteresis/band cells; no adoption, source certification, exhaustive closure or new authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_MAIN_ROUTING_MODEL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 59,
+      "parent_plan_sha256": "5d22dcb0bff82d5eacdd23ba8709a0bbb8806d408f2b6edb6a52731da2e67728",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Full fixed33/10bps and25-existing-cell5/25bps outputs now complete and verified. Original W6-W8/W13 paths remain open. Preserve literal V1 refill and form a separate post-Exit seed/refill Candidate plus initial matched routing/Activation/hysteresis/band cells; no adoption, source certification, exhaustive closure or new authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_MAIN_ROUTING_COMPARISON"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -8367,6 +8403,583 @@
             "sha256": "775f75212b8a9929a8b554a73ccc2374fe6a6909d5975c7542b1506b2dc9db20"
           },
           "input_fingerprint": "775f75212b8a9929a8b554a73ccc2374fe6a6909d5975c7542b1506b2dc9db20",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_MAIN_ROUTING_DEFINITION",
+      "goal": "Implement and fixture-validate a separately owned post-native-Exit seed-then-held-plus-promotion Main admission Candidate, preserving literal V1 refill, exact lot/Exit/quantity/Cash/G/15 and true-empty Activation owners. Predeclare36 matched10bps integrated cells around distinct CAGR and2024-2025 capture centers, with baseline and numeric H20 alias references. Define strict source-bound routing/removal/cost-study HOW without performing economic replay or claiming benefit.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "tests/test_job4_rotation_seed_refill.py",
+        "tests/test_job4_rotation_routing_protocol.py",
+        "tests/test_job4_rotation_extended_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "screen": {
+          "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+          "projection": [
+            "matched_interaction_comparison"
+          ]
+        },
+        "cost": {
+          "unit": "W13_SURVIVOR_COST_STRESS",
+          "projection": [
+            "survivor_cost_stress"
+          ]
+        },
+        "clock": {
+          "unit": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+          "projection": [
+            "causal_exit_correction"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "tests/test_job4_rotation_seed_refill.py",
+        "tests/test_job4_rotation_routing_protocol.py",
+        "tests/test_job4_rotation_extended_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_DEFINITION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement and fixture-validate a separately owned post-native-Exit seed-then-held-plus-promotion Main admission Candidate, preserving literal V1 refill, exact lot/Exit/quantity/Cash/G/15 and true-empty Activation owners. Predeclare36 matched10bps integrated cells around distinct CAGR and2024-2025 capture centers, with baseline and numeric H20 alias references. Define strict source-bound routing/removal/cost-study HOW without performing economic replay or claiming benefit.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MATCHED_INTERACTION_COMPARISON",
+          "W13_SURVIVOR_COST_STRESS",
+          "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_seed_refill.py",
+          "CODE/research/job4_rotation_routing_protocol.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "tests/test_job4_rotation_seed_refill.py",
+          "tests/test_job4_rotation_routing_protocol.py",
+          "tests/test_job4_rotation_extended_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_DEFINITION",
+            "goal": "Implement and fixture-validate a separately owned post-native-Exit seed-then-held-plus-promotion Main admission Candidate, preserving literal V1 refill, exact lot/Exit/quantity/Cash/G/15 and true-empty Activation owners. Predeclare36 matched10bps integrated cells around distinct CAGR and2024-2025 capture centers, with baseline and numeric H20 alias references. Define strict source-bound routing/removal/cost-study HOW without performing economic replay or claiming benefit.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MATCHED_INTERACTION_COMPARISON",
+              "W13_SURVIVOR_COST_STRESS",
+              "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "0affa8ef4528ef27f6e7b37954303b0e54a8d7ea000eb559f8ed2ccb1e9f781e"
+          },
+          "input_fingerprint": "0affa8ef4528ef27f6e7b37954303b0e54a8d7ea000eb559f8ed2ccb1e9f781e",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_MAIN_ROUTING_MODEL",
+      "goal": "Form the separate Main seed/refill admission Candidate with unique primary Allocation V28 ownership and36 explicitly parameterized integrated routing/Activation/hysteresis/band Candidates with unique primary Portfolio Execution V32 ownership. Write six complete immediate successor snapshots and canonical downstream references; preserve every previous Candidate, lane, Freeze, research state and dependency. Sole existing MODEL_COMPOSITION_WRITER owns shared LATEST updates; no new writer or adoption.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V11/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_MAIN_ROUTING_DEFINITION",
+          "projection": [
+            "routing_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V11/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form the separate Main seed/refill admission Candidate with unique primary Allocation V28 ownership and36 explicitly parameterized integrated routing/Activation/hysteresis/band Candidates with unique primary Portfolio Execution V32 ownership. Write six complete immediate successor snapshots and canonical downstream references; preserve every previous Candidate, lane, Freeze, research state and dependency. Sole existing MODEL_COMPOSITION_WRITER owns shared LATEST updates; no new writer or adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V11/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_MODEL",
+            "goal": "Form the separate Main seed/refill admission Candidate with unique primary Allocation V28 ownership and36 explicitly parameterized integrated routing/Activation/hysteresis/band Candidates with unique primary Portfolio Execution V32 ownership. Write six complete immediate successor snapshots and canonical downstream references; preserve every previous Candidate, lane, Freeze, research state and dependency. Sole existing MODEL_COMPOSITION_WRITER owns shared LATEST updates; no new writer or adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "aa78e9f470e7100e7fbcf1d64c0ce9981cea28b6760438740f46d5f211281552"
+          },
+          "input_fingerprint": "aa78e9f470e7100e7fbcf1d64c0ce9981cea28b6760438740f46d5f211281552",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_MAIN_ROUTING_COMPARISON",
+      "goal": "Execute the36 formed initial matched Main routing/seed-refill/Activation/hysteresis/band cells at10bps on the full2194-session2017-2025 actual wallet. Preserve existing source-close Exit, exact accepted-lot and promotion links, quotes/tradability/G/Cash/15 and costs. Baselines are reference-only; retain actual pool/origin-pool PnL,Main-empty/Activation/actions and exact failure evidence. No source certification, promotion, exhaustion or W14 completion.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "MODEL/modules/Select/V11/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_MAIN_ROUTING_DEFINITION",
+          "projection": [
+            "routing_definition"
+          ]
+        },
+        "model": {
+          "unit": "W13_MAIN_ROUTING_MODEL",
+          "projection": [
+            "routing_model_transaction"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "main_routing_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_extended_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--study",
+        "routing"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Execute the36 formed initial matched Main routing/seed-refill/Activation/hysteresis/band cells at10bps on the full2194-session2017-2025 actual wallet. Preserve existing source-close Exit, exact accepted-lot and promotion links, quotes/tradability/G/Cash/15 and costs. Baselines are reference-only; retain actual pool/origin-pool PnL,Main-empty/Activation/actions and exact failure evidence. No source certification, promotion, exhaustion or W14 completion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_DEFINITION",
+          "W13_MAIN_ROUTING_MODEL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_COMPARISON",
+            "goal": "Execute the36 formed initial matched Main routing/seed-refill/Activation/hysteresis/band cells at10bps on the full2194-session2017-2025 actual wallet. Preserve existing source-close Exit, exact accepted-lot and promotion links, quotes/tradability/G/Cash/15 and costs. Baselines are reference-only; retain actual pool/origin-pool PnL,Main-empty/Activation/actions and exact failure evidence. No source certification, promotion, exhaustion or W14 completion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_DEFINITION",
+              "W13_MAIN_ROUTING_MODEL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "a1a072b61b8a51505a9c1221097d6c91abc9ef3cb96a1f76ceba2ba17dabe663"
+          },
+          "input_fingerprint": "a1a072b61b8a51505a9c1221097d6c91abc9ef3cb96a1f76ceba2ba17dabe663",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -15997,6 +16610,583 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W13_MAIN_ROUTING_DEFINITION": {
+      "unit_id": "W13_MAIN_ROUTING_DEFINITION",
+      "goal": "Implement and fixture-validate a separately owned post-native-Exit seed-then-held-plus-promotion Main admission Candidate, preserving literal V1 refill, exact lot/Exit/quantity/Cash/G/15 and true-empty Activation owners. Predeclare36 matched10bps integrated cells around distinct CAGR and2024-2025 capture centers, with baseline and numeric H20 alias references. Define strict source-bound routing/removal/cost-study HOW without performing economic replay or claiming benefit.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "tests/test_job4_rotation_seed_refill.py",
+        "tests/test_job4_rotation_routing_protocol.py",
+        "tests/test_job4_rotation_extended_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "screen": {
+          "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+          "projection": [
+            "matched_interaction_comparison"
+          ]
+        },
+        "cost": {
+          "unit": "W13_SURVIVOR_COST_STRESS",
+          "projection": [
+            "survivor_cost_stress"
+          ]
+        },
+        "clock": {
+          "unit": "W13_CAUSAL_NATIVE_EXIT_CORRECTION",
+          "projection": [
+            "causal_exit_correction"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "tests/test_job4_rotation_seed_refill.py",
+        "tests/test_job4_rotation_routing_protocol.py",
+        "tests/test_job4_rotation_extended_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_DEFINITION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Implement and fixture-validate a separately owned post-native-Exit seed-then-held-plus-promotion Main admission Candidate, preserving literal V1 refill, exact lot/Exit/quantity/Cash/G/15 and true-empty Activation owners. Predeclare36 matched10bps integrated cells around distinct CAGR and2024-2025 capture centers, with baseline and numeric H20 alias references. Define strict source-bound routing/removal/cost-study HOW without performing economic replay or claiming benefit.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MATCHED_INTERACTION_COMPARISON",
+          "W13_SURVIVOR_COST_STRESS",
+          "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_seed_refill.py",
+          "CODE/research/job4_rotation_routing_protocol.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "tests/test_job4_rotation_seed_refill.py",
+          "tests/test_job4_rotation_routing_protocol.py",
+          "tests/test_job4_rotation_extended_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_DEFINITION",
+            "goal": "Implement and fixture-validate a separately owned post-native-Exit seed-then-held-plus-promotion Main admission Candidate, preserving literal V1 refill, exact lot/Exit/quantity/Cash/G/15 and true-empty Activation owners. Predeclare36 matched10bps integrated cells around distinct CAGR and2024-2025 capture centers, with baseline and numeric H20 alias references. Define strict source-bound routing/removal/cost-study HOW without performing economic replay or claiming benefit.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MATCHED_INTERACTION_COMPARISON",
+              "W13_SURVIVOR_COST_STRESS",
+              "W13_CAUSAL_NATIVE_EXIT_CORRECTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "0affa8ef4528ef27f6e7b37954303b0e54a8d7ea000eb559f8ed2ccb1e9f781e"
+          },
+          "input_fingerprint": "0affa8ef4528ef27f6e7b37954303b0e54a8d7ea000eb559f8ed2ccb1e9f781e",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_MAIN_ROUTING_MODEL": {
+      "unit_id": "W13_MAIN_ROUTING_MODEL",
+      "goal": "Form the separate Main seed/refill admission Candidate with unique primary Allocation V28 ownership and36 explicitly parameterized integrated routing/Activation/hysteresis/band Candidates with unique primary Portfolio Execution V32 ownership. Write six complete immediate successor snapshots and canonical downstream references; preserve every previous Candidate, lane, Freeze, research state and dependency. Sole existing MODEL_COMPOSITION_WRITER owns shared LATEST updates; no new writer or adoption.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "MODEL/modules/Select/V10/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V11/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_MAIN_ROUTING_DEFINITION",
+          "projection": [
+            "routing_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "routing_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V11/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form the separate Main seed/refill admission Candidate with unique primary Allocation V28 ownership and36 explicitly parameterized integrated routing/Activation/hysteresis/band Candidates with unique primary Portfolio Execution V32 ownership. Write six complete immediate successor snapshots and canonical downstream references; preserve every previous Candidate, lane, Freeze, research state and dependency. Sole existing MODEL_COMPOSITION_WRITER owns shared LATEST updates; no new writer or adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V11/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_MODEL",
+            "goal": "Form the separate Main seed/refill admission Candidate with unique primary Allocation V28 ownership and36 explicitly parameterized integrated routing/Activation/hysteresis/band Candidates with unique primary Portfolio Execution V32 ownership. Write six complete immediate successor snapshots and canonical downstream references; preserve every previous Candidate, lane, Freeze, research state and dependency. Sole existing MODEL_COMPOSITION_WRITER owns shared LATEST updates; no new writer or adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "aa78e9f470e7100e7fbcf1d64c0ce9981cea28b6760438740f46d5f211281552"
+          },
+          "input_fingerprint": "aa78e9f470e7100e7fbcf1d64c0ce9981cea28b6760438740f46d5f211281552",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_MAIN_ROUTING_COMPARISON": {
+      "unit_id": "W13_MAIN_ROUTING_COMPARISON",
+      "goal": "Execute the36 formed initial matched Main routing/seed-refill/Activation/hysteresis/band cells at10bps on the full2194-session2017-2025 actual wallet. Preserve existing source-close Exit, exact accepted-lot and promotion links, quotes/tradability/G/Cash/15 and costs. Baselines are reference-only; retain actual pool/origin-pool PnL,Main-empty/Activation/actions and exact failure evidence. No source certification, promotion, exhaustion or W14 completion.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "CODE/research/job4_rotation_routing_protocol.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "MODEL/modules/Select/V11/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_MAIN_ROUTING_DEFINITION",
+          "projection": [
+            "routing_definition"
+          ]
+        },
+        "model": {
+          "unit": "W13_MAIN_ROUTING_MODEL",
+          "projection": [
+            "routing_model_transaction"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "main_routing_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_extended_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+        "--study",
+        "routing"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_MAIN_ROUTING_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Execute the36 formed initial matched Main routing/seed-refill/Activation/hysteresis/band cells at10bps on the full2194-session2017-2025 actual wallet. Preserve existing source-close Exit, exact accepted-lot and promotion links, quotes/tradability/G/Cash/15 and costs. Baselines are reference-only; retain actual pool/origin-pool PnL,Main-empty/Activation/actions and exact failure evidence. No source certification, promotion, exhaustion or W14 completion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MAIN_ROUTING_DEFINITION",
+          "W13_MAIN_ROUTING_MODEL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_MAIN_ROUTING_COMPARISON",
+            "goal": "Execute the36 formed initial matched Main routing/seed-refill/Activation/hysteresis/band cells at10bps on the full2194-session2017-2025 actual wallet. Preserve existing source-close Exit, exact accepted-lot and promotion links, quotes/tradability/G/Cash/15 and costs. Baselines are reference-only; retain actual pool/origin-pool PnL,Main-empty/Activation/actions and exact failure evidence. No source certification, promotion, exhaustion or W14 completion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MAIN_ROUTING_DEFINITION",
+              "W13_MAIN_ROUTING_MODEL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "a1a072b61b8a51505a9c1221097d6c91abc9ef3cb96a1f76ceba2ba17dabe663"
+          },
+          "input_fingerprint": "a1a072b61b8a51505a9c1221097d6c91abc9ef3cb96a1f76ceba2ba17dabe663",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -16043,7 +17233,10 @@
     "W13_MATCHED_INTERACTION_COMPARISON",
     "W14_MODEL_SOURCE_COVERAGE_CHECKPOINT",
     "W13_SURVIVOR_COST_PROTOCOL",
-    "W13_SURVIVOR_COST_STRESS"
+    "W13_SURVIVOR_COST_STRESS",
+    "W13_MAIN_ROUTING_DEFINITION",
+    "W13_MAIN_ROUTING_MODEL",
+    "W13_MAIN_ROUTING_COMPARISON"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -16056,8 +17249,11 @@
     "CODE/research/job4_rotation_cost_stress.py",
     "CODE/research/job4_rotation_execution.py",
     "CODE/research/job4_rotation_exit_clock.py",
+    "CODE/research/job4_rotation_extended_study.py",
     "CODE/research/job4_rotation_metrics.py",
     "CODE/research/job4_rotation_replay.py",
+    "CODE/research/job4_rotation_routing_protocol.py",
+    "CODE/research/job4_rotation_seed_refill.py",
     "DATA/DATA_CATALOG.md",
     "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
     "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
@@ -16079,6 +17275,13 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/attribution.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/daily.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/summary.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/actions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv",
@@ -16092,19 +17295,24 @@
     "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V27/MODULE_VERSION.json",
+    "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
     "MODEL/modules/Entry/V12/MODULE_VERSION.json",
     "MODEL/modules/Entry/V13/MODULE_VERSION.json",
+    "MODEL/modules/Entry/V14/MODULE_VERSION.json",
     "MODEL/modules/Exit/V16/MODULE_VERSION.json",
     "MODEL/modules/Exit/V17/MODULE_VERSION.json",
     "MODEL/modules/Exit/V18/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V19/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
     "MODEL/modules/Select/V10/MODULE_VERSION.json",
+    "MODEL/modules/Select/V11/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
     "MODEL/modules/Select/V9/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
@@ -16113,6 +17321,7 @@
     "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V15/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V16/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
@@ -16122,6 +17331,9 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
@@ -16154,8 +17366,11 @@
     "tests/test_job4_rotation_cost_stress.py",
     "tests/test_job4_rotation_execution.py",
     "tests/test_job4_rotation_exit_clock.py",
+    "tests/test_job4_rotation_extended_study.py",
     "tests/test_job4_rotation_metrics.py",
-    "tests/test_job4_rotation_replay.py"
+    "tests/test_job4_rotation_replay.py",
+    "tests/test_job4_rotation_routing_protocol.py",
+    "tests/test_job4_rotation_seed_refill.py"
   ],
   "owner_classes": {
     "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
@@ -16267,7 +17482,29 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/accepted.csv.gz": "EVIDENCE",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/annual.csv": "DATA_AUTHORITY",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json": "EVIDENCE",
+    "CODE/research/job4_rotation_seed_refill.py": "MODEL_AUTHORITY",
+    "CODE/research/job4_rotation_routing_protocol.py": "MODEL_AUTHORITY",
+    "CODE/research/job4_rotation_extended_study.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_seed_refill.py": "IMPLEMENTATION",
+    "tests/test_job4_rotation_routing_protocol.py": "IMPLEMENTATION",
+    "tests/test_job4_rotation_extended_study.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "EVIDENCE",
+    "MODEL/modules/Select/V11/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Entry/V14/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Exit/V19/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V17/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/annual.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/promotions.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -16493,6 +17730,21 @@
       "identity": "OUTPUT:W13_SURVIVOR_COST_STRESS",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
       "fingerprint": "490f7ae1d46dc09a04113efe65af40624da4da92848361bd500086e89f95bfc6"
+    },
+    "OUTPUT:W13_MAIN_ROUTING_DEFINITION": {
+      "identity": "OUTPUT:W13_MAIN_ROUTING_DEFINITION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "fingerprint": "82b10d707be65dcfef425d6efab1b3bcbef5f5c9faabbaa19527351370ed8369"
+    },
+    "OUTPUT:W13_MAIN_ROUTING_MODEL": {
+      "identity": "OUTPUT:W13_MAIN_ROUTING_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+      "fingerprint": "69f9d5c57433d55a2d72189c3c3586bad5dfa3621c499827bb8d6e3117a18a31"
+    },
+    "OUTPUT:W13_MAIN_ROUTING_COMPARISON": {
+      "identity": "OUTPUT:W13_MAIN_ROUTING_COMPARISON",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "fingerprint": "bb1cb33667b2edbaf818c791321cbf6401bfdc1ca971978a4d2b9adeaf2db3f8"
     }
   },
   "checks": [
@@ -19748,6 +21000,18 @@
       "OUTPUT:W13_METRICS_IMPLEMENTATION": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
         "fingerprint": "e4c595f62623468732de6da9db89d705c6e65bb1597b949a517c10a8e5467de7"
+      },
+      "OUTPUT:W13_MAIN_ROUTING_DEFINITION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "fingerprint": "82b10d707be65dcfef425d6efab1b3bcbef5f5c9faabbaa19527351370ed8369"
+      },
+      "OUTPUT:W13_MAIN_ROUTING_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+        "fingerprint": "69f9d5c57433d55a2d72189c3c3586bad5dfa3621c499827bb8d6e3117a18a31"
+      },
+      "OUTPUT:W13_MAIN_ROUTING_COMPARISON": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "fingerprint": "bb1cb33667b2edbaf818c791321cbf6401bfdc1ca971978a4d2b9adeaf2db3f8"
       }
     },
     "derivations": {},
@@ -19757,5 +21021,5 @@
       "fingerprint": "930244a1f36d0005c9831da8947618515e87a578597c8a842ed4c445b0866a67"
     }
   },
-  "plan_sha256": "5af668c71d67fdd853b30cb766060e1c7cf772594f0bf0afbdfedca34d84d507"
+  "plan_sha256": "9d6ebd0e7657ebde831e04089511715ee18057d28a05afbbe9536e21e8e326cf"
 }
