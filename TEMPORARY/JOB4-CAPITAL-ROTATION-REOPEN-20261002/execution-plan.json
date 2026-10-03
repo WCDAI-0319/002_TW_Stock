@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 54,
+  "version": 55,
   "amendments": [
     {
       "version": 2,
@@ -749,6 +749,16 @@
         "W13_SURVIVOR_COST_STRESS"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 55,
+      "parent_plan_sha256": "954bc23acf54547faa9fd4dcf1b9239d063d257afd657e22055a3958ef1df0c7",
+      "kind": "LOCAL_RETRY",
+      "reason": "Prepared exact25 retained cells and50 exogenous5/25bps cases using canonical source/clock/quantity/metric implementations.189 full model/Rotation regressions pass; no new scientific command or retry reservation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_SURVIVOR_COST_PROTOCOL"
     }
   ],
   "units": [
@@ -18970,6 +18980,65 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_SURVIVOR_COST_PROTOCOL": {
+        "state": "DONE",
+        "outputs": {
+          "survivor_cost_protocol": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5b86a19a3abf9195091768e9ab42f1029a8005096e713019e4cf48cb7a85d451",
+            "requires_model_version": false,
+            "selected_cells": 25,
+            "cost_cases": 50,
+            "scientific_replay_performed": false,
+            "full_regressions": 189
+          }
+        },
+        "output_fingerprint": "d43540470b5a846da79d8f6742ebe099828befd080a4394d200b925c2c1728bd",
+        "consumed_inputs": {
+          "screen": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+          "screen:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+          "clock": "31a3ba4ebaab37b8b4754abf523a698c5eef275742a45307d39acc2029df1a3d",
+          "clock:file:CODE/research/job4_rotation_exit_clock.py": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e",
+          "clock:file:MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json": "9f333ea20bac380004bbd623bd53e37aca47d6863a9d1482a680bddbfbf43a09"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_rotation_cost_stress.py",
+          "tests/test_job4_rotation_cost_stress.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 54,
+        "material_effects": {
+          "CODE/research/job4_rotation_cost_stress.py": "be5c3071b6d0ebc5aa06a420ae8ba9eb1cbd5f201fc1e3a8e3f9fe8dc2c57445",
+          "tests/test_job4_rotation_cost_stress.py": "8cccd4175b2e683f7ba7e0090892e31b0c12035e3e2691ad2e9ad472b24f52b5",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json": "23c49cb10c9acde4c7c73879a18aa1763e147a423ec5cdf2d41d2b1e407616b3"
+        },
+        "material_text_identities": {
+          "CODE/research/job4_rotation_cost_stress.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "be5c3071b6d0ebc5aa06a420ae8ba9eb1cbd5f201fc1e3a8e3f9fe8dc2c57445"
+          },
+          "tests/test_job4_rotation_cost_stress.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8cccd4175b2e683f7ba7e0090892e31b0c12035e3e2691ad2e9ad472b24f52b5"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5b86a19a3abf9195091768e9ab42f1029a8005096e713019e4cf48cb7a85d451"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -19421,6 +19490,18 @@
           "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "e0fa22dd7f1c3a5f991a0d4657be5f85fb53596a91b6c03768ac0d00fbee6003",
           "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423"
         }
+      },
+      {
+        "unit_id": "W13_SURVIVOR_COST_PROTOCOL",
+        "plan_version": 54,
+        "output_fingerprint": "d43540470b5a846da79d8f6742ebe099828befd080a4394d200b925c2c1728bd",
+        "consumed_inputs": {
+          "screen": "715ab6afbf986067274940429d26d0de3a0a287ebcf202fe325c7b45d8733284",
+          "screen:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": "39c43687ed8b56153d61b84b98b98d1fce252b80e94a322e76cac1d5584fa930",
+          "clock": "31a3ba4ebaab37b8b4754abf523a698c5eef275742a45307d39acc2029df1a3d",
+          "clock:file:CODE/research/job4_rotation_exit_clock.py": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e",
+          "clock:file:MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json": "9f333ea20bac380004bbd623bd53e37aca47d6863a9d1482a680bddbfbf43a09"
+        }
       }
     ],
     "reads": {},
@@ -19581,5 +19662,5 @@
       "fingerprint": "22f269f6486126c6d88b07885904d1592d8a64b78d3f9314670b2de607e39957"
     }
   },
-  "plan_sha256": "954bc23acf54547faa9fd4dcf1b9239d063d257afd657e22055a3958ef1df0c7"
+  "plan_sha256": "e85a78c9c62196260ef6645d53a55898ed81048a19ce828dcf241c916a6755f1"
 }
