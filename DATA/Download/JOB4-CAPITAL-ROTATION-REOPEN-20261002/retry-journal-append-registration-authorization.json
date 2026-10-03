@@ -83,5 +83,33 @@
   ],
   "no_new_top_level_task": true,
   "no_second_preflight": true,
-  "no_retry_budget_reset": true
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "77b7181d9ad25a61d85b74a04350ff6f83c73e91",
+    "consumed_at_utc": "2026-10-03T06:31:05.808500+00:00",
+    "main_checkpoint": "c5394e748c030c34ebbbec6e287e752f72ca9382",
+    "changed_main_paths": [
+      "tests/test_bounded_retry_routing.py",
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py",
+      "tools/retry_guard.py"
+    ],
+    "retry_journal_before_sha256": "22f269f6486126c6d88b07885904d1592d8a64b78d3f9314670b2de607e39957",
+    "retry_journal_registered_sha256": "04b95ad5163f101fe2be61624ddf5c25aa4c9cfa7f72755873cc54a5948be343",
+    "registered_unit": "W13_SURVIVOR_COST_STRESS",
+    "registration_dispatch_commit": "60ae06407e61f15348d23bb4b6989c2a5ebd9520",
+    "source_before_git_blobs": {
+      "tests/test_bounded_retry_routing.py": "08e1f8ef3ffaac4599cedd311b5f6fc4a92ac34b",
+      "tests/test_execution_planner.py": "77aa034c6c6baf56e5030840e680079d1285b5f7",
+      "tools/execution_planner.py": "f2639eaa9b97fa1271cd8dd2509609c11b495917",
+      "tools/retry_guard.py": "ba6679094c389cf48409fd9315c1a7ed2adaaf01"
+    },
+    "source_after_git_blobs": {
+      "tests/test_bounded_retry_routing.py": "9c334be7a3d0a7e47ebf173ef9dac1f03a6be483",
+      "tests/test_execution_planner.py": "c1a76d5108a24d3402636f7b8506f305c326251a",
+      "tools/execution_planner.py": "1da1da003338e7f80873d88699a3144f86f63736",
+      "tools/retry_guard.py": "575461e95fbe7d459e54b8012eddfbde2e779216"
+    }
+  }
 }
