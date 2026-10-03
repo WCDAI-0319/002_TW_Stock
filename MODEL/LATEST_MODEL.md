@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V14/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V17/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V15/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V18/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V22/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V23/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V31/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V20/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V32/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V21/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -74,3 +74,5 @@ W13 separately forms the G-feasible routine-band execution component and12 integ
 W13 local band-parameter neighborhoods form12 new identities in PortfolioExecutionV34 with canonical downstream refs. Canonical G-feasible component remains originalV33 reference; every inherited Candidate/Freeze/lane/dependency and V4 baseline unchanged. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json`. Full5/10/25bps replay pending.
 
 W13 exactH35 integration forms2identities in PortfolioExecutionV35 with canonical downstream refs. Generic fullmarket/0.35 component remains originalAllocationV25 reference; every inherited Candidate/Freeze/lane/dependency and V4 baseline unchanged. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json`. Full5/10/25bps replay pending.
+
+W14 economic evidence updates83integrated Candidate dispositions/evidence,with all exact numerical definitions/prior Candidates/Freeze/dependencies preserved. The five downstream snapshots point to the same transaction primary PortfolioExecutionV36 for those83identities. Original12nominal-band guard-failed dispositions remain intact. No baseline adoption,source certification,Job completion or Freeze. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json`. Independent review remains required.

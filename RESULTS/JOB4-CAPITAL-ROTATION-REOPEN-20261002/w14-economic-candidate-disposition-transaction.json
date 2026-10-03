@@ -1,0 +1,3611 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W14_ECONOMIC_EVIDENCE_DISPOSITIONS",
+  "requires_model_version": true,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITIONS",
+  "candidate_formation_count": 0,
+  "candidate_disposition_change_count": 83,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_BROAD_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R0_BROAD_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_BROAD_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R0_BROAD_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38649876387412596,
+          "terminal_wealth": 18935439.09655361,
+          "mdd": -0.33240915428371987,
+          "actions": 25479
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_BROAD_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.42821588906886987,
+          "terminal_wealth": 24725480.66601682,
+          "mdd": -0.3233455290034424,
+          "actions": 25479
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_BROAD_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2685081373107876,
+          "terminal_wealth": 8504314.598218974,
+          "mdd": -0.3636336700058106,
+          "actions": 25479
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_MEDIUM_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R0_MEDIUM_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_MEDIUM_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R0_MEDIUM_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40137099561939116,
+          "terminal_wealth": 20843858.743860096,
+          "mdd": -0.3197819274134953,
+          "actions": 25239
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_MEDIUM_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.44335229996925407,
+          "terminal_wealth": 27186364.624696895,
+          "mdd": -0.3105118659756726,
+          "actions": 25239
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_MEDIUM_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.28260117504064963,
+          "terminal_wealth": 9393440.765912632,
+          "mdd": -0.3468583328524115,
+          "actions": 25239
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_CONCENTRATED_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R0_CONCENTRATED_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_CONCENTRATED_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R0_CONCENTRATED_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40219999864392086,
+          "terminal_wealth": 20955096.310146544,
+          "mdd": -0.3147691629619003,
+          "actions": 24950
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_CONCENTRATED_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4439900463269475,
+          "terminal_wealth": 27294666.748091627,
+          "mdd": -0.3054500509488467,
+          "actions": 24950
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_CONCENTRATED_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.28393557110908385,
+          "terminal_wealth": 9481762.642185787,
+          "mdd": -0.3419900266079072,
+          "actions": 24950
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4015597602708241,
+          "terminal_wealth": 20869141.370132964,
+          "mdd": -0.3127089008905175,
+          "actions": 25406
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.443642625170364,
+          "terminal_wealth": 27235620.21002571,
+          "mdd": -0.3032681073777439,
+          "actions": 25406
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_ADAPTIVE_GAP_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.28252068376182615,
+          "terminal_wealth": 9388136.620912358,
+          "mdd": -0.34027637085501905,
+          "actions": 25406
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3938890142829188,
+          "terminal_wealth": 19863407.739280693,
+          "mdd": -0.3163199288605265,
+          "actions": 25317
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4357647772901092,
+          "terminal_wealth": 25926843.948086023,
+          "mdd": -0.306943629530113,
+          "actions": 25317
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R0_ADAPTIVE_HHI_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2754393158171764,
+          "terminal_wealth": 8931783.778670976,
+          "mdd": -0.3437008258265367,
+          "actions": 25317
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4199878938561803,
+          "terminal_wealth": 23472631.25765595,
+          "mdd": -0.36706781862631077,
+          "actions": 24073
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_BROAD_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.45393037170776496,
+          "terminal_wealth": 29033037.770093977,
+          "mdd": -0.3630276091050664,
+          "actions": 24073
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_BROAD_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.32284475087872067,
+          "terminal_wealth": 12404518.330766095,
+          "mdd": -0.3790325453665345,
+          "actions": 24073
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4347684832828427,
+          "terminal_wealth": 25765374.181563016,
+          "mdd": -0.43121806941347585,
+          "actions": 23571
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.47317023247051204,
+          "terminal_wealth": 32679575.952386186,
+          "mdd": -0.42884106326713434,
+          "actions": 23571
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3255591686349135,
+          "terminal_wealth": 12635489.23002874,
+          "mdd": -0.4392240229825771,
+          "actions": 23571
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4004605338616878,
+          "terminal_wealth": 20722295.90706377,
+          "mdd": -0.42567353610528935,
+          "actions": 22653
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4473750722754577,
+          "terminal_wealth": 27875957.75106357,
+          "mdd": -0.42338946043807746,
+          "actions": 22653
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.267660260054025,
+          "terminal_wealth": 8453292.222561443,
+          "mdd": -0.4324706789711884,
+          "actions": 22653
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.36254182435534865,
+          "terminal_wealth": 16186337.055184843,
+          "mdd": -0.4425987525900906,
+          "actions": 23781
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3952347011055177,
+          "terminal_wealth": 20036664.310235802,
+          "mdd": -0.4394032353111188,
+          "actions": 23781
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_GAP_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2696588144550871,
+          "terminal_wealth": 8573996.235195735,
+          "mdd": -0.45207421788546365,
+          "actions": 23782
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.36635062142097774,
+          "terminal_wealth": 16598140.169819776,
+          "mdd": -0.434965010992422,
+          "actions": 23658
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.39971235984902154,
+          "terminal_wealth": 20622873.509828374,
+          "mdd": -0.4317666183302532,
+          "actions": 23658
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_HHI_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.27169441265467564,
+          "terminal_wealth": 8698510.028349746,
+          "mdd": -0.44445043151701913,
+          "actions": 23658
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_BROAD_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_BROAD_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_BROAD_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R0_BROAD_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5348190140958216,
+          "terminal_wealth": 47262265.69359994,
+          "mdd": -0.3300075372203485,
+          "actions": 25587
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_BROAD_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5814687659591313,
+          "terminal_wealth": 61879325.49535026,
+          "mdd": -0.3209278531588544,
+          "actions": 25587
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_BROAD_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4029556409197945,
+          "terminal_wealth": 21056949.535163898,
+          "mdd": -0.360898728076555,
+          "actions": 25587
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_MEDIUM_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_MEDIUM_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_MEDIUM_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R0_MEDIUM_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5463608623206464,
+          "terminal_wealth": 50558903.23443243,
+          "mdd": -0.31888371252547965,
+          "actions": 25253
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_MEDIUM_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5935783662558964,
+          "terminal_wealth": 66276692.62577683,
+          "mdd": -0.3096861985672843,
+          "actions": 25253
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_MEDIUM_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.412925315945055,
+          "terminal_wealth": 22442584.01328505,
+          "mdd": -0.36328507294555823,
+          "actions": 25253
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_CONCENTRATED_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_CONCENTRATED_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_CONCENTRATED_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R0_CONCENTRATED_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.41974938227783287,
+          "terminal_wealth": 23437171.371458486,
+          "mdd": -0.3124459977384417,
+          "actions": 24953
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_CONCENTRATED_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.46234376895312224,
+          "terminal_wealth": 30580551.28382692,
+          "mdd": -0.3031624044149741,
+          "actions": 24953
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_CONCENTRATED_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2992551514245454,
+          "terminal_wealth": 10549940.903922671,
+          "mdd": -0.33956827255737954,
+          "actions": 24953
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5629465763977619,
+          "terminal_wealth": 55654104.809963055,
+          "mdd": -0.3109198520131288,
+          "actions": 25495
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6103689289932452,
+          "terminal_wealth": 72833040.89588355,
+          "mdd": -0.3015027965337692,
+          "actions": 25495
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.42888545949603785,
+          "terminal_wealth": 24830001.82099281,
+          "mdd": -0.338421923074368,
+          "actions": 25495
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5475354009102975,
+          "terminal_wealth": 50905573.347360805,
+          "mdd": -0.31463431576195955,
+          "actions": 25362
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5944818126960716,
+          "terminal_wealth": 66615628.36546719,
+          "mdd": -0.30530520773863035,
+          "actions": 25362
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_HHI_NONE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4148180559500032,
+          "terminal_wealth": 22714613.051709216,
+          "mdd": -0.34188289086389545,
+          "actions": 25362
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R1_BROAD_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.438000077372279,
+          "terminal_wealth": 26292397.21038069,
+          "mdd": -0.32681043537088794,
+          "actions": 24182
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_BROAD_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.47283160295502635,
+          "terminal_wealth": 32612031.21592208,
+          "mdd": -0.3165877030556796,
+          "actions": 24182
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_BROAD_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.33848634670178646,
+          "terminal_wealth": 13788769.428533398,
+          "mdd": -0.3565711717473844,
+          "actions": 24182
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4567155878200746,
+          "terminal_wealth": 29537443.737276934,
+          "mdd": -0.3859473468959381,
+          "actions": 23666
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.49616565438711446,
+          "terminal_wealth": 37567918.11958417,
+          "mdd": -0.3839953359251733,
+          "actions": 23666
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_MEDIUM_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3444778295186999,
+          "terminal_wealth": 14354326.018588137,
+          "mdd": -0.391764731662407,
+          "actions": 23666
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.44703587134529843,
+          "terminal_wealth": 27817216.773895707,
+          "mdd": -0.4588964173822303,
+          "actions": 22914
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4953590339735199,
+          "terminal_wealth": 37386026.463066444,
+          "mdd": -0.45671186461816116,
+          "actions": 22914
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_CONCENTRATED_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3112286002679645,
+          "terminal_wealth": 11457918.28715332,
+          "mdd": -0.46539635847770844,
+          "actions": 22914
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4272040274863982,
+          "terminal_wealth": 24568269.26587276,
+          "mdd": -0.34159867271472777,
+          "actions": 23973
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.462253144376384,
+          "terminal_wealth": 30563499.23067827,
+          "mdd": -0.3311607425873233,
+          "actions": 23973
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_ADAPTIVE_GAP_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3267938622628406,
+          "terminal_wealth": 12741808.811485035,
+          "mdd": -0.371946343994649,
+          "actions": 23973
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40501517106012463,
+          "terminal_wealth": 21336791.982163344,
+          "mdd": -0.4665029605702259,
+          "actions": 23850
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4396772327110241,
+          "terminal_wealth": 26569674.27630867,
+          "mdd": -0.4635977043335697,
+          "actions": 23850
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I21_R1_ADAPTIVE_HHI_FULL_SCORE_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.30569028351823246,
+          "terminal_wealth": 11029645.403089384,
+          "mdd": -0.47512266222888955,
+          "actions": 23846
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_RANKING_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_RANKING_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3510615119577014,
+          "terminal_wealth": 14999476.457417266,
+          "mdd": -0.30257348367873005,
+          "actions": 24129
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_BROAD_RANKING_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3821530537945397,
+          "terminal_wealth": 18407942.06217143,
+          "mdd": -0.29215876591543855,
+          "actions": 24129
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_BROAD_RANKING_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2651556688348209,
+          "terminal_wealth": 8304159.69043914,
+          "mdd": -0.34494322937520006,
+          "actions": 24130
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_TARGET_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.395863748446347,
+          "terminal_wealth": 20118113.604340263,
+          "mdd": -0.33900819516337033,
+          "actions": 25434
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4848146040379049,
+          "terminal_wealth": 35079231.7827767,
+          "mdd": -0.31129988312060863,
+          "actions": 23990
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5169297239115431,
+          "terminal_wealth": 42529389.8292384,
+          "mdd": -0.29704925557579953,
+          "actions": 23990
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.39226798909831695,
+          "terminal_wealth": 19656470.636296898,
+          "mdd": -0.3814014001323036,
+          "actions": 23989
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4236897495864209,
+          "terminal_wealth": 24029139.769939363,
+          "mdd": -0.2988600614193926,
+          "actions": 23751
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.46156424386197026,
+          "terminal_wealth": 30434150.778934572,
+          "mdd": -0.2884408893209853,
+          "actions": 23748
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.33037352431851175,
+          "terminal_wealth": 13054563.072848208,
+          "mdd": -0.3292166447140602,
+          "actions": 23751
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38844533611659005,
+          "terminal_wealth": 19176046.494207542,
+          "mdd": -0.3263649899337795,
+          "actions": 25106
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.37968261203697806,
+          "terminal_wealth": 18113931.40246346,
+          "mdd": -0.27845249769584557,
+          "actions": 23666
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4093562986239585,
+          "terminal_wealth": 21937503.684193894,
+          "mdd": -0.2780921907689471,
+          "actions": 23666
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.29436251355301146,
+          "terminal_wealth": 10197726.036040936,
+          "mdd": -0.3022317503848083,
+          "actions": 23666
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3034187094844798,
+          "terminal_wealth": 10858142.96991354,
+          "mdd": -0.3690621963654076,
+          "actions": 23410
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38981904337083706,
+          "terminal_wealth": 19347476.28424505,
+          "mdd": -0.2997320285427808,
+          "actions": 23996
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.44941346367422175,
+          "terminal_wealth": 28231283.331398882,
+          "mdd": -0.2925264145895561,
+          "actions": 23996
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_TARGET_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.22180670499723165,
+          "terminal_wealth": 6067678.160015968,
+          "mdd": -0.33650719157404185,
+          "actions": 23995
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3657456786089408,
+          "terminal_wealth": 16532118.71518235,
+          "mdd": -0.27914612866990807,
+          "actions": 23325
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4014399921898879,
+          "terminal_wealth": 20853096.798829775,
+          "mdd": -0.33437676506072334,
+          "actions": 23767
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3563153946389588,
+          "terminal_wealth": 15532673.756061189,
+          "mdd": -0.32030758526610525,
+          "actions": 23449
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40740966536066114,
+          "terminal_wealth": 21666300.530745912,
+          "mdd": -0.3223184107347761,
+          "actions": 23644
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+      "requires_model_version": true,
+      "disposition": "10BPS_CAUSAL_CONTROL_RETAINED__NO_SERIOUS_SURVIVOR_COST_CLAIM__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        10.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3521038871353932,
+          "terminal_wealth": 15103950.443711843,
+          "mdd": -0.31883801515899024,
+          "actions": 23384
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__BELOW10BPS_FLOOR_CONTROL_OR_EXPLICIT_TRADEOFF__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.060142564358366846,
+          "terminal_wealth": 1691525.0928851485,
+          "mdd": -0.2742224114809476,
+          "actions": 9305
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.07481774695282817,
+          "terminal_wealth": 1914315.24714125,
+          "mdd": -0.25811870548922244,
+          "actions": 9305
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.0173054309552505,
+          "terminal_wealth": 1166976.9208228644,
+          "mdd": -0.3204688220990235,
+          "actions": 9305
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__BELOW10BPS_FLOOR_CONTROL_OR_EXPLICIT_TRADEOFF__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.06193392437563228,
+          "terminal_wealth": 1717423.7102144808,
+          "mdd": -0.27422241148094606,
+          "actions": 8954
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.07609994962767463,
+          "terminal_wealth": 1934966.718761112,
+          "mdd": -0.25811870548922156,
+          "actions": 8954
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.020541775969842524,
+          "terminal_wealth": 1200817.7136441912,
+          "mdd": -0.32046882209902283,
+          "actions": 8954
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__BELOW10BPS_FLOOR_CONTROL_OR_EXPLICIT_TRADEOFF__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2941406859881568,
+          "terminal_wealth": 10182007.65782209,
+          "mdd": -0.34770827156567985,
+          "actions": 9010
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.31784353240719687,
+          "terminal_wealth": 11988770.475450503,
+          "mdd": -0.32997578883942746,
+          "actions": 9010
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.22557069195730728,
+          "terminal_wealth": 6237999.003771837,
+          "mdd": -0.3981325091788148,
+          "actions": 9010
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.35035119857126396,
+          "terminal_wealth": 14928652.476310797,
+          "mdd": -0.32883882328088854,
+          "actions": 15880
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3883053460593697,
+          "terminal_wealth": 19158652.679338247,
+          "mdd": -0.3028740782083541,
+          "actions": 15880
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2426104904103621,
+          "terminal_wealth": 7063421.799700456,
+          "mdd": -0.4010677845950217,
+          "actions": 15880
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3526329342808865,
+          "terminal_wealth": 15157222.220474135,
+          "mdd": -0.32883882328088765,
+          "actions": 15529
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38996152342829293,
+          "terminal_wealth": 19365334.61047414,
+          "mdd": -0.3028740782083542,
+          "actions": 15529
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.24656359647207116,
+          "terminal_wealth": 7268251.723470263,
+          "mdd": -0.401067784595021,
+          "actions": 15529
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5393642798715388,
+          "terminal_wealth": 48536967.94552272,
+          "mdd": -0.27805945555710065,
+          "actions": 23986
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5731706056721066,
+          "terminal_wealth": 59017717.346684344,
+          "mdd": -0.2776973306812103,
+          "actions": 23986
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4422462604156574,
+          "terminal_wealth": 26999442.332084034,
+          "mdd": -0.3206503119954518,
+          "actions": 23986
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5520258128518802,
+          "terminal_wealth": 52250501.168166876,
+          "mdd": -0.301736282683819,
+          "actions": 23746
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5841588918062732,
+          "terminal_wealth": 62833124.18583978,
+          "mdd": -0.2923461401542963,
+          "actions": 23746
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.45949032202421036,
+          "terminal_wealth": 30047682.075561434,
+          "mdd": -0.32916853125324763,
+          "actions": 23746
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38219421874846327,
+          "terminal_wealth": 18412876.878390376,
+          "mdd": -0.4166563703880459,
+          "actions": 23638
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.41037560976141063,
+          "terminal_wealth": 22080713.370789826,
+          "mdd": -0.41376333045442804,
+          "actions": 23638
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3009905686466958,
+          "terminal_wealth": 10677444.776181832,
+          "mdd": -0.42524729661048377,
+          "actions": 23638
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5650894420005279,
+          "terminal_wealth": 56344620.16663864,
+          "mdd": -0.33376102279638054,
+          "actions": 31375
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6253326571665825,
+          "terminal_wealth": 79155364.6581262,
+          "mdd": -0.3221274489422358,
+          "actions": 31375
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.39741791544080796,
+          "terminal_wealth": 20320610.945291076,
+          "mdd": -0.3674832407284966,
+          "actions": 31375
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6061090276653536,
+          "terminal_wealth": 71117291.6017279,
+          "mdd": -0.3156246750169477,
+          "actions": 29235
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6467177312793959,
+          "terminal_wealth": 89037397.36113155,
+          "mdd": -0.305215889754208,
+          "actions": 29235
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4902041348323414,
+          "terminal_wealth": 36241976.698510736,
+          "mdd": -0.34592669630202044,
+          "actions": 29235
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5677340284402213,
+          "terminal_wealth": 57207301.87464295,
+          "mdd": -0.33376102279637976,
+          "actions": 31024
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6272715960112771,
+          "terminal_wealth": 80009286.06382889,
+          "mdd": -0.32212744894223644,
+          "actions": 31024
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4018635090318041,
+          "terminal_wealth": 20909881.883501023,
+          "mdd": -0.3674832407284959,
+          "actions": 31024
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6112926127777321,
+          "terminal_wealth": 73209888.2749588,
+          "mdd": -0.31562467501694724,
+          "actions": 28914
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.651442615295942,
+          "terminal_wealth": 91363217.58360478,
+          "mdd": -0.30521588975420877,
+          "actions": 28914
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4966155259607994,
+          "terminal_wealth": 37669704.7883886,
+          "mdd": -0.34592669630202033,
+          "actions": 28914
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__BELOW10BPS_FLOOR_CONTROL_OR_EXPLICIT_TRADEOFF__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.06016952701719247,
+          "terminal_wealth": 1691912.318056818,
+          "mdd": -0.2742608587155587,
+          "actions": 9305
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.07483685493180459,
+          "terminal_wealth": 1914621.5610924952,
+          "mdd": -0.25816625624830836,
+          "actions": 9305
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.01735466703195998,
+          "terminal_wealth": 1167485.3388386795,
+          "mdd": -0.32048193375273937,
+          "actions": 9305
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__BELOW10BPS_FLOOR_CONTROL_OR_EXPLICIT_TRADEOFF__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.061943825048366374,
+          "terminal_wealth": 1717567.823284576,
+          "mdd": -0.2742608587155595,
+          "actions": 8954
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.0761007598519885,
+          "terminal_wealth": 1934979.8307924233,
+          "mdd": -0.2581662562483078,
+          "actions": 8954
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.02057755965862551,
+          "terminal_wealth": 1201196.709820156,
+          "mdd": -0.32048193375273915,
+          "actions": 8954
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3643601720581875,
+          "terminal_wealth": 16381787.884599004,
+          "mdd": -0.41953832294426585,
+          "actions": 8950
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3881676799689162,
+          "terminal_wealth": 19141561.296516094,
+          "mdd": -0.4023060660613619,
+          "actions": 8950
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2953710525936628,
+          "terminal_wealth": 10269461.93744915,
+          "mdd": -0.47005202590860373,
+          "actions": 8950
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4211793437043445,
+          "terminal_wealth": 23650481.068446964,
+          "mdd": -0.41892351462564914,
+          "actions": 15985
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4601989504924615,
+          "terminal_wealth": 30179239.224172704,
+          "mdd": -0.39480503424718494,
+          "actions": 15985
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.31027452376927345,
+          "terminal_wealth": 11383103.177635832,
+          "mdd": -0.487348970161847,
+          "actions": 15985
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.42355782718950463,
+          "terminal_wealth": 24009107.833093718,
+          "mdd": -0.41892351462564914,
+          "actions": 15634
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.46191600422904155,
+          "terminal_wealth": 30500136.629670255,
+          "mdd": -0.3948050342471866,
+          "actions": 15634
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.314425361464729,
+          "terminal_wealth": 11711792.542183597,
+          "mdd": -0.4873489701618464,
+          "actions": 15634
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4973212338757369,
+          "terminal_wealth": 37829870.20162257,
+          "mdd": -0.3110433179040003,
+          "actions": 23852
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5281062453192042,
+          "terminal_wealth": 45434102.77161135,
+          "mdd": -0.30090331232508694,
+          "actions": 23852
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40864319924124026,
+          "terminal_wealth": 21837807.128343143,
+          "mdd": -0.3582503070618085,
+          "actions": 23852
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3802348921811236,
+          "terminal_wealth": 18179294.246872056,
+          "mdd": -0.2942927095775777,
+          "actions": 23986
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40824082827678976,
+          "terminal_wealth": 21781730.615520053,
+          "mdd": -0.2854756349937594,
+          "actions": 23986
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2995152236951637,
+          "terminal_wealth": 10568962.190681454,
+          "mdd": -0.34337900477625594,
+          "actions": 23986
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.35176216302366003,
+          "terminal_wealth": 15069629.468895614,
+          "mdd": -0.3128525893000166,
+          "actions": 24068
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.379221465244054,
+          "terminal_wealth": 18059514.394620016,
+          "mdd": -0.30374196609613213,
+          "actions": 24068
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2726273347966537,
+          "terminal_wealth": 8756110.326346174,
+          "mdd": -0.341365095755398,
+          "actions": 24068
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5098225115579409,
+          "terminal_wealth": 40769282.466603115,
+          "mdd": -0.3203228712459999,
+          "actions": 29790
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5545060064267289,
+          "terminal_wealth": 53006806.490164965,
+          "mdd": -0.30533237126775936,
+          "actions": 29790
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38310810750444246,
+          "terminal_wealth": 18522736.291027773,
+          "mdd": -0.3936159012232707,
+          "actions": 29789
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4522349478534733,
+          "terminal_wealth": 28729757.093819853,
+          "mdd": -0.2996603439141209,
+          "actions": 29284
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.48814610336437436,
+          "terminal_wealth": 35793992.57009172,
+          "mdd": -0.2907010152373043,
+          "actions": 29284
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.34962290754205294,
+          "terminal_wealth": 14856344.768821325,
+          "mdd": -0.35564923982789753,
+          "actions": 29284
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5123493481075778,
+          "terminal_wealth": 41387492.12693283,
+          "mdd": -0.3203228712459997,
+          "actions": 29439
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5563339562043741,
+          "terminal_wealth": 53570430.59447232,
+          "mdd": -0.3053323712677595,
+          "actions": 29439
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3874896757677109,
+          "terminal_wealth": 19057583.979410533,
+          "mdd": -0.39361590122327283,
+          "actions": 29438
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4569386454168969,
+          "terminal_wealth": 29578174.607110992,
+          "mdd": -0.29966034391412166,
+          "actions": 28963
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4924343045530888,
+          "terminal_wealth": 36733051.45542017,
+          "mdd": -0.2907010152373033,
+          "actions": 28963
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3554418843979166,
+          "terminal_wealth": 15442873.51915086,
+          "mdd": -0.35564923982789753,
+          "actions": 28963
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6103352851678039,
+          "terminal_wealth": 72819347.39015357,
+          "mdd": -0.30139641525416294,
+          "actions": 22937
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5630283479614515,
+          "terminal_wealth": 55680316.12250283,
+          "mdd": -0.3108020225530468,
+          "actions": 22944
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4292409636239165,
+          "terminal_wealth": 24885656.122236665,
+          "mdd": -0.3382761662648853,
+          "actions": 22928
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5841744000894264,
+          "terminal_wealth": 62838660.40345031,
+          "mdd": -0.2924346011017337,
+          "actions": 21263
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5521278608613218,
+          "terminal_wealth": 52281429.23620482,
+          "mdd": -0.3018082440801887,
+          "actions": 21260
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4598627965237829,
+          "terminal_wealth": 30116768.416459348,
+          "mdd": -0.3291936939211556,
+          "actions": 21250
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6092127680953605,
+          "terminal_wealth": 72363777.21535577,
+          "mdd": -0.30148285826374777,
+          "actions": 20142
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5622173991510815,
+          "terminal_wealth": 55420856.58420804,
+          "mdd": -0.3108494553440473,
+          "actions": 20100
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4292967742007743,
+          "terminal_wealth": 24894403.351259384,
+          "mdd": -0.33820867181249137,
+          "actions": 20136
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5840948518324021,
+          "terminal_wealth": 62810267.49545007,
+          "mdd": -0.29191373070549953,
+          "actions": 18313
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5524444997876055,
+          "terminal_wealth": 52377497.77482888,
+          "mdd": -0.3012503916222464,
+          "actions": 18304
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4611652209515267,
+          "terminal_wealth": 30359452.706633676,
+          "mdd": -0.3285312103638135,
+          "actions": 18296
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6463367848304404,
+          "terminal_wealth": 88852190.15020162,
+          "mdd": -0.3048360173936291,
+          "actions": 22498
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6063576900919998,
+          "terminal_wealth": 71216448.24844046,
+          "mdd": -0.3151785235068122,
+          "actions": 22482
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4920159571908893,
+          "terminal_wealth": 36640484.83200001,
+          "mdd": -0.34529421789997694,
+          "actions": 22444
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6510659043991387,
+          "terminal_wealth": 91175820.70486513,
+          "mdd": -0.3048360173936291,
+          "actions": 22238
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6115358151573478,
+          "terminal_wealth": 73309398.53787944,
+          "mdd": -0.31517852350681375,
+          "actions": 22229
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4984140980952647,
+          "terminal_wealth": 38079098.196458675,
+          "mdd": -0.34529421789997694,
+          "actions": 22191
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5151945598121355,
+          "terminal_wealth": 42093556.52479699,
+          "mdd": -0.2972676548847746,
+          "actions": 21254
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.48321844778931156,
+          "terminal_wealth": 34741300.04463276,
+          "mdd": -0.31481143483540885,
+          "actions": 21266
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.39137322441483513,
+          "terminal_wealth": 19543069.381539233,
+          "mdd": -0.38346649009022216,
+          "actions": 21268
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.40085694348100587,
+          "terminal_wealth": 20775145.963636152,
+          "mdd": -0.2904723557876089,
+          "actions": 21616
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.37305646560747796,
+          "terminal_wealth": 17345849.65661843,
+          "mdd": -0.2958744121060999,
+          "actions": 21615
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.292919489841172,
+          "terminal_wealth": 10095860.46741907,
+          "mdd": -0.34513286932401066,
+          "actions": 21616
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5144743685726234,
+          "terminal_wealth": 41913830.07701315,
+          "mdd": -0.29655736873956284,
+          "actions": 18532
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4828142210974322,
+          "terminal_wealth": 34656179.37170048,
+          "mdd": -0.31467218561067145,
+          "actions": 18523
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3920299826334941,
+          "terminal_wealth": 19626249.066743553,
+          "mdd": -0.3828022279654951,
+          "actions": 18530
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.41440014490254096,
+          "terminal_wealth": 22654299.065700803,
+          "mdd": -0.28900953763911064,
+          "actions": 19044
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3866411781849315,
+          "terminal_wealth": 18952950.883956634,
+          "mdd": -0.2964037409500341,
+          "actions": 19044
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3065469186382772,
+          "terminal_wealth": 11094943.381630175,
+          "mdd": -0.3457201075356604,
+          "actions": 19038
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.48863460005052484,
+          "terminal_wealth": 35899878.683909364,
+          "mdd": -0.2930353165791615,
+          "actions": 23066
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.45326714530942036,
+          "terminal_wealth": 28914061.35704615,
+          "mdd": -0.30201330464325404,
+          "actions": 23071
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.35203138763453423,
+          "terminal_wealth": 15096663.173536383,
+          "mdd": -0.3579683296004381,
+          "actions": 23072
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.49293518785021484,
+          "terminal_wealth": 36844153.98096444,
+          "mdd": -0.2930353165791617,
+          "actions": 22807
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.45798014777204754,
+          "terminal_wealth": 29769017.06439044,
+          "mdd": -0.3020133046432544,
+          "actions": 22812
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3578530346008306,
+          "terminal_wealth": 15691877.346827751,
+          "mdd": -0.3579683296004379,
+          "actions": 22813
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6091789984749454,
+          "terminal_wealth": 72350111.2601818,
+          "mdd": -0.301724970345964,
+          "actions": 18648
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5626727232547064,
+          "terminal_wealth": 55566402.92174944,
+          "mdd": -0.31103039128985144,
+          "actions": 18646
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4310513878131319,
+          "terminal_wealth": 25170802.533376202,
+          "mdd": -0.33821449197368103,
+          "actions": 18578
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5806498445653883,
+          "terminal_wealth": 61591539.08469586,
+          "mdd": -0.29155130382822925,
+          "actions": 16136
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5494702476843751,
+          "terminal_wealth": 51481260.69357743,
+          "mdd": -0.3008471679215815,
+          "actions": 16135
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.45989942749691304,
+          "terminal_wealth": 30123570.326499086,
+          "mdd": -0.3280124052195619,
+          "actions": 16133
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6467373982616611,
+          "terminal_wealth": 89046968.29417291,
+          "mdd": -0.30544371258685266,
+          "actions": 26105
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.60624757796009,
+          "terminal_wealth": 71172524.77691865,
+          "mdd": -0.3158274512527304,
+          "actions": 26102
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.49069949601438,
+          "terminal_wealth": 36350546.26787834,
+          "mdd": -0.3460585759260054,
+          "actions": 26100
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6420977245800754,
+          "terminal_wealth": 86814245.21150458,
+          "mdd": -0.30471955191009026,
+          "actions": 19614
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6029102905110622,
+          "terminal_wealth": 69852660.73205991,
+          "mdd": -0.31499893574054316,
+          "actions": 19632
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.49097852918772444,
+          "terminal_wealth": 36411829.88275494,
+          "mdd": -0.34493674676096586,
+          "actions": 19629
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6514650011101948,
+          "terminal_wealth": 91374364.2974447,
+          "mdd": -0.3054437125868533,
+          "actions": 25826
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6114321560981024,
+          "terminal_wealth": 73266970.03293908,
+          "mdd": -0.3158274512527305,
+          "actions": 25823
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.49710754706009785,
+          "terminal_wealth": 37781308.68979935,
+          "mdd": -0.346058575926006,
+          "actions": 25819
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.6467920112639696,
+          "terminal_wealth": 89073550.49679118,
+          "mdd": -0.3047195519100906,
+          "actions": 19379
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.608053506203488,
+          "terminal_wealth": 71895955.172284,
+          "mdd": -0.31499893574054283,
+          "actions": 19397
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4973286625079829,
+          "terminal_wealth": 37831559.3968859,
+          "mdd": -0.34493674676096564,
+          "actions": 19394
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.5173580003305354,
+          "terminal_wealth": 42637578.27162353,
+          "mdd": -0.2981338722946151,
+          "actions": 15965
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4863891831239422,
+          "terminal_wealth": 35415454.98561265,
+          "mdd": -0.31526724339983503,
+          "actions": 15978
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3971872816654538,
+          "terminal_wealth": 20290446.928147133,
+          "mdd": -0.38088232325272087,
+          "actions": 15972
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.41245550152435695,
+          "terminal_wealth": 22375511.44484103,
+          "mdd": -0.28841209346461927,
+          "actions": 16730
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3851092770816562,
+          "terminal_wealth": 18765335.895271108,
+          "mdd": -0.29638530540267405,
+          "actions": 16725
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3065333292762449,
+          "terminal_wealth": 11093904.840764705,
+          "mdd": -0.34195097938289976,
+          "actions": 16727
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4804247926977818,
+          "terminal_wealth": 34156797.62466772,
+          "mdd": -0.29203486810932366,
+          "actions": 26346
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.444788120744267,
+          "terminal_wealth": 27430735.934430107,
+          "mdd": -0.3012519166426313,
+          "actions": 26339
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.34294579191454466,
+          "terminal_wealth": 14207783.946630776,
+          "mdd": -0.35737264218089837,
+          "actions": 26347
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4857514916230863,
+          "terminal_wealth": 35278943.796646,
+          "mdd": -0.29273007299637543,
+          "actions": 20070
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.45100180553843594,
+          "terminal_wealth": 28510942.591924716,
+          "mdd": -0.30195220532799294,
+          "actions": 20066
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3519220658476685,
+          "terminal_wealth": 15085680.629264344,
+          "mdd": -0.3547716545948978,
+          "actions": 20074
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.484701038687368,
+          "terminal_wealth": 35055092.00127171,
+          "mdd": -0.292034868109323,
+          "actions": 26068
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.44947587271917033,
+          "terminal_wealth": 28242225.494304545,
+          "mdd": -0.3012519166426313,
+          "actions": 26061
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3487384202763373,
+          "terminal_wealth": 14768947.99596458,
+          "mdd": -0.35737264218089904,
+          "actions": 26069
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_BAND_NEIGHBORHOOD_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4899387581764232,
+          "terminal_wealth": 36183932.07485295,
+          "mdd": -0.292730072996376,
+          "actions": 19838
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.4555980949778451,
+          "terminal_wealth": 29334136.379526667,
+          "mdd": -0.3019522053279926,
+          "actions": 19834
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3576221806809263,
+          "terminal_wealth": 15667883.1303545,
+          "mdd": -0.35477165459489557,
+          "actions": 19842
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_H35_INTEGRATED_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_H35_INTEGRATED_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.41037560976141063,
+          "terminal_wealth": 22080713.370789826,
+          "mdd": -0.41376333045442804,
+          "actions": 23638
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.38219421874846327,
+          "terminal_wealth": 18412876.878390376,
+          "mdd": -0.4166563703880459,
+          "actions": 23638
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+          "metric_key": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::MAIN_RERANK_H35_INTEGRATED_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3009905686466958,
+          "terminal_wealth": 10677444.776181832,
+          "mdd": -0.42524729661048377,
+          "actions": 23638
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+      "definition_changed": false
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_ECONOMIC_DISPOSITION::JOB4_H35_INTEGRATED_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1::ECONOMIC_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4_H35_INTEGRATED_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.379221465244054,
+          "terminal_wealth": 18059514.394620016,
+          "mdd": -0.30374196609613213,
+          "actions": 24068
+        },
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1::COST_10",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.35176216302366003,
+          "terminal_wealth": 15069629.468895614,
+          "mdd": -0.3128525893000166,
+          "actions": 24068
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+          "metric_key": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::MAIN_RERANK_H35_INTEGRATED_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.2726273347966537,
+          "terminal_wealth": 8756110.326346174,
+          "mdd": -0.341365095755398,
+          "actions": 24068
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+      "definition_changed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V15/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d5b151332f1f51a2420fbcacd83d677d2edd5c652bff336d3c104daf967581c8"
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "cddbd19b2d8f0b69f8751d05e12a1e80ac3e457b389f68f2739c824d9571ba03"
+    },
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "53b5def2ee3829001008e4efc5afe5fcea85765464e3329c688b8e338ba766ab"
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "890d37058fd97364503f56c682a3fc840cf471e1daa1fb3a41a2bf70de2bc6ca"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "166850aa94da4d83a3d25c070dc1bf1b57bd856931587938bb022b8e6e985fdf"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "bd1db309e611ce9962b65738297615180dae1ce2faee9b0051329a395636f593"
+    }
+  ],
+  "economic_input_references": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "9bef825710585ab6215966bf9db4f830cb3111ae8ddae935ff021caf967f2317"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "0a4e31bb01dfdb49bf51e34fec8f3cf26025330c5955bcc5cbcdb81960bccbea"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "871a599870280b4bf81ffdd5e7f0f397d3932028477e449d68c9f636a1ccb746"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c3b2656ea5f5a403e566ff1554098f4cda7966f30a4b04f0575876c25caa747c"
+    }
+  ],
+  "state": "COMPLETE_MODEL_TRANSACTION__EXISTING_POSTCHECKS_PASS",
+  "validation": {
+    "postcheck": {
+      "state": "PASS",
+      "existing_complete_model_checks": [
+        "model-version",
+        "model-dependency",
+        "model-reference",
+        "model-ownership"
+      ],
+      "regressions": 245,
+      "actual_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reverse_completeness": "83disposition/evidence-only changes; complete six successors,all exact definitions/Candidates/Freeze/lane/dependency truth preserved; original12nominal band guard failures not rewritten."
+  },
+  "candidate_adoption": false,
+  "source_certification": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false
+}

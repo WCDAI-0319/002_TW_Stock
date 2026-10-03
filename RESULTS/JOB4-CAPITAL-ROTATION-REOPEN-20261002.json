@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "dc7df23ba3bf76fb7df205e7c95da6bc1ac7aa77",
-    "execution_plan_version": "91",
-    "execution_plan_sha256": "d6670ffdfac42c4049913218a7bd340537ec7e42eaa9d092ca207b4f0db5c92d",
-    "execution_plan_dispatch_commit": "1863b9c8373acf3d67d9a3c129387baaad7ecf35"
+    "execution_plan_blob": "10d1fff95d34267802cc7aa006022f14977bf5a5",
+    "execution_plan_version": "93",
+    "execution_plan_sha256": "c2dde62d1de5258078e6987ab195bb72498b2b96ab19c5bb5ca26bac6e8d58d0",
+    "execution_plan_dispatch_commit": "d14181efdf3c439762a78ed823831a689391c705"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -22825,5 +22825,72 @@
       "Actual independent review",
       "Lawful terminal reference transport and selected checks/exact-SHA CI/ACK"
     ]
+  },
+  "w14_economic_disposition_checkpoint": {
+    "state": "MODEL_TRANSACTION_VALIDATED__INDEPENDENT_REVIEW_PENDING",
+    "transaction_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+    "plan_publication": "d14181efdf3c439762a78ed823831a689391c705",
+    "snapshots": [
+      {
+        "module": "Select",
+        "path": "MODEL/modules/Select/V15/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "d5b151332f1f51a2420fbcacd83d677d2edd5c652bff336d3c104daf967581c8"
+      },
+      {
+        "module": "Entry",
+        "path": "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "cddbd19b2d8f0b69f8751d05e12a1e80ac3e457b389f68f2739c824d9571ba03"
+      },
+      {
+        "module": "Exit",
+        "path": "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "53b5def2ee3829001008e4efc5afe5fcea85765464e3329c688b8e338ba766ab"
+      },
+      {
+        "module": "Allocation / M",
+        "path": "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "890d37058fd97364503f56c682a3fc840cf471e1daa1fb3a41a2bf70de2bc6ca"
+      },
+      {
+        "module": "Sizing",
+        "path": "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "166850aa94da4d83a3d25c070dc1bf1b57bd856931587938bb022b8e6e985fdf"
+      },
+      {
+        "module": "Portfolio / Execution",
+        "path": "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "bd1db309e611ce9962b65738297615180dae1ce2faee9b0051329a395636f593"
+      }
+    ],
+    "candidate_dispositions": 83,
+    "new_numerical_definitions": 0,
+    "validation": {
+      "postcheck": {
+        "state": "PASS",
+        "existing_complete_model_checks": [
+          "model-version",
+          "model-dependency",
+          "model-reference",
+          "model-ownership"
+        ],
+        "regressions": 245,
+        "actual_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reverse_completeness": "83disposition/evidence-only changes; complete six successors,all exact definitions/Candidates/Freeze/lane/dependency truth preserved; original12nominal band guard failures not rewritten."
+    },
+    "baseline_adoption": false,
+    "job_complete": false
   }
 }
