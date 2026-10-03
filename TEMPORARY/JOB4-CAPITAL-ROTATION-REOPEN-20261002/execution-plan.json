@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 40,
+  "version": 41,
   "amendments": [
     {
       "version": 2,
@@ -593,6 +593,18 @@
       "invalidated_checks": [],
       "added": [
         "W12_INTEGRATED_SOURCE_MODEL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 41,
+      "parent_plan_sha256": "9fcb8ac145140edad904a4923092fe5d21bd2b888fc235e23a53496a4c179a7e",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual complete dependency audit rejects only three newly effective Portfolio source identities because the current forward correction still overlays V2. Exact model lineage pointer advancement preserves hard checks and all historical version bytes.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W12_INTEGRATED_DEPENDENCY_LINEAGE"
       ],
       "subject_unit_id": null
     }
@@ -6986,6 +6998,165 @@
             "sha256": "ea21f445a9c0cfa916fde343441a3872796c897608881fd6dc2c852a288fafd4"
           },
           "input_fingerprint": "ea21f445a9c0cfa916fde343441a3872796c897608881fd6dc2c852a288fafd4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+      "goal": "Advance only the existing Portfolio Core forward dependency correction reference from its historical V2 anchor to the complete W12 V30 source-bound snapshot and exact five effective dependencies. Preserve Crash/Recovery corrections and link the original Portfolio record by exact Git blob/row reference. This is model reference lineage for the formed Candidates, not a validator/policy/permission/gate change. Complete existing audits must pass; no check bypass.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+        "MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        },
+        "definition": {
+          "unit": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+          "projection": [
+            "source_bound_replay_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "dependency_lineage_receipt"
+      ],
+      "side_effects": [
+        "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Advance only the existing Portfolio Core forward dependency correction reference from its historical V2 anchor to the complete W12 V30 source-bound snapshot and exact five effective dependencies. Preserve Crash/Recovery corrections and link the original Portfolio record by exact Git blob/row reference. This is model reference lineage for the formed Candidates, not a validator/policy/permission/gate change. Complete existing audits must pass; no check bypass.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "W12_SOURCE_BOUND_REPLAY_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+            "goal": "Advance only the existing Portfolio Core forward dependency correction reference from its historical V2 anchor to the complete W12 V30 source-bound snapshot and exact five effective dependencies. Preserve Crash/Recovery corrections and link the original Portfolio record by exact Git blob/row reference. This is model reference lineage for the formed Candidates, not a validator/policy/permission/gate change. Complete existing audits must pass; no check bypass.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_SOURCE_DEPENDENCY_BINDINGS",
+              "W12_SOURCE_BOUND_REPLAY_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "12bd590934e83d632c0ea1fb581855d330c451c7b7a3ca78476fd5a0d644072f"
+          },
+          "input_fingerprint": "12bd590934e83d632c0ea1fb581855d330c451c7b7a3ca78476fd5a0d644072f",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -13409,6 +13580,165 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W12_INTEGRATED_DEPENDENCY_LINEAGE": {
+      "unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+      "goal": "Advance only the existing Portfolio Core forward dependency correction reference from its historical V2 anchor to the complete W12 V30 source-bound snapshot and exact five effective dependencies. Preserve Crash/Recovery corrections and link the original Portfolio record by exact Git blob/row reference. This is model reference lineage for the formed Candidates, not a validator/policy/permission/gate change. Complete existing audits must pass; no check bypass.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+        "MODEL/modules/Portfolio_Execution/V2/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        },
+        "definition": {
+          "unit": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+          "projection": [
+            "source_bound_replay_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "dependency_lineage_receipt"
+      ],
+      "side_effects": [
+        "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Advance only the existing Portfolio Core forward dependency correction reference from its historical V2 anchor to the complete W12 V30 source-bound snapshot and exact five effective dependencies. Preserve Crash/Recovery corrections and link the original Portfolio record by exact Git blob/row reference. This is model reference lineage for the formed Candidates, not a validator/policy/permission/gate change. Complete existing audits must pass; no check bypass.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "W12_SOURCE_BOUND_REPLAY_ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W12_INTEGRATED_DEPENDENCY_LINEAGE",
+            "goal": "Advance only the existing Portfolio Core forward dependency correction reference from its historical V2 anchor to the complete W12 V30 source-bound snapshot and exact five effective dependencies. Preserve Crash/Recovery corrections and link the original Portfolio record by exact Git blob/row reference. This is model reference lineage for the formed Candidates, not a validator/policy/permission/gate change. Complete existing audits must pass; no check bypass.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W12_SOURCE_DEPENDENCY_BINDINGS",
+              "W12_SOURCE_BOUND_REPLAY_ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "12bd590934e83d632c0ea1fb581855d330c451c7b7a3ca78476fd5a0d644072f"
+          },
+          "input_fingerprint": "12bd590934e83d632c0ea1fb581855d330c451c7b7a3ca78476fd5a0d644072f",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -13448,6 +13778,7 @@
     "W09_W11_EXECUTION_MODEL",
     "W12_SOURCE_DEPENDENCY_BINDINGS",
     "W12_SOURCE_BOUND_REPLAY_ENGINE",
+    "W12_INTEGRATED_DEPENDENCY_LINEAGE",
     "W12_INTEGRATED_SOURCE_MODEL"
   ],
   "scope_paths": [
@@ -13477,6 +13808,7 @@
     "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
     "MODEL/ARCHITECTURE.md",
     "MODEL/LATEST_MODEL.md",
+    "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
     "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json",
@@ -13500,6 +13832,7 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
@@ -13604,7 +13937,9 @@
     "MODEL/modules/Allocation_M/V26/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "MODEL/modules/Sizing/V15/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json": "MODEL_AUTHORITY",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json": "EVIDENCE",
+    "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -13795,6 +14130,11 @@
       "identity": "OUTPUT:W12_INTEGRATED_SOURCE_MODEL",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
       "fingerprint": "9cd2f6b2d9c5f20c6fad29f9bc4cc6b432ba42d38023acd029cb133e642a1ad4"
+    },
+    "OUTPUT:W12_INTEGRATED_DEPENDENCY_LINEAGE": {
+      "identity": "OUTPUT:W12_INTEGRATED_DEPENDENCY_LINEAGE",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+      "fingerprint": "2c0e18b36a2410a838a8d9deaf5fb3ab8abc7c7d3fb7a4e63777034ff0dd507c"
     }
   },
   "checks": [
@@ -15770,6 +16110,119 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W12_SOURCE_DEPENDENCY_BINDINGS": {
+        "state": "DONE",
+        "outputs": {
+          "dependency_bindings": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+            "sha256": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50",
+            "dependency_ids": [
+              "JOB4_ROTATION_BOOK_RESEARCH",
+              "JOB4_ROTATION_NATIVE_CURRENT_LIFECYCLE",
+              "JOB4_ROTATION_FIXED_G_RESEARCH"
+            ],
+            "data_state": "PIT_UNVERIFIED",
+            "requires_model_version": false
+          }
+        },
+        "output_fingerprint": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+        "consumed_inputs": {
+          "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9",
+          "book:file:DATA/DATA_CATALOG.md": "26bbc595680ae00a9b8ca2c2faf987f7ca14a644d1c4f2110342902e65db827f",
+          "book:file:DATA/SOURCE_MANIFEST.md": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d",
+          "execution": "503b88a44dbd5bed30cc5deb0fca2fff9fa81109b5776e4ba44ff759f37fcab5",
+          "execution:file:CODE/research/job4_rotation_execution.py": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+        ],
+        "skill": "SKILLS/data/SKILL.md",
+        "plan_version": 40,
+        "material_effects": {
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv": "1746ad3697d8175868afadd28faaea7ba7e43edf1e5d74dc54d02424eb244ed5",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        },
+        "material_text_identities": {
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9d5966706bbf532800702543db9eaa4b55ca57e5e4ac5647c06830a32d9fb3dc"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "957fdce0929c99b8ee7537cf5e950ebba7154e4ab6f80807cef16478a2e5a969"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W12_SOURCE_BOUND_REPLAY_ENGINE": {
+        "state": "DONE",
+        "outputs": {
+          "source_bound_replay_definition": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+            "sha256": "8373a3e96279061dff6ee8ddbf885fe267f4764d06fcec762d2f3f9f37df2a64",
+            "formed_cells": 33,
+            "requires_model_version": true,
+            "economic_replay": false
+          }
+        },
+        "output_fingerprint": "d8845ed3b50cceb31caaa884a04fdfd0fefe29963c8f603485e95cd42cb2f867",
+        "consumed_inputs": {
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv": "1746ad3697d8175868afadd28faaea7ba7e43edf1e5d74dc54d02424eb244ed5",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50",
+          "execution": "503b88a44dbd5bed30cc5deb0fca2fff9fa81109b5776e4ba44ff759f37fcab5",
+          "execution:file:CODE/research/job4_rotation_execution.py": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a",
+          "execution:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json": "16c607fde0c1daa524cb2220d79591808421bf24b30e0653ead490b01f1869aa",
+          "routing": "26ba2d9ed2da373e47bc6552531652cb86e2208caa12da14fbe5dec228ed1e98",
+          "routing:file:CODE/research/job4_capital_routing.py": "94e15533fb5f42ecf91ce16ebd00e7492e394050192ed5353c5a913a4ba6fb9b"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job4_rotation_replay.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 40,
+        "material_effects": {
+          "CODE/research/job4_rotation_replay.py": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e",
+          "tests/test_job4_rotation_replay.py": "8599407b0ab35ec50ae4788e4d4415652729c0d0d4c94de45daecb193dafe1ce",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json": "8373a3e96279061dff6ee8ddbf885fe267f4764d06fcec762d2f3f9f37df2a64"
+        },
+        "material_text_identities": {
+          "CODE/research/job4_rotation_replay.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          "tests/test_job4_rotation_replay.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8599407b0ab35ec50ae4788e4d4415652729c0d0d4c94de45daecb193dafe1ce"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3fb789ca497def89f65ce6b8b550440360d444b6607f4282916ef2375c36ddd3"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -16105,6 +16558,33 @@
           "prior_model:file:MODEL/modules/Sizing/V13/MODULE_VERSION.json": "2603243a6dc30468b077f2d772e5dc799a2c755cfcdf5908eee870128b117a04",
           "prior_model:file:MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json": "55f1cb85f73308e9a4e9ea73017d0427448c56bff269c757c5ac9cd997dd0473"
         }
+      },
+      {
+        "unit_id": "W12_SOURCE_DEPENDENCY_BINDINGS",
+        "plan_version": 40,
+        "output_fingerprint": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+        "consumed_inputs": {
+          "book": "b5f8b6024ce57b5646c1cbfc78770fa35b13e975566c36e418af06b37b9e05a9",
+          "book:file:DATA/DATA_CATALOG.md": "26bbc595680ae00a9b8ca2c2faf987f7ca14a644d1c4f2110342902e65db827f",
+          "book:file:DATA/SOURCE_MANIFEST.md": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d",
+          "execution": "503b88a44dbd5bed30cc5deb0fca2fff9fa81109b5776e4ba44ff759f37fcab5",
+          "execution:file:CODE/research/job4_rotation_execution.py": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+        }
+      },
+      {
+        "unit_id": "W12_SOURCE_BOUND_REPLAY_ENGINE",
+        "plan_version": 40,
+        "output_fingerprint": "d8845ed3b50cceb31caaa884a04fdfd0fefe29963c8f603485e95cd42cb2f867",
+        "consumed_inputs": {
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv": "1746ad3697d8175868afadd28faaea7ba7e43edf1e5d74dc54d02424eb244ed5",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50",
+          "execution": "503b88a44dbd5bed30cc5deb0fca2fff9fa81109b5776e4ba44ff759f37fcab5",
+          "execution:file:CODE/research/job4_rotation_execution.py": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a",
+          "execution:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json": "16c607fde0c1daa524cb2220d79591808421bf24b30e0653ead490b01f1869aa",
+          "routing": "26ba2d9ed2da373e47bc6552531652cb86e2208caa12da14fbe5dec228ed1e98",
+          "routing:file:CODE/research/job4_capital_routing.py": "94e15533fb5f42ecf91ce16ebd00e7492e394050192ed5353c5a913a4ba6fb9b"
+        }
       }
     ],
     "reads": {},
@@ -16254,5 +16734,5 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "9fcb8ac145140edad904a4923092fe5d21bd2b888fc235e23a53496a4c179a7e"
+  "plan_sha256": "194432add15819be9eaee176a8f802687ddec959eea880f2a2ce8446fc1bd8b4"
 }
