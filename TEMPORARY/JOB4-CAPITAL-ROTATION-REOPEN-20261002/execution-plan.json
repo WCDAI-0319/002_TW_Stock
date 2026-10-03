@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 79,
+  "version": 82,
   "amendments": [
     {
       "version": 2,
@@ -1021,6 +1021,42 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON"
+    },
+    {
+      "version": 80,
+      "parent_plan_sha256": "7e6bab08f2882b1a6c054c14e86a4725dbc2fe69473464a95c15712b8c37d456",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Exact existing canonical MAIN_RERANK_H35_V1 in AllocationV25 is fullmarket/incumbent_hurdle0.35,still not economically evaluated. Complete original W13 hysteresis coverage on2existing material anchors at5/10/25bps(6cases),ACT_OFF/band0,unchanged score/concentration/clock/wallet/fees/G/15. These2explicit integrated formations reuse old component; do not relabel H10/H20 or retune generic parameters,reruncontrols,changegovernance/adopt/certify/exhaust.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_H35_DEFINITION"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 81,
+      "parent_plan_sha256": "c963f9588deea081ed461c048f157dd85565d3f05f18234f8f0c97ee82b61878",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Exact existing canonical MAIN_RERANK_H35_V1 in AllocationV25 is fullmarket/incumbent_hurdle0.35,still not economically evaluated. Complete original W13 hysteresis coverage on2existing material anchors at5/10/25bps(6cases),ACT_OFF/band0,unchanged score/concentration/clock/wallet/fees/G/15. These2explicit integrated formations reuse old component; do not relabel H10/H20 or retune generic parameters,reruncontrols,changegovernance/adopt/certify/exhaust.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_H35_MODEL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 82,
+      "parent_plan_sha256": "8ca3ae42350e90df2b75d7efaedfbde9c9cb034f18cee5ab97c065dca52b966d",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Exact existing canonical MAIN_RERANK_H35_V1 in AllocationV25 is fullmarket/incumbent_hurdle0.35,still not economically evaluated. Complete original W13 hysteresis coverage on2existing material anchors at5/10/25bps(6cases),ACT_OFF/band0,unchanged score/concentration/clock/wallet/fees/G/15. These2explicit integrated formations reuse old component; do not relabel H10/H20 or retune generic parameters,reruncontrols,changegovernance/adopt/certify/exhaust.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_H35_COMPARISON"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -10668,6 +10704,558 @@
             "sha256": "5f2ef4115a57c5fa1d9a084b55133b5f430e1e4bded37fd10ccbb7df5dbdbb45"
           },
           "input_fingerprint": "5f2ef4115a57c5fa1d9a084b55133b5f430e1e4bded37fd10ccbb7df5dbdbb45",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_H35_DEFINITION",
+      "goal": "Declare2 exact integrated fullmarket/H35 controls on existing2anchors,ACT_OFF/band0,at5/10/25cost. Reuse canonicalW6 H35 rule and existing unchanged common wallet/clock/source HOW through isolated new study binding; predeclare all6cases and reference-only original0/.1/.2controls.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_h35_study.py",
+        "tests/test_job4_rotation_h35_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "neighbors": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        }
+      },
+      "outputs": [
+        "h35_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_h35_study.py",
+        "tests/test_job4_rotation_h35_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_H35_DEFINITION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare2 exact integrated fullmarket/H35 controls on existing2anchors,ACT_OFF/band0,at5/10/25cost. Reuse canonicalW6 H35 rule and existing unchanged common wallet/clock/source HOW through isolated new study binding; predeclare all6cases and reference-only original0/.1/.2controls.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_COMPARISON"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_h35_study.py",
+          "tests/test_job4_rotation_h35_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_H35_DEFINITION",
+            "goal": "Declare2 exact integrated fullmarket/H35 controls on existing2anchors,ACT_OFF/band0,at5/10/25cost. Reuse canonicalW6 H35 rule and existing unchanged common wallet/clock/source HOW through isolated new study binding; predeclare all6cases and reference-only original0/.1/.2controls.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_COMPARISON"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "87ff3a6d1106a7b57f2103a8333d67d8eeddd633b436c11ca9f81874b93900e2"
+          },
+          "input_fingerprint": "87ff3a6d1106a7b57f2103a8333d67d8eeddd633b436c11ca9f81874b93900e2",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_H35_MODEL",
+      "goal": "Form2 exact integrated H35 identities with unique PortfolioExecutionV35 numerical definition/canonical downstream refs. Existing generic MAIN_RERANK_H35_V1 remains originalAllocationV25 owner;6complete adjacent successors preserve every prior Candidate/Freeze/lane/dependency,V4 baseline and sole existing sharedLATEST writer.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_h35_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_H35_DEFINITION",
+          "projection": [
+            "h35_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "h35_model"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_H35_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form2 exact integrated H35 identities with unique PortfolioExecutionV35 numerical definition/canonical downstream refs. Existing generic MAIN_RERANK_H35_V1 remains originalAllocationV25 owner;6complete adjacent successors preserve every prior Candidate/Freeze/lane/dependency,V4 baseline and sole existing sharedLATEST writer.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_H35_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V14/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_H35_MODEL",
+            "goal": "Form2 exact integrated H35 identities with unique PortfolioExecutionV35 numerical definition/canonical downstream refs. Existing generic MAIN_RERANK_H35_V1 remains originalAllocationV25 owner;6complete adjacent successors preserve every prior Candidate/Freeze/lane/dependency,V4 baseline and sole existing sharedLATEST writer.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_H35_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b7877654cc9752d7ef59c11a9a53825d9bcd75d993faa99ec328bef4657bb935"
+          },
+          "input_fingerprint": "b7877654cc9752d7ef59c11a9a53825d9bcd75d993faa99ec328bef4657bb935",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_H35_COMPARISON",
+      "goal": "Replay2 formed exactH35 integratedcontrols x5/10/25cost6cases2194sessions2017-2025 actual samewallet. Preserve source-close/quantity/fees/G/Cash/15/lot/promotion/fourgrainNAV/0050 owners. Report hysteresis/cost/action/capture and exact failures; preserve priorcontrols reference-only,no2026/adoption/source certification/exhaustion.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "CODE/research/job4_rotation_h35_study.py",
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_H35_DEFINITION",
+          "projection": [
+            "h35_definition"
+          ]
+        },
+        "model": {
+          "unit": "W13_H35_MODEL",
+          "projection": [
+            "h35_model"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "h35_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_h35_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_H35_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Replay2 formed exactH35 integratedcontrols x5/10/25cost6cases2194sessions2017-2025 actual samewallet. Preserve source-close/quantity/fees/G/Cash/15/lot/promotion/fourgrainNAV/0050 owners. Report hysteresis/cost/action/capture and exact failures; preserve priorcontrols reference-only,no2026/adoption/source certification/exhaustion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_H35_DEFINITION",
+          "W13_H35_MODEL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_H35_COMPARISON",
+            "goal": "Replay2 formed exactH35 integratedcontrols x5/10/25cost6cases2194sessions2017-2025 actual samewallet. Preserve source-close/quantity/fees/G/Cash/15/lot/promotion/fourgrainNAV/0050 owners. Report hysteresis/cost/action/capture and exact failures; preserve priorcontrols reference-only,no2026/adoption/source certification/exhaustion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_H35_DEFINITION",
+              "W13_H35_MODEL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c783597fb89e83752026eb0c2645946933977e77dc85980d4422e2f79b9c892d"
+          },
+          "input_fingerprint": "c783597fb89e83752026eb0c2645946933977e77dc85980d4422e2f79b9c892d",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -20347,6 +20935,558 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W13_H35_DEFINITION": {
+      "unit_id": "W13_H35_DEFINITION",
+      "goal": "Declare2 exact integrated fullmarket/H35 controls on existing2anchors,ACT_OFF/band0,at5/10/25cost. Reuse canonicalW6 H35 rule and existing unchanged common wallet/clock/source HOW through isolated new study binding; predeclare all6cases and reference-only original0/.1/.2controls.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_h35_study.py",
+        "tests/test_job4_rotation_h35_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "neighbors": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        }
+      },
+      "outputs": [
+        "h35_definition"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_h35_study.py",
+        "tests/test_job4_rotation_h35_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_H35_DEFINITION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare2 exact integrated fullmarket/H35 controls on existing2anchors,ACT_OFF/band0,at5/10/25cost. Reuse canonicalW6 H35 rule and existing unchanged common wallet/clock/source HOW through isolated new study binding; predeclare all6cases and reference-only original0/.1/.2controls.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_COMPARISON"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_h35_study.py",
+          "tests/test_job4_rotation_h35_study.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_H35_DEFINITION",
+            "goal": "Declare2 exact integrated fullmarket/H35 controls on existing2anchors,ACT_OFF/band0,at5/10/25cost. Reuse canonicalW6 H35 rule and existing unchanged common wallet/clock/source HOW through isolated new study binding; predeclare all6cases and reference-only original0/.1/.2controls.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_COMPARISON"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "87ff3a6d1106a7b57f2103a8333d67d8eeddd633b436c11ca9f81874b93900e2"
+          },
+          "input_fingerprint": "87ff3a6d1106a7b57f2103a8333d67d8eeddd633b436c11ca9f81874b93900e2",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_H35_MODEL": {
+      "unit_id": "W13_H35_MODEL",
+      "goal": "Form2 exact integrated H35 identities with unique PortfolioExecutionV35 numerical definition/canonical downstream refs. Existing generic MAIN_RERANK_H35_V1 remains originalAllocationV25 owner;6complete adjacent successors preserve every prior Candidate/Freeze/lane/dependency,V4 baseline and sole existing sharedLATEST writer.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "MODEL/modules/Select/V13/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_h35_study.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_H35_DEFINITION",
+          "projection": [
+            "h35_definition"
+          ]
+        }
+      },
+      "outputs": [
+        "h35_model"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_H35_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Form2 exact integrated H35 identities with unique PortfolioExecutionV35 numerical definition/canonical downstream refs. Existing generic MAIN_RERANK_H35_V1 remains originalAllocationV25 owner;6complete adjacent successors preserve every prior Candidate/Freeze/lane/dependency,V4 baseline and sole existing sharedLATEST writer.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_H35_DEFINITION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V14/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_H35_MODEL",
+            "goal": "Form2 exact integrated H35 identities with unique PortfolioExecutionV35 numerical definition/canonical downstream refs. Existing generic MAIN_RERANK_H35_V1 remains originalAllocationV25 owner;6complete adjacent successors preserve every prior Candidate/Freeze/lane/dependency,V4 baseline and sole existing sharedLATEST writer.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_H35_DEFINITION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b7877654cc9752d7ef59c11a9a53825d9bcd75d993faa99ec328bef4657bb935"
+          },
+          "input_fingerprint": "b7877654cc9752d7ef59c11a9a53825d9bcd75d993faa99ec328bef4657bb935",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_H35_COMPARISON": {
+      "unit_id": "W13_H35_COMPARISON",
+      "goal": "Replay2 formed exactH35 integratedcontrols x5/10/25cost6cases2194sessions2017-2025 actual samewallet. Preserve source-close/quantity/fees/G/Cash/15/lot/promotion/fourgrainNAV/0050 owners. Report hysteresis/cost/action/capture and exact failures; preserve priorcontrols reference-only,no2026/adoption/source certification/exhaustion.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/ARCHITECTURE.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "CODE/research/job4_rotation_h35_study.py",
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "definition": {
+          "unit": "W13_H35_DEFINITION",
+          "projection": [
+            "h35_definition"
+          ]
+        },
+        "model": {
+          "unit": "W13_H35_MODEL",
+          "projection": [
+            "h35_model"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "h35_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_h35_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_H35_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Replay2 formed exactH35 integratedcontrols x5/10/25cost6cases2194sessions2017-2025 actual samewallet. Preserve source-close/quantity/fees/G/Cash/15/lot/promotion/fourgrainNAV/0050 owners. Report hysteresis/cost/action/capture and exact failures; preserve priorcontrols reference-only,no2026/adoption/source certification/exhaustion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_H35_DEFINITION",
+          "W13_H35_MODEL",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_H35_COMPARISON",
+            "goal": "Replay2 formed exactH35 integratedcontrols x5/10/25cost6cases2194sessions2017-2025 actual samewallet. Preserve source-close/quantity/fees/G/Cash/15/lot/promotion/fourgrainNAV/0050 owners. Report hysteresis/cost/action/capture and exact failures; preserve priorcontrols reference-only,no2026/adoption/source certification/exhaustion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_H35_DEFINITION",
+              "W13_H35_MODEL",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c783597fb89e83752026eb0c2645946933977e77dc85980d4422e2f79b9c892d"
+          },
+          "input_fingerprint": "c783597fb89e83752026eb0c2645946933977e77dc85980d4422e2f79b9c892d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -20404,7 +21544,10 @@
     "W13_FEASIBLE_BAND_COMPARISON",
     "W13_BAND_NEIGHBORHOOD_DEFINITION",
     "W13_BAND_NEIGHBORHOOD_MODEL",
-    "W13_BAND_NEIGHBORHOOD_COMPARISON"
+    "W13_BAND_NEIGHBORHOOD_COMPARISON",
+    "W13_H35_DEFINITION",
+    "W13_H35_MODEL",
+    "W13_H35_COMPARISON"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -20421,6 +21564,7 @@
     "CODE/research/job4_rotation_extended_study.py",
     "CODE/research/job4_rotation_feasible_band.py",
     "CODE/research/job4_rotation_feasible_band_study.py",
+    "CODE/research/job4_rotation_h35_study.py",
     "CODE/research/job4_rotation_metrics.py",
     "CODE/research/job4_rotation_replay.py",
     "CODE/research/job4_rotation_routing_protocol.py",
@@ -20454,6 +21598,13 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/promotions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/summary.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/accepted.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/actions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_interactions/annual.csv",
@@ -20490,18 +21641,21 @@
     "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
+    "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
     "MODEL/modules/Entry/V12/MODULE_VERSION.json",
     "MODEL/modules/Entry/V13/MODULE_VERSION.json",
     "MODEL/modules/Entry/V14/MODULE_VERSION.json",
     "MODEL/modules/Entry/V15/MODULE_VERSION.json",
     "MODEL/modules/Entry/V16/MODULE_VERSION.json",
+    "MODEL/modules/Entry/V17/MODULE_VERSION.json",
     "MODEL/modules/Exit/V16/MODULE_VERSION.json",
     "MODEL/modules/Exit/V17/MODULE_VERSION.json",
     "MODEL/modules/Exit/V18/MODULE_VERSION.json",
     "MODEL/modules/Exit/V19/MODULE_VERSION.json",
     "MODEL/modules/Exit/V20/MODULE_VERSION.json",
     "MODEL/modules/Exit/V21/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V22/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
@@ -20511,10 +21665,12 @@
     "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
     "MODEL/modules/Select/V10/MODULE_VERSION.json",
     "MODEL/modules/Select/V11/MODULE_VERSION.json",
     "MODEL/modules/Select/V12/MODULE_VERSION.json",
     "MODEL/modules/Select/V13/MODULE_VERSION.json",
+    "MODEL/modules/Select/V14/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
     "MODEL/modules/Select/V9/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
@@ -20526,6 +21682,7 @@
     "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
@@ -20541,6 +21698,9 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
@@ -20582,6 +21742,7 @@
     "tests/test_job4_rotation_extended_study.py",
     "tests/test_job4_rotation_feasible_band.py",
     "tests/test_job4_rotation_feasible_band_study.py",
+    "tests/test_job4_rotation_h35_study.py",
     "tests/test_job4_rotation_metrics.py",
     "tests/test_job4_rotation_replay.py",
     "tests/test_job4_rotation_routing_protocol.py",
@@ -20766,7 +21927,25 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/promotions.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json": "EVIDENCE",
+    "CODE/research/job4_rotation_h35_study.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_h35_study.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json": "EVIDENCE",
+    "MODEL/modules/Select/V14/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Entry/V17/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Exit/V22/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V20/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -21047,6 +22226,21 @@
       "identity": "OUTPUT:W13_BAND_NEIGHBORHOOD_COMPARISON",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
       "fingerprint": "913ba70c63afb49fc762d788268f80f56542517821dae3ab8b671137897f68c5"
+    },
+    "OUTPUT:W13_H35_DEFINITION": {
+      "identity": "OUTPUT:W13_H35_DEFINITION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+      "fingerprint": "7e82b3beea2d28bcd72bc6b3f86a90139896053b54478cf96cf9c15b37b57296"
+    },
+    "OUTPUT:W13_H35_MODEL": {
+      "identity": "OUTPUT:W13_H35_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+      "fingerprint": "b74edb5c44b0ce62773bfdc783c7f87ee368050a7c2261041e2f083d0cbda030"
+    },
+    "OUTPUT:W13_H35_COMPARISON": {
+      "identity": "OUTPUT:W13_H35_COMPARISON",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+      "fingerprint": "27ff1eb8df583fa7d20ed55148f5fb9588ca977b1176ca4ca6c18483c768482f"
     }
   },
   "checks": [
@@ -25446,6 +26640,18 @@
       "OUTPUT:W13_BAND_NEIGHBORHOOD_COMPARISON": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
         "fingerprint": "913ba70c63afb49fc762d788268f80f56542517821dae3ab8b671137897f68c5"
+      },
+      "OUTPUT:W13_H35_DEFINITION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "fingerprint": "7e82b3beea2d28bcd72bc6b3f86a90139896053b54478cf96cf9c15b37b57296"
+      },
+      "OUTPUT:W13_H35_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+        "fingerprint": "b74edb5c44b0ce62773bfdc783c7f87ee368050a7c2261041e2f083d0cbda030"
+      },
+      "OUTPUT:W13_H35_COMPARISON": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "fingerprint": "27ff1eb8df583fa7d20ed55148f5fb9588ca977b1176ca4ca6c18483c768482f"
       }
     },
     "derivations": {},
@@ -25455,5 +26661,5 @@
       "fingerprint": "1dedbb9d8af86f2f38c4bd87d7f7e9ff4892862c0d9da50e2d3147f98f85f05e"
     }
   },
-  "plan_sha256": "7e6bab08f2882b1a6c054c14e86a4725dbc2fe69473464a95c15712b8c37d456"
+  "plan_sha256": "92cc1458b161e82c9bfcc8b6aaddd541c090d4cbc2f69f783f3264de680876ce"
 }
