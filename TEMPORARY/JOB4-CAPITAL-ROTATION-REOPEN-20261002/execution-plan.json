@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 26,
+  "version": 27,
   "amendments": [
     {
       "version": 2,
@@ -433,6 +433,16 @@
         "SKILLS/validation/SKILL.md:model_full_regressions",
         "SKILLS/validation/SKILL.md:model_reference_ownership"
       ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 27,
+      "parent_plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact terminal text grant 67426127 consumed once at 0bae9ff1b9d16cda57fe02ecf6e13fe803f631d4; refresh affected source checks only, preserve original unit records, raw receipts, histories, counters and all acceptance predicates.",
+      "invalidated": [],
+      "invalidated_checks": [],
       "added": [],
       "subject_unit_id": null
     }
@@ -12108,5 +12118,5 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548"
+  "plan_sha256": "d83aa2d4a98bc5d6d4e45121e9e8402866b83c16fe26160e64275a1053ed9830"
 }
