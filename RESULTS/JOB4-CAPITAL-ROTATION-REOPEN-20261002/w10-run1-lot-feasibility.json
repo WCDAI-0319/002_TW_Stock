@@ -1,0 +1,56 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W10_RUN1_LOT_FEASIBILITY",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "SOURCE_AVAILABLE__EXACT_RUN1_IDENTITY_TRANSFER_NOT_PORTABLE__GENERIC_LOT_ACCOUNTING_CONTINUES",
+  "source_identity": "W10_EXACT_RUN1_LOT_TRANSFER_FEASIBILITY",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "source_identity": "RUN1_D72_EXACT_TRANSFER_FEASIBILITY",
+      "requires_model_version": false,
+      "classification": "NONMATERIAL_SOURCE_FEASIBILITY__NO_TRANSFERRED_CANDIDATE"
+    }
+  ],
+  "exact_source": {
+    "read_only_path": "C:\\Users\\User\\Desktop\\OPEN_AI\\\u98c6\u80a1\\CODE\\n100_replay\\company_loss_memory_exit_d72.py",
+    "sha256_raw": "19762b55ecdff5b787fc90ec519671ff8900d80042b1c2a946511cb31deea435",
+    "prior_closure": "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+    "observed_source_matches_prior_pin": true,
+    "source_lines_read": [
+      232,
+      260
+    ]
+  },
+  "semantics": {
+    "base_D5": "Monster50 WEAK or BALANCED_ADDON; D1 close return > -5%, D5 close return <0, MFE5<8%, MAE5<=-8%, and (D3 close return<0 or MFE5<4%).",
+    "C6_repeat_D3": "Monster50 WEAK only; prior accepted same (code,lane,entry_tier) entry within 10 calendar days; D3 return<0 and >-10%, MFE3<4%, MAE3<=-5%; may override base D5=false. STRONG and ADDON are not tightened.",
+    "repeat_clock": "Accepted-entry three-part key and 10 calendar days, not current signal-time metadata/session counts."
+  },
+  "prior_identity_evidence": {
+    "evidence": "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+    "exact_frozen_identity_joins": 0,
+    "exact_mapped_BALANCED_ADDON": 0,
+    "observation": "Prior measured zero joins are reused; this unit does not claim a fresh reconstructive join or create hindsight identities."
+  },
+  "stale_helper_statement": {
+    "path": "CODE/research/job45_run1_transfer.py",
+    "field": "EXACT_D72_TRANSFER_LIMITS.base_weak_d5_failure_predicate",
+    "status": "SUPERSEDED_BY_VERIFIED_ORIGINAL_SOURCE_AND_PRIOR_CLOSURE",
+    "action": "Preserve original file/evidence; do not use the stale missing-source claim as authority."
+  },
+  "transfer_result": "NOT_PORTABLE_WITH_CURRENT_CARRIER",
+  "transferable_boundary": "Exact identity/lot close and code-level reprice interfaces may be formed; D72 application still requires matched original accepted identities, funded entry lots and observed D3/D5 path features. No weak-proof proxy is relabeled D72.",
+  "needed_for_exact_transfer": [
+    "Source-bound accepted identity/entry-time/lane/tier/repeat-key sidecar",
+    "Funded quantity, cost basis and original accepted-entry age per identity",
+    "Exact mapped BALANCED_ADDON and D3/D5 path facts at their decision clock"
+  ],
+  "in_envelope_continuation": "Build generic explicit accepted-lot accounting, then replay ordinary current lifecycle and declared Activation semantics. Keep original D72 absent from economic candidate labels.",
+  "source_mutated": false,
+  "2026_outcomes_accessed": false,
+  "Freeze_or_adoption": false
+}

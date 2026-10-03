@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W06_W08_ROUTING_COMPONENT_AND_MODEL_VALIDATED__W9_W11_NEXT",
+  "latest_stage": "W09_W11_GENERIC_EXECUTION_MODEL_VALIDATED__W12_W13_SOURCE_BINDING_NEXT",
   "requires_model_version": false,
   "candidate_formation_count": 0,
   "materiality_reason": "Bounded authorization verification and deliberate governance fixtures preserve research definitions; the separately formed W4 auction still requires its existing model transaction.",
@@ -171,7 +171,11 @@
     "W6_next": "MAIN_IDLE_CAPITAL_ROUTING",
     "W06_W08_ROUTING_ENGINE": "DONE",
     "W06_W08_ROUTING_MODEL": "DONE",
-    "W9_W11_next": "TARGET_DELTA_CAUSES__EXACT_LOT_FEASIBILITY__EXECUTION_ENGINE"
+    "W9_W11_next": "TARGET_DELTA_CAUSES__EXACT_LOT_FEASIBILITY__EXECUTION_ENGINE",
+    "W10_RUN1_LOT_FEASIBILITY": "DONE__EXACT_D72_TRANSFER_UNRESOLVED",
+    "W09_W11_EXECUTION_ENGINE": "DONE",
+    "W09_W11_EXECUTION_MODEL": "DONE",
+    "W12_W13_next": "EXACT_SOURCE_CELL_BINDING_AND_CONTINUOUS_REPLAY"
   },
   "protected": {
     "original_plan_v25": "d953af2109d63c163a4c87e2385c22dd150513a9",
@@ -713,6 +717,31 @@
       "parent_plan_sha256": "5885b79eafd15bbbce3dabdbc3ea81a4b19853a429a63b910c21191de650762f",
       "kind": "CHECKER_OR_POLICY_INVALIDATION",
       "reason": "Formal W6-W8 routing/activation/hysteresis complete snapshots validated by 100 regressions and four existing full model audits; refresh only changed source-bound predicates.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": null
+    },
+    "checkpoint_ci": {
+      "id": 37085181024,
+      "head_sha": "c0b6e334358b488037bc1545e155631771506021",
+      "conclusion": "success",
+      "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37085181024"
+    }
+  },
+  "w9_w11_checkpoint": {
+    "component_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+    "model_transaction": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+    "candidates": 1,
+    "model_and_component_tests": 120,
+    "full_model_audits": "PASS",
+    "economic_replay": "PENDING_W13",
+    "lot_feasibility": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+    "normal_check_refresh": {
+      "version": 37,
+      "parent_plan_sha256": "1599da54766b370a2930e2a7efb4ecb73e9197dc87be9d5e6d6d4f2db2d6ff96",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Formal W9-W11 complete generic quantity/accepted-lot execution snapshots validated by 120 model/component regressions and four existing model audits; refresh only changed source-bound predicates.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],

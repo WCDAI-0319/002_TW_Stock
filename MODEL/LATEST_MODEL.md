@@ -19,13 +19,13 @@ cannot supersede a row or create another current Module owner.
 | Select | `MODEL/modules/Select/V8/MODULE_VERSION.json` |
 | Entry | `MODEL/modules/Entry/V11/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V15/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V16/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
 | Allocation / M | `MODEL/modules/Allocation_M/V25/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V13/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V14/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -60,3 +60,5 @@ The planned W4 Capital Auction numerical component is registered as a research C
 W5 adds five matched concentration research Candidates in complete Sizing V12, referenced by Portfolio Execution V27. Existing current/Freeze definitions and the V4 baseline are preserved. Family fixture diagnostics are not economic performance evidence. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json`.
 
 W6-W8 add matched Main refill/rerank/hybrid/hysteresis research Candidates owned in Allocation V25 and true Main-empty Activation Candidates owned in Select V8; Entry V11, Sizing V13 and Portfolio Execution V28 retain canonical references and complete prior state. Economic comparisons remain pending W13. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json`.
+
+W9-W11 generic quantity/accepted-lot execution is a research Candidate owned in Portfolio Execution V29, with Exit V16 / Sizing V14 canonical references. Source-bound continuous replay remains pending; original Run1 D72 exact source is retained but unmatched accepted identities prevent NAV transfer. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json`.

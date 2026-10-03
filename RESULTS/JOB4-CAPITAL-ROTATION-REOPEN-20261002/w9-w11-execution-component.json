@@ -1,0 +1,112 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W09_W11_EXECUTION_ENGINE",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "status": "QUANTITY_LOT_COST_CLOCK_FIXTURES_PASS__CONTINUOUS_SOURCE_BOUND_REPLAY_PENDING",
+  "source_identity": "CAPITAL_ROTATION_QUANTITY_LOT_EXECUTION_V1",
+  "requires_model_version": true,
+  "candidate_formation_count": 1,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "source_identity": "CAPITAL_ROTATION_QUANTITY_LOT_EXECUTION_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CAPITAL_ROTATION_QUANTITY_LOT_EXECUTION_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W09_W11_EXECUTION_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "CODE/research/job4_rotation_execution.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+    },
+    {
+      "path": "tests/test_job4_rotation_execution.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8ba7f345149667ae6114e9ce65a50d43a878678665d18e0bfa2ffb30db4f127e"
+    }
+  ],
+  "primary_model_owner": "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+  "hypothesis": "Translate full Capital Auction targets into daily actual quantities and Cash while preserving explicit accepted identities/age/basis, measuring uncapped action burden and attributable Add/Reduce/Exit. Cost and routine band must not create borrowing, risk-cap violations or stale actions.",
+  "exact_definition": "Code targets own total capital once. Inventory sums positive funded lots by code, with <=15 actual names. Same accepted identity metadata must remain exactly equal across fills. Sales before purchases; reductions prorate existing lots; buys create distinct execution lots with preserved accepted metadata and their actual fill cost. Pool promotion changes current_pool only, preserving origin, identity, accepted-entry date and original basis. Exact lot IDs close before a fresh code target builder; absent executable quotes retain pending lots. Fees equal bps times changed notional. Bisection solves post-cost NAV; fixed untradable/band-deferred notionals are retained, movable targets scale by post-fee available budget under unchanged G. Infeasible fixed holdings fail closed. Routine band excludes Exit/G reductions and rejects a vector that hides required G reduction. Exact next-session revalidation rejects stale/same-clock/2026 targets. No daily action-count cap.",
+  "parameters": {
+    "default_cost_bps": 0.0,
+    "matched_cost_scenarios_bps": [
+      5,
+      10,
+      25
+    ],
+    "no_trade_band_bps": 0.0,
+    "execution_abstraction": "CONTINUOUS_FRACTIONAL_EQUIVALENT"
+  },
+  "causal_reason_boundary": {
+    "observed_fields": [
+      "new_signal",
+      "i_confirmation_changed",
+      "momentum_strength_changed",
+      "rank_promoted",
+      "g_recovered",
+      "capital_released"
+    ],
+    "source_owner": "Caller binds current/prior decision-time feature observations and actual released capital; missing prior values do not imply a change. Existing W4 auction owns reason/fact labeling; execution retains it.",
+    "semantic_classes": [
+      "NEW_ENTRY",
+      "ADD",
+      "RANK_DEMOTION_REDUCE",
+      "G_REDUCTION",
+      "REPLACEMENT",
+      "EXIT"
+    ],
+    "unknown_causes": "Retain explicit unsupplied causes; do not infer economic alpha from a rebalance."
+  },
+  "lot_boundary": {
+    "Run1_D72_exact_transfer": false,
+    "feasibility_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+    "required_accepted_fields": [
+      "identity",
+      "code",
+      "signal_date",
+      "accepted_entry_date",
+      "entry_tier",
+      "repeat_key",
+      "origin_pool",
+      "source_path",
+      "source_sha256",
+      "lifecycle_rule"
+    ],
+    "D3_D5_status": "Explicit caller metadata retained; no missing predicate or identity inferred. Original source is available but exact native accepted identity/funded-lot joins remain unresolved.",
+    "lifecycle_state": "OPEN actual lots; exact EXIT events preserve accepted identity; untradable exits remain pending."
+  },
+  "validation": {
+    "command": "python -W error::DeprecationWarning -m unittest tests.test_job4_rotation_execution tests.test_job4_capital_routing tests.test_job4_concentration tests.test_job4_capital_auction",
+    "tests": 60,
+    "execution_component_tests": 20,
+    "exit_code": 0,
+    "adverse_cases": [
+      "Textual/bad actual state flags rejected upstream",
+      "Missing/drifting accepted identity or hindsight signal rejects funding",
+      "Exact unknown/duplicate/code-level lot Exit rejected",
+      "Untradable target mutation requires revalidation",
+      "Fixed G overflow and >15 targets reject",
+      "Cross-year quantity/Cash/basis persists without reset",
+      "15 mandatory reductions execute with no Action10 cap",
+      "Fees reconcile at 5/10/25 bps and respect post-cost G",
+      "Locked quantity preserved while movable fee budget scales",
+      "Mandatory Exit bypasses routine band",
+      "Exact lot Exit precedes target recomputation"
+    ]
+  },
+  "next_economic_work": "W12 exact source/cell binding and W13 one continuous 2017-2025 wallet with matched cost/benchmark/attribution output.",
+  "limitations": [
+    "Fractional-equivalent quantities are portfolio accounting, not exchange lot/queue/capacity/fill certification",
+    "Caller must provide valid current executable quotes versus dated non-executable held marks",
+    "Current lifecycle/accepted-identity source and full book timing are not integrated in this generic component",
+    "Exact original Run1 D72 is not a transferred economic Candidate",
+    "No new NAV replay, CAGR/final-wealth benefit, Freeze or baseline adoption claimed"
+  ],
+  "2026_outcomes_accessed": false,
+  "economic_replay": false
+}

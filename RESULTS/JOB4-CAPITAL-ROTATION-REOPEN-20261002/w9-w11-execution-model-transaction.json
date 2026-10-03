@@ -1,0 +1,70 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W09_W11_EXECUTION_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W09_W11_EXECUTION_MODEL_TRANSACTION",
+  "requires_model_version": true,
+  "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CAPITAL_ROTATION_QUANTITY_LOT_EXECUTION_V1",
+  "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W09_W11_EXECUTION_FORMED",
+  "event_type": "CANDIDATE_FORMED",
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W09_W11_EXECUTION_TRANSACTION",
+  "records": [
+    {
+      "source_identity": "CAPITAL_ROTATION_QUANTITY_LOT_EXECUTION_V1",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CAPITAL_ROTATION_QUANTITY_LOT_EXECUTION_V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W09_W11_EXECUTION_FORMED",
+      "event_type": "CANDIDATE_FORMED"
+    }
+  ],
+  "primary_owner": "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+  "snapshots": [
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "7a079ca8b1642275a239f8a45c34733a55c425cc0b1b5a38ba058b6da0635fa8"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "9bde3ae1a4c4f55732146f41cb6dbaf998e0cf2b63fc7cedc186ee9e262b9d20"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "88d515dbf41305a74ed264e94c0512d6f67f3f6cec5865a87e86d5702d82d223"
+    }
+  ],
+  "state": "COMPLETE_CANDIDATE_SNAPSHOTS_AND_COMPOSITION_VALIDATED",
+  "component_evidence": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+  "validation": {
+    "profile": "candidate",
+    "precheck": "W6-W8 four complete model audits and 100 regressions PASS; exact main c0b6e334 CI 37085181024 success",
+    "postcheck": "PASS",
+    "manual_reverse_completeness": "One formed execution/lot accounting Candidate owns exact definition in complete Portfolio Execution V29; complete Exit V16 and Sizing V14 retain canonical references; prior lanes/Freeze/Candidates/dependencies and V4 baseline preserved.",
+    "check_commands": [
+      "model_version_audit --mode cutover",
+      "module_dependency_audit --repo .",
+      "model_reference_audit --profile candidate",
+      "model_reference_ownership_audit"
+    ],
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "regression_tests": 120,
+    "regression_exit_code": 0
+  },
+  "protected": {
+    "baseline": "UNCHANGED",
+    "Freeze": "UNCHANGED",
+    "2026_outcomes": false,
+    "economic_replay": false
+  }
+}
