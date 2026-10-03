@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 91,
+  "version": 92,
   "amendments": [
     {
       "version": 2,
@@ -1153,6 +1153,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION"
+    },
+    {
+      "version": 92,
+      "parent_plan_sha256": "d6670ffdfac42c4049913218a7bd340537ec7e42eaa9d092ca207b4f0db5c92d",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Published actual integrated/cost/real-exclusion evidence now exists. Replace stale replay-pending Candidate dispositions by precise research observations while retaining all original definitions,failures,Freeze/current baseline and independent-review requirement. No outcome-selected new Candidate or governance/source change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W14_ECONOMIC_CANDIDATE_DISPOSITIONS"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -11963,6 +11975,228 @@
             "sha256": "0672083f0b55997b90428836cc5ae1c433ea2b89a8f9fb994e6731187020efc3"
           },
           "input_fingerprint": "0672083f0b55997b90428836cc5ae1c433ea2b89a8f9fb994e6731187020efc3",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+      "goal": "Update83 integrated Candidate dispositions/evidence to actual full scientific measurements,retaining costs/floor/control distinctions and every exact definition. Original12 nominal-band guard-failed dispositions remain unchanged. Six complete immediate successors preserve other Candidates,lanes,Freeze and dependencies; no numerical retune,adoption,source/PIT certification or Job completion. Sole existing composition writer owns shared LATEST.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/ARCHITECTURE.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V15/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "w13_matched_interaction_comparison": {
+          "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+          "projection": [
+            "matched_interaction_comparison"
+          ]
+        },
+        "w13_main_routing_survivor_cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        },
+        "w13_feasible_band_comparison": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "w13_largest_contributor_exclusion": {
+          "unit": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+          "projection": [
+            "contributor_exclusion"
+          ]
+        },
+        "w13_band_neighborhood_comparison": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        },
+        "w13_h35_comparison": {
+          "unit": "W13_H35_COMPARISON",
+          "projection": [
+            "h35_comparison"
+          ]
+        }
+      },
+      "outputs": [
+        "economic_candidate_dispositions"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V15/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Update83 integrated Candidate dispositions/evidence to actual full scientific measurements,retaining costs/floor/control distinctions and every exact definition. Original12 nominal-band guard-failed dispositions remain unchanged. Six complete immediate successors preserve other Candidates,lanes,Freeze and dependencies; no numerical retune,adoption,source/PIT certification or Job completion. Sole existing composition writer owns shared LATEST.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MATCHED_INTERACTION_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+          "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "W13_H35_COMPARISON"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V15/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+            "goal": "Update83 integrated Candidate dispositions/evidence to actual full scientific measurements,retaining costs/floor/control distinctions and every exact definition. Original12 nominal-band guard-failed dispositions remain unchanged. Six complete immediate successors preserve other Candidates,lanes,Freeze and dependencies; no numerical retune,adoption,source/PIT certification or Job completion. Sole existing composition writer owns shared LATEST.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MATCHED_INTERACTION_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST",
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+              "W13_BAND_NEIGHBORHOOD_COMPARISON",
+              "W13_H35_COMPARISON"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "1ee9554e0cd9f55744ac4f96b96e9e6d66b1618bba46294645143f476be345a4"
+          },
+          "input_fingerprint": "1ee9554e0cd9f55744ac4f96b96e9e6d66b1618bba46294645143f476be345a4",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -22805,6 +23039,228 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W14_ECONOMIC_CANDIDATE_DISPOSITIONS": {
+      "unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+      "goal": "Update83 integrated Candidate dispositions/evidence to actual full scientific measurements,retaining costs/floor/control distinctions and every exact definition. Original12 nominal-band guard-failed dispositions remain unchanged. Six complete immediate successors preserve other Candidates,lanes,Freeze and dependencies; no numerical retune,adoption,source/PIT certification or Job completion. Sole existing composition writer owns shared LATEST.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Select/V14/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/ARCHITECTURE.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Select/V15/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "w13_matched_interaction_comparison": {
+          "unit": "W13_MATCHED_INTERACTION_COMPARISON",
+          "projection": [
+            "matched_interaction_comparison"
+          ]
+        },
+        "w13_main_routing_survivor_cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        },
+        "w13_feasible_band_comparison": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "w13_largest_contributor_exclusion": {
+          "unit": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+          "projection": [
+            "contributor_exclusion"
+          ]
+        },
+        "w13_band_neighborhood_comparison": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        },
+        "w13_h35_comparison": {
+          "unit": "W13_H35_COMPARISON",
+          "projection": [
+            "h35_comparison"
+          ]
+        }
+      },
+      "outputs": [
+        "economic_candidate_dispositions"
+      ],
+      "side_effects": [
+        "MODEL/modules/Select/V15/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Update83 integrated Candidate dispositions/evidence to actual full scientific measurements,retaining costs/floor/control distinctions and every exact definition. Original12 nominal-band guard-failed dispositions remain unchanged. Six complete immediate successors preserve other Candidates,lanes,Freeze and dependencies; no numerical retune,adoption,source/PIT certification or Job completion. Sole existing composition writer owns shared LATEST.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_MATCHED_INTERACTION_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+          "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "W13_H35_COMPARISON"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Select/V15/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V18/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V23/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+            "goal": "Update83 integrated Candidate dispositions/evidence to actual full scientific measurements,retaining costs/floor/control distinctions and every exact definition. Original12 nominal-band guard-failed dispositions remain unchanged. Six complete immediate successors preserve other Candidates,lanes,Freeze and dependencies; no numerical retune,adoption,source/PIT certification or Job completion. Sole existing composition writer owns shared LATEST.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_MATCHED_INTERACTION_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST",
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+              "W13_BAND_NEIGHBORHOOD_COMPARISON",
+              "W13_H35_COMPARISON"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "1ee9554e0cd9f55744ac4f96b96e9e6d66b1618bba46294645143f476be345a4"
+          },
+          "input_fingerprint": "1ee9554e0cd9f55744ac4f96b96e9e6d66b1618bba46294645143f476be345a4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -22868,7 +23324,8 @@
     "W13_H35_COMPARISON",
     "W13_ACTUAL_EXCLUSION_CALLER",
     "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
-    "W13_LARGEST_CONTRIBUTOR_EXCLUSION"
+    "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+    "W14_ECONOMIC_CANDIDATE_DISPOSITIONS"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -22971,6 +23428,7 @@
     "MODEL/modules/Allocation_M/V29/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V30/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V31/MODULE_VERSION.json",
+    "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
     "MODEL/modules/Entry/V12/MODULE_VERSION.json",
     "MODEL/modules/Entry/V13/MODULE_VERSION.json",
@@ -22978,6 +23436,7 @@
     "MODEL/modules/Entry/V15/MODULE_VERSION.json",
     "MODEL/modules/Entry/V16/MODULE_VERSION.json",
     "MODEL/modules/Entry/V17/MODULE_VERSION.json",
+    "MODEL/modules/Entry/V18/MODULE_VERSION.json",
     "MODEL/modules/Exit/V16/MODULE_VERSION.json",
     "MODEL/modules/Exit/V17/MODULE_VERSION.json",
     "MODEL/modules/Exit/V18/MODULE_VERSION.json",
@@ -22985,6 +23444,7 @@
     "MODEL/modules/Exit/V20/MODULE_VERSION.json",
     "MODEL/modules/Exit/V21/MODULE_VERSION.json",
     "MODEL/modules/Exit/V22/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V23/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
@@ -22995,11 +23455,13 @@
     "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V34/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V35/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json",
     "MODEL/modules/Select/V10/MODULE_VERSION.json",
     "MODEL/modules/Select/V11/MODULE_VERSION.json",
     "MODEL/modules/Select/V12/MODULE_VERSION.json",
     "MODEL/modules/Select/V13/MODULE_VERSION.json",
     "MODEL/modules/Select/V14/MODULE_VERSION.json",
+    "MODEL/modules/Select/V15/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
     "MODEL/modules/Select/V9/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
@@ -23012,6 +23474,7 @@
     "MODEL/modules/Sizing/V18/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V19/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V20/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V21/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
@@ -23042,6 +23505,7 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
@@ -23290,7 +23754,14 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": "EVIDENCE",
+    "MODEL/modules/Select/V15/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Entry/V18/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Exit/V23/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Allocation_M/V32/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V21/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -23601,6 +24072,11 @@
       "identity": "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
       "fingerprint": "e526d6f29fc75336a966b925ce9301a7213faac6230ee4f0cca38c0af1b301f4"
+    },
+    "OUTPUT:W14_ECONOMIC_CANDIDATE_DISPOSITIONS": {
+      "identity": "OUTPUT:W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+      "fingerprint": "8e94bdb53366738207867b5053abd6c96b443cb1d9b96f087615b887ab292494"
     }
   },
   "checks": [
@@ -28555,6 +29031,10 @@
       "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
         "fingerprint": "e526d6f29fc75336a966b925ce9301a7213faac6230ee4f0cca38c0af1b301f4"
+      },
+      "OUTPUT:W14_ECONOMIC_CANDIDATE_DISPOSITIONS": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+        "fingerprint": "8e94bdb53366738207867b5053abd6c96b443cb1d9b96f087615b887ab292494"
       }
     },
     "derivations": {},
@@ -28564,5 +29044,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "d6670ffdfac42c4049913218a7bd340537ec7e42eaa9d092ca207b4f0db5c92d"
+  "plan_sha256": "21ae33d85eb2c80a9e742a335562cbf69cfa8b78c2b6c2ba3b3af41c66872559"
 }
