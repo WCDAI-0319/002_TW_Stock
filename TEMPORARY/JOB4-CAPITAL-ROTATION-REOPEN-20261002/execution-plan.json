@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 68,
+  "version": 69,
   "amendments": [
     {
       "version": 2,
@@ -901,6 +901,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_FEASIBLE_BAND_MODEL"
+    },
+    {
+      "version": 69,
+      "parent_plan_sha256": "75c2c24cadf03f2b99d014ac8ca8b9374ccfd3878ac23beb6500d95b1e8ed524",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual registered initial result recorded without changing old journal,commands,events,counters or ceilings.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W13_FEASIBLE_BAND_COMPARISON"
     }
   ],
   "units": [
@@ -22144,6 +22154,84 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W13_FEASIBLE_BAND_COMPARISON": {
+        "state": "DONE",
+        "outputs": {
+          "feasible_band_comparison": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+            "hash_mode": "RAW_BYTES",
+            "sha256": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+            "requires_model_version": false,
+            "completed_cases": 36,
+            "sessions": 2194,
+            "original_controls_reference_only": true,
+            "actual_exit_code": 0
+          }
+        },
+        "output_fingerprint": "75a54016a5df0939fec3bfa671abf58cf2a07d496391616dfe3d1731c1b3d5a4",
+        "consumed_inputs": {
+          "definition": "c977032cbbc0f58a93e879e85b86056af89c31ba8e95ee059a58c33064b66e05",
+          "definition:file:CODE/research/job4_rotation_feasible_band.py": "a55f98970d93b7496fa2c57d266e4c6afbbb59a80dd7475799b672f7feff3878",
+          "definition:file:CODE/research/job4_rotation_feasible_band_study.py": "5405b216ae25b3400fcc1f5f506af98dc0e68d33fcbb1bacc4c9fe3e84cae73d",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json": "5bcfc6640711175ed36cbf064daaa4ab8d4ed7533fa2fcb1f144354bbfbe9e2e",
+          "model": "ee3f8a74e3dabf35509e88a513846c27e5825993631ce1d3b5fa0a62005f7b2a",
+          "model:file:MODEL/modules/Select/V12/MODULE_VERSION.json": "0a6fbcc5342e85b6f73923d8094ac1fd42d7d806114b8d88fb230971e0a140c4",
+          "model:file:MODEL/modules/Entry/V15/MODULE_VERSION.json": "e87876c666e086323d4714dbe991286714d64f12644d33cb56568db47a8c23a2",
+          "model:file:MODEL/modules/Exit/V20/MODULE_VERSION.json": "5184c365511ba2bb542cab158bfc94b5780cadfc93bc4192074993ff94f66b91",
+          "model:file:MODEL/modules/Allocation_M/V29/MODULE_VERSION.json": "b1a5da34f76292043b651e82c83b37fdb0164bb5e960658e096f010db2efed33",
+          "model:file:MODEL/modules/Sizing/V18/MODULE_VERSION.json": "8abf011613dc968ad354d07fea41e68d2e6f71db750861c5c4dce01d09babb66",
+          "model:file:MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json": "87b11aa8ccd7546fff563f68b82252f722698bf4346aa5943daeae9fe2b9b53d",
+          "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json": "6bba9f9cd461cfc68b730214d1a6c73df365414f8e73689866b96220bc4798e6",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 68,
+        "material_effects": {
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz": "f32ee0340c048fcc635af3d5f3f55ca780b2dacf2436deac37dcad680149204a",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/attribution.csv.gz": "b67f96602f2b92ecb2c01b8b4ccaaa6e697048b2b92c7497bc05bcab189374b3",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/accepted.csv.gz": "49fc5b8d5d4375917132f6d1fd72b503ac650c03d709c8e10aba3c1150e17e6e",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/summary.csv": "60352f063a0a1587228a0e2b081aa7cece42b27cf745ea8d1d574bfcc9555bf9",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/annual.csv": "b421c3004236ca0eee84762f7157dc0e744d2a49a9a29f1f3b293605fe5291ff",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/promotions.csv.gz": "820c870dc0130c57dca444af45d06a557a5282ebb8690fa0f07a675eb7bfe568",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9"
+        },
+        "material_text_identities": {
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5023c52d7e51ec28326d7715815ee084299b24cbe11d54773dd23ff39cea46f4"
+          },
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6e16940abfb8ff773f45b3f6881081bb31c185aee176b1ffcec3d2a778cc2511"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1005e-2097-7182-89dd-346709dbfcc5",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -22696,6 +22784,27 @@
           "definition:file:CODE/research/job4_rotation_feasible_band_study.py": "5405b216ae25b3400fcc1f5f506af98dc0e68d33fcbb1bacc4c9fe3e84cae73d",
           "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json": "5bcfc6640711175ed36cbf064daaa4ab8d4ed7533fa2fcb1f144354bbfbe9e2e"
         }
+      },
+      {
+        "unit_id": "W13_FEASIBLE_BAND_COMPARISON",
+        "plan_version": 68,
+        "output_fingerprint": "75a54016a5df0939fec3bfa671abf58cf2a07d496391616dfe3d1731c1b3d5a4",
+        "consumed_inputs": {
+          "definition": "c977032cbbc0f58a93e879e85b86056af89c31ba8e95ee059a58c33064b66e05",
+          "definition:file:CODE/research/job4_rotation_feasible_band.py": "a55f98970d93b7496fa2c57d266e4c6afbbb59a80dd7475799b672f7feff3878",
+          "definition:file:CODE/research/job4_rotation_feasible_band_study.py": "5405b216ae25b3400fcc1f5f506af98dc0e68d33fcbb1bacc4c9fe3e84cae73d",
+          "definition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json": "5bcfc6640711175ed36cbf064daaa4ab8d4ed7533fa2fcb1f144354bbfbe9e2e",
+          "model": "ee3f8a74e3dabf35509e88a513846c27e5825993631ce1d3b5fa0a62005f7b2a",
+          "model:file:MODEL/modules/Select/V12/MODULE_VERSION.json": "0a6fbcc5342e85b6f73923d8094ac1fd42d7d806114b8d88fb230971e0a140c4",
+          "model:file:MODEL/modules/Entry/V15/MODULE_VERSION.json": "e87876c666e086323d4714dbe991286714d64f12644d33cb56568db47a8c23a2",
+          "model:file:MODEL/modules/Exit/V20/MODULE_VERSION.json": "5184c365511ba2bb542cab158bfc94b5780cadfc93bc4192074993ff94f66b91",
+          "model:file:MODEL/modules/Allocation_M/V29/MODULE_VERSION.json": "b1a5da34f76292043b651e82c83b37fdb0164bb5e960658e096f010db2efed33",
+          "model:file:MODEL/modules/Sizing/V18/MODULE_VERSION.json": "8abf011613dc968ad354d07fea41e68d2e6f71db750861c5c4dce01d09babb66",
+          "model:file:MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json": "87b11aa8ccd7546fff563f68b82252f722698bf4346aa5943daeae9fe2b9b53d",
+          "model:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json": "6bba9f9cd461cfc68b730214d1a6c73df365414f8e73689866b96220bc4798e6",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        }
       }
     ],
     "reads": {},
@@ -22877,8 +22986,8 @@
     "checks": {},
     "retry_binding": {
       "store": "existing RUNNING retry_accounting_b64",
-      "fingerprint": "9026f1603f29284365968be55ea493a317178e6068bef97903a33d7007584bca"
+      "fingerprint": "770aeae134369c2c78fd725501aceade74893dba02f252c1d7002f64809c4c21"
     }
   },
-  "plan_sha256": "75c2c24cadf03f2b99d014ac8ca8b9374ccfd3878ac23beb6500d95b1e8ed524"
+  "plan_sha256": "c75eae514214c07426d96306bea9c9849f9fa959b3961cd7f7eff7f90fbdd53c"
 }
