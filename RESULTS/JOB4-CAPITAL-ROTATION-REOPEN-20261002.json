@@ -22088,6 +22088,64 @@
     "economic_replay_performed": false,
     "source_qualification": "PIT_PROXY_RESEARCH_ONLY",
     "adoption": false,
+    "job_complete": false,
+    "exact_output_checkpoint_ci": {
+      "main_sha": "a506d41138fc2ab5c401b5a755114518059eac69",
+      "run_id": 37141402876,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37141402876"
+    }
+  },
+  "w13_h35_initial_launch": {
+    "reserve_dispatch_commit": "764175bc79b20f1c10ae3ad7e7d7c0383bbd9329",
+    "journal_events": 21,
+    "journal_sha256": "6551e10bd3f84b8a2699fd28737ad148060fede0cf305e2599195495714f3b15",
+    "reservation": {
+      "kind": "RESERVE",
+      "unit": "W13_H35_COMPARISON",
+      "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+      "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+      "attempt": 0,
+      "attempt_name": "INITIAL",
+      "reservation_id": "1e7a05ddef32462687c187f278f09f73",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_h35_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "generation": "initial"
+    },
+    "old_events_plan_counters_preserved": true,
+    "source_main": "a506d41138fc2ab5c401b5a755114518059eac69",
+    "source_exact_ci": 37141402876,
+    "state": "ACTUAL_INITIAL_INFLIGHT",
+    "registration_reference": {
+      "unit_id": "W13_H35_COMPARISON",
+      "plan_publication": "906ae8749ce9173ce77ccf77362d08f661ec5162",
+      "grant_publication": "492c665b11a919a885d7326196b14fa6e1dfb31a",
+      "registration_dispatch_commit": "1309a0482b69be590e46c43fa70eccbdeeb2b7dd",
+      "journal_sha256": "0c07a23fc8e396d54c31aad1a5036d005cb212ee8452c17eece0833215e7508a",
+      "events": 20,
+      "original_events_and_plan_unchanged": true,
+      "state": "AVAILABLE",
+      "scientific_command_executed": false
+    },
+    "actual_child_pid": 30332,
+    "progress_observation": {
+      "event": "EXTENDED_STUDY_PROGRESS",
+      "study": "h35",
+      "sessions": 600,
+      "date": "2019-06-18",
+      "active_cases": 6,
+      "blocked_cases": 0
+    },
+    "new_scientific_invocation": true,
+    "full_result_available": false,
+    "candidate_adoption": false,
     "job_complete": false
   }
 }
