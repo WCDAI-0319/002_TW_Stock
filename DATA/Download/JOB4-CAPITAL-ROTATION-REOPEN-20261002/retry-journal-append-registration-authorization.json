@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "JOB4_RETRY_JOURNAL_APPEND_REGISTRATION_20261003",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "current_input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "running_main_base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "observed_main_head": "ec890e214cfe5ba1fac6139bfa6278c159f27a89",
+  "expected_dispatch_head": "acc49977daf66f69d177f3532405bd84b9334671",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_job": "JOB4",
+  "preserve_research_intent": true,
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "blob": "f263e06190f758fa82bc156660de5bd4ea6459a4",
+    "version": 55,
+    "sha256": "e85a78c9c62196260ef6645d53a55898ed81048a19ce828dcf241c916a6755f1"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Proceed with the proposed same-lock bounded capability repair instead of opening a separate governance task: add checked append-only registration for genuinely new already-compiled intent-legal units, beginning with W13_SURVIVOR_COST_STRESS, then continue Job4."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/retry_guard.py",
+      "tests/test_bounded_retry_routing.py",
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/retry-journal-append-registration-authorization.json"
+    ],
+    "required_semantics": [
+      "Preserve the original immutable retry plan and every existing unit definition, alias, command, root/path identity, reservation/result event, retry counter, retry ceiling, consumed grant and legacy receipt exactly.",
+      "Add only a deterministic append-only registration seam for a genuinely new unit that has already been compiled by the accepted Execution Planner and is provably inside the original EXECUTION_INTENT_V1 goal, authority envelope, hard boundaries and reserved-decision constraints.",
+      "Registration must reject cosmetic relabeling, aliases for an existing unit, changed commands for an existing unit, duplicate identities, attempts to reset retry counters/ceilings, or attempts to mutate prior events.",
+      "The first intended use is W13_SURVIVOR_COST_STRESS using the already prepared survivor-cost protocol; registration itself grants no broader research authority and no new task/lock.",
+      "After this capability is repaired, later genuinely new planner-compiled in-intent units may use the same checked append-only mechanism without rewriting the immutable historical retry journal, provided they satisfy the same deterministic contract and existing Job4 authority.",
+      "Existing bounded retry limits continue to apply per registered unit after registration; this repair does not create unlimited retries.",
+      "No existing terminal, lifecycle, source, PIT, model, CI, user-reserved decision or write-scope gate is weakened."
+    ],
+    "acceptance": [
+      "Current unknown/ambiguous W13_SURVIVOR_COST_STRESS lookup is reproducibly rejected before the repair.",
+      "A checked append-only registration of the already-compiled W13_SURVIVOR_COST_STRESS succeeds after the repair without changing any pre-existing retry-plan bytes/semantic records.",
+      "The registered unit can be reserved/executed under the ordinary bounded retry guard and its own counters start at the lawful initial state only.",
+      "Attempts to alter an old unit command/alias/event/counter/ceiling or register an out-of-intent/duplicate/cosmetic unit fail closed.",
+      "All prior retry-routing and execution-planner regressions remain passing.",
+      "After focused validation, execute the planned W13 survivor cost stress and continue remaining W13/W14 work continuously until a genuine existing stop condition."
+    ],
+    "forbidden": [
+      "CENTRAL/WORKSPACE_POLICY.md mutation",
+      "CENTRAL/DISPATCH_CONTRACT.md mutation",
+      "CENTRAL/SKILL_ROUTING_POLICY.json mutation",
+      ".github/workflows/** mutation",
+      "SKILLS/** mutation",
+      "existing retry plan rewrite or event/counter/ceiling reset",
+      "old command or alias mutation",
+      "preflight rerun or RUNNING lock reacquisition",
+      "new controller, parallel retry framework or replacement journal",
+      "new Task or writer",
+      "terminal/lifecycle/source/PIT gate weakening",
+      "cleanup/slimming/history rewrite",
+      "2026 access",
+      "Freeze/production/Job5/Job6",
+      "primary KPI change or hard-guard relaxation"
+    ]
+  },
+  "required_recovery_sequence": [
+    "Verify remote gpt-dispatch remains this exact Task RUNNING/PENDING on the original lock/input/thread/checkout and this authorization is unconsumed.",
+    "Apply only the four-file retry-journal append-registration capability repair and focused tests.",
+    "Prove old journal units/events/counters/ceilings/commands/aliases remain byte/semantic stable and negative mutation cases reject.",
+    "Register W13_SURVIVOR_COST_STRESS through the new checked append-only seam, then mark this authorization consumed exactly once.",
+    "Return executor_status to ACTIVE on the same lock without a second acquisition preflight.",
+    "Execute the already prepared 5/25bps survivor cost protocol with 10bps as reference-only, then continue remaining lawful W13/W14 work under the existing Job4 intent."
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true
+}

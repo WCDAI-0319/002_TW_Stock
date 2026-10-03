@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: Exact main ec890e214cfe5ba1fac6139bfa6278c159f27a89 / CI37099790932 succeeds; original fixed33 retry1 SUCCEEDED,189 model/Rotation regressions and four full model audits pass. PENDING exact outside-Contract PROPOSED_SCOPE_EXPANSION decision: fresh same-lock one-use gpt-dispatch grant for tools/retry_guard.py,tests/test_bounded_retry_routing.py,tools/execution_planner.py,tests/test_execution_planner.py to register genuinely new already-compiled W13_SURVIVOR_COST_STRESS through checked append-only journal extensions while preserving original immutable retry plan,all old units/commands/aliases/events/counters/ceilings,consumed grants and12 legacy receipts. Actual lookup and new registration reject; exact proof/command/pins in RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json. No new cost replay/reservation,governance source change,preflight,new writer/task/lock,exhaustion or Job completion. Continue alone does not approve this scope.
+executor_status: ACTIVE
+executor_note: USER_APPROVED_RETRY_JOURNAL_APPEND_REGISTRATION_REPAIR; SAME_LOCK_CONTINUE; NO_SECOND_PREFLIGHT; PRESERVE_ALL_EXISTING_RETRY_UNITS_EVENTS_COUNTERS_CEILINGS
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -76,3 +76,8 @@ execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-p
 execution_plan_blob: f263e06190f758fa82bc156660de5bd4ea6459a4
 execution_plan_version: 55
 execution_plan_sha256: e85a78c9c62196260ef6645d53a55898ed81048a19ce828dcf241c916a6755f1
+retry_journal_append_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/retry-journal-append-registration-authorization.json
+retry_journal_append_grant_blob: 77b7181d9ad25a61d85b74a04350ff6f83c73e91
+retry_journal_append_grant_consumed: false
+retry_journal_append_observed_main_head: ec890e214cfe5ba1fac6139bfa6278c159f27a89
+retry_journal_append_authorization_id: JOB4_RETRY_JOURNAL_APPEND_REGISTRATION_20261003
