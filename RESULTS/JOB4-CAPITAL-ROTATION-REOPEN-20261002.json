@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "ca03386bde04f8f0c79e0e03e5d24af75ccd117c",
-    "execution_plan_version": "78",
-    "execution_plan_sha256": "23e6ea9826f779d991280ee4b1f688f430f981ca13384a57ee6bbe00d469d334",
-    "execution_plan_dispatch_commit": "189d8a7d77a23bda0fe41daf4495b34e30c96ccf"
+    "execution_plan_blob": "486939fae955b39ce417b6646cfdf1eeb3bb5ac4",
+    "execution_plan_version": "79",
+    "execution_plan_sha256": "7e6bab08f2882b1a6c054c14e86a4725dbc2fe69473464a95c15712b8c37d456",
+    "execution_plan_dispatch_commit": "8d9892e367a16ca06eb1e820177e074212710638"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21872,6 +21872,150 @@
       "Exact canonicalH35 full integration",
       "Actual contributor funding removal",
       "Final robustness/economic dispositions/full W14 source lifecycle/independent review"
+    ]
+  },
+  "w13_band_neighborhood_result": {
+    "state": "DONE_FULL_SOURCE_BOUND_STUDY__INDEPENDENT_REVIEW_REMAINS",
+    "unit_id": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+    "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+    "report_sha256": "8e54077ad6f86c684d8978238bca5f72697b514accc365036594e92d03647b81",
+    "guarded_result": {
+      "exit_code": 0,
+      "receipt": {
+        "kind": "RESERVE",
+        "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+        "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+        "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+        "attempt": 0,
+        "attempt_name": "INITIAL",
+        "reservation_id": "f18cad27202d4689b315c3753f39599e",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_band_neighborhood_study",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+        ],
+        "generation": "initial"
+      },
+      "budget_state": "SUCCEEDED"
+    },
+    "result_control_commit": "f7e9c390d2efa8cf3aceb548424ec2427c704ba2",
+    "plan_publication": "8d9892e367a16ca06eb1e820177e074212710638",
+    "journal_events": 19,
+    "prior_entire_event_prefix_and_counters_preserved": true,
+    "verification": {
+      "state": "READ_ONLY_OUTPUT_OBSERVATION_PASS",
+      "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "compared_cases": 36,
+      "completed_full_cases": 36,
+      "failed_case_count": 0,
+      "all_cases_complete": true,
+      "protocol_sessions": 2194,
+      "max_holdings": 15,
+      "max_attribution_absolute_error": 8.046627044677734e-07,
+      "metric_owner": "CODE/research/job4_rotation_metrics.py",
+      "new_scientific_invocation": false,
+      "adoption": false,
+      "job_complete": false
+    },
+    "observations": {
+      "5": {
+        "cases": 12,
+        "observed_CAGR_at_least30": 12,
+        "largest_observed_CAGR_case": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+          "same_chain_cagr": 0.6514650011101948,
+          "terminal_wealth": 91374364.2974447,
+          "mdd": -0.3054437125868533,
+          "actions": 25826,
+          "annual": {
+            "2017": 0.46738403489134894,
+            "2018": 0.2801449385680006,
+            "2019": 0.2442661013558569,
+            "2020": 2.859772756364289,
+            "2021": 1.169162360496503,
+            "2022": -0.030078763566613542,
+            "2023": 0.6888609955028464,
+            "2024": 0.6081710655309207,
+            "2025": 0.7725224796451491
+          },
+          "benchmark_deficit_years": [
+            2019
+          ]
+        }
+      },
+      "10": {
+        "cases": 12,
+        "observed_CAGR_at_least30": 12,
+        "largest_observed_CAGR_case": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+          "same_chain_cagr": 0.6114321560981024,
+          "terminal_wealth": 73266970.03293908,
+          "mdd": -0.3158274512527305,
+          "actions": 25823,
+          "annual": {
+            "2017": 0.4359583503834368,
+            "2018": 0.25100731516624064,
+            "2019": 0.21361108513369254,
+            "2020": 2.7514721399724795,
+            "2021": 1.113822473910966,
+            "2022": -0.047296550341114685,
+            "2023": 0.6498784914578102,
+            "2024": 0.5644659357198116,
+            "2025": 0.7233796392807808
+          },
+          "benchmark_deficit_years": [
+            2019
+          ]
+        }
+      },
+      "25": {
+        "cases": 12,
+        "observed_CAGR_at_least30": 12,
+        "largest_observed_CAGR_case": {
+          "cell": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+          "same_chain_cagr": 0.4973286625079829,
+          "terminal_wealth": 37831559.3968859,
+          "mdd": -0.34493674676096564,
+          "actions": 19394,
+          "annual": {
+            "2017": 0.3487971309507496,
+            "2018": 0.1706383895681276,
+            "2019": 0.1296119985067481,
+            "2020": 2.4454918677930126,
+            "2021": 0.956867125359059,
+            "2022": -0.10061626304645477,
+            "2023": 0.5357545163176494,
+            "2024": 0.4337755290720402,
+            "2025": 0.588528419713445
+          },
+          "benchmark_deficit_years": [
+            2019,
+            2024
+          ]
+        }
+      }
+    },
+    "exact_prior_checkpoint_ci": {
+      "main_sha": "94fe5c771f5bfb3ce63cdf463b63c6037576bc94",
+      "run_id": 37134221656,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37134221656"
+    },
+    "study_role": "DECLARED_DEVELOPMENT_PARAMETER_COMPARISON",
+    "data_state": "PIT_UNVERIFIED",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "candidate_adoption": false,
+    "exhaustion": false,
+    "job_complete": false,
+    "remaining": [
+      "Remaining declared scientific paths if any",
+      "Final robustness/economic dispositions/full W14 model/source/lifecycle",
+      "Actual independent review",
+      "Lawful terminal reference transport and selected checks/exact-SHA CI/ACK"
     ]
   }
 }
