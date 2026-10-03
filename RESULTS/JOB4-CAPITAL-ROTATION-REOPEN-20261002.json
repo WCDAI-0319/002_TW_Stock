@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "b6f2eb1836a33ec4749fa3b1330154517e2b0f0e",
-    "execution_plan_version": "61",
-    "execution_plan_sha256": "e8b39f91b603ec922e6f1aa6a2780489f6559bb5d13291fc098d4cad6a4607e0",
-    "execution_plan_dispatch_commit": "9824715a04bde5e25f50705a769516339722da05"
+    "execution_plan_blob": "48ff03685134148d22b71b5bb71bccda7733d5b0",
+    "execution_plan_version": "63",
+    "execution_plan_sha256": "e0f167a8b135fe6c9a452e728e72f1d9beae8befc0d701ef23e0b6318905c12c",
+    "execution_plan_dispatch_commit": "bcd94f334e3cdb6a7eeaa8a6590c5066df303065"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21055,7 +21055,7 @@
     "shared_composition_writer": "MODEL_COMPOSITION_WRITER",
     "literal_V1_unchanged": true,
     "original_10bps_baselines": "REFERENCE_ONLY",
-    "full_economic_comparison": "NOT_EXECUTED",
+    "full_economic_comparison": "24_FULL_CASES__12_GUARD_REJECTED__INITIAL_EXIT2",
     "candidate_adoption": false,
     "source_certification": false,
     "independent_or_Jev_closure": false,
@@ -21210,5 +21210,85 @@
     "diagnosis": "Correct guard rejects aggregate G violation introduced by independently skipped small routine sells with retained larger buys. Original target may be legal; filtered band target is not. No guard relaxed or original source changed.",
     "completed_economic_result": false,
     "replacement_or_retry_allowed_while_inflight": false
+  },
+  "w13_main_routing_result": {
+    "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+    "report_sha256": "49f17299d2a5dcfe803c05b1d3d7f92979c6cb6b301611cbd6416f441f88b50d",
+    "actual_guarded_result": {
+      "exit_code": 2,
+      "receipt": {
+        "kind": "RESERVE",
+        "unit": "W13_MAIN_ROUTING_COMPARISON",
+        "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+        "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+        "attempt": 0,
+        "attempt_name": "INITIAL",
+        "reservation_id": "b7f96192be014a70b78ba40ba85b9860",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_extended_study",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+          "--study",
+          "routing"
+        ],
+        "generation": "initial"
+      },
+      "budget_state": "AVAILABLE"
+    },
+    "result_control_commit": "c05500285af62c811931048cbfd176efb93427c1",
+    "journal_events": 10,
+    "completed_cases": 24,
+    "guard_rejected_cases": 12,
+    "all_cases_complete": false,
+    "read_only_verification": {
+      "state": "READ_ONLY_OUTPUT_OBSERVATION_PASS",
+      "compared_cases": 36,
+      "completed_full_cases": 24,
+      "failed_case_count": 12,
+      "all_cases_complete": false,
+      "protocol_sessions": 2194,
+      "max_holdings": 15,
+      "max_attribution_absolute_error": 7.301568984985352e-07
+    },
+    "scientific_result_state": "INCOMPLETE_EXACT_GUARD_OR_SOURCE",
+    "unit_receipt_disposition": "EVIDENCE_CLOSED_NEGATIVE_BAND_PATH_WITH24_FULL_OTHER_CASES",
+    "original_definition_and_retry_budget_retained": true,
+    "observation_helper_correction": "Read-only verifier initially resolved integer year dictionary keys against string JSON keys incorrectly; fixed key lookup only. Canonical outputs and metric owner unchanged.",
+    "guard_diagnosis": {
+      "source_reference": "CODE/research/job4_rotation_execution.py",
+      "observation": "Individually skipping a routine sale while retaining a larger new-entry buy makes the filtered vector exceed unchanged aggregate G, even though the original target vector is legal. Existing guard is correct and pure; zero-band same target is legal.",
+      "fixed_source_G": 0.5,
+      "target_weights": [
+        0.199,
+        0.301
+      ],
+      "caller_wallet_unchanged": true,
+      "cases": {
+        "0.0": {
+          "state": "PASS",
+          "stock_fraction": 0.49999999999999994,
+          "fees": 0.30190881737821196,
+          "actions": 2
+        },
+        "25.0": {
+          "state": "REJECT",
+          "reason": "routine band hides required G reduction"
+        }
+      },
+      "governance_repair_needed": false,
+      "guard_relaxation": false
+    },
+    "next_in_envelope_paths": [
+      "Distinct explicitly formed G-feasible band policy at5/10/25bps",
+      "Healthy routing5/25bps costs",
+      "Actual contributor exclusion and neighborhood robustness",
+      "Full W14 source/lifecycle/independent or explicit Jev availability gate"
+    ],
+    "candidate_adoption": false,
+    "job_complete": false
   }
 }
