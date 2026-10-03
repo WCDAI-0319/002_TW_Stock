@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 29,
+  "version": 30,
   "amendments": [
     {
       "version": 2,
@@ -468,6 +468,16 @@
       "added": [
         "W05_CONCENTRATION_MODEL"
       ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 30,
+      "parent_plan_sha256": "bda84156cffa36dd34ebb68a32931e741c779f0cc7bdc26ef1e2e68453d3ef72",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Formal W5 family complete snapshots and LATEST transaction validated with 85 tests and four existing model audits; invalidate only changed model/input check fingerprints.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
       "subject_unit_id": null
     }
   ],
@@ -12431,6 +12441,133 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W05_CONCENTRATION_ENGINE": {
+        "state": "DONE",
+        "outputs": {
+          "concentration_family": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "7dc3b5da3185f8a1904946a5ba609a2c5e4f42bd35c41ebe5eaafa92cb77003a",
+            "candidate_ids": [
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_BROAD_V1",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_MEDIUM_V1",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_CONCENTRATED_V1",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_ADAPTIVE_GAP_V1",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::CONCENTRATION_ADAPTIVE_HHI_V1"
+            ],
+            "requires_model_version": true,
+            "economic_replay": false
+          }
+        },
+        "output_fingerprint": "644627ed67402995b97c665d4c66d84302bc2885a9b381837c9fcd993c0bce48",
+        "consumed_inputs": {
+          "auction": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754",
+          "auction:file:CODE/research/job4_capital_auction.py": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+          "auction:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_concentration.py",
+          "tests/test_job4_concentration.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json"
+        ],
+        "skill": null,
+        "plan_version": 29,
+        "material_effects": {
+          "CODE/research/job4_concentration.py": "c337d69f7e8f7a5f542a611074d54345fe34564e6b6685c11bef0e7f6d74f9e6",
+          "tests/test_job4_concentration.py": "f5550d7bc1dd3b38bb7a578723c69fd28b92e6dc69ca97ebbdd44e326426b08e",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json": "984321e610b1af00eebc695538550511c3c6f6602daa4b4337f0f48505b9e05f"
+        },
+        "material_text_identities": {
+          "CODE/research/job4_concentration.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c337d69f7e8f7a5f542a611074d54345fe34564e6b6685c11bef0e7f6d74f9e6"
+          },
+          "tests/test_job4_concentration.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f5550d7bc1dd3b38bb7a578723c69fd28b92e6dc69ca97ebbdd44e326426b08e"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7dc3b5da3185f8a1904946a5ba609a2c5e4f42bd35c41ebe5eaafa92cb77003a"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W05_CONCENTRATION_MODEL": {
+        "state": "DONE",
+        "outputs": {
+          "concentration_model_transaction": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "28e260987dfb2a99d836fdc7934234297d94357b025e11ed5244589e7207d51f",
+            "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_CONCENTRATION_TRANSACTION",
+            "event_ids": [
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_BROAD_FORMED",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_MEDIUM_FORMED",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_CONCENTRATED_FORMED",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_ADAPTIVE_GAP_FORMED",
+              "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W05_ADAPTIVE_HHI_FORMED"
+            ],
+            "requires_model_version": true,
+            "economic_replay": false
+          }
+        },
+        "output_fingerprint": "72fb9978577f0d4b7c3f0eff58516900ee31024f0d78c4da566dde004878a8fd",
+        "consumed_inputs": {
+          "family": "644627ed67402995b97c665d4c66d84302bc2885a9b381837c9fcd993c0bce48",
+          "family:file:CODE/research/job4_concentration.py": "c337d69f7e8f7a5f542a611074d54345fe34564e6b6685c11bef0e7f6d74f9e6",
+          "family:file:tests/test_job4_concentration.py": "f5550d7bc1dd3b38bb7a578723c69fd28b92e6dc69ca97ebbdd44e326426b08e",
+          "family:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json": "984321e610b1af00eebc695538550511c3c6f6602daa4b4337f0f48505b9e05f",
+          "auction_model": "329379e9b2a44495ba1f67ff211fe8476221de57e5e6ab8b3c647ba3fd5fd324",
+          "auction_model:file:MODEL/modules/Sizing/V11/MODULE_VERSION.json": "da64222998494eaaca42818256cea8832d53db7c524982497cdceadfab876c26",
+          "auction_model:file:MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json": "613e87b1fc3daee45b56e1f9e4336edb5572feba57f50821d883498358eaad8e"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json"
+        ],
+        "skill": null,
+        "plan_version": 29,
+        "material_effects": {
+          "MODEL/modules/Sizing/V12/MODULE_VERSION.json": "3bf92356fde158d66e65b6474752905b9e7473f5cbed1abd836514b0faedb46c",
+          "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json": "f859ad32e70a7871a056229626786fdd98500010200b8fca4a24fbb90f86fa29",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json": "d3731ea005dd64101d64b6318dd29967f83d635815adde8700299a42a77abcaa"
+        },
+        "material_text_identities": {
+          "MODEL/modules/Sizing/V12/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "68db344331dc59fe7b0edae3bceac4246f3060c2da1e38881a719c6a5b88a1b2"
+          },
+          "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f06e9eb421d32530389b02d9c3a12ea7de6374cfa37a27e970634f94399de7c6"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "28e260987dfb2a99d836fdc7934234297d94357b025e11ed5244589e7207d51f"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a0ff1b-3a88-7be3-ae53-72a60362694a",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -12681,6 +12818,30 @@
           "component:file:tests/test_job4_capital_auction.py": "68d3489734804cfe7bf5074bea4511e913b83344919bf7ab1586ccb91c8ea5db",
           "component:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499"
         }
+      },
+      {
+        "unit_id": "W05_CONCENTRATION_ENGINE",
+        "plan_version": 29,
+        "output_fingerprint": "644627ed67402995b97c665d4c66d84302bc2885a9b381837c9fcd993c0bce48",
+        "consumed_inputs": {
+          "auction": "f6c701d3bbcaa6ac2032e1ed3248a993670e4908f00696c6995ea1ad62649754",
+          "auction:file:CODE/research/job4_capital_auction.py": "1ebc80219acbf04424011c77f91af10df543066cd180a240dfcf5a022f6c6e22",
+          "auction:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json": "96dee94975bc48c093015dca43f90b1fe5ae7f172df6a599c34175ce666c4499"
+        }
+      },
+      {
+        "unit_id": "W05_CONCENTRATION_MODEL",
+        "plan_version": 29,
+        "output_fingerprint": "72fb9978577f0d4b7c3f0eff58516900ee31024f0d78c4da566dde004878a8fd",
+        "consumed_inputs": {
+          "family": "644627ed67402995b97c665d4c66d84302bc2885a9b381837c9fcd993c0bce48",
+          "family:file:CODE/research/job4_concentration.py": "c337d69f7e8f7a5f542a611074d54345fe34564e6b6685c11bef0e7f6d74f9e6",
+          "family:file:tests/test_job4_concentration.py": "f5550d7bc1dd3b38bb7a578723c69fd28b92e6dc69ca97ebbdd44e326426b08e",
+          "family:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json": "984321e610b1af00eebc695538550511c3c6f6602daa4b4337f0f48505b9e05f",
+          "auction_model": "329379e9b2a44495ba1f67ff211fe8476221de57e5e6ab8b3c647ba3fd5fd324",
+          "auction_model:file:MODEL/modules/Sizing/V11/MODULE_VERSION.json": "da64222998494eaaca42818256cea8832d53db7c524982497cdceadfab876c26",
+          "auction_model:file:MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json": "613e87b1fc3daee45b56e1f9e4336edb5572feba57f50821d883498358eaad8e"
+        }
       }
     ],
     "reads": {},
@@ -12798,5 +12959,5 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "bda84156cffa36dd34ebb68a32931e741c779f0cc7bdc26ef1e2e68453d3ef72"
+  "plan_sha256": "3e87f2214046cb1fee620f4daee85a13ac761200b75351a0aff6c67cfb5caec1"
 }
