@@ -20953,10 +20953,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "48ff03685134148d22b71b5bb71bccda7733d5b0",
-    "execution_plan_version": "63",
-    "execution_plan_sha256": "e0f167a8b135fe6c9a452e728e72f1d9beae8befc0d701ef23e0b6318905c12c",
-    "execution_plan_dispatch_commit": "bcd94f334e3cdb6a7eeaa8a6590c5066df303065"
+    "execution_plan_blob": "64935abc9de16a5b93eff0a8304a78304e4a6862",
+    "execution_plan_version": "68",
+    "execution_plan_sha256": "75c2c24cadf03f2b99d014ac8ca8b9374ccfd3878ac23beb6500d95b1e8ed524",
+    "execution_plan_dispatch_commit": "fe921b37badb36adf06d5fec51ba09fab492a134"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -21288,6 +21288,22 @@
       "Actual contributor exclusion and neighborhood robustness",
       "Full W14 source/lifecycle/independent or explicit Jev availability gate"
     ],
+    "candidate_adoption": false,
+    "job_complete": false
+  },
+  "w13_feasible_band_formation": {
+    "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+    "model_transaction_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json",
+    "scope_publication": "30361841df873bdff8744337592d84f3e02bbe02",
+    "current_formation_publication": "fe921b37badb36adf06d5fec51ba09fab492a134",
+    "formed_identities": 13,
+    "prior_original_definition_dispositions": 12,
+    "complete_successors": 6,
+    "unique_primary_owner": "MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json",
+    "validation": "4fullmodel audits,225regressions including13exact band/caller fixtures PASS",
+    "original_G_guard_unchanged": true,
+    "economic_comparison": "NOT_EXECUTED",
+    "source_certification": false,
     "candidate_adoption": false,
     "job_complete": false
   }
