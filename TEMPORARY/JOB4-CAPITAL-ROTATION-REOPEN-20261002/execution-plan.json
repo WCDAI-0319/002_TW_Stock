@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 85,
+  "version": 88,
   "amendments": [
     {
       "version": 2,
@@ -1087,6 +1087,42 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W13_H35_COMPARISON"
+    },
+    {
+      "version": 86,
+      "parent_plan_sha256": "3877e0533da3e022900e3a205180237f6844f27de758b791d7fe6ad3dd376f8d",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Complete original W13 actual largest-contributor removal diagnostics. Select all distinct co-primary/capture/low-action/MDD axis representatives among fully costed stage-floor research cells,not an arbitrary Candidate cap. Posthoc TOP1/TOP3 funding perturbations at5/10/25bps with original source Main witnesses and unchanged formed parameters/accounting. No decision-time alpha,adoption,new governance writer or exhaustion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_ACTUAL_EXCLUSION_CALLER"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 87,
+      "parent_plan_sha256": "de38c918d6222e75c11a7d30bfe5e12e4358a720a5c57a11d0c4a55fafc31648",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Complete original W13 actual largest-contributor removal diagnostics. Select all distinct co-primary/capture/low-action/MDD axis representatives among fully costed stage-floor research cells,not an arbitrary Candidate cap. Posthoc TOP1/TOP3 funding perturbations at5/10/25bps with original source Main witnesses and unchanged formed parameters/accounting. No decision-time alpha,adoption,new governance writer or exhaustion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 88,
+      "parent_plan_sha256": "34f434d7af1c043897d683a1c47e2f342eec993994f01e56fc810c1de2e0342a",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Complete original W13 actual largest-contributor removal diagnostics. Select all distinct co-primary/capture/low-action/MDD axis representatives among fully costed stage-floor research cells,not an arbitrary Candidate cap. Posthoc TOP1/TOP3 funding perturbations at5/10/25bps with original source Main witnesses and unchanged formed parameters/accounting. No decision-time alpha,adoption,new governance writer or exhaustion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W13_LARGEST_CONTRIBUTOR_EXCLUSION"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -11286,6 +11322,617 @@
             "sha256": "c783597fb89e83752026eb0c2645946933977e77dc85980d4422e2f79b9c892d"
           },
           "input_fingerprint": "c783597fb89e83752026eb0c2645946933977e77dc85980d4422e2f79b9c892d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+      "goal": "Bind real TOP1/TOP3 funding-exclusion diagnostic to the existing wallet/fees/source-close owners and existing G-feasible band class. Isolated factory context and truthful actual-removal metrics only; test source/duplicate/cost/policy rejection,actual funding/NAV and preserved Main witness gate. No Candidate numerical definition.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "neighbors": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        },
+        "h35": {
+          "unit": "W13_H35_COMPARISON",
+          "projection": [
+            "h35_comparison"
+          ]
+        },
+        "routing_cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        },
+        "band": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "original_cost": {
+          "unit": "W13_SURVIVOR_COST_STRESS",
+          "projection": [
+            "survivor_cost_stress"
+          ]
+        }
+      },
+      "outputs": [
+        "exclusion_caller"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Bind real TOP1/TOP3 funding-exclusion diagnostic to the existing wallet/fees/source-close owners and existing G-feasible band class. Isolated factory context and truthful actual-removal metrics only; test source/duplicate/cost/policy rejection,actual funding/NAV and preserved Main witness gate. No Candidate numerical definition.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "W13_H35_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_SURVIVOR_COST_STRESS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_actual_exclusion.py",
+          "tests/test_job4_rotation_actual_exclusion.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+            "goal": "Bind real TOP1/TOP3 funding-exclusion diagnostic to the existing wallet/fees/source-close owners and existing G-feasible band class. Isolated factory context and truthful actual-removal metrics only; test source/duplicate/cost/policy rejection,actual funding/NAV and preserved Main witness gate. No Candidate numerical definition.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_COMPARISON",
+              "W13_H35_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST",
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_SURVIVOR_COST_STRESS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "3d42fc62b2db717a1c8da80e6ea1d1270699184dcdcb3d3bd02ead78ba2909f9"
+          },
+          "input_fingerprint": "3d42fc62b2db717a1c8da80e6ea1d1270699184dcdcb3d3bd02ead78ba2909f9",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+      "goal": "Declare distinct fully costed co-primary,capture,low-action,MDD representatives at authorized stage floor; exact largest positive net-code contributors from10bps four-grain attribution. TOP1/TOP3 posthoc funding perturbations at5/10/25bps; baseline references only,no altered sources or decision-time claims.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "neighbors": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        },
+        "h35": {
+          "unit": "W13_H35_COMPARISON",
+          "projection": [
+            "h35_comparison"
+          ]
+        },
+        "routing_cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        },
+        "band": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "original_cost": {
+          "unit": "W13_SURVIVOR_COST_STRESS",
+          "projection": [
+            "survivor_cost_stress"
+          ]
+        },
+        "caller": {
+          "unit": "W13_ACTUAL_EXCLUSION_CALLER",
+          "projection": [
+            "exclusion_caller"
+          ]
+        }
+      },
+      "outputs": [
+        "exclusion_protocol"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare distinct fully costed co-primary,capture,low-action,MDD representatives at authorized stage floor; exact largest positive net-code contributors from10bps four-grain attribution. TOP1/TOP3 posthoc funding perturbations at5/10/25bps; baseline references only,no altered sources or decision-time claims.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "W13_H35_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_SURVIVOR_COST_STRESS",
+          "W13_ACTUAL_EXCLUSION_CALLER"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+            "goal": "Declare distinct fully costed co-primary,capture,low-action,MDD representatives at authorized stage floor; exact largest positive net-code contributors from10bps four-grain attribution. TOP1/TOP3 posthoc funding perturbations at5/10/25bps; baseline references only,no altered sources or decision-time claims.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_COMPARISON",
+              "W13_H35_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST",
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_SURVIVOR_COST_STRESS",
+              "W13_ACTUAL_EXCLUSION_CALLER"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "929fa2c41c206b1acded88542a5568c8a1652d8132bfc395e91af89fe39d7782"
+          },
+          "input_fingerprint": "929fa2c41c206b1acded88542a5568c8a1652d8132bfc395e91af89fe39d7782",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+      "goal": "Actually replay declared TOP1/TOP3 excluded funding codes at5/10/25bps2194sessions2017-2025 continuous wallet. Preserve unchanged Main witness,clock,quantity/fee/G/15/ACT/lot/promotion/four-grain NAV and benchmark; keep exact failure evidence. Diagnostic only,no2026/adoption/source certification/exhaustion.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "protocol": {
+          "unit": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+          "projection": [
+            "exclusion_protocol"
+          ]
+        },
+        "caller": {
+          "unit": "W13_ACTUAL_EXCLUSION_CALLER",
+          "projection": [
+            "exclusion_caller"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "contributor_exclusion"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_actual_exclusion",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Actually replay declared TOP1/TOP3 excluded funding codes at5/10/25bps2194sessions2017-2025 continuous wallet. Preserve unchanged Main witness,clock,quantity/fee/G/15/ACT/lot/promotion/four-grain NAV and benchmark; keep exact failure evidence. Diagnostic only,no2026/adoption/source certification/exhaustion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+          "W13_ACTUAL_EXCLUSION_CALLER",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+            "goal": "Actually replay declared TOP1/TOP3 excluded funding codes at5/10/25bps2194sessions2017-2025 continuous wallet. Preserve unchanged Main witness,clock,quantity/fee/G/15/ACT/lot/promotion/four-grain NAV and benchmark; keep exact failure evidence. Diagnostic only,no2026/adoption/source certification/exhaustion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+              "W13_ACTUAL_EXCLUSION_CALLER",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "0672083f0b55997b90428836cc5ae1c433ea2b89a8f9fb994e6731187020efc3"
+          },
+          "input_fingerprint": "0672083f0b55997b90428836cc5ae1c433ea2b89a8f9fb994e6731187020efc3",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -21517,6 +22164,617 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W13_ACTUAL_EXCLUSION_CALLER": {
+      "unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+      "goal": "Bind real TOP1/TOP3 funding-exclusion diagnostic to the existing wallet/fees/source-close owners and existing G-feasible band class. Isolated factory context and truthful actual-removal metrics only; test source/duplicate/cost/policy rejection,actual funding/NAV and preserved Main witness gate. No Candidate numerical definition.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "neighbors": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        },
+        "h35": {
+          "unit": "W13_H35_COMPARISON",
+          "projection": [
+            "h35_comparison"
+          ]
+        },
+        "routing_cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        },
+        "band": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "original_cost": {
+          "unit": "W13_SURVIVOR_COST_STRESS",
+          "projection": [
+            "survivor_cost_stress"
+          ]
+        }
+      },
+      "outputs": [
+        "exclusion_caller"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Bind real TOP1/TOP3 funding-exclusion diagnostic to the existing wallet/fees/source-close owners and existing G-feasible band class. Isolated factory context and truthful actual-removal metrics only; test source/duplicate/cost/policy rejection,actual funding/NAV and preserved Main witness gate. No Candidate numerical definition.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "W13_H35_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_SURVIVOR_COST_STRESS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_actual_exclusion.py",
+          "tests/test_job4_rotation_actual_exclusion.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_ACTUAL_EXCLUSION_CALLER",
+            "goal": "Bind real TOP1/TOP3 funding-exclusion diagnostic to the existing wallet/fees/source-close owners and existing G-feasible band class. Isolated factory context and truthful actual-removal metrics only; test source/duplicate/cost/policy rejection,actual funding/NAV and preserved Main witness gate. No Candidate numerical definition.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_COMPARISON",
+              "W13_H35_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST",
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_SURVIVOR_COST_STRESS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "3d42fc62b2db717a1c8da80e6ea1d1270699184dcdcb3d3bd02ead78ba2909f9"
+          },
+          "input_fingerprint": "3d42fc62b2db717a1c8da80e6ea1d1270699184dcdcb3d3bd02ead78ba2909f9",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL": {
+      "unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+      "goal": "Declare distinct fully costed co-primary,capture,low-action,MDD representatives at authorized stage floor; exact largest positive net-code contributors from10bps four-grain attribution. TOP1/TOP3 posthoc funding perturbations at5/10/25bps; baseline references only,no altered sources or decision-time claims.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "neighbors": {
+          "unit": "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "projection": [
+            "band_neighborhood_comparison"
+          ]
+        },
+        "h35": {
+          "unit": "W13_H35_COMPARISON",
+          "projection": [
+            "h35_comparison"
+          ]
+        },
+        "routing_cost": {
+          "unit": "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "projection": [
+            "routing_survivor_cost"
+          ]
+        },
+        "band": {
+          "unit": "W13_FEASIBLE_BAND_COMPARISON",
+          "projection": [
+            "feasible_band_comparison"
+          ]
+        },
+        "original_cost": {
+          "unit": "W13_SURVIVOR_COST_STRESS",
+          "projection": [
+            "survivor_cost_stress"
+          ]
+        },
+        "caller": {
+          "unit": "W13_ACTUAL_EXCLUSION_CALLER",
+          "projection": [
+            "exclusion_caller"
+          ]
+        }
+      },
+      "outputs": [
+        "exclusion_protocol"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Declare distinct fully costed co-primary,capture,low-action,MDD representatives at authorized stage floor; exact largest positive net-code contributors from10bps four-grain attribution. TOP1/TOP3 posthoc funding perturbations at5/10/25bps; baseline references only,no altered sources or decision-time claims.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_BAND_NEIGHBORHOOD_COMPARISON",
+          "W13_H35_COMPARISON",
+          "W13_MAIN_ROUTING_SURVIVOR_COST",
+          "W13_FEASIBLE_BAND_COMPARISON",
+          "W13_SURVIVOR_COST_STRESS",
+          "W13_ACTUAL_EXCLUSION_CALLER"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+            "goal": "Declare distinct fully costed co-primary,capture,low-action,MDD representatives at authorized stage floor; exact largest positive net-code contributors from10bps four-grain attribution. TOP1/TOP3 posthoc funding perturbations at5/10/25bps; baseline references only,no altered sources or decision-time claims.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_BAND_NEIGHBORHOOD_COMPARISON",
+              "W13_H35_COMPARISON",
+              "W13_MAIN_ROUTING_SURVIVOR_COST",
+              "W13_FEASIBLE_BAND_COMPARISON",
+              "W13_SURVIVOR_COST_STRESS",
+              "W13_ACTUAL_EXCLUSION_CALLER"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "929fa2c41c206b1acded88542a5568c8a1652d8132bfc395e91af89fe39d7782"
+          },
+          "input_fingerprint": "929fa2c41c206b1acded88542a5568c8a1652d8132bfc395e91af89fe39d7782",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W13_LARGEST_CONTRIBUTOR_EXCLUSION": {
+      "unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+      "goal": "Actually replay declared TOP1/TOP3 excluded funding codes at5/10/25bps2194sessions2017-2025 continuous wallet. Preserve unchanged Main witness,clock,quantity/fee/G/15/ACT/lot/promotion/four-grain NAV and benchmark; keep exact failure evidence. Diagnostic only,no2026/adoption/source certification/exhaustion.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_seed_refill.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "protocol": {
+          "unit": "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+          "projection": [
+            "exclusion_protocol"
+          ]
+        },
+        "caller": {
+          "unit": "W13_ACTUAL_EXCLUSION_CALLER",
+          "projection": [
+            "exclusion_caller"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "contributor_exclusion"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_actual_exclusion",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Actually replay declared TOP1/TOP3 excluded funding codes at5/10/25bps2194sessions2017-2025 continuous wallet. Preserve unchanged Main witness,clock,quantity/fee/G/15/ACT/lot/promotion/four-grain NAV and benchmark; keep exact failure evidence. Diagnostic only,no2026/adoption/source certification/exhaustion.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+          "W13_ACTUAL_EXCLUSION_CALLER",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+            "goal": "Actually replay declared TOP1/TOP3 excluded funding codes at5/10/25bps2194sessions2017-2025 continuous wallet. Preserve unchanged Main witness,clock,quantity/fee/G/15/ACT/lot/promotion/four-grain NAV and benchmark; keep exact failure evidence. Diagnostic only,no2026/adoption/source certification/exhaustion.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+              "W13_ACTUAL_EXCLUSION_CALLER",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "0672083f0b55997b90428836cc5ae1c433ea2b89a8f9fb994e6731187020efc3"
+          },
+          "input_fingerprint": "0672083f0b55997b90428836cc5ae1c433ea2b89a8f9fb994e6731187020efc3",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -21577,7 +22835,10 @@
     "W13_BAND_NEIGHBORHOOD_COMPARISON",
     "W13_H35_DEFINITION",
     "W13_H35_MODEL",
-    "W13_H35_COMPARISON"
+    "W13_H35_COMPARISON",
+    "W13_ACTUAL_EXCLUSION_CALLER",
+    "W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+    "W13_LARGEST_CONTRIBUTOR_EXCLUSION"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -21586,6 +22847,7 @@
     "CODE/research/job4_capital_routing.py",
     "CODE/research/job4_concentration.py",
     "CODE/research/job4_opportunity_book.py",
+    "CODE/research/job4_rotation_actual_exclusion.py",
     "CODE/research/job4_rotation_band_neighborhood_study.py",
     "CODE/research/job4_rotation_benchmark.py",
     "CODE/research/job4_rotation_cost_stress.py",
@@ -21614,6 +22876,13 @@
     "DATA/derived/job4_capital_rotation_20261002/book_2024.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv",
     "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/accepted.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/annual.csv",
@@ -21721,6 +22990,7 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
@@ -21731,6 +23001,8 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
@@ -21764,6 +23036,7 @@
     "tests/test_job4_capital_routing.py",
     "tests/test_job4_concentration.py",
     "tests/test_job4_opportunity_book.py",
+    "tests/test_job4_rotation_actual_exclusion.py",
     "tests/test_job4_rotation_band_neighborhood_study.py",
     "tests/test_job4_rotation_benchmark.py",
     "tests/test_job4_rotation_cost_stress.py",
@@ -21975,7 +23248,19 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_h35/summary.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_h35/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job4_capital_rotation_20261002/w13_h35/promotions.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json": "EVIDENCE",
+    "CODE/research/job4_rotation_actual_exclusion.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_actual_exclusion.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/annual.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w13_actual_exclusion/promotions.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -22271,6 +23556,21 @@
       "identity": "OUTPUT:W13_H35_COMPARISON",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
       "fingerprint": "27ff1eb8df583fa7d20ed55148f5fb9588ca977b1176ca4ca6c18483c768482f"
+    },
+    "OUTPUT:W13_ACTUAL_EXCLUSION_CALLER": {
+      "identity": "OUTPUT:W13_ACTUAL_EXCLUSION_CALLER",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+      "fingerprint": "0a7f44e629331115081a948506e11ff854ef46423cda33b9a946e2faae5b6bb5"
+    },
+    "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL": {
+      "identity": "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+      "fingerprint": "a4c5075d6a93c87bfb428a4b8f9dd683574c926f9fd6905f9b81770c529f6d2e"
+    },
+    "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION": {
+      "identity": "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+      "fingerprint": "e526d6f29fc75336a966b925ce9301a7213faac6230ee4f0cca38c0af1b301f4"
     }
   },
   "checks": [
@@ -26972,6 +28272,18 @@
       "OUTPUT:W13_H35_COMPARISON": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
         "fingerprint": "27ff1eb8df583fa7d20ed55148f5fb9588ca977b1176ca4ca6c18483c768482f"
+      },
+      "OUTPUT:W13_ACTUAL_EXCLUSION_CALLER": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+        "fingerprint": "0a7f44e629331115081a948506e11ff854ef46423cda33b9a946e2faae5b6bb5"
+      },
+      "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION_PROTOCOL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "fingerprint": "a4c5075d6a93c87bfb428a4b8f9dd683574c926f9fd6905f9b81770c529f6d2e"
+      },
+      "OUTPUT:W13_LARGEST_CONTRIBUTOR_EXCLUSION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "fingerprint": "e526d6f29fc75336a966b925ce9301a7213faac6230ee4f0cca38c0af1b301f4"
       }
     },
     "derivations": {},
@@ -26981,5 +28293,5 @@
       "fingerprint": "c6c59b7ec149c9858a044d553066c59aa7d343e024ef16591e30a48135520460"
     }
   },
-  "plan_sha256": "3877e0533da3e022900e3a205180237f6844f27de758b791d7fe6ad3dd376f8d"
+  "plan_sha256": "cd153161d9069b368904e55a038580de3641da87c73ce062e9f669bdef066e5f"
 }
