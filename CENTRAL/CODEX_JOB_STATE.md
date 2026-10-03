@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: PROVEN_TERMINAL_RAW_BYTE_CHECKOUT_MISMATCH: 12 original DONE-unit receipts match current bytes but Windows Git checkout CRLF triggers verify_package unexplained material output/side effect drift; preserved exact evidence in RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json. Six-file grant consumed once and exact CI passed; W4 model checkpoints retained. Needs fresh bounded authority for existing execution_planner.py and its tests, preserving receipts/counters/content and binary drift guards.
+executor_status: ACTIVE
+executor_note: USER_APPROVED_TERMINAL_TEXT_IDENTITY_REPAIR; SAME_LOCK_CONTINUE; NO_SECOND_PREFLIGHT; PRESERVE_RECEIPTS_COUNTERS_AND_BINARY_RAW_BYTE_GUARDS
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -68,3 +68,8 @@ execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-p
 execution_plan_blob: e2176633f49c6f70bf7e8477330e719492f46513
 execution_plan_version: 26
 execution_plan_sha256: 5fd3a8d17f4c328a0443e1cfccc3638d6ad77331a7bc14d84068287468a86548
+terminal_text_identity_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/terminal-text-byte-identity-repair-authorization.json
+terminal_text_identity_grant_blob: 67426127b3ad0ada7097c268f2206e4622a41122
+terminal_text_identity_grant_consumed: false
+terminal_text_identity_observed_main_head: 41e7feaaf187b69b36fa60b3ac517d58abc0026b
+terminal_text_identity_authorization_id: JOB4_TERMINAL_TEXT_IDENTITY_20261003

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "JOB4_TERMINAL_TEXT_IDENTITY_20261003",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "current_input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "running_main_base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "observed_main_head": "41e7feaaf187b69b36fa60b3ac517d58abc0026b",
+  "expected_dispatch_head": "e57f171fa8ea836463821d14426e4d5d7e65d9ae",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_job": "JOB4",
+  "preserve_research_intent": true,
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Authorize the newly identified narrow terminal text byte-identity repair caused by Windows Git CRLF checkout projection, then resume W5-W14 on the same Task and RUNNING lock."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/terminal-text-byte-identity-repair-authorization.json"
+    ],
+    "required_semantics": [
+      "Preserve strict content identity for text artifacts while making terminal verification invariant to canonical text line-ending projection (LF/CRLF) when and only when content is otherwise identical.",
+      "Do not rewrite the 12 original DONE-unit receipts, their hashes, counters, unit history or prior evidence solely to make verification pass.",
+      "Binary and non-text artifacts remain raw-byte exact; no normalization may mask binary drift.",
+      "Genuine text-content changes other than line-ending representation must still fail closed.",
+      "Terminal package, lifecycle, evidence, task/base/input/lock and selected-Skill gates remain unchanged and fail closed.",
+      "Use the existing execution-planner verification path; add no parallel verifier/controller and do not modify .gitattributes or repository-wide Git settings."
+    ],
+    "acceptance": [
+      "The proven 12 original DONE-unit text effects verify successfully from a Windows core.autocrlf=true checkout without receipt rewriting.",
+      "Equivalent canonical text with LF versus CRLF passes only under the bounded text identity rule.",
+      "A real character/content change still fails.",
+      "Binary byte drift still fails.",
+      "Existing terminal-package and lifecycle negative tests remain passing.",
+      "Focused execution-planner tests pass before resuming W5-W14."
+    ],
+    "forbidden": [
+      ".gitattributes mutation",
+      "CENTRAL/WORKSPACE_POLICY.md mutation",
+      "CENTRAL/DISPATCH_CONTRACT.md mutation",
+      "CENTRAL/SKILL_ROUTING_POLICY.json mutation",
+      ".github/workflows/** mutation",
+      "SKILLS/** mutation",
+      "receipt rewriting or counter reset",
+      "new verifier/controller/framework",
+      "preflight rerun or lock reacquisition",
+      "status relabeling used as a bypass",
+      "terminal gate weakening or fabricated terminal evidence",
+      "cleanup/slimming/history rewrite",
+      "2026 access",
+      "Freeze/production/Job5/Job6",
+      "primary KPI change or hard-guard relaxation"
+    ]
+  },
+  "required_recovery_sequence": [
+    "Verify remote gpt-dispatch still has this exact Task RUNNING on the original lock/input/thread/checkout and this grant is unconsumed.",
+    "Apply only the two-file terminal text-identity repair and focused regression tests.",
+    "Demonstrate positive LF/CRLF canonical-text equivalence plus negative genuine-text-drift and binary-drift cases.",
+    "Commit the bounded repair to main without changing Task/input/base/lock identity or old receipts/counters.",
+    "Record concise evidence and mark this authorization consumed exactly once.",
+    "Resume W5-W14 continuously under the existing Job4 execution plan until a genuine existing stop condition."
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true
+}
