@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 33,
+  "version": 36,
   "amendments": [
     {
       "version": 2,
@@ -512,6 +512,42 @@
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 34,
+      "parent_plan_sha256": "6d529f164f5da279243fbdf792536f64696198ce1732f44600d6da0895b528c8",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W9-W11 next dependency boundary: source-verified Run1 portability, actual lot/quantity accounting and uncapped execution, within unchanged original Job4 envelope.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W10_RUN1_LOT_FEASIBILITY"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 35,
+      "parent_plan_sha256": "acc4d24b4ad518463357f26a355db8d7e2bb7725db0df37585657746facdd439",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W9-W11 next dependency boundary: source-verified Run1 portability, actual lot/quantity accounting and uncapped execution, within unchanged original Job4 envelope.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W09_W11_EXECUTION_ENGINE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 36,
+      "parent_plan_sha256": "6dc6423af8fd3731fc35770bd7995a5bdca0b6487910df9ada0a34c8d740b32f",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Formal W9-W11 next dependency boundary: source-verified Run1 portability, actual lot/quantity accounting and uncapped execution, within unchanged original Job4 envelope.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W09_W11_EXECUTION_MODEL"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -5906,6 +5942,474 @@
             "sha256": "5e5f784719dd7d15ea9842caa9e49f4258941591f45830c1aea37a4bca7393c7"
           },
           "input_fingerprint": "5e5f784719dd7d15ea9842caa9e49f4258941591f45830c1aea37a4bca7393c7",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W10_RUN1_LOT_FEASIBILITY",
+      "goal": "Revalidate exact original D72 source pin and prior accepted-identity/lot transfer evidence. Preserve recovered D5/C6 meaning, explicit zero mapped BALANCED_ADDON and unavailable exact joins; no hindsight reconstruction, proxy relabel or Run1 mutation. Identify the exact transferable boundary for subsequent generic lot accounting.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+        "CODE/research/job45_run1_transfer.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "w0": {
+          "unit": "W00_EVIDENCE",
+          "projection": []
+        }
+      },
+      "outputs": [
+        "lot_feasibility"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W10_RUN1_LOT_FEASIBILITY",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Revalidate exact original D72 source pin and prior accepted-identity/lot transfer evidence. Preserve recovered D5/C6 meaning, explicit zero mapped BALANCED_ADDON and unavailable exact joins; no hindsight reconstruction, proxy relabel or Run1 mutation. Identify the exact transferable boundary for subsequent generic lot accounting.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W00_EVIDENCE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W10_RUN1_LOT_FEASIBILITY",
+            "goal": "Revalidate exact original D72 source pin and prior accepted-identity/lot transfer evidence. Preserve recovered D5/C6 meaning, explicit zero mapped BALANCED_ADDON and unavailable exact joins; no hindsight reconstruction, proxy relabel or Run1 mutation. Identify the exact transferable boundary for subsequent generic lot accounting.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W00_EVIDENCE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "42aad6241ce1b12711c41fe26de560b923aa88bd84edc0052561ea118eb15ccd"
+          },
+          "input_fingerprint": "42aad6241ce1b12711c41fe26de560b923aa88bd84edc0052561ea118eb15ccd",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W09_W11_EXECUTION_ENGINE",
+      "goal": "Fixture-validate actual code-level quantity/Cash/cost reconciliation, endogenous target-delta reason facts, explicit accepted lot subledger, exact-lot Exit then target recomputation, and uncapped risk-prioritized orders. Preserve next-session clocks, source identity/age/cost basis, G cap after fees, <=15 simultaneous actual holdings and daily target revalidation; no Run1 D72 transfer without exact joins. Generic component only; source-bound continuous replay remains W12-W13.",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/run_job4_target_weight_portfolio.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_execution.py",
+        "tests/test_job4_rotation_execution.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "routing": {
+          "unit": "W06_W08_ROUTING_ENGINE",
+          "projection": [
+            "routing_family"
+          ]
+        },
+        "lots": {
+          "unit": "W10_RUN1_LOT_FEASIBILITY",
+          "projection": [
+            "lot_feasibility"
+          ]
+        }
+      },
+      "outputs": [
+        "execution_component"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_execution.py",
+        "tests/test_job4_rotation_execution.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W09_W11_EXECUTION_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Fixture-validate actual code-level quantity/Cash/cost reconciliation, endogenous target-delta reason facts, explicit accepted lot subledger, exact-lot Exit then target recomputation, and uncapped risk-prioritized orders. Preserve next-session clocks, source identity/age/cost basis, G cap after fees, <=15 simultaneous actual holdings and daily target revalidation; no Run1 D72 transfer without exact joins. Generic component only; source-bound continuous replay remains W12-W13.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W06_W08_ROUTING_ENGINE",
+          "W10_RUN1_LOT_FEASIBILITY"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_execution.py",
+          "tests/test_job4_rotation_execution.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W09_W11_EXECUTION_ENGINE",
+            "goal": "Fixture-validate actual code-level quantity/Cash/cost reconciliation, endogenous target-delta reason facts, explicit accepted lot subledger, exact-lot Exit then target recomputation, and uncapped risk-prioritized orders. Preserve next-session clocks, source identity/age/cost basis, G cap after fees, <=15 simultaneous actual holdings and daily target revalidation; no Run1 D72 transfer without exact joins. Generic component only; source-bound continuous replay remains W12-W13.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W06_W08_ROUTING_ENGINE",
+              "W10_RUN1_LOT_FEASIBILITY"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "cb29d548ac0a54c25392882c43a9571f2c4cf92fe8fac7404ee35e2636e64dc1"
+          },
+          "input_fingerprint": "cb29d548ac0a54c25392882c43a9571f2c4cf92fe8fac7404ee35e2636e64dc1",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W09_W11_EXECUTION_MODEL",
+      "goal": "Register one unique Portfolio Execution primary quantity/accepted-lot execution Candidate with complete Exit V16 and Sizing V14 downstream references, preserving all prior state, dependencies and V4 baseline. Validate generic accounting/cost/clock semantics without source certification, D72 equivalence or economic adoption.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Exit/V15/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V13/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_execution.py",
+        "tests/test_job4_rotation_execution.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "MODEL/LATEST_MODEL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "component": {
+          "unit": "W09_W11_EXECUTION_ENGINE",
+          "projection": [
+            "execution_component"
+          ]
+        },
+        "prior_model": {
+          "unit": "W06_W08_ROUTING_MODEL",
+          "projection": [
+            "routing_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "execution_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W09_W11_EXECUTION_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register one unique Portfolio Execution primary quantity/accepted-lot execution Candidate with complete Exit V16 and Sizing V14 downstream references, preserving all prior state, dependencies and V4 baseline. Validate generic accounting/cost/clock semantics without source certification, D72 equivalence or economic adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W09_W11_EXECUTION_ENGINE",
+          "W06_W08_ROUTING_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W09_W11_EXECUTION_MODEL",
+            "goal": "Register one unique Portfolio Execution primary quantity/accepted-lot execution Candidate with complete Exit V16 and Sizing V14 downstream references, preserving all prior state, dependencies and V4 baseline. Validate generic accounting/cost/clock semantics without source certification, D72 equivalence or economic adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W09_W11_EXECUTION_ENGINE",
+              "W06_W08_ROUTING_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "001dd3920a122bfc683113f9c69c6c775d93d8357165b5b9d22a9c4518e9c1e3"
+          },
+          "input_fingerprint": "001dd3920a122bfc683113f9c69c6c775d93d8357165b5b9d22a9c4518e9c1e3",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -11331,12 +11835,481 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W10_RUN1_LOT_FEASIBILITY": {
+      "unit_id": "W10_RUN1_LOT_FEASIBILITY",
+      "goal": "Revalidate exact original D72 source pin and prior accepted-identity/lot transfer evidence. Preserve recovered D5/C6 meaning, explicit zero mapped BALANCED_ADDON and unavailable exact joins; no hindsight reconstruction, proxy relabel or Run1 mutation. Identify the exact transferable boundary for subsequent generic lot accounting.",
+      "task_type": "validation",
+      "reads": [
+        "MODEL/RUN1_FINAL_SELF_CONTAINED_SPEC.yaml",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+        "CODE/research/job45_run1_transfer.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "w0": {
+          "unit": "W00_EVIDENCE",
+          "projection": []
+        }
+      },
+      "outputs": [
+        "lot_feasibility"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W10_RUN1_LOT_FEASIBILITY",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Revalidate exact original D72 source pin and prior accepted-identity/lot transfer evidence. Preserve recovered D5/C6 meaning, explicit zero mapped BALANCED_ADDON and unavailable exact joins; no hindsight reconstruction, proxy relabel or Run1 mutation. Identify the exact transferable boundary for subsequent generic lot accounting.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W00_EVIDENCE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W10_RUN1_LOT_FEASIBILITY",
+            "goal": "Revalidate exact original D72 source pin and prior accepted-identity/lot transfer evidence. Preserve recovered D5/C6 meaning, explicit zero mapped BALANCED_ADDON and unavailable exact joins; no hindsight reconstruction, proxy relabel or Run1 mutation. Identify the exact transferable boundary for subsequent generic lot accounting.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W00_EVIDENCE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "42aad6241ce1b12711c41fe26de560b923aa88bd84edc0052561ea118eb15ccd"
+          },
+          "input_fingerprint": "42aad6241ce1b12711c41fe26de560b923aa88bd84edc0052561ea118eb15ccd",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W09_W11_EXECUTION_ENGINE": {
+      "unit_id": "W09_W11_EXECUTION_ENGINE",
+      "goal": "Fixture-validate actual code-level quantity/Cash/cost reconciliation, endogenous target-delta reason facts, explicit accepted lot subledger, exact-lot Exit then target recomputation, and uncapped risk-prioritized orders. Preserve next-session clocks, source identity/age/cost basis, G cap after fees, <=15 simultaneous actual holdings and daily target revalidation; no Run1 D72 transfer without exact joins. Generic component only; source-bound continuous replay remains W12-W13.",
+      "task_type": "validation",
+      "reads": [
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/run_job4_target_weight_portfolio.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_execution.py",
+        "tests/test_job4_rotation_execution.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "routing": {
+          "unit": "W06_W08_ROUTING_ENGINE",
+          "projection": [
+            "routing_family"
+          ]
+        },
+        "lots": {
+          "unit": "W10_RUN1_LOT_FEASIBILITY",
+          "projection": [
+            "lot_feasibility"
+          ]
+        }
+      },
+      "outputs": [
+        "execution_component"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_execution.py",
+        "tests/test_job4_rotation_execution.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W09_W11_EXECUTION_ENGINE",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Fixture-validate actual code-level quantity/Cash/cost reconciliation, endogenous target-delta reason facts, explicit accepted lot subledger, exact-lot Exit then target recomputation, and uncapped risk-prioritized orders. Preserve next-session clocks, source identity/age/cost basis, G cap after fees, <=15 simultaneous actual holdings and daily target revalidation; no Run1 D72 transfer without exact joins. Generic component only; source-bound continuous replay remains W12-W13.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W06_W08_ROUTING_ENGINE",
+          "W10_RUN1_LOT_FEASIBILITY"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_execution.py",
+          "tests/test_job4_rotation_execution.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W09_W11_EXECUTION_ENGINE",
+            "goal": "Fixture-validate actual code-level quantity/Cash/cost reconciliation, endogenous target-delta reason facts, explicit accepted lot subledger, exact-lot Exit then target recomputation, and uncapped risk-prioritized orders. Preserve next-session clocks, source identity/age/cost basis, G cap after fees, <=15 simultaneous actual holdings and daily target revalidation; no Run1 D72 transfer without exact joins. Generic component only; source-bound continuous replay remains W12-W13.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W06_W08_ROUTING_ENGINE",
+              "W10_RUN1_LOT_FEASIBILITY"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "cb29d548ac0a54c25392882c43a9571f2c4cf92fe8fac7404ee35e2636e64dc1"
+          },
+          "input_fingerprint": "cb29d548ac0a54c25392882c43a9571f2c4cf92fe8fac7404ee35e2636e64dc1",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W09_W11_EXECUTION_MODEL": {
+      "unit_id": "W09_W11_EXECUTION_MODEL",
+      "goal": "Register one unique Portfolio Execution primary quantity/accepted-lot execution Candidate with complete Exit V16 and Sizing V14 downstream references, preserving all prior state, dependencies and V4 baseline. Validate generic accounting/cost/clock semantics without source certification, D72 equivalence or economic adoption.",
+      "task_type": "optimize",
+      "reads": [
+        "MODEL/modules/Exit/V15/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V13/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
+        "CODE/research/job4_rotation_execution.py",
+        "tests/test_job4_rotation_execution.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "MODEL/LATEST_MODEL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "component": {
+          "unit": "W09_W11_EXECUTION_ENGINE",
+          "projection": [
+            "execution_component"
+          ]
+        },
+        "prior_model": {
+          "unit": "W06_W08_ROUTING_MODEL",
+          "projection": [
+            "routing_model_transaction"
+          ]
+        }
+      },
+      "outputs": [
+        "execution_model_transaction"
+      ],
+      "side_effects": [
+        "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W09_W11_EXECUTION_MODEL",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Register one unique Portfolio Execution primary quantity/accepted-lot execution Candidate with complete Exit V16 and Sizing V14 downstream references, preserving all prior state, dependencies and V4 baseline. Validate generic accounting/cost/clock semantics without source certification, D72 equivalence or economic adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W09_W11_EXECUTION_ENGINE",
+          "W06_W08_ROUTING_MODEL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "MODEL/modules/Exit/V16/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W09_W11_EXECUTION_MODEL",
+            "goal": "Register one unique Portfolio Execution primary quantity/accepted-lot execution Candidate with complete Exit V16 and Sizing V14 downstream references, preserving all prior state, dependencies and V4 baseline. Validate generic accounting/cost/clock semantics without source certification, D72 equivalence or economic adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W09_W11_EXECUTION_ENGINE",
+              "W06_W08_ROUTING_MODEL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "001dd3920a122bfc683113f9c69c6c775d93d8357165b5b9d22a9c4518e9c1e3"
+          },
+          "input_fingerprint": "001dd3920a122bfc683113f9c69c6c775d93d8357165b5b9d22a9c4518e9c1e3",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
     "W00_OPEN_PROBLEMS",
     "W00_EVIDENCE",
     "W01_DISCOVERY",
+    "W10_RUN1_LOT_FEASIBILITY",
     "W01_SEMANTIC_RESTORE",
     "W02_DATA_READINESS",
     "W02_SOURCE_AUDIT",
@@ -11364,7 +12337,9 @@
     "W05_CONCENTRATION_ENGINE",
     "W05_CONCENTRATION_MODEL",
     "W06_W08_ROUTING_ENGINE",
-    "W06_W08_ROUTING_MODEL"
+    "W06_W08_ROUTING_MODEL",
+    "W09_W11_EXECUTION_ENGINE",
+    "W09_W11_EXECUTION_MODEL"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -11374,6 +12349,7 @@
     "CODE/research/job4_concentration.py",
     "CODE/research/job4_opportunity_book.py",
     "CODE/research/job4_rotation_benchmark.py",
+    "CODE/research/job4_rotation_execution.py",
     "DATA/DATA_CATALOG.md",
     "DATA/REQUESTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002-OPPORTUNITY-BOOK.md",
     "DATA/SOURCE_MANIFEST.md",
@@ -11393,16 +12369,20 @@
     "MODEL/modules/Allocation_M/V24/MODULE_VERSION.json",
     "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json",
     "MODEL/modules/Entry/V11/MODULE_VERSION.json",
+    "MODEL/modules/Exit/V16/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V26/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V27/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json",
     "MODEL/modules/Select/V8/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V11/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V12/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V13/MODULE_VERSION.json",
+    "MODEL/modules/Sizing/V14/MODULE_VERSION.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
@@ -11417,12 +12397,15 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
     "tests/test_job4_capital_auction.py",
     "tests/test_job4_capital_rotation_score.py",
     "tests/test_job4_capital_routing.py",
     "tests/test_job4_concentration.py",
     "tests/test_job4_opportunity_book.py",
-    "tests/test_job4_rotation_benchmark.py"
+    "tests/test_job4_rotation_benchmark.py",
+    "tests/test_job4_rotation_execution.py"
   ],
   "owner_classes": {
     "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
@@ -11480,7 +12463,15 @@
     "MODEL/modules/Allocation_M/V25/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "MODEL/modules/Sizing/V13/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "MODEL/modules/Portfolio_Execution/V28/MODULE_VERSION.json": "MODEL_AUTHORITY",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json": "EVIDENCE",
+    "CODE/research/job4_rotation_execution.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_execution.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json": "EVIDENCE",
+    "MODEL/modules/Exit/V16/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Sizing/V14/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "MODEL/modules/Portfolio_Execution/V29/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -11641,6 +12632,21 @@
       "identity": "OUTPUT:W06_W08_ROUTING_MODEL",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
       "fingerprint": "9602609202b6e53ed296f8fe853a45d732e6382452fcac4b55b98f255c2c1124"
+    },
+    "OUTPUT:W10_RUN1_LOT_FEASIBILITY": {
+      "identity": "OUTPUT:W10_RUN1_LOT_FEASIBILITY",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+      "fingerprint": "4e8ea53b3e950dacaaf995795d2dfc8a8b8d7b8663298279d12dbc72a1592fd6"
+    },
+    "OUTPUT:W09_W11_EXECUTION_ENGINE": {
+      "identity": "OUTPUT:W09_W11_EXECUTION_ENGINE",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+      "fingerprint": "75a73a093ce469a92fafbb83cf94fc2e15692b8a08a5b0b7cefd99a079db4a94"
+    },
+    "OUTPUT:W09_W11_EXECUTION_MODEL": {
+      "identity": "OUTPUT:W09_W11_EXECUTION_MODEL",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+      "fingerprint": "c88e19c22556b8a130ed99dfb588e2cec1985304e2b1e2dd8fd10ecc5cbc62e5"
     }
   },
   "checks": [
@@ -13870,11 +14876,23 @@
       "OUTPUT:W06_W08_ROUTING_MODEL": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
         "fingerprint": "9602609202b6e53ed296f8fe853a45d732e6382452fcac4b55b98f255c2c1124"
+      },
+      "OUTPUT:W10_RUN1_LOT_FEASIBILITY": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "fingerprint": "4e8ea53b3e950dacaaf995795d2dfc8a8b8d7b8663298279d12dbc72a1592fd6"
+      },
+      "OUTPUT:W09_W11_EXECUTION_ENGINE": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "fingerprint": "75a73a093ce469a92fafbb83cf94fc2e15692b8a08a5b0b7cefd99a079db4a94"
+      },
+      "OUTPUT:W09_W11_EXECUTION_MODEL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+        "fingerprint": "c88e19c22556b8a130ed99dfb588e2cec1985304e2b1e2dd8fd10ecc5cbc62e5"
       }
     },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "6d529f164f5da279243fbdf792536f64696198ce1732f44600d6da0895b528c8"
+  "plan_sha256": "1599da54766b370a2930e2a7efb4ecb73e9197dc87be9d5e6d6d4f2db2d6ff96"
 }
