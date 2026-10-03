@@ -21289,7 +21289,13 @@
       "Full W14 source/lifecycle/independent or explicit Jev availability gate"
     ],
     "candidate_adoption": false,
-    "job_complete": false
+    "job_complete": false,
+    "exact_output_checkpoint_ci": {
+      "main_sha": "464b534e57254da18c4035c0ac1df176ce42c12b",
+      "run_id": 37118234945,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37118234945"
+    }
   },
   "w13_feasible_band_formation": {
     "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
@@ -21306,5 +21312,73 @@
     "source_certification": false,
     "candidate_adoption": false,
     "job_complete": false
+  },
+  "w13_feasible_band_initial_launch": {
+    "state": "INITIAL_RUNNING_NOT_COMPLETE",
+    "source_main_sha": "8940e838e5481188b47b7635461d45bbbc307052",
+    "exact_formation_ci": {
+      "run_id": 37118462284,
+      "conclusion": "success"
+    },
+    "registration_reference": {
+      "unit_id": "W13_FEASIBLE_BAND_COMPARISON",
+      "plan_publication": "fe921b37badb36adf06d5fec51ba09fab492a134",
+      "grant_publication": "492c665b11a919a885d7326196b14fa6e1dfb31a",
+      "registration_dispatch_commit": "07b81561e9201e8102e77916755d4c3074437344",
+      "journal_sha256": "0a4bda07ac9ca4ba8a1829893f6101984fdb273ec61bb22c48ae3e7f48798983",
+      "events": 11,
+      "original_events_and_plan_unchanged": true,
+      "state": "AVAILABLE",
+      "scientific_command_executed": false
+    },
+    "reservation": {
+      "kind": "RESERVE",
+      "unit": "W13_FEASIBLE_BAND_COMPARISON",
+      "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+      "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+      "attempt": 0,
+      "attempt_name": "INITIAL",
+      "reservation_id": "2bdfe5bc39ac4ae8bd509ba57a1b8c24",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_feasible_band_study",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "generation": "initial"
+    },
+    "reservation_dispatch_commit": "aea64ef3bab66ea0e3fbc119c20102823fd2af98",
+    "journal_events": 12,
+    "journal_observation_sha256": "e0ad64bb50266eefb6a89331390e8d2b0f63f4da85acee24c6e3b9e1dd8da8f9",
+    "original_events_and_counters_preserved": true,
+    "progress_observation": {
+      "event": "EXTENDED_STUDY_PROGRESS",
+      "study": "band_guard",
+      "sessions": 600,
+      "date": "2019-06-18",
+      "active_cases": 36,
+      "blocked_cases": 0
+    },
+    "full_economic_result": false,
+    "job_complete": false
+  },
+  "w14_142_event_preresult_observation": {
+    "state": "EXISTING_VALIDATION_SCOPED_SOURCE_COVERAGE_PASS",
+    "events": 142,
+    "source_pairs": 1410,
+    "task_snapshots": 37,
+    "current_sources_only": true,
+    "active_band_results_available": false,
+    "full_terminal_lifecycle": "PENDING_TRUE_TERMINAL_PACKAGE",
+    "independent_review": "PENDING",
+    "canonical_outputs_written": false,
+    "new_checker_created": false,
+    "identity": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::142_EVENT_PRE_BAND_RESULT_OBSERVATION",
+    "checker_owner": "tools/model_lifecycle_audit.py",
+    "procedure": "Existing source_ids,checked_formation_coverage,checked_bytes,latest_chains plus exact source-disposition and LATEST event union observations. No terminal status synthesized.",
+    "immutable_prior_checkpoint_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json"
   }
 }
