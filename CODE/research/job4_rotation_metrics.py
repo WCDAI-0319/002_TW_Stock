@@ -19,6 +19,7 @@ from CODE.research.job4_rotation_benchmark import align_benchmark
 from CODE.research.job4_rotation_replay import (
     TASK, ReplayChain, predeclared_cells, raw_sha, verified_sources,
 )
+from CODE.research.job4_rotation_exit_clock import CLOCK, causal_exit_records
 
 
 DAILY_BENCHMARK='DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv'
@@ -141,6 +142,8 @@ def run_comparison(repo, *, progress=None):
     The canonical artifacts are the six different evidence tables and report.
     """
     repo=Path(repo);cells=predeclared_cells();records,events,bindings,frames=verified_sources(repo)
+    records=causal_exit_records(records)
+    cells=[{**cell,'native_exit_clock':CLOCK} for cell in cells]
     chains=[ReplayChain(c,records,events,bindings,cost_bps=10.) for c in cells]
     failures={};code_totals=[defaultdict(float) for _ in cells];identity_year=[defaultdict(float) for _ in cells]
     attribution=[];calendar=[];previous=None
@@ -210,7 +213,9 @@ def run_comparison(repo, *, progress=None):
         compared_cells=len(cells),completed_cells=len(metrics),cost_bps=10.,sessions=len(calendar),
         failures=list(failures.values()),metrics=metrics,artifacts=[dict(path=DATA_OUT+'/'+name,sha256=raw_sha(destination/name),
         hash_mode='RAW_BYTES',rows=len(rows)) for name,rows in tables.items()],
-        definition_reference='RESULTS/'+TASK+'/w12-source-bound-replay-definition.json',
+        definition_reference='RESULTS/'+TASK+'/w13-causal-native-exit-correction.json',
+        preserved_score_parameter_reference='RESULTS/'+TASK+'/w12-source-bound-replay-definition.json',
+        native_exit_clock=CLOCK,
         source_binding_reference='RESULTS/'+TASK+'/w12-source-dependency-bindings.json',
         data_state='PIT_UNVERIFIED',research_qualification='PIT_PROXY_RESEARCH_ONLY',
         manual_checks=['hypothesis_candidate_and_attribution','source_inventory_pit_and_rebuild','candidate_freeze_reverse_completeness'],

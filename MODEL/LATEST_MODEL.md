@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V9/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V12/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V10/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V13/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V17/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V18/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V26/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V15/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V30/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V27/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V16/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -64,3 +64,5 @@ W6-W8 add matched Main refill/rerank/hybrid/hysteresis research Candidates owned
 W9-W11 generic quantity/accepted-lot execution is a research Candidate owned in Portfolio Execution V29, with Exit V16 / Sizing V14 canonical references. Source-bound continuous replay remains pending; original Run1 D72 exact source is retained but unmatched accepted identities prevent NAV transfer. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json`.
 
 W12 registers 33 source-bound research cells in Portfolio Execution V30 with one exact definition per cell and five downstream module references. V4, historical Candidates, lanes and Freeze remain unchanged. Full economic replay remains W13. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json`.
+
+W13 source-clock correction retains the fixed33 research identities and records33 explicit definition-change events. Portfolio Execution V31 owns the conservative native Exit close-release definition; five downstream successors reference it. The initial lookahead-affected partial replay is stopped and cannot certify NAV. Full corrected same-chain replay remains pending. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json`.
