@@ -1,0 +1,1191 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W13_MAIN_ROUTING_MODEL",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W13_MAIN_ROUTING_FORMATION",
+  "requires_model_version": true,
+  "candidate_formation_count": 37,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_MAIN_ROUTING_FORMATION",
+  "primary_owners": {
+    "seed_refill": "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+    "integrated_cells": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json"
+  },
+  "snapshots": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V11/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "fdbb73e0c543b4a00d80c7fd5951536c6886b512c83a679c7c68f31c9595dd4b"
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V14/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "178c733941c3480ff4d9a3cb81da268b24554dd0f7fd6d11cb6f14e7ad356fe3"
+    },
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V19/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3c14b01094d6d3651eeb691f807a2133ca47258bb74d53838f2c3697063acb42"
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f9e2e42b2fbb486e0c5862e7aa377dfe51493aae6e8c408c554302be54e5955d"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V17/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5629b91a83392542f16a2c593bd64f7504caf5830e2393a03a00c91c8ff5c430"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "10a953fa8c68df8717a6bd555402237dc6e00ae4a985bb5420c83566150ce09a"
+    }
+  ],
+  "records": [
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_MAIN_SEED_REFILL_FORMED",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+      "candidate_id": "JOB4_MAIN_SEED_REFILL_POST_EXIT_V2",
+      "parameters": {
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "refill",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "refill",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.1,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 10.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 10.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 25.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 25.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 25.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": true,
+        "repeat": false,
+        "concentration": "adaptive_gap",
+        "channel": "none",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 25.0,
+        "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "refill",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "refill",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "admission_policy": "POST_EXIT_MAIN_SEED_THEN_HELD_PLUS_PROMOTIONS_V2",
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.1,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.35,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m65",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "m70_i",
+        "hurdle": 0.0,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 0.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 10.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 10.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "fullmarket",
+        "activation": "off",
+        "hurdle": 0.0,
+        "band": 25.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "off",
+        "hurdle": 0.2,
+        "band": 25.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m65",
+        "hurdle": 0.2,
+        "band": 25.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    },
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W13_ROUTING_CELL_FORMED::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2",
+      "event_type": "CANDIDATE_FORMED",
+      "source_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2",
+      "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2",
+      "parameters": {
+        "identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2",
+        "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+        "i2": false,
+        "repeat": true,
+        "concentration": "broad",
+        "channel": "hurdle_only",
+        "main": "hybrid",
+        "activation": "m70_i",
+        "hurdle": 0.2,
+        "band": 25.0,
+        "anchor": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+        "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2"
+      }
+    }
+  ],
+  "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+  "state": "COMPLETE_CANDIDATE_FORMATION_VALIDATED__FULL_ROUTING_REPLAY_PENDING",
+  "validation": {
+    "precheck": "23 new canonical scientific fixtures PASS",
+    "postcheck": "PASS: four existing full lifecycle/dependency/reference/ownership audits;60 model+129 Rotation/component+23 source/concentration regressions(212 total); full inherited-field/reverse-completeness observation.",
+    "manual_reverse_completeness": "37 new identities each one primary definition and five canonical references; all prior Candidate/lanes/Freeze/research_state/dependency/migration values preserved, six immediate successors; shared sole MODEL_COMPOSITION_WRITER owns LATEST.",
+    "prior_schema_failure": {
+      "status": "REJECTED_BEFORE_RECORDING_MODEL_DONE",
+      "issue": "FORBIDDEN_FIELD and FORBIDDEN_VALUE for supplemental hash_mode/sha256 inside new Candidate common_definition_reference.",
+      "scope": "New uncompleted successor primary Candidates only; numerical definitions, original Candidate truth and validator unchanged.",
+      "correction": "Use existing path+keys schema. Exact definition/source hashes remain with canonical definition report, model transaction and ledger.",
+      "removed_supplemental_fields": [
+        {
+          "snapshot": "MODEL/modules/Allocation_M/V28/MODULE_VERSION.json",
+          "candidate_id": "JOB4_MAIN_SEED_REFILL_POST_EXIT_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "b5dd0ef6c9bed6553829f266d9cf894c0fc23ceae0769c1d84438b3d4acee378"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H35_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H35_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        },
+        {
+          "snapshot": "MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json",
+          "candidate_id": "JOB4_ROUTING_CELL::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2",
+          "removed_only": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+          },
+          "snapshot_before_sha256": "72b27602c0ac015911e69ce24a6f09f7a20cec89fe93a079ddecc0700171f98c"
+        }
+      ]
+    },
+    "fresh_receipt_hashes": [
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-model-version-final.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "89f6b413b70c5f82b88adbe442625c720c96833a65ce554d05df314916dcbf11",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      },
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-model-dependency-final.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      },
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-model-reference-final.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      },
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-model-ownership-final.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "7299db7de3e97721020a42cdf22ad4250e7b7803cf2d5f3a61021280a46e5058",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      },
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-full-model-regressions.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "91cd564e88d85b81a195452763e8fada5d3a48bd189badd76044e46513124826",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      },
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-full-scientific-regressions.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "870defc4f59aea43023d4304aecf42f10656a0cd0f8eeef9a835d159bff7dde0",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      },
+      {
+        "path": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/routing-source-concentration-regressions.log",
+        "hash_mode": "RAW_BYTES",
+        "sha256": "dc26cbda238049e86b7826b561b584e8f86eedeae3c3d65e20cf373e8e099cfe",
+        "historical_observation": "PASS stdout at this formation; ignored runtime, canonical outcome is this transaction."
+      }
+    ]
+  },
+  "formation_recovery": {
+    "first_attempt": "Stopped before first snapshot/LATEST write: runtime script referenced nonexistent optional migration key.",
+    "correction": "Compare every actual inherited field except the four declared successor fields; preserve optional/unknown inherited fields too. Exact existing definition verified and reused without overwrite.",
+    "scientific_replay_executed": false
+  },
+  "uses_2026_outcomes": false,
+  "job_complete": false,
+  "adoption": false,
+  "Freeze_or_production": false
+}
