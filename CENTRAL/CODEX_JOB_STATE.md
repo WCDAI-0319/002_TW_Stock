@@ -1,6 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_W14_RESEARCH_REGISTRY_REFERENCE_RECOVERY; EXACT_FOUR_FILES_ONLY; CANONICAL_63_HASH_BOUND_REFERENCES_ONLY; SAME_TASK_LOCK_WRITER_REVIEWER; PLAN_V126; NO_SECOND_PREFLIGHT; NO_RESEARCH_REPLAY
+status: COMPLETE
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -32,8 +30,6 @@ skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: roadmap_phase
 execution_scope: ROADMAP_JOB
-running_main_base: 5f928e92b8bdf74823483021f78c292de51d9d92
-running_input_blob: cf889a941352d7f6d25653cf2676c71d95b58f22
 planner_repair_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/planner-blocker-repair-authorization.json
 planner_repair_grant_blob: 313f1bad05f17e0c482a46fd676e835df63cd53f
 planner_repair_grant_consumed: true

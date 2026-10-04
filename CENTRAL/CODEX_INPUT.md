@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
