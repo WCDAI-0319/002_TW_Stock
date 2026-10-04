@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: UNCONSUMED_W14_SUCCESSOR_GRANT_CURRENT_PLAN_CORRECTED_TO_V105; SAME_LOCK_CONTINUE; NO_NEW_APPROVAL; NO_SOURCE_OR_PLAN_MUTATION
-executor_checkpoint: 1a9a42f45a46b869ea8f77c69ed265390a7b51c4
+executor_status: PENDING
+executor_note: NEED_EXPLICIT_NEW_F1_MODEL_EVIDENCE_GOAL_EXCEPTION:410pointer-only deltas require genuine all83reviewed-disposition/evidence reconciliation in only six NEW snapshots via existing selective invalidation; no immutable105DONE,counter,checker,policy,workflow or gate changes. Canonical review and precise decision evidence published at430db136; requiredJev unavailable; checkpointCI37180125962 queued at last observation.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
