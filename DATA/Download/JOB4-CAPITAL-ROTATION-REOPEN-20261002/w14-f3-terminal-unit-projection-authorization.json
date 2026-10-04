@@ -101,5 +101,34 @@
     "no_retry_reset": true,
     "preserve_original_intent_and_history": true
   },
-  "normal_existing_procedure": "After this four-file source repair, existing task-owned generated evidence, plan/check receipt refresh, lifecycle and terminal control publication remain governed by the original task and previously consumed exact grants. This grant does not independently widen those scopes or authorize global changes. Preserve truthful Jev CREDENTIALS_UNAVAILABLE and enforce the existing Job4-only conditional fallback."
+  "normal_existing_procedure": "After this four-file source repair, existing task-owned generated evidence, plan/check receipt refresh, lifecycle and terminal control publication remain governed by the original task and previously consumed exact grants. This grant does not independently widen those scopes or authorize global changes. Preserve truthful Jev CREDENTIALS_UNAVAILABLE and enforce the existing Job4-only conditional fallback.",
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "fec8cd64b20a5e50b14b06a13a19386ba0f5241b",
+    "expected_dispatch_head": "84214d86d33d4ed6cb860bedcf0faa4040387c41",
+    "consumed_at_utc": "2026-10-04T08:02:09.776639+00:00",
+    "main_checkpoint": "e740e3712ed390935ea9e348ef15a3e229bcf176",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/execution_planner.py",
+      "tools/skill_router.py"
+    ],
+    "source_before_git_blobs": {
+      "tools/execution_planner.py": "d56e1f32a298e46c3ffb32367db004faa9cba873",
+      "tools/skill_router.py": "dff21a82ff85ba439e892e291bd347fb5ccb8fc7",
+      "tests/test_workflow_skill_integration_v2.py": "3d334d35e7674713c0485672da580d340314a60d",
+      "tests/test_execution_planner.py": "e7f683d567e8207279f8a35d0567ab8e9c7e2dc9"
+    },
+    "source_after_git_blobs": {
+      "tools/execution_planner.py": "622c667f9d2438edb8b3658fce0eb03815c4b10d",
+      "tools/skill_router.py": "e6815dce668a0aea731c2a4c83e3ed1294b9761c",
+      "tests/test_workflow_skill_integration_v2.py": "2cecab9aba12670b7b8b187e7d11e71c6a39305f",
+      "tests/test_execution_planner.py": "75fb9ab32fa05124d09343cbbc412498ffc35678"
+    },
+    "no_preflight": true,
+    "no_new_writer": true,
+    "no_new_reviewer": true,
+    "no_retry_reset": true
+  }
 }
