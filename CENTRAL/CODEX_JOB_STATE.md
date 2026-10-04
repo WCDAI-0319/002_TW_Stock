@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_W14_INDEPENDENT_REVIEW_AND_TERMINAL_REFERENCE_REPAIR; SAME_LOCK_CONTINUE; ONE_READ_ONLY_REVIEWER; FOUR_FILE_BOUNDED_REPAIR; NO_SECOND_PREFLIGHT
+executor_status: INTERRUPTED
+executor_note: MISS_MODEL: current native turn 01a10450-5bf1-7943-a437-6ed53355cc79 is gpt-6.1-sol/high, but original Task and W14 grant require SOL_XHIGH. Four-file repair draft uncommitted; grant count0, no reviewer started, canonical plan97/journal/counters unchanged. Restore original chat gpt-6.1-sol/xhigh and Continue on same lock; no preflight or replacement writer.
+executor_checkpoint: cf5e2d3f9101cb620f8c8025121734b39cde0d28
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
