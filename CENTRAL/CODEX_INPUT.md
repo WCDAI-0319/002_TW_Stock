@@ -4,7 +4,7 @@ task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 54f1dc970023db47a41adcf157a6aa2b73e8afdf
-dispatch_parent_commit: 8a5743d8bf2873f7b9d18b64aa5084300be26a29
+dispatch_parent_commit: 88bedd87cc5dab9dc1c521bd9137f9eba5293441
 mainline_job: JOB4
 reopen_from_job: JOB4
 reopen_job: JOB4
@@ -23,7 +23,7 @@ recommended_profile_reason: cross-cutting governance seam simplification; LEVEL_
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
-executor_thread_id: 01a0f953-5512-7d02-afad-80fd2b960e33
+executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 
 # Pre-Job4.5 governance repair thin intent
