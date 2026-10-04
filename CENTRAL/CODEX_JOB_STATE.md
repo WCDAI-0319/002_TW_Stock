@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_OPTION1_W14_HISTORICAL_OWNER_SEMANTICS_REPAIR; TWO_FILES_ONLY; PRESERVE_HISTORY; SAME_TASK_LOCK_WRITER_REVIEWER; NO_SECOND_PREFLIGHT
+executor_status: PENDING
+executor_note: JOB4_W14_HISTORICAL_OWNER_PLANNER_SCOPE_HANDOFF_REQUIRED; original Go1 two-file semantics grant verified publication19c2efb8 blobc7c81a24 count0 retained; existing router undeclared mutation and dynamic authority envelope reject; same sole reviewer confirms additional tools/execution_planner.py and tests/test_execution_planner.py source authority required; evidence main695c70bd canonical root w14_historical_owner_scope_handoff; no source edits/grant consumption/input or scope override/new preflight/writer/reviewer
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
