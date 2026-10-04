@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_W14_TWO_FILE_SUCCESSOR_REPAIR; SAME_LOCK_CONTINUE; RETRY_REGISTRATION_PROOF_COMPOSITION_ONLY; NO_SECOND_PREFLIGHT
+executor_status: INTERRUPTED
+executor_note: User approved exact two-file successor repair; no new user approval needed. External coordinator grant cc6a4a3854ce3c6b7ba159aede7e6873652812b5 current_plan incorrectly pins103/9a50f5d8/b5db15a7 while pending/live/main authority is105/f2cbc598375b379c16ed8481fce2b1298bac42d7/a568630582c80186aef7522365670a9da1768b5c sha256d9a0a324c6b8c3de5f2b9f2ea75f255d40b4cc45629ca5cb61df23703fa6e035. Require gpt-dispatch correction of this unconsumed grant current_plan only; preserve same original Task/input/base/lock/thread/scope, main1a9a42f4, grantcount0 and journal25events. No source/plan mutation,consumption,registration,reservation,replay or preflight. Evidence tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-successor-grant-binding-blocker.json.
+executor_checkpoint: 1a9a42f45a46b869ea8f77c69ed265390a7b51c4
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
