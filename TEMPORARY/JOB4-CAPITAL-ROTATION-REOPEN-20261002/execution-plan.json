@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 103,
+  "version": 105,
   "amendments": [
     {
       "version": 2,
@@ -1283,6 +1283,26 @@
       "parent_plan_sha256": "7807e68826d74d4f199e994d5680258400362367c2433b202a1062be1609a3ad",
       "kind": "LOCAL_RETRY",
       "reason": "Exactly one authorized read-only independent first-pass review completed; one corroborated material cost-survivor finding remains and is being resolved inside original Job4. No exhaustion,adoption,source or terminal claim.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_INDEPENDENT_REVIEW"
+    },
+    {
+      "version": 104,
+      "parent_plan_sha256": "19e85cce9c82f96ad577340dc73dbedebcac6d43d621501d78f2f9d00085766b",
+      "kind": "LOCAL_RETRY",
+      "reason": "Same sole authorized read-only reviewer corroborates registration entrypoint omission of already-consumed terminal successor proof. Preserve original firstpass/F1 and record the true before-reservation authority blocker; no scientific rerun or protected source change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_INDEPENDENT_REVIEW"
+    },
+    {
+      "version": 105,
+      "parent_plan_sha256": "3ea91e74b6aabdf76b2cfe02684f053db9475caaac44d921a67d991b551fbda7",
+      "kind": "LOCAL_RETRY",
+      "reason": "Record same-reviewer delta and immutable25-event retry journal evidence. Four-file grant already consumed once; no lawful registration bypass. Precise new successor authorization decision prepared; F1 and terminal closure remain open.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
@@ -30418,7 +30438,7 @@
           "independent_review": {
             "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
             "hash_mode": "UTF8_LF",
-            "sha256": "7a3f42007e04954d5d4700f162bdd03c0e855d5569b1fdb547f898863decc197",
+            "sha256": "5f21898b918e2e88bd3b9d72953db3431f50d09e27303cd178e783e1e74b3fae",
             "requires_model_version": false,
             "reviewers": 1,
             "reviewer_role": "READ_ONLY",
@@ -30426,10 +30446,12 @@
             "open_material_findings": [
               "F1"
             ],
+            "registration_blocker_corroborated": true,
+            "scientific_command_executed": false,
             "job_complete": false
           }
         },
-        "output_fingerprint": "2eb091ff8c0c61217dcef9887ccbc4c6808e1e463a8b362311189fdcfa41ce8a",
+        "output_fingerprint": "fbaa291136c84ca9fd15eaee123b32cedee603fa37435dbbc384c18be7418788",
         "consumed_inputs": {
           "author_package": "4dfffe94bbc789466e62312e476022d9a12b003c485c90d5478caccbcd9ba49a",
           "author_package:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "3087c8cdfe3d2b92c269c9c6824a8a7c5b11a10adf35243927590531addc9547",
@@ -30443,14 +30465,14 @@
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 102,
+        "plan_version": 104,
         "material_effects": {
-          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "9e49d935db48207cf320b67847927eadc8ff133abc73f9d662d7d14c428ed861"
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "639169ea37f8c971274be2db96beafce9c95016b01cfabfb9c6c6dbf1b91711d"
         },
         "material_text_identities": {
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "7a3f42007e04954d5d4700f162bdd03c0e855d5569b1fdb547f898863decc197"
+            "sha256": "5f21898b918e2e88bd3b9d72953db3431f50d09e27303cd178e783e1e74b3fae"
           }
         },
         "native_runtime": {
@@ -31270,6 +31292,19 @@
           "model_dispositions": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
           "model_dispositions:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
         }
+      },
+      {
+        "unit_id": "W14_INDEPENDENT_REVIEW",
+        "plan_version": 104,
+        "output_fingerprint": "fbaa291136c84ca9fd15eaee123b32cedee603fa37435dbbc384c18be7418788",
+        "consumed_inputs": {
+          "author_package": "4dfffe94bbc789466e62312e476022d9a12b003c485c90d5478caccbcd9ba49a",
+          "author_package:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "3087c8cdfe3d2b92c269c9c6824a8a7c5b11a10adf35243927590531addc9547",
+          "robustness": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+          "robustness:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501",
+          "model_dispositions": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "model_dispositions:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        }
       }
     ],
     "reads": {},
@@ -31522,5 +31557,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "19e85cce9c82f96ad577340dc73dbedebcac6d43d621501d78f2f9d00085766b"
+  "plan_sha256": "d9a0a324c6b8c3de5f2b9f2ea75f255d40b4cc45629ca5cb61df23703fa6e035"
 }
