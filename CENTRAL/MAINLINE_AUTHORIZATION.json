@@ -1,6 +1,6 @@
 {
   "mainline_job": "JOB4",
-  "last_completed_task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
+  "last_completed_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
   "last_completed_task_status": "COMPLETE",
   "job2_authorized": true,
   "job3_authorized": true,
@@ -9,7 +9,7 @@
   "job5_authorized": false,
   "job6_authorized": false,
   "uses_2026_outcomes": false,
-  "authority": "Exact task-bound immediate-prior Job4.5 to Job4 Capital Rotation reopen; original research intent and reserved boundaries govern this same-lock execution.",
+  "authority": "Job4 remains the current mainline after terminal COMPLETE/ACK of JOB4-CAPITAL-ROTATION-REOPEN-20261002. User authority on 2026-10-05 is governance repair/validation only; Job4.5 research and Job4->Job4.5 transition are held for a fresh explicit post-governance user decision.",
   "authorization_history": [
     "Job2 -> Job3 transition authorized on 2026-09-21; Job2 lifecycle Freeze remained immutable baseline.",
     "JOB3-LOSER-DILUTION-THREE-STAGE-CONTINUATION-20260927 and its terminal governance completed at JOB3FBM with FRONT_MIDDLE_BACK retained as PIT_PROXY_RESEARCH_ONLY.",
@@ -50,13 +50,14 @@
     "GOV-SLIMMING-INCIDENT-MODEL-EQUIVALENCE-20261002 corrects the prior slimming authorization interpretation: a39c5648 resumed diagnostics only and explicitly prohibited history/ref publication. The prior mechanical CI/ACK and executed facts remain evidence; the executor-written Continue approval claim was invalid. This task grants bounded governance repair and exact V4 replay validation only, not retroactive approval or rollback.",
     "GOV-ACTION-OWNER-INVALIDATION-LEAN-ROUTING-20261002 implements the exact action/owner/invalidation governance-only ingress: read paths do not select owner Skills, exact tracked Git rollback avoids physical generations, and unchanged full-check receipts are reused. No research, model/data semantics, Job transition, promotion, 2026 or destructive Git action.",
     "GOV-CODEX-EXECUTION-PLANNER-20261002 completes the exact user-authorized Planner governance product under the acquired pre-task contract; future thin-task activation requires terminal PASS/exact CI/ACK. No Job/model/data/research/2026/promotion or destructive authority delta.",
-    "JOB4-CAPITAL-ROTATION-REOPEN-20261002 acquired original RUNNING lock ac1177d1 for the user-authorized immediate-prior Job4 reopen. One-time Planner compatibility repair 5f928e92 was explicitly authorized, then the same lock was rebound at 4ac50297; no new task, Job4.5 continuation, Freeze, production, Job5/6 or 2026 outcome access is authorized."
+    "JOB4-CAPITAL-ROTATION-REOPEN-20261002 acquired original RUNNING lock ac1177d1 for the user-authorized immediate-prior Job4 reopen. One-time Planner compatibility repair 5f928e92 was explicitly authorized, then the same lock was rebound at 4ac50297; no new task, Job4.5 continuation, Freeze, production, Job5/6 or 2026 outcome access is authorized.",
+    "JOB4-CAPITAL-ROTATION-REOPEN-20261002 durably completed on main deac20aa9712d5fe5fb1ea9649b818edc0970eda; matching COMPLETE ACK is gpt-dispatch 78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and consumed task transport was retired at 8a5743d8bf2873f7b9d18b64aa5084300be26a29. On 2026-10-05 the user explicitly required governance repair and validation before any new Job4->Job4.5 transition decision; no Job4.5 research is currently authorized."
   ],
   "freeze_authorized": false,
   "production_promotion_authorized": false,
   "quarantine_archive_deletion_authorized": false,
-  "job4_5_transition_user_authorized": true,
-  "last_terminal_task_id": "GOV-CODEX-EXECUTION-PLANNER-20261002",
+  "job4_5_transition_user_authorized": false,
+  "last_terminal_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
   "last_terminal_task_status": "COMPLETE",
-  "active_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002"
+  "active_task_id": null
 }
