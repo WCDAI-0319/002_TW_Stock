@@ -5,13 +5,13 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "source_identity": "W14_ADDITIVE_F1_AUTHOR_RESOLUTION",
   "requires_model_version": false,
-  "state": "F1_COMPLETE_COST_AND_COHERENT_DISPOSITION__SAME_REVIEWER_RECHECK_PENDING",
+  "state": "F1_SCIENTIFIC_COST_RESOLVED__ALL83_REVIEWED_DISPOSITIONS_RECONCILED__SAME_REVIEWER_F2_RECHECK_PENDING",
   "records": [
     {
       "source_identity": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
       "requires_model_version": false,
       "finding_id": "F1",
-      "resolution_state": "AUTHOR_EVIDENCE_AND_MODEL_INTEGRATED__SAME_REVIEWER_RECHECK_PENDING",
+      "resolution_state": "AUTHOR_F2_AUTHORIZED_RECONCILIATION_COMPLETE__SAME_REVIEWER_RECHECK_PENDING",
       "original_review_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
       "unchanged_definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
       "cost_references": {
@@ -88,7 +88,7 @@
     {
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "f360cb3696778cc56bec341cfd22f356d99a75b9b669a4643e12fde419b76e6e"
+      "sha256": "a7ce9c43b71b5c246ce61cbf9ddde306e4b58f0de81bd9ec8c25e31cdc2185c6"
     }
   ],
   "prior_author_reports_immutable": true,
@@ -351,10 +351,10 @@
   "model_delta": {
     "candidate_formation_count": 0,
     "candidate_definition_change_count": 0,
-    "candidate_disposition_change_count": 1,
+    "candidate_disposition_change_count": 83,
     "baseline_change_count": 0,
     "new_snapshots": 6,
-    "total_model_events": 240,
+    "total_model_events": 322,
     "total_task_snapshots": 61,
     "downstream_ownership_references_aligned": 415,
     "canonical_primary": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json"
@@ -366,12 +366,22 @@
     "Original cost driver supplies no exact final-lot snapshot; daily/actions/accepted/four-grain evidence was checked without claiming an unavailable snapshot.",
     "PIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY; fractional modeled fills and measured-grid limitations remain.",
     "Original first-pass reviewer and author reports remain historical observations; this additive resolution still needs actual same-reviewer recheck.",
-    "Independent bounded review cannot prove impossibility; missing required Jev completion review cannot establish exhaustion or Job completion."
+    "Independent bounded review does not prove impossibility. No Jev result exists; exact user-authorized THIS_JOB4_TASK_ONLY fallback remains conditional on same reviewer and all deterministic terminal gates."
   ],
   "independent_review_performed": false,
   "exhaustion": false,
   "candidate_adoption": false,
   "source_certification": false,
   "job_complete": false,
-  "uses_2026_outcomes": false
+  "uses_2026_outcomes": false,
+  "f2_reconciliation_authorization": {
+    "w14_f2_reconciliation_jev_fallback_grant": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f2-evidence-reconciliation-jev-fallback-authorization.json",
+    "w14_f2_reconciliation_jev_fallback_grant_publication_commit": "9347ee341b3752952f112b2d5d300f5e4730a345",
+    "w14_f2_reconciliation_jev_fallback_original_authorization_blob": "717b1019287d2c3579ce387371c080e5c7d3f91b",
+    "w14_f2_reconciliation_jev_fallback_authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
+    "w14_f2_reconciliation_jev_fallback_consumption_commit": "8fe76f05597c94875de3be44c7b81076880a8ef4",
+    "w14_f2_reconciliation_jev_fallback_grant_blob": "2b7c557056b2965e77d36082e8294545616cfe14"
+  },
+  "reviewed_dispositions": 83,
+  "scientific_economic_measurements_added_by_F2": 0
 }

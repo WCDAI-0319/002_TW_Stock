@@ -6,10 +6,10 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W14_F1_SCIENTIFIC_REVIEW_RESOLVED__MODEL_EVIDENCE_DECISION_AND_JEV_REMAIN",
+  "latest_stage": "W14_F2_AUTHORIZED_RECONCILIATION_COMPLETE__SAME_REVIEWER_RECHECK_AND_TERMINAL_GATES",
   "requires_model_version": true,
   "candidate_formation_count": 111,
-  "materiality_reason": "Actual111formations,33definition changes,96dispositions comprise240events61Task snapshots. Numerical definitions/Freeze/V4 preserved; source/formation componentPASS3808pairs. NewF1one-event transaction has410unbound pointer-only deltas; full lifecycle/terminal completeness unverified and exact model-evidence decision required.",
+  "materiality_reason": "111formations+33definition changes+178genuine disposition events=322events61Task snapshots; authorized all83 reviewed evidence reconciliation leaves zero unbound Candidate deltas,unchanged numeric definitions and old65plan105DONE. Complete terminal checks and actual independent delta recheck remain.",
   "authorization": {
     "publication_commit": "21b7a6e9357ab44a16eb477dfa26e82ba78808e7",
     "original_blob": "65cdce5b474d5f50e827513ecbfc68fd9070606b",
@@ -160,17 +160,11 @@
     "scope": "Six-file scope receipt and fixed Job4.5 fixture isolation; terminal research remains unfinished"
   },
   "research_next": {
-    "state": "PRECISE_MODEL_EVIDENCE_DECISION_AND_REQUIRED_JEV_DEPENDENCY",
-    "closure_observation_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
-    "required": [
-      "Coordinator decision/explicit bounded exception to NEW F1 unit one-event goal for genuine all83reviewed-disposition/evidence reconciliation in only six NEW snapshots and new consumers; no synthetic events or checker/policy edit.",
-      "Existing required Jev completion review/provider availability; unavailable advice does not imply exhaustion."
-    ],
+    "state": "SAME_REVIEWER_F2_RECHECK_THEN_ACTUAL_FULL_TERMINAL_GATES",
     "same_task_and_lock": true,
-    "new_preflight": false,
-    "new_writer": false,
-    "new_reviewer": false,
-    "adoption": false,
+    "no_preflight": true,
+    "no_new_writer": true,
+    "no_new_reviewer": true,
     "job_complete": false
   },
   "protected": {
@@ -20966,10 +20960,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "bbbb8aeedca860644c78f8edc7dfdfa3f78858a4",
-    "execution_plan_version": "117",
-    "execution_plan_sha256": "acc7fd2882708fadd10ef7753a3ccdf7197a8efffcf4ab5d1d8081ad692d2001",
-    "execution_plan_dispatch_commit": "78faa2e0ba7bda0450f16247ec126ffb1bfe1638"
+    "execution_plan_blob": "2aea418bb040a796248b3ba5287ca5fa86e27362",
+    "execution_plan_version": "120",
+    "execution_plan_sha256": "74b3a2792cc5b66ff14d82fe4750620d2f0abdab723c8aae085c89884a8c86fb",
+    "execution_plan_dispatch_commit": "7f53078f9142da828a173488c3f5f4a9555c737b"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -23818,6 +23812,31 @@
     "candidate_adoption": false,
     "source_certification": false,
     "exhaustion": false,
+    "job_complete": false
+  },
+  "w14_f2_authorized_reconciliation": {
+    "authorization": {
+      "w14_f2_reconciliation_jev_fallback_grant": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f2-evidence-reconciliation-jev-fallback-authorization.json",
+      "w14_f2_reconciliation_jev_fallback_grant_publication_commit": "9347ee341b3752952f112b2d5d300f5e4730a345",
+      "w14_f2_reconciliation_jev_fallback_original_authorization_blob": "717b1019287d2c3579ce387371c080e5c7d3f91b",
+      "w14_f2_reconciliation_jev_fallback_authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
+      "w14_f2_reconciliation_jev_fallback_consumption_commit": "8fe76f05597c94875de3be44c7b81076880a8ef4",
+      "w14_f2_reconciliation_jev_fallback_grant_blob": "2b7c557056b2965e77d36082e8294545616cfe14"
+    },
+    "disposition_events": 83,
+    "additional_scientific_measurements": 0,
+    "events": 322,
+    "task_snapshots": 61,
+    "unbound_candidate_deltas": 0,
+    "full_model_audits": 4,
+    "regressions": 252,
+    "old105_DONE_unchanged": 65,
+    "composition_writer": "DONE",
+    "same_reviewer_recheck": "PENDING",
+    "Jev": "SKIPPED_CREDENTIALS_UNAVAILABLE",
+    "task_only_fallback": "EXPLICITLY_AUTHORIZED_CONDITIONAL",
+    "terminal_CI": false,
+    "terminal_ACK": false,
     "job_complete": false
   }
 }

@@ -1,0 +1,90 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "MODEL_COMPOSITION_WRITER",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W14_FINAL_COMPLETE_FUNCTIONAL_MODULE_COMPOSITION",
+  "requires_model_version": false,
+  "state": "COMPLETE_SOLE_LATEST_COMPOSITION__TERMINAL_GATE_VERIFICATION_PENDING",
+  "latest": {
+    "path": "MODEL/LATEST_MODEL.md",
+    "hash_mode": "UTF8_LF",
+    "sha256": "66d17fad0bc360a6a0e7b67daa77f36c659505c8d063c94de90011fcab2058ff"
+  },
+  "composition": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V16/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e6aa2ca50bf26038c5adea8de199b80efb178e83819d02632c82886a2bf7ef9c"
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "aee1a902dc39604928d3431ba1e393ce953969073d50215b2b276c88453a462e"
+    },
+    {
+      "module": "Profit",
+      "path": "MODEL/modules/Profit/V2/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "110074e3bc4c4c4fb49feb7c6f0d681b77f27e08392e287023cb2dbe8d21f5b4"
+    },
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f4e5cf6ccf699a26e55cb8a07865f52b7c56004def867677ff195582fb986913"
+    },
+    {
+      "module": "G / Market Safety",
+      "path": "MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "38afa5b507d26e768825230c22e7a8bb8f338141be38b781b2da516b451069bd"
+    },
+    {
+      "module": "Crash",
+      "path": "MODEL/modules/Crash/V2/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d346c9876c9c6e5cd3b38383704981b1eb0be0a2854a8bfdb8dc1b297b43b1e6"
+    },
+    {
+      "module": "Recovery",
+      "path": "MODEL/modules/Recovery/V2/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f32998eae4883d146773e00ae9cbfe2dc983f3e5aaf3b379d4d3367d5c7befec"
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3ee318452cbafefe7852a7c044fa097c5c712f14d491f73a5efdb6c008c3b3c6"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "7550ad9210a1542e72bc6c692c785ee4aa78fdacd99a349ea963048f2892e122"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4c12e58219d7fc77a4493334a13d967282c826d6a2327af0aedf8578b3314ed3"
+    }
+  ],
+  "registered_events": 322,
+  "task_snapshots": 61,
+  "whole_lineage_unbound_candidate_deltas": 0,
+  "existing_component_checks": "PASS",
+  "lifecycle_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+  "lifecycle_reference_role": "Reference to sole current lifecycle owner; no copied model registry or self-referential hash.",
+  "current_research_baseline": "JOB4_RESEARCH_BASELINE_V4",
+  "freeze_unchanged": true,
+  "numeric_definitions_unchanged": true,
+  "candidate_adoption": false,
+  "source_certification": false,
+  "full_terminal_lifecycle_verified": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false
+}
