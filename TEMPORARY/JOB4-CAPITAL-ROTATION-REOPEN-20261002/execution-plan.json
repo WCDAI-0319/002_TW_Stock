@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 112,
+  "version": 114,
   "amendments": [
     {
       "version": 2,
@@ -1383,6 +1383,30 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W14_F1_RESOLUTION"
+    },
+    {
+      "version": 113,
+      "parent_plan_sha256": "8f2a49b12299c9507e2f69f7f27ad91a1c08ee936fcffb7b6f4a4585ae5878ae",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Required W14 full-source/lifecycle and Jev closure observations are now the exact remaining local work. Reuse existing owners/procedures and same original lock. Preserve genuine blockers,never fabricate terminal completion or change authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 114,
+      "parent_plan_sha256": "d2df2b229ef0ecdca8e225ea7dce638e71aecb0c57ed0026ed7e7131667e25ad",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Required W14 full-source/lifecycle and Jev closure observations are now the exact remaining local work. Reuse existing owners/procedures and same original lock. Preserve genuine blockers,never fabricate terminal completion or change authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W14_CLOSURE_GATES_OBSERVATION"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -13853,6 +13877,379 @@
             "sha256": "c88268d2d597eab020cbced8a1156472fbd0bf82892f68e8a307b5e04a9dd74c"
           },
           "input_fingerprint": "c88268d2d597eab020cbced8a1156472fbd0bf82892f68e8a307b5e04a9dd74c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+      "goal": "Produce complete source/formation inventory including original side-effect catalogs and all current scientific outputs; bind240events61snapshots using existing Validation-owned functions and actual sequential lineage. Record exact unbound Candidate-reference deltas and true unresolved gates. This is a RUNNING checkpoint,not a synthetic terminal scope or full terminal PASS. No validator,policy,Skill,permissions,old plan105DONE or immutable pre-base snapshot changes.",
+      "task_type": "validation",
+      "reads": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+        "MODEL/LATEST_MODEL.md",
+        "SKILLS/validation/SKILL.md",
+        "tools/model_lifecycle_audit.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "new_disposition": {
+          "unit": "W14_F1_CANDIDATE_DISPOSITION",
+          "projection": [
+            "f1_disposition"
+          ]
+        },
+        "new_review": {
+          "unit": "W14_INDEPENDENT_REVIEW_RESOLUTION",
+          "projection": [
+            "independent_review_resolution"
+          ]
+        }
+      },
+      "outputs": [
+        "full_source_lifecycle_observation"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Produce complete source/formation inventory including original side-effect catalogs and all current scientific outputs; bind240events61snapshots using existing Validation-owned functions and actual sequential lineage. Record exact unbound Candidate-reference deltas and true unresolved gates. This is a RUNNING checkpoint,not a synthetic terminal scope or full terminal PASS. No validator,policy,Skill,permissions,old plan105DONE or immutable pre-base snapshot changes.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_F1_CANDIDATE_DISPOSITION",
+          "W14_INDEPENDENT_REVIEW_RESOLUTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+            "goal": "Produce complete source/formation inventory including original side-effect catalogs and all current scientific outputs; bind240events61snapshots using existing Validation-owned functions and actual sequential lineage. Record exact unbound Candidate-reference deltas and true unresolved gates. This is a RUNNING checkpoint,not a synthetic terminal scope or full terminal PASS. No validator,policy,Skill,permissions,old plan105DONE or immutable pre-base snapshot changes.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_F1_CANDIDATE_DISPOSITION",
+              "W14_INDEPENDENT_REVIEW_RESOLUTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "318783be1c31c4ea638b8efb8411ae64650fe435c3cc29842886dc7c7c19973d"
+          },
+          "input_fingerprint": "318783be1c31c4ea638b8efb8411ae64650fe435c3cc29842886dc7c7c19973d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+      "goal": "Record actual unchanged-gate local completion/blocker facts and existing environment-only Jev completion seam outcome. Preserve explicit missing provider and narrow model-evidence decision if needed,with exact paths and evidence rather than infer exhaustion. No paid connection,new credentials,new writer/reviewer,validator/policy/source changes,adoption,Job completion,synthetic terminalCI orACK.",
+      "task_type": "validation",
+      "reads": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+        "CENTRAL/ROADMAP.md",
+        "SKILLS/validation/SKILL.md",
+        "tools/jev_adapter.py",
+        "tools/jev_checkpoints.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "lifecycle": {
+          "unit": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+          "projection": [
+            "full_source_lifecycle_observation"
+          ]
+        },
+        "review": {
+          "unit": "W14_INDEPENDENT_REVIEW_RESOLUTION",
+          "projection": [
+            "independent_review_resolution"
+          ]
+        }
+      },
+      "outputs": [
+        "closure_gates_observation"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Record actual unchanged-gate local completion/blocker facts and existing environment-only Jev completion seam outcome. Preserve explicit missing provider and narrow model-evidence decision if needed,with exact paths and evidence rather than infer exhaustion. No paid connection,new credentials,new writer/reviewer,validator/policy/source changes,adoption,Job completion,synthetic terminalCI orACK.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+          "W14_INDEPENDENT_REVIEW_RESOLUTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+            "goal": "Record actual unchanged-gate local completion/blocker facts and existing environment-only Jev completion seam outcome. Preserve explicit missing provider and narrow model-evidence decision if needed,with exact paths and evidence rather than infer exhaustion. No paid connection,new credentials,new writer/reviewer,validator/policy/source changes,adoption,Job completion,synthetic terminalCI orACK.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+              "W14_INDEPENDENT_REVIEW_RESOLUTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "059dbf55a8a97dc74a9fd5ba40562e4a38bf7a9834010e6ec900a4944c4f25e5"
+          },
+          "input_fingerprint": "059dbf55a8a97dc74a9fd5ba40562e4a38bf7a9834010e6ec900a4944c4f25e5",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -26355,6 +26752,379 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION": {
+      "unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+      "goal": "Produce complete source/formation inventory including original side-effect catalogs and all current scientific outputs; bind240events61snapshots using existing Validation-owned functions and actual sequential lineage. Record exact unbound Candidate-reference deltas and true unresolved gates. This is a RUNNING checkpoint,not a synthetic terminal scope or full terminal PASS. No validator,policy,Skill,permissions,old plan105DONE or immutable pre-base snapshot changes.",
+      "task_type": "validation",
+      "reads": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/ci-publication-reference.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w0-evidence-pin.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-dependency-lineage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-integrated-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-actual-exclusion-caller.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-metrics-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-book-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-data-readiness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-core.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w5-concentration-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-family.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w6-w8-routing-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-component.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w9-w11-execution-model-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+        "MODEL/LATEST_MODEL.md",
+        "SKILLS/validation/SKILL.md",
+        "tools/model_lifecycle_audit.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "new_disposition": {
+          "unit": "W14_F1_CANDIDATE_DISPOSITION",
+          "projection": [
+            "f1_disposition"
+          ]
+        },
+        "new_review": {
+          "unit": "W14_INDEPENDENT_REVIEW_RESOLUTION",
+          "projection": [
+            "independent_review_resolution"
+          ]
+        }
+      },
+      "outputs": [
+        "full_source_lifecycle_observation"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Produce complete source/formation inventory including original side-effect catalogs and all current scientific outputs; bind240events61snapshots using existing Validation-owned functions and actual sequential lineage. Record exact unbound Candidate-reference deltas and true unresolved gates. This is a RUNNING checkpoint,not a synthetic terminal scope or full terminal PASS. No validator,policy,Skill,permissions,old plan105DONE or immutable pre-base snapshot changes.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_F1_CANDIDATE_DISPOSITION",
+          "W14_INDEPENDENT_REVIEW_RESOLUTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+            "goal": "Produce complete source/formation inventory including original side-effect catalogs and all current scientific outputs; bind240events61snapshots using existing Validation-owned functions and actual sequential lineage. Record exact unbound Candidate-reference deltas and true unresolved gates. This is a RUNNING checkpoint,not a synthetic terminal scope or full terminal PASS. No validator,policy,Skill,permissions,old plan105DONE or immutable pre-base snapshot changes.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_F1_CANDIDATE_DISPOSITION",
+              "W14_INDEPENDENT_REVIEW_RESOLUTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "318783be1c31c4ea638b8efb8411ae64650fe435c3cc29842886dc7c7c19973d"
+          },
+          "input_fingerprint": "318783be1c31c4ea638b8efb8411ae64650fe435c3cc29842886dc7c7c19973d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W14_CLOSURE_GATES_OBSERVATION": {
+      "unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+      "goal": "Record actual unchanged-gate local completion/blocker facts and existing environment-only Jev completion seam outcome. Preserve explicit missing provider and narrow model-evidence decision if needed,with exact paths and evidence rather than infer exhaustion. No paid connection,new credentials,new writer/reviewer,validator/policy/source changes,adoption,Job completion,synthetic terminalCI orACK.",
+      "task_type": "validation",
+      "reads": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+        "CENTRAL/ROADMAP.md",
+        "SKILLS/validation/SKILL.md",
+        "tools/jev_adapter.py",
+        "tools/jev_checkpoints.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "lifecycle": {
+          "unit": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+          "projection": [
+            "full_source_lifecycle_observation"
+          ]
+        },
+        "review": {
+          "unit": "W14_INDEPENDENT_REVIEW_RESOLUTION",
+          "projection": [
+            "independent_review_resolution"
+          ]
+        }
+      },
+      "outputs": [
+        "closure_gates_observation"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Record actual unchanged-gate local completion/blocker facts and existing environment-only Jev completion seam outcome. Preserve explicit missing provider and narrow model-evidence decision if needed,with exact paths and evidence rather than infer exhaustion. No paid connection,new credentials,new writer/reviewer,validator/policy/source changes,adoption,Job completion,synthetic terminalCI orACK.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+          "W14_INDEPENDENT_REVIEW_RESOLUTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+            "goal": "Record actual unchanged-gate local completion/blocker facts and existing environment-only Jev completion seam outcome. Preserve explicit missing provider and narrow model-evidence decision if needed,with exact paths and evidence rather than infer exhaustion. No paid connection,new credentials,new writer/reviewer,validator/policy/source changes,adoption,Job completion,synthetic terminalCI orACK.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+              "W14_INDEPENDENT_REVIEW_RESOLUTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "059dbf55a8a97dc74a9fd5ba40562e4a38bf7a9834010e6ec900a4944c4f25e5"
+          },
+          "input_fingerprint": "059dbf55a8a97dc74a9fd5ba40562e4a38bf7a9834010e6ec900a4944c4f25e5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -26427,7 +27197,9 @@
     "W14_MISSING_SURVIVOR_COST_COMPARISON",
     "W14_F1_CANDIDATE_DISPOSITION",
     "W14_F1_RESOLUTION",
-    "W14_INDEPENDENT_REVIEW_RESOLUTION"
+    "W14_INDEPENDENT_REVIEW_RESOLUTION",
+    "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+    "W14_CLOSURE_GATES_OBSERVATION"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -26621,10 +27393,14 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
@@ -26907,7 +27683,11 @@
     "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "EVIDENCE",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -27263,6 +28043,16 @@
       "identity": "OUTPUT:W14_INDEPENDENT_REVIEW_RESOLUTION",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
       "fingerprint": "1600e7b3efda9a89122e1d908ed96210b4323d7756ee873015f06dd3c86dd119"
+    },
+    "OUTPUT:W14_FULL_SOURCE_LIFECYCLE_OBSERVATION": {
+      "identity": "OUTPUT:W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+      "fingerprint": "c8767d987526beae7839cd64e82e25a40aa7943b90df98177d8d86f253476667"
+    },
+    "OUTPUT:W14_CLOSURE_GATES_OBSERVATION": {
+      "identity": "OUTPUT:W14_CLOSURE_GATES_OBSERVATION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+      "fingerprint": "f45a10e42f5e1deadec6cac9301929eaa409a087e2134e9c3801455173904d41"
     }
   },
   "checks": [
@@ -32943,6 +33733,14 @@
       "OUTPUT:W14_INDEPENDENT_REVIEW_RESOLUTION": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
         "fingerprint": "1600e7b3efda9a89122e1d908ed96210b4323d7756ee873015f06dd3c86dd119"
+      },
+      "OUTPUT:W14_FULL_SOURCE_LIFECYCLE_OBSERVATION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+        "fingerprint": "c8767d987526beae7839cd64e82e25a40aa7943b90df98177d8d86f253476667"
+      },
+      "OUTPUT:W14_CLOSURE_GATES_OBSERVATION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+        "fingerprint": "f45a10e42f5e1deadec6cac9301929eaa409a087e2134e9c3801455173904d41"
       }
     },
     "derivations": {},
@@ -32952,5 +33750,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "8f2a49b12299c9507e2f69f7f27ad91a1c08ee936fcffb7b6f4a4585ae5878ae"
+  "plan_sha256": "8d19c15f29b8b5a02329811bbcf48366190cd89436239de33b4af72d472331a8"
 }
