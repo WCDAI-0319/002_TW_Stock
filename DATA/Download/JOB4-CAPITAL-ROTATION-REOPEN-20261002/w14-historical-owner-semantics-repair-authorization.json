@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_LIFECYCLE_SEMANTICS_REPAIR",
+  "authorization_id": "JOB4_W14_HISTORICAL_OWNER_SEMANTICS_20261004",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "observed_main_head": "a41b6d471ecf51c79f9a5034a3968d3a8329980d",
+  "pending_dispatch_head": "a2846e18ca087016486de8d575ab694ab171b57d",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "version": 124,
+    "blob": "1cea4d019902ae676b8f87a58d4a94c905c366a8",
+    "sha256": "457cf0a776e9857feac45cd76a0c19b2e04ee4bb3e2846dee86ab873a2c08ee1",
+    "publication_commit": "4ab27291a138bdaa1b2fed5f5182a27a42105696"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go 1",
+    "approved_context": "Approve option 1 only: preserve all historical snapshots/DONE/reference hashes and narrowly correct lifecycle audit semantics so immutable definition ownership may differ from a later disposition/evidence event owner only for the twelve proved W13_NOMINAL_BAND_G_REJECTED events under exact identity, numerical-equality, lineage and transaction proof. Do not perform historical snapshot/reference rewrite."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/model_lifecycle_audit.py",
+      "tests/test_model_version_audit.py"
+    ],
+    "purpose": "Distinguish immutable definition-reference ownership from later disposition/evidence-event ownership for the exact twelve proved historical events without weakening general lifecycle integrity.",
+    "required_semantics": [
+      "Permit owner divergence only when candidate identity is unchanged, numerical definition is provably identical, immutable definition hash/lineage is intact, and the later disposition/evidence event has exact valid transaction proof.",
+      "Require the event owner to be a lawful successor/disposition owner for the same candidate; foreign owners, changed definitions, missing lineage, missing transaction proof, extra events or hash mismatch must fail closed.",
+      "Preserve the exact twelve W13_NOMINAL_BAND_G_REJECTED events and their V32 immutable definition references / V33 disposition-event ownership as historical truth.",
+      "Do not rewrite the 25 historical snapshots, 300 propagated references, old DONE receipts, old grants, retry history/counters, scientific outputs or model numerical definitions.",
+      "Do not add a broad reference-rebinding exemption or generic owner-mismatch bypass."
+    ],
+    "acceptance": [
+      "The existing terminal lifecycle audit passes for the exact proven twelve-event case.",
+      "Negative tests reject changed numerical definitions, foreign disposition owners, missing/altered lineage/hash/transaction proof, unrecognized extra events and unrelated owner mismatches.",
+      "Existing model full regressions, full lifecycle, dependencies/references/ownership and other selected terminal checks pass without suppression.",
+      "Exact pushed-SHA CI passes before COMPLETE/ACK.",
+      "The existing Job4-only Jev fallback remains truthful and may activate only after all deterministic terminal gates pass and the same independent reviewer still reports no remaining named material scientific path."
+    ]
+  },
+  "forbidden": [
+    "historical snapshot/reference/hash/DONE rewrite",
+    "new event taxonomy or synthetic economic events",
+    "new checker/controller",
+    "policy/workflow/Skill/permission changes",
+    "gate relaxation or suppressed failures",
+    "new Task/lock/writer/reviewer/preflight",
+    "retry-budget reset",
+    "scientific replay or parameter change",
+    "Candidate adoption/Freeze/production",
+    "Job5/Job6 or 2026 access",
+    "source/PIT certification by assertion"
+  ],
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "same_reviewer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "allow_terminal_closure_when_all_existing_conditions_pass": true
+  },
+  "consumption": {
+    "count": 0
+  }
+}
