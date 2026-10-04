@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: JOB4_W14_P1_HISTORICAL_OWNER_REFERENCE_DECISION_REQUIRED; actual11checks9PASS2FAIL; twelve disposition events have V33 event owner versus V32 immutable definition references; evidence RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md and canonical JSON w14_terminal_lifecycle_blocker; current F2/F3 do not authorize lifecycle owner semantics/source repair; original snapshots/DONE retained; no COMPLETE ACK
+executor_status: ACTIVE
+executor_note: USER_APPROVED_OPTION1_W14_HISTORICAL_OWNER_SEMANTICS_REPAIR; TWO_FILES_ONLY; PRESERVE_HISTORY; SAME_TASK_LOCK_WRITER_REVIEWER; NO_SECOND_PREFLIGHT
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -114,6 +114,11 @@ w14_f3_terminal_unit_projection_grant_blob: c72eee1a64d65aac673766693705411af3e1
 w14_f3_terminal_unit_projection_original_authorization_blob: fec8cd64b20a5e50b14b06a13a19386ba0f5241b
 w14_f3_terminal_unit_projection_grant_publication_commit: eb185f98b33078edeb37f16f36014a1a909b05e4
 w14_f3_terminal_unit_projection_checkpoint: e740e3712ed390935ea9e348ef15a3e229bcf176
+w14_historical_owner_semantics_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-historical-owner-semantics-repair-authorization.json
+w14_historical_owner_semantics_authorization_id: JOB4_W14_HISTORICAL_OWNER_SEMANTICS_20261004
+w14_historical_owner_semantics_grant_consumed: false
+w14_historical_owner_semantics_observed_main_head: a41b6d471ecf51c79f9a5034a3968d3a8329980d
+w14_historical_owner_semantics_pending_dispatch_head: a2846e18ca087016486de8d575ab694ab171b57d
 execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json
 execution_plan_blob: 1cea4d019902ae676b8f87a58d4a94c905c366a8
 execution_plan_version: 124
