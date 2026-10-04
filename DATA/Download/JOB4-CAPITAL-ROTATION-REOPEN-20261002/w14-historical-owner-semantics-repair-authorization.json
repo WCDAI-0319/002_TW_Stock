@@ -68,6 +68,26 @@
     "allow_terminal_closure_when_all_existing_conditions_pass": true
   },
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "c7c81a2492c12c02d7bfc15d88d451536a2b6f7f",
+    "expected_dispatch_head": "01a05372ae3bfa1bca736a9838a14c488a26952a",
+    "consumed_at_utc": "2026-10-04T10:23:36.242377+00:00",
+    "main_checkpoint": "e440da0bdabe202cba182044b92bc70aaa061f57",
+    "changed_main_paths": [
+      "tests/test_model_version_audit.py",
+      "tools/model_lifecycle_audit.py"
+    ],
+    "source_before_git_blobs": {
+      "tools/model_lifecycle_audit.py": "ddd4801ed7a6bc9d9514d97c1f9fc25312f17a6e",
+      "tests/test_model_version_audit.py": "c28b1043600046d3d060e6fd8efa173e2f0a2161"
+    },
+    "source_after_git_blobs": {
+      "tools/model_lifecycle_audit.py": "c3ae4e4a1db6bd077891dfc9f51134f518132bee",
+      "tests/test_model_version_audit.py": "dee9d3638db088c76e09f900012710eb5ac2684c"
+    },
+    "no_preflight": true,
+    "no_new_writer": true,
+    "no_new_reviewer": true,
+    "no_retry_reset": true
   }
 }
