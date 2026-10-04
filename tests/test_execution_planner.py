@@ -1067,6 +1067,148 @@ class TerminalReferenceGrantTests(unittest.TestCase):
         with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
 
 
+class RetryRegistrationSuccessorTests(unittest.TestCase):
+    """Real one-use Git successor objects retain the previous four-file proof."""
+    def setUp(self):
+        self.old=TerminalReferenceGrantTests();self.old.setUp()
+        self.addCleanup(self.old.doCleanups)
+        self.fixture=self.old.fixture;self.root=self.old.root;self.plan=self.fixture.plan
+        self.prefix='w14_retry_registration_successor'
+        self.paths={'tools/execution_planner.py','tests/test_execution_planner.py'}
+        self.path='DATA/Download/'+self.plan['binding']['task_id']+'/w14-retry-registration-successor-repair-authorization.json'
+        self.pending=self.old.proof[self.old.prefix+'_consumption_commit']
+        b=self.plan['binding'];self.observed=self.old.checkpoint
+        self.grant=dict(schema_version=1,kind='USER_EXPLICIT_SAME_LOCK_SUCCESSOR_REPAIR_AUTHORIZATION',
+            authorization_id='EXACT_RETRY_SUCCESSOR',task_id=b['task_id'],input_blob=b['input_blob'],
+            base_commit=b['base_commit'],original_lock_commit=self.fixture.lock,
+            executor_thread_id=b['executor_thread_id'],execution_checkout=b['execution_checkout'],target_repo=b['target_repo'],
+            observed_main_head=self.observed,pending_dispatch_head=self.pending,scientific_source_checkpoint=self.observed,
+            current_plan=dict(path=self.old.ref['execution_plan_path'],publication_commit=self.fixture.publication,
+                version=self.plan['version'],blob=self.old.ref['execution_plan_blob'],sha256=self.plan['plan_sha256']),
+            user_authority=dict(source='DIRECT_USER_MESSAGE',original_user_message='Go',approved_context='Exact same-lock two-file proof composition.'),
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(self.paths)),
+            no_new_top_level_task=True,no_second_preflight=True,no_retry_budget_reset=True,consumption=dict(count=0))
+        self.state=copy.deepcopy(self.fixture.state)
+        self.state.update({self.prefix+'_grant':self.path,self.prefix+'_authorization_id':self.grant['authorization_id'],
+            self.prefix+'_grant_consumed':'false',self.prefix+'_observed_main_head':self.observed,
+            self.prefix+'_pending_dispatch_head':self.pending})
+        self.save_json(self.path,self.grant);self.publication=self.publish_tree(self.pending,'successor grant')
+        original=self.fixture.git('rev-parse',self.publication+':'+self.path)
+        before={p:self.fixture.git('rev-parse',self.observed+':'+p) for p in self.paths}
+        for path in self.paths:self.fixture.save(path,'next registered proof source\n')
+        self.fixture.git('read-tree',self.observed);self.fixture.git('add',*sorted(self.paths))
+        tree=self.fixture.git('write-tree')
+        self.checkpoint=self.fixture.git('commit-tree',tree,'-p',self.observed,'-m','two-file successor')
+        self.receipt=copy.deepcopy(self.grant)
+        self.receipt['consumption']=dict(count=1,original_authorization_blob=original,
+            expected_dispatch_head=self.publication,main_checkpoint=self.checkpoint,changed_main_paths=sorted(self.paths),
+            source_before_git_blobs=before,source_after_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in self.paths})
+        self.proof={**self.old.proof,self.prefix+'_grant':self.path,self.prefix+'_grant_publication_commit':self.publication,
+            self.prefix+'_original_authorization_blob':original,self.prefix+'_authorization_id':self.grant['authorization_id']}
+        self.republish()
+
+    def save_json(self,path,value):self.fixture.save(path,json.dumps(value,indent=2)+'\n')
+    def publish_tree(self,parent,message):
+        self.fixture.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+        self.fixture.git('read-tree',parent);self.fixture.git('add',self.path,'CENTRAL/CODEX_JOB_STATE.md')
+        return self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',parent,'-m',message)
+    def republish(self):
+        self.save_json(self.path,self.receipt);blob=self.fixture.git('hash-object','-w',self.path)
+        self.state.update({self.prefix+'_grant_blob':blob,self.prefix+'_grant_consumed':'true',
+            self.prefix+'_original_authorization_blob':self.proof[self.prefix+'_original_authorization_blob'],
+            self.prefix+'_grant_publication_commit':self.publication,self.prefix+'_checkpoint':self.checkpoint})
+        commit=self.publish_tree(self.publication,'consume successor once')
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':commit})
+    def verify(self):return planner._terminal_reference_repair(self.root,self.plan,self.proof)
+
+    def test_complete_old_and_new_source_chain_accepts(self):
+        replacements,base,paths=self.verify()
+        self.assertEqual(self.old.observed,base);self.assertEqual(planner.TERMINAL_REFERENCE_PATHS,paths)
+        for path in paths:self.assertEqual(self.fixture.git('hash-object','--path='+path,path),replacements[path])
+
+    def test_missing_foreign_stale_or_altered_exact_successor_proof_rejects(self):
+        for key in (self.prefix+'_grant_blob',self.prefix+'_original_authorization_blob',
+                    self.prefix+'_consumption_commit',self.prefix+'_authorization_id',self.prefix+'_grant'):
+            with self.subTest(key=key):
+                for change in ('missing','foreign'):
+                    proof=copy.deepcopy(self.proof)
+                    if change=='missing':proof.pop(key)
+                    else:proof[key]='c'*40
+                    with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.plan,proof)
+
+    def test_unconsumed_duplicate_or_boolean_consumption_rejects(self):
+        for count in (0,2,True):
+            with self.subTest(count=count):
+                self.receipt['consumption']['count']=count;self.republish()
+                with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_source_drift_and_third_path_reject(self):
+        original=(self.root/'tools/execution_planner.py').read_text()
+        self.fixture.save('tools/execution_planner.py','unauthorized drift\n')
+        with self.assertRaises(planner.PlanError):self.verify()
+        self.fixture.save('tools/execution_planner.py',original)
+        self.receipt['consumption']['changed_main_paths'].append('tools/third.py');self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_retry_state_owner_or_old_grant_rewrite_reject(self):
+        original=copy.deepcopy(self.state)
+        for field in ('retry_accounting_b64','executor_thread_id',self.old.prefix+'_grant_blob'):
+            with self.subTest(field=field):
+                self.state={**original,field:'reset-or-foreign'};self.republish()
+                with self.assertRaises(planner.PlanError):self.verify()
+        self.state=original;self.republish()
+        self.fixture.save(self.old.path,'rewritten old grant')
+        commit=self.publish_tree(self.publication,'extra prior grant rewrite')
+        # Even an altered old grant in the exact consumed tree must reject.
+        self.fixture.git('read-tree',commit);self.fixture.git('add',self.old.path)
+        tree=self.fixture.git('write-tree')
+        self.proof[self.prefix+'_consumption_commit']=self.fixture.git('commit-tree',tree,'-p',self.publication,'-m','old grant rewritten')
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_published_grant_duplicate_keys_reject(self):
+        text=json.dumps(self.receipt);text=text[:-1]+',"consumption":{"count":1}}'
+        self.fixture.save(self.path,text)
+        blob=self.fixture.git('hash-object','-w',self.path);self.state[self.prefix+'_grant_blob']=blob
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':self.publish_tree(self.publication,'duplicate receipt')})
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_stale_published_plan_and_original_authority_change_reject(self):
+        bad=copy.deepcopy(self.plan);bad['goal']='different original authority'
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,bad,self.proof)
+        self.receipt['current_plan']['blob']='c'*40;self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+
+class CheckedRetryRegistrationCompositionTests(unittest.TestCase):
+    def test_checked_entrypoint_forwards_only_verified_terminal_successor(self):
+        fixture=RetryAppendAuthorityTests();fixture.setUp();self.addCleanup(fixture.tearDown)
+        fixture.git('update-ref','refs/remotes/origin/gpt-dispatch',fixture.proof['retry_journal_append_consumption_commit'])
+        fixture.save_json('CENTRAL/ACTIVE_JOB_CONTRACT.json',{'current_task':fixture.proof})
+        md={**metadata(),'dispatch_base_commit':fixture.base,'execution_checkout':str(fixture.root)}
+        text=''.join(k+': '+v+'\n' for k,v in md.items())+'\n```execution-intent\n'+json.dumps(intent())+'\n```\n'
+        original_git=planner._git
+        def git(root,*args):
+            if args==('cat-file','blob',fixture.binding['input_blob']):return text
+            if args[0]=='show' and args[-1].endswith(':CENTRAL/CODEX_JOB_STATE.md'):
+                return original_git(root,*args)+'\ningress: DATA/fixture-ingress.md\n'
+            if args[0]=='rev-parse' and args[-1].endswith(':DATA/fixture-ingress.md'):return 'c'*40
+            return original_git(root,*args)
+        replacements={'tools/execution_planner.py':'d'*40};base='e'*40
+        # The disposable Git fixture contains authority objects; immutable
+        # policy/check definitions are supplied by the existing test root.
+        derived=planner.verify_derived_plan
+        with patch.object(planner,'_policy',return_value=planner._policy(ROOT)),patch.object(planner,'_git',side_effect=git),\
+             patch.object(planner,'verify_derived_plan',side_effect=lambda root,plan:derived(ROOT,plan)),\
+             patch.object(planner,'_terminal_reference_repair',return_value=(replacements,base,planner.TERMINAL_REFERENCE_PATHS)) as successor,\
+             patch.object(planner,'_retry_append_repair',return_value=({},fixture.base,planner.RETRY_APPEND_PATHS)) as previous:
+            result=planner.checked_retry_registration(fixture.root,fixture.after,'NEW',
+                fixture.proof['retry_journal_append_consumption_commit'],fixture.publication,fixture.plan['units_by_id']['NEW']['argv'])
+            self.assertEqual(fixture.event['definition'],result['definition'])
+            successor.assert_called_once()
+            self.assertEqual(replacements,previous.call_args.kwargs['successor_replacements'])
+            self.assertEqual(base,previous.call_args.kwargs['successor_base'])
+
+
 class NativePlanIntegrationTests(unittest.TestCase):
     """Real Git/PowerShell boundaries; native journal is disposable schema data."""
     def fixture(self):

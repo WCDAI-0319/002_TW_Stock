@@ -1053,7 +1053,9 @@ def checked_retry_registration(root, ledger, unit_id, publication, grant_publica
         if (pointer.get('retry_journal_append_grant_publication_commit') != grant_publication
                 or pointer.get('retry_journal_append_grant_blob') != live.get('retry_journal_append_grant_blob')):
             raise PlanError('retry registration exact consumed capability proof missing')
-        _retry_append_repair(root,plan,pointer)
+        terminal_replacements, terminal_base, _ = _terminal_reference_repair(root,plan,pointer)
+        _retry_append_repair(root,plan,pointer,
+            successor_replacements=terminal_replacements, successor_base=terminal_base)
     else:
         raise PlanError('retry registration capability consumption state missing')
     return {'definition':definition, 'plan_blob':state['execution_plan_blob'],
@@ -1140,10 +1142,135 @@ TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py
     'tests/test_execution_planner.py', 'tests/test_workflow_skill_integration_v2.py'}
 
 
+def _retry_registration_successor_repair(root, plan, proof):
+    """Verify one exact two-file successor without changing any old receipt."""
+    prefix='w14_retry_registration_successor'
+    publication=proof.get(prefix+'_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(prefix+'_') for k in proof):
+            raise PlanError('retry registration successor publication missing')
+        return {},None,set()
+    from tools.job_controller import _decision_json
+    paths={'tools/execution_planner.py','tests/test_execution_planner.py'}
+    binding=plan['binding'];path=proof.get(prefix+'_grant')
+    if path!='DATA/Download/'+binding['task_id']+'/w14-retry-registration-successor-repair-authorization.json':
+        raise PlanError('retry registration successor ingress owner mismatch')
+    try:
+        verify_plan(plan)
+        grant=_decision_json(_exact_object(root,publication,path))
+        state=skill_router._parse_metadata(_exact_object(root,publication,'CENTRAL/CODEX_JOB_STATE.md'))
+        original_blob=_git(root,'rev-parse',publication+':'+path)
+        permit=grant.get('one_time_bounded_repair',{});allowed=permit.get('allowed_main_paths',[])
+        if (type(grant.get('schema_version')) is not int or grant['schema_version']!=1
+                or grant.get('kind')!='USER_EXPLICIT_SAME_LOCK_SUCCESSOR_REPAIR_AUTHORIZATION'
+                or grant.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('original_user_message')
+                or not grant['user_authority'].get('approved_context')
+                or grant.get('consumption')!={'count':0} or type(grant['consumption'].get('count')) is not int
+                or original_blob!=proof.get(prefix+'_original_authorization_blob')
+                or grant.get('authorization_id')!=proof.get(prefix+'_authorization_id')
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions']!=1 or len(allowed)!=2 or set(allowed)!=paths
+                or any(grant.get(k) is not True for k in ('no_new_top_level_task','no_second_preflight','no_retry_budget_reset'))):
+            raise PlanError('retry registration successor exact capability mismatch')
+        for key in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout','target_repo'):
+            if grant.get(key)!=binding[key]:raise PlanError('retry registration successor foreign grant: '+key)
+        if grant.get('original_lock_commit')!=proof.get('dispatch_lock_commit'):
+            raise PlanError('retry registration successor original lock mismatch')
+        expected={'status':'RUNNING','task_id':binding['task_id'],'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+            'execution_checkout':binding['execution_checkout'],prefix+'_grant':path,
+            prefix+'_authorization_id':grant['authorization_id'],prefix+'_grant_consumed':'false',
+            prefix+'_observed_main_head':grant.get('observed_main_head'),
+            prefix+'_pending_dispatch_head':grant.get('pending_dispatch_head')}
+        if (any(state.get(k)!=v for k,v in expected.items())
+                or state.get('executor_status') not in {'ACTIVE','INTERRUPTED','PENDING'}):
+            raise PlanError('retry registration successor coordinator binding mismatch')
+        preserved=grant.get('current_plan',{})
+        original_plan=_decision_json(_exact_object(root,preserved.get('publication_commit'),preserved.get('path')))
+        if (set(preserved)!={'path','blob','version','sha256','publication_commit'}
+                or type(preserved.get('version')) is not int
+                or preserved.get('path')!='TEMPORARY/'+binding['task_id']+'/execution-plan.json'
+                or preserved['path']!=state.get('execution_plan_path')
+                or _git(root,'rev-parse',publication+':'+preserved['path'])!=preserved['blob']
+                or _git(root,'rev-parse',preserved['publication_commit']+':'+preserved['path'])!=preserved['blob']
+                or preserved['blob']!=state.get('execution_plan_blob')
+                or str(preserved['version'])!=state.get('execution_plan_version')
+                or preserved['sha256']!=state.get('execution_plan_sha256') or original_plan['binding']!=binding
+                or original_plan['version']!=preserved['version'] or original_plan['plan_sha256']!=preserved['sha256']):
+            raise PlanError('retry registration successor current canonical plan mismatch')
+        verify_plan(original_plan)
+        for key in ('goal','priorities','authority_envelope','hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan'):
+            if plan[key]!=original_plan[key]:raise PlanError('retry registration successor original authority changed')
+        if (plan['ledger']['executions'][:len(original_plan['ledger']['executions'])]!=original_plan['ledger']['executions']
+                or any(plan['ledger']['units'].get(k)!=v for k,v in original_plan['ledger']['units'].items() if v.get('state')=='DONE')):
+            raise PlanError('retry registration successor original completed receipts changed')
+        pending=grant['pending_dispatch_head']
+        pending_state=skill_router._parse_metadata(_exact_object(root,pending,'CENTRAL/CODEX_JOB_STATE.md'))
+        activity={'executor_status','executor_note','executor_checkpoint'}
+        if (set(_git(root,'diff','--name-only',pending,publication).splitlines())-{'CENTRAL/CODEX_JOB_STATE.md',path}
+                or {k:v for k,v in pending_state.items() if k not in activity and not k.startswith(prefix+'_')}
+                    !={k:v for k,v in state.items() if k not in activity and not k.startswith(prefix+'_')}
+                or _git(root,'rev-parse',pending+':'+preserved['path'])!=preserved['blob']):
+            raise PlanError('retry registration successor pending authority changed')
+        commit=proof.get(prefix+'_consumption_commit')
+        receipt=_decision_json(_exact_object(root,commit,path));record=receipt.get('consumption',{})
+        consumed=skill_router._parse_metadata(_exact_object(root,commit,'CENTRAL/CODEX_JOB_STATE.md'))
+        parent=record.get('expected_dispatch_head')
+        if not isinstance(parent,str) or not re.fullmatch('[0-9a-f]{40}',parent):
+            raise PlanError('retry registration successor exact consumption parent missing')
+        parent_state=skill_router._parse_metadata(_exact_object(root,parent,'CENTRAL/CODEX_JOB_STATE.md'))
+        if (re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M)!=[parent]
+                or set(_git(root,'diff','--name-only',publication,parent).splitlines())-{'CENTRAL/CODEX_JOB_STATE.md'}
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines())!={'CENTRAL/CODEX_JOB_STATE.md',path}
+                or {k:v for k,v in parent_state.items() if k not in activity}!={k:v for k,v in state.items() if k not in activity}
+                or parent_state.get('executor_status')!='ACTIVE' or consumed.get('executor_status')!='ACTIVE'):
+            raise PlanError('retry registration successor consumption parent/activity mismatch')
+        fields={prefix+s for s in ('_grant_blob','_grant_consumed','_original_authorization_blob','_grant_publication_commit','_checkpoint')}
+        if ({k:v for k,v in receipt.items() if k!='consumption'}!={k:v for k,v in grant.items() if k!='consumption'}
+                or type(record.get('count')) is not int or record['count']!=1
+                or record.get('original_authorization_blob')!=original_blob
+                or _git(root,'rev-parse',commit+':'+path)!=proof.get(prefix+'_grant_blob')
+                or consumed.get(prefix+'_grant_consumed')!='true'
+                or consumed.get(prefix+'_grant_blob')!=proof.get(prefix+'_grant_blob')
+                or consumed.get(prefix+'_original_authorization_blob')!=original_blob
+                or consumed.get(prefix+'_grant_publication_commit')!=publication
+                or {k:v for k,v in consumed.items() if k not in fields}!={k:v for k,v in parent_state.items() if k not in fields}
+                or _git(root,'rev-parse',commit+':CENTRAL/CODEX_INPUT.md')!=binding['input_blob']
+                or _git(root,'rev-parse',commit+':'+preserved['path'])!=preserved['blob']):
+            raise PlanError('retry registration successor one-use or prior state changed')
+        for key,value in state.items():
+            if key.endswith('_grant') and not key.startswith(prefix+'_'):
+                if _git(root,'rev-parse',publication+':'+value)!=_git(root,'rev-parse',commit+':'+value):
+                    raise PlanError('retry registration successor prior consumed grant rewritten')
+        checkpoint=record.get('main_checkpoint');observed=grant.get('observed_main_head')
+        _exact_object(root,checkpoint,'tools/execution_planner.py');_exact_object(root,observed,'tools/execution_planner.py')
+        if (re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',checkpoint),re.M)!=[observed]
+                or set(_git(root,'diff','--name-only',observed,checkpoint).splitlines())!=paths
+                or set(record.get('changed_main_paths',[]))!=paths or len(record.get('changed_main_paths',[]))!=2
+                or consumed.get(prefix+'_checkpoint')!=checkpoint):
+            raise PlanError('retry registration successor exact two-file source delta mismatch')
+        before=record.get('source_before_git_blobs',{});after=record.get('source_after_git_blobs',{})
+        if set(before)!=paths or set(after)!=paths:raise PlanError('retry registration successor exact source pins missing')
+        for relative in paths:
+            if (_git(root,'rev-parse',observed+':'+relative)!=before[relative]
+                    or _git(root,'rev-parse',checkpoint+':'+relative)!=after[relative]
+                    or _git(root,'hash-object','--path='+relative,relative)!=after[relative]
+                    or (Path(root)/relative).is_symlink()):
+                raise PlanError('retry registration successor protected source drift: '+relative)
+        return after,observed,paths
+    except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
+        if isinstance(error,PlanError):raise
+        raise PlanError('retry registration successor proof unavailable/invalid: '+str(error)) from error
+
+
 def _terminal_reference_repair(root, plan, proof):
     """Verify the exact one-use successor; preserve all earlier repair owners."""
     prefix = 'w14_review_terminal_reference'; publication = proof.get(prefix + '_grant_publication_commit')
-    if not publication: return {}, None, set()
+    if not publication:
+        if any(k.startswith('w14_retry_registration_successor_') for k in proof):
+            raise PlanError('retry registration successor prior terminal proof missing')
+        return {}, None, set()
     from tools.job_controller import _decision_json
     binding = plan['binding']; path = proof.get(prefix + '_grant')
     if path != 'DATA/Download/' + binding['task_id'] + '/w14-independent-review-terminal-reference-authorization.json':
@@ -1255,13 +1382,19 @@ def _terminal_reference_repair(root, plan, proof):
         replacements = {}; before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
         if set(before) != TERMINAL_REFERENCE_PATHS or set(after) != TERMINAL_REFERENCE_PATHS:
             raise PlanError('terminal reference exact source pins incomplete')
+        successor,successor_base,_=_retry_registration_successor_repair(root,plan,proof)
         for relative in TERMINAL_REFERENCE_PATHS:
+            expected=after[relative]
+            if relative in successor:
+                if _git(root,'rev-parse',successor_base+':'+relative)!=expected:
+                    raise PlanError('retry registration successor before-source drift: '+relative)
+                expected=successor[relative]
             if (_git(root,'rev-parse',observed+':'+relative) != before[relative]
                     or _git(root,'rev-parse',checkpoint+':'+relative) != after[relative]
-                    or _git(root,'hash-object','--path='+relative,relative) != after[relative]
+                    or _git(root,'hash-object','--path='+relative,relative) != expected
                     or (Path(root)/relative).is_symlink()):
                 raise PlanError('terminal reference protected source drift: ' + relative)
-            replacements[relative] = after[relative]
+            replacements[relative] = expected
         return replacements, observed, TERMINAL_REFERENCE_PATHS
     except (subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
         if isinstance(error, PlanError): raise
