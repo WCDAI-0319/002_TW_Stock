@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 125,
+  "version": 126,
   "amendments": [
     {
       "version": 2,
@@ -1520,6 +1520,18 @@
       "invalidated": [],
       "invalidated_checks": [
         "SKILLS/validation/SKILL.md:model_full_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 126,
+      "parent_plan_sha256": "1b4989f47f7d8dba52022da72876bfdd33eda65d6beea12e64b96ebc0b2e58ff",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact authorized terminal CI sparse recovery successor; preserve original scientific units and all counters",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
       ],
       "added": [],
       "subject_unit_id": null
@@ -28272,7 +28284,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "202c9daa72a0b60f6677750a27c6173b8de5275af75e0dfb50356ab8fddc6ce6",
+      "fingerprint": "85cde92c94b39b0671c1641166786b863c8c2e84f846523cf116812597ef4272",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -34226,5 +34238,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "1b4989f47f7d8dba52022da72876bfdd33eda65d6beea12e64b96ebc0b2e58ff"
+  "plan_sha256": "b5e93349a5ee8d92ed5df3c20c82b486c012b3da79d326ad4e7d09b76b1e0899"
 }
