@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 120,
+  "version": 123,
   "amendments": [
     {
       "version": 2,
@@ -1469,6 +1469,36 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "MODEL_COMPOSITION_WRITER"
+    },
+    {
+      "version": 121,
+      "parent_plan_sha256": "74b3a2792cc5b66ff14d82fe4750620d2f0abdab723c8aae085c89884a8c86fb",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual same sole reviewer final F2 delta recorded; genuine83dispositions resolve410missingbindings with all numeric/history/protections preserved. New terminal Skill scope seam F3 requires exact source decision; no scientific exhaustion or terminal PASS inferred.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_INDEPENDENT_REVIEW_RESOLUTION"
+    },
+    {
+      "version": 122,
+      "parent_plan_sha256": "badd509fc456473af77cafd3643e07854a05738cfc8319c5a71711e587f38158",
+      "kind": "LOCAL_RETRY",
+      "reason": "Refresh only invalidated NEW full source observation:322events61snapshots,all scientific output/old catalog/coverage sources covered,zero unbound Candidate deltas. Canonical lifecycle body has one root Task owner; this observation is not a full terminal PASS. Distinct verified terminal Skill scope blocker remains.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION"
+    },
+    {
+      "version": 123,
+      "parent_plan_sha256": "db61cf280622de699cf73dd28e917b1dda618dea598869479afa7ec9e289a1d1",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual new gate observation closes F1/F2 evidence,retains truthful Jev unavailable conditionalfallback,records independently corroborated existing terminal scope failure and exact new source decision. Register previously missing5compiled artifact metadata using existing originals; no copied or regenerated artifacts. No terminal PASS/CI/ACK claimed.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_CLOSURE_GATES_OBSERVATION"
     }
   ],
   "units": [
@@ -32681,83 +32711,84 @@
         }
       },
       "W14_INDEPENDENT_REVIEW_RESOLUTION": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "independent_review_resolution": {
             "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
             "hash_mode": "UTF8_LF",
-            "sha256": "d54ff1d660561f1a69a8aafc87a9d9f5ae0352f7a901846036da430d126bdf0d",
+            "sha256": "984589d0ae034b0d844696960c056192575e4647493628c78536e7803e6bb36e",
             "requires_model_version": false,
             "reviewers": 1,
-            "reviewer_role": "READ_ONLY",
             "same_reviewer_reused": true,
-            "F1_scientific_cost_gap_resolved": true,
+            "F1_resolved": true,
+            "F2_resolved": true,
             "open_material_findings": [
-              "F2"
+              "F3_TERMINAL_SKILL_SCOPE"
             ],
+            "no_named_material_scientific_path": true,
             "job_complete": false
           }
         },
-        "output_fingerprint": "e500301f1fb31208af24cf27669b3f10e35f396e071db731871071f26b475248",
+        "output_fingerprint": "ee9008d0ce9eb8a02b37f137bad4c28116a0d40d27ec0fa5eb61428f415fbb19",
         "consumed_inputs": {
-          "resolution": "6c06c2a26cf7050e19ae0a5febb755628954f312232eb5913ec5fb3d837bfba4",
-          "resolution:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json": "65828d178252ca5f40fb8e594e03e13b2a5d8eee1d211ce62a1a71d3867d71f6",
-          "disposition": "366cc79bddf1966c74f428925faaeeaec4fec55a51226cead5f9cc18b64eb0b4",
-          "disposition:file:MODEL/modules/Select/V16/MODULE_VERSION.json": "1f0a8673c9dc5451266a0e52fcd34c6df9113fc9d107384075d61c70a97015ff",
-          "disposition:file:MODEL/modules/Entry/V19/MODULE_VERSION.json": "6804f5a83bc96fcfa9124a246f42fd5b046d81f27be0bcb1ee571e13e6050806",
-          "disposition:file:MODEL/modules/Exit/V24/MODULE_VERSION.json": "6b13e9c5f9721a69687ee017aed6f768b48f3b8e673baf4a73e679b59a379869",
-          "disposition:file:MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": "8c6cd3e9430e65a7996aefa5757a32f44b253160bc829f9084e8bbd5e396eb7e",
-          "disposition:file:MODEL/modules/Sizing/V22/MODULE_VERSION.json": "38350d58761c271933bef4af368170940dd6eb39061e48549522aa1904a1c3d2",
-          "disposition:file:MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": "f89e57dad2e0ae8a5e7556376a3f0e93751d7375c11ae6a6e0e9ba4dd6403e89",
-          "disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "c45df7ec8f2c2639ba281c4db7c160d877475d8de42186ae31fb8e0b0d0223bd"
+          "resolution": "331f2382a6c3648d83366df7fe90ae32743881550b2daa98e1d2adf21f35a729",
+          "resolution:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json": "f8be8f8d898b12135cde386f60066f94a31c0403bec23c31fd744be92d49c619",
+          "disposition": "fc0a3f7f1697783bc8b395264ba3beff5dc712fd90bfa5f2ce8bb871af0cf294",
+          "disposition:file:MODEL/modules/Select/V16/MODULE_VERSION.json": "c04e67bef652aa50c54986eeba96a05005cf709fd3a040ab90d91458af044ec8",
+          "disposition:file:MODEL/modules/Entry/V19/MODULE_VERSION.json": "6836e3d79e5bfb3ed483c9b2b345da283d4174bebab550d181f250f9edde4ae2",
+          "disposition:file:MODEL/modules/Exit/V24/MODULE_VERSION.json": "720d18ca16484de1d0143b415c515b57a721b6678203a3c3c8e5bb123a66c8fa",
+          "disposition:file:MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": "baa9dbca60d3e331a656a559dd3d84afa430d445faefcc8096ff47162c1cb3ff",
+          "disposition:file:MODEL/modules/Sizing/V22/MODULE_VERSION.json": "0fa2dfa3d523f10eb12736c2e581ee452afdc591b563345213848c5f0cecfb11",
+          "disposition:file:MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": "77a9db05d49f073f022d1e6886d1ae94ae79e2bea40302c8f0690b2f8bb33d05",
+          "disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "de8c10df498bd2f6a94e572bc42a62be137181397ab9602086caf8c00d383e0a"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 114,
+        "plan_version": 120,
         "material_effects": {
-          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "051a5ea1c633f92d250c960a69b54b3bc74fe4ef4d46893a0075a5deba14b53d"
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "1575557030a8fdb74c62ef05d230ed3df0fc36efe0de67bd0eb8be70677c2a56"
         },
         "material_text_identities": {
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "d54ff1d660561f1a69a8aafc87a9d9f5ae0352f7a901846036da430d126bdf0d"
+            "sha256": "984589d0ae034b0d844696960c056192575e4647493628c78536e7803e6bb36e"
           }
         },
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-          "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+          "turn_id": "01a10573-30b4-7572-b719-29cc8220a8b3",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
       },
       "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION": {
-        "state": "WAIT_INPUT",
+        "state": "DONE",
         "outputs": {
           "full_source_lifecycle_observation": {
             "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
             "hash_mode": "UTF8_LF",
-            "sha256": "2e83a7f8c6b10ef6ed628930379573bd542389b0d63147e971bc6aa8eadbc183",
+            "sha256": "e6bc0ba2ea56b158938631b02b4e2026c2e199b9a8a93f96901d23b092650fe5",
             "requires_model_version": false,
             "observation_complete": true,
             "source_formation_component": "PASS",
-            "reverse_completeness_manual": "FAIL",
-            "unbound_candidate_deltas": 410,
+            "reverse_completeness_manual": "PASS",
+            "unbound_candidate_deltas": 0,
             "full_terminal_lifecycle_verified": false,
             "job_complete": false
           }
         },
-        "output_fingerprint": "25ca8fddab3c5e2cd48003417c9d45350f6e09c7e4390ecfb6c4c05d2dc11f3f",
+        "output_fingerprint": "07368d6b0c15291170e0d4966dd4db21efa910b64de22353ea942926edaaa2dc",
         "consumed_inputs": {
-          "new_disposition": "366cc79bddf1966c74f428925faaeeaec4fec55a51226cead5f9cc18b64eb0b4",
-          "new_disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "c45df7ec8f2c2639ba281c4db7c160d877475d8de42186ae31fb8e0b0d0223bd",
-          "new_review": "e500301f1fb31208af24cf27669b3f10e35f396e071db731871071f26b475248",
-          "new_review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "051a5ea1c633f92d250c960a69b54b3bc74fe4ef4d46893a0075a5deba14b53d"
+          "new_disposition": "fc0a3f7f1697783bc8b395264ba3beff5dc712fd90bfa5f2ce8bb871af0cf294",
+          "new_disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "de8c10df498bd2f6a94e572bc42a62be137181397ab9602086caf8c00d383e0a",
+          "new_review": "ee9008d0ce9eb8a02b37f137bad4c28116a0d40d27ec0fa5eb61428f415fbb19",
+          "new_review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "1575557030a8fdb74c62ef05d230ed3df0fc36efe0de67bd0eb8be70677c2a56"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -32766,80 +32797,81 @@
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 115,
+        "plan_version": 121,
         "material_effects": {
-          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": "c07eaf065f1a7b336909b0c75ae0b2b0959d7a848399954ff39841f8ea8fafef",
-          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": "c1c708b3c90d06e0ddc7a4537d70d52993e39630568820ac146d554c03e7b7e7",
-          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": "ce2320cb47b8639779f5a8099b64ae636802674fe12aae07043f6bb08d31f1d3"
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": "8b3efcca678ff13073667d4fcbf29a4928874a03cefbfdd88a2c9b3b4771fd9c",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": "5953b4949fa9d1e9c93465a4d859866ee375fa31e443c6ddc9d18d7c142268d6",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": "06a5ea490d0aa5322050f2b86dc28eab6fd3b9580a3e9e59380d772adbd87dff"
         },
         "material_text_identities": {
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "15bfcdc84b2010be75a9872b4ef9a9d1cf42a0460b19a0cd4bfb0ab67248dda0"
+            "sha256": "b020e3292b1f3fed22ed6b81bb091430687213b6dee4862a691e9e0e84a3ded2"
           },
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "8a14d36b645d29c12a2965b3ed951dceb4375f263a1fb3490e1a5e6d2dcdb788"
+            "sha256": "576ca7528adb8210818044d58b84bf9bee981de170be38334d79e8852d7ece72"
           },
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "2e83a7f8c6b10ef6ed628930379573bd542389b0d63147e971bc6aa8eadbc183"
+            "sha256": "e6bc0ba2ea56b158938631b02b4e2026c2e199b9a8a93f96901d23b092650fe5"
           }
         },
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-          "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+          "turn_id": "01a10573-30b4-7572-b719-29cc8220a8b3",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
       },
       "W14_CLOSURE_GATES_OBSERVATION": {
-        "state": "WAIT_INPUT",
+        "state": "DONE",
         "outputs": {
           "closure_gates_observation": {
             "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
             "hash_mode": "UTF8_LF",
-            "sha256": "db0f81d449a81b79a73ca886ddb812e7f765c7aa9a59376fd2148f710e6abb20",
+            "sha256": "195855d0ae276e0b4b0e81afd34a7307991bc19a670faa54eeab03259b700d38",
             "requires_model_version": false,
             "observation_complete": true,
             "closure_complete": false,
-            "model_evidence_decision_required": true,
+            "model_evidence_decision_required": false,
+            "terminal_scope_source_decision_required": true,
             "Jev_state": "SKIPPED",
             "job_complete": false
           }
         },
-        "output_fingerprint": "86faeaddf29d6f66b4d78c60ddc7aed236dfa974d5cb9ca76ef9e3b54188e66d",
+        "output_fingerprint": "bb85daa7f5eb4a887b257539a0c063fc61981713208ee1098cdf10a02e0b64e2",
         "consumed_inputs": {
-          "lifecycle": "25ca8fddab3c5e2cd48003417c9d45350f6e09c7e4390ecfb6c4c05d2dc11f3f",
-          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": "c07eaf065f1a7b336909b0c75ae0b2b0959d7a848399954ff39841f8ea8fafef",
-          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": "c1c708b3c90d06e0ddc7a4537d70d52993e39630568820ac146d554c03e7b7e7",
-          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": "ce2320cb47b8639779f5a8099b64ae636802674fe12aae07043f6bb08d31f1d3",
-          "review": "e500301f1fb31208af24cf27669b3f10e35f396e071db731871071f26b475248",
-          "review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "051a5ea1c633f92d250c960a69b54b3bc74fe4ef4d46893a0075a5deba14b53d"
+          "lifecycle": "07368d6b0c15291170e0d4966dd4db21efa910b64de22353ea942926edaaa2dc",
+          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": "8b3efcca678ff13073667d4fcbf29a4928874a03cefbfdd88a2c9b3b4771fd9c",
+          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": "5953b4949fa9d1e9c93465a4d859866ee375fa31e443c6ddc9d18d7c142268d6",
+          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": "06a5ea490d0aa5322050f2b86dc28eab6fd3b9580a3e9e59380d772adbd87dff",
+          "review": "ee9008d0ce9eb8a02b37f137bad4c28116a0d40d27ec0fa5eb61428f415fbb19",
+          "review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "1575557030a8fdb74c62ef05d230ed3df0fc36efe0de67bd0eb8be70677c2a56"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 116,
+        "plan_version": 122,
         "material_effects": {
-          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json": "dbebc06305b4a14488a19fc9586d9a195f76a811c85afb6500b7019a44c84bce"
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json": "fc173708aa568876ca1b71858076e0eb603b9879bfcb4bc9494e15bf86f9453b"
         },
         "material_text_identities": {
           "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "db0f81d449a81b79a73ca886ddb812e7f765c7aa9a59376fd2148f710e6abb20"
+            "sha256": "195855d0ae276e0b4b0e81afd34a7307991bc19a670faa54eeab03259b700d38"
           }
         },
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-          "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+          "turn_id": "01a10573-30b4-7572-b719-29cc8220a8b3",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
@@ -33837,6 +33869,47 @@
           "lineage": "55926de25e027ceef69bba7aafbd276e6e963918ea204d7d8a7f71885496123d",
           "lineage:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w3-score-lineage.json": "e25fe0d56e8d7d11305358dcc854960d8a47c38058a98e874a7612e7300a427d"
         }
+      },
+      {
+        "unit_id": "W14_INDEPENDENT_REVIEW_RESOLUTION",
+        "plan_version": 120,
+        "output_fingerprint": "ee9008d0ce9eb8a02b37f137bad4c28116a0d40d27ec0fa5eb61428f415fbb19",
+        "consumed_inputs": {
+          "resolution": "331f2382a6c3648d83366df7fe90ae32743881550b2daa98e1d2adf21f35a729",
+          "resolution:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json": "f8be8f8d898b12135cde386f60066f94a31c0403bec23c31fd744be92d49c619",
+          "disposition": "fc0a3f7f1697783bc8b395264ba3beff5dc712fd90bfa5f2ce8bb871af0cf294",
+          "disposition:file:MODEL/modules/Select/V16/MODULE_VERSION.json": "c04e67bef652aa50c54986eeba96a05005cf709fd3a040ab90d91458af044ec8",
+          "disposition:file:MODEL/modules/Entry/V19/MODULE_VERSION.json": "6836e3d79e5bfb3ed483c9b2b345da283d4174bebab550d181f250f9edde4ae2",
+          "disposition:file:MODEL/modules/Exit/V24/MODULE_VERSION.json": "720d18ca16484de1d0143b415c515b57a721b6678203a3c3c8e5bb123a66c8fa",
+          "disposition:file:MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": "baa9dbca60d3e331a656a559dd3d84afa430d445faefcc8096ff47162c1cb3ff",
+          "disposition:file:MODEL/modules/Sizing/V22/MODULE_VERSION.json": "0fa2dfa3d523f10eb12736c2e581ee452afdc591b563345213848c5f0cecfb11",
+          "disposition:file:MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": "77a9db05d49f073f022d1e6886d1ae94ae79e2bea40302c8f0690b2f8bb33d05",
+          "disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "de8c10df498bd2f6a94e572bc42a62be137181397ab9602086caf8c00d383e0a"
+        }
+      },
+      {
+        "unit_id": "W14_FULL_SOURCE_LIFECYCLE_OBSERVATION",
+        "plan_version": 121,
+        "output_fingerprint": "07368d6b0c15291170e0d4966dd4db21efa910b64de22353ea942926edaaa2dc",
+        "consumed_inputs": {
+          "new_disposition": "fc0a3f7f1697783bc8b395264ba3beff5dc712fd90bfa5f2ce8bb871af0cf294",
+          "new_disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "de8c10df498bd2f6a94e572bc42a62be137181397ab9602086caf8c00d383e0a",
+          "new_review": "ee9008d0ce9eb8a02b37f137bad4c28116a0d40d27ec0fa5eb61428f415fbb19",
+          "new_review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "1575557030a8fdb74c62ef05d230ed3df0fc36efe0de67bd0eb8be70677c2a56"
+        }
+      },
+      {
+        "unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+        "plan_version": 122,
+        "output_fingerprint": "bb85daa7f5eb4a887b257539a0c063fc61981713208ee1098cdf10a02e0b64e2",
+        "consumed_inputs": {
+          "lifecycle": "07368d6b0c15291170e0d4966dd4db21efa910b64de22353ea942926edaaa2dc",
+          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json": "8b3efcca678ff13073667d4fcbf29a4928874a03cefbfdd88a2c9b3b4771fd9c",
+          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json": "5953b4949fa9d1e9c93465a4d859866ee375fa31e443c6ddc9d18d7c142268d6",
+          "lifecycle:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": "06a5ea490d0aa5322050f2b86dc28eab6fd3b9580a3e9e59380d772adbd87dff",
+          "review": "ee9008d0ce9eb8a02b37f137bad4c28116a0d40d27ec0fa5eb61428f415fbb19",
+          "review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": "1575557030a8fdb74c62ef05d230ed3df0fc36efe0de67bd0eb8be70677c2a56"
+        }
       }
     ],
     "reads": {},
@@ -34100,6 +34173,26 @@
       "OUTPUT:W14_CLOSURE_GATES_OBSERVATION": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
         "fingerprint": "f45a10e42f5e1deadec6cac9301929eaa409a087e2134e9c3801455173904d41"
+      },
+      "OUTPUT:W13_MATCHED_INTERACTION_COMPARISON": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "fingerprint": "a571a39ac4656f7de6ad05b559a16cc9630a93dd08b36639a62f775c71b773f8"
+      },
+      "OUTPUT:W13_CAUSAL_NATIVE_EXIT_CORRECTION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "fingerprint": "28f73cb1058bb03c1cb13fec288e8e990c1c2a91b7aa96649a30a2c43b2e7d9c"
+      },
+      "OUTPUT:W14_MODEL_SOURCE_COVERAGE_CHECKPOINT": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
+        "fingerprint": "274a421a9fc55136b9463130d707c10aa6110313b1c925c4b01c9fc79f5375bb"
+      },
+      "OUTPUT:W13_SURVIVOR_COST_PROTOCOL": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "fingerprint": "d06682104b111f2d119637fdba622a00fad540ea03e4067604e0200716e66553"
+      },
+      "OUTPUT:W13_SURVIVOR_COST_STRESS": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "fingerprint": "490f7ae1d46dc09a04113efe65af40624da4da92848361bd500086e89f95bfc6"
       }
     },
     "derivations": {},
@@ -34109,5 +34202,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "74b3a2792cc5b66ff14d82fe4750620d2f0abdab723c8aae085c89884a8c86fb"
+  "plan_sha256": "b771c2e0c18d1098ffbc42e4791c6b7e71cb79937cc2d12c3f2b6217d138d7f1"
 }
