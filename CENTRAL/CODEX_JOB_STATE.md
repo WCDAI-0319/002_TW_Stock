@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 1e1bbb6e7605650a6ffcebcd51e2a4d87d990576
+executor_status: PENDING
+executor_note: JOB4_W14_P1_HISTORICAL_OWNER_REFERENCE_DECISION_REQUIRED; actual11checks9PASS2FAIL; twelve disposition events have V33 event owner versus V32 immutable definition references; evidence RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md and canonical JSON w14_terminal_lifecycle_blocker; current F2/F3 do not authorize lifecycle owner semantics/source repair; original snapshots/DONE retained; no COMPLETE ACK
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
