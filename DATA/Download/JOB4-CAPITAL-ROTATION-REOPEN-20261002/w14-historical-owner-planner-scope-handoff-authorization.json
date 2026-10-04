@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_PLANNER_SCOPE_HANDOFF",
+  "authorization_id": "JOB4_W14_HISTORICAL_OWNER_PLANNER_SCOPE_HANDOFF_20261004",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "observed_main_head": "695c70bdc84265fb8e607066f481c17bf4f0ab52",
+  "pending_dispatch_head": "23683b51cdc11605fdb8bc9188723b45ccef7b9f",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "version": 124,
+    "blob": "1cea4d019902ae676b8f87a58d4a94c905c366a8",
+    "sha256": "457cf0a776e9857feac45cd76a0c19b2e04ee4bb3e2846dee86ab873a2c08ee1",
+    "publication_commit": "4ab27291a138bdaa1b2fed5f5182a27a42105696"
+  },
+  "prerequisite_authority": {
+    "path": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-historical-owner-semantics-repair-authorization.json",
+    "authorization_id": "JOB4_W14_HISTORICAL_OWNER_SEMANTICS_20261004",
+    "publication_commit": "19c2efb80763c6226e9ee826a274d6111839e41b",
+    "blob": "c7c81a24",
+    "required_consumption_before_handoff": 0,
+    "note": "This supplemental grant does not re-authorize or replace the original two semantic-repair source paths; it only allows the Planner proof/scope seam to carry that already-approved exact scope."
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "approved_context": "User reports exact-SHA CI 695c70bd and remote verification PASS, confirms original two-file semantics grant remains count0, and directs gpt-dispatch to append exact handoff authority for tools/execution_planner.py and tests/test_execution_planner.py without re-granting the original two files."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "expected_current_blobs": {
+      "tools/execution_planner.py": "622c667f9d2438edb8b3658fce0eb03815c4b10d",
+      "tests/test_execution_planner.py": "75fb9ab32fa05124d09343cbbc412498ffc35678"
+    },
+    "purpose": "Extend the existing checked Planner grant/scope proof seam so the already-authorized historical-owner semantics repair can be represented as exact mutation scope before canonical write, while preserving the original two-file grant as the sole authority for model_lifecycle_audit.py and its test.",
+    "required_semantics": [
+      "Accept only the exact prior unconsumed historical-owner semantics grant bound to this Task/input/base/lock/thread and plan124.",
+      "Carry only its already-approved mutation paths into the compiled scope; do not enlarge that prior grant or reinterpret user intent.",
+      "Require exact one-use/checkpoint/source-proof continuity and fail closed on stale/foreign/altered/consumed grant, wrong plan, wrong Task identity, source drift, extra paths or missing proof.",
+      "After this handoff repair, the original semantics grant remains separately consumable exactly once and continues to own authorization for tools/model_lifecycle_audit.py and tests/test_model_version_audit.py."
+    ],
+    "acceptance": [
+      "Planner accepts the exact previously approved two-file semantics scope before any canonical write.",
+      "Negative tests reject superset scope, unrelated source paths, stale or foreign grant, altered plan/checkpoint, already-consumed prior grant and source drift.",
+      "No existing terminal routing, Skill, retry, policy or reserved gate is weakened.",
+      "Then original TW_10 may consume the original semantics grant, perform its two-file repair, rerun the existing 11 terminal checks and proceed only on genuine PASS."
+    ]
+  },
+  "forbidden": [
+    "re-authorizing or modifying tools/model_lifecycle_audit.py or tests/test_model_version_audit.py in this supplemental grant",
+    "historical snapshot/reference/hash/DONE rewrite",
+    "new event taxonomy",
+    "new checker/controller",
+    "skill_router/workflow/policy/permission/gate changes",
+    "new Task/lock/writer/reviewer/preflight",
+    "retry reset",
+    "scientific replay/parameter change",
+    "Candidate adoption/Freeze/production",
+    "Job5/Job6 or 2026 access",
+    "COMPLETE or ACK before all deterministic terminal checks pass"
+  ],
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "same_reviewer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true
+  },
+  "consumption": {
+    "count": 0
+  }
+}
