@@ -236,6 +236,85 @@ def snapshot(root, relative):
     return obj
 
 
+def historical_nominal_definition_owners(root, manifest, chains, inventory):
+    """Prove the twelve approved immutable-definition/disposition-owner pairs.
+
+    This historical transaction changes only disposition/evidence. Every other
+    event retains the ordinary single-owner reference predicate.
+    """
+    task = 'JOB4-CAPITAL-ROTATION-REOPEN-20261002'
+    prefix = task+'::W13_NOMINAL_BAND_G_REJECTED::'
+    if manifest.get('task_id') != task: return {}
+    events = manifest['model_lifecycle']['events']
+    selected = [e for e in events if e.get('event_id','').startswith(prefix)]
+    if not selected: return {}
+    seeds = ('BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1','BOOK_I20_R1_BROAD_HURDLE_ONLY_V1')
+    bands = ('FULL_B10_V2','HYBRID_B10_V2','FULL_B25_V2','HYBRID_B25_V2','HYBRID_M65_B25_V2','HYBRID_M70_I_B25_V2')
+    suffixes = {s+'::'+b for s in seeds for b in bands}
+    expected = {prefix+s for s in suffixes}
+    require(len(selected) == 12 and {e['event_id'] for e in selected} == expected,
+            'LIFECYCLE_HISTORICAL_DISPOSITION_EVENT_SET_INVALID')
+    old_path = 'MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json'
+    new_path = 'MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json'
+    chain = chains.get('Portfolio / Execution',{})
+    require(old_path in chain and new_path in chain and chain[new_path].get('previous_version') == old_path,
+            'LIFECYCLE_HISTORICAL_DEFINITION_LINEAGE_INVALID')
+    before,after = chain[old_path],chain[new_path]
+    transaction_id = task+'::W13_FEASIBLE_BAND_FORMATION'
+    evidence = 'RESULTS/'+task+'/w13-feasible-band-model-transaction.json'
+    failure = 'RESULTS/'+task+'/w13-main-routing-comparison.json'
+    disposition = 'FAIL_CLOSED_AGGREGATE_G_BAND_CONFLICT__ORIGINAL_DEFINITION_RETAINED__NOT_ADOPTED'
+    bindings = [b for b in inventory if b.get('path') == evidence]
+    require(len(bindings) == 1, 'LIFECYCLE_HISTORICAL_TRANSACTION_PROOF_MISSING')
+    transaction = json.loads(checked_bytes(root,bindings[0]))
+    records = transaction.get('records',[])
+    record_rows = [r for r in records if isinstance(r,dict) and r.get('event_id','').startswith(prefix)]
+    validation = after['validation']
+    require(transaction.get('task_id') == task and transaction.get('input_blob') == manifest.get('authorized_input_blob')
+            and transaction.get('base_commit') == manifest.get('base_commit')
+            and transaction.get('transaction_id') == transaction_id and transaction.get('primary_owner') == new_path
+            and transaction.get('requires_model_version') is True
+            and type(transaction.get('candidate_disposition_change_count')) is int and transaction['candidate_disposition_change_count'] == 12
+            and len(record_rows) == 12 and {r['event_id'] for r in record_rows} == expected
+            and validation.get('task_id') == task and validation.get('transaction_id') == transaction_id
+            and validation.get('kind') == 'JOB4_DISTINCT_G_FEASIBLE_BAND_AND_ORIGINAL_DISPOSITIONS'
+            and validation.get('evidence') == evidence,
+            'LIFECYCLE_HISTORICAL_TRANSACTION_PROOF_INVALID')
+    old_candidates = {c['candidate_id']:c for c in before['candidates']}
+    new_candidates = {c['candidate_id']:c for c in after['candidates']}
+    result = {}
+    for event in selected:
+        eid = event['event_id']; suffix = eid[len(prefix):]; cid = 'JOB4_ROUTING_CELL::'+suffix
+        formation = [e for e in events if e.get('event_id') == task+'::W13_ROUTING_CELL_FORMED::'+suffix]
+        require(event.get('candidate_id') == cid and event.get('event_type') == 'CANDIDATE_DISPOSITION_CHANGED'
+                and event.get('transaction_id') == transaction_id and len(formation) == 1
+                and formation[0].get('candidate_id') == cid and formation[0].get('event_type') == 'CANDIDATE_FORMED'
+                and formation[0].get('transaction_id') == task+'::W13_MAIN_ROUTING_FORMATION'
+                and event.get('snapshots') == transaction.get('snapshots'),
+                'LIFECYCLE_HISTORICAL_EVENT_TRANSACTION_INVALID:'+eid)
+        original_bindings = [b for b in formation[0].get('snapshots',[]) if b.get('path') == old_path]
+        current_bindings = [b for b in event['snapshots'] if b.get('path') == new_path]
+        require(len(original_bindings) == len(current_bindings) == 1,
+                'LIFECYCLE_HISTORICAL_OWNER_HASH_PROOF_MISSING:'+eid)
+        checked_bytes(root,original_bindings[0]);checked_bytes(root,current_bindings[0])
+        original = old_candidates.get(cid,{}); current = new_candidates.get(cid,{})
+        require(original.get('candidate_id') == current.get('candidate_id') == cid
+                and any(original.get(k) for k in ('definition','definition_parameters','reproducible_definition'))
+                and not original.get('canonical_candidate_snapshot') and not current.get('canonical_candidate_snapshot')
+                and {k:v for k,v in original.items() if k not in {'disposition','evidence'}}
+                    == {k:v for k,v in current.items() if k not in {'disposition','evidence'}}
+                and original.get('disposition') != current.get('disposition') == disposition
+                and current.get('evidence') == failure,
+                'LIFECYCLE_HISTORICAL_DEFINITION_CHANGED:'+cid)
+        row = next(r for r in record_rows if r['event_id'] == eid)
+        require(row.get('candidate_id') == cid and row.get('event_type') == event['event_type']
+                and row.get('source_identity') == suffix+'::G_GUARD_REJECTED' and row.get('requires_model_version') is True
+                and row.get('disposition') == disposition and row.get('failure_reference') == failure,
+                'LIFECYCLE_HISTORICAL_DISPOSITION_PROOF_INVALID:'+eid)
+        result[eid] = old_path
+    return result
+
+
 def latest_chains(root):
     latest = file_path(root, 'MODEL/LATEST_MODEL.md').read_text(encoding='utf-8')
     chains = {}
@@ -322,6 +401,7 @@ def audit_terminal_lifecycle(root, manifest, scope):
         require(set(ids) == typed_material_events, 'LIFECYCLE_TYPED_EVENT_COVERAGE_MISMATCH')
         checked_formation_coverage(root, inventory, expected, classifications, events)
         chains = latest_chains(root)
+        historical_definitions = historical_nominal_definition_owners(root,manifest,chains,inventory)
         observed_task_events = set()
         declared_candidate_bindings = {(binding.get('path'), event.get('candidate_id'))
                                        for event in events for binding in event.get('snapshots', [])
@@ -405,7 +485,12 @@ def audit_terminal_lifecycle(root, manifest, scope):
             check_baseline_authorization(root, event, scope, snapshot(root, owners[0]), bound[owners[0]])
             for relative, candidate in bound.items():
                 if relative != owners[0]:
-                    require(candidate.get('canonical_candidate_snapshot') == owners[0], 'LIFECYCLE_CANDIDATE_OWNER_REFERENCE_INVALID:' + relative)
+                    reference = candidate.get('canonical_candidate_snapshot')
+                    historical_reference = (eid in historical_definitions and historical_definitions[eid] == reference
+                        and owners[0] == 'MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json'
+                        and candidate.get('ownership') == 'DOWNSTREAM_CANONICAL_REFERENCE'
+                        and all(candidate.get(k) == bound[owners[0]].get(k) for k in ('disposition','evidence')))
+                    require(reference == owners[0] or historical_reference, 'LIFECYCLE_CANDIDATE_OWNER_REFERENCE_INVALID:' + relative)
                     require(not any(candidate.get(k) for k in ('definition', 'definition_parameters', 'reproducible_definition')),
                             'LIFECYCLE_DUPLICATE_CANDIDATE_TRUTH:' + relative)
             # Catch an affected module being silently omitted from the event binding.

@@ -124,6 +124,120 @@ class ModelVersionAuditTests(unittest.TestCase):
         self.assertIn('REFERENCE_DEPENDENCY_LANES_MISMATCH:Select', result.stdout)
 
 
+class HistoricalDispositionReferenceTests(unittest.TestCase):
+    """Synthetic complete histories exercise the exact approved twelve-event case."""
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory();self.addCleanup(self.temporary.cleanup);self.root=Path(self.temporary.name)
+        self.task='JOB4-CAPITAL-ROTATION-REOPEN-20261002'
+        seeds=('BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1','BOOK_I20_R1_BROAD_HURDLE_ONLY_V1')
+        bands=('FULL_B10_V2','HYBRID_B10_V2','FULL_B25_V2','HYBRID_B25_V2','HYBRID_M65_B25_V2','HYBRID_M70_I_B25_V2')
+        self.suffixes=[s+'::'+b for s in seeds for b in bands]
+        self.cids=['JOB4_ROUTING_CELL::'+s for s in self.suffixes]
+        self.forms=[self.task+'::W13_ROUTING_CELL_FORMED::'+s for s in self.suffixes]
+        self.dispositions=[self.task+'::W13_NOMINAL_BAND_G_REJECTED::'+s for s in self.suffixes]
+        self.owner='MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json';self.definition_owner='MODEL/modules/Portfolio_Execution/V32/MODULE_VERSION.json'
+        self.txpath='RESULTS/'+self.task+'/w13-feasible-band-model-transaction.json'
+        self.formpath='RESULTS/'+self.task+'/w13-main-routing-model-transaction.json'
+        self.failurepath='RESULTS/'+self.task+'/w13-main-routing-comparison.json'
+        self.snapshots={};formation_bindings=[];disposition_bindings=[];latest=[]
+        modules=[('Select','Select',11),('Entry','Entry',14),('Exit','Exit',19),('Allocation / M','Allocation_M',28),('Sizing','Sizing',17),('Portfolio / Execution','Portfolio_Execution',32)]
+        for module,folder,formed_version in modules:
+            previous=None
+            for version in range(2,formed_version+2):
+                path='MODEL/modules/'+folder+'/V'+str(version)+'/MODULE_VERSION.json'
+                obj=dict(schema='MODULE_VERSION_V1',module=module,version='V'+str(version),architecture_version='TEST',
+                    lanes={'Core':{'state':'FROZEN'}},freeze={'identity':'PRESERVED'},candidates=[],reference_dependencies={'Core':[]},
+                    validation=dict(transaction_id='HISTORIC',status='PASS',reference_completeness='PASS'))
+                if previous:obj['previous_version']=previous
+                if version>=formed_version:
+                    rejected=version==formed_version+1
+                    for cid in self.cids:
+                        candidate=dict(candidate_id=cid,lifecycle='CANDIDATE',disposition='FAIL_CLOSED_AGGREGATE_G_BAND_CONFLICT__ORIGINAL_DEFINITION_RETAINED__NOT_ADOPTED' if rejected else 'COMPONENT_VALIDATED__FULL_ROUTING_REPLAY_PENDING__NOT_ADOPTED',
+                            evidence=self.failurepath if rejected else self.formpath,uses_2026_outcomes=False,freeze_authorized=False)
+                        if folder=='Portfolio_Execution':candidate.update(definition={'size':0.5,'risk':{'guard':'G'}},ownership='PRIMARY_CANONICAL_DEFINITION')
+                        else:candidate.update(canonical_candidate_snapshot=self.definition_owner,ownership='DOWNSTREAM_CANONICAL_REFERENCE')
+                        obj['candidates'].append(candidate)
+                    obj['validation'].update(task_id=self.task,event_ids=self.dispositions if rejected else self.forms,
+                        transaction_id=self.task+('::W13_FEASIBLE_BAND_FORMATION' if rejected else '::W13_MAIN_ROUTING_FORMATION'),
+                        evidence=self.txpath if rejected else self.formpath)
+                    if rejected:obj['validation']['kind']='JOB4_DISTINCT_G_FEASIBLE_BAND_AND_ORIGINAL_DISPOSITIONS'
+                self.write_json(path,obj);self.snapshots[path]=obj;previous=path
+                if version==formed_version:formation_bindings.append({'module':module,**self.binding(path)})
+                if version==formed_version+1:disposition_bindings.append({'module':module,**self.binding(path)})
+            latest.append('| '+module+' | `'+previous+'` |')
+        self.write('MODEL/LATEST_MODEL.md','\n'.join(latest));self.write('RESULTS/report.md','Task: '+self.task+'\nStatus: COMPLETE\n')
+        self.write_json(self.failurepath,{'diagnostic':'unchanged original G guard rejection'})
+        self.transaction=dict(task_id=self.task,input_blob='a'*40,base_commit='b'*40,transaction_id=self.task+'::W13_FEASIBLE_BAND_FORMATION',
+            primary_owner=self.owner,requires_model_version=True,candidate_disposition_change_count=12,snapshots=disposition_bindings,records=[])
+        for eid,cid,suffix in zip(self.dispositions,self.cids,self.suffixes):
+            self.transaction['records'].append(dict(event_id=eid,event_type='CANDIDATE_DISPOSITION_CHANGED',candidate_id=cid,
+                source_identity=suffix+'::G_GUARD_REJECTED',requires_model_version=True,
+                disposition='FAIL_CLOSED_AGGREGATE_G_BAND_CONFLICT__ORIGINAL_DEFINITION_RETAINED__NOT_ADOPTED',failure_reference=self.failurepath))
+        formed=[dict(event_id=eid,event_type='CANDIDATE_FORMED',candidate_id=cid,source_identity=suffix,requires_model_version=True)
+                for eid,cid,suffix in zip(self.forms,self.cids,self.suffixes)]
+        self.write_json(self.formpath,{'records':formed});self.write_json(self.txpath,self.transaction)
+        events=[dict(event_id=row['event_id'],event_type=row['event_type'],candidate_id=row['candidate_id'],
+            transaction_id=self.task+('::W13_MAIN_ROUTING_FORMATION' if row['event_type']=='CANDIDATE_FORMED' else '::W13_FEASIBLE_BAND_FORMATION'),
+            snapshots=copy.deepcopy(formation_bindings if row['event_type']=='CANDIDATE_FORMED' else disposition_bindings)) for row in formed+self.transaction['records']]
+        self.scope=dict(task_id=self.task,mainline_job='JOB4',status='COMPLETE',terminal_evidence='RESULTS/report.md',model_lifecycle_evidence=[self.formpath,self.txpath])
+        inventory=[dict(**self.binding(p),format='json',records_pointer='/records',identity_key='source_identity',materiality_key='requires_model_version') for p in (self.formpath,self.txpath)]
+        declarations=[dict(source_path=p,source_identity=row['source_identity'],classification='MATERIAL_CANDIDATE',event_id=row['event_id'])
+            for p,rows in ((self.formpath,formed),(self.txpath,self.transaction['records'])) for row in rows]
+        self.manifest={**self.scope,'input_blob':'a'*40,'authorized_input_blob':'a'*40,'base_commit':'b'*40,
+            'model_lifecycle':dict(schema_version=1,disposition='MODEL_EVENTS_REGISTERED',evidence_inventory=inventory,source_dispositions=declarations,events=events,no_candidate_assertion=None)}
+        self.refresh_coverage()
+
+    def write(self,relative,text):
+        path=self.root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf8')
+    def write_json(self,relative,obj):self.write(relative,json.dumps(obj))
+    def binding(self,relative):
+        raw=(self.root/relative).read_bytes().replace(b'\r\n',b'\n');return dict(path=relative,hash_mode='UTF8_LF',sha256=hashlib.sha256(raw).hexdigest())
+    def refresh_coverage(self):ReverseModelCompletenessTests.refresh_coverage(self)
+    def errors(self):return audit_terminal_lifecycle(self.root,self.manifest,self.scope)
+    def refresh_snapshot(self,path):
+        self.write_json(path,self.snapshots[path])
+        for event in self.manifest['model_lifecycle']['events']:
+            for binding in event['snapshots']:
+                if binding['path']==path:binding.update(self.binding(path))
+        for binding in self.transaction['snapshots']:
+            if binding['path']==path:binding.update(self.binding(path))
+        self.refresh_transaction()
+    def refresh_transaction(self):
+        self.write_json(self.txpath,self.transaction)
+        for binding in self.manifest['model_lifecycle']['evidence_inventory']:
+            if binding['path']==self.txpath:binding.update(self.binding(self.txpath))
+
+    def test_exact_twelve_dispositions_keep_immutable_definition_references(self):self.assertEqual([],self.errors())
+    def test_changed_numeric_definition_rejects_even_with_refreshed_hashes(self):
+        self.snapshots[self.owner]['candidates'][0]['definition']['size']=0.9;self.refresh_snapshot(self.owner);self.assertTrue(self.errors())
+    def test_missing_or_altered_transaction_proof_rejects(self):
+        self.transaction['records'][0]['candidate_id']='FOREIGN';self.refresh_transaction();self.assertTrue(self.errors())
+    def test_foreign_definition_reference_rejects(self):
+        path='MODEL/modules/Select/V12/MODULE_VERSION.json';self.snapshots[path]['candidates'][0]['canonical_candidate_snapshot']='MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json';self.refresh_snapshot(path);self.assertTrue(self.errors())
+    def test_immutable_definition_hash_drift_rejects(self):
+        self.snapshots[self.definition_owner]['candidates'][0]['definition']['size']=0.8;self.write_json(self.definition_owner,self.snapshots[self.definition_owner]);self.assertTrue(self.errors())
+    def test_missing_sequential_lineage_rejects(self):
+        self.snapshots[self.owner]['previous_version']='MODEL/modules/Portfolio_Execution/V31/MODULE_VERSION.json';self.refresh_snapshot(self.owner);self.assertTrue(self.errors())
+    def test_unrelated_owner_mismatch_and_unrecognized_extra_event_reject(self):
+        event=self.manifest['model_lifecycle']['events'][-1];event['event_id']+='::EXTRA';self.assertTrue(self.errors())
+    def test_extra_event_with_consistent_refreshed_coverage_still_rejects(self):
+        block=self.manifest['model_lifecycle'];event=block['events'][-1];old=event['event_id'];new=old+'::EXTRA';event['event_id']=new
+        for row in self.transaction['records']:
+            if row['event_id']==old:row['event_id']=new
+        for row in block['source_dispositions']:
+            if row.get('event_id')==old:row['event_id']=new
+        for binding in event['snapshots']:
+            path=binding['path'];obj=self.snapshots[path];obj['validation']['event_ids']=[new if x==old else x for x in obj['validation']['event_ids']];self.refresh_snapshot(path)
+        self.refresh_transaction();self.refresh_coverage()
+        self.assertTrue(any('HISTORICAL_DISPOSITION_EVENT_SET_INVALID' in x for x in self.errors()),self.errors())
+    def test_foreign_disposition_owner_in_transaction_rejects(self):
+        self.transaction['primary_owner']='MODEL/modules/Entry/V15/MODULE_VERSION.json';self.refresh_transaction()
+        self.assertTrue(any('HISTORICAL_TRANSACTION_PROOF_INVALID' in x for x in self.errors()),self.errors())
+    def test_missing_original_definition_hash_binding_rejects(self):
+        event=self.manifest['model_lifecycle']['events'][0];event['snapshots']=[b for b in event['snapshots'] if b['path']!=self.definition_owner]
+        self.assertTrue(any('HISTORICAL_OWNER_HASH_PROOF_MISSING' in x for x in self.errors()),self.errors())
+
+
 class ReverseModelCompletenessTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
