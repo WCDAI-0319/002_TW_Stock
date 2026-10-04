@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: cf5e2d3f9101cb620f8c8025121734b39cde0d28
+executor_status: PENDING
+executor_note: W14 F1 cost extension is blocked before checked registration: old retry proof omits consumed terminal successor composition. Same read-only reviewer corroborates. Existing one-use grant count1 is immutable. New narrowly bound two-file successor authorization from gpt-dispatch is required for tools/execution_planner.py and tests/test_execution_planner.py; exact evidence/proposal at main1a9a42f45a46b869ea8f77c69ed265390a7b51c4 RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json. Original Task/input/base/lock/thread retained; journal25events unchanged; no reservation,replay,preflight,new writer or gate change.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
