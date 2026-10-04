@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: RECOVERABLE_FIRST_PLAN_BOOTSTRAP_BLOCKER: stock compile rejects the prior COMPLETE Task repair chain as terminal reference grant ingress owner mismatch; no current plan can be published and canonical mutation is forbidden before publication. Read-only runtime proposal and 8 positive-negative tests preserved at tools/.runtime/codex/initial-plan-bootstrap-diagnosis.json. Requires lawful same-task bootstrap resolution; no new preflight/lock/research.
+executor_checkpoint: 54f1dc970023db47a41adcf157a6aa2b73e8afdf
 task_id: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,7 +34,5 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: roadmap_phase
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 54f1dc970023db47a41adcf157a6aa2b73e8afdf
 running_input_blob: 8d83031950967a728bcdfd09c66d65c7ada83081
