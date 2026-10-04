@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W14_REFERENCE_TRANSPORT_REPAIRED__ONE_AUTHORIZED_INDEPENDENT_REVIEW_REMAINS",
+  "latest_stage": "W14_ONE_INDEPENDENT_REVIEW_F1__EXACT_MISSING_SURVIVOR_COST_EXTENSION",
   "requires_model_version": true,
   "candidate_formation_count": 111,
   "materiality_reason": "Whole original Job4 reopen now records111formations,33definition changes and95dispositions in239events/55snapshots; exact definitions/Freeze/current V4 retained. Existing four full model owners pass; independent review and final composition/source/lifecycle/terminal checks remain.",
@@ -160,15 +160,17 @@
     "scope": "Six-file scope receipt and fixed Job4.5 fixture isolation; terminal research remains unfinished"
   },
   "research_next": {
-    "state": "AUTHORIZED_W14_INDEPENDENT_REVIEW_AND_FINAL_LIFECYCLE",
+    "state": "LAWFUL_MATERIAL_REVIEW_FINDING_RESOLUTION",
+    "finding": "F1",
+    "unit": "W14_MISSING_SURVIVOR_COST_COMPARISON",
     "required": [
-      "Exactly one authorized read-only independent reviewer and disposition of its material lawful Job4 findings.",
-      "Sole composition writer,complete source/lifecycle/selected checks and exact-SHA terminal CI/ACK."
+      "Exact prepared source checkpoint CI and checked initial registration/reservation.",
+      "Actual5/25bps original-definition cost result,evidence/disposition integration,and same-reviewer recheck.",
+      "Final composition/source/lifecycle/selected checks,terminalCI/ACK if existing acceptance holds."
     ],
     "same_task_and_lock": true,
     "new_preflight": false,
     "new_writer": false,
-    "adoption": false,
     "job_complete": false
   },
   "protected": {
@@ -20964,10 +20966,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "be8eb4780d139e285bbcbda1f065570ebf322731",
-    "execution_plan_version": "99",
-    "execution_plan_sha256": "ba120ebeb586778bbf31a310c7724db9799ed2e129e27466e95d3e59918f02f1",
-    "execution_plan_dispatch_commit": "cf340a9f5354ff6da8a4bda8ccdfa57b55ad7c83"
+    "execution_plan_blob": "b5db15a7d3c37b5a0dca427c482eda50ccecdac1",
+    "execution_plan_version": "103",
+    "execution_plan_sha256": "19e85cce9c82f96ad577340dc73dbedebcac6d43d621501d78f2f9d00085766b",
+    "execution_plan_dispatch_commit": "9a50f5d8a3935e38756a025acc912c7e5dbd19a5"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -23232,6 +23234,20 @@
       "exact_resolver": "PASS",
       "package_guard": "required check definition/source changed or omitted; exact check amendment required",
       "resolution": "Existing source-bound responsibility predicate refreshed by lawful Planner amendment; original v97,all original completed units and retry history preserved."
+    },
+    "repair_exact_ci": {
+      "run_id": 37168981286,
+      "head_sha": "6d4db0449303abab22403a1dfb9ca05742af9e3f",
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37168981286",
+      "is_terminal": false
+    },
+    "reference_review_exact_ci": {
+      "run_id": 37169166914,
+      "head_sha": "e3f72d750eb0a1bc13bcb131f397305864f4bc3c",
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37169166914",
+      "is_terminal": false
     }
   },
   "w14_independent_review_authorization": {
@@ -23243,6 +23259,123 @@
     "canonical_write_permission": false,
     "plan_publication": "cf340a9f5354ff6da8a4bda8ccdfa57b55ad7c83",
     "unit_id": "W14_INDEPENDENT_REVIEW",
-    "review_started": false
+    "review_started": true,
+    "reviewers_started": 1,
+    "handle": "/root/w14_independent_review",
+    "first_pass_report": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+  },
+  "w14_missing_survivor_cost_preparation": {
+    "state": "PREPARATION_COMPLETE__ECONOMIC_INITIAL_NOT_STARTED",
+    "independent_finding": "F1",
+    "candidate": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+    "protocol": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+    "new_cost_cases": 2,
+    "original10bps_reference_only": true,
+    "checks": {
+      "checks": [
+        {
+          "name": "model-version",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_version_audit.py",
+            "--repo",
+            ".",
+            "--mode",
+            "cutover"
+          ],
+          "exit_code": 0,
+          "log": "w14-missing-survivor-model-version.log",
+          "log_sha256": "89f6b413b70c5f82b88adbe442625c720c96833a65ce554d05df314916dcbf11"
+        },
+        {
+          "name": "model-dependency",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/module_dependency_audit.py",
+            "--repo",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "w14-missing-survivor-model-dependency.log",
+          "log_sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c"
+        },
+        {
+          "name": "model-reference",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_reference_audit.py",
+            "--repo",
+            ".",
+            "--profile",
+            "candidate"
+          ],
+          "exit_code": 0,
+          "log": "w14-missing-survivor-model-reference.log",
+          "log_sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c"
+        },
+        {
+          "name": "model-ownership",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_reference_ownership_audit.py",
+            "--repo",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "w14-missing-survivor-model-ownership.log",
+          "log_sha256": "7299db7de3e97721020a42cdf22ad4250e7b7803cf2d5f3a61021280a46e5058"
+        },
+        {
+          "name": "regressions",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "unittest",
+            "tests.test_model_version_audit",
+            "tests.test_model_reference_audit",
+            "tests.test_model_reference_ownership_audit",
+            "tests.test_module_dependency_audit",
+            "tests.test_job4_rotation_feasible_band",
+            "tests.test_job4_rotation_feasible_band_study",
+            "tests.test_job4_rotation_seed_refill",
+            "tests.test_job4_rotation_routing_protocol",
+            "tests.test_job4_rotation_extended_study",
+            "tests.test_job4_rotation_replay",
+            "tests.test_job4_rotation_metrics",
+            "tests.test_job4_rotation_exit_clock",
+            "tests.test_job4_rotation_execution",
+            "tests.test_job4_rotation_cost_stress",
+            "tests.test_job4_rotation_benchmark",
+            "tests.test_job4_capital_auction",
+            "tests.test_job4_capital_routing",
+            "tests.test_job4_capital_rotation_score",
+            "tests.test_job4_concentration",
+            "tests.test_job4_opportunity_book",
+            "tests.test_job4_rotation_band_neighborhood_study",
+            "tests.test_job4_rotation_h35_study",
+            "tests.test_job4_rotation_actual_exclusion",
+            "tests.test_job4_rotation_missing_survivor_costs"
+          ],
+          "exit_code": 0,
+          "log": "w14-missing-survivor-regressions.log",
+          "log_sha256": "d23ac6755e59e90506e72d1f9e364cb2a41ad8be6a6740f1b704ffc61b0f1034"
+        }
+      ],
+      "test_count": 252
+    },
+    "original_writer_corroborated": true,
+    "new_definitions": 0,
+    "retry_reset": false,
+    "protected_four_file_repair_unchanged": true
   }
 }

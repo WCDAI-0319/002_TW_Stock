@@ -1,0 +1,115 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W14_EXISTING_UNCOVERED_SERIOUS_SURVIVOR_COST_PROTOCOL",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "new_numerical_definition_count": 0,
+  "independent_review_finding": {
+    "reviewer": "/root/w14_independent_review",
+    "normal_four_axis_frontier_count": 35,
+    "normal_cohort": 83,
+    "missing_cost_frontier_count": 1,
+    "original_writer_independently_recomputed": true,
+    "ten_bps_reference_only": true
+  },
+  "protocol": {
+    "selected_cells": [
+      "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1"
+    ],
+    "pareto_cells": [
+      "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1"
+    ],
+    "factorial_controls": [],
+    "pareto_dimensions": [
+      "same_chain_cagr",
+      "mdd",
+      "negative_actions",
+      "strong_market2024_2025_factor"
+    ],
+    "cost_bps": [
+      5.0,
+      25.0
+    ],
+    "reference_cost_bps": 10.0,
+    "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+    "candidate_adoption": false,
+    "requires_model_version": false,
+    "purpose": "Actual5/25bps evidence of every currently uncovered existing normal-cost four-axis Pareto survivor; no10bps replay or definition change.",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "uses_2026_outcomes": false,
+    "original_normal_cohort": 83
+  },
+  "screen_reference": {
+    "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+    "hash_mode": "UTF8_LF",
+    "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+  },
+  "source_references": {
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json": {
+      "hash_mode": "UTF8_LF",
+      "sha256": "19c047b2322b8893adc8a391e06619f6e91590165140d3089faf0ec75a9154f8"
+    },
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": {
+      "hash_mode": "UTF8_LF",
+      "sha256": "c61a9e52a60c81abde4ee746ae3f6b572b80a76e0e821c4bb661d1a8806fb8c1"
+    },
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": {
+      "hash_mode": "UTF8_LF",
+      "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+    }
+  },
+  "implementation": [
+    {
+      "path": "CODE/research/job4_rotation_missing_survivor_costs.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6023b471a49445e03c8654c2f2726f84b170109b0ab7e3ca5130d5ebac81e9b7"
+    },
+    {
+      "path": "CODE/research/job4_rotation_cost_stress.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "be5c3071b6d0ebc5aa06a420ae8ba9eb1cbd5f201fc1e3a8e3f9fe8dc2c57445"
+    },
+    {
+      "path": "CODE/research/job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_metrics.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+    },
+    {
+      "path": "CODE/research/job4_rotation_exit_clock.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+    },
+    {
+      "path": "tests/test_job4_rotation_missing_survivor_costs.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c7516831eb62ce795b83731e55cba04d32b7c44d6da1c080ad9909038b1c9d02"
+    }
+  ],
+  "focused_verification": {
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_job4_rotation_missing_survivor_costs",
+      "tests.test_job4_rotation_cost_stress"
+    ],
+    "exit_code": 0,
+    "tests": 17,
+    "log_sha256": "d0fd400632fb3a34b69cdcf5c8ac33bcd84049d340f4cf3ca971e9dc3b15d9fe",
+    "scalar_red_guard": "Object of type int64 is not JSON serializable; corrected by reusing existing canonical serialized report."
+  },
+  "same_source_close_wallet_metric_owners": true,
+  "qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "source_certification": false,
+  "candidate_adoption": false,
+  "exhaustion": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false
+}
