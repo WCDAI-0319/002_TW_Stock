@@ -7,19 +7,18 @@
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
   "source_identity": "W14_CLOSURE_GATE_OBSERVATION",
   "requires_model_version": false,
-  "state": "LOCAL_EVIDENCE_PRESERVED__BOUND_MODEL_EVIDENCE_DECISION_AND_JEV_DEPENDENCY_REMAIN",
+  "state": "F2_AUTHORIZED_WORK_VERIFIED__PRECISE_TERMINAL_SKILL_SCOPE_BLOCKER_RECORDED",
   "records": [
     {
       "source_identity": "W14_REQUIRED_CLOSURE_GATES",
       "requires_model_version": false,
-      "state": "PRECISE_MODEL_EVIDENCE_DECISION_AND_REQUIRED_JEV_DEPENDENCY_REMAIN",
-      "scientific_F1_resolution_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
-      "complete_cost_evidence": true,
+      "state": "F1_F2_RESOLVED__DISTINCT_TERMINAL_SCOPE_GRANT_REQUIRED",
+      "F1": "RESOLVED",
+      "F2": "RESOLVED",
       "source_formation_component": "PASS",
-      "reverse_completeness_manual": "FAIL",
-      "unbound_candidate_deltas": 410,
-      "blocker_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
-      "model_composition_writer_state": "OPEN",
+      "reverse_completeness_manual": "PASS",
+      "unbound_candidate_deltas": 0,
+      "model_composition_writer_state": "DONE",
       "terminal_exact_SHA_CI": false,
       "terminal_ACK": false,
       "job_complete": false
@@ -29,17 +28,27 @@
     {
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "2e83a7f8c6b10ef6ed628930379573bd542389b0d63147e971bc6aa8eadbc183"
+      "sha256": "e6bc0ba2ea56b158938631b02b4e2026c2e199b9a8a93f96901d23b092650fe5"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "b020e3292b1f3fed22ed6b81bb091430687213b6dee4862a691e9e0e84a3ded2"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "576ca7528adb8210818044d58b84bf9bee981de170be38334d79e8852d7ece72"
     },
     {
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "d54ff1d660561f1a69a8aafc87a9d9f5ae0352f7a901846036da430d126bdf0d"
+      "sha256": "984589d0ae034b0d844696960c056192575e4647493628c78536e7803e6bb36e"
     },
     {
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "91ac98a8fbe18eaf02120b959e9c7a635211000283ac538f31871c2fb3d168ae"
+      "sha256": "0b06385899129f84f61233a403c216208352dd3b1b3bc330bd60dadbee903264"
     },
     {
       "path": "CENTRAL/ROADMAP.md",
@@ -52,48 +61,121 @@
       "sha256": "67568ff91ccbcccabb23eb8b1588c61ea1cda6c34540caed9576b3cb5e6a468f"
     }
   ],
-  "deterministic_lifecycle_blocker": {
-    "rule": "tools/model_lifecycle_audit.py#audit_terminal_lifecycle",
-    "changed_key": "canonical_candidate_snapshot",
-    "unbound_candidate_deltas": 410,
-    "unbound_by_snapshot": {
-      "MODEL/modules/Select/V16/MODULE_VERSION.json": 82,
-      "MODEL/modules/Entry/V19/MODULE_VERSION.json": 82,
-      "MODEL/modules/Exit/V24/MODULE_VERSION.json": 82,
-      "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": 82,
-      "MODEL/modules/Sizing/V22/MODULE_VERSION.json": 82
+  "prior_observation_git_reference": {
+    "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+    "git_commit": "430db136cf6f7f1f431f876f59ca52eea33ecd94"
+  },
+  "terminal_skill_scope_blocker": {
+    "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+    "observed_main": "5afc5eb81b79cef36ebac5b07fec621ca4fd21d5",
+    "current_plan_version": 120,
+    "current_plan_reference": {
+      "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+      "execution_plan_blob": "2aea418bb040a796248b3ba5287ca5fa86e27362",
+      "execution_plan_version": "120",
+      "execution_plan_sha256": "74b3a2792cc5b66ff14d82fe4750620d2f0abdab723c8aae085c89884a8c86fb",
+      "execution_plan_dispatch_commit": "7f53078f9142da828a173488c3f5f4a9555c737b"
     },
-    "exact_issue": "Every changed (snapshot,candidate_id) requires an actual event binding. Current one-event F1 transaction covers only one Candidate,while all83 references changed in each of five downstream snapshots.",
-    "current_EVENT_TYPES_has_reference_rebinding": false,
-    "synthetic_economic_events_allowed": false,
-    "historical_slim_tag_is_not_general_reference_rebinding": true,
-    "four_normal_model_audits_do_not_replace_full_reverse_completeness": true,
-    "full_terminal_lifecycle_executed": false,
-    "later_successors_cannot_repair_missing_historical_binding": true
+    "original_base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+    "verified_package": {
+      "status": "PASS",
+      "plan_sha256": "74b3a2792cc5b66ff14d82fe4750620d2f0abdab723c8aae085c89884a8c86fb",
+      "version": 120,
+      "mode": "STRUCTURAL_VERIFY_ONLY",
+      "fresh_execution": false
+    },
+    "verified_consumed_repair_paths": [
+      ".github/workflows/governance.yml",
+      "tests/test_bounded_retry_routing.py",
+      "tests/test_execution_planner.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_govauto2_continuation.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_model_reference_ownership_audit.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/execution_planner.py",
+      "tools/model_reference_ownership_audit.py",
+      "tools/retry_guard.py",
+      "tools/skill_router.py"
+    ],
+    "actual_outside_plan_but_consumed_repair_paths": [
+      ".github/workflows/governance.yml",
+      "tests/test_bounded_retry_routing.py",
+      "tests/test_execution_planner.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_govauto2_continuation.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_model_reference_ownership_audit.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/execution_planner.py",
+      "tools/model_reference_ownership_audit.py",
+      "tools/retry_guard.py",
+      "tools/skill_router.py"
+    ],
+    "compiled_scope_includes_consumed_repair_paths": false,
+    "source_modified_by_observation": false,
+    "selected_skill_scope_projection": "FAIL",
+    "error_type": "RoutingError",
+    "exact_error": "undeclared mutation: .github/workflows/governance.yml",
+    "verified_paths_only_in_memory_diagnostic": {
+      "second_error": "selected project skill omitted/irrelevant/duplicate",
+      "mutates_actual_authority": false,
+      "required_outer_skills": [
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "verified_unit_derived_skills": [
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/optimize/SKILL.md"
+      ],
+      "unit_derived_skills_rejected_as_extra": [
+        "SKILLS/optimize/SKILL.md"
+      ]
+    },
+    "outer_major_projection_observation": {
+      "outer_task_class": "research",
+      "outer_major": false,
+      "verified_frozen_plan_required_predicates": 11,
+      "outer_normal_projection_predicates": 9,
+      "unit_derived_major_predicates_omitted_if_outer_route_used": [
+        "SKILLS/research/SKILL.md:research_full_regressions",
+        "SKILLS/validation/SKILL.md:model_full_regressions"
+      ],
+      "observation_kind": "Read-only comparison of existing Skill declarations and sealed plan predicates; no bypass,execution or source change."
+    }
   },
   "precise_needed_decision": {
-    "state": "REQUIRED__NO_MODEL_OR_GOVERNANCE_REPAIR_AUTHORIZATION_INFERRED",
-    "question": "Coordinator must decide a truthful bounded correction of only the NEW F1 model/evidence transaction under existing event semantics,or separately decide the governance design conflict. No validator/Planner/workflow/Skill/gate edit is authorized by continuation.",
-    "own_new_snapshot_paths": [
-      "MODEL/modules/Select/V16/MODULE_VERSION.json",
-      "MODEL/modules/Entry/V19/MODULE_VERSION.json",
-      "MODEL/modules/Exit/V24/MODULE_VERSION.json",
-      "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
-      "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
-      "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json"
+    "state": "REQUIRED_NEW_EXACT_SOURCE_SCOPE_GRANT_OR_LAWFUL_PROCEDURE_DECISION",
+    "scope": "Project only independently verified consumed repair paths through existing terminal Skill metadata; preserve frozen plan rows,original Task/lock,old65DONE,all original grants/journal/counters and current source guards.",
+    "minimal_candidate_source_paths": [
+      "tools/execution_planner.py",
+      "tools/skill_router.py",
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py"
     ],
-    "own_new_evidence_paths": [
-      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
-      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
-      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json"
-    ],
-    "existing_replan_mechanism": "ExecutionLedger.replan SELECTIVE_INVALIDATION for new F1 outputs and direct new consumers only; immutable65plan105DONE/pre-base snapshots/old scientific artifacts/grants/journal/counters remain preserved.",
-    "candidate_data_only_option": "Only if explicitly authorized: genuine independently supported Candidate disposition/evidence reconciliation for all83 affected identities,not82 synthetic economic events or silent reference-only downgrade. Preserve exact numeric definitions,other protections and existing same sole reviewer.",
-    "protected_source_paths_requested": [],
+    "minimum_design": "Preserve verified consumed-repair path projection and verified unit-derived Skill/check selection in the existing terminal integration. Current7Skills includes actual optimize units,while outer research projection requires6 and rejects Optimize as extra; outer research major=false would also omit the sealed unit-derived model_full_regressions and research_full_regressions predicates. Add focused positive/negative proof,source,superset,omitted/irrelevant-Skill and per-unit major-check cases; preserve existing protected-source successor proof chain. Proposed existing test-file selection is a narrow decision,not authority.",
+    "source_change_currently_authorized": false,
+    "new_checker": false,
     "new_writer": false,
     "new_reviewer": false,
     "new_preflight": false,
-    "global_governance_change_authorized": false
+    "workflow_change": false,
+    "validator_change": false,
+    "Skill_change": false,
+    "policy_change": false,
+    "permissions_change": false,
+    "gate_relaxation": false
   },
   "required_Jev_completion_checkpoint": {
     "checkpoint": "TERMINAL_UNRESOLVED_RISK",
@@ -101,13 +183,14 @@
     "risk_level": "MEDIUM",
     "jev_invoked": false,
     "input_scope": {
-      "question": "Under the unchanged Job4 research envelope,does an untested high-value material lawful scientific path remain after actual full-chain robustness and the same sole independent reviewer? Give advisory assessment only; reserved/model-lifecycle/provider gates remain mandatory.",
-      "choices": {
-        "NO_HIGH_VALUE_UNTESTED_PATH": "No additional material lawful scientific path identified; deterministic closure gates still required.",
-        "NAMED_MATERIAL_PATH_REMAINS": "A named material lawful scientific path still requires actual evidence."
-      },
+      "question": "Does a remaining named material lawful scientific Job4 path exist after the same sole reviewer final F2 delta? Existing deterministic terminal scope failure cannot be overridden.",
       "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
       "job": "JOB4",
+      "review_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+      "choices": {
+        "NO_NAMED_SCIENTIFIC_PATH": "No such path identified by bounded independent review; exact terminal gates still mandatory.",
+        "NAMED_SCIENTIFIC_PATH_REMAINS": "Named path requires evidence."
+      },
       "evidence_coverage": {
         "original_complete_metric_cases": 257,
         "additional_full_cost_cases": 2,
@@ -123,26 +206,21 @@
         "normal_four_axis_frontier_members": 35,
         "unchanged_previous_serious_count": 39
       },
-      "independent_delta_review_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
-      "unchanged_boundaries": [
-        "2017-2025 only",
-        "PIT_PROXY_RESEARCH_ONLY",
-        "No adoption/Freeze/production/source certification/Job5/6/2026",
-        "Same originalTask/lock/writer and one reviewer"
-      ],
-      "unresolved_deterministic_gate": "410 pointer-only Candidate deltas not event-bound; no terminal PASS or closure"
+      "terminal_scope_blocker": "undeclared mutation: .github/workflows/governance.yml"
     },
     "input_evidence_hashes_or_compact_fingerprint": {
-      "sha256": "d16e99a477acfd4d1a6cd1974510e11c35b99c0b8e85bfc09a639e428068b0f3"
+      "sha256": "1ae9180cbf8716864c7bd5560fd7b9b8bd38e5bf8e40e89f16c6356d25a3b76a"
     },
-    "input_fingerprint": "d16e99a477acfd4d1a6cd1974510e11c35b99c0b8e85bfc09a639e428068b0f3",
+    "input_fingerprint": "1ae9180cbf8716864c7bd5560fd7b9b8bd38e5bf8e40e89f16c6356d25a3b76a",
     "result": null,
     "confidence_or_uncertainty": null,
     "deterministic_facts": {
-      "roadmap_requires_Jev_completion_review": true,
-      "source_formation_component_pass": true,
-      "reverse_completeness_manual_pass": false,
-      "full_terminal_verified": false,
+      "F1_resolved": true,
+      "F2_resolved": true,
+      "reverse_completeness_component_pass": true,
+      "full_terminal_lifecycle": false,
+      "terminal_skill_scope_pass": false,
+      "source_certification": false,
       "exhaustion_proven": false
     },
     "advisory_effect": "NONE",
@@ -153,17 +231,34 @@
   },
   "Jev_provider": {
     "existing_environment_available": false,
+    "availability_error": "CREDENTIALS_UNAVAILABLE",
     "new_credentials_obtained": false,
     "new_paid_connection": false,
-    "availability_error": "CREDENTIALS_UNAVAILABLE",
-    "roadmap_requirement": "CENTRAL/ROADMAP.md Job4 stage completion requires Jev review finding no remaining high-value material path.",
-    "unavailable_does_not_prove_exhaustion": true
+    "no_Jev_result_exists": true
   },
-  "selected_full_terminal_checks": "NOT_COMPLETED__DO_NOT_MISLABEL_COMPONENT_OBSERVATIONS_OR_SOURCE_CI_AS_TERMINAL_PASS",
+  "task_only_jev_fallback": {
+    "authorization": {
+      "w14_f2_reconciliation_jev_fallback_grant": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f2-evidence-reconciliation-jev-fallback-authorization.json",
+      "w14_f2_reconciliation_jev_fallback_grant_publication_commit": "9347ee341b3752952f112b2d5d300f5e4730a345",
+      "w14_f2_reconciliation_jev_fallback_original_authorization_blob": "717b1019287d2c3579ce387371c080e5c7d3f91b",
+      "w14_f2_reconciliation_jev_fallback_authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
+      "w14_f2_reconciliation_jev_fallback_consumption_commit": "8fe76f05597c94875de3be44c7b81076880a8ef4",
+      "w14_f2_reconciliation_jev_fallback_grant_blob": "2b7c557056b2965e77d36082e8294545616cfe14"
+    },
+    "scope": "THIS_JOB4_TASK_ONLY",
+    "state": "AUTHORIZED_CONDITIONAL__NOT_EFFECTIVE_BECAUSE_TERMINAL_GATES_NOT_ALL_PASS",
+    "same_sole_review_no_named_material_scientific_path": true,
+    "all_deterministic_terminal_gates_pass": false,
+    "Jev_state": "SKIPPED_CREDENTIALS_UNAVAILABLE",
+    "Jev_result": null,
+    "global_roadmap_change": false,
+    "global_policy_change": false
+  },
+  "selected_full_terminal_checks": "BLOCKED_BEFORE_DOMAIN_EXECUTION_BY_EXISTING_TERMINAL_MUTATION_SCOPE",
   "current_observation_complete": true,
   "scientific_replays_added": 0,
-  "source_certification": false,
   "candidate_adoption": false,
+  "source_certification": false,
   "exhaustion": false,
   "job_complete": false,
   "uses_2026_outcomes": false

@@ -6,7 +6,7 @@
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "source_identity": "W14_SAME_AUTHORIZED_INDEPENDENT_REVIEWER_ADDITIVE_RESOLUTION",
   "requires_model_version": false,
-  "state": "F1_SCIENTIFIC_COST_GAP_RESOLVED__MODEL_EVIDENCE_LIFECYCLE_FINDING_OPEN",
+  "state": "F1_AND_F2_RESOLVED__TERMINAL_SKILL_SCOPE_BLOCKER_OPEN",
   "reviewer": {
     "handle": "/root/w14_independent_review",
     "api_selected_model": "gpt-6.1-sol",
@@ -21,15 +21,21 @@
   "authorization": {
     "publication": "4b2b1582fe8f709aed80c1aa4903d4b8fce26a46",
     "authorization_id": "JOB4_W14_REVIEW_TERMINAL_REFERENCE_20261004",
-    "scope": "Same original sole authorized reviewer; delta continuation, no second reviewer/writer."
+    "scope": "Same original sole authorized reviewer; delta continuation, no second reviewer/writer.",
+    "f2_continuation": {
+      "w14_f2_reconciliation_jev_fallback_grant": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f2-evidence-reconciliation-jev-fallback-authorization.json",
+      "w14_f2_reconciliation_jev_fallback_grant_publication_commit": "9347ee341b3752952f112b2d5d300f5e4730a345",
+      "w14_f2_reconciliation_jev_fallback_original_authorization_blob": "717b1019287d2c3579ce387371c080e5c7d3f91b",
+      "w14_f2_reconciliation_jev_fallback_authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
+      "w14_f2_reconciliation_jev_fallback_consumption_commit": "8fe76f05597c94875de3be44c7b81076880a8ef4",
+      "w14_f2_reconciliation_jev_fallback_grant_blob": "2b7c557056b2965e77d36082e8294545616cfe14"
+    }
   },
   "subject": {
-    "main_commit": "3c69f99a83606710819210202434f13f5caa23ba",
-    "review_subject_plan_version": 112,
-    "review_subject_plan_publication": "44b37d3a5dd582a4e2ee93b62a944fbe3b05f4bd",
-    "later_observation_plan_version": 114,
-    "later_observation_plan_publication": "872c6f6835df911145b5887dc903ed675cbbc897",
-    "scientific_model_sources_unchanged": true
+    "main_commit": "5afc5eb81b79cef36ebac5b07fec621ca4fd21d5",
+    "review_subject_plan_version": 120,
+    "review_subject_plan_publication": "7f53078f9142da828a173488c3f5f4a9555c737b",
+    "science_and_model_subject_pinned": true
   },
   "original_first_pass_reference": {
     "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
@@ -70,45 +76,50 @@
     {
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "f360cb3696778cc56bec341cfd22f356d99a75b9b669a4643e12fde419b76e6e"
+      "sha256": "a7ce9c43b71b5c246ce61cbf9ddde306e4b58f0de81bd9ec8c25e31cdc2185c6"
     },
     {
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "91ac98a8fbe18eaf02120b959e9c7a635211000283ac538f31871c2fb3d168ae"
+      "sha256": "0b06385899129f84f61233a403c216208352dd3b1b3bc330bd60dadbee903264"
     },
     {
       "path": "MODEL/modules/Select/V16/MODULE_VERSION.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "896347f20e1a4caac91643fb176a99abda3ad1cb17b778a9792d262b050bcfda"
+      "sha256": "e6aa2ca50bf26038c5adea8de199b80efb178e83819d02632c82886a2bf7ef9c"
     },
     {
       "path": "MODEL/modules/Entry/V19/MODULE_VERSION.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "92e662ff2cbb3e6f3e344368b4ca74126b6afc407f4c97acb228b1f9ec03472d"
+      "sha256": "aee1a902dc39604928d3431ba1e393ce953969073d50215b2b276c88453a462e"
     },
     {
       "path": "MODEL/modules/Exit/V24/MODULE_VERSION.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "55db052d4e81838be5b0655eba5000f24ad576a97bbdf3592447c76d4931af88"
+      "sha256": "f4e5cf6ccf699a26e55cb8a07865f52b7c56004def867677ff195582fb986913"
     },
     {
       "path": "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "792a521e5fce76dc1ee84693f8305092a980db71a147121b90024ddb76cf7317"
+      "sha256": "3ee318452cbafefe7852a7c044fa097c5c712f14d491f73a5efdb6c008c3b3c6"
     },
     {
       "path": "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "8a954c76d35290a7ee4ae5c66875b9c1dbd8a89061ee2c6bcb113dcb01615c08"
+      "sha256": "7550ad9210a1542e72bc6c692c785ee4aa78fdacd99a349ea963048f2892e122"
     },
     {
       "path": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
       "hash_mode": "UTF8_LF",
-      "sha256": "3b3c7122b28044f895dc181e28c1d49129d6bbb645315e45c93adacb3f9b48f6"
+      "sha256": "4c12e58219d7fc77a4493334a13d967282c826d6a2327af0aedf8578b3314ed3"
+    },
+    {
+      "path": "MODEL/LATEST_MODEL.md",
+      "hash_mode": "UTF8_LF",
+      "sha256": "66d17fad0bc360a6a0e7b67daa77f36c659505c8d063c94de90011fcab2058ff"
     }
   ],
-  "raw_completed_review_report": "**Delta verdict: F1 scientific evidence RESOLVED / PASS. Terminal lifecycle remains blocked by new finding F2.**\n\nReviewed subject: main `3c69f99a83606710819210202434f13f5caa23ba`, canonical plan v112 / publication `44b37d3a5dd582a4e2ee93b62a944fbe3b05f4bd`. Earlier review remains immutable.\n\n| Finding | Result |\n|---|---|\n| F1: missing serious-survivor 5/25bps evidence | **Resolved** |\n| Registration successor-proof omission | **Resolved** |\n| F2: incomplete bindings for downstream ownership changes | **OPEN \u2014 P1, prevents terminal lifecycle closure** |\n\n**F1 verification**\n\nThe [comparison](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json) supplies two complete, unchanged-definition cost cases:\n\n| Cost | Sessions | CAGR | MDD | Actions |\n|---|---:|---:|---:|---:|\n| 5bps | 2,194 | 39.56485156% | \u221227.87714216% | 23,325 |\n| 25bps | 2,194 | 27.98310904% | \u221228.62461455% | 23,325 |\n\nI independently verified:\n\n- All six table hashes and declared rows: 4,388 daily, 46,722 actions, 66,116 attribution, 12,652 accepted identities, two summaries and 18 annuals. Summary/annual RAW hashes use the evidenced Windows CRLF representation; Git LF bytes are equivalent.\n- Metrics, annual returns, matched 0050 results, concentration statistics and four attribution grains reconcile. Maximum metric difference was `1.78e-15`; aggregate attribution/NAV difference was `1.53e-7`.\n- Recorded action/lot accounting, Cash, fees, quantities, native exits, chronological decision/open ordering, zero injections, G and the 15-stock ceiling reconcile. Maximum reconstructed Cash difference was `1.27e-7`; exit-quantity difference `9.09e-13`; fee-formula difference `3.64e-12`. Fully sold lot reconstruction required ordinary serialized-float tolerance.\n- Original driver and prior scientific evidence are unchanged; original 10bps remains reference-only. No exact final-wallet snapshot was available or claimed.\n- Combined coverage is 259 complete metrics / 2,331 annuals; 76 fully costed definitions, 71 fully costed normal-floor definitions, and 40 serious tradeoffs. Every listed serious survivor and all 35 normal four-axis frontier members have 5/10/25bps evidence. All seven remaining uncosted controls have valid declared dominance witnesses.\n- The 25bps result below 30% and annual benchmark deficits remain visible. Stress was not converted into a new normal-stage selection gate.\n\n**F2 \u2014 incomplete model lifecycle bindings**\n\nExact cause: [model_lifecycle_audit.py:347](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/model_lifecycle_audit.py:347) detects changes through full candidate-dictionary equality; [line 354](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/model_lifecycle_audit.py:354) requires each changed `(snapshot, candidate_id)` to have a declared event binding.\n\nEach of Select16, Entry19, Exit24, Allocation_M33 and Sizing22 changes `canonical_candidate_snapshot` for all 83 candidates. The [F1 transaction](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json) binds only the target candidate. Therefore **410 pointer-only changes\u201482 candidates \u00d7 five snapshots\u2014remain unbound**.\n\nNumerical definitions and current ownership references are coherent: all 83 primary definitions are unchanged, all 415 downstream references point to PE37, and prior Candidates, Freeze, lanes, dependencies and the original 12 G-failed dispositions are preserved. This is a real completeness defect in the model evidence, separate from F1\u2019s economic resolution.\n\nThe existing representation-migration exception does not fit these mixed snapshots. Synthetic economic events, rebinding historical events, or adding later successors would not lawfully repair the historical lineage gap.\n\n**Minimum lawful decision:** an explicit bounded exception to the NEW F1 unit\u2019s immutable literal one-event goal, permitting genuine all-83 reviewed-disposition/evidence reconciliation in the same six NEW snapshots. Use existing selective invalidation only for NEW F1 outputs and consumers; preserve all 65 plan105 DONE receipts, pre-base outputs, consumed grants, journal and retry counters. No checker, policy, workflow or scientific-source edit is warranted. Selective invalidation alone does not authorize broadening the goal: [existing unit authority is immutable](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/execution_planner.py:1704), and [another writer over its scope is rejected](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/execution_planner.py:769).\n\n**Ten-domain assessment**\n\n| Domain | Delta assessment |\n|---|---|\n| Semantic consistency | PASS; unchanged definition and cost interpretation |\n| Data/reference completeness | Scientific PASS; lifecycle F2 OPEN |\n| PIT/leakage | No new leakage identified; PIT limitations remain |\n| Architecture coherence | PASS; thin caller retains canonical driver owners |\n| Capital/quantity/Cash/G/fee/lot accounting | PASS within recorded evidence |\n| Interaction coverage | F1 cost gap closed |\n| Concentration/jackpot dependence | Reconciled diagnostics; no fabricated removal replay |\n| Robustness | Cost pressure retained; no new material scientific defect identified |\n| Remaining high-value lawful paths | F2 reconciliation and outstanding closure work; no additional scientific mechanism identified within this delta |\n| Model/reference ownership | Definitions/references PASS; terminal event completeness FAIL |\n\nThe consumed repair chain passed independent read-only verification; 14 actual-object missing/foreign/prior/successor negatives rejected. Journal events 26\u201328 are registration, INITIAL reservation and successful result, preserving the original 25-event prefix and counters. Existing four audit logs and 252-regression log match their receipts; I did not rerun them.\n\nClosure still requires F2 resolution, final composition, complete source/formation/lifecycle and selected terminal checks, required Jev completion review, and terminal exact CI/ACK. Missing Jev does not establish exhaustion. CI and later plan v114 observations are parent-reported, outside this pinned delta verdict.\n\nNo writes, tests, fixtures, scientific replay, preflight, credentials, ref mutations or subdelegation occurred. No adoption, PIT certification, Freeze, exhaustion or Job-completion conclusion is made.\n",
+  "raw_completed_review_report": "**F2 is resolved in the model evidence. F1 remains resolved. I identify no remaining named material lawful scientific path in the reviewed Job4 package. Terminal closure remains blocked by a separate routing defect.**\n\nSubject: main `5afc5eb81b79cef36ebac5b07fec621ca4fd21d5`, plan120 / publication `7f53078f9142da828a173488c3f5f4a9555c737b`.\n\nI independently verified the exact F2 grant and its durable, single consumption. Reconciliation stays within the six authorized NEW snapshots and new evidence outputs. All existing plan117 unit rows, 65 plan105 DONE receipts, execution-history prefix, prior grants and the 28-event retry journal remain unchanged.\n\nThe corrected [transaction](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json) contains 83 genuine reviewed-status/evidence dispositions:\n\n- Each preserves its economic references, observed costs and numerical definition.\n- The original F1 event ID is retained; 82 additional events record actual review-status changes.\n- The six snapshots bind all 83 events. Across the entire 61-snapshot Task lineage, I independently recomputed **zero unbound candidate changes**, resolving the previous 410 omissions.\n- All 83 primary definitions and 415 downstream ownership references remain coherent. Other Candidates, the original G-failed dispositions, Freeze, lanes and dependencies are preserved.\n- The ten-module [composition](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json) matches LATEST exactly; V4 remains incumbent and the sole composition writer is DONE.\n\nI verified 27 current reference hashes and the stored four audit/252-regression log hashes. The existing `source_ids` function accepted all 83 typed material dispositions. I inspected the manual observation reporting 322 events, 61 snapshots and 4,136 source pairs; its full-terminal status correctly remains **NOT_EXECUTED**.\n\n**New terminal routing finding \u2014 P1, OPEN**\n\nThe existing checked repair chain accepts **13 exact repair paths**, but [compiled_metadata:899](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/execution_planner.py:899) projects only `plan.scope_paths`. Although [verify_package:1809](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/execution_planner.py:1809) verifies the repair scope, its returned compiled metadata omits those paths.\n\nIndependent reproduction against the pinned full delta:\n\n`selected_check_commands` \u2192 `completion_project_skills` \u2192 [validate_mutation_scope:268](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/skill_router.py:268) rejects:\n\n`undeclared mutation: .github/workflows/governance.yml`\n\nA second failure becomes visible after composing **only those already-verified paths in memory**: [selected_check_commands:326](/C:/Users/User/Desktop/OPEN_AI/TW_Stock/tools/skill_router.py:326) rejects `selected project skill omitted/irrelevant/duplicate`. The compiled plan selects seven Skills; the outer routing projection requires six and treats `SKILLS/optimize/SKILL.md`, selected for actual bounded optimize units, as extra.\n\nThus, adding repair paths alone is insufficient. The terminal integration must preserve both the exact verified repair scope and the verified unit-derived Skill selection. Filtering changed paths, dropping Optimize, overriding caller scope, or changing the outer task class would bypass existing checks.\n\nThe smallest source decision should cover this existing projection seam in `tools/execution_planner.py` and `tools/skill_router.py`, with focused coverage in their existing tests. It requires fresh bounded authorization: the F2 grant permits model/evidence reconciliation, not these protected-source edits. Any repair must preserve old grant bytes and counters, reject missing or foreign proofs, and introduce no policy, Skill or gate relaxation. An ignored runtime copy carrying current references fixes input transport only.\n\n**Scientific assessment**\n\nMy earlier ten-domain assessment remains supported by unchanged evidence:\n\n| Domain | Assessment |\n|---|---|\n| Semantics, architecture and interaction coverage | No remaining named material scientific gap identified |\n| Data/reference completeness | F2 bindings resolved; final source inventories still require refresh and terminal verification |\n| PIT/leakage | Proxy limitations remain; no certification or new leakage finding |\n| Capital, quantities, Cash, G, fees and lots | Prior independently verified accounting remains unchanged |\n| Concentration/jackpot dependence and robustness | Diagnostics and actual-removal evidence retained; limitations remain explicit |\n| Remaining lawful scientific paths | None named within the reviewed W0\u2013W14 package |\n| Model/reference ownership | F2 correction and current composition PASS |\n\nF1\u2019s 25bps CAGR below 30%, benchmark deficits, fractional modeled fills, unavailable exact terminal-wallet snapshot, and Run1 D72 nonportability remain disclosed. These are retained research limitations, not new scientific paths or waived promotion gates. This assessment is not an impossibility or exhaustion proof.\n\nThe **THIS_JOB4_TASK_ONLY** Jev fallback now has this reviewer\u2019s scientific-path assessment, but remains conditional on all deterministic source/lifecycle/accounting/terminal gates passing. No Jev result exists.\n\nRemaining closure work: resolve terminal routing, refresh the currently historical source/formation/closure observations, run actual full lifecycle and selected checks, and obtain terminal exact-SHA CI/ACK. Parent-reported CI success does not substitute for those gates.\n\nNo writes, tests, fixtures, replay, preflight, credential discovery, ref mutations or delegation occurred.\n",
   "findings": [
     {
       "id": "F1",
@@ -123,12 +134,27 @@
     {
       "id": "F2",
       "severity": "P1",
-      "state": "OPEN_PRECISE_MODEL_EVIDENCE_RECONCILIATION_DECISION",
-      "scope": "410 unbound pointer-only deltas in five NEW F1 downstream snapshots.",
-      "rule_reference": "tools/model_lifecycle_audit.py#audit_terminal_lifecycle",
-      "unit_goal_guard_reference": "tools/execution_planner.py#validate_plan_transition",
-      "duplicate_writer_guard_reference": "tools/execution_planner.py#ExecutionLedger.instantiate",
-      "required_decision": "Explicit narrowly bounded model-evidence reconciliation and exception/decision to NEW F1 unit one-event goal; truthful all83 actual reviewed-disposition/evidence integration,existing selective invalidation of only NEW consumers,same six NEW snapshots. No synthetic reference events,old105receipt rewrite or checker/policy change."
+      "state": "RESOLVED_GENUINE_ALL83_REVIEWED_DISPOSITION_EVIDENCE",
+      "previous_unbound_candidate_deltas": 410,
+      "current_unbound_candidate_deltas": 0,
+      "reviewed_disposition_events": 83,
+      "new_numerical_definitions": 0,
+      "source_replay_added": false
+    },
+    {
+      "id": "F3",
+      "severity": "P1",
+      "state": "OPEN_TERMINAL_SKILL_MUTATION_SCOPE_PROJECTION",
+      "exact_error": "undeclared mutation: .github/workflows/governance.yml",
+      "scientific_path": false,
+      "existing_consumed_repair_paths": 13,
+      "rule_references": [
+        "tools/execution_planner.py#verify_package",
+        "tools/execution_planner.py#compiled_metadata",
+        "tools/skill_router.py#completion_project_skills",
+        "tools/skill_router.py#validate_mutation_scope"
+      ],
+      "required_decision": "New exact task-bound source grant/procedure decision; project only independently verified consumed repair paths through existing terminal Skill scope,with negative tests and successor proof preservation. No source edit is authorized by current F2 grant."
     }
   ],
   "verified_delta": {
@@ -140,7 +166,12 @@
     "four_attribution_grains": true,
     "old105DONE_receipts_preserved": 65,
     "exact_final_wallet_snapshot_available": false,
-    "recorded_lot_cash_accounting_reconstructed": true
+    "recorded_lot_cash_accounting_reconstructed": true,
+    "events": 322,
+    "task_snapshots": 61,
+    "reviewed_disposition_events": 83,
+    "unbound_candidate_deltas": 0,
+    "original_composition_writer": "DONE"
   },
   "no_additional_material_scientific_path_identified_in_bounded_delta": true,
   "full_terminal_lifecycle": false,
@@ -149,5 +180,20 @@
   "job_complete": false,
   "candidate_adoption": false,
   "source_certification": false,
-  "uses_2026_outcomes": false
+  "uses_2026_outcomes": false,
+  "prior_review_observation_git_reference": {
+    "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+    "git_commit": "430db136cf6f7f1f431f876f59ca52eea33ecd94",
+    "role": "Immutable earlier raw completed reviewer report; no physical duplicate."
+  },
+  "no_remaining_named_material_lawful_scientific_path_identified": true,
+  "task_only_jev_fallback": {
+    "authorized": true,
+    "scope": "THIS_JOB4_TASK_ONLY",
+    "authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
+    "state": "NOT_EFFECTIVE__DETERMINISTIC_TERMINAL_GATES_NOT_ALL_PASS",
+    "Jev_state": "SKIPPED_CREDENTIALS_UNAVAILABLE",
+    "Jev_result": null,
+    "do_not_infer_jev_result": true
+  }
 }

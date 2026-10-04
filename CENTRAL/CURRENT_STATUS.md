@@ -1,7 +1,13 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__F2_RECONCILED__SAME_REVIEWER_AND_TERMINAL_GATES
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__F1_F2_RESOLVED__TERMINAL_ROUTING_SOURCE_DECISION_REQUIRED
 job_status: JOB4__ACTIVE
+
+## Current Task checkpoint (plan123)
+
+Original JOB4-CAPITAL-ROTATION-REOPEN-20261002 / JOB4CAPROT1 / lockac1177d1 / inputcf889a94 / base5f928e92 / TW_10 01a0f953 remains RUNNING. The one-use F2 grant717b1019 at9347ee34 is consumed once8fe76f05/blob2b7c5570. Same sole independent reviewer confirms F1/F2 resolved,no named material lawful scientific path in reviewed W0-W14. Actual83reviewed dispositions preserve all numeric definitions;4full model audits/252regressions PASS,322events61snapshots4138full source pairs,zero unbound changes;65plan105DONE and28journal events/counters unchanged. Sole composition writer DONE,V4/Freeze/PIT_PROXY boundaries preserved. Latest published model checkpoint5afc5eb8 exactCI37181618696SUCCESS; At preparation,this next evidence checkpoint exactCI is not yet available;live exact-SHA Actions/dispatch status owns the later CI result. Plan123 publication6a9dbf70.
+
+Precise new terminal blocker: existing verified13consumed repair paths are omitted from compiled terminal scope,causing `undeclared mutation: .github/workflows/governance.yml`; verified unit-derived Optimize Skill is rejected as extra by outerresearch projection,which also omits model/research full-regression predicates. Canonical actual error/reviewer/proposed4file decision: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json`. New source permission is required for existing EP/router projection seam andfocused existingtests; no such edits are authorized or made. No check/policy/Skill/workflow/permission/gate relaxation,newwriter/reviewer/preflight orreplay. All72unit observations accounted does not mean Task/JobCOMPLETE. Full terminal lifecycle/selectedchecks/exactterminalCI/ACK remain unverified. Jev is SKIPPED/CREDENTIALS_UNAVAILABLE,NORESULT; THIS_JOB4_TASK_ONLY fallback is authorized but not effective until ALL deterministic gates PASS. Current full lifecycle declaration has one canonical root Task JSON owner; new lifecycle checkpoint references it,no copy-as-dependency. Earlier checkpoint paragraphs below are preserved historical observations.
 
 Task `JOB4-CAPITAL-ROTATION-REOPEN-20261002` / token JOB4CAPROT1 continues on original RUNNING lock ac1177d1, input cf889a94, base 5f928e92 and TW_10 thread 01a0f953 with gpt-6.1-sol/xhigh. The coordinator's six-file grant 65cdce5b at 21b7a6e9 authorizes exact scope receipt verification and four fixed Job4.5 governance fixture modules. No acquisition preflight or new writer was used.
 
