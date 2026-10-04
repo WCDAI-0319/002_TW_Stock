@@ -3,7 +3,7 @@ task_id: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 54f1dc970023db47a41adcf157a6aa2b73e8afdf
+dispatch_base_commit: 7e77f80d94b1b757a1452b9a873c2cee0ac0bd8f
 dispatch_parent_commit: 88bedd87cc5dab9dc1c521bd9137f9eba5293441
 mainline_job: JOB4
 reopen_from_job: JOB4

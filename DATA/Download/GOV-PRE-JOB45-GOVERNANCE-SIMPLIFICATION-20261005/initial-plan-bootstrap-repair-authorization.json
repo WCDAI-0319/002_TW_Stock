@@ -1,67 +1,88 @@
 {
-  "schema_version": 1,
-  "kind": "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
-  "authorization_id": "GOV_PRE_JOB45_INITIAL_PLAN_BOOTSTRAP_REPAIR_20261005",
-  "task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
-  "current_input_blob": "8d83031950967a728bcdfd09c66d65c7ada83081",
-  "running_main_base": "54f1dc970023db47a41adcf157a6aa2b73e8afdf",
-  "expected_dispatch_head": "b310744e9dc920f2d809b14cef7214e37f43e478",
-  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
-  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
-  "target_repo": "WCDAI-0319/002_TW_Stock",
-  "preserve_status": "RUNNING",
-  "preserve_task_id": true,
-  "preserve_job": "JOB4",
-  "preserve_research_intent": true,
-  "planner_plan_published": false,
-  "original_lock_commit": "a4fcbaf79059ae09dc1aff50b4221796c140ac21",
-  "reason": "Initial plan publication for the new governance task incorrectly consumes the prior completed Job4 task repair chain from ACTIVE_JOB_CONTRACT.current_task, causing terminal reference grant ingress owner mismatch before any current plan can be published.",
-  "user_authority": {
-    "source": "DIRECT_USER_MESSAGE",
-    "original_user_message": "治理修正",
-    "approved_context": "Continue the already-authorized pre-Job4.5 governance repair. Resolve this first-plan bootstrap seam on the same RUNNING lock; do not rerun preflight or start Job4.5 research."
-  },
-  "one_time_pre_plan_repair": {
-    "authorized": true,
-    "max_consumptions": 1,
-    "allowed_main_paths": [
-      "tools/execution_planner.py",
-      "tests/test_execution_planner.py"
-    ],
-    "allowed_control_plane_paths": [
-      "CENTRAL/CODEX_INPUT.md",
-      "CENTRAL/CODEX_JOB_STATE.md",
-      "DATA/Download/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005/initial-plan-bootstrap-repair-authorization.json"
-    ],
-    "required_repairs": [
-      "At first-plan publication, treat ACTIVE_JOB_CONTRACT.current_task repair/grant fields as current repair proof only when its task/input/base identity matches the new plan binding; a prior completed task remains historical evidence and must not be consumed as the new task repair chain.",
-      "Preserve strict validation for same-task repair chains; do not weaken terminal reference, retry registration, bounded repair, exact identity, source-byte, retry or reserved-action checks.",
-      "Add focused positive and negative regressions covering a new task following a completed task with legacy repair grants, and same-task repair-chain enforcement.",
-      "After the repair, publish the first plan normally through PLAN_ACCOUNTING before any ordinary canonical task mutation."
-    ],
-    "forbidden": [
-      "CENTRAL/WORKSPACE_POLICY.md mutation",
-      "CENTRAL/SKILL_ROUTING_POLICY.json mutation",
-      "SKILLS/** mutation",
-      "scientific/model/data/research semantic mutation",
-      "Job4.5 research or Job4->Job4.5 transition",
-      "second acquisition preflight or replacement RUNNING lock",
-      "retry budget reset",
-      "history/ref rewrite or unique-evidence deletion",
-      "new planner/controller/checker/governance framework"
-    ]
-  },
-  "required_recovery_sequence": [
-    "Verify remote remains the same task RUNNING/INTERRUPTED with the same input blob, running main base, original RUNNING lock, executor thread and checkout.",
-    "Apply only the exact two-file Planner bootstrap fix already isolated by the executor; preserve the prior failed compile as evidence.",
-    "Run the focused eight positive/negative tests plus directly invalidated Planner regressions.",
-    "Commit the bounded repair to main as one checkpoint.",
-    "Atomically rebind the SAME task/lock to that exact new main commit: update CODEX_INPUT.dispatch_base_commit, recompute its input blob, update CODEX_JOB_STATE dispatch/running base and input fields, and record this grant path/blob plus prior base/input. Preserve task id, Job4, executor identity, intent, hard boundaries and retry state.",
-    "Mark this grant consumed exactly once; do not run acquisition preflight again.",
-    "With a clean worktree at the rebound base, rerun Planner compile and publish the first execution plan through PLAN_ACCOUNTING.",
-    "Continue the original governance G0-G14 task under that published plan."
-  ],
-  "no_new_top_level_task": true,
-  "no_second_preflight": true,
-  "no_retry_budget_reset": true
+    "schema_version":  1,
+    "kind":  "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
+    "authorization_id":  "GOV_PRE_JOB45_INITIAL_PLAN_BOOTSTRAP_REPAIR_20261005",
+    "task_id":  "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+    "current_input_blob":  "8d83031950967a728bcdfd09c66d65c7ada83081",
+    "running_main_base":  "54f1dc970023db47a41adcf157a6aa2b73e8afdf",
+    "expected_dispatch_head":  "b310744e9dc920f2d809b14cef7214e37f43e478",
+    "executor_thread_id":  "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_checkout":  "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "target_repo":  "WCDAI-0319/002_TW_Stock",
+    "preserve_status":  "RUNNING",
+    "preserve_task_id":  true,
+    "preserve_job":  "JOB4",
+    "preserve_research_intent":  true,
+    "planner_plan_published":  false,
+    "original_lock_commit":  "a4fcbaf79059ae09dc1aff50b4221796c140ac21",
+    "reason":  "Initial plan publication for the new governance task incorrectly consumes the prior completed Job4 task repair chain from ACTIVE_JOB_CONTRACT.current_task, causing terminal reference grant ingress owner mismatch before any current plan can be published.",
+    "user_authority":  {
+                           "source":  "DIRECT_USER_MESSAGE",
+                           "original_user_message":  "治理修正",
+                           "approved_context":  "Continue the already-authorized pre-Job4.5 governance repair. Resolve this first-plan bootstrap seam on the same RUNNING lock; do not rerun preflight or start Job4.5 research."
+                       },
+    "one_time_pre_plan_repair":  {
+                                     "authorized":  true,
+                                     "max_consumptions":  1,
+                                     "allowed_main_paths":  [
+                                                                "tools/execution_planner.py",
+                                                                "tests/test_execution_planner.py"
+                                                            ],
+                                     "allowed_control_plane_paths":  [
+                                                                         "CENTRAL/CODEX_INPUT.md",
+                                                                         "CENTRAL/CODEX_JOB_STATE.md",
+                                                                         "DATA/Download/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005/initial-plan-bootstrap-repair-authorization.json"
+                                                                     ],
+                                     "required_repairs":  [
+                                                              "At first-plan publication, treat ACTIVE_JOB_CONTRACT.current_task repair/grant fields as current repair proof only when its task/input/base identity matches the new plan binding; a prior completed task remains historical evidence and must not be consumed as the new task repair chain.",
+                                                              "Preserve strict validation for same-task repair chains; do not weaken terminal reference, retry registration, bounded repair, exact identity, source-byte, retry or reserved-action checks.",
+                                                              "Add focused positive and negative regressions covering a new task following a completed task with legacy repair grants, and same-task repair-chain enforcement.",
+                                                              "After the repair, publish the first plan normally through PLAN_ACCOUNTING before any ordinary canonical task mutation."
+                                                          ],
+                                     "forbidden":  [
+                                                       "CENTRAL/WORKSPACE_POLICY.md mutation",
+                                                       "CENTRAL/SKILL_ROUTING_POLICY.json mutation",
+                                                       "SKILLS/** mutation",
+                                                       "scientific/model/data/research semantic mutation",
+                                                       "Job4.5 research or Job4-\u003eJob4.5 transition",
+                                                       "second acquisition preflight or replacement RUNNING lock",
+                                                       "retry budget reset",
+                                                       "history/ref rewrite or unique-evidence deletion",
+                                                       "new planner/controller/checker/governance framework"
+                                                   ]
+                                 },
+    "required_recovery_sequence":  [
+                                       "Verify remote remains the same task RUNNING/INTERRUPTED with the same input blob, running main base, original RUNNING lock, executor thread and checkout.",
+                                       "Apply only the exact two-file Planner bootstrap fix already isolated by the executor; preserve the prior failed compile as evidence.",
+                                       "Run the focused eight positive/negative tests plus directly invalidated Planner regressions.",
+                                       "Commit the bounded repair to main as one checkpoint.",
+                                       "Atomically rebind the SAME task/lock to that exact new main commit: update CODEX_INPUT.dispatch_base_commit, recompute its input blob, update CODEX_JOB_STATE dispatch/running base and input fields, and record this grant path/blob plus prior base/input. Preserve task id, Job4, executor identity, intent, hard boundaries and retry state.",
+                                       "Mark this grant consumed exactly once; do not run acquisition preflight again.",
+                                       "With a clean worktree at the rebound base, rerun Planner compile and publish the first execution plan through PLAN_ACCOUNTING.",
+                                       "Continue the original governance G0-G14 task under that published plan."
+                                   ],
+    "no_new_top_level_task":  true,
+    "no_second_preflight":  true,
+    "no_retry_budget_reset":  true,
+    "consumption":  {
+                        "count":  1,
+                        "repair_commit":  "7e77f80d94b1b757a1452b9a873c2cee0ac0bd8f",
+                        "original_authorization_blob":  "a0526beff4be375940110f628749690f87905b4b",
+                        "prior_base":  "54f1dc970023db47a41adcf157a6aa2b73e8afdf",
+                        "prior_input_blob":  "8d83031950967a728bcdfd09c66d65c7ada83081",
+                        "executor_thread_id":  "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+                        "focused_tests":  8,
+                        "focused_exit_code":  0,
+                        "directly_invalidated_tests":  9,
+                        "directly_invalidated_planner_regressions_exit_code":  0,
+                        "directly_invalidated_argv":  [
+                                                          "python",
+                                                          "-B",
+                                                          "-m",
+                                                          "unittest",
+                                                          "tests.test_execution_planner.InitialPlanRepairOwnershipTests",
+                                                          "tests.test_execution_planner.NativePlanIntegrationTests.test_real_thin_acquisition_compile_cas_resume_and_terminal_blob"
+                                                      ],
+                        "full_planner_suite":  "RUNNING_NOT_CLAIMED"
+                    }
 }
