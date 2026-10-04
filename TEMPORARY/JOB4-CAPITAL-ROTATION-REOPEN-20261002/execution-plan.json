@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 97,
+  "version": 98,
   "amendments": [
     {
       "version": 2,
@@ -1219,6 +1219,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W14_DECISION_PACKAGE"
+    },
+    {
+      "version": 98,
+      "parent_plan_sha256": "ff45446fa815ecaf0e503447e647a888420d45ea5ad229f2c5de130950c42297",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Grant1a13989c consumed once at e8505634 for exact four-file checkpoint6d4db044. Preserve original v97 object and all DONE/execution/retry history; refresh only source-bound existing check predicates after authorized source repair. Actual v97 reader rejection required check definition/source changed is retained; no guard removal or governance rule change.",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -25034,7 +25046,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "52efd320c2e7d375fca5ef5bf70257ac9ad25bea6bc06096fd7be222668b22ef",
+      "fingerprint": "f04811dcf86efbdca3a23f429aa2d736750acaeff45344b50c47d89e363ff022",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -30196,5 +30208,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "ff45446fa815ecaf0e503447e647a888420d45ea5ad229f2c5de130950c42297"
+  "plan_sha256": "3d1bdcac9f5a68e0545ec405d74a8bb8b38d9757ffbbb44f5270fcc374e0ce33"
 }
