@@ -1584,6 +1584,138 @@ class TerminalCISparseRecoveryGrantTests(unittest.TestCase):
         for p in self.paths:self.assertEqual(self.receipt['consumption']['source_after_git_blobs'][p],replacements[p])
 
 
+class RegistryReferenceRecoveryGrantTests(unittest.TestCase):
+    """Keep the sealed sparse successor while adding one exact dependency grant."""
+    def setUp(self):
+        import hashlib
+        self.old=TerminalCISparseRecoveryGrantTests();self.old.setUp();self.addCleanup(self.old.doCleanups)
+        self.fixture=self.old.fixture;self.root=self.old.root;self.plan=self.old.plan
+        self.paths=self.old.paths;self.prefix='w14_research_registry_reference_recovery'
+        self.references={'DATA/derived/historical/one.csv':b'v\n1\n',
+                         'DATA/derived/historical/two.bin':b'\x00\xff\r\n'}
+        self.registry_path='CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'
+        self.fixture.git('read-tree',self.old.checkpoint)
+        rows=[];questions=[]
+        for i,(p,raw) in enumerate(self.references.items()):
+            target=self.root/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw);self.fixture.git('add',p)
+            mode='UTF8_LF' if i==0 else 'RAW_BYTES';sha=hashlib.sha256(raw).hexdigest();qid='HIST_'+str(i)
+            questions.append(dict(question_id=qid,evidence_pointers=[p],evidence_hashes={p:sha},hash_mode=mode))
+            rows.append(dict(question_id=qid,path=p,registry_hash_mode=mode,registry_sha256=sha,
+                committed_git_blob=self.fixture.git('rev-parse',':'+p),committed_hash_matches_registry=True))
+        self.registry={'schema_version':1,'questions':questions};self.fixture.save(self.registry_path,json.dumps(self.registry))
+        self.fixture.git('add',self.registry_path);b=self.plan['binding']
+        self.manifest_path='RESULTS/'+b['task_id']+'.json'
+        self.inventory=dict(original_task=b['task_id'],original_lock=self.fixture.lock,original_input=b['input_blob'],
+            base_commit=b['base_commit'],original_writer=b['executor_thread_id'],expected_registry_owner=self.registry_path,
+            registry_git_blob=self.fixture.git('rev-parse',':'+self.registry_path),needed_exact_reference_unique_paths=2,
+            needed_exact_reference_rows=rows)
+        self.fixture.save(self.manifest_path,json.dumps({'w14_research_registry_reference_recovery_blocker':self.inventory}))
+        self.fixture.git('add',self.manifest_path)
+        self.observed=self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',self.old.checkpoint,'-m','historical reference inventory')
+        self.state=copy.deepcopy(self.old.state);self.state['executor_status']='PENDING'
+        self.pending=self.control(self.old.proof[self.old.prefix+'_consumption_commit'],{})
+        self.path='DATA/Download/'+b['task_id']+'/w14-research-registry-reference-recovery-authorization.json'
+        self.grant=copy.deepcopy(self.old.grant);self.grant.update(kind='USER_EXPLICIT_SAME_LOCK_BOUNDED_REGISTRY_REFERENCE_RECOVERY',
+            authorization_id='REGISTRY_RECOVERY',observed_main_head=self.observed,pending_dispatch_head=self.pending)
+        permit=self.grant['one_time_bounded_repair'];permit['canonical_inventory_owner']=self.manifest_path+'#w14_research_registry_reference_recovery_blocker'
+        permit['expected_current_blobs']={p:self.fixture.git('rev-parse',self.observed+':'+p) for p in self.paths}
+        self.publication=self.control(self.pending,{self.path:self.grant});self.original_blob=self.fixture.git('rev-parse',self.publication+':'+self.path)
+        self.state.update(executor_status='ACTIVE',**{self.prefix+'_grant':self.path,self.prefix+'_authorization_id':'REGISTRY_RECOVERY',
+            self.prefix+'_grant_consumed':'false',self.prefix+'_observed_main_head':self.observed,self.prefix+'_pending_dispatch_head':self.pending})
+        self.activation=self.control(self.publication,{})
+        self.fixture.git('read-tree',self.observed)
+        for p in self.paths:self.fixture.save(p,'exact registry dependency successor\n')
+        self.fixture.git('add',*sorted(self.paths))
+        self.checkpoint=self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',self.observed,'-m','exact registry successor')
+        self.fixture.git('update-ref','refs/heads/main',self.checkpoint)
+        self.receipt=copy.deepcopy(self.grant);self.receipt['consumption']=dict(count=1,original_authorization_blob=self.original_blob,
+            expected_dispatch_head=self.activation,main_checkpoint=self.checkpoint,changed_main_paths=sorted(self.paths),
+            source_before_git_blobs=permit['expected_current_blobs'],source_after_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in self.paths})
+        self.proof={**self.old.proof,self.prefix+'_grant':self.path,self.prefix+'_grant_publication_commit':self.publication,
+            self.prefix+'_activation_commit':self.activation,self.prefix+'_original_authorization_blob':self.original_blob,self.prefix+'_authorization_id':'REGISTRY_RECOVERY'}
+        self.republish()
+
+    def control(self,parent,values):
+        self.old.state=self.state
+        return self.old.control(parent,values)
+
+    def republish(self):
+        self.fixture.save(self.path,json.dumps(self.receipt,indent=2)+'\n');blob=self.fixture.git('hash-object','-w',self.path)
+        self.state.update({self.prefix+'_grant_blob':blob,self.prefix+'_grant_consumed':'true',self.prefix+'_original_authorization_blob':self.original_blob,
+            self.prefix+'_grant_publication_commit':self.publication,self.prefix+'_checkpoint':self.checkpoint})
+        commit=self.control(self.activation,{self.path:self.receipt})
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':commit})
+
+    def verify(self,proof=None,plan=None):
+        return planner._terminal_reference_repair(self.root,plan or self.plan,proof or self.proof)
+
+    def entries(self):
+        return {p:('100644',self.fixture.git('rev-parse',self.checkpoint+':'+p)) for p in (*self.references,self.registry_path)}
+
+    def dependencies(self,entries=None,selected=None):
+        return planner.committed_registry_reference_paths(self.root,self.plan,self.proof,entries or self.entries(),
+            ['SKILLS/research/SKILL.md'] if selected is None else selected)
+
+    def test_exact_successor_preserves_old_sparse_consumption(self):
+        try:replacements,_,paths=self.verify()
+        except ValueError as error:self.fail('Approved registry successor rejected: '+str(error))
+        self.assertEqual(self.paths|self.old.old.semantic_paths,paths)
+        for p in self.paths:self.assertEqual(self.receipt['consumption']['source_after_git_blobs'][p],replacements[p])
+        self.assertEqual(self.fixture.git('rev-parse',self.activation+':'+self.old.path),
+                         self.fixture.git('rev-parse',self.proof[self.prefix+'_consumption_commit']+':'+self.old.path))
+
+    def test_only_exact_registry_dependencies_returned_without_creating_effects(self):
+        original=copy.deepcopy(self.plan)
+        self.assertEqual(sorted(self.references),self.dependencies())
+        self.assertEqual(original,self.plan)
+        self.assertEqual([],self.dependencies(selected=[]))
+
+    def test_invalid_count_source_checkpoint_and_prior_control_reject(self):
+        original=copy.deepcopy(self.receipt)
+        for change in ('count','bool','before','after','extra','checkpoint','grant'):
+            self.receipt=copy.deepcopy(original);r=self.receipt['consumption']
+            if change=='count':r['count']=2
+            if change=='bool':r['count']=True
+            if change=='before':r['source_before_git_blobs']['tools/skill_router.py']='d'*40
+            if change=='after':r['source_after_git_blobs'].pop('tools/skill_router.py')
+            if change=='extra':r['changed_main_paths'].append('tools/foreign.py')
+            if change=='checkpoint':r['main_checkpoint']=self.observed
+            if change=='grant':self.receipt['base_commit']='e'*40
+            self.republish()
+            with self.subTest(change=change),self.assertRaises(planner.PlanError):self.verify()
+        self.receipt=original;self.state['retry_accounting_b64']='counter reset';self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_index_head_missing_hash_and_physical_drift_reject(self):
+        p=next(iter(self.references));entries=self.entries()
+        for replacement in (None,('100644','c'*40),('120000',entries[p][1])):
+            changed=copy.deepcopy(entries)
+            if replacement is None:changed.pop(p)
+            else:changed[p]=replacement
+            with self.subTest(entry=replacement),self.assertRaises(planner.PlanError):self.dependencies(entries=changed)
+        (self.root/p).write_bytes(b'physical drift')
+        with self.assertRaises(planner.PlanError):self.dependencies()
+        self.assertEqual(b'physical drift',(self.root/p).read_bytes())
+
+    def test_foreign_or_missing_successor_proof_and_done_rewrite_reject(self):
+        for field in ('dispatch_lock_commit',self.prefix+'_activation_commit',self.prefix+'_original_authorization_blob',
+                      self.old.prefix+'_consumption_commit'):
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):self.verify({**self.proof,field:'c'*40})
+        plan=copy.deepcopy(self.plan);plan['ledger']['units']['U1']={'state':'PENDING'}
+        with self.assertRaises(planner.PlanError):self.verify(plan=plan)
+
+    def test_registry_successor_and_dependencies_resolve_in_shallow_checkout(self):
+        self.fixture.git('update-ref','refs/heads/gpt-dispatch',self.proof[self.prefix+'_consumption_commit'])
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);client=Path(temp.name)/'ci'
+        subprocess.run(['git','clone','--quiet','--depth=1','--single-branch','--branch','main',self.root.as_uri(),str(client)],
+            check=True,capture_output=True)
+        self.assertNotEqual(0,subprocess.run(['git','cat-file','-e',self.observed+'^{commit}'],cwd=client,capture_output=True).returncode)
+        replacements,_,paths=planner._registry_reference_recovery_repair(client,self.plan,self.proof)
+        self.assertEqual(self.paths,paths)
+        self.assertEqual(sorted(self.references),planner.committed_registry_reference_paths(
+            client,self.plan,self.proof,self.entries(),['SKILLS/research/SKILL.md']))
+
+
 class CheckedRetryRegistrationCompositionTests(unittest.TestCase):
     def test_checked_entrypoint_forwards_only_verified_terminal_successor(self):
         fixture=RetryAppendAuthorityTests();fixture.setUp();self.addCleanup(fixture.tearDown)

@@ -1138,11 +1138,118 @@ TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py
     'tests/test_execution_planner.py', 'tests/test_workflow_skill_integration_v2.py'}
 
 
+def _registry_reference_recovery_repair(root, plan, proof):
+    """Admit only the exact one-use four-file recovery successor, preserving history."""
+    prefix = 'w14_research_registry_reference_recovery'; publication = proof.get(prefix+'_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(prefix+'_') for k in proof): raise PlanError('registry recovery original publication missing')
+        return {}, None, set()
+    from tools.job_controller import _decision_json
+    binding = plan['binding']; paths = TERMINAL_REFERENCE_PATHS; state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+    path = 'DATA/Download/'+binding['task_id']+'/w14-research-registry-reference-recovery-authorization.json'
+    activity = {'executor_status','executor_note','executor_checkpoint'}
+    fields = {prefix+s for s in ('_grant','_authorization_id','_grant_consumed','_observed_main_head','_pending_dispatch_head')}
+    def at(commit, relative): return _decision_json(_exact_object(root,commit,relative))
+    def state(commit): return skill_router._parse_metadata(_exact_object(root,commit,state_path))
+    def blob(commit, relative):
+        _exact_object(root,commit,relative)
+        return _git(root,'rev-parse',commit+':'+relative)
+    def parents(commit): return re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M)
+    def same(left,right,omitted=()):return {k:v for k,v in left.items() if k not in omitted}=={k:v for k,v in right.items() if k not in omitted}
+    try:
+        grant=at(publication,path);auth=blob(publication,path);permit=grant.get('one_time_bounded_repair',{})
+        allowed=permit.get('allowed_main_paths',[]);pins=permit.get('expected_current_blobs',{})
+        if (proof.get(prefix+'_grant')!=path or proof.get(prefix+'_original_authorization_blob')!=auth
+                or type(grant.get('schema_version')) is not int or grant['schema_version']!=1
+                or grant.get('kind')!='USER_EXPLICIT_SAME_LOCK_BOUNDED_REGISTRY_REFERENCE_RECOVERY'
+                or not grant.get('authorization_id') or grant['authorization_id']!=proof.get(prefix+'_authorization_id')
+                or grant.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('original_user_message') or not grant['user_authority'].get('approved_context')
+                or grant.get('consumption')!={'count':0} or type(grant['consumption']['count']) is not int
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions']!=1 or len(allowed)!=4 or set(allowed)!=paths or set(pins)!=paths
+                or permit.get('canonical_inventory_owner')!='RESULTS/'+binding['task_id']+'.json#w14_research_registry_reference_recovery_blocker'
+                or any(grant.get('continuation',{}).get(k) is not True for k in
+                    ('same_task','same_lock','same_writer','same_reviewer','no_second_preflight','no_retry_reset'))):
+            raise PlanError('registry recovery exact four-file authority mismatch')
+        for key in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout'):
+            if grant.get(key)!=binding[key]:raise PlanError('registry recovery foreign binding: '+key)
+        if grant.get('original_lock_commit')!=proof.get('dispatch_lock_commit'):raise PlanError('registry recovery original lock mismatch')
+        pending=grant.get('pending_dispatch_head');published=state(publication);prior=state(pending)
+        activation=proof.get(prefix+'_activation_commit');activated=state(activation)
+        if (parents(publication)!=[pending] or prior.get('executor_status')!='PENDING' or not same(published,prior)
+                or set(_git(root,'diff','--name-only',pending,publication).splitlines())!={path}
+                or parents(activation)!=[publication] or activated.get('executor_status')!='ACTIVE'
+                or set(_git(root,'diff','--name-only',publication,activation).splitlines())!={state_path}
+                or not same(activated,published,activity|fields)):
+            raise PlanError('registry recovery publication/activation scope mismatch')
+        expected={'status':'RUNNING','task_id':binding['task_id'],'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+            'execution_checkout':binding['execution_checkout']}
+        if any(prior.get(k)!=v for k,v in expected.items()):raise PlanError('registry recovery pending original binding mismatch')
+        for suffix,value in (('_grant',path),('_authorization_id',grant['authorization_id']),('_grant_consumed','false'),
+                ('_observed_main_head',grant['observed_main_head']),('_pending_dispatch_head',pending)):
+            if activated.get(prefix+suffix)!=value:raise PlanError('registry recovery activation grant mismatch')
+        pin=grant.get('current_plan',{});original=at(pin.get('publication_commit'),pin.get('path'));verify_plan(original)
+        if (set(pin)!={'path','version','blob','sha256','publication_commit'} or type(pin.get('version')) is not int
+                or pin['path']!='TEMPORARY/'+binding['task_id']+'/execution-plan.json'
+                or original['binding']!=binding or original['version']!=pin['version'] or original['plan_sha256']!=pin['sha256']
+                or blob(pin['publication_commit'],pin['path'])!=pin['blob']):raise PlanError('registry recovery frozen plan mismatch')
+        for commit in (pending,publication,activation):
+            st=state(commit)
+            if (blob(commit,'CENTRAL/CODEX_INPUT.md')!=binding['input_blob'] or blob(commit,pin['path'])!=pin['blob']
+                    or any(st.get(k)!=v for k,v in {'execution_plan_path':pin['path'],'execution_plan_blob':pin['blob'],
+                        'execution_plan_version':str(pin['version']),'execution_plan_sha256':pin['sha256']}.items())):
+                raise PlanError('registry recovery original input/plan changed')
+        for key in ('goal','priorities','authority_envelope','hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan','units'):
+            if plan[key]!=original[key]:raise PlanError('registry recovery original authority/units changed')
+        if (plan['ledger']['executions']!=original['ledger']['executions']
+                or plan['ledger']['units']!=original['ledger']['units']
+                or any(plan['ledger'].get(k)!=original['ledger'].get(k) for k in ('artifacts','retry_binding'))):
+            raise PlanError('registry recovery original DONE/artifact/retry receipts changed')
+        commit=proof.get(prefix+'_consumption_commit');receipt=at(commit,path);record=receipt.get('consumption',{})
+        consumed=state(commit);parent=record.get('expected_dispatch_head');parent_state=state(parent)
+        updates={prefix+s for s in ('_grant_blob','_grant_consumed','_original_authorization_blob','_grant_publication_commit','_checkpoint')}
+        if (parents(commit)!=[parent] or parent_state.get('executor_status')!='ACTIVE' or consumed.get('executor_status')!='ACTIVE'
+                or not same(parent_state,activated,activity) or not same(consumed,parent_state,updates)
+                or set(_git(root,'diff','--name-only',activation,parent).splitlines())-{state_path}
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines())!={state_path,path}
+                or not same(receipt,grant,{'consumption'}) or type(record.get('count')) is not int or record['count']!=1
+                or record.get('original_authorization_blob')!=auth or blob(commit,path)!=proof.get(prefix+'_grant_blob')
+                or consumed.get(prefix+'_grant_blob')!=proof[prefix+'_grant_blob'] or consumed.get(prefix+'_grant_consumed')!='true'
+                or consumed.get(prefix+'_original_authorization_blob')!=auth
+                or consumed.get(prefix+'_grant_publication_commit')!=publication
+                or blob(commit,'CENTRAL/CODEX_INPUT.md')!=binding['input_blob'] or blob(commit,pin['path'])!=pin['blob']):
+            raise PlanError('registry recovery one-use consumption/prior control mismatch')
+        for key,value in prior.items():
+            if key.endswith('_grant') and blob(pending,value)!=blob(commit,value):raise PlanError('registry recovery prior consumed grant rewritten')
+        observed=grant.get('observed_main_head');checkpoint=record.get('main_checkpoint')
+        _exact_object(root,observed,'tools/execution_planner.py')
+        _exact_object(root,checkpoint,'tools/execution_planner.py')
+        before=record.get('source_before_git_blobs',{});after=record.get('source_after_git_blobs',{})
+        changed=record.get('changed_main_paths',[])
+        if (parents(checkpoint)!=[observed] or len(changed)!=4 or set(changed)!=paths
+                or set(_git(root,'diff','--name-only',observed,checkpoint).splitlines())!=paths
+                or consumed.get(prefix+'_checkpoint')!=checkpoint or set(before)!=paths or set(after)!=paths):
+            raise PlanError('registry recovery exact checkpoint/four-file delta mismatch')
+        for relative in paths:
+            if (blob(observed,relative)!=pins[relative] or before[relative]!=pins[relative]
+                    or blob(checkpoint,relative)!=after[relative] or (Path(root)/relative).is_symlink()
+                    or _git(root,'hash-object','--path='+relative,relative)!=after[relative]):
+                raise PlanError('registry recovery protected source drift: '+relative)
+        return after,observed,paths
+    except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
+        if isinstance(error,PlanError):raise
+        raise PlanError('registry recovery exact proof unavailable/invalid: '+str(error)) from error
+
+
 def _terminal_ci_sparse_recovery_repair(root, plan, proof):
     """Admit only the exact one-use four-file recovery successor, preserving history."""
+    successors,successor_base,_ = _registry_reference_recovery_repair(root,plan,proof)
     prefix = 'w14_terminal_ci_sparse_recovery'; publication = proof.get(prefix+'_grant_publication_commit')
     if not publication:
         if any(k.startswith(prefix+'_') for k in proof): raise PlanError('sparse recovery original publication missing')
+        if successors:raise PlanError('registry recovery requires the original sparse recovery proof')
         return {}, None, set()
     from tools.job_controller import _decision_json
     binding = plan['binding']; paths = TERMINAL_REFERENCE_PATHS; state_path = 'CENTRAL/CODEX_JOB_STATE.md'
@@ -1234,9 +1341,10 @@ def _terminal_ci_sparse_recovery_repair(root, plan, proof):
         for relative in paths:
             if (blob(observed,relative)!=pins[relative] or before[relative]!=pins[relative]
                     or blob(checkpoint,relative)!=after[relative] or (Path(root)/relative).is_symlink()
-                    or _git(root,'hash-object','--path='+relative,relative)!=after[relative]):
+                    or _git(root,'hash-object','--path='+relative,relative)!=_successor_source_blob(
+                        root,relative,after[relative],successors,successor_base)):
                 raise PlanError('sparse recovery protected source drift: '+relative)
-        return after,observed,paths
+        return {**after,**successors},observed,paths
     except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
         if isinstance(error,PlanError):raise
         raise PlanError('sparse recovery exact proof unavailable/invalid: '+str(error)) from error
@@ -2280,6 +2388,88 @@ def committed_task_effect_paths(root, manifest, metadata, entries):
                 raise PlanError('physical task recovery material output/side effect drift')
             files.add(relative)
     return compiled,sorted(files)
+
+
+def committed_registry_reference_paths(root, plan, proof, entries, selected):
+    """Read-only dependency preparation under the exact sealed Registry grant.
+
+    Historical inputs never become Task effects or completion receipts. The
+    unchanged Research auditor still owns evidence and conclusion validation.
+    """
+    if 'SKILLS/research/SKILL.md' not in selected:return []
+    _,observed,_=_registry_reference_recovery_repair(root,plan,proof)
+    if observed is None:return []
+    from tools.job_controller import _decision_json
+    root=Path(root).resolve();binding=plan['binding'];registry_path='CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'
+    owner='RESULTS/'+binding['task_id']+'.json'
+    inventory=_decision_json(_exact_object(root,observed,owner))['w14_research_registry_reference_recovery_blocker']
+    for key,value in {'original_task':binding['task_id'],'original_input':binding['input_blob'],
+            'base_commit':binding['base_commit'],'original_writer':binding['executor_thread_id'],
+            'original_lock':proof.get('dispatch_lock_commit'),'expected_registry_owner':registry_path}.items():
+        if inventory.get(key)!=value:raise PlanError('registry recovery inventory foreign binding: '+key)
+    def safe(relative):
+        path_guard(relative)
+        if any(c in relative for c in '\x00\r\n!]'):
+            raise PlanError('registry recovery sparse pattern injection')
+        full=root/relative
+        if any(p.is_symlink() for p in (full,*full.parents) if p==root or p.is_relative_to(root)):
+            raise PlanError('registry recovery symlink path')
+        if not full.resolve().is_relative_to(root):raise PlanError('registry recovery path outside repo')
+        return full
+    def committed(relative,expected):
+        full=safe(relative);entry=entries.get(relative)
+        if (entry is None or entry[0] not in {'100644','100755'} or entry[1]!=expected
+                or _git(root,'rev-parse','HEAD:'+relative)!=expected):
+            raise PlanError('registry recovery missing or foreign committed/index blob: '+relative)
+        return full,subprocess.check_output(['git','cat-file','blob',expected],cwd=root)
+    registry_blob=inventory.get('registry_git_blob')
+    if (not re.fullmatch('[a-f0-9]{40}',registry_blob or '')
+            or _git(root,'rev-parse',observed+':'+registry_path)!=registry_blob):
+        raise PlanError('registry recovery pinned Registry blob mismatch')
+    full,raw=committed(registry_path,registry_blob)
+    if full.exists() and (not full.is_file() or full.read_bytes().replace(b'\r\n',b'\n')!=raw.replace(b'\r\n',b'\n')):
+        raise PlanError('registry recovery physical Registry drift')
+    registry=_decision_json(raw.decode('utf8'));questions=registry.get('questions')
+    if type(registry.get('schema_version')) is not int or registry['schema_version']!=1 or not isinstance(questions,list):
+        raise PlanError('registry recovery invalid Registry binding')
+    declared={};question_ids=set()
+    for question in questions:
+        qid=question.get('question_id');pointers=question.get('evidence_pointers');hashes=question.get('evidence_hashes');mode=question.get('hash_mode','RAW_BYTES')
+        if (not isinstance(qid,str) or not qid or qid in question_ids or not isinstance(pointers,list) or not pointers
+                or any(not isinstance(p,str) for p in pointers) or len(set(pointers))!=len(pointers)
+                or not isinstance(hashes,dict) or set(hashes)!=set(pointers) or mode not in {'UTF8_LF','RAW_BYTES'}):
+            raise PlanError('registry recovery duplicate/missing Registry hash binding')
+        question_ids.add(qid)
+        for relative in pointers:
+            safe(relative)
+            if not re.fullmatch('[a-f0-9]{64}',hashes[relative] or ''):raise PlanError('registry recovery missing evidence hash')
+            if relative.startswith('DATA/derived/'):
+                if relative in declared:raise PlanError('registry recovery duplicate dependency binding')
+                declared[relative]=(qid,mode,hashes[relative])
+    rows=inventory.get('needed_exact_reference_rows');count=inventory.get('needed_exact_reference_unique_paths')
+    if (not isinstance(rows,list) or type(count) is not int or count!=len(rows) or count!=len(declared)):
+        raise PlanError('registry recovery exact inventory closure mismatch')
+    seen=set()
+    for row in rows:
+        relative=row.get('path');safe(relative)
+        if (relative in seen or relative not in declared or row.get('committed_hash_matches_registry') is not True
+                or (row.get('question_id'),row.get('registry_hash_mode'),row.get('registry_sha256'))!=declared[relative]):
+            raise PlanError('registry recovery extra/altered inventory reference')
+        seen.add(relative);expected=row.get('committed_git_blob')
+        if (not re.fullmatch('[a-f0-9]{40}',expected or '') or _git(root,'rev-parse',observed+':'+relative)!=expected):
+            raise PlanError('registry recovery inventory blob substitution')
+        full,raw=committed(relative,expected);_,mode,sha=declared[relative]
+        def matches(content):
+            if mode=='UTF8_LF':content=content.replace(b'\r\n',b'\n')
+            return hashlib.sha256(content).hexdigest()==sha
+        if not matches(raw):raise PlanError('registry recovery committed evidence hash mismatch')
+        if full.exists():
+            if not full.is_file():raise PlanError('registry recovery physical evidence drift')
+            physical=full.read_bytes();text=ExecutionLedger._canonical_text(full,raw)
+            identity=(physical==raw or (text is not None and ExecutionLedger._canonical_text(full,physical)==text))
+            if not identity or not matches(physical):raise PlanError('registry recovery physical evidence drift')
+    if seen!=set(declared):raise PlanError('registry recovery unregistered/missing dependency')
+    return sorted(seen)
 
 
 def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_compiled_metadata=False):

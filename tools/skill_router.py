@@ -903,11 +903,17 @@ def prepare_ci_recovery(root):
     selected=completion_project_skills(root,metadata,policy)
     if set(selected)!=set(_project_tokens(_entries(metadata.get('use_skills')),policy)):
         raise RoutingError('task recovery cannot bypass selected Skill ownership')
+    references=[]
+    if metadata.get('intent_schema')=='EXECUTION_INTENT_V1':
+        try:from tools import execution_planner as planner
+        except ModuleNotFoundError:import execution_planner as planner
+        plan=planner.resolve_task_plan(root,package,metadata)
+        references=planner.committed_registry_reference_paths(root,plan,metadata,entries,selected)
     for key,value in [('task_id',pointer['task_id']),('status',pointer['status']),
                       ('base_commit',pointer['base_commit']),('authorized_input_blob',metadata['input_blob'])]:
         if package.get(key)!=value:raise RoutingError('task recovery receipt binding mismatch')
     folders={Path(path).parent.as_posix()} if path.startswith('DATA/derived/') else set()
-    exact_files={path,*effects}
+    exact_files={path,*effects,*references}
     if '.' in folders:raise RoutingError('task recovery cannot expand the repository root')
     if 'SKILLS/backup/SKILL.md' in selected:
         backup_path=package['backup_manifest'];backup=committed(backup_path)
@@ -930,6 +936,9 @@ def prepare_ci_recovery(root):
         raise RoutingError('task recovery requires one exact path per sparse pattern')
     subprocess.run(['git','sparse-checkout','add','--stdin'],cwd=root,
                     input='\n'.join(paths)+'\n',text=True,check=True,capture_output=True)
+    if references:
+        # Recheck the same committed dependency identities after materialization.
+        planner.committed_registry_reference_paths(root,plan,metadata,entries,selected)
     # Preparation never supplies a completion receipt. The unchanged full
     # COMPLETE verifier now sees the exact committed physical effects.
     _compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=package,verify_checks=False)

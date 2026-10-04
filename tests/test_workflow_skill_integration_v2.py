@@ -127,9 +127,24 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
         for p in ('CENTRAL/SKILL_ROUTING_POLICY.json','CENTRAL/WORKSPACE_POLICY.md','CENTRAL/AI_RUNTIME_LEVELS.json'):
             self.save(p,(ROOT/p).read_bytes())
         self.save('.gitattributes',b'*.md text eol=lf\n*.json text eol=lf\n*.bin -text\n')
+        if getattr(self,'registry_fixture',False):
+            import hashlib
+            self.references={'DATA/derived/historical/one.csv':b'v\n1\n',
+                             'DATA/derived/historical/two.bin':b'\x00\xff\r\n'}
+            self.registry_path='CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'
+            self.registry={'schema_version':1,'questions':[
+                dict(question_id='HIST_'+str(i),hash_mode='UTF8_LF' if i==0 else 'RAW_BYTES',
+                     evidence_pointers=[p],evidence_hashes={p:hashlib.sha256(raw).hexdigest()})
+                for i,(p,raw) in enumerate(self.references.items())]}
+            for p,raw in self.references.items():self.save(p,raw)
+            self.save('DATA/derived/historical/unregistered.bin',b'unregistered')
+            self.save(self.registry_path,json.dumps(self.registry).encode())
         self.git('add','.');self.git('commit','-m','fixture canonical policy');self.base=self.git('rev-parse','HEAD')
         self.md={**metadata(),'dispatch_base_commit':self.base,'execution_checkout':str(self.root),'target_branch':'main'}
         self.source=intent();self.source['authority_envelope']['paths']+=['DATA/REQUESTS/**','DATA/derived/**']
+        if getattr(self,'registry_fixture',False):
+            self.md.update(task_class='research',recommended_level='LEVEL_4');self.source['hard_boundaries']=['2017-2025 only; 2026 sealed']
+            self.source['authority_envelope']['actions']=['MODEL_VALIDATE']
         self.git('checkout','-b','gpt-dispatch')
         text='\n'.join(k+': '+v for k,v in self.md.items() if k!='input_blob')+'\n\n```execution-intent\n'+json.dumps(self.source)+'\n```\n'
         self.save('CENTRAL/CODEX_INPUT.md',text.encode());self.md['input_blob']=self.git('hash-object','-w','CENTRAL/CODEX_INPUT.md')
@@ -139,6 +154,8 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
                       'DATA/derived/PLANNER-FIXTURE/effects.json':b'{"immutable":true}\n',
                       'DATA/derived/PLANNER-FIXTURE/raw.bin':b'\x00\xff\r\n'}
         rows=[unit('W02_BOOK_REQUEST' if i==0 else 'EFFECT_'+str(i),mutation=p) for i,p in enumerate(self.effects)]
+        if getattr(self,'registry_fixture',False):
+            for row in rows:row.update(task_type='research',actions=[])
         self.plan=ep.compile_plan(ROOT,self.md,self.source,{'reads':[],'validations':[],'artifacts':[],'mutations':list(self.effects)},
             units=rows,adviser=lambda _:{'result':{'choice':'CANONICAL'},'confidence':.8})
         self.git('checkout','main')
@@ -245,6 +262,123 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
         self.save(self.manifest_path,raw.encode());self.git('add',self.manifest_path);self.git('commit','-m','duplicate manifest fixture')
         with self.assertRaisesRegex(ValueError,'duplicate'):self.recover()
         self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
+
+
+class RegistrySparsePreparationTests(unittest.TestCase):
+    """Real sparse recovery and auditor; authority seam has separate Git tests."""
+    def setUp(self):
+        import hashlib
+        from tools import execution_planner as ep
+        self.fixture=CompleteSparseRecoveryTests();self.fixture.registry_fixture=True;self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups);self.root=self.fixture.root
+        self.rows=[]
+        for q in self.fixture.registry['questions']:
+            p=q['evidence_pointers'][0]
+            self.rows.append(dict(question_id=q['question_id'],path=p,registry_hash_mode=q['hash_mode'],
+                registry_sha256=q['evidence_hashes'][p],committed_git_blob=self.fixture.git('rev-parse','HEAD:'+p),
+                committed_hash_matches_registry=True))
+        b=self.fixture.plan['binding']
+        self.inventory=dict(original_task=b['task_id'],original_lock=self.fixture.lock,original_input=b['input_blob'],
+            base_commit=b['base_commit'],original_writer=b['executor_thread_id'],expected_registry_owner=self.fixture.registry_path,
+            registry_git_blob=self.fixture.git('rev-parse','HEAD:'+self.fixture.registry_path),
+            needed_exact_reference_unique_paths=2,needed_exact_reference_rows=self.rows)
+        self.fixture.manifest['w14_research_registry_reference_recovery_blocker']=self.inventory
+        self.commit_manifest()
+        # The exact publication/activation/count/source chain is exercised by
+        # RegistryReferenceRecoveryGrantTests. Keep actual preparation, index,
+        # bytes, selected Skills, material verification and Research audit here.
+        patch.object(ep,'_registry_reference_recovery_repair',side_effect=lambda *a:({},self.observed,set())).start()
+
+    def commit_manifest(self):
+        self.fixture.save(self.fixture.manifest_path,json.dumps(self.fixture.manifest).encode())
+        self.fixture.git('add',self.fixture.manifest_path);self.fixture.git('commit','-m','pinned reference fixture inventory')
+        self.observed=self.fixture.git('rev-parse','HEAD')
+
+    def test_recovery_prepares_only_registry_inputs_before_unchanged_auditor(self):
+        from tools.research_conclusion_regression_audit import evidence_errors
+        original=copy.deepcopy(self.fixture.plan)
+        self.assertTrue(any(evidence_errors(q,self.root) for q in self.fixture.registry['questions']))
+        foreign='DATA/derived/historical/unregistered.bin'
+        # Committed but unreferenced paths are never materialized.
+        self.assertFalse((self.root/foreign).exists())
+        result=self.fixture.recover()
+        self.assertTrue(set('/'+p for p in self.fixture.references)<=set(result['materialized_paths']))
+        self.assertNotIn('/'+foreign,result['materialized_paths']);self.assertFalse((self.root/foreign).exists())
+        self.assertFalse(result['terminal_completion_verified']);self.assertEqual(original,self.fixture.plan)
+        self.assertEqual([],sum((evidence_errors(q,self.root) for q in self.fixture.registry['questions']),[]))
+
+    def test_altered_duplicate_or_extra_inventory_cannot_materialize_any_input(self):
+        original=copy.deepcopy(self.inventory)
+        for change in ('hash','blob','duplicate','extra','missing'):
+            inv=copy.deepcopy(original)
+            if change=='hash':inv['needed_exact_reference_rows'][0]['registry_sha256']='a'*64
+            if change=='blob':inv['needed_exact_reference_rows'][0]['committed_git_blob']='b'*40
+            if change=='duplicate':inv['needed_exact_reference_rows'][1]=copy.deepcopy(inv['needed_exact_reference_rows'][0])
+            if change=='extra':inv['needed_exact_reference_rows'][1]['path']='DATA/derived/foreign.bin'
+            if change=='missing':inv['needed_exact_reference_rows'].pop()
+            self.fixture.manifest['w14_research_registry_reference_recovery_blocker']=inv;self.commit_manifest()
+            with self.subTest(change=change),self.assertRaises(ValueError):self.fixture.recover()
+            self.assertTrue(all(not (self.root/p).exists() for p in self.fixture.references))
+
+    def test_reference_physical_drift_and_index_substitution_are_not_overwritten(self):
+        p=next(iter(self.fixture.references));self.fixture.save(p,b'physical drift')
+        with self.assertRaisesRegex(ValueError,'undeclared|drift'):self.fixture.recover()
+        self.assertEqual(b'physical drift',(self.root/p).read_bytes())
+        self.fixture.git('add','--sparse',p)
+        with self.assertRaisesRegex(ValueError,'undeclared|index|blob'):self.fixture.recover()
+
+    def dependencies(self):
+        from tools import execution_planner as ep
+        entries={}
+        for row in subprocess.check_output(['git','ls-files','-s','-z'],cwd=self.root).split(b'\0'):
+            if not row:continue
+            info,path=row.split(b'\t',1);mode,blob,stage=info.decode().split();entries[path.decode()]=(mode,blob)
+        return ep.committed_registry_reference_paths(self.root,self.fixture.plan,self.fixture.md,entries,['SKILLS/research/SKILL.md'])
+
+    def test_duplicate_registry_bindings_missing_hash_and_unsafe_paths_reject(self):
+        original=copy.deepcopy(self.fixture.registry)
+        for change in ('question','pointer','missing_hash','hash_mismatch','escape','pattern','newline'):
+            registry=copy.deepcopy(original);q=registry['questions'][0];p=q['evidence_pointers'][0]
+            if change=='question':registry['questions'].append(copy.deepcopy(q))
+            if change=='pointer':q['evidence_pointers'].append(p)
+            if change=='missing_hash':q['evidence_hashes']={}
+            if change=='hash_mismatch':
+                q['evidence_hashes'][p]='a'*64
+                self.inventory['needed_exact_reference_rows'][0]['registry_sha256']='a'*64
+            if change in ('escape','pattern','newline'):
+                bad={'escape':'DATA/derived/../../../outside','pattern':'DATA/derived/*','newline':'DATA/derived/one\n/DATA/'}[change]
+                q['evidence_pointers']=[bad];q['evidence_hashes']={bad:'a'*64}
+            self.fixture.save(self.fixture.registry_path,json.dumps(registry).encode())
+            self.fixture.git('add',self.fixture.registry_path)
+            self.inventory['registry_git_blob']=self.fixture.git('rev-parse',':'+self.fixture.registry_path)
+            self.fixture.manifest['w14_research_registry_reference_recovery_blocker']=self.inventory;self.commit_manifest()
+            with self.subTest(change=change),self.assertRaises(ValueError):self.dependencies()
+            self.assertTrue(all(not (self.root/path).exists() for path in self.fixture.references))
+
+    def test_symlink_reference_is_rejected_without_writing_target(self):
+        p=next(iter(self.fixture.references));target=self.root/'outside.bin';target.write_bytes(b'untouched')
+        full=self.root/p;full.parent.mkdir(parents=True,exist_ok=True)
+        try:full.symlink_to(target)
+        except OSError as error:self.skipTest('Host cannot create fixture symlink: '+str(error))
+        with self.assertRaisesRegex(ValueError,'symlink'):self.dependencies()
+        self.assertEqual(b'untouched',target.read_bytes())
+
+    def test_registry_utf8_lf_label_never_normalizes_binary_physical_drift(self):
+        import hashlib
+        q=self.fixture.registry['questions'][1];p=q['evidence_pointers'][0]
+        raw=self.fixture.references[p];q['hash_mode']='UTF8_LF'
+        q['evidence_hashes'][p]=hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()
+        self.inventory['needed_exact_reference_rows'][1].update(registry_hash_mode='UTF8_LF',registry_sha256=q['evidence_hashes'][p])
+        self.fixture.save(self.fixture.registry_path,json.dumps(self.fixture.registry).encode());self.fixture.git('add',self.fixture.registry_path)
+        self.inventory['registry_git_blob']=self.fixture.git('rev-parse',':'+self.fixture.registry_path)
+        self.fixture.manifest['w14_research_registry_reference_recovery_blocker']=self.inventory;self.commit_manifest()
+        self.fixture.save(p,raw.replace(b'\r\n',b'\n'))
+        with self.assertRaisesRegex(ValueError,'physical.*drift'):self.dependencies()
+        self.assertEqual(raw.replace(b'\r\n',b'\n'),(self.root/p).read_bytes())
+
+    def test_known_text_checkout_serialization_remains_accepted(self):
+        p=next(iter(self.fixture.references));self.fixture.save(p,b'v\r\n1\r\n')
+        self.assertEqual(sorted(self.fixture.references),self.dependencies())
 
 
 class RunningCheckpointCITests(unittest.TestCase):
