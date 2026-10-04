@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: CONTINUE_EXISTING_W14_F3_TERMINAL_UNIT_PROJECTION_GRANT; SAME_TASK_LOCK_WRITER_REVIEWER; PLAN_V123_MATCHED; NO_NEW_APPROVAL; NO_SECOND_PREFLIGHT
+executor_status: INTERRUPTED
+executor_note: MISS_MODEL: fresh original TW_10 native turn01a105cf-17de-7332-ab98-e8a7e64f3a9b is gpt-6.1-sol/high,required SOL_XHIGH gpt-6.1-sol/xhigh. Valid F3 grantfec8cd64 at eb185f98 remains unconsumed; four protected sources and plan123 unchanged. SameTask/input/base/lock/owner retained; no preflight/new writer/reviewer/counter reset. Resume original thread at xhigh,then consume existing grant and execute bounded F3 repair.
+executor_checkpoint: 1e1bbb6e7605650a6ffcebcd51e2a4d87d990576
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
