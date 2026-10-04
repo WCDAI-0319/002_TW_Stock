@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: RECOVERABLE_FIRST_PLAN_BOOTSTRAP_BLOCKER: stock compile rejects the prior COMPLETE Task repair chain as terminal reference grant ingress owner mismatch; no current plan can be published and canonical mutation is forbidden before publication. Read-only runtime proposal and 8 positive-negative tests preserved at tools/.runtime/codex/initial-plan-bootstrap-diagnosis.json. Requires lawful same-task bootstrap resolution; no new preflight/lock/research.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 54f1dc970023db47a41adcf157a6aa2b73e8afdf
 task_id: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
 task_class: governance_repair
