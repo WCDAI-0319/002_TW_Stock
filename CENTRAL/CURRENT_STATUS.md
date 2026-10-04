@@ -1,22 +1,20 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__ACTUAL_TERMINAL_RECOVERY_PASS__RESEARCH_REGISTRY_REFERENCE_AUTHORITY_REQUIRED
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__LOCAL127_GATES_AND_REVIEW_PASS__EXACT_TERMINAL_CI_ACK_EXTERNAL_OWNER
 job_status: JOB4__ACTIVE
 terminal_status_sync_token: JOB4CAPROT1
 
-## Current Task (plan126)
+## Current Task (plan127)
 
-Original JOB4-CAPITAL-ROTATION-REOPEN-20261002/JOB4CAPROT1/inputcf889a94/base5f928e92/lockac1177d1/original TW_10 01a0f953-5512-7d02-afad-80fd2b960e33 remains RUNNING without COMPLETE ACK. Approved four-file sparse recovery checkpointcfa924e6 and count1 consumptionf9089b36 are preserved. Plan125 stayed exact through consumption; ordinary126 refresh at dispatch65814dd5 changes only responsibility_regressions.72DONE,65plan105DONE,28-event journal/counters,prior grants/science/model definitions/LATEST/V4/Freeze remain unchanged.
+Original JOB4-CAPITAL-ROTATION-REOPEN-20261002/JOB4CAPROT1/inputcf889a94/base5f928e92/lockac1177d1/original TW_10 01a0f953 remains the same RUNNING/ACTIVE lock. Exact four-file Registry reference recovery source4493b6d6 over2edb09b0 is published; grant501d21f7/activation24150982 is consumed once91a95cff. Plan126 stayed exact through consumption; ordinary127 at4c2de1bb/blob708cd2f9 changes only responsibility_regressions.72DONE,65plan105DONE,28 retry events/counters,prior grants,scientific/model evidence,LATEST,V4/Freeze remain unchanged.
 
-Actual terminal main6b43d69676f94ec82aeee361082cb04394f7b61a CI37203943324/job111441124153 FAILED at research_conclusions: EVIDENCE_MISSING for historical Registry DATA references absent from the sparse checkout. The originally failing exact Task effect recovery step now genuinely PASS;46 universal tests,workspace_diff,research_full_regressions and all five full model predicates PASS. Frozen-plan/diff steps were skipped after domain failure. Source checkpointCI37201520696 SUCCESS is a RUNNING checkpoint,not terminal success. Earlier terminal2d2ff20c/CI37196987801 failure remains preserved.
-
-63 exact old Registry DATA references are outside current static sparse paths and exact Task effect recovery. All63 exist in committed main6b43d696 and match Registry hashes; local existing evidence audit has zero errors. This is exact dependency preparation,not evidence loss or a scientific replay need. Prior actual local11+7 and sole reviewerPASS are retained at main6b43d696:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json. Sole current126 plan transport remains dispatch65814dd5; failed terminal archive/receipts are historical Git references.
+All11 actual selected predicates PASS(5EXECUTED,6REUSE_PRIOR_PASS);all7 manual procedures PASS. Same original sole reviewer final local plan127 review PASS with no material finding. Actual63 unique Registry dependencies match pinned inventory,Registry hashes and committed identities; these are read-only inputs.13 focused source cases PASS,including resolved binary UTF8_LF physical drift. Source4493b6d6 CI37208786576 SUCCESS is RUNNING_CHECKPOINT,not terminal closure. Failed terminal6b43d696/CI37203943324 and earlier2d2ff20c remain historical Git evidence with no matching COMPLETE ACK.
 
 ## Next Gate
 
-Fresh gpt-dispatch one-use same-lock/original-owner bounded grant is required for exact committed/hash-bound historical Research Registry reference preparation through the existing router/Planner/test source surface. Current grant count1 is sealed and cannot authorize source drift or recovery beyond Task receipts. The same original reviewer independently confirms P1 administrative blocker and no existing metadata-only preparation seam; pinned Registryccb1565f has16questions/85pointers/63missing DATA paths. Exact63 path/hash/blob inventory,current source pins,actual CI facts and bounded decision are canonical at RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#w14_research_registry_reference_recovery_blocker. Preserve same writer/reviewer/lock/profile; no second preflight,Task,writer,reviewer,checker,workflow/policy/Skill/validator/permission/gate change,Registry claim rewrite,replay,arbitrary paths or false ACK. No further protected source edit has been made. Task is not durably complete; Job4 remains ACTIVE.
+Prepared COMPLETE package remains local only. Existing finalizer must publish the terminal commit; successful exact terminal-SHA CI and matching COMPLETE ACK remain external owners of durable completion. Canonical current resolution/review: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#w14_research_registry_reference_recovery_resolution and #w14_current_terminal_independent_review. Task is not durably complete; Job4 remains ACTIVE. No second preflight,Task,writer,reviewer,checker,Registry claim rewrite,replay,validator/permission/gate change or automatic next dispatch.
 
-Research remains PIT_PROXY/PIT_UNVERIFIED with annual0050 deficits,cost/downside,fractional fills,unavailable exact final-wallet snapshot and D72 limits. Jev has no result; THIS_JOB4_TASK_ONLY fallback cannot waive failed CI or matching ACK. No adoption,Freeze,production,Job5/6,2026,source certification or exhaustion claim. No automatic dispatch.
+Research remains PIT_PROXY/PIT_UNVERIFIED with annual0050 deficits,cost/downside,fractional fills,unavailable exact final-wallet snapshot,D72 and official source limits. Jev has no result;THIS_JOB4_TASK_ONLY fallback cannot waive CI/ACK. No adoption,Freeze,production,Job5/6,2026,source certification or exhaustion claim.
 
 ## Historical checkpoint observations
 
