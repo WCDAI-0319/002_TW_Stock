@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 106,
+  "version": 107,
   "amendments": [
     {
       "version": 2,
@@ -1317,6 +1317,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": null
+    },
+    {
+      "version": 107,
+      "parent_plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual registered initial result recorded without changing old journal,commands,events,counters or ceilings.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON"
     }
   ],
   "units": [
@@ -30494,6 +30504,77 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W14_MISSING_SURVIVOR_COST_COMPARISON": {
+        "state": "DONE",
+        "outputs": {
+          "missing_survivor_cost_comparison": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+            "hash_mode": "RAW_BYTES",
+            "sha256": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70",
+            "requires_model_version": false,
+            "completed_cells": 2,
+            "cost_bps": [
+              5.0,
+              25.0
+            ],
+            "sessions": 2194,
+            "original_controls_reference_only": true,
+            "actual_exit_code": 0
+          }
+        },
+        "output_fingerprint": "84a8570f3d06bfed48fda822fb282ccaa0507adb9621950783aec89e4b30a3db",
+        "consumed_inputs": {
+          "protocol": "ad65995a15a459ecc1fdcc160365173ac7d652a086e522b85090800fb5fb59ef",
+          "protocol:file:CODE/research/job4_rotation_missing_survivor_costs.py": "6023b471a49445e03c8654c2f2726f84b170109b0ab7e3ca5130d5ebac81e9b7",
+          "protocol:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json": "d584f30ff9c67770386f4beab249f3bb82113de4f3cc3a88a2717e8842f92a6a",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 106,
+        "material_effects": {
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz": "8cc56613d4a41fc65c9e3b575ff935b0d7a46af922ef426a3d1d8b1efc3a439b",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz": "615d3998e31698818720f4533ff0a57048169e1bc4fe615b4d9dc990028cc05f",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz": "cc0445b707ee2502a6dc79127ad33267d6ef547cd32b38bd92a27a6faa852a02",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz": "15eb50f890677460e67a70aaae9f844bf03855acfe2ecbc826fbc7ddc7aabd02",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv": "5a4c0359a5f48868b782b68facf88d29d81ae2003081ae750f411ed7e2f85f67",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv": "baef5a057f5e3105113c179631e4cc33aed7e36b5012e8b72eea066a38744322",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70"
+        },
+        "material_text_identities": {
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4f6216743c96e7132a9bba1e2c00981ec8e4532dc1f641a319d2a125683d5da5"
+          },
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ce9dbc073280525be5735d97e80c70d44f45a450abfcf0fbd7ee05658c2cbc53"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "26b17da9252992e180c29a49cf917c016c800dd3838c69443fbd8ec1ef2fbbb1"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -31315,6 +31396,18 @@
           "model_dispositions": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
           "model_dispositions:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
         }
+      },
+      {
+        "unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+        "plan_version": 106,
+        "output_fingerprint": "84a8570f3d06bfed48fda822fb282ccaa0507adb9621950783aec89e4b30a3db",
+        "consumed_inputs": {
+          "protocol": "ad65995a15a459ecc1fdcc160365173ac7d652a086e522b85090800fb5fb59ef",
+          "protocol:file:CODE/research/job4_rotation_missing_survivor_costs.py": "6023b471a49445e03c8654c2f2726f84b170109b0ab7e3ca5130d5ebac81e9b7",
+          "protocol:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json": "d584f30ff9c67770386f4beab249f3bb82113de4f3cc3a88a2717e8842f92a6a",
+          "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
+          "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
+        }
       }
     ],
     "reads": {},
@@ -31564,8 +31657,8 @@
     "checks": {},
     "retry_binding": {
       "store": "existing RUNNING retry_accounting_b64",
-      "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
+      "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012"
+  "plan_sha256": "008663dea426ed80c471f1a46556e288dadf98f50d7030e28e03be8e2bc951b1"
 }
