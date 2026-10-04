@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 123,
+  "version": 124,
   "amendments": [
     {
       "version": 2,
@@ -1499,6 +1499,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W14_CLOSURE_GATES_OBSERVATION"
+    },
+    {
+      "version": 124,
+      "parent_plan_sha256": "b771c2e0c18d1098ffbc42e4791c6b7e71cb79937cc2d12c3f2b6217d138d7f1",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact consumed F3 four-file terminal projection source checkpoint e740e371; refresh only affected source-bound predicates, retain all original72DONE/65plan105/history/retry accounting.",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -28248,7 +28260,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "f04811dcf86efbdca3a23f429aa2d736750acaeff45344b50c47d89e363ff022",
+      "fingerprint": "202c9daa72a0b60f6677750a27c6173b8de5275af75e0dfb50356ab8fddc6ce6",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -34202,5 +34214,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "b771c2e0c18d1098ffbc42e4791c6b7e71cb79937cc2d12c3f2b6217d138d7f1"
+  "plan_sha256": "457cf0a776e9857feac45cd76a0c19b2e04ee4bb3e2846dee86ab873a2c08ee1"
 }
