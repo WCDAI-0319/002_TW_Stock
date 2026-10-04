@@ -76,6 +76,26 @@
     "no_retry_reset": true
   },
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "ebf28695d1aab3fcc3167fc66881fa50caacdae9",
+    "expected_dispatch_head": "b7ac83a4a6e6c3f9a805a4f0f2c7cbf0fb0a6322",
+    "consumed_at_utc": "2026-10-04T10:02:23.858116+00:00",
+    "main_checkpoint": "847638c7662dde799110038662a8607f05c2f74f",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "75fb9ab32fa05124d09343cbbc412498ffc35678",
+      "tools/execution_planner.py": "622c667f9d2438edb8b3658fce0eb03815c4b10d"
+    },
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "15dc1b0bf170973c9c074b65f0a7b19d422bc98c",
+      "tools/execution_planner.py": "523e59bf2e4c3ae8c82b43323d7718b6322359df"
+    },
+    "no_preflight": true,
+    "no_new_writer": true,
+    "no_new_reviewer": true,
+    "no_retry_reset": true
   }
 }
