@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: PENDING
-executor_note: F1/F2 resolved and checkpoint1e1bbb6e exactCI37183115332SUCCESS. Need new exact bounded source decision for verified-repair scope and unit-derived Skill/check terminal projection,limited EP/router and two existing tests. Current F2 grant forbids protected-source edits; full terminal gates/CI/ACK remain unverified. OriginalTask/lock/native owner and old65DONE/journal28/counters preserved.
+executor_note: USER_APPROVED_EXACT_FOUR_PATH_W14_F3_TERMINAL_UNIT_PROJECTION; SAME_TASK_LOCK_WRITER_REVIEWER; GRANT_UNCONSUMED; NO_SECOND_PREFLIGHT; RESUME_ONLY_ORIGINAL_TW10
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -111,3 +111,8 @@ execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-p
 execution_plan_blob: ead82a2ce079bf1887d506b5bc3abb5722ec70e9
 execution_plan_version: 123
 execution_plan_sha256: b771c2e0c18d1098ffbc42e4791c6b7e71cb79937cc2d12c3f2b6217d138d7f1
+w14_f3_terminal_unit_projection_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f3-terminal-unit-projection-authorization.json
+w14_f3_terminal_unit_projection_authorization_id: JOB4_W14_F3_TERMINAL_UNIT_PROJECTION_20261004
+w14_f3_terminal_unit_projection_grant_consumed: false
+w14_f3_terminal_unit_projection_grant_blob: fec8cd64b20a5e50b14b06a13a19386ba0f5241b
+w14_f3_terminal_unit_projection_original_authorization_blob: fec8cd64b20a5e50b14b06a13a19386ba0f5241b

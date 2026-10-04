@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "JOB4_W14_F3_TERMINAL_UNIT_PROJECTION_20261004",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "current_input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "running_main_base": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "observed_main_head": "1e1bbb6e7605650a6ffcebcd51e2a4d87d990576",
+  "expected_dispatch_head": "32f673e47699cf52b2cea9d0caca9ca783edc2f2",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "version": 123,
+    "blob": "ead82a2ce079bf1887d506b5bc3abb5722ec70e9",
+    "sha256": "b771c2e0c18d1098ffbc42e4791c6b7e71cb79937cc2d12c3f2b6217d138d7f1",
+    "publication_commit": "6a9dbf7098061aaa19515ffe41f4d3ba312c7b48"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "source_thread_id": "01a0f90e-a438-77e8-8e4c-ad1720116004",
+    "original_user_message": "Go",
+    "approved_context": "Approve the proposed minimal four-file F3 terminal integration repair: existing Planner/router and two existing tests. Project verified consumed repair scope, actual unit-derived Optimize Skill selection and the two plan-required major regressions. Finish the original TW10 task with its original lock and reviewer. No governance document, workflow, Skill, policy, permission or gate changes; no new research or 2026 access.",
+    "approved_paths": [
+      "tools/execution_planner.py",
+      "tools/skill_router.py",
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py"
+    ]
+  },
+  "expected_path_identities": {
+    "tools/execution_planner.py": {
+      "git_blob": "d56e1f32a298e46c3ffb32367db004faa9cba873",
+      "sha256_git_bytes": "0333f4cb88c461c2b255eb959c6408c3c9a463e1895969c602afff41f516d9b2"
+    },
+    "tools/skill_router.py": {
+      "git_blob": "dff21a82ff85ba439e892e291bd347fb5ccb8fc7",
+      "sha256_git_bytes": "c9184adbefe24bd6ad81ad03bb89b5b2a18a97e18a2da897d2c8a5664e738cde"
+    },
+    "tests/test_execution_planner.py": {
+      "git_blob": "e7f683d567e8207279f8a35d0567ab8e9c7e2dc9",
+      "sha256_git_bytes": "db3e38db4295aa830b16bbff8fa2ecdd0a09584befac288224041a6b611eacf0"
+    },
+    "tests/test_workflow_skill_integration_v2.py": {
+      "git_blob": "3d334d35e7674713c0485672da580d340314a60d",
+      "sha256_git_bytes": "2c15b76531c5d452d9cb2d83e9ffa2c145871b5e64a8b68eb576d0133687f702"
+    }
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tools/skill_router.py",
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f3-terminal-unit-projection-authorization.json"
+    ],
+    "required_repairs": [
+      "Project only the thirteen independently verified already-consumed repair paths from existing Planner proof into existing terminal mutation-scope integration; this does not authorize new edits to the thirteen historical repair paths.",
+      "Derive terminal Skill selection from the verified sealed plan units, including actual Optimize units, rather than treating the outer research task alone as the full Skill set.",
+      "Preserve the sealed per-unit major-check union, including research_full_regressions and model_full_regressions; do not omit these because the outer research task is major=false.",
+      "Add focused positive and negative regression coverage in only the two listed existing test files; preserve the protected-source successor proof chain and ordinary scope/Skill/check rejection rules."
+    ],
+    "acceptance": [
+      "Reject foreign Task/input/base/lock/thread, missing or mismatched consumed authorization, wrong checkpoint, extra/superset paths and source drift outside verified successor proof.",
+      "Reject omitted, irrelevant and duplicate Skills; accept verified actual-unit Skill union and preserve per-unit major checks.",
+      "Run focused regression tests and all existing plan-required terminal checks; preserve genuine failures rather than weaken gates.",
+      "Reuse the sole original independent reviewer; obtain exact final pushed-SHA CI and matching terminal COMPLETE ACK only after all deterministic and existing authorized fallback conditions pass."
+    ],
+    "forbidden": [
+      "Source implementation outside the four listed files",
+      "Policy, workflow, Skill, dispatch-contract, new checker/controller or permission mechanism changes",
+      "Gate relaxation, suppressed failures, fabricated evidence or receipts",
+      "Rewriting old snapshots, old DONE receipts, old grants, retry history or counters",
+      "A new top-level task, new writer/reviewer, acquisition preflight or lock reacquisition",
+      "New research/strategy replay, Candidate adoption, KPI/Job semantics changes, Job5/6, Freeze/production or 2026 access"
+    ]
+  },
+  "evidence": {
+    "diagnosis_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+    "diagnosis_blob": "8560e7d8a933f042b9ea22406e90da73a70497ec",
+    "checkpoint_ci_run": 37183115332,
+    "prior_f2_grant": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f2-evidence-reconciliation-jev-fallback-authorization.json",
+    "prior_f2_consumed_blob": "2b7c557056b2965e77d36082e8294545616cfe14",
+    "preserve_prior_grants_and_consumption": true
+  },
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "same_reviewer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "preserve_original_intent_and_history": true
+  },
+  "normal_existing_procedure": "After this four-file source repair, existing task-owned generated evidence, plan/check receipt refresh, lifecycle and terminal control publication remain governed by the original task and previously consumed exact grants. This grant does not independently widen those scopes or authorize global changes. Preserve truthful Jev CREDENTIALS_UNAVAILABLE and enforce the existing Job4-only conditional fallback."
+}
