@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_F2_MODEL_EVIDENCE_RECONCILIATION_AND_JEV_FALLBACK",
+  "authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "observed_main_head": "430db136cf6f7f1f431f876f59ca52eea33ecd94",
+  "pending_dispatch_head": "480a5b20307b4581ac205353eee24b52ab420967",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "version": 117,
+    "blob": "bbbb8aeedca860644c78f8edc7dfdfa3f78858a4",
+    "sha256": "acc7fd2882708fadd10ef7753a3ccdf7197a8efffcf4ab5d1d8081ad692d2001",
+    "publication_commit": "78faa2e0ba7bda0450f16247ec126ffb1bfe1638"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Authorize exactly the proposed bounded F2 model/evidence reconciliation for the six new F1 successor snapshots and a Job4-only terminal fallback for the unavailable Jev checkpoint. Do not alter global Roadmap/workflow/governance semantics; preserve truthful Jev SKIPPED/CREDENTIALS_UNAVAILABLE state and allow Job4 closure only if deterministic terminal gates plus the already-authorized independent review support no remaining named material scientific path."
+  },
+  "f2_model_evidence_reconciliation": {
+    "authorized": true,
+    "mechanism": "EXISTING_SELECTIVE_INVALIDATION",
+    "purpose": "Reconcile genuine all-83 reviewed Candidate disposition/evidence references in only the six new F1 successor snapshots and their direct new evidence consumers so full reverse lifecycle completeness can be truthfully evaluated.",
+    "allowed_model_paths": [
+      "MODEL/modules/Select/V16/MODULE_VERSION.json",
+      "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+      "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+      "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+      "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+      "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json"
+    ],
+    "allowed_evidence_paths": [
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json"
+    ],
+    "allowed_lifecycle_paths": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json"
+    ],
+    "required_semantics": [
+      "Reconcile all83 affected identities with genuine reviewed disposition/evidence in the six new snapshots; do not fabricate82xN synthetic economic events.",
+      "Preserve all numeric definitions, prior scientific results, old snapshots, old receipts, old grants, journal events/counters/ceilings and pre-F1 history.",
+      "Do not introduce a new event taxonomy, checker, validator, workflow, Skill, policy or permission path.",
+      "Do not modify immutable plan105 DONE history or retry accounting.",
+      "Full reverse lifecycle completeness must be rerun using existing audit semantics after reconciliation.",
+      "If deterministic lifecycle still fails for a material reason, stop truthfully rather than weakening the gate."
+    ],
+    "forbidden": [
+      "synthetic economic events",
+      "silent downgrade of changed references",
+      "old snapshot rewrite",
+      "new writer or reviewer",
+      "new preflight",
+      "checker/policy/workflow/Skill edits",
+      "scientific replay not required by F2",
+      "Candidate adoption",
+      "Freeze/production",
+      "Job5/Job6",
+      "2026 access",
+      "source/PIT certification by assertion"
+    ]
+  },
+  "jev_terminal_fallback": {
+    "authorized": true,
+    "scope": "THIS_JOB4_TASK_ONLY",
+    "reason": "CREDENTIALS_UNAVAILABLE",
+    "preserve_truthful_state": "SKIPPED_CREDENTIALS_UNAVAILABLE",
+    "do_not_infer_jev_result": true,
+    "global_roadmap_change": false,
+    "global_policy_change": false,
+    "completion_effect": "For this Job4 task only, the unavailable Jev completion checkpoint may be satisfied by an explicit user-authorized fallback record if and only if the same sole independent reviewer reports no remaining named material lawful scientific path and all deterministic lifecycle/source/accounting/terminal checks pass. The record must state that no Jev result exists.",
+    "required_evidence": [
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-closure-gates-observation.json"
+    ],
+    "cannot_override": [
+      "deterministic lifecycle PASS/FAIL",
+      "PIT/source certification",
+      "accounting reconciliation",
+      "terminal exact-SHA CI",
+      "terminal ACK",
+      "Freeze/production/adoption gates",
+      "2026 seal"
+    ]
+  },
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "same_reviewer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "allow_terminal_closure_when_all_authorized_conditions_pass": true
+  },
+  "consumption": {
+    "count": 0
+  }
+}
