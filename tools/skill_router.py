@@ -268,8 +268,33 @@ def validate_mutation_scope(metadata, policy, changed_paths):
         raise RoutingError('undeclared mutation: '+path)
 
 
+def _terminal_unit_plan(root, metadata):
+    """Recover verified published units; a caller flag is never a selection grant."""
+    try:from tools import execution_planner as planner
+    except ModuleNotFoundError:import execution_planner as planner
+    keys = ('execution_plan_path','execution_plan_blob','execution_plan_version','execution_plan_sha256','execution_plan_dispatch_commit')
+    manifest = {'task_id':metadata.get('task_id'),'status':'RUNNING',
+        'authorized_input_blob':metadata.get('input_blob'),'original_lock_commit':metadata.get('dispatch_lock_commit'),
+        'current_execution_plan_reference':{k:metadata.get(k) for k in keys}}
+    _, compiled = planner.verify_package(root,manifest,metadata=metadata,verify_checks=False,return_compiled_metadata=True)
+    plan = planner.resolve_task_plan(root,manifest,metadata)
+    for key in ('scope_paths','task_actions'):
+        if metadata.get(key) != compiled[key]: raise RoutingError('terminal unit projection differs from verified '+key)
+    return plan, compiled
+
+
 def completion_project_skills(root, metadata, policy, *, changed_paths=()):
     """Freeze only verified legacy acquisition selection, never future routes."""
+    if metadata.get('planner_compiled') == 'true':
+        if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1':
+            raise RoutingError('compiled terminal selection requires original thin intent')
+        plan,compiled = _terminal_unit_plan(root,metadata)
+        validate_mutation_scope(compiled,policy,changed_paths)
+        for key in ('use_skills','required_skills'):
+            selected=_project_tokens(_entries(metadata.get(key)),policy)
+            if set(selected)!=set(plan['skills']) or len(selected)!=len(set(selected)):
+                raise RoutingError('selected project skill omitted/irrelevant/duplicate')
+        return plan['skills']
     required=required_project_skills(metadata,policy,changed_paths=changed_paths)
     selected=_project_tokens(_entries(metadata.get('use_skills')),policy)
     base=metadata.get('dispatch_base_commit','')
@@ -325,20 +350,27 @@ def selected_check_commands(root, metadata, policy, *, changed_paths=()):
     if set(selected) != set(required) or len(selected) != len(set(selected)):
         raise RoutingError('selected project skill omitted/irrelevant/duplicate')
     major = metadata['task_class'] in policy.get('major_task_classes', [])
+    predicates = None
+    if metadata.get('planner_compiled') == 'true':
+        plan,_ = _terminal_unit_plan(root,metadata)
+        predicates = set(plan['terminal_plan']['required_predicates'])
     result = []
     for relative in required:
         procedure = load_skill_procedure(root, relative)
-        checks = procedure['checks'] + (procedure['major_checks'] if major else [])
+        checks = procedure['checks'] + (procedure['major_checks'] if major or predicates is not None else [])
         ids = [c.get('id') for c in checks]
         if not all(isinstance(x, str) and x for x in ids) or len(ids) != len(set(ids)):
             raise RoutingError('duplicate/invalid skill check id')
         for check in checks:
+            if predicates is not None and relative+':'+check['id'] not in predicates:continue
             if check.get('statuses') and metadata.get('terminal_status','COMPLETE') not in check['statuses']:continue
             if check.get('execution_scopes') and metadata.get('execution_scope') not in check['execution_scopes']:continue
             argv = check.get('argv')
             if not isinstance(argv, list) or not argv or not all(isinstance(a, str) and a for a in argv):
                 raise RoutingError('invalid skill-owned argv')
             result.append({**check, 'skill': relative})
+    if predicates is not None and {c['skill']+':'+c['id'] for c in result} != predicates:
+        raise RoutingError('verified unit terminal predicates omitted')
     return result
 
 

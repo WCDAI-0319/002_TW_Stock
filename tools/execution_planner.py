@@ -1142,7 +1142,133 @@ TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py
     'tests/test_execution_planner.py', 'tests/test_workflow_skill_integration_v2.py'}
 
 
-def _retry_registration_successor_repair(root, plan, proof):
+def _terminal_unit_projection_repair(root, plan, proof):
+    """Verify the exact F3 successor before admitting any of its source bytes."""
+    prefix = 'w14_f3_terminal_unit_projection'
+    publication = proof.get(prefix + '_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(prefix + '_') for k in proof):
+            raise PlanError('terminal unit projection publication missing')
+        return {}, None, set()
+    from tools.job_controller import _decision_json
+    binding = plan['binding']; paths = TERMINAL_REFERENCE_PATHS
+    path = 'DATA/Download/' + binding['task_id'] + '/w14-f3-terminal-unit-projection-authorization.json'
+    if proof.get(prefix + '_grant') != path:
+        raise PlanError('terminal unit projection ingress owner mismatch')
+    try:
+        grant = _decision_json(_exact_object(root, publication, path))
+        state = skill_router._parse_metadata(_exact_object(root, publication, 'CENTRAL/CODEX_JOB_STATE.md'))
+        blob = _git(root, 'rev-parse', publication + ':' + path)
+        permit = grant.get('one_time_bounded_repair', {}); allowed = permit.get('allowed_main_paths', [])
+        user = grant.get('user_authority', {})
+        if (type(grant.get('schema_version')) is not int or grant['schema_version'] != 1
+                or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR'
+                or user.get('source') != 'DIRECT_USER_MESSAGE' or not user.get('original_user_message')
+                or not user.get('approved_context') or len(user.get('approved_paths', [])) != 4
+                or set(user['approved_paths']) != paths or permit.get('authorized') is not True
+                or type(permit.get('max_consumptions')) is not int or permit['max_consumptions'] != 1
+                or len(allowed) != 4 or set(allowed) != paths
+                or permit.get('allowed_control_plane_paths') != ['CENTRAL/CODEX_JOB_STATE.md', path]
+                or blob != proof.get(prefix + '_original_authorization_blob')
+                or not grant.get('authorization_id') or grant['authorization_id'] != proof.get(prefix + '_authorization_id')
+                or any(grant.get('continuation', {}).get(k) is not True for k in
+                    ('same_task','same_lock','same_writer','same_reviewer','no_second_preflight','no_retry_reset','preserve_original_intent_and_history'))):
+            raise PlanError('terminal unit projection exact four-file capability mismatch')
+        for key in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout','target_repo'):
+            if grant.get(key) != binding[key]: raise PlanError('terminal unit projection foreign binding: ' + key)
+        if (grant.get('current_input_blob') != binding['input_blob']
+                or grant.get('running_main_base') != binding['base_commit']
+                or grant.get('original_lock_commit') != proof.get('dispatch_lock_commit')):
+            raise PlanError('terminal unit projection original lock/input/base mismatch')
+        expected = {'status':'RUNNING','task_id':binding['task_id'],'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+            prefix+'_grant':path,prefix+'_grant_blob':blob,prefix+'_original_authorization_blob':blob,
+            prefix+'_authorization_id':grant['authorization_id'],prefix+'_grant_consumed':'false'}
+        if any(state.get(k) != v for k,v in expected.items()):
+            raise PlanError('terminal unit projection original publication mismatch')
+        parents = re.findall(r'^parent ([0-9a-f]{40})$', _git(root,'cat-file','-p',publication), re.M)
+        if (parents != [grant.get('expected_dispatch_head')]
+                or set(_git(root,'diff','--name-only',parents[0],publication).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md',path}):
+            raise PlanError('terminal unit projection publication parent/scope mismatch')
+        pin = grant.get('current_plan', {})
+        original = _decision_json(_exact_object(root,pin.get('publication_commit'),pin.get('path')))
+        verify_plan(original)
+        if (pin.get('path') != 'TEMPORARY/' + binding['task_id'] + '/execution-plan.json'
+                or pin['path'] != state.get('execution_plan_path')
+                or _git(root,'rev-parse',publication+':'+pin['path']) != pin.get('blob')
+                or _git(root,'rev-parse',pin['publication_commit']+':'+pin['path']) != pin.get('blob')
+                or pin['blob'] != state.get('execution_plan_blob') or str(pin.get('version')) != state.get('execution_plan_version')
+                or pin.get('sha256') != state.get('execution_plan_sha256') or original['plan_sha256'] != pin['sha256']
+                or original['version'] != pin['version'] or original['binding'] != binding
+                or _git(root,'rev-parse',publication+':CENTRAL/CODEX_INPUT.md') != binding['input_blob']):
+            raise PlanError('terminal unit projection sealed original plan mismatch')
+        for key in ('goal','priorities','authority_envelope','hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan','units'):
+            if plan[key] != original[key]: raise PlanError('terminal unit projection original authority changed')
+        if (plan['ledger']['executions'][:len(original['ledger']['executions'])] != original['ledger']['executions']
+                or any(plan['ledger']['units'].get(k) != v for k,v in original['ledger']['units'].items() if v.get('state') == 'DONE')):
+            raise PlanError('terminal unit projection old DONE/execution evidence changed')
+        commit = proof.get(prefix + '_consumption_commit')
+        receipt = _decision_json(_exact_object(root,commit,path)); record = receipt.get('consumption', {})
+        consumed = skill_router._parse_metadata(_exact_object(root,commit,'CENTRAL/CODEX_JOB_STATE.md'))
+        parent = record.get('expected_dispatch_head')
+        parent_state = skill_router._parse_metadata(_exact_object(root,parent,'CENTRAL/CODEX_JOB_STATE.md'))
+        if (re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M) != [parent]
+                or set(_git(root,'diff','--name-only',publication,parent).splitlines()) - {'CENTRAL/CODEX_JOB_STATE.md'}
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md',path}
+                or {k:v for k,v in parent_state.items() if k not in {'executor_status','executor_note','executor_checkpoint'}}
+                    != {k:v for k,v in state.items() if k not in {'executor_status','executor_note','executor_checkpoint'}}
+                or parent_state.get('executor_status') != 'ACTIVE' or consumed.get('executor_status') != 'ACTIVE'):
+            raise PlanError('terminal unit projection consumption parent/activity mismatch')
+        fields = {prefix+s for s in ('_grant_blob','_grant_consumed','_original_authorization_blob','_grant_publication_commit','_checkpoint')}
+        if ({k:v for k,v in receipt.items() if k != 'consumption'} != grant
+                or type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != blob
+                or _git(root,'rev-parse',commit+':'+path) != proof.get(prefix+'_grant_blob')
+                or consumed.get(prefix+'_grant_consumed') != 'true' or consumed.get(prefix+'_grant_blob') != proof[prefix+'_grant_blob']
+                or consumed.get(prefix+'_original_authorization_blob') != blob
+                or consumed.get(prefix+'_grant_publication_commit') != publication
+                or {k:v for k,v in consumed.items() if k not in fields} != {k:v for k,v in parent_state.items() if k not in fields}
+                or _git(root,'rev-parse',commit+':CENTRAL/CODEX_INPUT.md') != binding['input_blob']
+                or _git(root,'rev-parse',commit+':'+pin['path']) != pin['blob']):
+            raise PlanError('terminal unit projection durable one-use/prior state mismatch')
+        for key,value in state.items():
+            if key.endswith('_grant') and not key.startswith(prefix+'_'):
+                if _git(root,'rev-parse',publication+':'+value) != _git(root,'rev-parse',commit+':'+value):
+                    raise PlanError('terminal unit projection prior grant rewritten')
+        observed = grant.get('observed_main_head'); checkpoint = record.get('main_checkpoint')
+        _exact_object(root,observed,'tools/execution_planner.py');_exact_object(root,checkpoint,'tools/execution_planner.py')
+        if (re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',checkpoint),re.M) != [observed]
+                or set(_git(root,'diff','--name-only',observed,checkpoint).splitlines()) != paths
+                or len(record.get('changed_main_paths', [])) != 4 or set(record['changed_main_paths']) != paths
+                or consumed.get(prefix+'_checkpoint') != checkpoint):
+            raise PlanError('terminal unit projection exact checkpoint/four-file delta mismatch')
+        before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
+        pins = grant.get('expected_path_identities', {})
+        if set(before) != paths or set(after) != paths or set(pins) != paths:
+            raise PlanError('terminal unit projection source pins incomplete')
+        for relative in paths:
+            original_blob = _git(root,'rev-parse',observed+':'+relative)
+            raw = subprocess.check_output(['git','cat-file','blob',original_blob],cwd=root)
+            if (before[relative] != original_blob or pins[relative].get('git_blob') != original_blob
+                    or pins[relative].get('sha256_git_bytes') != hashlib.sha256(raw).hexdigest()
+                    or _git(root,'rev-parse',checkpoint+':'+relative) != after[relative]
+                    or _git(root,'hash-object','--path='+relative,relative) != after[relative]
+                    or (Path(root)/relative).is_symlink()):
+                raise PlanError('terminal unit projection protected source drift: '+relative)
+        return after, observed, paths
+    except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
+        if isinstance(error,PlanError): raise
+        raise PlanError('terminal unit projection proof unavailable/invalid: '+str(error)) from error
+
+
+def _successor_source_blob(root, relative, expected, replacements, base):
+    if relative not in replacements or expected == replacements[relative]: return expected
+    if _git(root,'rev-parse',base+':'+relative) != expected:
+        raise PlanError('terminal unit projection successor before-source drift: '+relative)
+    return replacements[relative]
+
+
+def _retry_registration_successor_repair(root, plan, proof, *, replacements=None, replacement_base=None):
     """Verify one exact two-file successor without changing any old receipt."""
     prefix='w14_retry_registration_successor'
     publication=proof.get(prefix+'_grant_publication_commit')
@@ -1255,10 +1381,10 @@ def _retry_registration_successor_repair(root, plan, proof):
         for relative in paths:
             if (_git(root,'rev-parse',observed+':'+relative)!=before[relative]
                     or _git(root,'rev-parse',checkpoint+':'+relative)!=after[relative]
-                    or _git(root,'hash-object','--path='+relative,relative)!=after[relative]
+                    or _git(root,'hash-object','--path='+relative,relative)!=_successor_source_blob(root,relative,after[relative],replacements or {},replacement_base)
                     or (Path(root)/relative).is_symlink()):
                 raise PlanError('retry registration successor protected source drift: '+relative)
-        return after,observed,paths
+        return {p:_successor_source_blob(root,p,b,replacements or {},replacement_base) for p,b in after.items()},observed,paths
     except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
         if isinstance(error,PlanError):raise
         raise PlanError('retry registration successor proof unavailable/invalid: '+str(error)) from error
@@ -1268,7 +1394,7 @@ def _terminal_reference_repair(root, plan, proof):
     """Verify the exact one-use successor; preserve all earlier repair owners."""
     prefix = 'w14_review_terminal_reference'; publication = proof.get(prefix + '_grant_publication_commit')
     if not publication:
-        if any(k.startswith('w14_retry_registration_successor_') for k in proof):
+        if any(k.startswith(('w14_retry_registration_successor_','w14_f3_terminal_unit_projection_')) for k in proof):
             raise PlanError('retry registration successor prior terminal proof missing')
         return {}, None, set()
     from tools.job_controller import _decision_json
@@ -1382,13 +1508,15 @@ def _terminal_reference_repair(root, plan, proof):
         replacements = {}; before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
         if set(before) != TERMINAL_REFERENCE_PATHS or set(after) != TERMINAL_REFERENCE_PATHS:
             raise PlanError('terminal reference exact source pins incomplete')
-        successor,successor_base,_=_retry_registration_successor_repair(root,plan,proof)
+        f3,f3_base,_=_terminal_unit_projection_repair(root,plan,proof)
+        successor,successor_base,_=_retry_registration_successor_repair(root,plan,proof,replacements=f3,replacement_base=f3_base)
         for relative in TERMINAL_REFERENCE_PATHS:
             expected=after[relative]
             if relative in successor:
                 if _git(root,'rev-parse',successor_base+':'+relative)!=expected:
                     raise PlanError('retry registration successor before-source drift: '+relative)
                 expected=successor[relative]
+            expected=_successor_source_blob(root,relative,expected,f3,f3_base)
             if (_git(root,'rev-parse',observed+':'+relative) != before[relative]
                     or _git(root,'rev-parse',checkpoint+':'+relative) != after[relative]
                     or _git(root,'hash-object','--path='+relative,relative) != expected
@@ -1409,6 +1537,8 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
     """
     publication = proof.get('bounded_repair_grant_publication_commit')
     if not publication:
+        if any(k.startswith('w14_f3_terminal_unit_projection_') for k in proof):
+            raise PlanError('terminal unit projection prior bounded repair proof missing')
         return set()
     from tools.job_controller import _decision_json
     root = Path(root)
@@ -1807,6 +1937,7 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_
     verify_derived_plan(root, plan)
     legacy_text_bindings = {}
     repair_paths = _bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
+    compiled['scope_paths'] = ', '.join(sorted(set(plan['scope_paths']) | repair_paths))
     if manifest.get('status') == 'COMPLETE':
         for unit_id, record in plan['ledger']['units'].items():
             if not ExecutionLedger(plan, root=root)._material_effects_match(plan['units_by_id'][unit_id], record,

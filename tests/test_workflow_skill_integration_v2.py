@@ -88,6 +88,32 @@ class WorkflowSkillIntegrationV2Tests(unittest.TestCase):
         self.assertFalse(result.errors, result.errors)
         print('execution_planner_product: ' + str(result.testsRun) + ' PASS')
 
+    def test_verified_terminal_unit_union_keeps_optimize_and_major_predicates(self):
+        from tools import execution_planner as ep, skill_router as sr
+        from tests.test_execution_planner import ResearchPlannerCompatibilityTests
+        fixture=ResearchPlannerCompatibilityTests();plan=fixture.compile_research()
+        md,_,_=fixture.research_fixture()
+        md=ep.compiled_metadata(md,plan,root=ROOT)
+        # A published-package boundary is covered separately with real Git;
+        # this fixture isolates the actual Skill declaration/selection behavior.
+        with patch.object(sr,'_terminal_unit_plan',return_value=(plan,md),create=True):
+            required=sr.completion_project_skills(ROOT,md,ep._policy(ROOT))
+            self.assertIn('SKILLS/optimize/SKILL.md',required)
+            checks=sr.selected_check_commands(ROOT,md,ep._policy(ROOT))
+            keys={c['skill']+':'+c['id'] for c in checks}
+            self.assertIn('SKILLS/validation/SKILL.md:model_full_regressions',keys)
+            self.assertIn('SKILLS/research/SKILL.md:research_full_regressions',keys)
+            for selection in ('SKILLS/research/SKILL.md',md['use_skills']+', SKILLS/performance/SKILL.md',md['use_skills']+', SKILLS/optimize/SKILL.md'):
+                with self.subTest(selection=selection),self.assertRaises(sr.RoutingError):
+                    sr.selected_check_commands(ROOT,{**md,'use_skills':selection},ep._policy(ROOT))
+
+    def test_caller_compiled_flag_cannot_supply_unpublished_or_foreign_units(self):
+        from tools import execution_planner as ep,skill_router as sr
+        from tests.test_execution_planner import ResearchPlannerCompatibilityTests
+        fixture=ResearchPlannerCompatibilityTests();plan=fixture.compile_research()
+        md,_,_=fixture.research_fixture();md=ep.compiled_metadata(md,plan,root=ROOT)
+        with self.assertRaises(ValueError):sr.selected_check_commands(ROOT,md,ep._policy(ROOT))
+
 
 class RunningCheckpointCITests(unittest.TestCase):
     """Use real Git authority objects; terminal completion is a separate path."""

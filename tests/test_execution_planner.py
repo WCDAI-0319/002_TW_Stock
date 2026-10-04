@@ -1179,6 +1179,106 @@ class RetryRegistrationSuccessorTests(unittest.TestCase):
         with self.assertRaises(planner.PlanError):self.verify()
 
 
+class TerminalUnitProjectionGrantTests(unittest.TestCase):
+    """Exact Git F3 successor must preserve the old repair chain and journal."""
+    def setUp(self):
+        import hashlib
+        self.old = RetryRegistrationSuccessorTests(); self.old.setUp()
+        self.addCleanup(self.old.doCleanups)
+        self.fixture = self.old.fixture; self.root = self.old.root; self.plan = self.old.plan
+        self.prefix = 'w14_f3_terminal_unit_projection'
+        self.paths = set(planner.TERMINAL_REFERENCE_PATHS)
+        self.path = 'DATA/Download/' + self.plan['binding']['task_id'] + '/w14-f3-terminal-unit-projection-authorization.json'
+        self.pending = self.old.proof[self.old.prefix + '_consumption_commit']
+        self.observed = self.old.checkpoint
+        b = self.plan['binding']; ref = self.old.old.ref
+        self.state = copy.deepcopy(self.old.state)
+        self.grant = dict(schema_version=1, kind='USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR',
+            authorization_id='EXACT_F3', **{k:b[k] for k in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout','target_repo')},
+            current_input_blob=b['input_blob'], running_main_base=b['base_commit'], original_lock_commit=self.fixture.lock,
+            observed_main_head=self.observed, expected_dispatch_head=self.pending,
+            current_plan=dict(path=ref['execution_plan_path'], blob=ref['execution_plan_blob'], version=self.plan['version'],
+                sha256=self.plan['plan_sha256'], publication_commit=self.fixture.publication),
+            user_authority=dict(source='DIRECT_USER_MESSAGE', original_user_message='Go', approved_context='Exact four-file terminal integration.', approved_paths=sorted(self.paths)),
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(self.paths),allowed_control_plane_paths=['CENTRAL/CODEX_JOB_STATE.md',self.path]),
+            continuation=dict(same_task=True,same_lock=True,same_writer=True,same_reviewer=True,no_second_preflight=True,no_retry_reset=True,preserve_original_intent_and_history=True))
+        self.grant['expected_path_identities'] = {}
+        for path in self.paths:
+            blob = self.fixture.git('rev-parse', self.observed + ':' + path)
+            raw = subprocess.check_output(['git','cat-file','blob',blob],cwd=self.root)
+            self.grant['expected_path_identities'][path] = dict(git_blob=blob,sha256_git_bytes=hashlib.sha256(raw).hexdigest())
+        self.state.update({self.prefix+'_grant':self.path,self.prefix+'_authorization_id':'EXACT_F3',
+            self.prefix+'_grant_consumed':'false'})
+        self.save_json(self.path,self.grant);self.publication=self.publish_tree(self.pending)
+        original=self.fixture.git('rev-parse',self.publication+':'+self.path)
+        self.state.update({self.prefix+'_grant_blob':original,self.prefix+'_original_authorization_blob':original})
+        # Blob pins in the grant publication do not depend on its commit ID.
+        self.publication=self.publish_tree(self.pending)
+        before={p:self.fixture.git('rev-parse',self.observed+':'+p) for p in self.paths}
+        for path in self.paths:self.fixture.save(path,'verified F3 terminal source\n')
+        self.fixture.git('read-tree',self.observed);self.fixture.git('add',*sorted(self.paths))
+        self.checkpoint=self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',self.observed,'-m','F3 four-file source')
+        self.receipt=copy.deepcopy(self.grant)
+        self.receipt['consumption']=dict(count=1,original_authorization_blob=original,expected_dispatch_head=self.publication,
+            main_checkpoint=self.checkpoint,changed_main_paths=sorted(self.paths),source_before_git_blobs=before,
+            source_after_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in self.paths})
+        self.proof={**self.old.proof,self.prefix+'_grant':self.path,self.prefix+'_grant_publication_commit':self.publication,
+            self.prefix+'_original_authorization_blob':original,self.prefix+'_authorization_id':'EXACT_F3'}
+        self.republish()
+
+    def save_json(self,path,value):self.fixture.save(path,json.dumps(value,indent=2)+'\n')
+    def publish_tree(self,parent):
+        self.fixture.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+        self.fixture.git('read-tree',parent);self.fixture.git('add',self.path,'CENTRAL/CODEX_JOB_STATE.md')
+        return self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',parent,'-m','F3 control fixture')
+    def republish(self):
+        self.save_json(self.path,self.receipt);blob=self.fixture.git('hash-object','-w',self.path)
+        self.state.update({self.prefix+'_grant_blob':blob,self.prefix+'_grant_consumed':'true',
+            self.prefix+'_original_authorization_blob':self.proof[self.prefix+'_original_authorization_blob'],
+            self.prefix+'_grant_publication_commit':self.publication,self.prefix+'_checkpoint':self.checkpoint})
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':self.publish_tree(self.publication)})
+
+    def test_four_file_successor_preserves_complete_previous_source_chain(self):
+        try:replacements,_,paths=planner._terminal_reference_repair(self.root,self.plan,self.proof)
+        except planner.PlanError as error:self.fail('Verified F3 successor rejected: '+str(error))
+        self.assertEqual(self.paths,paths)
+        self.assertEqual(self.receipt['consumption']['source_after_git_blobs'],replacements)
+
+    def test_foreign_binding_missing_proof_or_unconsumed_receipt_rejects(self):
+        for key in ('dispatch_lock_commit',self.prefix+'_consumption_commit',self.prefix+'_original_authorization_blob'):
+            with self.subTest(key=key):
+                proof={**self.proof,key:'c'*40}
+                with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.plan,proof)
+        for count in (0,2,True):
+            self.receipt['consumption']['count']=count;self.republish()
+            with self.subTest(count=count),self.assertRaises(planner.PlanError):
+                planner._terminal_reference_repair(self.root,self.plan,self.proof)
+
+    def test_extra_path_checkpoint_drift_and_reset_journal_reject(self):
+        for field in ('executor_thread_id','running_input_blob','running_main_base','retry_accounting_b64'):
+            state=copy.deepcopy(self.state);self.state[field]='foreign-or-reset';self.republish()
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):
+                planner._terminal_reference_repair(self.root,self.plan,self.proof)
+            self.state=state
+        self.receipt['consumption']['changed_main_paths'].append('tools/fifth.py');self.republish()
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.plan,self.proof)
+
+    def test_missing_f3_publication_wrong_checkpoint_and_unproved_source_reject(self):
+        proof=copy.deepcopy(self.proof);proof.pop(self.prefix+'_grant_publication_commit')
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.plan,proof)
+        self.receipt['consumption']['main_checkpoint']=self.observed;self.republish()
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.plan,self.proof)
+        self.receipt['consumption']['main_checkpoint']=self.checkpoint;self.republish()
+        self.fixture.save('tools/skill_router.py','unproved fifth revision\n')
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.plan,self.proof)
+
+    def test_task_input_base_or_thread_cannot_change_in_original_authority(self):
+        for key in ('task_id','input_blob','base_commit','executor_thread_id'):
+            plan=copy.deepcopy(self.plan);plan['binding'][key]='foreign'
+            with self.subTest(key=key),self.assertRaises(planner.PlanError):
+                planner._terminal_unit_projection_repair(self.root,plan,self.proof)
+
+
 class CheckedRetryRegistrationCompositionTests(unittest.TestCase):
     def test_checked_entrypoint_forwards_only_verified_terminal_successor(self):
         fixture=RetryAppendAuthorityTests();fixture.setUp();self.addCleanup(fixture.tearDown)
