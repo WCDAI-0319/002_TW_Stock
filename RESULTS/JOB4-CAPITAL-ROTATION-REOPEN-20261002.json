@@ -20966,10 +20966,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "5257402af26a572f4ffbc217c863e48293a4581d",
-    "execution_plan_version": "107",
-    "execution_plan_sha256": "008663dea426ed80c471f1a46556e288dadf98f50d7030e28e03be8e2bc951b1",
-    "execution_plan_dispatch_commit": "2510623f4e34c90b24776d88fdd6761daaef65c8"
+    "execution_plan_blob": "7c1d4f4ccefb6314f89c64dce5c9efd35c40e850",
+    "execution_plan_version": "112",
+    "execution_plan_sha256": "8f2a49b12299c9507e2f69f7f27ad91a1c08ee936fcffb7b6f4a4585ae5878ae",
+    "execution_plan_dispatch_commit": "44b37d3a5dd582a4e2ee93b62a944fbe3b05f4bd"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -23704,6 +23704,46 @@
     "candidate_adoption": false,
     "source_certification": false,
     "exhaustion": false,
+    "job_complete": false
+  },
+  "w14_f1_author_resolution_checkpoint": {
+    "state": "F1_COST_DISPOSITION_AUTHOR_INTEGRATION_DONE__SAME_REVIEWER_RECHECK_PENDING",
+    "resolution_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+    "transaction_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+    "combined_coverage": {
+      "original_complete_metric_cases": 257,
+      "additional_full_cost_cases": 2,
+      "complete_metric_cases": 259,
+      "original_annual_records": 2313,
+      "additional_annual_records": 18,
+      "annual_records": 2331,
+      "integrated_definitions": 83,
+      "fully_costed_definitions": 76,
+      "normal10bps_floor_met_definitions": 78,
+      "fully_costed_normal_floor_met": 71,
+      "serious_measured_tradeoff_definitions": 40,
+      "normal_four_axis_frontier_members": 35,
+      "unchanged_previous_serious_count": 39
+    },
+    "prior_plan105_done_receipts_unchanged": 65,
+    "exact_cost_checkpoint_ci": {
+      "main_sha": "135d553a7d0da5852e18237bcb0dfdfb733fa583",
+      "run_id": 37178485515,
+      "conclusion": "success",
+      "url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/37178485515"
+    },
+    "full_model_audits": 4,
+    "regressions": 252,
+    "new_model_events": 1,
+    "new_snapshots": 6,
+    "new_definitions": 0,
+    "reviewer_handle": "/root/w14_independent_review",
+    "reviewers": 1,
+    "review_resolution_performed": false,
+    "plan_publication": "44b37d3a5dd582a4e2ee93b62a944fbe3b05f4bd",
+    "candidate_adoption": false,
+    "exhaustion": false,
+    "source_certification": false,
     "job_complete": false
   }
 }

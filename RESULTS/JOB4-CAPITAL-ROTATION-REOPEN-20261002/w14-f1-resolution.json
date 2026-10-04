@@ -1,0 +1,377 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W14_F1_RESOLUTION",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W14_ADDITIVE_F1_AUTHOR_RESOLUTION",
+  "requires_model_version": false,
+  "state": "F1_COMPLETE_COST_AND_COHERENT_DISPOSITION__SAME_REVIEWER_RECHECK_PENDING",
+  "records": [
+    {
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "requires_model_version": false,
+      "finding_id": "F1",
+      "resolution_state": "AUTHOR_EVIDENCE_AND_MODEL_INTEGRATED__SAME_REVIEWER_RECHECK_PENDING",
+      "original_review_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "unchanged_definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "cost_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3657456786089408,
+          "terminal_wealth": 16532118.71518235,
+          "mdd": -0.27914612866990807,
+          "actions": 23325
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3956485156315872,
+          "terminal_wealth": 20090212.115692537,
+          "mdd": -0.27877142157792156,
+          "actions": 23325
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.27983109042772614,
+          "terminal_wealth": 9212423.721461846,
+          "mdd": -0.28624614546034455,
+          "actions": 23325
+        }
+      },
+      "normal10bps_four_axis_frontier": true,
+      "all5_10_25bps_observed": true,
+      "normal10bps_floor_met": true,
+      "stress25bps_floor_met": false,
+      "stress_is_not_new_selection_gate": true,
+      "model_event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_F1_COST_EVIDENCE_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "transaction_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+      "definition_changed": false,
+      "adoption": false
+    }
+  ],
+  "source_references": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5f21898b918e2e88bd3b9d72953db3431f50d09e27303cd178e783e1e74b3fae"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c61a9e52a60c81abde4ee746ae3f6b572b80a76e0e821c4bb661d1a8806fb8c1"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "26b17da9252992e180c29a49cf917c016c800dd3838c69443fbd8ec1ef2fbbb1"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "c3208b4d0ac6bfbf9ef87a7d70c482e214abd8e09cdf97fd003ba971ddb3df62"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "26c59ec5dca555f3f62f72b7ee95732af98d63396f3bcdf44d75f0a1f1af2491"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f360cb3696778cc56bec341cfd22f356d99a75b9b669a4643e12fde419b76e6e"
+    }
+  ],
+  "prior_author_reports_immutable": true,
+  "original10bps_reference_only": true,
+  "new_definition_count": 0,
+  "combined_coverage": {
+    "original_complete_metric_cases": 257,
+    "additional_full_cost_cases": 2,
+    "complete_metric_cases": 259,
+    "original_annual_records": 2313,
+    "additional_annual_records": 18,
+    "annual_records": 2331,
+    "integrated_definitions": 83,
+    "fully_costed_definitions": 76,
+    "normal10bps_floor_met_definitions": 78,
+    "fully_costed_normal_floor_met": 71,
+    "serious_measured_tradeoff_definitions": 40,
+    "normal_four_axis_frontier_members": 35,
+    "unchanged_previous_serious_count": 39
+  },
+  "diagnostic_frontier_cell_references": {
+    "5": [
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2"
+    ],
+    "10": [
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M65_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2"
+    ],
+    "25": [
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LITERAL_REFILL_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+      "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LITERAL_REFILL_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2",
+      "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_OFF_V2"
+    ]
+  },
+  "serious_measured_tradeoff_cells": [
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B10_V2::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::FULL_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H10_V2",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::H20_V2",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M65_V2",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_M70_I_V2",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B10_V1::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M65_V2",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_M70_I_V2",
+    "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+    "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+    "BOOK_I20_R1_MEDIUM_HURDLE_ONLY_V1",
+    "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B10_V2::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::FULL_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H10_V2",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::H20_V2",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M65_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_FULLMARKET_OFF_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M65_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B10_V1::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_OFF_B50_V1::G_FEASIBLE_V3",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M65_V2",
+    "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::SEED_REFILL_M70_I_V2"
+  ],
+  "remaining_uncosted_controls": [
+    {
+      "cell": "BOOK_I20_R1_ADAPTIVE_GAP_ALL_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "source_identity": "w13-feasible-band-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_10"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    },
+    {
+      "cell": "BOOK_I20_R1_ADAPTIVE_GAP_RANK_TARGET_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "source_identity": "w13-matched-interaction-comparison.json::BOOK_I20_R1_MEDIUM_RANKING_ONLY_V1"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    },
+    {
+      "cell": "BOOK_I20_R1_ADAPTIVE_HHI_ALL_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "source_identity": "w13-feasible-band-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_10"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    },
+    {
+      "cell": "BOOK_I20_R1_ADAPTIVE_HHI_RANK_TARGET_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "source_identity": "w13-feasible-band-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_B10_V2::G_FEASIBLE_V3::COST_10"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    },
+    {
+      "cell": "BOOK_I20_R1_BROAD_TARGET_ONLY_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I21_R1_BROAD_FULL_SCORE_V1",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "source_identity": "w13-matched-interaction-comparison.json::BOOK_I21_R1_BROAD_FULL_SCORE_V1"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    },
+    {
+      "cell": "BOOK_I20_R1_CONCENTRATED_RANKING_ONLY_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "source_identity": "w13-matched-interaction-comparison.json::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    },
+    {
+      "cell": "BOOK_I20_R1_MEDIUM_TARGET_ONLY_V1",
+      "observed_costs": [
+        10.0
+      ],
+      "normal_frontier_member": false,
+      "dominance_witness": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1",
+      "witness_reference": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "source_identity": "w13-matched-interaction-comparison.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1"
+      },
+      "disposition": "Original control retained as measured dominated comparator; no fully costed survivor or exhaustion claim."
+    }
+  ],
+  "model_delta": {
+    "candidate_formation_count": 0,
+    "candidate_definition_change_count": 0,
+    "candidate_disposition_change_count": 1,
+    "baseline_change_count": 0,
+    "new_snapshots": 6,
+    "total_model_events": 240,
+    "total_task_snapshots": 61,
+    "downstream_ownership_references_aligned": 415,
+    "canonical_primary": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json"
+  },
+  "limitations_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json#/limitations",
+  "additional_limitations": [
+    "F1 25bps CAGR27.9831% is below30%; normal10bps remains36.5746%. Cost stress is retained,not converted into a new selection gate.",
+    "F1 5bps annual0050deficits2017/2019;25bps deficits2017/2019/2024 remain.",
+    "Original cost driver supplies no exact final-lot snapshot; daily/actions/accepted/four-grain evidence was checked without claiming an unavailable snapshot.",
+    "PIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY; fractional modeled fills and measured-grid limitations remain.",
+    "Original first-pass reviewer and author reports remain historical observations; this additive resolution still needs actual same-reviewer recheck.",
+    "Independent bounded review cannot prove impossibility; missing required Jev completion review cannot establish exhaustion or Job completion."
+  ],
+  "independent_review_performed": false,
+  "exhaustion": false,
+  "candidate_adoption": false,
+  "source_certification": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false
+}

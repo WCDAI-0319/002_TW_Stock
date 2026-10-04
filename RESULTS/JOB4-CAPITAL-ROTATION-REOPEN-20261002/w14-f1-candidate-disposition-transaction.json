@@ -1,0 +1,232 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W14_F1_CANDIDATE_DISPOSITION",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "source_identity": "W14_F1_COST_EVIDENCE_DISPOSITION",
+  "requires_model_version": true,
+  "transaction_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_F1_COST_EVIDENCE_DISPOSITION",
+  "candidate_formation_count": 0,
+  "candidate_definition_change_count": 0,
+  "candidate_disposition_change_count": 1,
+  "baseline_change_count": 0,
+  "records": [
+    {
+      "event_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::W14_F1_COST_EVIDENCE_DISPOSITION::JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "event_type": "CANDIDATE_DISPOSITION_CHANGED",
+      "source_identity": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::F1_FULL_COST_EVIDENCE_DISPOSITION",
+      "candidate_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002::BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+      "requires_model_version": true,
+      "disposition": "FULL5_10_25_PROXY_RESEARCH_EVIDENCE_RETAINED__DEVELOPMENT10BPS_FLOOR_MET__NORMAL_COST_SERIOUS_TRADEOFF__25BPS_BELOW30_PRESSURE_RETAINED__NOT_ADOPTED__INDEPENDENT_REVIEW_PENDING",
+      "actual_costs": [
+        5.0,
+        10.0,
+        25.0
+      ],
+      "economic_references": {
+        "10.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3657456786089408,
+          "terminal_wealth": 16532118.71518235,
+          "mdd": -0.27914612866990807,
+          "actions": 23325
+        },
+        "5.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::COST_5",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.3956485156315872,
+          "terminal_wealth": 20090212.115692537,
+          "mdd": -0.27877142157792156,
+          "actions": 23325
+        },
+        "25.0": {
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+          "metric_key": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::COST_25",
+          "qualification": "PIT_PROXY_RESEARCH_ONLY",
+          "same_chain_cagr": 0.27983109042772614,
+          "terminal_wealth": 9212423.721461846,
+          "mdd": -0.28624614546034455,
+          "actions": 23325
+        }
+      },
+      "definition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-bound-replay-definition.json",
+      "definition_changed": false,
+      "original_disposition_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+      "original_first_pass_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "finding_id": "F1"
+    }
+  ],
+  "snapshots": [
+    {
+      "module": "Select",
+      "path": "MODEL/modules/Select/V16/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "896347f20e1a4caac91643fb176a99abda3ad1cb17b778a9792d262b050bcfda"
+    },
+    {
+      "module": "Entry",
+      "path": "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "92e662ff2cbb3e6f3e344368b4ca74126b6afc407f4c97acb228b1f9ec03472d"
+    },
+    {
+      "module": "Exit",
+      "path": "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "55db052d4e81838be5b0655eba5000f24ad576a97bbdf3592447c76d4931af88"
+    },
+    {
+      "module": "Allocation / M",
+      "path": "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "792a521e5fce76dc1ee84693f8305092a980db71a147121b90024ddb76cf7317"
+    },
+    {
+      "module": "Sizing",
+      "path": "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8a954c76d35290a7ee4ae5c66875b9c1dbd8a89061ee2c6bcb113dcb01615c08"
+    },
+    {
+      "module": "Portfolio / Execution",
+      "path": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3b3c7122b28044f895dc181e28c1d49129d6bbb645315e45c93adacb3f9b48f6"
+    }
+  ],
+  "economic_input_references": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "26b17da9252992e180c29a49cf917c016c800dd3838c69443fbd8ec1ef2fbbb1"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "26c59ec5dca555f3f62f72b7ee95732af98d63396f3bcdf44d75f0a1f1af2491"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5f21898b918e2e88bd3b9d72953db3431f50d09e27303cd178e783e1e74b3fae"
+    }
+  ],
+  "all_current_primary_definitions": 83,
+  "downstream_ownership_references_updated": 415,
+  "state": "COMPLETE_MODEL_TRANSACTION__EXISTING_POSTCHECKS_PASS",
+  "validation": {
+    "postcheck": {
+      "state": "PASS",
+      "complete_model_audits": 4,
+      "regressions": 252,
+      "checks": [
+        {
+          "name": "model-version",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_version_audit.py",
+            "--repo",
+            ".",
+            "--mode",
+            "cutover"
+          ],
+          "exit_code": 0,
+          "log": "w14-f1-disposition-model-version.log",
+          "log_sha256": "89f6b413b70c5f82b88adbe442625c720c96833a65ce554d05df314916dcbf11"
+        },
+        {
+          "name": "model-dependency",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/module_dependency_audit.py",
+            "--repo",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "w14-f1-disposition-model-dependency.log",
+          "log_sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c"
+        },
+        {
+          "name": "model-reference",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_reference_audit.py",
+            "--repo",
+            ".",
+            "--profile",
+            "candidate"
+          ],
+          "exit_code": 0,
+          "log": "w14-f1-disposition-model-reference.log",
+          "log_sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c"
+        },
+        {
+          "name": "model-ownership",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "tools/model_reference_ownership_audit.py",
+            "--repo",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "w14-f1-disposition-model-ownership.log",
+          "log_sha256": "7299db7de3e97721020a42cdf22ad4250e7b7803cf2d5f3a61021280a46e5058"
+        },
+        {
+          "name": "regressions",
+          "argv": [
+            "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "unittest",
+            "tests.test_model_version_audit",
+            "tests.test_model_reference_audit",
+            "tests.test_model_reference_ownership_audit",
+            "tests.test_module_dependency_audit",
+            "tests.test_job4_rotation_feasible_band",
+            "tests.test_job4_rotation_feasible_band_study",
+            "tests.test_job4_rotation_seed_refill",
+            "tests.test_job4_rotation_routing_protocol",
+            "tests.test_job4_rotation_extended_study",
+            "tests.test_job4_rotation_replay",
+            "tests.test_job4_rotation_metrics",
+            "tests.test_job4_rotation_exit_clock",
+            "tests.test_job4_rotation_execution",
+            "tests.test_job4_rotation_cost_stress",
+            "tests.test_job4_rotation_benchmark",
+            "tests.test_job4_capital_auction",
+            "tests.test_job4_capital_routing",
+            "tests.test_job4_capital_rotation_score",
+            "tests.test_job4_concentration",
+            "tests.test_job4_opportunity_book",
+            "tests.test_job4_rotation_band_neighborhood_study",
+            "tests.test_job4_rotation_h35_study",
+            "tests.test_job4_rotation_actual_exclusion",
+            "tests.test_job4_rotation_missing_survivor_costs"
+          ],
+          "exit_code": 0,
+          "log": "w14-f1-disposition-regressions.log",
+          "log_sha256": "b9c31b8ff4df16ee98c4dabe4f92e1699bbb56fea143cd5be0d678bdd02cb521",
+          "tests": 252
+        }
+      ]
+    },
+    "reverse_completeness": "Only target disposition/evidence changes; every original numerical definition preserved; all83 primary references align,original12 guard-failed dispositions retained."
+  },
+  "candidate_adoption": false,
+  "source_certification": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false
+}

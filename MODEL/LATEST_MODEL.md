@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V15/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V18/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V16/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V19/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V23/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V24/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V32/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V21/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V33/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V22/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -76,3 +76,5 @@ W13 local band-parameter neighborhoods form12 new identities in PortfolioExecuti
 W13 exactH35 integration forms2identities in PortfolioExecutionV35 with canonical downstream refs. Generic fullmarket/0.35 component remains originalAllocationV25 reference; every inherited Candidate/Freeze/lane/dependency and V4 baseline unchanged. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-model-transaction.json`. Full5/10/25bps replay pending.
 
 W14 economic evidence updates83integrated Candidate dispositions/evidence,with all exact numerical definitions/prior Candidates/Freeze/dependencies preserved. The five downstream snapshots point to the same transaction primary PortfolioExecutionV36 for those83identities. Original12nominal-band guard-failed dispositions remain intact. No baseline adoption,source certification,Job completion or Freeze. Transaction: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json`. Independent review remains required.
+
+W14 F1 adds one cost-evidence disposition event for unchanged BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1. Complete six adjacent successors retain all83 numerical definitions,other Candidates,prior Freeze and dependencies; all415 downstream ownership references align to primary PortfolioExecutionV37. Original257metrics/239events/55snapshots/first-pass review remain immutable. Evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json`; same-reviewer recheck and final lifecycle remain pending. No adoption or Job completion.
