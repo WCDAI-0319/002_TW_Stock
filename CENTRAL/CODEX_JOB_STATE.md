@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: MISS_MODEL: current native turn 01a10450-5bf1-7943-a437-6ed53355cc79 is gpt-6.1-sol/high, but original Task and W14 grant require SOL_XHIGH. Four-file repair draft uncommitted; grant count0, no reviewer started, canonical plan97/journal/counters unchanged. Restore original chat gpt-6.1-sol/xhigh and Continue on same lock; no preflight or replacement writer.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: cf5e2d3f9101cb620f8c8025121734b39cde0d28
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
