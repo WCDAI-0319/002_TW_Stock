@@ -138,7 +138,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 7,
+  "version": 10,
   "amendments": [
     {
       "version": 2,
@@ -204,6 +204,50 @@
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "fb4492c7c96544ae94f8f8dc7791dedd05e832a55e849bd16f87b3c559cb99b3",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Source-bound terminal predicates updated after published Unit/Milestone/Terminal policy and regression coverage",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+        "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+        "SKILLS/rule_audit/SKILL.md:workflow_projection",
+        "SKILLS/validation/SKILL.md:model_candidate_references",
+        "SKILLS/validation/SKILL.md:model_dependencies",
+        "SKILLS/validation/SKILL.md:model_full_regressions",
+        "SKILLS/validation/SKILL.md:model_lifecycle",
+        "SKILLS/validation/SKILL.md:model_reference_ownership"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 9,
+      "parent_plan_sha256": "3bf0a72ac3f842d39ca8dbd7a1907203dd9221ec4834575a3821cea71ddfec40",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Final G9 independent semantic review and existing validation Skill require typed source/formation evidence; same original envelope and writer",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "G_REVIEW"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 10,
+      "parent_plan_sha256": "3ba10bac6fdc4c952941ceed548ef04b53b6c61f06a4ce14db075a83989e67a5",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Final G9 independent semantic review and existing validation Skill require typed source/formation evidence; same original envelope and writer",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "G_EVIDENCE"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -1204,6 +1248,292 @@
             "sha256": "86504d983394500e1aa86aa7cd5fdf931b7abb7bd8da084c5b1507da20c9e876"
           },
           "input_fingerprint": "86504d983394500e1aa86aa7cd5fdf931b7abb7bd8da084c5b1507da20c9e876",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "G_REVIEW",
+      "goal": "Independent review of governance G0-G14 semantics, authority boundaries, lifecycle and terminal closure",
+      "task_type": "governance_repair",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "tests/test_execution_planner.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tools/ack_dispatch.ps1",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/jev_checkpoints.py",
+        "tools/job_controller.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/runtime_levels.py",
+        "tools/skill_router.py",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/validate_terminal_evidence.ps1",
+        "tools/work_unit_router.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_REVIEW",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Independent review of governance G0-G14 semantics, authority boundaries, lifecycle and terminal closure",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_REVIEW",
+            "goal": "Independent review of governance G0-G14 semantics, authority boundaries, lifecycle and terminal closure",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "43e788cc8fd1dd9e7f7cb42f78b1d806e6b0e66cd4515868f07181c695c2a105"
+          },
+          "input_fingerprint": "43e788cc8fd1dd9e7f7cb42f78b1d806e6b0e66cd4515868f07181c695c2a105",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "G_EVIDENCE",
+      "goal": "Bind the zero-scientific-event source inventory and independent formation coverage for the governance terminal",
+      "task_type": "governance_repair",
+      "reads": [
+        "tools/model_lifecycle_audit.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_EVIDENCE",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Bind the zero-scientific-event source inventory and independent formation coverage for the governance terminal",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_EVIDENCE",
+            "goal": "Bind the zero-scientific-event source inventory and independent formation coverage for the governance terminal",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "ebdd95c0de05c5e24e25d42f12f34e23d45b50ce4080e61ca4aa7b37ef9d3905"
+          },
+          "input_fingerprint": "ebdd95c0de05c5e24e25d42f12f34e23d45b50ce4080e61ca4aa7b37ef9d3905",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2237,10 +2567,298 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "G_REVIEW": {
+      "unit_id": "G_REVIEW",
+      "goal": "Independent review of governance G0-G14 semantics, authority boundaries, lifecycle and terminal closure",
+      "task_type": "governance_repair",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "tests/test_execution_planner.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tools/ack_dispatch.ps1",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/jev_checkpoints.py",
+        "tools/job_controller.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/runtime_levels.py",
+        "tools/skill_router.py",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/validate_terminal_evidence.ps1",
+        "tools/work_unit_router.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_REVIEW",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Independent review of governance G0-G14 semantics, authority boundaries, lifecycle and terminal closure",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_REVIEW",
+            "goal": "Independent review of governance G0-G14 semantics, authority boundaries, lifecycle and terminal closure",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "43e788cc8fd1dd9e7f7cb42f78b1d806e6b0e66cd4515868f07181c695c2a105"
+          },
+          "input_fingerprint": "43e788cc8fd1dd9e7f7cb42f78b1d806e6b0e66cd4515868f07181c695c2a105",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "G_EVIDENCE": {
+      "unit_id": "G_EVIDENCE",
+      "goal": "Bind the zero-scientific-event source inventory and independent formation coverage for the governance terminal",
+      "task_type": "governance_repair",
+      "reads": [
+        "tools/model_lifecycle_audit.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_EVIDENCE",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Bind the zero-scientific-event source inventory and independent formation coverage for the governance terminal",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_EVIDENCE",
+            "goal": "Bind the zero-scientific-event source inventory and independent formation coverage for the governance terminal",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "ebdd95c0de05c5e24e25d42f12f34e23d45b50ce4080e61ca4aa7b37ef9d3905"
+          },
+          "input_fingerprint": "ebdd95c0de05c5e24e25d42f12f34e23d45b50ce4080e61ca4aa7b37ef9d3905",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
     "G_CORE",
+    "G_EVIDENCE",
+    "G_REVIEW",
     "M_INVENTORY",
     "G_AUTHORITY",
     "G_TOOLING",
@@ -2252,8 +2870,10 @@
     "CENTRAL/SKILL_ROUTING_POLICY.json",
     "CENTRAL/WORKSPACE_POLICY.md",
     "README.md",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json",
     "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json",
     "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json",
     "SKILLS/cleanup/SKILL.md",
     "SKILLS/execution-planner/SKILL.md",
     "SKILLS/research/SKILL.md",
@@ -2312,7 +2932,9 @@
     "tools/work_unit_router.py": "IMPLEMENTATION",
     "tools/runtime_levels.py": "IMPLEMENTATION",
     "tools/validate_terminal_evidence.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
-    ".github/workflows/governance.yml": "GOVERNANCE_POLICY_ENFORCEMENT"
+    ".github/workflows/governance.yml": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json": "EVIDENCE",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.formation.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -2372,7 +2994,7 @@
         "--repo",
         "{repo}"
       ],
-      "fingerprint": "e5b53a58552b78bcf4ec3cce69dd14112132a20963930cbd147ff04910d2265f",
+      "fingerprint": "972665dd0aba2e63f2c3fc0f194221a66c287fd6020bec01ecf7eff7f5aefdc8",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2401,7 +3023,7 @@
         "--repo",
         "{repo}"
       ],
-      "fingerprint": "f61f5f2b8bf1d718aafb07efc4143d629e121ac91c574eafc9d4ab5eeeb26f9c",
+      "fingerprint": "7e5af6fdc5b9c2a1471009e6227350f4be090895940727c03018d541265e184c",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2438,7 +3060,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "930582f9c6bb2243b396a75de347f2aaac223d32a9a936f357e1693aa95459cd",
+      "fingerprint": "13a0f5e26080f822f60a40adab0471d662a7b23f1f27c6028cb155a5d7da79f5",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2462,7 +3084,8 @@
         "tests/test_governance_contract_audit.py",
         "tests/test_govauto2_continuation.py",
         "tests/test_job_scoped_controller.py",
-        "tests/test_job2_autonomy_contract.py"
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_governance_simplification.py"
       ],
       "inputs": [
         "tools/**",
@@ -2497,9 +3120,10 @@
         "tests.test_governance_contract_audit",
         "tests.test_govauto2_continuation",
         "tests.test_job_scoped_controller",
-        "tests.test_job2_autonomy_contract"
+        "tests.test_job2_autonomy_contract",
+        "tests.test_governance_simplification"
       ],
-      "fingerprint": "3dc2216a14a033daf506739458d01abac1c50adc726c834aead89bc1860b70e1",
+      "fingerprint": "616b12b5774c89ba1e617d25b2b0fe65a0eb96bfe5028ec129f03259d0002f33",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2538,7 +3162,7 @@
         "--evidence",
         "{evidence}"
       ],
-      "fingerprint": "5ed999e8d7e25b813f7455dd7bfe316fd1e52a03c5cfa1237c640a78e38dca19",
+      "fingerprint": "7e0c8a242663869445251b7d11a2fb6688927be9f3cd0d23625be9d03415af84",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2568,7 +3192,7 @@
         "--repo",
         "{repo}"
       ],
-      "fingerprint": "0fb4a7a7deca431224e76c08815f01d8a86423cad8bcf8110c11b178a665ba0c",
+      "fingerprint": "1cfd433c09d08fd00b7bd1cd5808a72fda7f815c058f3d531e9e12e6483aec48",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2600,7 +3224,7 @@
         "--profile",
         "candidate"
       ],
-      "fingerprint": "adb7d6cc215e3729bd5131839d8fc1c4cd3fc0b7d3f8430e116e56b8a459e9c0",
+      "fingerprint": "d0fc44f2d273b20cf525bb293ae453032f08ad68577a6ae271bbf7306c0fd997",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2630,7 +3254,7 @@
         "--repo",
         "{repo}"
       ],
-      "fingerprint": "9a1010dbfe3f1569eeb201cc3499e403b813f8c315e131e570a147d2028ff443",
+      "fingerprint": "c89d836bc54f3fcabd5286cdcf55dd158b6659d3459f00d0f8556a6e62920188",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2666,7 +3290,7 @@
         "tests.test_model_reference_ownership_audit",
         "tests.test_module_dependency_audit"
       ],
-      "fingerprint": "dc2762e6188113490aff79a8ee71066c4303c197eccb6de356a41235dbc51c3a",
+      "fingerprint": "38370cff3c7f17c39869d6aaf6cba8ea91ce71f729ce00043416b387fc33b9a5",
       "unknown_inputs_fresh_required": false
     }
   ],
@@ -2979,10 +3603,19 @@
       }
     ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "TASK_HUMAN_RESULT": {
+        "path": "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+        "fingerprint": "GOVPREJ45FIX1"
+      },
+      "TASK_MACHINE_MANIFEST": {
+        "path": "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json",
+        "fingerprint": "GOVPREJ45FIX1"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "fb4492c7c96544ae94f8f8dc7791dedd05e832a55e849bd16f87b3c559cb99b3"
+  "plan_sha256": "e0926809f951e19807755902194e935b350325c12635d27ee4a657be0a41b47b"
 }
