@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -10,7 +10,6 @@ reopen_from_job: JOB4
 reopen_job: JOB4
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVPREJ45FIX1
@@ -27,3 +26,12 @@ executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 8d83031950967a728bcdfd09c66d65c7ada83081
+skill_route_class: governance_repair
+resolved_skill_chain: SKILLS/execution-planner/SKILL.md
+architecture_review_triggers: roadmap_phase
+governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 54f1dc970023db47a41adcf157a6aa2b73e8afdf
+running_input_blob: 8d83031950967a728bcdfd09c66d65c7ada83081
