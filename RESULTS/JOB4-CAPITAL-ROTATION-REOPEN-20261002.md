@@ -1,100 +1,73 @@
 Task: JOB4-CAPITAL-ROTATION-REOPEN-20261002
-Status: RUNNING
+Status: COMPLETE
 terminal_status_sync_token: JOB4CAPROT1
 jev_checkpoint_manifest: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.jev.json
 
-# Job4 Capital Rotation: authorized semantics, blocked Planner handoff
+# Job4 Capital Rotation task evidence
 
-Current update: user Go1 and exact grant19c2efb8/blobc7c81a24 approve the original
-preserve-history semantics option for tools/model_lifecycle_audit.py and
- tests/test_model_version_audit.py. The original binding/native runtime is verified.
-Grant remains count0; no source changes or grant consumption occurred.
+This is the original Task's real closure package prepared for existing selected
+Skill checks and the sole finalizer. Durable completion requires successful final
+exact-SHA CI and matching ACK. Job4 remains ACTIVE; Task COMPLETE is not Job COMPLETE.
 
-Before any canonical source mutation, existing authority checks reject both new
-mutation paths: undeclared mutation: tools/model_lifecycle_audit.py, and
-mutation exceeds authority envelope. plan124 and the existing13-path repair scope
-have neither path. Existing check refresh cannot add permission. The sole reviewer
-confirms the existing proof seam does not recognize this new grant kind.
+Original Task/input/base/lock/TW_10 owner and the original W0-W14 intent are retained.
+Current verified plan is version125 at dispatche3f9091c. The source checkpoints
+847638c7 ande440da0b have separately reviewed exact grant consumptions01a05372
+and3a3bf06f; plan124 was preserved through both before ordinary check refresh.
+The exact F3 grant is consumed once at dispatchb1a78ae0; original grants,72DONE,
+65plan105DONE receipts,28 retry events/counters and all scientific/model evidence
+are retained. No preflight,new writer/reviewer,policy/Skill/workflow/gate changes
+or new scientific replay were used for F3. Its four-file source review and122
+focused regressions PASS. Scope/Skill/major-check integration resolves the two
+previous actual terminal routing errors while preserving all11 sealed predicates.
 
-Additional necessary source scope is tools/execution_planner.py and
- tests/test_execution_planner.py: extend only the existing exact grant/one-use/
-checkpoint/source-identity proof and preserve previous successor proof chains.
-The existing F3 Skill router projection can remain. This additional source scope
-requires explicit fresh coordinator authority; it is not granted by Go1 or Continue.
-Original two-file semantics permission remains valid as an authorization fact;
-it is not being requested again. A subsequent exact grant must bind the then-current
-checkpoint while retaining the original19c2efb8 authorization and unconsumed history.
+Scientific evidence has one canonical owner per artifact. Author and the sole
+original independent reviewer resolve F1/F2 and identify no remaining named
+material lawful scientific path within reviewed W0-W14. The final scientific
+package contains259 metrics,2331 annual observations,83 primary definitions,
+76 fully costed Candidates and40 serious integrated tradeoffs. The35 normal
+frontier paths are costed;7 uncosted dominated controls retain explicit witnesses.
+The two F1 cases are actual2194-session5/25bps extensions,not simulated additions
+to the original10bps. Normal proxy leader HYBRIDM70I_B25GFEASIBLE retains CAGR
+61.15358%,wealth73.3094m,MDD-31.56%; actual Top3 removal retains35.16236%
+CAGR/MDD-41.57%. BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 has25bps CAGR27.9831%.
+All numbers are retained research observations. Annual0050 deficits, cost/downside
+tradeoffs, fractional modeled fills, unavailable exact terminal-wallet snapshot,
+Run1D72 nonportability and source/provenance/PIT gaps remain disclosed.
 
-The execution-planner Skill requires: "Exact mutation scope must exist before any
-canonical write." Its current existing gate failures are retained in the canonical
-Task JSON under w14_historical_owner_scope_handoff, with source pins and original
-reviewer assessment. No manual scope/caller-marker override, input/intent alteration,
-new checker, writer, reviewer or preflight is used. Earlier observations below retain
-their original time; the original source-semantics permission request is superseded
-by this verified Go1 grant, while the lifecycle defect remains unresolved.
+The existing full model lifecycle procedure owns all322 events,61 task snapshots,
+4138 source pairs and reverse-completeness checks. LATEST selects the existing
+ten-module composition; V4/Freeze remain unchanged. Capital Auction,K,score
+distribution/concentration,Main idle-capital routing,Main-empty Activation,
+endogenous target deltas,Replacement versus Exit and causal source-close release
+remain the reviewed implementation and are not reinterpreted here. Cash/quantity/
+G/15-name/fee/accepted-lot/four-grain accounting retains exact scientific owners.
+Deferred backlog is retained in CENTRAL/OPEN_PROBLEMS.md. Inherited research
+conclusions/path dispositions remain intact; no rejected path is reopened.
 
-## Prior actual terminal-check observation
+Canonical scientific/review/coverage references:
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-output-source-inventory.json
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-formation-coverage.json
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json
+- RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json (sole current model_lifecycle and F3/source-review owner)
 
-The original Task remains RUNNING on the original lock. Job4 remains ACTIVE.
-Actual terminal checks finish with 9 PASS and 2 FAIL; COMPLETE publication and ACK
-have not occurred. This is a checkpoint and a reviewable governance decision.
+Jev availability/result and typed readiness are owned by RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.jev.json. No Jev result
+exists when its record is SKIPPED/CREDENTIALS_UNAVAILABLE. THIS_JOB4_TASK_ONLY
+conditional fallback requires the same independent scientific-path assessment
+and every deterministic source/accounting/lifecycle/terminal gate to pass.
+This report grants no adoption,Freeze,production,Job5/6 or2026 access and makes
+no source certification,impossibility or research-exhaustion claim.
 
-The existing full lifecycle predicate reports:
-`LIFECYCLE_CANDIDATE_OWNER_REFERENCE_INVALID:MODEL/modules/Select/V12/MODULE_VERSION.json`.
-The model full-regression suite has two failures caused by that same predicate.
-The sole original reviewer independently confirms the defect.
+Actual local terminal procedure observations (original task/input/base/lock):
 
-Twelve `W13_NOMINAL_BAND_G_REJECTED` disposition events bind primary event owner
-`MODEL/modules/Portfolio_Execution/V33/MODULE_VERSION.json`, while their five
-historical downstream snapshots reference the immutable definition in V32.
-Those 60 references propagate through 25 downstream snapshots, totaling 300.
-V32/V33 numerical definitions agree; the primary record changed disposition and
-evidence. Original G failures, numerical definitions and scientific evidence remain.
-Root metadata changes cannot fix the existing owner predicate: changing the event
-binding to V32 or omitting bindings/events violates transaction or coverage guards.
+- execution_plan_integrity: PASS. Existing execution_planner.verify_package on the actual COMPLETE package PASS: exact published plan125/e3f9091c/ac49fb32, original input/base/lock/owner/intent,72DONE, dependency/effect/native-runtime receipts, unique executions/artifacts, source-bound predicates, all seven acceptance observations and15 exact verified repair paths. Historical plan55 is retained only by exact37b978a0 Git reference.
+- workspace_disposition: PASS. Actual Git diff --check PASS; no untracked nonignored files or main DATA/Download ingress. Only the four exact source paths were changed across their separate grants; current task evidence/contract/current-status paths are normal implicit lifecycle owners. Ignored receipt/fixture/log scratch stays ignored; no evidence movement/deletion or second physical canonical artifact was introduced.
+- scoped_rule_audit: PASS. Bounded semantic/rule/ownership audit covers the four granted source paths plus current terminal evidence/pointers. Existing workflow projection and responsibility audit/regressions PASS. Each of14 required conflict categories has0 unresolved;2 authorized source repair phases;0 user decisions. Deterministic exact grant/publication/activation/consumption/source/negative guards retained. No policy/Skill/workflow/permissions/gate rewrite,preflight,writer/reviewer replacement or retry reset.
+- problem_brief_and_conclusion_inheritance: PASS. Original W0-W14 Problem Brief and exact original ingress/intent remain the research scope. Existing Research Knowledge Registry Job4 conclusions and tested-path dispositions are inherited; actual research_conclusions/research_full_regressions PASS. No closed path reopening, numerical redefinition, new Job or scientific replay. Decision-package and additive F1/F2/review owners retain full historical interpretation and source/PIT limits.
+- candidate_freeze_reverse_completeness: PASS. Actual full existing Validation cutover/lifecycle,dependency,candidate-reference,reference-ownership and model regressions PASS on322 events,61 task snapshots,4138 source pairs,37 exact inventory hashes,83 integrated primary definitions and zero unbound changes. Original twelve V32 immutable definition references and V33 disposition events meet the exact transaction/hash/lineage/equality proof. Ten-module LATEST and V4/Freeze remain unchanged; no adoption/certification.
+- source_inventory_pit_and_rebuild: PASS. Existing37-entry RAW_BYTES/UTF8_LF source inventory hashes remain exact; actual ownership/dependency/reference checks cover canonical bytes and reproducibility pointers. Original W2 source audit and subsequent source-close/benchmark/calendar owners remain the data observations.2017-2025 market/revenue/G/benchmark evidence is PIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY; official lifecycle/corporate-action/vendor revision gaps remain. No2026 outcomes,source certification or new source-state assertion; source-independent unsupported restore certification is not claimed.
+- hypothesis_candidate_and_attribution: PASS. Original Auction,K,score concentration,Main idle capital/Main-empty Activation,endogenous target deltas and Replacement/Exit hypotheses retain exact existing implementations and definitions. Additive F1 cost comparison plus unchanged W13 robustness/decision owners bind259 metric cases,2331 annuals,76 fully costed definitions,40 serious tradeoffs and35 frontier paths at applicable5/10/25bps.7 dominated controls retain witnesses. Cash/quantity/G/15-name/fee/four-grain accounting and actual Top1/Top3 removal are preserved; strongest-year omission remains a growth-factor diagnostic. Original reviewer identifies no remaining named material lawful scientific path; normal proxy leader CAGR61.15358% passes30% research floor. Annual0050 deficits,F1 25bps27.9831%,fractional fills,unavailable exact final-wallet snapshot,D72 nonportability and PIT limits remain explicit.
 
-The current F2/F3 grants do not authorize either available repair route:
-1. Preserve the historical snapshots and DONE history, with a new narrow semantics
-   decision distinguishing immutable definition reference from disposition-event
-   owner for exactly these twelve proved events. Proposed source scope is only
-   `tools/model_lifecycle_audit.py` and `tests/test_model_version_audit.py`.
-   A fresh exact coordinator grant is required. Candidate identity, numerical
-   equality, immutable hash/lineage and exact event/transaction proof must remain;
-   changed definitions, foreign owners, missing proof and extra events must reject.
-2. Explicitly authorize historical snapshot/reference/hash/DONE reconciliation
-   across the 25 affected snapshots and all dependent evidence. This exceeds
-   existing immutable-evidence and preserved-DONE authority.
-
-No repair is implemented, and no rule, validator, workflow, Skill, permission or
-source is changed after the exact four-file F3 checkpoint. The complete independent
-review, twelve event IDs, sixty first-generation mismatches, 25 snapshot hashes,
-source pins and same-Task binding are owned by `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json`, under
-`w14_terminal_lifecycle_blocker`. All11 actual command/source/input/output receipts
-and both check rounds are retained in that same canonical owner. No new checker.
-
-First-round failures remain visible. The author runner incorrectly exported the
-original CI base into an isolated fixture; ordinary environment removes that
-pollution. Root registry_sha256 now binds the unmodified canonical registry using
-its existing digest function. Responsibility regressions and research conclusions
-now PASS. Workflow projection, responsibility audit, workspace diff, research full
-regressions, model dependencies/references/ownership also PASS. Full lifecycle and
-model full regressions FAIL. Missing manual completion receipts are not fabricated.
-
-Exact F3 source checkpoint e740e3712ed390935ea9e348ef15a3e229bcf176 has successful
-CI run37187939214. F3 consumption is exactly once at b1a78ae0; plan124 publication
-is4ab27291. Original Task/input/base/lock/TW_10 owner,72DONE,65plan105DONE,
-28-event retry journal/counters and all consumed grants are unchanged.
-
-Scientific observations remain unchanged: 259 metric cases,2331 annual records,
-83 primary definitions,76 costed Candidates and40 serious integrated tradeoffs.
-The normal proxy leader has CAGR61.15358%,wealth73.3094m,MDD-31.56%; actual Top3
-removal CAGR35.16236%,MDD-41.57%. F1 concentrated hurdle 25bps CAGR27.9831% remains
-a cost limitation. Annual0050 deficits, fractional modeled fills, terminal-wallet
-snapshot gaps, official-source/PIT uncertainty and Run1D72 nonportability remain.
-The scoped scientific assessment finds no remaining named material lawful path;
-this lifecycle blocker is a formal integrity defect, not research exhaustion.
-
-Jev remains SKIPPED/CREDENTIALS_UNAVAILABLE and supplies no result. The approved
-THIS_JOB4_TASK_ONLY fallback is not effective because deterministic gates fail.
-No adoption, Freeze, production, Job5/6 or2026 access is authorized. The deferred
-backlog remains CENTRAL/OPEN_PROBLEMS.md. Task completion is distinct from Job completion.
+All11 actual selected predicates now PASS (unchanged reusable receipts stay explicitly REUSE_PRIOR_PASS); the complete source-bound receipt set is owned by RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#skill_completion. Both source-only exact CI runs37195399932/37195402578 SUCCESS. These are not terminal CI. The same original review confirms the bounded scientific/ownership package; final exact-SHA CI,matching ACK and transport retirement remain external publication steps. Job4 remains ACTIVE.

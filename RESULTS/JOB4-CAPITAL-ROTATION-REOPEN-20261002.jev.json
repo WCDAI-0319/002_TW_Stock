@@ -401,7 +401,7 @@
     "benchmark_dependence": "REVIEWED_RESEARCH_ONLY; see original independent-review-resolution.json",
     "hindsight_and_leakage_risk": "REVIEWED_RESEARCH_ONLY; see original independent-review-resolution.json",
     "candidate_uniqueness_vs_alternatives": "REVIEWED_RESEARCH_ONLY; see original independent-review-resolution.json",
-    "reproducibility_and_lineage_state": "CANONICAL_EVIDENCE_HASHED; existing full terminal lifecycle FAILS owner reference; see canonical Task JSON",
+    "reproducibility_and_lineage_state": "ACTUAL_FULL_EXISTING_VALIDATION_TERMINAL_CHECKS_PASS; research/source/PIT limitations retained",
     "unresolved_material_paths": []
   },
   "data_readiness": {
@@ -426,19 +426,10 @@
   "same_task_conditional_fallback": {
     "authorization_id": "JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004",
     "scope": "THIS_JOB4_TASK_ONLY",
-    "state": "NOT_EFFECTIVE__ACTUAL_DETERMINISTIC_TERMINAL_LIFECYCLE_FAILED",
+    "state": "DETERMINISTIC_LOCAL_GATES_AND_ORIGINAL_SCIENTIFIC_REVIEW_PASS__FINAL_CI_ACK_REQUIRED",
     "source_result": null,
     "independent_reviewer": "/root/w14_independent_review",
-    "named_material_scientific_paths": []
-  },
-  "actual_terminal_check_observation": {
-    "canonical_owner": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
-    "check_count": 11,
-    "passed": 9,
-    "failed": 2,
-    "blocker_reference": "w14_terminal_lifecycle_blocker",
-    "Jev_result": null,
-    "fallback_effective": false,
-    "durable_task_complete": false
+    "named_material_scientific_paths": [],
+    "deterministic_gate_receipt": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#current_terminal_verification"
   }
 }
