@@ -1,0 +1,2113 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+    "task_class": "governance_repair",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "base_commit": "7e77f80d94b1b757a1452b9a873c2cee0ac0bd8f",
+    "input_blob": "215e0f36ee7d9e3f05cc62376da91745a9c5caff",
+    "intent_sha256": "42288f1c960c660781cf6ec5aeda4f0cc91c142d48452008208ffc585bcaf5b7",
+    "compiler_sha256": "6080701b413174c1dab4c0f22987f7460a0ceff426a31aed989d20f98cd96fff",
+    "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+    "mainline_job": "JOB4",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Simplify and repair the existing TW_Stock governance/execution seams so the next research phase can run without the Job4 round's terminal, Planner/grant, Jev and AI-routing overdo, then perform bounded logical cleanup and stop at the explicit Job4 -> Job4.5 user decision gate.",
+  "priorities": [
+    "Repair existing Execution Planner/router/lifecycle/finalizer seams instead of adding a parallel governance system.",
+    "Preserve every scientific correctness guard while removing administrative transport friction and repeated user-Go repairs.",
+    "Make current-state ownership and terminal closure one-shot, concise and machine-verifiable.",
+    "Make Jev advisory and make per-unit AI routing observable and actually usable below the whole-task ceiling.",
+    "Use one canonical artifact per logical object and perform only safe logical cleanup at this natural Job4 terminal node.",
+    "Finish governance validation before any Job4.5 research or transition action."
+  ],
+  "hard_boundaries": [
+    "Do not start Job4.5 research, Candidate search, replay or strategy optimization.",
+    "Do not transition Job4 -> Job4.5; that decision is reserved for a fresh explicit user command after this task is validated.",
+    "Do not alter scientific research conclusions, KPIs, 2017-2025 measured results, causal Exit timing, G semantics, wallet/accounting semantics, <=15 holdings, PIT truth labels or 2026 sealing.",
+    "Do not Freeze, promote to production, open Job5/Job6 or access 2026 outcomes.",
+    "Do not add a second Planner, checker, controller, maintenance Skill, governance stack or duplicate canonical document.",
+    "Do not reset retry budgets or bypass exact task/input/base/writer identity.",
+    "Do not rewrite Git history, delete refs, delete unique evidence or perform destructive physical pack slimming in this task.",
+    "Jev is advisory only and cannot create legality, waive deterministic gates or grant a reserved action.",
+    "Logical cleanup must preserve final results, lineage, restore/rebuild classification and unique evidence.",
+    "Single-writer and exact-SHA CI plus matching ACK remain terminal requirements."
+  ],
+  "authority_envelope": {
+    "paths": [
+      "README.md",
+      "CENTRAL/**",
+      "SKILLS/**",
+      "tools/**",
+      "tests/**",
+      ".github/**",
+      "TEMPORARY/**",
+      "DATA/derived/**",
+      "HISTORY/backup/**",
+      "RESULTS/**"
+    ],
+    "actions": [
+      "GOVERNANCE_SEMANTICS",
+      "MODEL_VALIDATE"
+    ]
+  },
+  "reserved_decisions": [
+    "JOB4_TO_JOB4_5_TRANSITION",
+    "JOB4_5_RESEARCH_START",
+    "FREEZE",
+    "PRODUCTION",
+    "JOB5",
+    "JOB6",
+    "2026_OUTCOMES",
+    "PRIMARY_KPI_CHANGE",
+    "SCIENTIFIC_SEMANTIC_CHANGE",
+    "HARD_GUARD_RELAXATION",
+    "HISTORY_REWRITE",
+    "REF_DELETE",
+    "UNIQUE_EVIDENCE_DELETE",
+    "DESTRUCTIVE_PHYSICAL_SLIMMING"
+  ],
+  "dynamic_branches": {
+    "GOVERNANCE_CORE": {
+      "paths": [
+        "README.md",
+        "CENTRAL/**",
+        "SKILLS/**",
+        "tools/**",
+        "tests/**",
+        ".github/**",
+        "RESULTS/**"
+      ],
+      "actions": [
+        "GOVERNANCE_SEMANTICS",
+        "MODEL_VALIDATE"
+      ],
+      "task_type": "governance_repair"
+    },
+    "LOGICAL_CLEANUP": {
+      "paths": [
+        "TEMPORARY/**",
+        "DATA/derived/**",
+        "HISTORY/backup/**",
+        "RESULTS/**"
+      ],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "task_type": "repository_cleanup"
+    },
+    "GOVERNANCE_VALIDATION": {
+      "paths": [
+        "CENTRAL/**",
+        "SKILLS/**",
+        "tools/**",
+        "tests/**",
+        ".github/**",
+        "RESULTS/**"
+      ],
+      "actions": [
+        "GOVERNANCE_SEMANTICS",
+        "MODEL_VALIDATE"
+      ],
+      "task_type": "validation"
+    }
+  },
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "G_CORE",
+      "goal": "G0-G10: repair existing lifecycle, Planner, routing, advisory, receipt and terminal dependency seams with focused positive and negative regressions; preserve scientific truth and exact identity.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "mutates": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_model_lifecycle_completeness.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_model_lifecycle_completeness.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_CORE",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "G0-G10: repair existing lifecycle, Planner, routing, advisory, receipt and terminal dependency seams with focused positive and negative regressions; preserve scientific truth and exact identity.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/skill_router.py",
+          "tools/job_controller.py",
+          "tools/jev_checkpoints.py",
+          "tools/model_lifecycle_audit.py",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tools/governance_contract_audit.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_workflow_skill_integration_v2.py",
+          "tests/test_job_scoped_controller.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "tests/test_jev_checkpoints.py",
+          "tests/test_model_lifecycle_completeness.py",
+          "tests/test_governance_simplification.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_CORE",
+            "goal": "G0-G10: repair existing lifecycle, Planner, routing, advisory, receipt and terminal dependency seams with focused positive and negative regressions; preserve scientific truth and exact identity.",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f86e03c8e02a5c19ceb05f7ac72494195d35bd6e0330cdd7a643349183ef3ea6"
+          },
+          "input_fingerprint": "f86e03c8e02a5c19ceb05f7ac72494195d35bd6e0330cdd7a643349183ef3ea6",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "G_AUTHORITY",
+      "goal": "Synchronize the existing canonical WHEN and selected HOW owners to G1-G11 and the current Git rollback policy; reconcile OPEN_PROBLEMS without executing Job4.5.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "mutates": [
+        "README.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "G_CORE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "README.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_AUTHORITY",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Synchronize the existing canonical WHEN and selected HOW owners to G1-G11 and the current Git rollback policy; reconcile OPEN_PROBLEMS without executing Job4.5.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "G_CORE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "README.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/cleanup/SKILL.md",
+          "SKILLS/research/SKILL.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_AUTHORITY",
+            "goal": "Synchronize the existing canonical WHEN and selected HOW owners to G1-G11 and the current Git rollback policy; reconcile OPEN_PROBLEMS without executing Job4.5.",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "G_CORE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "eb134d6a5c060f9d1bab596495819becf51c2472aa1a06b0f6ee8f2383f49cd0"
+          },
+          "input_fingerprint": "eb134d6a5c060f9d1bab596495819becf51c2472aa1a06b0f6ee8f2383f49cd0",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "G_TERMINAL",
+      "goal": "Record G0-G14 acceptance, bounded safe retention classification, complete Skill checks and independent review; exact finalizer CI/ACK closure ends at the reserved Job4->Job4.5 gate.",
+      "task_type": "validation",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "mutates": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "G_CORE",
+          "projection": [
+            "result"
+          ]
+        },
+        "authority": {
+          "unit": "G_AUTHORITY",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
+      ],
+      "skills": [
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_TERMINAL",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Record G0-G14 acceptance, bounded safe retention classification, complete Skill checks and independent review; exact finalizer CI/ACK closure ends at the reserved Job4->Job4.5 gate.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "G_CORE",
+          "G_AUTHORITY"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_TERMINAL",
+            "goal": "Record G0-G14 acceptance, bounded safe retention classification, complete Skill checks and independent review; exact finalizer CI/ACK closure ends at the reserved Job4->Job4.5 gate.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "G_CORE",
+              "G_AUTHORITY"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "4dcdf74c992654a81e636aca98f77aea1aac85f28588be07f3fcac47cf52640e"
+          },
+          "input_fingerprint": "4dcdf74c992654a81e636aca98f77aea1aac85f28588be07f3fcac47cf52640e",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    }
+  ],
+  "units_by_id": {
+    "G_CORE": {
+      "unit_id": "G_CORE",
+      "goal": "G0-G10: repair existing lifecycle, Planner, routing, advisory, receipt and terminal dependency seams with focused positive and negative regressions; preserve scientific truth and exact identity.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "mutates": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_model_lifecycle_completeness.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_model_lifecycle_completeness.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_CORE",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "G0-G10: repair existing lifecycle, Planner, routing, advisory, receipt and terminal dependency seams with focused positive and negative regressions; preserve scientific truth and exact identity.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/skill_router.py",
+          "tools/job_controller.py",
+          "tools/jev_checkpoints.py",
+          "tools/model_lifecycle_audit.py",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tools/governance_contract_audit.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_workflow_skill_integration_v2.py",
+          "tests/test_job_scoped_controller.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "tests/test_jev_checkpoints.py",
+          "tests/test_model_lifecycle_completeness.py",
+          "tests/test_governance_simplification.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_CORE",
+            "goal": "G0-G10: repair existing lifecycle, Planner, routing, advisory, receipt and terminal dependency seams with focused positive and negative regressions; preserve scientific truth and exact identity.",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f86e03c8e02a5c19ceb05f7ac72494195d35bd6e0330cdd7a643349183ef3ea6"
+          },
+          "input_fingerprint": "f86e03c8e02a5c19ceb05f7ac72494195d35bd6e0330cdd7a643349183ef3ea6",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "G_AUTHORITY": {
+      "unit_id": "G_AUTHORITY",
+      "goal": "Synchronize the existing canonical WHEN and selected HOW owners to G1-G11 and the current Git rollback policy; reconcile OPEN_PROBLEMS without executing Job4.5.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "mutates": [
+        "README.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "G_CORE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "README.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_AUTHORITY",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Synchronize the existing canonical WHEN and selected HOW owners to G1-G11 and the current Git rollback policy; reconcile OPEN_PROBLEMS without executing Job4.5.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "G_CORE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "README.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/cleanup/SKILL.md",
+          "SKILLS/research/SKILL.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_AUTHORITY",
+            "goal": "Synchronize the existing canonical WHEN and selected HOW owners to G1-G11 and the current Git rollback policy; reconcile OPEN_PROBLEMS without executing Job4.5.",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "G_CORE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "eb134d6a5c060f9d1bab596495819becf51c2472aa1a06b0f6ee8f2383f49cd0"
+          },
+          "input_fingerprint": "eb134d6a5c060f9d1bab596495819becf51c2472aa1a06b0f6ee8f2383f49cd0",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "G_TERMINAL": {
+      "unit_id": "G_TERMINAL",
+      "goal": "Record G0-G14 acceptance, bounded safe retention classification, complete Skill checks and independent review; exact finalizer CI/ACK closure ends at the reserved Job4->Job4.5 gate.",
+      "task_type": "validation",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/runtime_levels.py",
+        "tools/workflow_policy_projection.py",
+        "tools/gov_ai_routing_audit.py",
+        "tools/execution_readiness.py",
+        ".github/workflows/governance.yml",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/skill_router.py",
+        "tools/job_controller.py",
+        "tools/jev_checkpoints.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/governance_contract_audit.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/research/SKILL.md"
+      ],
+      "mutates": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "G_CORE",
+          "projection": [
+            "result"
+          ]
+        },
+        "authority": {
+          "unit": "G_AUTHORITY",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+        "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
+      ],
+      "skills": [
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_TERMINAL",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Record G0-G14 acceptance, bounded safe retention classification, complete Skill checks and independent review; exact finalizer CI/ACK closure ends at the reserved Job4->Job4.5 gate.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "G_CORE",
+          "G_AUTHORITY"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_TERMINAL",
+            "goal": "Record G0-G14 acceptance, bounded safe retention classification, complete Skill checks and independent review; exact finalizer CI/ACK closure ends at the reserved Job4->Job4.5 gate.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "G_CORE",
+              "G_AUTHORITY"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "4dcdf74c992654a81e636aca98f77aea1aac85f28588be07f3fcac47cf52640e"
+          },
+          "input_fingerprint": "4dcdf74c992654a81e636aca98f77aea1aac85f28588be07f3fcac47cf52640e",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    }
+  },
+  "order": [
+    "G_CORE",
+    "G_AUTHORITY",
+    "G_TERMINAL"
+  ],
+  "scope_paths": [
+    "CENTRAL/OPEN_PROBLEMS.md",
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "README.md",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+    "SKILLS/cleanup/SKILL.md",
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/research/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md",
+    "SKILLS/validation/SKILL.md",
+    "tests/test_execution_planner.py",
+    "tests/test_governance_simplification.py",
+    "tests/test_jev_checkpoints.py",
+    "tests/test_job_scoped_controller.py",
+    "tests/test_model_lifecycle_completeness.py",
+    "tests/test_terminal_workflow_reliability.py",
+    "tests/test_work_unit_router.py",
+    "tests/test_workflow_skill_integration_v2.py",
+    "tools/ack_dispatch.ps1",
+    "tools/execution_planner.py",
+    "tools/finalize_dispatch.ps1",
+    "tools/governance_contract_audit.py",
+    "tools/jev_checkpoints.py",
+    "tools/job_controller.py",
+    "tools/model_lifecycle_audit.py",
+    "tools/skill_router.py",
+    "tools/validate_terminal_current_status.ps1",
+    "tools/work_unit_router.py"
+  ],
+  "owner_classes": {
+    "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "CENTRAL/SKILL_ROUTING_POLICY.json": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "CENTRAL/WORKSPACE_POLICY.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "README.md": "NAVIGATION",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json": "EVIDENCE",
+    "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md": "EVIDENCE",
+    "SKILLS/cleanup/SKILL.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "SKILLS/execution-planner/SKILL.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "SKILLS/research/SKILL.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "SKILLS/rule_audit/SKILL.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "SKILLS/validation/SKILL.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tests/test_execution_planner.py": "IMPLEMENTATION",
+    "tests/test_governance_simplification.py": "IMPLEMENTATION",
+    "tests/test_jev_checkpoints.py": "IMPLEMENTATION",
+    "tests/test_job_scoped_controller.py": "IMPLEMENTATION",
+    "tests/test_model_lifecycle_completeness.py": "IMPLEMENTATION",
+    "tests/test_terminal_workflow_reliability.py": "IMPLEMENTATION",
+    "tests/test_work_unit_router.py": "IMPLEMENTATION",
+    "tests/test_workflow_skill_integration_v2.py": "IMPLEMENTATION",
+    "tools/ack_dispatch.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/execution_planner.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/finalize_dispatch.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/governance_contract_audit.py": "IMPLEMENTATION",
+    "tools/jev_checkpoints.py": "IMPLEMENTATION",
+    "tools/job_controller.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/model_lifecycle_audit.py": "MODEL_AUTHORITY",
+    "tools/skill_router.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/validate_terminal_current_status.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/work_unit_router.py": "IMPLEMENTATION"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/workspace-hygiene/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md",
+    "SKILLS/validation/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "7e77f80d94b1b757a1452b9a873c2cee0ac0bd8f",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "TASK_HUMAN_RESULT": {
+      "identity": "TASK_HUMAN_RESULT",
+      "path": "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md",
+      "fingerprint": "GOVPREJ45FIX1"
+    },
+    "TASK_MACHINE_MANIFEST": {
+      "identity": "TASK_MACHINE_MANIFEST",
+      "path": "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json",
+      "fingerprint": "GOVPREJ45FIX1"
+    }
+  },
+  "checks": [
+    {
+      "key": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "sources": [],
+      "inputs": [],
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
+      ],
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "e5b53a58552b78bcf4ec3cce69dd14112132a20963930cbd147ff04910d2265f",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "f61f5f2b8bf1d718aafb07efc4143d629e121ac91c574eafc9d4ab5eeeb26f9c",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
+      ],
+      "fingerprint": "dc2e3b2dd0b98a8a4f4a8aa1e35a024a42c1e13e978a7e7cc7b9f687fb39eee3",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "governance_full_regressions",
+      "sources": [
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_job2_autonomy_contract.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract"
+      ],
+      "fingerprint": "3dc2216a14a033daf506739458d01abac1c50adc726c834aead89bc1860b70e1",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/validation/SKILL.md:model_lifecycle",
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_lifecycle",
+      "sources": [
+        "tools/model_version_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths",
+        "@terminal_model_lifecycle"
+      ],
+      "argv": [
+        "python",
+        "tools/model_version_audit.py",
+        "--repo",
+        "{repo}",
+        "--mode",
+        "cutover",
+        "--task-id",
+        "{task_id}",
+        "--status",
+        "{status}",
+        "--evidence",
+        "{evidence}"
+      ],
+      "fingerprint": "5ed999e8d7e25b813f7455dd7bfe316fd1e52a03c5cfa1237c640a78e38dca19",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/validation/SKILL.md:model_dependencies",
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_dependencies",
+      "sources": [
+        "tools/module_dependency_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
+      ],
+      "argv": [
+        "python",
+        "tools/module_dependency_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "0fb4a7a7deca431224e76c08815f01d8a86423cad8bcf8110c11b178a665ba0c",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/validation/SKILL.md:model_candidate_references",
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_candidate_references",
+      "sources": [
+        "tools/model_reference_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
+      ],
+      "argv": [
+        "python",
+        "tools/model_reference_audit.py",
+        "--repo",
+        "{repo}",
+        "--profile",
+        "candidate"
+      ],
+      "fingerprint": "adb7d6cc215e3729bd5131839d8fc1c4cd3fc0b7d3f8430e116e56b8a459e9c0",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/validation/SKILL.md:model_reference_ownership",
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_reference_ownership",
+      "sources": [
+        "tools/model_reference_ownership_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
+      ],
+      "argv": [
+        "python",
+        "tools/model_reference_ownership_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "9a1010dbfe3f1569eeb201cc3499e403b813f8c315e131e570a147d2028ff443",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/validation/SKILL.md:model_full_regressions",
+      "skill": "SKILLS/validation/SKILL.md",
+      "id": "model_full_regressions",
+      "sources": [
+        "tests/test_model_version_audit.py",
+        "tests/test_model_reference_audit.py",
+        "tests/test_model_reference_ownership_audit.py",
+        "tests/test_module_dependency_audit.py"
+      ],
+      "inputs": [
+        "MODEL/**",
+        "DATA/*.md",
+        "DATA/*.csv",
+        "DATA/*.json",
+        "tools/model_*.py",
+        "tools/dependency_*.py",
+        "tools/job_authority.py",
+        "tools/runtime_levels.py",
+        "CODE/research/**",
+        "tests/test_model*.py",
+        "tests/test_dependency*.py",
+        "@model_reference_paths"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_model_version_audit",
+        "tests.test_model_reference_audit",
+        "tests.test_model_reference_ownership_audit",
+        "tests.test_module_dependency_audit"
+      ],
+      "fingerprint": "dc2762e6188113490aff79a8ee71066c4303c197eccb6de356a41235dbc51c3a",
+      "unknown_inputs_fresh_required": false
+    }
+  ],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "G0: terminal ACK/current-state synchronization is deterministic and regression-tested; stale active_task/current-status pre-ACK state cannot survive successful terminal closure.",
+      "G1: ordinary research Candidate lifecycle is lightweight while promoted/material architecture survivors retain full lifecycle integrity.",
+      "G2: Planner can append newly discovered lawful child work within the original intent envelope without a fresh user grant, while exact scope/retry/reserved gates remain fail-closed.",
+      "G3: bounded same-lock deterministic repair can self-repair/verify/continue without repeated user Go when all preauthorization conditions hold, and negative cases still stop.",
+      "G4: user grant, immutable authority base, canonical current plan and historical plan evidence are cleanly separated and successor proof preserves the consumption chain.",
+      "G5: definition/evidence/disposition/current-composition ownership roles are explicit and audited with hash/lineage/transaction consistency.",
+      "G6-G8: Unit/Milestone/Terminal validation layers, transitive terminal dependency closure and sealed-receipt terminal consumption prevent both early terminal-cost overdo and late sparse/dependency rediscovery.",
+      "G9: Jev is optional advisory with deterministic skip and authorized independent-review fallback; unavailability is nonblocking and not repeatedly logged as pseudo-work.",
+      "G10: per-unit recommended and actual model/effort are recorded, lower levels are used where lawful, escalation is justified, runtime/tokens are recorded when available, and a unjustified 100%-XHigh run fails routing validation.",
+      "G11: CURRENT_STATUS contains only current truth, blocker/boundary/next gate and exact cold pointers; historical checkpoint narrative is not duplicated there.",
+      "G12-G14: logical cleanup/retention classification is applied under Single Canonical Artifact Rule; only safe authorized cleanup executes; physical Git history/pack slimming is measurement-only and remains a separate conditional decision.",
+      "OPEN_PROBLEMS is reconciled to DO_NOW / CONDITIONAL / DEFER dispositions without turning deferred backlog into current execution authority.",
+      "Existing governance/responsibility/model/research regression suites pass with added focused positive/negative coverage for every repaired seam.",
+      "Final exact-main-SHA governance CI passes and the matching COMPLETE ACK retires task transport.",
+      "Terminal state returns to an explicit user gate for Job4 -> Job4.5; no Job4.5 research has started."
+    ],
+    "required_predicates": [
+      "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+      "SKILLS/validation/SKILL.md:model_lifecycle",
+      "SKILLS/validation/SKILL.md:model_dependencies",
+      "SKILLS/validation/SKILL.md:model_candidate_references",
+      "SKILLS/validation/SKILL.md:model_reference_ownership",
+      "SKILLS/validation/SKILL.md:model_full_regressions"
+    ],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order G_CORE,G_AUTHORITY,G_TERMINAL"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "b9fba2f1231ce2060dc6b79144495b182c2ed5a2068e588b4fd05944d7fb4149"
+    },
+    "input_fingerprint": "b9fba2f1231ce2060dc6b79144495b182c2ed5a2068e588b4fd05944d7fb4149",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "b3e65d3ac2dcb4fdebabc6914fd059921c147d846b8dba5561b8984e9d1be4a4"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "deterministic_unique_answer",
+    "state": "SKIPPED"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "plan_sha256": "cb7947b2d477018617e348ddfe28a6c3c54e2ea24249f8b317fdfee6dee35d93"
+}
