@@ -138,8 +138,33 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 3,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "cb7947b2d477018617e348ddfe28a6c3c54e2ea24249f8b317fdfee6dee35d93",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "G0/G4/G6/G9/G10 source repairs invalidate only their selected predicate definitions",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "25ad61611bfb678cd7fd866783f28bbb60a9dcef8c6d3b7b10c2a154941a7bf9",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "G10/G12-G14 requires real low-capability metadata work; original envelope delegates lawful read-only child inventory",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "M_INVENTORY"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "G_CORE",
@@ -870,6 +895,134 @@
           },
           "advisory_effect": "NONE",
           "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "M_INVENTORY",
+      "goal": "Collect Git/path/size/hash metadata for logical retention and physical pressure measurement",
+      "task_type": "governance_repair",
+      "runtime_kind": "MECHANICAL_METADATA",
+      "reads": [
+        "README.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "SKILLS/cleanup/SKILL.md"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "M_INVENTORY",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Collect Git/path/size/hash metadata for logical retention and physical pressure measurement",
+        "task_type": "mechanical",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "low",
+        "minimum_model_floor": "LUNA_LOW",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:mechanical"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_1",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Low",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_LOW",
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "display": "GPT-6 Luna / Low",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_1",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "LUNA_LOW",
+        "effective_profile": "LUNA_LOW",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:mechanical; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_1": "GPT-6 Luna / Low",
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "M_INVENTORY",
+            "goal": "Collect Git/path/size/hash metadata for logical retention and physical pressure measurement",
+            "task_type": "mechanical",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "617d8cae3ec63fdf694b8298b1759dd6b8f6f21420e98a5bb914c11b8dbb0dd7"
+          },
+          "input_fingerprint": "617d8cae3ec63fdf694b8298b1759dd6b8f6f21420e98a5bb914c11b8dbb0dd7",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_LOW",
+            "floor_reasons": [
+              "task_type:mechanical"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
           "material_effect": false,
           "skip_reason": "deterministic_unique_answer",
           "state": "SKIPPED"
@@ -1612,10 +1765,139 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "M_INVENTORY": {
+      "unit_id": "M_INVENTORY",
+      "goal": "Collect Git/path/size/hash metadata for logical retention and physical pressure measurement",
+      "task_type": "governance_repair",
+      "runtime_kind": "MECHANICAL_METADATA",
+      "reads": [
+        "README.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "SKILLS/cleanup/SKILL.md"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "M_INVENTORY",
+        "parent_task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
+        "goal": "Collect Git/path/size/hash metadata for logical retention and physical pressure measurement",
+        "task_type": "mechanical",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "low",
+        "minimum_model_floor": "LUNA_LOW",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:mechanical"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_1",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Low",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_LOW",
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "display": "GPT-6 Luna / Low",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_1",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "LUNA_LOW",
+        "effective_profile": "LUNA_LOW",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:mechanical; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_1": "GPT-6 Luna / Low",
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "M_INVENTORY",
+            "goal": "Collect Git/path/size/hash metadata for logical retention and physical pressure measurement",
+            "task_type": "mechanical",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "617d8cae3ec63fdf694b8298b1759dd6b8f6f21420e98a5bb914c11b8dbb0dd7"
+          },
+          "input_fingerprint": "617d8cae3ec63fdf694b8298b1759dd6b8f6f21420e98a5bb914c11b8dbb0dd7",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_LOW",
+            "floor_reasons": [
+              "task_type:mechanical"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
     "G_CORE",
+    "M_INVENTORY",
     "G_AUTHORITY",
     "G_TERMINAL"
   ],
@@ -1805,7 +2087,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "dc2e3b2dd0b98a8a4f4a8aa1e35a024a42c1e13e978a7e7cc7b9f687fb39eee3",
+      "fingerprint": "930582f9c6bb2243b396a75de347f2aaac223d32a9a936f357e1693aa95459cd",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -2109,5 +2391,5 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "cb7947b2d477018617e348ddfe28a6c3c54e2ea24249f8b317fdfee6dee35d93"
+  "plan_sha256": "931836315fec887c60ffa937156e551cdf3b99ecbf90eea01945382adae43719"
 }
