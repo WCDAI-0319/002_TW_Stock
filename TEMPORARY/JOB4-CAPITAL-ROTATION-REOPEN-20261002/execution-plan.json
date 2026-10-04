@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 99,
+  "version": 101,
   "amendments": [
     {
       "version": 2,
@@ -1241,6 +1241,30 @@
       "invalidated_checks": [],
       "added": [
         "W14_INDEPENDENT_REVIEW"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 100,
+      "parent_plan_sha256": "ba120ebeb586778bbf31a310c7724db9799ed2e129e27466e95d3e59918f02f1",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Single authorized independent reviewer found this actual missing serious cost survivor; original writer independently recomputed83case four-axis frontier35members and exactlyone missing-cost member. Existing original intent requires every serious survivor5/10/25bps. Add the lawful bounded evidence extension,without resetting old unit receipts,definitions,commands,retry counters or changing any protected repair source.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W14_MISSING_SURVIVOR_COST_PREPARATION"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 101,
+      "parent_plan_sha256": "04d9fb64280bfc8ded4e79eb1724aa9cded50fdd598dad999e20a775fe083f73",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Single authorized independent reviewer found this actual missing serious cost survivor; original writer independently recomputed83case four-axis frontier35members and exactlyone missing-cost member. Existing original intent requires every serious survivor5/10/25bps. Add the lawful bounded evidence extension,without resetting old unit receipts,definitions,commands,retry counters or changing any protected repair source.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W14_MISSING_SURVIVOR_COST_COMPARISON"
       ],
       "subject_unit_id": null
     }
@@ -12849,6 +12873,360 @@
             "sha256": "96c2c69bab19186369308df2eba89a23468de03313834e731a6983c32c68c41a"
           },
           "input_fingerprint": "96c2c69bab19186369308df2eba89a23468de03313834e731a6983c32c68c41a",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+      "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_cost_stress.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_missing_survivor_costs.py",
+        "tests/test_job4_rotation_missing_survivor_costs.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "robustness": {
+          "unit": "W13_ROBUSTNESS_SYNTHESIS",
+          "projection": [
+            "robustness_synthesis"
+          ]
+        },
+        "author_package": {
+          "unit": "W14_DECISION_PACKAGE",
+          "projection": [
+            "decision_package"
+          ]
+        }
+      },
+      "outputs": [
+        "missing_survivor_cost_protocol"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_missing_survivor_costs.py",
+        "tests/test_job4_rotation_missing_survivor_costs.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_ROBUSTNESS_SYNTHESIS",
+          "W14_DECISION_PACKAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_missing_survivor_costs.py",
+          "tests/test_job4_rotation_missing_survivor_costs.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+            "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_ROBUSTNESS_SYNTHESIS",
+              "W14_DECISION_PACKAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c4475fa0745944967e5694e2a8bcb0ce9241ab99f7bbc84594107609d5ee6b2d"
+          },
+          "input_fingerprint": "c4475fa0745944967e5694e2a8bcb0ce9241ab99f7bbc84594107609d5ee6b2d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+      "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_cost_stress.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "CODE/research/job4_rotation_missing_survivor_costs.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "protocol": {
+          "unit": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+          "projection": [
+            "missing_survivor_cost_protocol"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "missing_survivor_cost_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_missing_survivor_costs",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_MISSING_SURVIVOR_COST_PREPARATION",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+            "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_MISSING_SURVIVOR_COST_PREPARATION",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "7fb6d1208953233d2e5a548dc660ab19a64b5b81c285b3d0cc425c41afe2fa8c"
+          },
+          "input_fingerprint": "7fb6d1208953233d2e5a548dc660ab19a64b5b81c285b3d0cc425c41afe2fa8c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -24487,6 +24865,360 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W14_MISSING_SURVIVOR_COST_PREPARATION": {
+      "unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+      "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_cost_stress.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/research/job4_rotation_missing_survivor_costs.py",
+        "tests/test_job4_rotation_missing_survivor_costs.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "robustness": {
+          "unit": "W13_ROBUSTNESS_SYNTHESIS",
+          "projection": [
+            "robustness_synthesis"
+          ]
+        },
+        "author_package": {
+          "unit": "W14_DECISION_PACKAGE",
+          "projection": [
+            "decision_package"
+          ]
+        }
+      },
+      "outputs": [
+        "missing_survivor_cost_protocol"
+      ],
+      "side_effects": [
+        "CODE/research/job4_rotation_missing_survivor_costs.py",
+        "tests/test_job4_rotation_missing_survivor_costs.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W13_ROBUSTNESS_SYNTHESIS",
+          "W14_DECISION_PACKAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job4_rotation_missing_survivor_costs.py",
+          "tests/test_job4_rotation_missing_survivor_costs.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+            "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W13_ROBUSTNESS_SYNTHESIS",
+              "W14_DECISION_PACKAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c4475fa0745944967e5694e2a8bcb0ce9241ab99f7bbc84594107609d5ee6b2d"
+          },
+          "input_fingerprint": "c4475fa0745944967e5694e2a8bcb0ce9241ab99f7bbc84594107609d5ee6b2d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    "W14_MISSING_SURVIVOR_COST_COMPARISON": {
+      "unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+      "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+      "task_type": "optimize",
+      "reads": [
+        "CODE/research/job4_rotation_cost_stress.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "CODE/research/job4_rotation_missing_survivor_costs.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "protocol": {
+          "unit": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+          "projection": [
+            "missing_survivor_cost_protocol"
+          ]
+        },
+        "bindings": {
+          "unit": "W12_SOURCE_DEPENDENCY_BINDINGS",
+          "projection": [
+            "dependency_bindings"
+          ]
+        }
+      },
+      "outputs": [
+        "missing_survivor_cost_comparison"
+      ],
+      "side_effects": [
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+        "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+      "argv": [
+        "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "CODE.research.job4_rotation_missing_survivor_costs",
+        "--repo",
+        "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_MISSING_SURVIVOR_COST_PREPARATION",
+          "W12_SOURCE_DEPENDENCY_BINDINGS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+          "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+            "goal": "Resolve the independently corroborated uncosted four-axis Pareto survivor BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1 with original unchanged numerical definition at5/25bps2194sessions2017-2025. Original10bps and all previous scientific evidence remain reference-only and immutable. Thin closed protocol composes the same canonical source-close/quantity/Cash/G/15/fee/four-grain wallet and metrics owners,with negative isolation guards; no new alpha definition,adoption,source certification,Job5/6,2026 or exhausted-path claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_MISSING_SURVIVOR_COST_PREPARATION",
+              "W12_SOURCE_DEPENDENCY_BINDINGS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "7fb6d1208953233d2e5a548dc660ab19a64b5b81c285b3d0cc425c41afe2fa8c"
+          },
+          "input_fingerprint": "7fb6d1208953233d2e5a548dc660ab19a64b5b81c285b3d0cc425c41afe2fa8c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -24554,7 +25286,9 @@
     "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
     "W13_ROBUSTNESS_SYNTHESIS",
     "W14_DECISION_PACKAGE",
-    "W14_INDEPENDENT_REVIEW"
+    "W14_INDEPENDENT_REVIEW",
+    "W14_MISSING_SURVIVOR_COST_PREPARATION",
+    "W14_MISSING_SURVIVOR_COST_COMPARISON"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -24574,6 +25308,7 @@
     "CODE/research/job4_rotation_feasible_band_study.py",
     "CODE/research/job4_rotation_h35_study.py",
     "CODE/research/job4_rotation_metrics.py",
+    "CODE/research/job4_rotation_missing_survivor_costs.py",
     "CODE/research/job4_rotation_replay.py",
     "CODE/research/job4_rotation_routing_protocol.py",
     "CODE/research/job4_rotation_seed_refill.py",
@@ -24646,6 +25381,12 @@
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/attribution.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/daily.csv.gz",
     "DATA/derived/job4_capital_rotation_20261002/w13_survivor_costs/summary.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
     "MODEL/ARCHITECTURE.md",
     "MODEL/LATEST_MODEL.md",
     "MODEL/REFERENCE_DEPENDENCY_CORRECTIONS.json",
@@ -24739,6 +25480,8 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
@@ -24773,6 +25516,7 @@
     "tests/test_job4_rotation_feasible_band_study.py",
     "tests/test_job4_rotation_h35_study.py",
     "tests/test_job4_rotation_metrics.py",
+    "tests/test_job4_rotation_missing_survivor_costs.py",
     "tests/test_job4_rotation_replay.py",
     "tests/test_job4_rotation_routing_protocol.py",
     "tests/test_job4_rotation_seed_refill.py"
@@ -24996,7 +25740,17 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "EVIDENCE",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "EVIDENCE",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "EVIDENCE",
+    "CODE/research/job4_rotation_missing_survivor_costs.py": "MODEL_AUTHORITY",
+    "tests/test_job4_rotation_missing_survivor_costs.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv": "DATA_AUTHORITY",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -25327,6 +26081,16 @@
       "identity": "OUTPUT:W14_INDEPENDENT_REVIEW",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
       "fingerprint": "4a19c6bc45afa19ec60aebce147f6c197c7a4cf97f4094a0b0498b7c52e489a8"
+    },
+    "OUTPUT:W14_MISSING_SURVIVOR_COST_PREPARATION": {
+      "identity": "OUTPUT:W14_MISSING_SURVIVOR_COST_PREPARATION",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+      "fingerprint": "8df0747ea7273842d003ed5ac3a4d2a402db838e2ac006d3b3907fd6f2826e5b"
+    },
+    "OUTPUT:W14_MISSING_SURVIVOR_COST_COMPARISON": {
+      "identity": "OUTPUT:W14_MISSING_SURVIVOR_COST_COMPARISON",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+      "fingerprint": "c36ea0dff49cf80cddbf81c60d013ca018f6392ab7932fccdc4fb6694d103b93"
     }
   },
   "checks": [
@@ -30587,6 +31351,14 @@
       "OUTPUT:W14_INDEPENDENT_REVIEW": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
         "fingerprint": "4a19c6bc45afa19ec60aebce147f6c197c7a4cf97f4094a0b0498b7c52e489a8"
+      },
+      "OUTPUT:W14_MISSING_SURVIVOR_COST_PREPARATION": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+        "fingerprint": "8df0747ea7273842d003ed5ac3a4d2a402db838e2ac006d3b3907fd6f2826e5b"
+      },
+      "OUTPUT:W14_MISSING_SURVIVOR_COST_COMPARISON": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+        "fingerprint": "c36ea0dff49cf80cddbf81c60d013ca018f6392ab7932fccdc4fb6694d103b93"
       }
     },
     "derivations": {},
@@ -30596,5 +31368,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "ba120ebeb586778bbf31a310c7724db9799ed2e129e27466e95d3e59918f02f1"
+  "plan_sha256": "3c7282e04adea45d9fb1bcf040e88567695f0dedf2d41431860d6854d15eb917"
 }
