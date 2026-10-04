@@ -20966,10 +20966,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "d08e73fd1303230f74cc0ee84efee2820ea88678",
-    "execution_plan_version": "106",
-    "execution_plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012",
-    "execution_plan_dispatch_commit": "a768aec48ba70407279bcf62226f7a0e13a44468"
+    "execution_plan_blob": "5257402af26a572f4ffbc217c863e48293a4581d",
+    "execution_plan_version": "107",
+    "execution_plan_sha256": "008663dea426ed80c471f1a46556e288dadf98f50d7030e28e03be8e2bc951b1",
+    "execution_plan_dispatch_commit": "2510623f4e34c90b24776d88fdd6761daaef65c8"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -23508,5 +23508,202 @@
     "source_certification": false,
     "candidate_adoption": false,
     "uses_2026_outcomes": false
+  },
+  "w14_f1_missing_survivor_cost_checkpoint": {
+    "state": "FULL_COST_EXTENSION_DONE__DISPOSITION_AND_SAME_REVIEWER_RECHECK_PENDING",
+    "unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+    "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+    "report_sha256": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70",
+    "output_observation": {
+      "state": "READ_ONLY_COMPLETED_OUTPUT_VERIFICATION_PASS",
+      "report_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json",
+      "canonical_tables": [
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+          "bytes": 435081,
+          "rows": 4388,
+          "sha256": "8cc56613d4a41fc65c9e3b575ff935b0d7a46af922ef426a3d1d8b1efc3a439b"
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+          "bytes": 2508703,
+          "rows": 46722,
+          "sha256": "615d3998e31698818720f4533ff0a57048169e1bc4fe615b4d9dc990028cc05f"
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+          "bytes": 1234112,
+          "rows": 66116,
+          "sha256": "cc0445b707ee2502a6dc79127ad33267d6ef547cd32b38bd92a27a6faa852a02"
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+          "bytes": 165022,
+          "rows": 12652,
+          "sha256": "15eb50f890677460e67a70aaae9f844bf03855acfe2ecbc826fbc7ddc7aabd02"
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+          "bytes": 383,
+          "rows": 2,
+          "sha256": "5a4c0359a5f48868b782b68facf88d29d81ae2003081ae750f411ed7e2f85f67"
+        },
+        {
+          "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+          "bytes": 2011,
+          "rows": 18,
+          "sha256": "baef5a057f5e3105113c179631e4cc33aed7e36b5012e8b72eea066a38744322"
+        }
+      ],
+      "cases": 2,
+      "sessions": 2194,
+      "metric_recalculations": 2,
+      "matched_calendar": {
+        "first": "2017-01-03",
+        "last": "2025-12-31"
+      },
+      "max_holdings": 15,
+      "attribution_reconciliations": [
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 5.0,
+          "grain": "ACCEPTED_IDENTITY_YEAR",
+          "absolute_error": 1.5273690223693848e-07
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 5.0,
+          "grain": "CODE_DATE",
+          "absolute_error": 1.5273690223693848e-07
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 5.0,
+          "grain": "CURRENT_POOL_DATE",
+          "absolute_error": 1.564621925354004e-07
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 5.0,
+          "grain": "ORIGIN_POOL_DATE",
+          "absolute_error": 1.564621925354004e-07
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 25.0,
+          "grain": "ACCEPTED_IDENTITY_YEAR",
+          "absolute_error": 7.543712854385376e-08
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 25.0,
+          "grain": "CODE_DATE",
+          "absolute_error": 7.636845111846924e-08
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 25.0,
+          "grain": "CURRENT_POOL_DATE",
+          "absolute_error": 7.450580596923828e-08
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 25.0,
+          "grain": "ORIGIN_POOL_DATE",
+          "absolute_error": 7.450580596923828e-08
+        }
+      ],
+      "max_attribution_absolute_error": 1.564621925354004e-07,
+      "ranking": [
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 5.0,
+          "same_chain_cagr": 0.3956485156315872,
+          "terminal_wealth": 20090212.115692537,
+          "mdd": -0.27877142157792156,
+          "actions": 23325,
+          "fees": 1155565.5078496109,
+          "capital_utilization": 0.5807651327144349,
+          "largest_contributor": "8043",
+          "top1_net_pnl_share": 0.10716290711092823,
+          "top3_net_pnl_share": 0.25236670041692755,
+          "strongest_year_excluded_cagr": 0.3378784579207137,
+          "annual_2019": 0.22212646140213743,
+          "annual_2024": 0.6270532774937314,
+          "annual_2025": 0.5668310158763818,
+          "benchmark_deficit_years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "cell": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
+          "cost_bps": 25.0,
+          "same_chain_cagr": 0.27983109042772614,
+          "terminal_wealth": 9212423.721461846,
+          "mdd": -0.28624614546034455,
+          "actions": 23325,
+          "fees": 3347438.9211584013,
+          "capital_utilization": 0.5807651354563355,
+          "largest_contributor": "8043",
+          "top1_net_pnl_share": 0.10907279128437858,
+          "top3_net_pnl_share": 0.2800946657163955,
+          "strongest_year_excluded_cagr": 0.23041637236548196,
+          "annual_2019": 0.10631801645517402,
+          "annual_2024": 0.4608573911821905,
+          "annual_2025": 0.3917145942258502,
+          "benchmark_deficit_years": [
+            2017,
+            2019,
+            2024
+          ]
+        }
+      ],
+      "final_wallet_snapshot_available": false,
+      "wallet_snapshot_limitation": "Original cost driver retains daily/actions/accepted/attribution evidence, not an exact terminal lot snapshot.",
+      "requires_model_version": false,
+      "new_scientific_invocation": false,
+      "adoption": false,
+      "job_complete": false
+    },
+    "result_journal_observation": {
+      "remote_head": "60ce03b80b96ec9534fb83e162ee31b8584e743a",
+      "events": 28,
+      "original_events_and_plan_and_counters_preserved": true,
+      "journal_sha256": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9",
+      "actual_result_exit_code": 0,
+      "reservation_id": "c7016a441cd34a62b3ee331cd80ee0d5"
+    },
+    "guarded_result": {
+      "exit_code": 0,
+      "receipt": {
+        "kind": "RESERVE",
+        "unit": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+        "root": "SOURCE_BOUND_RESEARCH_PROTOCOL",
+        "path": "CANONICAL_SOURCE_BOUND_ENGINE",
+        "attempt": 0,
+        "attempt_name": "INITIAL",
+        "reservation_id": "c7016a441cd34a62b3ee331cd80ee0d5",
+        "argv": [
+          "C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job4_rotation_missing_survivor_costs",
+          "--repo",
+          "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+        ],
+        "generation": "initial"
+      },
+      "budget_state": "SUCCEEDED"
+    },
+    "plan_publication": "2510623f4e34c90b24776d88fdd6761daaef65c8",
+    "new_definitions": 0,
+    "original10bps_reference_only": true,
+    "old_plan105_done_receipts_preserved": true,
+    "candidate_adoption": false,
+    "source_certification": false,
+    "exhaustion": false,
+    "job_complete": false
   }
 }

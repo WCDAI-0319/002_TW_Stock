@@ -1,0 +1,358 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+  "source_identity": "W14_EXISTING_SURVIVOR_COST_EXTENSION",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "compared_cells": 2,
+  "completed_cells": 2,
+  "sessions": 2194,
+  "failures": [],
+  "metrics": {
+    "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::COST_5": {
+      "same_chain_cagr": 0.3956485156315872,
+      "terminal_wealth": 20090212.115692537,
+      "final_return": 19.090212115692538,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.0,
+        "2018": 0.16250692067580674,
+        "2019": 0.22212646140213743,
+        "2020": 0.7215869868345273,
+        "2021": 0.9572722317308162,
+        "2022": -0.04126348793455603,
+        "2023": 0.7169965419284436,
+        "2024": 0.6270532774937314,
+        "2025": 0.5668310158763818
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.27877142157792156,
+      "strongest_year": 2021,
+      "strongest_year_excluded_cagr": 0.3378784579207137,
+      "top1_net_pnl_share": 0.10716290711092823,
+      "top3_net_pnl_share": 0.25236670041692755,
+      "top1_positive_pnl_share": 0.04798206162058411,
+      "top3_positive_pnl_share": 0.11299688387376391,
+      "largest_contributor": "8043",
+      "attribution_subtraction_terminal_wealth": 18044449.48801066,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 9.775752051048313,
+      "max_holdings": 15,
+      "mean_effective_holdings": 9.49421320120163,
+      "capital_utilization": 0.5807651327144349,
+      "idle_cash": 0.41923486728556514,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.17561136284261744,
+      "fees": 1155565.5078496109,
+      "two_sided_turnover_notional": 2311131015.6992216,
+      "two_sided_annual_turnover_on_mean_NAV": 50.731743796328594,
+      "actions": 23325,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.0,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "3fd7d0d7281b28a5ad5e0a344db4c94797e4b41506fd7ebeb5b19cc5e85858cb",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "58d7f12d3c602d9e7cb9cb2b96185ae3916f4c57aa0a97f6e95a505c57f55f28",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "f354dde966b242bc27ac954fbe54026bbe8d5950b4902888cd957b120a4c8773",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "c100a65db27d5b294480970b706996dd9bc9520ca4ec3791f66e7e1ee5ba690d",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "b4c0c0bc826a3dfaa4e1506a10b83d1600ddd04573589ee1d2029bb97708ffb4",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "d3b4dad99fe8a9592786c74be98301600b7406e9d08ab737e805df87d244027b",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "1e2d3793e6d9ec7bfaf11a5e74eeb87ba7c14e335c9815db3926ba1c18460a08",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "e8ff515d6e9d4d3f2e3c83be8bed0be4cab7a512b4e02d2a9f7be1460b473018",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        }
+      ],
+      "action_attribution": {
+        "ADD": 9380,
+        "G_REDUCTION": 6763,
+        "RANK_DEMOTION_REDUCE": 4244,
+        "NEW_ENTRY": 1912,
+        "REPLACEMENT": 1015,
+        "EXIT": 47
+      }
+    },
+    "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1::COST_25": {
+      "same_chain_cagr": 0.27983109042772614,
+      "terminal_wealth": 9212423.721461846,
+      "final_return": 8.212423721461846,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.0,
+        "2018": 0.08637265489078771,
+        "2019": 0.10631801645517402,
+        "2020": 0.527318409768738,
+        "2021": 0.7537072360186785,
+        "2022": -0.09898774525438192,
+        "2023": 0.5622110752130176,
+        "2024": 0.4608573911821905,
+        "2025": 0.3917145942258502
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.28624614546034455,
+      "strongest_year": 2021,
+      "strongest_year_excluded_cagr": 0.23041637236548196,
+      "top1_net_pnl_share": 0.10907279128437858,
+      "top3_net_pnl_share": 0.2800946657163955,
+      "top1_positive_pnl_share": 0.03874496709979586,
+      "top3_positive_pnl_share": 0.09949556145231175,
+      "largest_contributor": "8043",
+      "attribution_subtraction_terminal_wealth": 8316671.742951958,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 9.775752051048313,
+      "max_holdings": 15,
+      "mean_effective_holdings": 9.494219515973352,
+      "capital_utilization": 0.5807651354563355,
+      "idle_cash": 0.41923486454366454,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.17561136168977873,
+      "fees": 3347438.9211584013,
+      "two_sided_turnover_notional": 1338975568.4633603,
+      "two_sided_annual_turnover_on_mean_NAV": 49.276556947664815,
+      "actions": 23325,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.0,
+      "below_stage_30_cagr": true,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "3fd7d0d7281b28a5ad5e0a344db4c94797e4b41506fd7ebeb5b19cc5e85858cb",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "c121abe3b95e8196f32e1e21566cbc32417b16011448d605e40f139dd4f96867",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "24e985ef9a9dcc5f86de070e4efef6e567ae5a01d506a1ec6f78e04c72571db6",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "4d7c1bbc35f89d1688d2c4f303464d1d0b7a8ea2effda14449f27f84680ad890",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "1036bbe631530d8450b5fc4e63f9e406f2f89d7c2a9ed5745ffaa3a0c0c32c9d",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "d3513c765326f3d3f92f0b48bf4d9e3009e7cce4d634da29aa93f9a9575a21c9",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "aa1a9ce64d22d905c379216ea45a10161bb005ea0db64b8352493b300a9c3cbd",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "605974554eeb6bd6321832d8b4f96c0f7138664ee2858f7f8e612bb012de7326",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 0,
+          "holdings": 0
+        }
+      ],
+      "action_attribution": {
+        "ADD": 9380,
+        "G_REDUCTION": 6763,
+        "RANK_DEMOTION_REDUCE": 4244,
+        "NEW_ENTRY": 1912,
+        "REPLACEMENT": 1015,
+        "EXIT": 47
+      }
+    }
+  },
+  "protocol_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+  "original10bps_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+  "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "data_state": "PIT_UNVERIFIED",
+  "job_complete": false,
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false,
+  "artifacts": [
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "8cc56613d4a41fc65c9e3b575ff935b0d7a46af922ef426a3d1d8b1efc3a439b",
+      "rows": 4388
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "615d3998e31698818720f4533ff0a57048169e1bc4fe615b4d9dc990028cc05f",
+      "rows": 46722
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/attribution.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "cc0445b707ee2502a6dc79127ad33267d6ef547cd32b38bd92a27a6faa852a02",
+      "rows": 66116
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/accepted.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "15eb50f890677460e67a70aaae9f844bf03855acfe2ecbc826fbc7ddc7aabd02",
+      "rows": 12652
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/summary.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "5a4c0359a5f48868b782b68facf88d29d81ae2003081ae750f411ed7e2f85f67",
+      "rows": 2
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w14_missing_survivor_costs/annual.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "baef5a057f5e3105113c179631e4cc33aed7e36b5012e8b72eea066a38744322",
+      "rows": 18
+    }
+  ],
+  "state": "COMPLETE_MISSING_SURVIVOR_COST_EVIDENCE__REVIEW_RESOLUTION_REMAINS",
+  "original_driver_reference": "CODE/research/job4_rotation_cost_stress.py",
+  "selected_existing_cells": [
+    "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1"
+  ],
+  "new_definition_count": 0,
+  "original10bps_reference_only": true,
+  "independent_review_finding": "Uncovered serious four-axis Pareto survivor"
+}
