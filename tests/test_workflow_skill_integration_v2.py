@@ -168,6 +168,21 @@ class RunningCheckpointCITests(unittest.TestCase):
         self.assertFalse(result['terminal_completion_verified'])
         self.assertNotIn('terminal_manifest', self.pointer)
 
+    def test_compiled_metadata_uses_verifiers_single_canonical_plan(self):
+        from tools import execution_planner as ep, skill_router
+        manifest = {'status':'RUNNING','authorized_input_blob':self.md['input_blob']}
+        verified = {**self.md, 'planner_compiled':'true', 'scope_paths':'exact canonical scope'}
+        with patch.object(ep,'verify_package',return_value=({'status':'PASS'},verified)) as verify:
+            result = skill_router._compiled_task_metadata(self.root,self.md,self.md['input_blob'],manifest=manifest,verify_checks=False)
+        self.assertEqual(verified,result)
+        self.assertTrue(verify.call_args.kwargs['return_compiled_metadata'])
+
+    def test_duplicate_terminal_manifest_cannot_be_normalized_by_router(self):
+        from tools import skill_router
+        self.save('RESULTS/duplicate.json','{"execution_plan":{},"execution_plan":{}}')
+        with self.assertRaises(ValueError):
+            skill_router._compiled_task_metadata(self.root,self.md,self.md['input_blob'],'RESULTS/duplicate.json',verify_checks=False)
+
     def test_sparse_recovery_accepts_running_without_materializing_terminal(self):
         from tools import skill_router
         self.git('add', 'CENTRAL/ACTIVE_JOB_CONTRACT.json')

@@ -1061,7 +1061,7 @@ def checked_retry_registration(root, ledger, unit_id, publication, grant_publica
             'original_lock_commit':grant['original_lock_commit'], 'authorization_blob':blob}
 
 
-def _retry_append_repair(root, plan, proof):
+def _retry_append_repair(root, plan, proof, *, successor_replacements=None, successor_base=None):
     """Verify the fourth repair stage, retaining all earlier protected grants."""
     from tools.retry_guard import decode, digest as retry_digest
     publication = proof.get('retry_journal_append_grant_publication_commit')
@@ -1126,9 +1126,146 @@ def _retry_append_repair(root, plan, proof):
     replacements = {}
     for relative in RETRY_APPEND_PATHS:
         replacements[relative] = _git(root,'rev-parse',checkpoint + ':' + relative)
-        if _git(root,'hash-object','--path=' + relative,relative) != replacements[relative]:
+        expected = replacements[relative]
+        if relative in (successor_replacements or {}):
+            if _git(root,'rev-parse',successor_base + ':' + relative) != expected:
+                raise PlanError('terminal reference successor before-source drift: ' + relative)
+            expected = successor_replacements[relative]
+        if _git(root,'hash-object','--path=' + relative,relative) != expected:
             raise PlanError('retry append protected bytes drift: ' + relative)
     return replacements, observed, RETRY_APPEND_PATHS
+
+
+TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py',
+    'tests/test_execution_planner.py', 'tests/test_workflow_skill_integration_v2.py'}
+
+
+def _terminal_reference_repair(root, plan, proof):
+    """Verify the exact one-use successor; preserve all earlier repair owners."""
+    prefix = 'w14_review_terminal_reference'; publication = proof.get(prefix + '_grant_publication_commit')
+    if not publication: return {}, None, set()
+    from tools.job_controller import _decision_json
+    binding = plan['binding']; path = proof.get(prefix + '_grant')
+    if path != 'DATA/Download/' + binding['task_id'] + '/w14-independent-review-terminal-reference-authorization.json':
+        raise PlanError('terminal reference grant ingress owner mismatch')
+    try:
+        grant = _decision_json(_exact_object(root, publication, path))
+        state = skill_router._parse_metadata(_exact_object(root, publication, 'CENTRAL/CODEX_JOB_STATE.md'))
+        original_blob = _git(root, 'rev-parse', publication + ':' + path)
+        if (type(grant.get('schema_version')) is not int or grant['schema_version'] != 1
+                or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BOUNDED_REVIEW_AND_REPAIR'
+                or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('original_user_message')
+                or not grant['user_authority'].get('approved_context')
+                or grant.get('preserve_status') != 'RUNNING'
+                or grant.get('preserve_research_intent') is not True
+                or grant.get('consumption') != {'count': 0}
+                or type(grant['consumption'].get('count')) is not int
+                or original_blob != proof.get(prefix + '_original_authorization_blob')
+                or grant.get('authorization_id') != proof.get(prefix + '_authorization_id')):
+            raise PlanError('terminal reference original authorization mismatch')
+        for field, key in [('task_id','task_id'), ('current_input_blob','input_blob'),
+                ('running_main_base','base_commit'), ('executor_thread_id','executor_thread_id'),
+                ('execution_checkout','execution_checkout'), ('target_repo','target_repo'), ('preserve_job','mainline_job')]:
+            if grant.get(field) != binding[key]: raise PlanError('terminal reference foreign grant: ' + field)
+        if grant.get('original_lock_commit') != proof.get('dispatch_lock_commit'):
+            raise PlanError('terminal reference original lock mismatch')
+        permit = grant.get('one_time_bounded_repair', {}); allowed = permit.get('allowed_main_paths', [])
+        if (permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions'] != 1 or len(allowed) != 4 or set(allowed) != TERMINAL_REFERENCE_PATHS
+                or permit.get('allowed_control_plane_paths') != ['CENTRAL/CODEX_JOB_STATE.md', path]):
+            raise PlanError('terminal reference exact four-file capability mismatch')
+        review = grant.get('independent_review_authorization', {})
+        if (review.get('authorized') is not True or type(review.get('max_reviewers')) is not int
+                or review['max_reviewers'] != 1 or review.get('mode') != 'READ_ONLY'
+                or review.get('canonical_write_permission') is not False):
+            raise PlanError('terminal reference independent reviewer boundary mismatch')
+        expected_state = {'status':'RUNNING','executor_status':'ACTIVE', 'task_id':binding['task_id'],
+            'running_input_blob':binding['input_blob'], 'running_main_base':binding['base_commit'],
+            'executor_thread_id':binding['executor_thread_id'], prefix+'_grant':path,
+            prefix+'_authorization_id':grant['authorization_id'], prefix+'_grant_consumed':'false',
+            prefix+'_observed_main_head':grant.get('observed_main_head')}
+        if any(state.get(k) != v for k,v in expected_state.items()):
+            raise PlanError('terminal reference coordinator publication mismatch')
+        preserved = grant.get('preserve_execution_plan', {})
+        original_plan = _decision_json(_exact_object(root,preserved.get('publication_commit'),preserved.get('path')))
+        if (preserved.get('path') != state.get('execution_plan_path')
+                or _git(root,'rev-parse',publication+':'+preserved['path']) != preserved.get('blob')
+                or _git(root,'rev-parse',preserved['publication_commit']+':'+preserved['path']) != preserved.get('blob')
+                or preserved['blob'] != state.get('execution_plan_blob')
+                or str(preserved.get('version')) != state.get('execution_plan_version')
+                or preserved.get('sha256') != state.get('execution_plan_sha256')
+                or original_plan['binding'] != binding):
+            raise PlanError('terminal reference original canonical plan mismatch')
+        verify_plan(original_plan)
+        for key in ('goal','priorities','authority_envelope','hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan'):
+            if plan[key] != original_plan[key]: raise PlanError('terminal reference original authority changed')
+        if (plan['ledger']['executions'][:len(original_plan['ledger']['executions'])] != original_plan['ledger']['executions']
+                or any(plan['ledger']['units'].get(k) != v for k,v in original_plan['ledger']['units'].items() if v.get('state') == 'DONE')):
+            raise PlanError('terminal reference original execution receipts changed')
+        commit = proof.get(prefix + '_consumption_commit')
+        receipt = _decision_json(_exact_object(root, commit, path)); record = receipt.get('consumption', {})
+        consumed_state = skill_router._parse_metadata(_exact_object(root,commit,'CENTRAL/CODEX_JOB_STATE.md'))
+        receipt_parents = re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M)
+        parent = record.get('expected_dispatch_head')
+        if not isinstance(parent,str) or not re.fullmatch(r'[0-9a-f]{40}',parent):
+            raise PlanError('terminal reference exact consumption parent missing')
+        parent_state = skill_router._parse_metadata(_exact_object(root,parent,'CENTRAL/CODEX_JOB_STATE.md'))
+        if (receipt_parents != [parent]
+                or set(_git(root,'diff','--name-only',publication,parent).splitlines()) - {'CENTRAL/CODEX_JOB_STATE.md'}
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md',path}
+                or set(_git(root,'diff','--name-only',publication,commit).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md',path}):
+            raise PlanError('terminal reference exact control-plane consumption delta mismatch')
+        activity_fields = {'executor_status','executor_note','executor_checkpoint'}
+        consumption_fields = {prefix+suffix for suffix in ('_grant_blob','_grant_consumed',
+            '_original_authorization_blob','_grant_publication_commit','_checkpoint')}
+        if (parent_state.get('executor_status') != 'ACTIVE'
+                or consumed_state.get('executor_status') != 'ACTIVE'
+                or {k:v for k,v in parent_state.items() if k not in activity_fields}
+                    != {k:v for k,v in state.items() if k not in activity_fields}
+                or {k:v for k,v in consumed_state.items() if k not in consumption_fields}
+                    != {k:v for k,v in parent_state.items() if k not in consumption_fields}):
+            raise PlanError('terminal reference same-lock activity or prior state changed')
+        if ({k:v for k,v in receipt.items() if k != 'consumption'} != {k:v for k,v in grant.items() if k != 'consumption'}
+                or type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != original_blob
+                or _git(root,'rev-parse',commit+':'+path) != proof.get(prefix+'_grant_blob')
+                or consumed_state.get(prefix+'_grant_consumed') != 'true'
+                or consumed_state.get(prefix+'_grant_blob') != proof[prefix+'_grant_blob']
+                or consumed_state.get(prefix+'_original_authorization_blob') != original_blob
+                or consumed_state.get(prefix+'_grant_publication_commit') != publication):
+            raise PlanError('terminal reference durable one-use consumption mismatch')
+        for key,value in state.items():
+            if not key.startswith(prefix+'_') and key not in activity_fields and consumed_state.get(key) != value:
+                raise PlanError('terminal reference prior control state changed: ' + key)
+            if key.endswith('_grant') and not key.startswith(prefix+'_'):
+                if _git(root,'rev-parse',publication+':'+value) != _git(root,'rev-parse',commit+':'+value):
+                    raise PlanError('terminal reference prior consumed grant changed')
+        if (_git(root,'rev-parse',commit+':CENTRAL/CODEX_INPUT.md') != binding['input_blob']
+                or _git(root,'rev-parse',commit+':'+preserved['path']) != preserved['blob']):
+            raise PlanError('terminal reference original input/canonical plan changed at consumption')
+        checkpoint = record.get('main_checkpoint'); observed = grant.get('observed_main_head')
+        _exact_object(root,checkpoint,'tools/execution_planner.py');_exact_object(root,observed,'tools/execution_planner.py')
+        parents = re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',checkpoint),re.M)
+        if parents != [observed]: raise PlanError('terminal reference main checkpoint parent mismatch')
+        if (set(_git(root,'diff','--name-only',observed,checkpoint).splitlines()) != TERMINAL_REFERENCE_PATHS
+                or set(record.get('changed_main_paths',[])) != TERMINAL_REFERENCE_PATHS
+                or consumed_state.get(prefix+'_checkpoint') != checkpoint):
+            raise PlanError('terminal reference exact main delta mismatch')
+        replacements = {}; before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
+        if set(before) != TERMINAL_REFERENCE_PATHS or set(after) != TERMINAL_REFERENCE_PATHS:
+            raise PlanError('terminal reference exact source pins incomplete')
+        for relative in TERMINAL_REFERENCE_PATHS:
+            if (_git(root,'rev-parse',observed+':'+relative) != before[relative]
+                    or _git(root,'rev-parse',checkpoint+':'+relative) != after[relative]
+                    or _git(root,'hash-object','--path='+relative,relative) != after[relative]
+                    or (Path(root)/relative).is_symlink()):
+                raise PlanError('terminal reference protected source drift: ' + relative)
+            replacements[relative] = after[relative]
+        return replacements, observed, TERMINAL_REFERENCE_PATHS
+    except (subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
+        if isinstance(error, PlanError): raise
+        raise PlanError('terminal reference receipt unavailable/invalid: ' + str(error)) from error
 
 
 def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
@@ -1143,7 +1280,9 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
     from tools.job_controller import _decision_json
     root = Path(root)
     binding = plan['binding']
-    retry_replacements, retry_base, retry_paths = _retry_append_repair(root, plan, proof)
+    terminal_replacements, terminal_base, terminal_paths = _terminal_reference_repair(root, plan, proof)
+    retry_replacements, retry_base, retry_paths = _retry_append_repair(root, plan, proof,
+        successor_replacements=terminal_replacements, successor_base=terminal_base)
 
     def exact_commit(commit):
         if not re.fullmatch('[0-9a-f]{40}', commit or ''):
@@ -1253,6 +1392,10 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
                 if _git(root, 'rev-parse', retry_base + ':' + relative) != expected_blob:
                     raise PlanError('retry append replacement before-source drift: ' + relative)
                 expected_blob = retry_replacements[relative]
+            if relative in terminal_replacements:
+                if _git(root,'rev-parse',terminal_base+':'+relative) != expected_blob:
+                    raise PlanError('terminal reference replacement before-source drift: ' + relative)
+                expected_blob = terminal_replacements[relative]
             if _git(root, 'hash-object', '--path=' + relative, relative) != expected_blob:
                 raise PlanError('bounded repair protected bytes drift: ' + relative)
         return protected
@@ -1368,7 +1511,7 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
                 or _git(root, 'rev-parse', text_commit + ':' + previous_path) != previous['consumed_grant_blob']):
             raise PlanError('terminal text identity prior consumed grants rewritten')
     return prior_paths | consumed(original, receipt, authorized, original_blob,
-        replacements=replacements, replacement_base=replacement_base) | text_paths | retry_paths
+        replacements=replacements, replacement_base=replacement_base) | text_paths | retry_paths | terminal_paths
 
 
 def validate_publication(root, plan, state, input_text):
@@ -1438,25 +1581,95 @@ def validate_plan_transition(previous, candidate):
     return {'status': 'PASS'}
 
 
-def verify_package(root, manifest, *, metadata=None, verify_checks=True):
+def load_task_manifest(path):
+    """Keep duplicate transport fields visible to the existing strict decoder."""
+    from tools.job_controller import _decision_json
+    try:
+        return _decision_json(Path(path).read_text(encoding='utf8'))
+    except ValueError as error:
+        raise PlanError(str(error)) from error
+
+
+def resolve_task_plan(root, manifest, metadata):
+    """Resolve the exact published owner; historical payloads never own transport."""
+    from tools.job_controller import _decision_json
+    reference = manifest.get('current_execution_plan_reference')
+    if reference is None:
+        if manifest.get('execution_plan_role', {}).get('active_authority') is False:
+            raise PlanError('mandatory current canonical plan reference missing')
+        plan = manifest.get('execution_plan')
+        if not isinstance(plan, dict): raise PlanError('mandatory task execution plan missing')
+        return plan
+    keys = {'execution_plan_path', 'execution_plan_blob', 'execution_plan_version',
+            'execution_plan_sha256', 'execution_plan_dispatch_commit'}
+    if not isinstance(reference, dict) or set(reference) != keys:
+        raise PlanError('canonical plan reference fields missing/extra')
+    if any(reference[k] != metadata.get(k) for k in keys):
+        raise PlanError('canonical plan reference differs from current task pointer')
+    task = metadata.get('task_id')
+    input_fields = [manifest[k] for k in ('input_blob','authorized_input_blob') if k in manifest]
+    if (manifest.get('task_id') != task or not input_fields
+            or any(value != metadata.get('input_blob') for value in input_fields)
+            or not re.fullmatch('[0-9a-f]{40}', metadata.get('dispatch_lock_commit') or '')
+            or manifest.get('original_lock_commit') != metadata['dispatch_lock_commit']):
+        raise PlanError('canonical plan reference root identity/lock mismatch')
+    path = reference['execution_plan_path']
+    if path != 'TEMPORARY/' + task + '/execution-plan.json':
+        raise PlanError('canonical plan reference owner path mismatch')
+    commit = reference['execution_plan_dispatch_commit']; blob = reference['execution_plan_blob']
+    if not re.fullmatch('[0-9a-f]{40}', blob or ''):
+        raise PlanError('canonical plan reference blob missing')
+    try:
+        state = skill_router._parse_metadata(_exact_object(root, commit, 'CENTRAL/CODEX_JOB_STATE.md'))
+        if (_git(root, 'rev-parse', commit + ':' + path) != blob
+                or _git(root, 'rev-parse', commit + ':CENTRAL/CODEX_INPUT.md') != metadata['input_blob']):
+            raise PlanError('canonical plan reference not exact published object')
+        plan = _decision_json(_git(root, 'cat-file', 'blob', blob))
+    except (subprocess.CalledProcessError, ValueError) as error:
+        raise PlanError('canonical plan publication unavailable/invalid: ' + str(error)) from error
+    expected = {'status':'RUNNING', 'task_id':task, 'running_input_blob':metadata['input_blob'],
+        'running_main_base':metadata['dispatch_base_commit'], 'executor_thread_id':metadata['executor_thread_id'],
+        'execution_checkout':metadata['execution_checkout'], 'target_repo':metadata['target_repo']}
+    expected.update({k:reference[k] for k in keys if k != 'execution_plan_dispatch_commit'})
+    if any(state.get(k) != v for k, v in expected.items()):
+        raise PlanError('canonical plan publication authority mismatch')
+    if (str(plan.get('version')) != reference['execution_plan_version']
+            or plan.get('plan_sha256') != reference['execution_plan_sha256']):
+        raise PlanError('canonical plan reference version/hash mismatch')
+    compiled_metadata(metadata, plan, root=root)
+    if 'execution_plan' in manifest:
+        role = manifest.get('execution_plan_role', {})
+        if (role.get('role') != 'IMMUTABLE_HISTORICAL_CHECKPOINT_SNAPSHOT'
+                or role.get('active_authority') is not False):
+            raise PlanError('embedded historical plan cannot own current authority')
+        try:
+            prior = _decision_json(_exact_object(root, role.get('main_checkpoint'), 'RESULTS/' + task + '.json'))
+        except (subprocess.CalledProcessError, ValueError) as error:
+            raise PlanError('historical plan checkpoint unavailable/invalid') from error
+        if (prior.get('execution_plan') != manifest['execution_plan']
+                or manifest['execution_plan'].get('version') != role.get('version')):
+            raise PlanError('historical plan checkpoint changed')
+    return plan
+
+
+def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_compiled_metadata=False):
     """Compose frozen plan integrity with the existing selected-receipt verifier.
 
     Selected Skill receipts still own check input/source validity; this seam only
     binds those receipts to the plan predicates. It never executes a check.
     """
     if metadata is None:
-        pointer = json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+        pointer = load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json')
         metadata = pointer['current_task']
     if metadata.get('intent_schema') != INTENT_SCHEMA:
         return {'status': 'PASS', 'mode': 'EXACT_BASE_LEGACY', 'fresh_execution': False}
-    plan = manifest.get('execution_plan')
-    if not isinstance(plan, dict): raise PlanError('mandatory task execution plan missing')
     metadata = {**metadata, 'input_blob': metadata.get('input_blob') or manifest['authorized_input_blob']}
-    compiled_metadata(metadata, plan, root=root)
+    plan = resolve_task_plan(root, manifest, metadata)
+    compiled = compiled_metadata(metadata, plan, root=root)
     plan_blob = metadata.get('execution_plan_blob')
     if not re.fullmatch('[0-9a-f]{40}', plan_blob or ''):
         raise PlanError('terminal plan must bind its exact published control-plane blob')
-    if json.loads(_git(root, 'cat-file', 'blob', plan_blob)) != plan:
+    if 'current_execution_plan_reference' not in manifest and json.loads(_git(root, 'cat-file', 'blob', plan_blob)) != plan:
         raise PlanError('terminal plan differs from durable control-plane ledger')
     verify_derived_plan(root, plan)
     legacy_text_bindings = {}
@@ -1488,7 +1701,8 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True):
     changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
     if set(changed) - set(plan['scope_paths']) - set(implicit) - repair_paths: raise PlanError('undeclared actual mutation')
     if not verify_checks or manifest.get('status') != 'COMPLETE':
-        return {**verify_plan(plan), 'mode': 'STRUCTURAL_VERIFY_ONLY', 'fresh_execution': False}
+        result = {**verify_plan(plan), 'mode': 'STRUCTURAL_VERIFY_ONLY', 'fresh_execution': False}
+        return (result, compiled) if return_compiled_metadata else result
     receipts = {}
     by_check = {r['skill'] + ':' + c['id']: c for r in manifest.get('skill_completion', {}).get('receipts', []) for c in r['checks']}
     for check in plan['checks']:
@@ -1497,7 +1711,8 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True):
             receipts[check['key']] = {'state': 'PASS', 'fingerprint': check['fingerprint']}
     facts = {'changed_paths': [p for p in changed if p not in repair_paths], 'implicit_lifecycle_paths': implicit,
              'acceptance': manifest.get('plan_acceptance', {}), 'check_receipts': receipts}
-    return verify_terminal(plan, facts)
+    result = verify_terminal(plan, facts)
+    return (result, compiled) if return_compiled_metadata else result
 
 
 def main():
@@ -1546,7 +1761,7 @@ def main():
                       'canonical_mutations_allowed': False, 'expected_dispatch_head': head,
                       'publish_via': 'set_executor_status.ps1 -Action PLAN_ACCOUNTING -PlanPayloadPath <payload>'}
         elif args.command == 'verify-package':
-            result = verify_package(args.repo, json.loads(args.manifest.read_text(encoding='utf8')))
+            result = verify_package(args.repo, load_task_manifest(args.manifest))
         else:
             plan = json.loads(args.plan.read_text(encoding='utf8'))
             if args.command == 'verify-plan': result = verify_plan(plan)

@@ -431,15 +431,14 @@ def _compiled_task_metadata(root, metadata, input_blob, terminal_manifest='', *,
     """Only a verified plan may derive fields absent from the exact thin input."""
     if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1': return metadata
     try:
-        from tools.execution_planner import compiled_metadata, verify_package
+        from tools.execution_planner import load_task_manifest, verify_package
     except ModuleNotFoundError:
-        from execution_planner import compiled_metadata, verify_package
+        from execution_planner import load_task_manifest, verify_package
     if manifest is None:
-        manifest = json.loads(_repo_file(root, terminal_manifest).read_text(encoding='utf8'))
-    plan = manifest.get('execution_plan')
-    if not isinstance(plan, dict): raise RoutingError('execution plan missing for thin task')
-    verify_package(root, manifest, metadata={**metadata, 'input_blob': input_blob}, verify_checks=verify_checks)
-    return compiled_metadata({**metadata, 'input_blob': input_blob}, plan, root=root)
+        manifest = load_task_manifest(_repo_file(root, terminal_manifest))
+    _, compiled = verify_package(root, manifest, metadata={**metadata, 'input_blob': input_blob},
+        verify_checks=verify_checks, return_compiled_metadata=True)
+    return compiled
 
 
 def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence, terminal_manifest='', changed_paths=(), prior_completion=None):

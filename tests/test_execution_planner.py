@@ -838,6 +838,235 @@ class TerminalTests(unittest.TestCase):
         with self.assertRaisesRegex(planner.PlanError, 'version'): planner.verify_plan(ledger.plan)
 
 
+class CanonicalReferenceTransportTests(unittest.TestCase):
+    """Exact real Git transport; existing package tests retain domain gates."""
+    def setUp(self):
+        from tests.test_workflow_skill_integration_v2 import RunningCheckpointCITests
+        self.fixture = RunningCheckpointCITests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.tearDown)
+        self.root = self.fixture.root
+        self.md = copy.deepcopy(self.fixture.md)
+        self.ref = {k: self.md[k] for k in ('execution_plan_path', 'execution_plan_blob',
+            'execution_plan_version', 'execution_plan_sha256', 'execution_plan_dispatch_commit')}
+        self.manifest = {'task_id': self.md['task_id'], 'status': 'RUNNING',
+            'authorized_input_blob': self.md['input_blob'],
+            'original_lock_commit': self.fixture.lock,
+            'current_execution_plan_reference': copy.deepcopy(self.ref)}
+
+    def resolve(self):
+        return planner.resolve_task_plan(self.root, self.manifest, self.md)
+
+    def test_reference_only_loads_exact_published_plan(self):
+        self.assertEqual(self.fixture.plan, self.resolve())
+        self.assertNotIn('execution_plan', self.manifest)
+
+    def test_running_input_blob_and_terminal_authorized_alias_bind_literally(self):
+        self.manifest['input_blob']=self.manifest.pop('authorized_input_blob')
+        self.assertEqual(self.fixture.plan,self.resolve())
+        self.manifest['authorized_input_blob']='c'*40
+        with self.assertRaises(planner.PlanError):self.resolve()
+
+    def test_each_missing_reference_field_rejects(self):
+        for key in self.ref:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.manifest)
+                self.manifest['current_execution_plan_reference'].pop(key)
+                with self.assertRaises(planner.PlanError): self.resolve()
+                self.manifest = original
+
+    def test_each_changed_reference_rejects(self):
+        for key in self.ref:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.manifest)
+                self.manifest['current_execution_plan_reference'][key] = 'foreign'
+                with self.assertRaises(planner.PlanError): self.resolve()
+                self.manifest = original
+
+    def test_unpublished_blob_and_matching_local_pointer_still_reject(self):
+        self.md['execution_plan_dispatch_commit'] = self.fixture.base
+        self.manifest['current_execution_plan_reference']['execution_plan_dispatch_commit'] = self.fixture.base
+        with self.assertRaises(planner.PlanError): self.resolve()
+
+    def test_extra_reference_field_rejects(self):
+        self.manifest['current_execution_plan_reference']['permission'] = True
+        with self.assertRaises(planner.PlanError): self.resolve()
+
+    def test_foreign_root_identity_and_lock_reject(self):
+        for field, value in [('task_id', 'foreign'), ('authorized_input_blob', 'c'*40),
+                             ('original_lock_commit', 'c'*40)]:
+            with self.subTest(field=field):
+                original = copy.deepcopy(self.manifest)
+                self.manifest[field] = value
+                with self.assertRaises(planner.PlanError): self.resolve()
+                self.manifest = original
+
+    def test_published_foreign_state_rejects_even_when_pointer_matches(self):
+        self.fixture.state['executor_thread_id'] = 'foreign'
+        self.fixture.save_state()
+        self.fixture.git('add', '.')
+        self.fixture.git('commit', '-m', 'foreign owner publication')
+        changed = self.fixture.git('rev-parse', 'HEAD')
+        self.md['execution_plan_dispatch_commit'] = changed
+        self.manifest['current_execution_plan_reference']['execution_plan_dispatch_commit'] = changed
+        with self.assertRaises(planner.PlanError): self.resolve()
+
+    def test_duplicate_manifest_fields_fail_at_both_load_seams(self):
+        path = self.root/'RESULTS/duplicate.json'
+        path.parent.mkdir(exist_ok=True)
+        path.write_text('{"current_execution_plan_reference":{},"current_execution_plan_reference":{}}')
+        with self.assertRaises(planner.PlanError): planner.load_task_manifest(path)
+
+    def test_historical_embedded_plan_requires_exact_inactive_checkpoint(self):
+        self.fixture.save('RESULTS/PLANNER-FIXTURE.json', json.dumps({'execution_plan':self.fixture.plan}))
+        self.fixture.git('add', '.')
+        self.fixture.git('commit', '-m', 'historical observation')
+        checkpoint = self.fixture.git('rev-parse', 'HEAD')
+        self.manifest['execution_plan'] = copy.deepcopy(self.fixture.plan)
+        self.manifest['execution_plan_role'] = {'role':'IMMUTABLE_HISTORICAL_CHECKPOINT_SNAPSHOT',
+            'active_authority':False, 'main_checkpoint':checkpoint, 'version':self.fixture.plan['version']}
+        self.assertEqual(self.fixture.plan, self.resolve())
+        self.manifest['execution_plan']['goal'] = 'altered history'
+        with self.assertRaises(planner.PlanError): self.resolve()
+
+    def test_inactive_history_cannot_replace_missing_current_reference(self):
+        self.manifest.pop('current_execution_plan_reference')
+        self.manifest['execution_plan'] = copy.deepcopy(self.fixture.plan)
+        self.manifest['execution_plan_role'] = {'active_authority':False}
+        with self.assertRaises(planner.PlanError): self.resolve()
+
+
+class TerminalReferenceGrantTests(unittest.TestCase):
+    """One-use successor receipts must preserve every prior control object."""
+    def setUp(self):
+        CanonicalReferenceTransportTests.setUp(self)
+        self.path='DATA/Download/PLANNER-FIXTURE/w14-independent-review-terminal-reference-authorization.json'
+        self.prefix='w14_review_terminal_reference'
+        paths={'tools/execution_planner.py','tools/skill_router.py',
+               'tests/test_execution_planner.py','tests/test_workflow_skill_integration_v2.py'}
+        for path in paths:self.fixture.save(path,'before\n')
+        self.fixture.git('add','.')
+        self.fixture.git('commit','-m','observed source checkpoint')
+        self.observed=self.fixture.git('rev-parse','HEAD')
+        binding=self.fixture.plan['binding']
+        self.grant=dict(schema_version=1,kind='USER_EXPLICIT_SAME_LOCK_BOUNDED_REVIEW_AND_REPAIR',
+            authorization_id='EXACT_W14_REFERENCE_FIXTURE',task_id=binding['task_id'],
+            current_input_blob=binding['input_blob'],running_main_base=binding['base_commit'],
+            original_lock_commit=self.fixture.lock,observed_main_head=self.observed,
+            executor_thread_id=binding['executor_thread_id'],execution_checkout=binding['execution_checkout'],
+            target_repo=binding['target_repo'],preserve_job=binding['mainline_job'],preserve_status='RUNNING',
+            preserve_research_intent=True,user_authority=dict(source='DIRECT_USER_MESSAGE',original_user_message='Go',approved_context='Exact bounded four-file reference repair and one read-only reviewer.'),
+            preserve_execution_plan=dict(path=self.ref['execution_plan_path'],blob=self.ref['execution_plan_blob'],version=self.fixture.plan['version'],sha256=self.fixture.plan['plan_sha256'],publication_commit=self.fixture.publication),
+            independent_review_authorization=dict(authorized=True,max_reviewers=1,mode='READ_ONLY',canonical_write_permission=False),
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(paths),allowed_control_plane_paths=['CENTRAL/CODEX_JOB_STATE.md',self.path]),consumption=dict(count=0))
+        self.fixture.save(self.path,json.dumps(self.grant))
+        self.fixture.state.update({self.prefix+'_grant':self.path,self.prefix+'_authorization_id':self.grant['authorization_id'],self.prefix+'_grant_consumed':'false',self.prefix+'_observed_main_head':self.observed})
+        self.fixture.state['retry_accounting_b64']='original-immutable-journal-and-counters'
+        self.fixture.save_state();self.fixture.git('add','.')
+        self.fixture.git('commit','-m','coordinator grant')
+        self.grant_pub=self.fixture.git('rev-parse','HEAD')
+        original=self.fixture.git('rev-parse',self.grant_pub+':'+self.path)
+        before={p:self.fixture.git('rev-parse',self.observed+':'+p) for p in paths}
+        for path in paths:self.fixture.save(path,'after\n')
+        self.fixture.git('read-tree',self.observed)
+        self.fixture.git('add','tools','tests')
+        tree=self.fixture.git('write-tree')
+        self.checkpoint=self.fixture.git('commit-tree',tree,'-p',self.observed,'-m','exact four-file fix')
+        self.fixture.git('read-tree',self.grant_pub)
+        self.receipt=copy.deepcopy(self.grant)
+        self.receipt['consumption']=dict(count=1,original_authorization_blob=original,expected_dispatch_head=self.grant_pub,main_checkpoint=self.checkpoint,changed_main_paths=sorted(paths),source_before_git_blobs=before,source_after_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in paths})
+        self.fixture.save(self.path,json.dumps(self.receipt))
+        consumed_blob=self.fixture.git('hash-object','-w',self.path)
+        self.fixture.state.update({self.prefix+'_grant_consumed':'true',self.prefix+'_grant_blob':consumed_blob,self.prefix+'_original_authorization_blob':original,self.prefix+'_grant_publication_commit':self.grant_pub,self.prefix+'_checkpoint':self.checkpoint})
+        self.fixture.save_state();self.fixture.git('add',self.path,'CENTRAL/CODEX_JOB_STATE.md')
+        self.fixture.git('commit','-m','one-use consumed grant')
+        self.proof={self.prefix+'_grant':self.path,self.prefix+'_grant_publication_commit':self.grant_pub,
+            self.prefix+'_original_authorization_blob':original,self.prefix+'_authorization_id':self.grant['authorization_id'],self.prefix+'_consumption_commit':self.fixture.git('rev-parse','HEAD'),self.prefix+'_grant_blob':consumed_blob,'dispatch_lock_commit':self.fixture.lock}
+
+    def test_exact_successor_receipt_accepts(self):
+        replacements,base,paths=planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+        self.assertEqual(self.observed,base);self.assertEqual(set(self.receipt['consumption']['changed_main_paths']),paths)
+        self.assertEqual(self.receipt['consumption']['source_after_git_blobs'],replacements)
+
+    def test_absent_receipt_does_not_grant_scope(self):
+        self.assertEqual(({},None,set()),planner._terminal_reference_repair(self.root,self.fixture.plan,{}))
+
+    def test_foreign_or_stale_proof_rejected(self):
+        for key in (self.prefix+'_grant_blob',self.prefix+'_original_authorization_blob',self.prefix+'_consumption_commit','dispatch_lock_commit'):
+            with self.subTest(key=key):
+                proof={**self.proof,key:'c'*40}
+                with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,proof)
+
+    def test_current_protected_source_drift_rejected(self):
+        self.fixture.save('tools/execution_planner.py','drift\n')
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+    def republish(self, parent=None):
+        parent=parent or self.grant_pub
+        self.fixture.save(self.path,json.dumps(self.receipt))
+        blob=self.fixture.git('hash-object','-w',self.path)
+        self.fixture.state[self.prefix+'_grant_blob']=blob
+        self.fixture.save_state()
+        self.fixture.git('read-tree',parent)
+        self.fixture.git('add',self.path,'CENTRAL/CODEX_JOB_STATE.md')
+        tree=self.fixture.git('write-tree')
+        commit=self.fixture.git('commit-tree',tree,'-p',parent,'-m','negative receipt')
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':commit})
+
+    def activity_parent(self, *, altered=None, extra_path=False, status='ACTIVE'):
+        original=planner.skill_router._parse_metadata(self.fixture.git('show',self.grant_pub+':CENTRAL/CODEX_JOB_STATE.md'))
+        parent=self.grant_pub
+        for activity in ('INTERRUPTED',status):
+            self.fixture.state={**original,'executor_status':activity,'executor_note':'same-lock native runtime recovery','executor_checkpoint':self.observed}
+            if altered:self.fixture.state.update(altered)
+            self.fixture.save_state();self.fixture.git('read-tree',parent)
+            self.fixture.git('add','CENTRAL/CODEX_JOB_STATE.md')
+            if extra_path:
+                self.fixture.save('DATA/Download/unapproved.json','{}');self.fixture.git('add','DATA/Download/unapproved.json')
+            tree=self.fixture.git('write-tree')
+            parent=self.fixture.git('commit-tree',tree,'-p',parent,'-m','same-lock activity fixture')
+        self.receipt['consumption']['expected_dispatch_head']=parent
+        self.fixture.state.update({self.prefix+'_grant_consumed':'true',self.prefix+'_original_authorization_blob':self.proof[self.prefix+'_original_authorization_blob'],self.prefix+'_grant_publication_commit':self.grant_pub,self.prefix+'_checkpoint':self.checkpoint})
+        self.republish(parent)
+        return parent
+
+    def test_same_lock_interruption_resume_accepts(self):
+        self.activity_parent()
+        replacements,base,paths=planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+        self.assertEqual(self.observed,base);self.assertEqual(planner.TERMINAL_REFERENCE_PATHS,paths)
+        self.assertEqual(self.receipt['consumption']['source_after_git_blobs'],replacements)
+
+    def test_intervening_journal_owner_or_extra_path_reject(self):
+        for changes in ({'altered':{'retry_accounting_b64':'reset'}},{'altered':{'executor_thread_id':'foreign'}},{'extra_path':True}):
+            with self.subTest(changes=changes):
+                self.activity_parent(**changes)
+                with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+    def test_consumption_parent_binding_and_active_state_required(self):
+        self.activity_parent(status='INTERRUPTED')
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+        parent=self.activity_parent();self.receipt['consumption']['expected_dispatch_head']=self.grant_pub;self.republish(parent)
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+    def test_second_consumption_and_boolean_count_reject(self):
+        for count in (2,True):
+            with self.subTest(count=count):
+                self.receipt['consumption']['count']=count;self.republish()
+                with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+    def test_prior_journal_and_counters_cannot_change(self):
+        self.fixture.state['retry_accounting_b64']='reset-journal-and-counters';self.republish()
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+    def test_authorization_cannot_expand_at_consumption(self):
+        self.receipt['one_time_bounded_repair']['allowed_main_paths'].append('tools/seventh.py');self.republish()
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+    def test_consumption_cannot_rewrite_grant_identity(self):
+        self.fixture.state[self.prefix+'_authorization_id']='foreign';self.republish()
+        with self.assertRaises(planner.PlanError):planner._terminal_reference_repair(self.root,self.fixture.plan,self.proof)
+
+
 class NativePlanIntegrationTests(unittest.TestCase):
     """Real Git/PowerShell boundaries; native journal is disposable schema data."""
     def fixture(self):
