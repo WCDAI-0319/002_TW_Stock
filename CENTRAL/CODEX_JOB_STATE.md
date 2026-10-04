@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: W14 F1 cost extension is blocked before checked registration: old retry proof omits consumed terminal successor composition. Same read-only reviewer corroborates. Existing one-use grant count1 is immutable. New narrowly bound two-file successor authorization from gpt-dispatch is required for tools/execution_planner.py and tests/test_execution_planner.py; exact evidence/proposal at main1a9a42f45a46b869ea8f77c69ed265390a7b51c4 RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json. Original Task/input/base/lock/thread retained; journal25events unchanged; no reservation,replay,preflight,new writer or gate change.
+executor_status: ACTIVE
+executor_note: USER_APPROVED_W14_TWO_FILE_SUCCESSOR_REPAIR; SAME_LOCK_CONTINUE; RETRY_REGISTRATION_PROOF_COMPOSITION_ONLY; NO_SECOND_PREFLIGHT
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -89,6 +89,11 @@ w14_review_terminal_reference_grant_blob: 2c88b1c737dac4407c4aec631bbad37ea73d4b
 w14_review_terminal_reference_original_authorization_blob: 1a13989c6b49bc601ad08ff44e0dee7a63cd2c47
 w14_review_terminal_reference_grant_publication_commit: 4b2b1582fe8f709aed80c1aa4903d4b8fce26a46
 w14_review_terminal_reference_checkpoint: 6d4db0449303abab22403a1dfb9ca05742af9e3f
+w14_retry_registration_successor_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-retry-registration-successor-repair-authorization.json
+w14_retry_registration_successor_authorization_id: JOB4_W14_RETRY_REGISTRATION_SUCCESSOR_REPAIR_20261004
+w14_retry_registration_successor_grant_consumed: false
+w14_retry_registration_successor_observed_main_head: 1a9a42f45a46b869ea8f77c69ed265390a7b51c4
+w14_retry_registration_successor_pending_dispatch_head: 122a7ae332f4aea7dce4b5a4fae2f8ac0dfa6f34
 execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json
 execution_plan_blob: a568630582c80186aef7522365670a9da1768b5c
 execution_plan_version: 105
