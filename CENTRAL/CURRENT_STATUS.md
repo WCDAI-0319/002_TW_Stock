@@ -1,5 +1,25 @@
 # Current Status
 
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__F1_F2_F3_RESOLVED__HISTORICAL_LIFECYCLE_OWNER_DECISION_REQUIRED
+job_status: JOB4__ACTIVE
+terminal_status_sync_token: JOB4CAPROT1
+
+## Current Task (plan124)
+
+Original JOB4-CAPITAL-ROTATION-REOPEN-20261002, token JOB4CAPROT1, input cf889a941352d7f6d25653cf2676c71d95b58f22, base 5f928e92b8bdf74823483021f78c292de51d9d92, lock ac1177d164e62278dcd4542bded2d27c25e7ba70 and TW_10 owner 01a0f953-5512-7d02-afad-80fd2b960e33 continue on the same RUNNING/ACTIVE dispatch lock with verified native gpt-6.1-sol/xhigh. The actual COMPLETE-check attempt is retained as a RUNNING evidence checkpoint: 9/11 checks PASS, full lifecycle and model full regressions FAIL on the same historical owner-reference defect. No durable Task completion or COMPLETE ACK.
+
+F3 exact four-file source checkpoint e740e3712ed390935ea9e348ef15a3e229bcf176, consumption b1a78ae030a825c86aaffb5a3ff6e24f77cbcc13 (count=1), plan124 publication 4ab27291a138bdaa1b2fed5f5182a27a42105696 and source review PASS resolve the historical terminal routing blocker. Focused122 regressions PASS. No additional source/Skill/policy/workflow/validator/gate changes or new preflight, writer, reviewer or scientific replay. Existing72DONE,65plan105DONE,28 retry events/counters and all earlier consumed grants remain intact.
+
+F1/F2 scientific dispositions and full model lineage remain unchanged: 83 primary definitions,322 lifecycle events,61 task snapshots,4138 source pairs and zero unbound changes. Normal proxy leader CAGR61.15358%, actual Top3-removal CAGR35.16236%; cost/downside/annual0050/source/provenance/PIT limitations remain explicit. All observations are 2017-2025 PIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY. Job4 remains ACTIVE; no adoption, Freeze, production, Job5/6,2026 access or research-exhaustion claim.
+
+## Next Gate
+
+JOB4CAPROT1: explicit governance decision and fresh exact same-lock grant for the verified12-event historical definition-reference/disposition-owner defect. Existing F2/F3 cannot authorize it. Recommended narrow source scope: tools/model_lifecycle_audit.py and tests/test_model_version_audit.py, retaining immutable snapshots/DONE and rejecting changed definitions/foreign owners/missing lineage/hash/transaction proof. Alternative historical-data/DONE reconciliation affects25 snapshots/300 references and also requires separate authority. Exact proposal and original reviewer finding: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json / w14_terminal_lifecycle_blocker; readable evidence: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md. No such repair has been made. Original RUNNING lock/owner remain; live gpt-dispatch owns activity. Jev has no result and fallback is ineffective while the two deterministic checks fail. No COMPLETE ACK, adoption or Job completion.
+
+## Historical checkpoint observations
+
+The following observations retain their original time and evidence; the current plan124 paragraph supersedes the former plan123 source-decision blocker.
+
 mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__F1_F2_RESOLVED__TERMINAL_ROUTING_SOURCE_DECISION_REQUIRED
 job_status: JOB4__ACTIVE
 
