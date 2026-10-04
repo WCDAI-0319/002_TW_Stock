@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 124,
+  "version": 125,
   "amendments": [
     {
       "version": 2,
@@ -1508,6 +1508,18 @@
       "invalidated": [],
       "invalidated_checks": [
         "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 125,
+      "parent_plan_sha256": "457cf0a776e9857feac45cd76a0c19b2e04ee4bb3e2846dee86ab873a2c08ee1",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact independently reviewed historical-owner Planner handoff at847638c7 and original semantic source repair ate440da0b consumed separately exactly once at01a05372 and3a3bf06f; refresh only their changed existing selected source predicates after preserved plan124 consumption, without scientific replay or reset.",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/validation/SKILL.md:model_full_regressions"
       ],
       "added": [],
       "subject_unit_id": null
@@ -28444,7 +28456,7 @@
         "tests.test_model_reference_ownership_audit",
         "tests.test_module_dependency_audit"
       ],
-      "fingerprint": "9f96603bcdd7ec90e019b7b2f8b3d1d5687c4536db8f1c0a343172b4421a1533",
+      "fingerprint": "dc2762e6188113490aff79a8ee71066c4303c197eccb6de356a41235dbc51c3a",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -34214,5 +34226,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "457cf0a776e9857feac45cd76a0c19b2e04ee4bb3e2846dee86ab873a2c08ee1"
+  "plan_sha256": "1b4989f47f7d8dba52022da72876bfdd33eda65d6beea12e64b96ebc0b2e58ff"
 }
