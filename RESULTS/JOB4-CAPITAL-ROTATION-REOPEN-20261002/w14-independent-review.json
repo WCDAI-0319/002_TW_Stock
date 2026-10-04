@@ -5,7 +5,7 @@
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "source_identity": "W14_USER_AUTHORIZED_READ_ONLY_INDEPENDENT_REVIEW",
   "requires_model_version": false,
-  "state": "FIRST_PASS_COMPLETE__F1_MATERIAL_FINDING_OPEN",
+  "state": "FIRST_PASS_COMPLETE__F1_OPEN__COST_REGISTRATION_SUCCESSOR_BLOCKED",
   "reviewer": {
     "handle": "/root/w14_independent_review",
     "api_selected_model": "gpt-6.1-sol",
@@ -44,7 +44,7 @@
     {
       "id": "F1",
       "severity": "P1",
-      "state": "OPEN__AUTHORIZED_COST_EXTENSION_IN_PROGRESS",
+      "state": "OPEN__COST_EXTENSION_BLOCKED_BEFORE_REGISTRATION",
       "candidate_id": "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1",
       "cause": "Four-axis nondominated normal-cost tradeoff excluded as original causal control without5/25bps evidence.",
       "exact_pointers": [
@@ -62,5 +62,162 @@
   "job_complete": false,
   "source_certification": false,
   "candidate_adoption": false,
-  "uses_2026_outcomes": false
+  "uses_2026_outcomes": false,
+  "continuation_reviews": [
+    {
+      "handle": "/root/w14_independent_review",
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh",
+      "role": "READ_ONLY",
+      "read_only": true,
+      "reuse_of_original_authorized_reviewer": true,
+      "new_reviewer": false,
+      "writes": false,
+      "tests_or_fixtures_executed": false,
+      "scientific_replay": false,
+      "ref_mutation": false,
+      "subdelegation": false,
+      "main_commit": "d4ea85c658882d6e3a89213fccbc3184354b0633",
+      "plan_publication": "9a50f5d8a3935e38756a025acc912c7e5dbd19a5",
+      "plan_version": 103,
+      "blocker_corroborated": true,
+      "finding_F1_resolved": false,
+      "reviewer_independently_verified_ci": false,
+      "ci_evidence_source": "Original writer verified exact GitHub run37170461447SUCCESS; reviewer received this parent-reported fact.",
+      "report": "Confirmed registration blocker at d4ea85c65; F1 remains OPEN. Cause: execution_planner.py:1056 calls _retry_append_repair without terminal successor arguments. Existing lawful composition at1283 first verifies _terminal_reference_repair then passes replacements and base. Registration compares two legitimately repaired files against older protected bytes and rejects at1135. Independent corroboration on exact published plan103: bare call rejected 'retry append protected bytes drift: tools/execution_planner.py'; terminal-successor verification passed and composed retry verification passed. First rejected overlapping file depends on set iteration. No lawful existing workaround identified: register_work_unit and publication-side validate_transition both funnel through this checked entrypoint at retry_guard.py:101 and274. Completed units cannot be rebound. Hand-appending registration,replacing consumed receipts,or executing without registration bypasses guards. Minimum decision: authorize a fresh narrowly bounded successor repair for tools/execution_planner.py and tests/test_execution_planner.py, exact before/after pins and immutable consumed-proof chain. Compose terminal successor proof at registration,retain all negative guards and add regression coverage. Both existing grants count1/max_consumptions1; neither authorizes another protected-source change. Journal remains25events,comparison unstarted,no5/25bps result. Read-only functions/source inspection,no tests,fixtures,replay,writes or ref changes. CI success parent-reported. Authorization boundary directly from original one-use grant,max_consumptions1.",
+      "exact_code_pointers": [
+        "tools/execution_planner.py:1056",
+        "tools/execution_planner.py:1135",
+        "tools/execution_planner.py:1283",
+        "tools/retry_guard.py:101",
+        "tools/retry_guard.py:274"
+      ],
+      "authorization_git_object": "4b2b1582fe8f709aed80c1aa4903d4b8fce26a46:DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-terminal-reference-authorization.json",
+      "required_new_protected_paths": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py"
+      ],
+      "no_legal_existing_alternate_entrypath_identified": true,
+      "job_complete": false,
+      "exhaustion": false,
+      "source_certification": false,
+      "candidate_adoption": false,
+      "uses_2026_outcomes": false
+    }
+  ],
+  "cost_registration_blocker": {
+    "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+    "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+    "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+    "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+    "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+    "main_commit": "d4ea85c658882d6e3a89213fccbc3184354b0633",
+    "dispatch_commit": "9a50f5d8a3935e38756a025acc912c7e5dbd19a5",
+    "plan_version": 103,
+    "plan_blob": "b5db15a7d3c37b5a0dca427c482eda50ccecdac1",
+    "plan_sha256": "19e85cce9c82f96ad577340dc73dbedebcac6d43d621501d78f2f9d00085766b",
+    "unit_id": "W14_MISSING_SURVIVOR_COST_COMPARISON",
+    "state": "BLOCKED_BEFORE_REGISTRATION_OR_RESERVATION",
+    "reason": "retry append protected bytes drift: tools/execution_planner.py",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\JOB4-CAPITAL-ROTATION-REOPEN-20261002\\diagnose_w14_cost_registration.py\", line 16, in <module>\n    register_work_unit(before,UID,h,'492c665b11a919a885d7326196b14fa6e1dfb31a',row['argv'],ROOT)\n  File \"C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\retry_guard.py\", line 101, in register_work_unit\n    proof=checked_retry_registration(repo,ledger,unit,publication,grant_publication,argv)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py\", line 1056, in checked_retry_registration\n    _retry_append_repair(root,plan,pointer)\n  File \"C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py\", line 1135, in _retry_append_repair\n    raise PlanError('retry append protected bytes drift: ' + relative)\ntools.execution_planner.PlanError: retry append protected bytes drift: tools/execution_planner.py\n",
+    "bounded_repair_scope": {
+      "status": "PASS",
+      "verified_paths": [
+        ".github/workflows/governance.yml",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_execution_planner.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_model_reference_ownership_audit.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tools/execution_planner.py",
+        "tools/model_reference_ownership_audit.py",
+        "tools/retry_guard.py",
+        "tools/skill_router.py"
+      ]
+    },
+    "entrypoint": "tools.execution_planner.checked_retry_registration",
+    "missing_composition": "Direct _retry_append_repair(root,plan,pointer) omits already-verified terminal successor replacements/base used by _bounded_repair_scope.",
+    "retry_journal_sha256": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024",
+    "retry_events": 25,
+    "automatic_retries": 2,
+    "journal_identical_before_after": true,
+    "dispatch_identical_before_after": true,
+    "unit_registered": false,
+    "reservation_made": false,
+    "scientific_command_executed": false,
+    "scientific_outputs_created": false,
+    "original_finding": "F1",
+    "finding_resolved": false,
+    "protected_sources": [
+      {
+        "path": "tools/execution_planner.py",
+        "retry_append_checkpoint_blob": "1da1da003338e7f80873d88699a3144f86f63736",
+        "terminal_reference_checkpoint_blob": "0eb0f3e43866e64ee6fa6a05def4ec7475422188",
+        "current_blob": "0eb0f3e43866e64ee6fa6a05def4ec7475422188"
+      },
+      {
+        "path": "tests/test_execution_planner.py",
+        "retry_append_checkpoint_blob": "c1a76d5108a24d3402636f7b8506f305c326251a",
+        "terminal_reference_checkpoint_blob": "a8ae88f25c5519434ec59741f6b948742918e7d3",
+        "current_blob": "a8ae88f25c5519434ec59741f6b948742918e7d3"
+      }
+    ],
+    "one_use_terminal_reference_grant_count": 1,
+    "existing_consumption_unchanged": true,
+    "allowed_repair_consumptions_exhausted": true,
+    "source_modified": false,
+    "required_decision": "Authorize and publish a narrowly bound same-lock successor repair grant for checked retry-registration proof composition and its negative tests; preserve consumed grants, old source checkpoints, journal, counters and all gates. Existing one-use grant cannot be reused or amended.",
+    "no_legal_bypass": "Current sole registration API and transition validation both call checked_retry_registration; renaming/reusing a DONE unit, monkeypatching or resetting the ledger would bypass authority.",
+    "job_complete": false,
+    "candidate_adoption": false,
+    "source_certification": false,
+    "uses_2026_outcomes": false,
+    "first_observed_error": "retry append protected bytes drift: tests/test_execution_planner.py",
+    "set_iteration_note": "Both overlapping paths differ lawfully from the old retry checkpoint; which one rejects first depends on set iteration."
+  },
+  "next_governance_decision": {
+    "decision": "NEW_EXPLICIT_SAME_LOCK_SUCCESSOR_REPAIR_AUTHORIZATION_REQUIRED",
+    "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+    "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+    "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+    "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+    "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "source_checkpoint": "d4ea85c658882d6e3a89213fccbc3184354b0633",
+    "current_dispatch_publication": "9a50f5d8a3935e38756a025acc912c7e5dbd19a5",
+    "current_plan_version": 103,
+    "current_plan_blob": "b5db15a7d3c37b5a0dca427c482eda50ccecdac1",
+    "current_plan_sha256": "19e85cce9c82f96ad577340dc73dbedebcac6d43d621501d78f2f9d00085766b",
+    "requested_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "purpose": "Compose the exact already-consumed terminal-reference successor proof at checked_retry_registration, and accept a newly explicitly authorized successor only through verified unchanged prior chain, never by replacing old receipt pins.",
+    "required_procedure": "gpt-dispatch publishes a fresh narrowly bound one-use successor authorization; original writer retains this Task/input/base/lock/thread. Existing consumed grant remains count1 and all original proof bytes immutable.",
+    "required_acceptance": [
+      "The current valid compiled unit registers through the existing checked API and existing transition publisher only after all exact successor/old grant proofs pass.",
+      "Missing/foreign/stale/duplicate/altered/unconsumed or twice-consumed successor, protected source drift, journal/counter/ceiling reset and broader mutation all fail closed.",
+      "Affected existing responsibility/governance checks and exact pushed-SHA CI pass before the original INITIAL cost reservation.",
+      "All old DONE receipts, scientific results, model definitions, consumed grants, original lock, G/15/Cash/source-close/PIT/2026/reserved gates remain unchanged."
+    ],
+    "excludes": [
+      "new Task",
+      "new lock",
+      "new writer/reviewer",
+      "preflight rerun",
+      "policy/workflow/Skill edits",
+      "new checker/controller",
+      "grant reuse",
+      "old proof rewrite",
+      "retry reset",
+      "scientific guard relaxation",
+      "Job completion/adoption/Freeze/2026/source certification"
+    ],
+    "source_patch_applied": false,
+    "scientific_attempt_made": false
+  }
 }
