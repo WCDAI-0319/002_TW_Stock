@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_W14_F2_EVIDENCE_RECONCILIATION_AND_JOB4_ONLY_JEV_FALLBACK; SAME_LOCK_CONTINUE; NO_GLOBAL_GOVERNANCE_CHANGE; NO_SECOND_PREFLIGHT
+executor_status: PENDING
+executor_note: F1/F2 resolved and checkpoint1e1bbb6e exactCI37183115332SUCCESS. Need new exact bounded source decision for verified-repair scope and unit-derived Skill/check terminal projection,limited EP/router and two existing tests. Current F2 grant forbids protected-source edits; full terminal gates/CI/ACK remain unverified. OriginalTask/lock/native owner and old65DONE/journal28/counters preserved.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
