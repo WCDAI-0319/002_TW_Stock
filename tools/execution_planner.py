@@ -1142,7 +1142,191 @@ TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py
     'tests/test_execution_planner.py', 'tests/test_workflow_skill_integration_v2.py'}
 
 
-def _terminal_unit_projection_repair(root, plan, proof):
+def _historical_owner_scope_handoff(root, plan, proof):
+    """Carry two separate exact grants through the existing protected source chain."""
+    hp = 'w14_historical_owner_planner_handoff'; sp = 'w14_historical_owner_semantics'
+    publication = proof.get(hp+'_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(hp+'_') for k in proof):
+            raise PlanError('historical owner handoff publication missing')
+        return {}, None, set()
+    from tools.job_controller import _decision_json
+    binding = plan['binding']; folder = 'DATA/Download/'+binding['task_id']+'/'
+    handoff_paths = {'tools/execution_planner.py','tests/test_execution_planner.py'}
+    semantic_paths = {'tools/model_lifecycle_audit.py','tests/test_model_version_audit.py'}
+    activity = {'executor_status','executor_note','executor_checkpoint'}
+    state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+
+    def at(commit, path): return _decision_json(_exact_object(root,commit,path))
+    def state(commit): return skill_router._parse_metadata(_exact_object(root,commit,state_path))
+    def blob(commit, path):
+        _exact_object(root,commit,path)
+        return _git(root,'rev-parse',commit+':'+path)
+    def parents(commit): return re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M)
+    def unchanged(left, right, omitted=()):
+        return {k:v for k,v in left.items() if k not in omitted} == {k:v for k,v in right.items() if k not in omitted}
+    def authority(prefix, commit, filename, kind, paths):
+        path = folder+filename
+        grant = at(commit,path); original_blob = blob(commit,path); published = state(commit)
+        permit = grant.get('one_time_bounded_repair',{}); allowed = permit.get('allowed_main_paths',[])
+        if (proof.get(prefix+'_grant') != path or original_blob != proof.get(prefix+'_original_authorization_blob')
+                or type(grant.get('schema_version')) is not int or grant['schema_version'] != 1
+                or grant.get('kind') != kind or not grant.get('authorization_id')
+                or grant['authorization_id'] != proof.get(prefix+'_authorization_id')
+                or grant.get('user_authority',{}).get('source') != 'DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('approved_context')
+                or grant.get('consumption') != {'count':0} or type(grant['consumption']['count']) is not int
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions'] != 1 or len(allowed) != 2 or set(allowed) != paths
+                or any(grant.get('continuation',{}).get(k) is not True for k in
+                    ('same_task','same_lock','same_writer','same_reviewer','no_second_preflight','no_retry_reset'))):
+            raise PlanError('historical owner exact two-file authority mismatch')
+        for key in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout'):
+            if grant.get(key) != binding[key]: raise PlanError('historical owner foreign binding: '+key)
+        if grant.get('original_lock_commit') != proof.get('dispatch_lock_commit'):
+            raise PlanError('historical owner original lock mismatch')
+        expected = {'status':'RUNNING','task_id':binding['task_id'],'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+            'execution_checkout':binding['execution_checkout']}
+        if (any(published.get(k) != v for k,v in expected.items())
+                or blob(commit,'CENTRAL/CODEX_INPUT.md') != binding['input_blob']):
+            raise PlanError('historical owner publication task/input mismatch')
+        pin = grant.get('current_plan',{}); original = at(pin.get('publication_commit'),pin.get('path'))
+        verify_plan(original)
+        if (set(pin) != {'path','version','blob','sha256','publication_commit'}
+                or type(pin.get('version')) is not int or pin['path'] != 'TEMPORARY/'+binding['task_id']+'/execution-plan.json'
+                or pin['path'] != published.get('execution_plan_path')
+                or blob(commit,pin['path']) != pin['blob'] or blob(pin['publication_commit'],pin['path']) != pin['blob']
+                or pin['blob'] != published.get('execution_plan_blob') or str(pin['version']) != published.get('execution_plan_version')
+                or pin['sha256'] != published.get('execution_plan_sha256')
+                or original['plan_sha256'] != pin['sha256'] or original['version'] != pin['version'] or original['binding'] != binding):
+            raise PlanError('historical owner sealed plan mismatch')
+        for key in ('goal','priorities','authority_envelope','hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan','units'):
+            if plan[key] != original[key]: raise PlanError('historical owner original authority/units changed')
+        if (plan['ledger']['executions'][:len(original['ledger']['executions'])] != original['ledger']['executions']
+                or any(plan['ledger']['units'].get(k) != v for k,v in original['ledger']['units'].items() if v.get('state') == 'DONE')
+                or any(plan['ledger'].get(k) != original['ledger'].get(k) for k in ('artifacts','retry_binding'))):
+            raise PlanError('historical owner original DONE/artifact/retry evidence changed')
+        return grant, original_blob, published, path
+
+    def consumption(prefix, commit, grant, original_blob, published, path, paths, expected_source_parent):
+        receipt = at(commit,path); record = receipt.get('consumption',{}); consumed = state(commit)
+        parent = record.get('expected_dispatch_head'); parent_state = state(parent)
+        fields = {prefix+s for s in ('_grant_blob','_grant_consumed','_original_authorization_blob','_grant_publication_commit','_checkpoint')}
+        if (parents(commit) != [parent] or parent_state.get('executor_status') != 'ACTIVE'
+                or consumed.get('executor_status') != 'ACTIVE'
+                or not unchanged(parent_state,published,activity)
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines()) != {state_path,path}
+                or not unchanged(consumed,parent_state,fields)
+                or not unchanged(receipt,grant,{'consumption'})
+                or type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != original_blob
+                or blob(commit,path) != proof.get(prefix+'_grant_blob')
+                or consumed.get(prefix+'_grant_blob') != proof[prefix+'_grant_blob']
+                or consumed.get(prefix+'_grant_consumed') != 'true'
+                or consumed.get(prefix+'_original_authorization_blob') != original_blob
+                or consumed.get(prefix+'_grant_publication_commit') != proof[prefix+'_grant_publication_commit']):
+            raise PlanError('historical owner exact one-use/prior state mismatch')
+        for key,value in parent_state.items():
+            if key.endswith('_grant') and key != prefix+'_grant' and blob(parent,value) != blob(commit,value):
+                raise PlanError('historical owner prior grant rewritten')
+        if (blob(commit,'CENTRAL/CODEX_INPUT.md') != binding['input_blob']
+                or blob(commit,grant['current_plan']['path']) != grant['current_plan']['blob']):
+            raise PlanError('historical owner original input/plan changed at consumption')
+        checkpoint = record.get('main_checkpoint'); _exact_object(root,checkpoint,'tools/execution_planner.py')
+        before = record.get('source_before_git_blobs',{}); after = record.get('source_after_git_blobs',{})
+        changed = record.get('changed_main_paths',[])
+        if (parents(checkpoint) != [expected_source_parent] or len(changed) != 2 or set(changed) != paths
+                or set(_git(root,'diff','--name-only',expected_source_parent,checkpoint).splitlines()) != paths
+                or consumed.get(prefix+'_checkpoint') != checkpoint or set(before) != paths or set(after) != paths):
+            raise PlanError('historical owner exact checkpoint/source scope mismatch')
+        for relative in paths:
+            if (blob(expected_source_parent,relative) != before[relative]
+                    or blob(checkpoint,relative) != after[relative] or (Path(root)/relative).is_symlink()):
+                raise PlanError('historical owner checkpoint source identity mismatch: '+relative)
+        return after, checkpoint, consumed, parent
+
+    try:
+        hg,hblob,hstate,hpath = authority(hp,publication,'w14-historical-owner-planner-scope-handoff-authorization.json',
+            'USER_EXPLICIT_SAME_LOCK_BOUNDED_PLANNER_SCOPE_HANDOFF',handoff_paths)
+        prerequisite = hg.get('prerequisite_authority',{}); semantic_publication = proof.get(sp+'_grant_publication_commit')
+        sg,sblob,sstate,spath = authority(sp,semantic_publication,'w14-historical-owner-semantics-repair-authorization.json',
+            'USER_EXPLICIT_SAME_LOCK_BOUNDED_LIFECYCLE_SEMANTICS_REPAIR',semantic_paths)
+        reference = prerequisite.get('blob','')
+        if (prerequisite.get('path') != spath or prerequisite.get('authorization_id') != sg['authorization_id']
+                or prerequisite.get('publication_commit') != semantic_publication
+                or type(prerequisite.get('required_consumption_before_handoff')) is not int
+                or prerequisite['required_consumption_before_handoff'] != 0
+                or not re.fullmatch(r'[0-9a-f]{8,40}',reference)
+                or _git(root,'rev-parse','--verify',reference+'^{blob}') != sblob
+                or blob(publication,spath) != sblob or sg['current_plan'] != hg['current_plan']):
+            raise PlanError('historical owner exact unconsumed prerequisite mismatch')
+        for relative in semantic_paths:
+            if blob(sg['observed_main_head'],relative) != blob(hg['observed_main_head'],relative):
+                raise PlanError('historical owner prerequisite source drift: '+relative)
+        semantic_fields = {sp+s for s in ('_grant','_authorization_id','_grant_consumed','_observed_main_head','_pending_dispatch_head')}
+        semantic_pending = sg['pending_dispatch_head']; pending_state = state(semantic_pending)
+        semantic_parents = parents(semantic_publication)
+        if len(semantic_parents) != 1:
+            raise PlanError('historical owner semantics activation parent missing')
+        semantic_grant_publication = semantic_parents[0]
+        if (parents(semantic_grant_publication) != [semantic_pending]
+                or set(_git(root,'diff','--name-only',semantic_pending,semantic_grant_publication).splitlines()) != {spath}
+                or blob(semantic_grant_publication,spath) != sblob
+                or not unchanged(state(semantic_grant_publication),pending_state)
+                or pending_state.get('executor_status') != 'PENDING'
+                or sstate.get('executor_status') != 'ACTIVE'
+                or set(_git(root,'diff','--name-only',semantic_grant_publication,semantic_publication).splitlines()) != {state_path}
+                or not unchanged(sstate,pending_state,semantic_fields|activity)):
+            raise PlanError('historical owner semantics publication parent/scope mismatch')
+        for suffix,value in (('_grant',spath),('_authorization_id',sg['authorization_id']),('_grant_consumed','false'),
+                ('_observed_main_head',sg['observed_main_head']),('_pending_dispatch_head',semantic_pending)):
+            if sstate.get(sp+suffix) != value or hstate.get(sp+suffix) != value:
+                raise PlanError('historical owner original semantics state mismatch')
+        pending = hg['pending_dispatch_head']; activation = proof.get(hp+'_activation_commit'); activated = state(activation)
+        if (parents(publication) != [pending] or set(_git(root,'diff','--name-only',pending,publication).splitlines()) != {hpath}
+                or not unchanged(hstate,state(pending)) or state(pending).get('executor_status') != 'PENDING'
+                or set(_git(root,'diff','--name-only',semantic_publication,pending).splitlines()) - {state_path}
+                or not unchanged(hstate,sstate,activity)
+                or parents(activation) != [publication]
+                or set(_git(root,'diff','--name-only',publication,activation).splitlines()) != {state_path}
+                or activated.get('executor_status') != 'ACTIVE'
+                or not unchanged(activated,hstate,activity|{hp+s for s in ('_grant','_authorization_id','_grant_consumed','_observed_main_head','_pending_dispatch_head')})):
+            raise PlanError('historical owner coordinator activation/pending mismatch')
+        for suffix,value in (('_grant',hpath),('_authorization_id',hg['authorization_id']),('_grant_consumed','false'),
+                ('_observed_main_head',hg['observed_main_head']),('_pending_dispatch_head',pending)):
+            if activated.get(hp+suffix) != value: raise PlanError('historical owner activation binding mismatch')
+        hc = proof.get(hp+'_consumption_commit')
+        replacements,checkpoint,consumed,parent = consumption(hp,hc,hg,hblob,activated,hpath,handoff_paths,hg['observed_main_head'])
+        if (set(_git(root,'diff','--name-only',activation,parent).splitlines()) - {state_path}
+                or blob(hc,spath) != sblob):
+            raise PlanError('historical owner handoff consumed the prerequisite')
+        pins = hg['one_time_bounded_repair'].get('expected_current_blobs',{})
+        if set(pins) != handoff_paths or any(blob(hg['observed_main_head'],p) != pins[p] for p in handoff_paths):
+            raise PlanError('historical owner handoff before-source pins mismatch')
+        sc = proof.get(sp+'_consumption_commit')
+        if sc:
+            semantic_after,_,_,semantic_parent = consumption(sp,sc,sg,sblob,consumed,spath,semantic_paths,checkpoint)
+            if (set(_git(root,'diff','--name-only',hc,semantic_parent).splitlines()) - {state_path}
+                    or blob(semantic_parent,spath) != sblob):
+                raise PlanError('historical owner semantics one-use parent mismatch')
+            replacements.update(semantic_after)
+        else:
+            if (any(k in proof for k in (sp+'_checkpoint',sp+'_grant_blob'))
+                    or proof.get(sp+'_grant_consumed') not in (None,'false')
+                    or consumed.get(sp+'_grant_consumed') != 'false'):
+                raise PlanError('historical owner semantics consumption proof missing')
+            replacements.update({p:blob(sg['observed_main_head'],p) for p in semantic_paths})
+        for relative,expected in replacements.items():
+            if (Path(root)/relative).is_symlink() or _git(root,'hash-object','--path='+relative,relative) != expected:
+                raise PlanError('historical owner protected source drift: '+relative)
+        return replacements,hg['observed_main_head'],handoff_paths|semantic_paths
+    except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
+        if isinstance(error,PlanError): raise
+        raise PlanError('historical owner scope proof unavailable/invalid: '+str(error)) from error
+
+
+def _terminal_unit_projection_repair(root, plan, proof, *, replacements=None, replacement_base=None):
     """Verify the exact F3 successor before admitting any of its source bytes."""
     prefix = 'w14_f3_terminal_unit_projection'
     publication = proof.get(prefix + '_grant_publication_commit')
@@ -1252,10 +1436,10 @@ def _terminal_unit_projection_repair(root, plan, proof):
             if (before[relative] != original_blob or pins[relative].get('git_blob') != original_blob
                     or pins[relative].get('sha256_git_bytes') != hashlib.sha256(raw).hexdigest()
                     or _git(root,'rev-parse',checkpoint+':'+relative) != after[relative]
-                    or _git(root,'hash-object','--path='+relative,relative) != after[relative]
+                    or _git(root,'hash-object','--path='+relative,relative) != _successor_source_blob(root,relative,after[relative],replacements or {},replacement_base)
                     or (Path(root)/relative).is_symlink()):
                 raise PlanError('terminal unit projection protected source drift: '+relative)
-        return after, observed, paths
+        return {p:_successor_source_blob(root,p,b,replacements or {},replacement_base) for p,b in after.items()}, observed, paths
     except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
         if isinstance(error,PlanError): raise
         raise PlanError('terminal unit projection proof unavailable/invalid: '+str(error)) from error
@@ -1508,7 +1692,8 @@ def _terminal_reference_repair(root, plan, proof):
         replacements = {}; before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
         if set(before) != TERMINAL_REFERENCE_PATHS or set(after) != TERMINAL_REFERENCE_PATHS:
             raise PlanError('terminal reference exact source pins incomplete')
-        f3,f3_base,_=_terminal_unit_projection_repair(root,plan,proof)
+        historical,historical_base,historical_paths=_historical_owner_scope_handoff(root,plan,proof)
+        f3,f3_base,_=_terminal_unit_projection_repair(root,plan,proof,replacements=historical,replacement_base=historical_base)
         successor,successor_base,_=_retry_registration_successor_repair(root,plan,proof,replacements=f3,replacement_base=f3_base)
         for relative in TERMINAL_REFERENCE_PATHS:
             expected=after[relative]
@@ -1523,7 +1708,8 @@ def _terminal_reference_repair(root, plan, proof):
                     or (Path(root)/relative).is_symlink()):
                 raise PlanError('terminal reference protected source drift: ' + relative)
             replacements[relative] = expected
-        return replacements, observed, TERMINAL_REFERENCE_PATHS
+        replacements.update({p:b for p,b in historical.items() if p not in replacements})
+        return replacements, observed, TERMINAL_REFERENCE_PATHS | historical_paths
     except (subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
         if isinstance(error, PlanError): raise
         raise PlanError('terminal reference receipt unavailable/invalid: ' + str(error)) from error

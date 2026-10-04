@@ -1279,6 +1279,176 @@ class TerminalUnitProjectionGrantTests(unittest.TestCase):
                 planner._terminal_unit_projection_repair(self.root,plan,self.proof)
 
 
+class HistoricalOwnerScopeHandoffTests(unittest.TestCase):
+    """Real Git successor objects preserve the F3 chain and two separate grants."""
+    def setUp(self):
+        self.old = TerminalUnitProjectionGrantTests(); self.old.setUp()
+        self.addCleanup(self.old.doCleanups)
+        self.fixture = self.old.fixture; self.root = self.old.root; self.plan = self.old.plan
+        self.prefix = 'w14_historical_owner_planner_handoff'
+        self.semantic_prefix = 'w14_historical_owner_semantics'
+        self.paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+        self.semantic_paths = {'tools/model_lifecycle_audit.py', 'tests/test_model_version_audit.py'}
+        self.fixture.git('read-tree', self.old.checkpoint)
+        for path in self.semantic_paths: self.fixture.save(path, 'original lifecycle source\n')
+        self.fixture.git('add', *sorted(self.semantic_paths))
+        self.observed = self.fixture.git('commit-tree', self.fixture.git('write-tree'), '-p', self.old.checkpoint, '-m', 'unchanged semantic source')
+        self.state = copy.deepcopy(self.old.state); self.state['executor_status'] = 'PENDING'
+        self.pending = self.control(self.old.proof[self.old.prefix+'_consumption_commit'], {})
+        b = self.plan['binding']; ref = self.old.grant['current_plan']
+        self.semantic_path = 'DATA/Download/'+b['task_id']+'/w14-historical-owner-semantics-repair-authorization.json'
+        self.path = 'DATA/Download/'+b['task_id']+'/w14-historical-owner-planner-scope-handoff-authorization.json'
+        def grant(kind, ident, paths, pending):
+            return dict(schema_version=1, kind=kind, authorization_id=ident,
+                **{k:b[k] for k in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout')},
+                original_lock_commit=self.fixture.lock, observed_main_head=self.observed, pending_dispatch_head=pending,
+                current_plan=copy.deepcopy(ref), user_authority=dict(source='DIRECT_USER_MESSAGE',approved_context='Exact original same-lock repair.'),
+                one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(paths)),
+                continuation=dict(same_task=True,same_lock=True,same_writer=True,same_reviewer=True,no_second_preflight=True,no_retry_reset=True),
+                consumption=dict(count=0))
+        self.semantic = grant('USER_EXPLICIT_SAME_LOCK_BOUNDED_LIFECYCLE_SEMANTICS_REPAIR', 'SEMANTICS', self.semantic_paths, self.pending)
+        semantic_values={self.semantic_path:self.semantic}
+        if getattr(self,'tamper_semantic_publication',False):semantic_values['DATA/Download/foreign.json']={'extra':True}
+        self.semantic_grant_publication = self.control(self.pending, semantic_values)
+        self.state['executor_status'] = 'ACTIVE'
+        if getattr(self,'tamper_semantic_state',False):self.state['retry_accounting_b64']='reset-counter-evidence'
+        self.state.update({self.semantic_prefix+'_grant':self.semantic_path,self.semantic_prefix+'_authorization_id':'SEMANTICS',
+            self.semantic_prefix+'_grant_consumed':'false',self.semantic_prefix+'_observed_main_head':self.observed,
+            self.semantic_prefix+'_pending_dispatch_head':self.pending})
+        activation_values={'DATA/Download/foreign-activation.json':{'extra':True}} if getattr(self,'tamper_semantic_activation',False) else {}
+        self.semantic_publication = self.control(self.semantic_grant_publication, activation_values)
+        self.semantic_blob = self.fixture.git('rev-parse', self.semantic_publication+':'+self.semantic_path)
+        self.state['executor_status'] = 'PENDING'
+        self.handoff_pending = self.control(self.semantic_publication,{})
+        self.grant = grant('USER_EXPLICIT_SAME_LOCK_BOUNDED_PLANNER_SCOPE_HANDOFF', 'HANDOFF', self.paths, self.handoff_pending)
+        self.grant['prerequisite_authority'] = dict(path=self.semantic_path,authorization_id='SEMANTICS',publication_commit=self.semantic_publication,
+            blob=self.semantic_blob[:8],required_consumption_before_handoff=0)
+        self.grant['one_time_bounded_repair']['expected_current_blobs'] = {p:self.fixture.git('rev-parse',self.observed+':'+p) for p in self.paths}
+        self.publication = self.control(self.handoff_pending, {self.path:self.grant})
+        self.original_blob = self.fixture.git('rev-parse',self.publication+':'+self.path)
+        self.state.update(executor_status='ACTIVE', **{self.prefix+'_grant':self.path,self.prefix+'_authorization_id':'HANDOFF',
+            self.prefix+'_grant_consumed':'false',self.prefix+'_observed_main_head':self.observed,
+            self.prefix+'_pending_dispatch_head':self.handoff_pending})
+        self.activation = self.control(self.publication,{})
+        self.fixture.git('read-tree', self.observed)
+        for path in self.paths:self.fixture.save(path,'checked handoff source\n')
+        self.fixture.git('add',*sorted(self.paths))
+        self.checkpoint = self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',self.observed,'-m','exact handoff source')
+        self.receipt = copy.deepcopy(self.grant)
+        self.receipt['consumption'] = dict(count=1,original_authorization_blob=self.original_blob,expected_dispatch_head=self.activation,
+            main_checkpoint=self.checkpoint,changed_main_paths=sorted(self.paths),
+            source_before_git_blobs=self.grant['one_time_bounded_repair']['expected_current_blobs'],
+            source_after_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in self.paths})
+        self.proof = {**self.old.proof, self.prefix+'_grant':self.path,self.prefix+'_grant_publication_commit':self.publication,
+            self.prefix+'_activation_commit':self.activation,self.prefix+'_original_authorization_blob':self.original_blob,
+            self.prefix+'_authorization_id':'HANDOFF',self.semantic_prefix+'_grant':self.semantic_path,
+            self.semantic_prefix+'_grant_publication_commit':self.semantic_publication,self.semantic_prefix+'_original_authorization_blob':self.semantic_blob,
+            self.semantic_prefix+'_authorization_id':'SEMANTICS'}
+        self.republish()
+
+    def control(self,parent,values):
+        self.fixture.git('read-tree',parent)
+        for path,value in values.items():self.fixture.save(path,json.dumps(value,indent=2)+'\n')
+        self.fixture.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+        self.fixture.git('add','CENTRAL/CODEX_JOB_STATE.md',*values)
+        return self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',parent,'-m','exact control fixture')
+
+    def republish(self):
+        self.fixture.save(self.path,json.dumps(self.receipt,indent=2)+'\n')
+        blob=self.fixture.git('hash-object','-w',self.path)
+        self.state.update({self.prefix+'_grant_blob':blob,self.prefix+'_grant_consumed':'true',
+            self.prefix+'_original_authorization_blob':self.original_blob,self.prefix+'_grant_publication_commit':self.publication,
+            self.prefix+'_checkpoint':self.checkpoint})
+        commit=self.control(self.activation,{self.path:self.receipt})
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':commit})
+
+    def verify(self,proof=None,plan=None):
+        return planner._terminal_reference_repair(self.root,plan or self.plan,proof or self.proof)
+
+    def test_exact_handoff_carries_only_prior_two_file_scope_and_preserves_f3(self):
+        try:replacements,_,paths=self.verify()
+        except planner.PlanError as error:self.fail('Exact handoff rejected: '+str(error))
+        self.assertEqual(set(planner.TERMINAL_REFERENCE_PATHS)|self.semantic_paths,paths)
+        for path in self.paths:self.assertEqual(self.receipt['consumption']['source_after_git_blobs'][path],replacements[path])
+        self.assertEqual({'count':0},json.loads(self.fixture.git('show',self.proof[self.prefix+'_consumption_commit']+':'+self.semantic_path))['consumption'])
+
+    def test_superset_missing_source_pins_wrong_checkpoint_and_multiple_consumption_reject(self):
+        original=copy.deepcopy(self.receipt)
+        for change in ('extra','missing','checkpoint','count','bool'):
+            self.receipt=copy.deepcopy(original);r=self.receipt['consumption']
+            if change=='extra':r['changed_main_paths'].append('tools/foreign.py')
+            if change=='missing':r['source_after_git_blobs'].pop('tools/execution_planner.py')
+            if change=='checkpoint':r['main_checkpoint']=self.observed
+            if change=='count':r['count']=2
+            if change=='bool':r['count']=True
+            self.republish()
+            with self.subTest(change=change),self.assertRaises(planner.PlanError):self.verify()
+
+    def test_foreign_binding_wrong_plan_and_missing_original_proof_reject(self):
+        for field in ('dispatch_lock_commit',self.prefix+'_activation_commit',self.semantic_prefix+'_original_authorization_blob',self.semantic_prefix+'_grant_publication_commit'):
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):self.verify({**self.proof,field:'c'*40})
+        for field in ('input_blob','base_commit','executor_thread_id','task_id'):
+            plan=copy.deepcopy(self.plan);plan['binding'][field]='foreign'
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):self.verify(plan=plan)
+        plan=copy.deepcopy(self.plan);plan['units'][0]['goal']='altered original unit'
+        with self.assertRaises(planner.PlanError):self.verify(plan=plan)
+
+    def test_source_drift_and_already_consumed_original_grant_reject(self):
+        for path in self.paths|self.semantic_paths:
+            saved=(self.root/path).read_text();self.fixture.save(path,'unproved drift\n')
+            with self.subTest(path=path),self.assertRaises(planner.PlanError):self.verify()
+            self.fixture.save(path,saved)
+        self.state[self.semantic_prefix+'_grant_consumed']='true';self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def consume_semantics(self):
+        parent=self.proof[self.prefix+'_consumption_commit']
+        self.fixture.git('read-tree',self.checkpoint)
+        for path in self.semantic_paths:self.fixture.save(path,'checked lifecycle semantics source\n')
+        self.fixture.git('add',*sorted(self.semantic_paths))
+        self.semantic_checkpoint=self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',self.checkpoint,'-m','exact semantic source')
+        self.semantic_receipt=copy.deepcopy(self.semantic)
+        self.semantic_receipt['consumption']=dict(count=1,original_authorization_blob=self.semantic_blob,expected_dispatch_head=parent,
+            main_checkpoint=self.semantic_checkpoint,changed_main_paths=sorted(self.semantic_paths),
+            source_before_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in self.semantic_paths},
+            source_after_git_blobs={p:self.fixture.git('rev-parse',self.semantic_checkpoint+':'+p) for p in self.semantic_paths})
+        self.republish_semantics(parent)
+
+    def republish_semantics(self,parent):
+        self.fixture.save(self.semantic_path,json.dumps(self.semantic_receipt,indent=2)+'\n')
+        blob=self.fixture.git('hash-object','-w',self.semantic_path)
+        self.state.update({self.semantic_prefix+'_grant_blob':blob,self.semantic_prefix+'_grant_consumed':'true',
+            self.semantic_prefix+'_original_authorization_blob':self.semantic_blob,
+            self.semantic_prefix+'_grant_publication_commit':self.semantic_publication,self.semantic_prefix+'_checkpoint':self.semantic_checkpoint})
+        self.proof.update({self.semantic_prefix+'_grant_blob':blob,self.semantic_prefix+'_consumption_commit':self.control(parent,{self.semantic_path:self.semantic_receipt})})
+
+    def test_original_semantics_grant_remains_separately_consumable_once(self):
+        self.consume_semantics()
+        replacements,_,paths=self.verify()
+        self.assertEqual(set(planner.TERMINAL_REFERENCE_PATHS)|self.semantic_paths,paths)
+        for path in self.semantic_paths:self.assertEqual(self.semantic_receipt['consumption']['source_after_git_blobs'][path],replacements[path])
+
+    def test_semantic_consumption_wrong_count_parent_hash_or_extra_path_reject(self):
+        self.consume_semantics();original=copy.deepcopy(self.semantic_receipt)
+        parent=self.proof[self.prefix+'_consumption_commit']
+        for change in ('count','parent','hash','extra','immutable'):
+            self.semantic_receipt=copy.deepcopy(original);r=self.semantic_receipt['consumption']
+            if change=='count':r['count']=2
+            if change=='parent':r['main_checkpoint']=self.checkpoint
+            if change=='hash':r['source_before_git_blobs']['tools/model_lifecycle_audit.py']='d'*40
+            if change=='extra':r['changed_main_paths'].append('tools/foreign.py')
+            if change=='immutable':self.semantic_receipt['one_time_bounded_repair']['allowed_main_paths'].append('tools/foreign.py')
+            self.republish_semantics(parent)
+            with self.subTest(change=change),self.assertRaises(planner.PlanError):self.verify()
+
+    def test_two_stage_semantics_publication_rejects_extra_tree_delta_or_counter_reset(self):
+        for flag in ('tamper_semantic_publication','tamper_semantic_activation','tamper_semantic_state'):
+            fixture=HistoricalOwnerScopeHandoffTests();setattr(fixture,flag,True);fixture.setUp()
+            self.addCleanup(fixture.doCleanups)
+            with self.subTest(flag=flag),self.assertRaisesRegex(planner.PlanError,'semantics publication parent/scope mismatch'):
+                fixture.verify()
+
+
 class CheckedRetryRegistrationCompositionTests(unittest.TestCase):
     def test_checked_entrypoint_forwards_only_verified_terminal_successor(self):
         fixture=RetryAppendAuthorityTests();fixture.setUp();self.addCleanup(fixture.tearDown)
