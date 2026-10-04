@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_SUCCESSOR_REPAIR_AUTHORIZATION",
+  "authorization_id": "JOB4_W14_RETRY_REGISTRATION_SUCCESSOR_REPAIR_20261004",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "observed_main_head": "1a9a42f45a46b869ea8f77c69ed265390a7b51c4",
+  "pending_dispatch_head": "122a7ae332f4aea7dce4b5a4fae2f8ac0dfa6f34",
+  "scientific_source_checkpoint": "d4ea85c658882d6e3a89213fccbc3184354b0633",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "publication_commit": "9a50f5d8a3935e38756a025acc912c7e5dbd19a5",
+    "version": 103,
+    "blob": "b5db15a7d3c37b5a0dca427c482eda50ccecdac1",
+    "sha256": "19e85cce9c82f96ad577340dc73dbedebcac6d43d621501d78f2f9d00085766b"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Approve exactly the proposed same-lock two-file successor-proof repair required to register the W14 F1 missing-survivor 5/25bps cost extension. Preserve all prior consumed grants, retry journal events/counters/ceilings, scientific results, Task/input/base/lock/thread, single writer/reviewer and reserved gates."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "purpose": "Compose the already-consumed terminal-reference successor proof inside checked_retry_registration so the new explicitly authorized W14 cost work unit can register only after the complete prior repair chain validates.",
+    "required_semantics": [
+      "Preserve the existing consumed terminal-reference grant at count1 and all old proof bytes as immutable history.",
+      "Preserve the retry journal at its existing prefix and preserve automatic retry counters and ceilings.",
+      "Verify the lawful terminal-reference successor composition before accepting the new W14 work-unit registration.",
+      "Missing, foreign, stale, duplicate, altered, unconsumed or twice-consumed successor proof must fail closed.",
+      "Protected-source drift, journal/counter reset, broader mutation, grant reuse or old-proof rewrite must fail closed.",
+      "Do not alter policy, workflow, Skill routing, permissions, scientific definitions, G/15/Cash/source-close guards, PIT qualification, Freeze, 2026 or adoption gates."
+    ],
+    "acceptance": [
+      "The current valid W14_MISSING_SURVIVOR_COST_COMPARISON unit registers through the existing checked API and existing transition publisher only after exact successor and prior-grant proofs pass.",
+      "Negative tests cover stale/foreign/altered/missing/duplicate/twice-consumed successor proof, protected-source drift and retry-state reset.",
+      "Affected responsibility/governance tests and exact pushed-SHA CI pass before the scientific INITIAL reservation.",
+      "Only after that may the original writer run the unchanged-definition 5/25bps two-case extension, integrate evidence/disposition, and return the same authorized read-only reviewer for recheck."
+    ]
+  },
+  "forbidden": [
+    "new Task or lock",
+    "new writer or reviewer",
+    "acquisition preflight rerun",
+    "policy/workflow/Skill edits",
+    "new checker or controller",
+    "reuse or mutation of prior one-use grants",
+    "rewrite of historical receipts or proof pins",
+    "retry-budget reset",
+    "scientific guard relaxation",
+    "Candidate adoption or Freeze",
+    "Job5/Job6 or 2026 access",
+    "source/PIT certification by assertion",
+    "broad governance repair"
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 0
+  }
+}
