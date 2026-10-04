@@ -74,6 +74,32 @@
     "preserve_job4_only_jev_fallback": true
   },
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "7516d75fce9ba2601b2b4c3ab7573e9f71f0c321",
+    "expected_dispatch_head": "3cf6eb4a2c27330a16693103e99f3949972c3997",
+    "consumed_at_utc": "2026-10-04T12:21:05.871860+00:00",
+    "main_checkpoint": "cfa924e67803248e816328548e3a92fa8dda222c",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/execution_planner.py",
+      "tools/skill_router.py"
+    ],
+    "source_before_git_blobs": {
+      "tools/execution_planner.py": "523e59bf2e4c3ae8c82b43323d7718b6322359df",
+      "tools/skill_router.py": "e6815dce668a0aea731c2a4c83e3ed1294b9761c",
+      "tests/test_execution_planner.py": "15dc1b0bf170973c9c074b65f0a7b19d422bc98c",
+      "tests/test_workflow_skill_integration_v2.py": "2cecab9aba12670b7b8b187e7d11e71c6a39305f"
+    },
+    "source_after_git_blobs": {
+      "tools/execution_planner.py": "901eada310720f0a26f524d0d9e6de8adf88b0dd",
+      "tests/test_workflow_skill_integration_v2.py": "90a705cddda17a8bfa0be1bf984ebf7948110448",
+      "tools/skill_router.py": "d82ea75326502684f7d0bc535fbd3cb7084b2bee",
+      "tests/test_execution_planner.py": "0ab95b1962cbeec375cf5cd89060efd352b72d4e"
+    },
+    "no_preflight": true,
+    "no_new_writer": true,
+    "no_new_reviewer": true,
+    "no_retry_reset": true
   }
 }
