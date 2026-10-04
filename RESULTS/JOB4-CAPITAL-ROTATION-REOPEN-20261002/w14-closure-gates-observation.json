@@ -1,0 +1,170 @@
+{
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "unit_id": "W14_CLOSURE_GATES_OBSERVATION",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "source_identity": "W14_CLOSURE_GATE_OBSERVATION",
+  "requires_model_version": false,
+  "state": "LOCAL_EVIDENCE_PRESERVED__BOUND_MODEL_EVIDENCE_DECISION_AND_JEV_DEPENDENCY_REMAIN",
+  "records": [
+    {
+      "source_identity": "W14_REQUIRED_CLOSURE_GATES",
+      "requires_model_version": false,
+      "state": "PRECISE_MODEL_EVIDENCE_DECISION_AND_REQUIRED_JEV_DEPENDENCY_REMAIN",
+      "scientific_F1_resolution_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+      "complete_cost_evidence": true,
+      "source_formation_component": "PASS",
+      "reverse_completeness_manual": "FAIL",
+      "unbound_candidate_deltas": 410,
+      "blocker_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+      "model_composition_writer_state": "OPEN",
+      "terminal_exact_SHA_CI": false,
+      "terminal_ACK": false,
+      "job_complete": false
+    }
+  ],
+  "source_references": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "2e83a7f8c6b10ef6ed628930379573bd542389b0d63147e971bc6aa8eadbc183"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d54ff1d660561f1a69a8aafc87a9d9f5ae0352f7a901846036da430d126bdf0d"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "91ac98a8fbe18eaf02120b959e9c7a635211000283ac538f31871c2fb3d168ae"
+    },
+    {
+      "path": "CENTRAL/ROADMAP.md",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3"
+    },
+    {
+      "path": "SKILLS/validation/SKILL.md",
+      "hash_mode": "UTF8_LF",
+      "sha256": "67568ff91ccbcccabb23eb8b1588c61ea1cda6c34540caed9576b3cb5e6a468f"
+    }
+  ],
+  "deterministic_lifecycle_blocker": {
+    "rule": "tools/model_lifecycle_audit.py#audit_terminal_lifecycle",
+    "changed_key": "canonical_candidate_snapshot",
+    "unbound_candidate_deltas": 410,
+    "unbound_by_snapshot": {
+      "MODEL/modules/Select/V16/MODULE_VERSION.json": 82,
+      "MODEL/modules/Entry/V19/MODULE_VERSION.json": 82,
+      "MODEL/modules/Exit/V24/MODULE_VERSION.json": 82,
+      "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": 82,
+      "MODEL/modules/Sizing/V22/MODULE_VERSION.json": 82
+    },
+    "exact_issue": "Every changed (snapshot,candidate_id) requires an actual event binding. Current one-event F1 transaction covers only one Candidate,while all83 references changed in each of five downstream snapshots.",
+    "current_EVENT_TYPES_has_reference_rebinding": false,
+    "synthetic_economic_events_allowed": false,
+    "historical_slim_tag_is_not_general_reference_rebinding": true,
+    "four_normal_model_audits_do_not_replace_full_reverse_completeness": true,
+    "full_terminal_lifecycle_executed": false,
+    "later_successors_cannot_repair_missing_historical_binding": true
+  },
+  "precise_needed_decision": {
+    "state": "REQUIRED__NO_MODEL_OR_GOVERNANCE_REPAIR_AUTHORIZATION_INFERRED",
+    "question": "Coordinator must decide a truthful bounded correction of only the NEW F1 model/evidence transaction under existing event semantics,or separately decide the governance design conflict. No validator/Planner/workflow/Skill/gate edit is authorized by continuation.",
+    "own_new_snapshot_paths": [
+      "MODEL/modules/Select/V16/MODULE_VERSION.json",
+      "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+      "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+      "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+      "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+      "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json"
+    ],
+    "own_new_evidence_paths": [
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+      "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json"
+    ],
+    "existing_replan_mechanism": "ExecutionLedger.replan SELECTIVE_INVALIDATION for new F1 outputs and direct new consumers only; immutable65plan105DONE/pre-base snapshots/old scientific artifacts/grants/journal/counters remain preserved.",
+    "candidate_data_only_option": "Only if explicitly authorized: genuine independently supported Candidate disposition/evidence reconciliation for all83 affected identities,not82 synthetic economic events or silent reference-only downgrade. Preserve exact numeric definitions,other protections and existing same sole reviewer.",
+    "protected_source_paths_requested": [],
+    "new_writer": false,
+    "new_reviewer": false,
+    "new_preflight": false,
+    "global_governance_change_authorized": false
+  },
+  "required_Jev_completion_checkpoint": {
+    "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+    "decision_class": "terminal_maturity_and_unresolved_risk",
+    "risk_level": "MEDIUM",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Under the unchanged Job4 research envelope,does an untested high-value material lawful scientific path remain after actual full-chain robustness and the same sole independent reviewer? Give advisory assessment only; reserved/model-lifecycle/provider gates remain mandatory.",
+      "choices": {
+        "NO_HIGH_VALUE_UNTESTED_PATH": "No additional material lawful scientific path identified; deterministic closure gates still required.",
+        "NAMED_MATERIAL_PATH_REMAINS": "A named material lawful scientific path still requires actual evidence."
+      },
+      "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+      "job": "JOB4",
+      "evidence_coverage": {
+        "original_complete_metric_cases": 257,
+        "additional_full_cost_cases": 2,
+        "complete_metric_cases": 259,
+        "original_annual_records": 2313,
+        "additional_annual_records": 18,
+        "annual_records": 2331,
+        "integrated_definitions": 83,
+        "fully_costed_definitions": 76,
+        "normal10bps_floor_met_definitions": 78,
+        "fully_costed_normal_floor_met": 71,
+        "serious_measured_tradeoff_definitions": 40,
+        "normal_four_axis_frontier_members": 35,
+        "unchanged_previous_serious_count": 39
+      },
+      "independent_delta_review_reference": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+      "unchanged_boundaries": [
+        "2017-2025 only",
+        "PIT_PROXY_RESEARCH_ONLY",
+        "No adoption/Freeze/production/source certification/Job5/6/2026",
+        "Same originalTask/lock/writer and one reviewer"
+      ],
+      "unresolved_deterministic_gate": "410 pointer-only Candidate deltas not event-bound; no terminal PASS or closure"
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "d16e99a477acfd4d1a6cd1974510e11c35b99c0b8e85bfc09a639e428068b0f3"
+    },
+    "input_fingerprint": "d16e99a477acfd4d1a6cd1974510e11c35b99c0b8e85bfc09a639e428068b0f3",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "roadmap_requires_Jev_completion_review": true,
+      "source_formation_component_pass": true,
+      "reverse_completeness_manual_pass": false,
+      "full_terminal_verified": false,
+      "exhaustion_proven": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "jev_unavailable",
+    "state": "SKIPPED"
+  },
+  "Jev_provider": {
+    "existing_environment_available": false,
+    "new_credentials_obtained": false,
+    "new_paid_connection": false,
+    "availability_error": "CREDENTIALS_UNAVAILABLE",
+    "roadmap_requirement": "CENTRAL/ROADMAP.md Job4 stage completion requires Jev review finding no remaining high-value material path.",
+    "unavailable_does_not_prove_exhaustion": true
+  },
+  "selected_full_terminal_checks": "NOT_COMPLETED__DO_NOT_MISLABEL_COMPONENT_OBSERVATIONS_OR_SOURCE_CI_AS_TERMINAL_PASS",
+  "current_observation_complete": true,
+  "scientific_replays_added": 0,
+  "source_certification": false,
+  "candidate_adoption": false,
+  "exhaustion": false,
+  "job_complete": false,
+  "uses_2026_outcomes": false
+}
