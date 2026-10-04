@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W14_AUTHOR_PACKAGE__INDEPENDENT_REVIEW_AND_REFERENCE_TRANSPORT_DECISIONS_REMAIN",
+  "latest_stage": "W14_REFERENCE_TRANSPORT_REPAIRED__ONE_AUTHORIZED_INDEPENDENT_REVIEW_REMAINS",
   "requires_model_version": true,
   "candidate_formation_count": 111,
   "materiality_reason": "Whole original Job4 reopen now records111formations,33definition changes and95dispositions in239events/55snapshots; exact definitions/Freeze/current V4 retained. Existing four full model owners pass; independent review and final composition/source/lifecycle/terminal checks remain.",
@@ -160,11 +160,10 @@
     "scope": "Six-file scope receipt and fixed Job4.5 fixture isolation; terminal research remains unfinished"
   },
   "research_next": {
-    "state": "EXPLICIT_USER_DECISIONS_REQUIRED",
-    "decision_package": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+    "state": "AUTHORIZED_W14_INDEPENDENT_REVIEW_AND_FINAL_LIFECYCLE",
     "required": [
-      "Authorize one read-only independent reviewer under the original Task/lock,subject to the user prohibition on automatic delegation.",
-      "Coordinator decision and exact bounded grant for lawful canonical-reference terminal transport,without broader governance repair."
+      "Exactly one authorized read-only independent reviewer and disposition of its material lawful Job4 findings.",
+      "Sole composition writer,complete source/lifecycle/selected checks and exact-SHA terminal CI/ACK."
     ],
     "same_task_and_lock": true,
     "new_preflight": false,
@@ -20965,10 +20964,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "27216c773156844e994cdbb09381cfb2165e654e",
-    "execution_plan_version": "97",
-    "execution_plan_sha256": "ff45446fa815ecaf0e503447e647a888420d45ea5ad229f2c5de130950c42297",
-    "execution_plan_dispatch_commit": "c1d68eb03b40afe19e355860e9794cf8e3567977"
+    "execution_plan_blob": "be8eb4780d139e285bbcbda1f065570ebf322731",
+    "execution_plan_version": "99",
+    "execution_plan_sha256": "ba120ebeb586778bbf31a310c7724db9799ed2e129e27466e95d3e59918f02f1",
+    "execution_plan_dispatch_commit": "cf340a9f5354ff6da8a4bda8ccdfa57b55ad7c83"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -23149,5 +23148,101 @@
     "new_preflight": false,
     "new_writer": false,
     "governance_source_changes_made": false
+  },
+  "w14_reference_transport_repair": {
+    "state": "BOUNDED_REPAIR_AND_REAL_CURRENT_ROOT_READERS_PASS__NOT_TERMINAL",
+    "original_authorization_blob": "1a13989c6b49bc601ad08ff44e0dee7a63cd2c47",
+    "consumption_commit": "e850563441d399a8b68ddbc5ab6222f80173c41c",
+    "consumed_grant_blob": "2c88b1c737dac4407c4aec631bbad37ea73d4b97",
+    "main_checkpoint": "6d4db0449303abab22403a1dfb9ca05742af9e3f",
+    "count": 1,
+    "exact_paths": [
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/execution_planner.py",
+      "tools/skill_router.py"
+    ],
+    "current_plan_reference": {
+      "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+      "execution_plan_blob": "74b99c0631280887d7da1d9eabc8b94cdc4da597",
+      "execution_plan_version": "98",
+      "execution_plan_sha256": "3d1bdcac9f5a68e0545ec405d74a8bb8b38d9757ffbbb44f5270fcc374e0ce33",
+      "execution_plan_dispatch_commit": "6c6c1a1b6d1f89ff8d75ef534be48d83aec7580e"
+    },
+    "current_canonical_version": 98,
+    "historical_version": 55,
+    "historical_payload_unchanged": true,
+    "actual_runtime": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh",
+      "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+      "turn_id": "01a10484-9cb1-73b3-8b5e-095f5dbb8987",
+      "source": "NATIVE_TURN_CONTEXT",
+      "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+      "writer_ownership_certified": false
+    },
+    "existing_focused_and_native_governance_regressions": {
+      "exit_code": 0,
+      "reported_test_counts": [
+        328
+      ],
+      "nested_planner_product": 83,
+      "raw_log_sha256": "48ad95e68f364e1ba6b341c05c43a5b7c600a1d8b9cc589c020b7f49393ff66c",
+      "scope": "Existing affected responsibility and all17 RuleAudit major modules; nested complete Planner product"
+    },
+    "owned_observations": {
+      "w14-stable-workflow-projection.log": {
+        "result": {
+          "status": "PASS",
+          "source_sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
+          "runtime_mapping_sha256": "0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277"
+        },
+        "raw_log_sha256": "d92953115efda156c61c362a86d415093d5b5605481d53aa789cf7abc2fd5c6f"
+      },
+      "w14-stable-responsibility-audit.log": {
+        "result": {
+          "status": "PASS",
+          "total_unresolved": 0,
+          "workflow_projection_sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
+          "changed_paths": []
+        },
+        "raw_log_sha256": "665c62d664744756424cc158f09069ee69afd327e050c48c8362e7db13f3e18c"
+      }
+    },
+    "real_current_root_verifier": {
+      "status": "PASS",
+      "plan_sha256": "3d1bdcac9f5a68e0545ec405d74a8bb8b38d9757ffbbb44f5270fcc374e0ce33",
+      "version": 98,
+      "mode": "STRUCTURAL_VERIFY_ONLY",
+      "fresh_execution": false
+    },
+    "skill_metadata_matches_verified_compilation": true,
+    "one_loaded_canonical_object_per_reader": true,
+    "prior_receipts_grants_retry_journal_counters_preserved": true,
+    "independent_review_complete": false,
+    "terminal_complete": false,
+    "v97_transport_observation": {
+      "exact_original_reference": {
+        "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+        "execution_plan_blob": "27216c773156844e994cdbb09381cfb2165e654e",
+        "execution_plan_version": "97",
+        "execution_plan_sha256": "ff45446fa815ecaf0e503447e647a888420d45ea5ad229f2c5de130950c42297",
+        "execution_plan_dispatch_commit": "c1d68eb03b40afe19e355860e9794cf8e3567977"
+      },
+      "exact_resolver": "PASS",
+      "package_guard": "required check definition/source changed or omitted; exact check amendment required",
+      "resolution": "Existing source-bound responsibility predicate refreshed by lawful Planner amendment; original v97,all original completed units and retry history preserved."
+    }
+  },
+  "w14_independent_review_authorization": {
+    "publication_commit": "4b2b1582fe8f709aed80c1aa4903d4b8fce26a46",
+    "original_blob": "1a13989c6b49bc601ad08ff44e0dee7a63cd2c47",
+    "authorization_id": "JOB4_W14_REVIEW_TERMINAL_REFERENCE_20261004",
+    "max_reviewers": 1,
+    "mode": "READ_ONLY",
+    "canonical_write_permission": false,
+    "plan_publication": "cf340a9f5354ff6da8a4bda8ccdfa57b55ad7c83",
+    "unit_id": "W14_INDEPENDENT_REVIEW",
+    "review_started": false
   }
 }
