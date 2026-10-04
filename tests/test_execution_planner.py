@@ -1449,6 +1449,141 @@ class HistoricalOwnerScopeHandoffTests(unittest.TestCase):
                 fixture.verify()
 
 
+class TerminalCISparseRecoveryGrantTests(unittest.TestCase):
+    """A real four-file successor preserves both consumed historical grants."""
+    def setUp(self):
+        self.old = HistoricalOwnerScopeHandoffTests(); self.old.setUp()
+        self.addCleanup(self.old.doCleanups); self.old.consume_semantics()
+        self.fixture = self.old.fixture; self.root = self.old.root; self.plan = self.old.plan
+        self.prefix = 'w14_terminal_ci_sparse_recovery'
+        self.paths = set(planner.TERMINAL_REFERENCE_PATHS)
+        self.observed = self.old.semantic_checkpoint
+        self.state = copy.deepcopy(self.old.state); self.state['executor_status'] = 'PENDING'
+        self.pending = self.control(self.old.proof[self.old.semantic_prefix+'_consumption_commit'], {})
+        b = self.plan['binding']
+        self.path = 'DATA/Download/'+b['task_id']+'/w14-terminal-ci-sparse-recovery-order-authorization.json'
+        self.grant = dict(schema_version=1,kind='USER_EXPLICIT_SAME_LOCK_BOUNDED_TERMINAL_CI_RECOVERY_REPAIR',
+            authorization_id='SPARSE_RECOVERY', **{k:b[k] for k in
+                ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout')},
+            original_lock_commit=self.fixture.lock,observed_main_head=self.observed,pending_dispatch_head=self.pending,
+            current_plan=copy.deepcopy(self.old.grant['current_plan']),
+            user_authority=dict(source='DIRECT_USER_MESSAGE',original_user_message='Go',approved_context='Exact four-file recovery repair.'),
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(self.paths),
+                expected_current_blobs={p:self.fixture.git('rev-parse',self.observed+':'+p) for p in self.paths}),
+            continuation=dict(same_task=True,same_lock=True,same_writer=True,same_reviewer=True,no_second_preflight=True,no_retry_reset=True),
+            consumption=dict(count=0))
+        self.publication = self.control(self.pending,{self.path:self.grant})
+        self.original_blob = self.fixture.git('rev-parse',self.publication+':'+self.path)
+        self.state.update(executor_status='ACTIVE',**{self.prefix+'_grant':self.path,
+            self.prefix+'_authorization_id':'SPARSE_RECOVERY',self.prefix+'_grant_consumed':'false',
+            self.prefix+'_observed_main_head':self.observed,self.prefix+'_pending_dispatch_head':self.pending})
+        self.activation = self.control(self.publication,{})
+        self.fixture.git('read-tree',self.observed)
+        for p in self.paths:self.fixture.save(p,'exact sparse recovery successor\n')
+        self.fixture.git('add',*sorted(self.paths))
+        self.checkpoint = self.fixture.git('commit-tree',self.fixture.git('write-tree'),'-p',self.observed,'-m','four-file sparse recovery')
+        self.receipt = copy.deepcopy(self.grant)
+        self.receipt['consumption'] = dict(count=1,original_authorization_blob=self.original_blob,
+            expected_dispatch_head=self.activation,main_checkpoint=self.checkpoint,changed_main_paths=sorted(self.paths),
+            source_before_git_blobs=self.grant['one_time_bounded_repair']['expected_current_blobs'],
+            source_after_git_blobs={p:self.fixture.git('rev-parse',self.checkpoint+':'+p) for p in self.paths})
+        self.proof = {**self.old.proof,self.prefix+'_grant':self.path,self.prefix+'_grant_publication_commit':self.publication,
+            self.prefix+'_activation_commit':self.activation,self.prefix+'_original_authorization_blob':self.original_blob,
+            self.prefix+'_authorization_id':'SPARSE_RECOVERY'}
+        self.republish()
+
+    def control(self,parent,values):
+        self.old.state=self.state
+        return self.old.control(parent,values)
+
+    def republish(self,parent=None):
+        self.fixture.save(self.path,json.dumps(self.receipt,indent=2)+'\n')
+        blob=self.fixture.git('hash-object','-w',self.path)
+        self.state.update({self.prefix+'_grant_blob':blob,self.prefix+'_grant_consumed':'true',
+            self.prefix+'_original_authorization_blob':self.original_blob,
+            self.prefix+'_grant_publication_commit':self.publication,self.prefix+'_checkpoint':self.checkpoint})
+        commit=self.control(parent or self.activation,{self.path:self.receipt})
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':commit})
+
+    def verify(self,proof=None,plan=None):
+        return planner._terminal_reference_repair(self.root,plan or self.plan,proof or self.proof)
+
+    def test_exact_four_file_successor_preserves_all_old_consumptions(self):
+        replacements,_,paths=self.verify()
+        self.assertEqual(self.paths|self.old.semantic_paths,paths)
+        for p in self.paths:self.assertEqual(self.receipt['consumption']['source_after_git_blobs'][p],replacements[p])
+        # The existing lifecycle audit calls this original seam directly.
+        carried,_,owned=planner._historical_owner_scope_handoff(self.root,self.plan,self.proof)
+        self.assertEqual(paths,owned)
+        for p in self.paths:self.assertEqual(replacements[p],carried[p])
+        for prefix in (self.old.prefix,self.old.semantic_prefix):
+            path=self.old.proof[prefix+'_grant']
+            self.assertEqual(self.fixture.git('rev-parse',self.activation+':'+path),
+                             self.fixture.git('rev-parse',self.proof[self.prefix+'_consumption_commit']+':'+path))
+
+    def test_missing_foreign_publication_activation_or_old_receipt_rejects(self):
+        for field in ('dispatch_lock_commit',self.prefix+'_activation_commit',self.prefix+'_original_authorization_blob',
+                      self.old.prefix+'_consumption_commit',self.old.semantic_prefix+'_consumption_commit'):
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):self.verify({**self.proof,field:'c'*40})
+        proof={k:v for k,v in self.proof.items() if k!=self.prefix+'_grant_publication_commit'}
+        with self.assertRaises(planner.PlanError):self.verify(proof)
+
+    def test_wrong_count_source_scope_checkpoint_or_immutable_grant_rejects(self):
+        original=copy.deepcopy(self.receipt)
+        for change in ('count','bool','before','after','extra','checkpoint','grant'):
+            self.receipt=copy.deepcopy(original);r=self.receipt['consumption']
+            if change=='count':r['count']=2
+            if change=='bool':r['count']=True
+            if change=='before':r['source_before_git_blobs']['tools/skill_router.py']='d'*40
+            if change=='after':r['source_after_git_blobs'].pop('tools/skill_router.py')
+            if change=='extra':r['changed_main_paths'].append('tools/foreign.py')
+            if change=='checkpoint':r['main_checkpoint']=self.observed
+            if change=='grant':self.receipt['base_commit']='e'*40
+            self.republish()
+            with self.subTest(change=change),self.assertRaises(planner.PlanError):self.verify()
+
+    def test_four_file_source_drift_and_counter_rewrite_rejects(self):
+        for p in self.paths:
+            saved=(self.root/p).read_text();self.fixture.save(p,'unreceipted drift\n')
+            with self.subTest(path=p),self.assertRaises(planner.PlanError):self.verify()
+            self.fixture.save(p,saved)
+        self.state['retry_accounting_b64']='reset counters';self.republish()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_publication_and_activation_cannot_change_extra_paths_or_prior_grants(self):
+        original_state=copy.deepcopy(self.state)
+        self.state=planner.skill_router._parse_metadata(self.fixture.git('show',self.pending+':CENTRAL/CODEX_JOB_STATE.md'))
+        extra=self.control(self.pending,{self.path:self.grant,'DATA/Download/foreign.json':{'extra':True}})
+        with self.assertRaises(planner.PlanError):self.verify({**self.proof,self.prefix+'_grant_publication_commit':extra})
+        self.state=original_state
+        prior_path=self.old.proof[self.old.prefix+'_grant']
+        receipt=self.fixture.git('show',self.activation+':'+prior_path)
+        changed=json.loads(receipt);changed['consumption']['count']=0
+        bad=self.control(self.activation,{self.path:self.receipt,prior_path:changed})
+        proof={**self.proof,self.prefix+'_consumption_commit':bad}
+        with self.assertRaises(planner.PlanError):self.verify(proof)
+
+    def test_unit_receipts_or_execution_history_cannot_be_rewritten_by_successor(self):
+        for field in ('units','executions','artifacts','retry_binding'):
+            plan=copy.deepcopy(self.plan)
+            if field=='units':plan['ledger'][field]['U1']={'state':'PENDING'}
+            elif field=='executions':plan['ledger'][field].append({'unapproved':'new execution'})
+            elif field=='artifacts':plan['ledger'][field]['foreign']={'path':'DATA/foreign'}
+            else:plan['ledger'][field]={'store':'replacement'}
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):self.verify(plan=plan)
+
+    def test_recovery_successor_resolves_in_a_fresh_shallow_git_checkout(self):
+        self.fixture.git('update-ref','refs/heads/main',self.checkpoint)
+        self.fixture.git('update-ref','refs/heads/gpt-dispatch',self.proof[self.prefix+'_consumption_commit'])
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);client=Path(temp.name)/'ci'
+        subprocess.run(['git','clone','--quiet','--depth=1','--single-branch','--branch','main',self.root.as_uri(),str(client)],
+            check=True,capture_output=True)
+        self.assertNotEqual(0,subprocess.run(['git','cat-file','-e',self.observed+'^{commit}'],cwd=client,capture_output=True).returncode)
+        replacements,_,paths=planner._terminal_ci_sparse_recovery_repair(client,self.plan,self.proof)
+        self.assertEqual(self.paths,paths)
+        for p in self.paths:self.assertEqual(self.receipt['consumption']['source_after_git_blobs'][p],replacements[p])
+
+
 class CheckedRetryRegistrationCompositionTests(unittest.TestCase):
     def test_checked_entrypoint_forwards_only_verified_terminal_successor(self):
         fixture=RetryAppendAuthorityTests();fixture.setUp();self.addCleanup(fixture.tearDown)

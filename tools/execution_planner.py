@@ -621,30 +621,26 @@ class ExecutionLedger:
             return False
         for relative, original_hash in expected.items():
             path = self.root/path_guard(relative)
-            text = self._canonical_text(path, path.read_bytes()) if path.is_file() else None
-            identity = text_identities.get(relative)
-            if identity is not None:
-                if (text is None or not isinstance(identity, dict) or set(identity) != {'hash_mode', 'sha256'}
-                        or identity['hash_mode'] != 'UTF8_LF'
-                        or identity['sha256'] != hashlib.sha256(text).hexdigest()):
-                    return False
-                continue
-            if actual[relative] == original_hash: continue
-            if text is None: return False
-            # Old raw receipts stay immutable. A candidate serialization must
-            # hash to the original SHA256; canonical content alone is no waiver.
-            variants = [text, text.replace(b'\n', b'\r\n')]
-            if any(hashlib.sha256(value).hexdigest() == original_hash for value in variants):
-                continue
-            # Mixed historical originals need the exact task-bound consumption
-            # proof supplied by the existing authorization verifier. The raw
-            # receipt stays unchanged; a bare canonical hash is insufficient.
-            bridge = (legacy_text_bindings or {}).get(relative, {})
-            if (bridge.get('original_raw_sha256') != original_hash
-                    or bridge.get('hash_mode') != 'UTF8_LF'
-                    or bridge.get('canonical_sha256') != hashlib.sha256(text).hexdigest()):
+            raw = path.read_bytes() if path.is_file() else None
+            if not self._effect_bytes_match(relative,original_hash,text_identities.get(relative),raw,
+                    (legacy_text_bindings or {}).get(relative,{})):
                 return False
         return True
+
+    @staticmethod
+    def _effect_bytes_match(relative, original_hash, identity, raw, bridge):
+        """The same receipt identity rule for Git preparation and physical checks."""
+        text = ExecutionLedger._canonical_text(Path(relative),raw) if raw is not None else None
+        if identity is not None:
+            return (text is not None and isinstance(identity,dict) and set(identity)=={'hash_mode','sha256'}
+                and identity['hash_mode']=='UTF8_LF' and identity['sha256']==hashlib.sha256(text).hexdigest())
+        actual = hashlib.sha256(raw).hexdigest() if raw is not None else 'ABSENT'
+        if actual==original_hash:return True
+        if text is None:return False
+        # Preserve immutable raw receipts and the existing exact LF/CRLF bridge.
+        if any(hashlib.sha256(value).hexdigest()==original_hash for value in (text,text.replace(b'\n',b'\r\n'))):return True
+        return (bridge.get('original_raw_sha256')==original_hash and bridge.get('hash_mode')=='UTF8_LF'
+            and bridge.get('canonical_sha256')==hashlib.sha256(text).hexdigest())
 
     def guarded_execute(self, unit_id, store, cause, path, *, outputs_reader, retry_plan=None, runner=None):
         from tools.job_controller import execute_guarded_attempt
@@ -1142,6 +1138,110 @@ TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py
     'tests/test_execution_planner.py', 'tests/test_workflow_skill_integration_v2.py'}
 
 
+def _terminal_ci_sparse_recovery_repair(root, plan, proof):
+    """Admit only the exact one-use four-file recovery successor, preserving history."""
+    prefix = 'w14_terminal_ci_sparse_recovery'; publication = proof.get(prefix+'_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(prefix+'_') for k in proof): raise PlanError('sparse recovery original publication missing')
+        return {}, None, set()
+    from tools.job_controller import _decision_json
+    binding = plan['binding']; paths = TERMINAL_REFERENCE_PATHS; state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+    path = 'DATA/Download/'+binding['task_id']+'/w14-terminal-ci-sparse-recovery-order-authorization.json'
+    activity = {'executor_status','executor_note','executor_checkpoint'}
+    fields = {prefix+s for s in ('_grant','_authorization_id','_grant_consumed','_observed_main_head','_pending_dispatch_head')}
+    def at(commit, relative): return _decision_json(_exact_object(root,commit,relative))
+    def state(commit): return skill_router._parse_metadata(_exact_object(root,commit,state_path))
+    def blob(commit, relative):
+        _exact_object(root,commit,relative)
+        return _git(root,'rev-parse',commit+':'+relative)
+    def parents(commit): return re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M)
+    def same(left,right,omitted=()):return {k:v for k,v in left.items() if k not in omitted}=={k:v for k,v in right.items() if k not in omitted}
+    try:
+        grant=at(publication,path);auth=blob(publication,path);permit=grant.get('one_time_bounded_repair',{})
+        allowed=permit.get('allowed_main_paths',[]);pins=permit.get('expected_current_blobs',{})
+        if (proof.get(prefix+'_grant')!=path or proof.get(prefix+'_original_authorization_blob')!=auth
+                or type(grant.get('schema_version')) is not int or grant['schema_version']!=1
+                or grant.get('kind')!='USER_EXPLICIT_SAME_LOCK_BOUNDED_TERMINAL_CI_RECOVERY_REPAIR'
+                or not grant.get('authorization_id') or grant['authorization_id']!=proof.get(prefix+'_authorization_id')
+                or grant.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('original_user_message') or not grant['user_authority'].get('approved_context')
+                or grant.get('consumption')!={'count':0} or type(grant['consumption']['count']) is not int
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions']!=1 or len(allowed)!=4 or set(allowed)!=paths or set(pins)!=paths
+                or any(grant.get('continuation',{}).get(k) is not True for k in
+                    ('same_task','same_lock','same_writer','same_reviewer','no_second_preflight','no_retry_reset'))):
+            raise PlanError('sparse recovery exact four-file authority mismatch')
+        for key in ('task_id','input_blob','base_commit','executor_thread_id','execution_checkout'):
+            if grant.get(key)!=binding[key]:raise PlanError('sparse recovery foreign binding: '+key)
+        if grant.get('original_lock_commit')!=proof.get('dispatch_lock_commit'):raise PlanError('sparse recovery original lock mismatch')
+        pending=grant.get('pending_dispatch_head');published=state(publication);prior=state(pending)
+        activation=proof.get(prefix+'_activation_commit');activated=state(activation)
+        if (parents(publication)!=[pending] or prior.get('executor_status')!='PENDING' or not same(published,prior)
+                or set(_git(root,'diff','--name-only',pending,publication).splitlines())!={path}
+                or parents(activation)!=[publication] or activated.get('executor_status')!='ACTIVE'
+                or set(_git(root,'diff','--name-only',publication,activation).splitlines())!={state_path}
+                or not same(activated,published,activity|fields)):
+            raise PlanError('sparse recovery publication/activation scope mismatch')
+        expected={'status':'RUNNING','task_id':binding['task_id'],'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+            'execution_checkout':binding['execution_checkout']}
+        if any(prior.get(k)!=v for k,v in expected.items()):raise PlanError('sparse recovery pending original binding mismatch')
+        for suffix,value in (('_grant',path),('_authorization_id',grant['authorization_id']),('_grant_consumed','false'),
+                ('_observed_main_head',grant['observed_main_head']),('_pending_dispatch_head',pending)):
+            if activated.get(prefix+suffix)!=value:raise PlanError('sparse recovery activation grant mismatch')
+        pin=grant.get('current_plan',{});original=at(pin.get('publication_commit'),pin.get('path'));verify_plan(original)
+        if (set(pin)!={'path','version','blob','sha256','publication_commit'} or type(pin.get('version')) is not int
+                or pin['path']!='TEMPORARY/'+binding['task_id']+'/execution-plan.json'
+                or original['binding']!=binding or original['version']!=pin['version'] or original['plan_sha256']!=pin['sha256']
+                or blob(pin['publication_commit'],pin['path'])!=pin['blob']):raise PlanError('sparse recovery frozen plan mismatch')
+        for commit in (pending,publication,activation):
+            st=state(commit)
+            if (blob(commit,'CENTRAL/CODEX_INPUT.md')!=binding['input_blob'] or blob(commit,pin['path'])!=pin['blob']
+                    or any(st.get(k)!=v for k,v in {'execution_plan_path':pin['path'],'execution_plan_blob':pin['blob'],
+                        'execution_plan_version':str(pin['version']),'execution_plan_sha256':pin['sha256']}.items())):
+                raise PlanError('sparse recovery original input/plan changed')
+        for key in ('goal','priorities','authority_envelope','hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan','units'):
+            if plan[key]!=original[key]:raise PlanError('sparse recovery original authority/units changed')
+        if (plan['ledger']['executions']!=original['ledger']['executions']
+                or plan['ledger']['units']!=original['ledger']['units']
+                or any(plan['ledger'].get(k)!=original['ledger'].get(k) for k in ('artifacts','retry_binding'))):
+            raise PlanError('sparse recovery original DONE/artifact/retry receipts changed')
+        commit=proof.get(prefix+'_consumption_commit');receipt=at(commit,path);record=receipt.get('consumption',{})
+        consumed=state(commit);parent=record.get('expected_dispatch_head');parent_state=state(parent)
+        updates={prefix+s for s in ('_grant_blob','_grant_consumed','_original_authorization_blob','_grant_publication_commit','_checkpoint')}
+        if (parents(commit)!=[parent] or parent_state.get('executor_status')!='ACTIVE' or consumed.get('executor_status')!='ACTIVE'
+                or not same(parent_state,activated,activity) or not same(consumed,parent_state,updates)
+                or set(_git(root,'diff','--name-only',activation,parent).splitlines())-{state_path}
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines())!={state_path,path}
+                or not same(receipt,grant,{'consumption'}) or type(record.get('count')) is not int or record['count']!=1
+                or record.get('original_authorization_blob')!=auth or blob(commit,path)!=proof.get(prefix+'_grant_blob')
+                or consumed.get(prefix+'_grant_blob')!=proof[prefix+'_grant_blob'] or consumed.get(prefix+'_grant_consumed')!='true'
+                or consumed.get(prefix+'_original_authorization_blob')!=auth
+                or consumed.get(prefix+'_grant_publication_commit')!=publication
+                or blob(commit,'CENTRAL/CODEX_INPUT.md')!=binding['input_blob'] or blob(commit,pin['path'])!=pin['blob']):
+            raise PlanError('sparse recovery one-use consumption/prior control mismatch')
+        for key,value in prior.items():
+            if key.endswith('_grant') and blob(pending,value)!=blob(commit,value):raise PlanError('sparse recovery prior consumed grant rewritten')
+        observed=grant.get('observed_main_head');checkpoint=record.get('main_checkpoint')
+        _exact_object(root,observed,'tools/execution_planner.py')
+        _exact_object(root,checkpoint,'tools/execution_planner.py')
+        before=record.get('source_before_git_blobs',{});after=record.get('source_after_git_blobs',{})
+        changed=record.get('changed_main_paths',[])
+        if (parents(checkpoint)!=[observed] or len(changed)!=4 or set(changed)!=paths
+                or set(_git(root,'diff','--name-only',observed,checkpoint).splitlines())!=paths
+                or consumed.get(prefix+'_checkpoint')!=checkpoint or set(before)!=paths or set(after)!=paths):
+            raise PlanError('sparse recovery exact checkpoint/four-file delta mismatch')
+        for relative in paths:
+            if (blob(observed,relative)!=pins[relative] or before[relative]!=pins[relative]
+                    or blob(checkpoint,relative)!=after[relative] or (Path(root)/relative).is_symlink()
+                    or _git(root,'hash-object','--path='+relative,relative)!=after[relative]):
+                raise PlanError('sparse recovery protected source drift: '+relative)
+        return after,observed,paths
+    except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
+        if isinstance(error,PlanError):raise
+        raise PlanError('sparse recovery exact proof unavailable/invalid: '+str(error)) from error
+
+
 def _historical_owner_scope_handoff(root, plan, proof):
     """Carry two separate exact grants through the existing protected source chain."""
     hp = 'w14_historical_owner_planner_handoff'; sp = 'w14_historical_owner_semantics'
@@ -1297,6 +1397,7 @@ def _historical_owner_scope_handoff(root, plan, proof):
                 ('_observed_main_head',hg['observed_main_head']),('_pending_dispatch_head',pending)):
             if activated.get(hp+suffix) != value: raise PlanError('historical owner activation binding mismatch')
         hc = proof.get(hp+'_consumption_commit')
+        successors,replacement_base,_ = _terminal_ci_sparse_recovery_repair(root,plan,proof)
         replacements,checkpoint,consumed,parent = consumption(hp,hc,hg,hblob,activated,hpath,handoff_paths,hg['observed_main_head'])
         if (set(_git(root,'diff','--name-only',activation,parent).splitlines()) - {state_path}
                 or blob(hc,spath) != sblob):
@@ -1317,10 +1418,13 @@ def _historical_owner_scope_handoff(root, plan, proof):
                     or consumed.get(sp+'_grant_consumed') != 'false'):
                 raise PlanError('historical owner semantics consumption proof missing')
             replacements.update({p:blob(sg['observed_main_head'],p) for p in semantic_paths})
-        for relative,expected in replacements.items():
+        for relative,expected in list(replacements.items()):
+            expected = _successor_source_blob(root,relative,expected,successors,replacement_base)
             if (Path(root)/relative).is_symlink() or _git(root,'hash-object','--path='+relative,relative) != expected:
                 raise PlanError('historical owner protected source drift: '+relative)
-        return replacements,hg['observed_main_head'],handoff_paths|semantic_paths
+            replacements[relative] = expected
+        replacements.update({p:b for p,b in successors.items() if p not in replacements})
+        return replacements,hg['observed_main_head'],handoff_paths|semantic_paths|set(successors)
     except (subprocess.CalledProcessError,ValueError,KeyError,TypeError) as error:
         if isinstance(error,PlanError): raise
         raise PlanError('historical owner scope proof unavailable/invalid: '+str(error)) from error
@@ -2101,17 +2205,8 @@ def resolve_task_plan(root, manifest, metadata):
     return plan
 
 
-def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_compiled_metadata=False):
-    """Compose frozen plan integrity with the existing selected-receipt verifier.
-
-    Selected Skill receipts still own check input/source validity; this seam only
-    binds those receipts to the plan predicates. It never executes a check.
-    """
-    if metadata is None:
-        pointer = load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json')
-        metadata = pointer['current_task']
-    if metadata.get('intent_schema') != INTENT_SCHEMA:
-        return {'status': 'PASS', 'mode': 'EXACT_BASE_LEGACY', 'fresh_execution': False}
+def _verify_package_structure(root, manifest, metadata):
+    """Shared authority/source/scope checks; no material or terminal PASS verdict."""
     metadata = {**metadata, 'input_blob': metadata.get('input_blob') or manifest['authorized_input_blob']}
     plan = resolve_task_plan(root, manifest, metadata)
     compiled = compiled_metadata(metadata, plan, root=root)
@@ -2126,9 +2221,6 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_
     compiled['scope_paths'] = ', '.join(sorted(set(plan['scope_paths']) | repair_paths))
     if manifest.get('status') == 'COMPLETE':
         for unit_id, record in plan['ledger']['units'].items():
-            if not ExecutionLedger(plan, root=root)._material_effects_match(plan['units_by_id'][unit_id], record,
-                    legacy_text_bindings=legacy_text_bindings.get(unit_id)):
-                raise PlanError('unexplained material output/side effect drift')
             actual = record.get('native_runtime')
             profile = plan['units_by_id'][unit_id]['runtime']['effective_profile']
             expected = runtime_levels.routing_settings(root)['details'][profile]
@@ -2150,6 +2242,58 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_
     changed = _git(root, 'diff', '--name-only', plan['binding']['base_commit'], '--').splitlines()
     changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
     if set(changed) - set(plan['scope_paths']) - set(implicit) - repair_paths: raise PlanError('undeclared actual mutation')
+    return metadata,plan,compiled,legacy_text_bindings,repair_paths,changed,implicit
+
+
+def committed_task_effect_paths(root, manifest, metadata, entries):
+    """Prepare only receipted, HEAD-identical effects; full verification follows."""
+    _,plan,compiled,bindings,_,_,_ = _verify_package_structure(root,manifest,metadata)
+    if manifest.get('status')!='COMPLETE':return compiled,[]
+    head={}
+    for row in subprocess.check_output(['git','ls-tree','-r','-z','HEAD'],cwd=root).split(b'\0'):
+        if not row:continue
+        info,path=row.split(b'\t',1);mode,kind,blob=info.decode('ascii').split()
+        head[path.decode('utf8')]=(mode,blob) if kind=='blob' else None
+    files=set()
+    for unit_id,record in plan['ledger']['units'].items():
+        row=plan['units_by_id'][unit_id];effects=record.get('material_effects',{});identities=record.get('material_text_identities',{})
+        if (set(effects)!=set(row['side_effects']) or not isinstance(identities,dict) or set(identities)-set(effects)
+                or (effects and record.get('state')!='DONE')):
+            raise PlanError('unreceipted/extra task recovery effects')
+        for relative,expected in effects.items():
+            path=Path(root)/path_guard(relative)
+            if relative not in row['mutates'] or relative not in plan['scope_paths']:
+                raise PlanError('task recovery effect outside exact unit scope')
+            entry=entries.get(relative);bridge=bindings.get(unit_id,{}).get(relative,{})
+            if expected=='ABSENT':
+                if entry is not None or relative in head or path.exists() or path.is_symlink():
+                    raise PlanError('absent task recovery effect has committed/physical drift')
+                continue
+            if (not re.fullmatch('[0-9a-f]{64}',expected or '') or entry is None or entry[0] not in {'100644','100755'}
+                    or entry!=head.get(relative) or path.is_symlink()):
+                raise PlanError('task recovery effect missing or index differs from committed HEAD')
+            raw=subprocess.check_output(['git','cat-file','blob',entry[1]],cwd=root)
+            if not ExecutionLedger._effect_bytes_match(relative,expected,identities.get(relative),raw,bridge):
+                raise PlanError('committed task recovery material output/side effect drift')
+            if path.exists() and (not path.is_file() or not ExecutionLedger._effect_bytes_match(
+                    relative,expected,identities.get(relative),path.read_bytes(),bridge)):
+                raise PlanError('physical task recovery material output/side effect drift')
+            files.add(relative)
+    return compiled,sorted(files)
+
+
+def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_compiled_metadata=False):
+    """Bind the frozen plan, all physical effects and selected receipts, without execution."""
+    if metadata is None:
+        pointer=load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json');metadata=pointer['current_task']
+    if metadata.get('intent_schema')!=INTENT_SCHEMA:
+        return {'status':'PASS','mode':'EXACT_BASE_LEGACY','fresh_execution':False}
+    metadata,plan,compiled,legacy_text_bindings,repair_paths,changed,implicit = _verify_package_structure(root,manifest,metadata)
+    if manifest.get('status')=='COMPLETE':
+        for unit_id,record in plan['ledger']['units'].items():
+            if not ExecutionLedger(plan,root=root)._material_effects_match(plan['units_by_id'][unit_id],record,
+                    legacy_text_bindings=legacy_text_bindings.get(unit_id)):
+                raise PlanError('unexplained material output/side effect drift')
     if not verify_checks or manifest.get('status') != 'COMPLETE':
         result = {**verify_plan(plan), 'mode': 'STRUCTURAL_VERIFY_ONLY', 'fresh_execution': False}
         return (result, compiled) if return_compiled_metadata else result

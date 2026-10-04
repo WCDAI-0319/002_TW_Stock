@@ -115,6 +115,138 @@ class WorkflowSkillIntegrationV2Tests(unittest.TestCase):
         with self.assertRaises(ValueError):sr.selected_check_commands(ROOT,md,ep._policy(ROOT))
 
 
+class CompleteSparseRecoveryTests(unittest.TestCase):
+    """Real separate Git control/main trees and excluded, immutable DATA effects."""
+    def setUp(self):
+        from tools import execution_planner as ep, runtime_levels as rt
+        from tests.test_execution_planner import metadata, intent, unit
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)
+        self.git('init','--initial-branch=main');self.git('config','user.email','fixture@example.invalid')
+        self.git('config','user.name','sparse fixture');self.git('config','core.autocrlf','false')
+        for p in ('CENTRAL/SKILL_ROUTING_POLICY.json','CENTRAL/WORKSPACE_POLICY.md','CENTRAL/AI_RUNTIME_LEVELS.json'):
+            self.save(p,(ROOT/p).read_bytes())
+        self.save('.gitattributes',b'*.md text eol=lf\n*.json text eol=lf\n*.bin -text\n')
+        self.git('add','.');self.git('commit','-m','fixture canonical policy');self.base=self.git('rev-parse','HEAD')
+        self.md={**metadata(),'dispatch_base_commit':self.base,'execution_checkout':str(self.root),'target_branch':'main'}
+        self.source=intent();self.source['authority_envelope']['paths']+=['DATA/REQUESTS/**','DATA/derived/**']
+        self.git('checkout','-b','gpt-dispatch')
+        text='\n'.join(k+': '+v for k,v in self.md.items() if k!='input_blob')+'\n\n```execution-intent\n'+json.dumps(self.source)+'\n```\n'
+        self.save('CENTRAL/CODEX_INPUT.md',text.encode());self.md['input_blob']=self.git('hash-object','-w','CENTRAL/CODEX_INPUT.md')
+        self.state={**self.md,'status':'RUNNING','executor_status':'ACTIVE','running_input_blob':self.md['input_blob'],'running_main_base':self.base}
+        self.save_state();self.git('add','CENTRAL');self.git('commit','-m','original exact lock');self.lock=self.git('rev-parse','HEAD')
+        self.effects={'DATA/REQUESTS/PLANNER-FIXTURE-BOOK.md':b'original request\r\nsecond line\r\n',
+                      'DATA/derived/PLANNER-FIXTURE/effects.json':b'{"immutable":true}\n',
+                      'DATA/derived/PLANNER-FIXTURE/raw.bin':b'\x00\xff\r\n'}
+        rows=[unit('W02_BOOK_REQUEST' if i==0 else 'EFFECT_'+str(i),mutation=p) for i,p in enumerate(self.effects)]
+        self.plan=ep.compile_plan(ROOT,self.md,self.source,{'reads':[],'validations':[],'artifacts':[],'mutations':list(self.effects)},
+            units=rows,adviser=lambda _:{'result':{'choice':'CANONICAL'},'confidence':.8})
+        self.git('checkout','main')
+        for p,b in self.effects.items():self.save(p,b)
+        native={'source':'NATIVE_TURN_CONTEXT','thread_id':self.md['executor_thread_id'],'turn_id':'fixture-turn',
+                'model':'gpt-6.1-sol','reasoning':'xhigh'}
+        with patch.object(rt,'native_runtime',return_value=native):
+            ledger=ep.ExecutionLedger(self.plan,root=self.root)
+            for row in self.plan['units']:ledger.record_unit(row['unit_id'],{'value':1,'unconsumed':1},runtime_profile=row['runtime']['effective_profile'])
+        # Retain a historical raw CRLF receipt: the committed LF serialization
+        # must match by the existing identity rule, without rewriting the receipt.
+        self.plan['ledger']['units']['W02_BOOK_REQUEST'].pop('material_text_identities',None);ep._seal(self.plan)
+        self.md.update(status='COMPLETE',dispatch_input_blob=self.md['input_blob'],dispatch_lock_commit=self.lock)
+        self.publish_plan()
+        self.manifest_path='RESULTS/PLANNER-FIXTURE.json'
+        self.manifest={'task_id':self.md['task_id'],'status':'COMPLETE','base_commit':self.base,
+            'authorized_input_blob':self.md['input_blob'],'original_lock_commit':self.lock,
+            'current_execution_plan_reference':{k:self.md[k] for k in ('execution_plan_path','execution_plan_blob',
+                'execution_plan_version','execution_plan_sha256','execution_plan_dispatch_commit')},
+            'plan_acceptance':{a:True for a in self.source['acceptance']},
+            'skill_completion':{'receipts':[{'skill':c['skill'],'checks':[{'id':c['id'],'argv':c['argv'],'exit_code':0}]} for c in self.plan['checks']]}}
+        self.pointer={'task_id':self.md['task_id'],'status':'COMPLETE','base_commit':self.base,
+            'terminal_manifest':self.manifest_path,'terminal_evidence':'RESULTS/PLANNER-FIXTURE.md','current_task':self.md}
+        self.save(self.manifest_path,json.dumps(self.manifest).encode());self.save('RESULTS/PLANNER-FIXTURE.md',b'Status: COMPLETE\n')
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',json.dumps(self.pointer).encode())
+        self.git('add','DATA','RESULTS','CENTRAL/ACTIVE_JOB_CONTRACT.json');self.git('commit','-m','exact terminal fixture')
+        # Fixture policy reads use the real unchanged definitions; every plan,
+        # input, lock, effect, sparse checkout and material verifier remains real.
+        derived=ep.verify_derived_plan
+        self.addCleanup(patch.stopall)
+        patch.object(ep,'verify_derived_plan',side_effect=lambda root,plan:derived(ROOT,plan)).start()
+        self.git('sparse-checkout','init','--no-cone');self.git('sparse-checkout','set','/CENTRAL/','/RESULTS/','!/DATA/')
+        self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
+
+    def git(self,*args):
+        return subprocess.check_output(['git',*args],cwd=self.root,stderr=subprocess.PIPE).decode().strip()
+
+    def save(self,path,raw):
+        p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+
+    def save_state(self):self.save('CENTRAL/CODEX_JOB_STATE.md',('\n'.join(k+': '+v for k,v in self.state.items())+'\n').encode())
+
+    def publish_plan(self):
+        self.git('checkout','gpt-dispatch')
+        p='TEMPORARY/PLANNER-FIXTURE/execution-plan.json';self.save(p,json.dumps(self.plan).encode())
+        self.state.update(execution_plan_path=p,execution_plan_blob=self.git('hash-object','-w',p),
+            execution_plan_version=str(self.plan['version']),execution_plan_sha256=self.plan['plan_sha256'])
+        self.save_state();self.git('add',p,'CENTRAL/CODEX_JOB_STATE.md');self.git('commit','-m','frozen exact plan')
+        self.md.update({k:self.state[k] for k in ('execution_plan_path','execution_plan_blob','execution_plan_version','execution_plan_sha256')})
+        self.md['execution_plan_dispatch_commit']=self.git('rev-parse','HEAD');self.git('checkout','main')
+
+    def recover(self):
+        from tools import skill_router
+        return skill_router.prepare_ci_recovery(self.root)
+
+    def test_complete_recovers_every_exact_effect_before_strict_verification(self):
+        from tools import execution_planner as ep
+        original=copy.deepcopy(self.plan)
+        result=self.recover()
+        self.assertTrue(set('/'+p for p in self.effects)<=set(result['materialized_paths']))
+        self.assertFalse(result['terminal_completion_verified'])
+        self.assertEqual(original,self.plan)
+        self.assertEqual('PASS',ep.verify_package(self.root,self.manifest,metadata=self.md)['status'])
+        for p in self.effects:self.assertTrue((self.root/p).is_file())
+        self.assertFalse((self.root/'TEMPORARY/PLANNER-FIXTURE/execution-plan.json').exists())
+
+    def test_uncommitted_index_blob_cannot_be_recovered(self):
+        p=next(iter(self.effects));self.save(p,b'altered index\n');self.git('add','--sparse',p)
+        with self.assertRaisesRegex(ValueError,'committed|drift|index'):self.recover()
+
+    def test_missing_committed_effect_cannot_be_recovered(self):
+        p=next(iter(self.effects));self.git('update-index','--force-remove',p);self.git('commit','-m','missing recorded effect')
+        with self.assertRaisesRegex(ValueError,'committed|drift|missing'):self.recover()
+
+    def test_physical_drift_is_not_overwritten_by_recovery(self):
+        p=next(iter(self.effects));self.save(p,b'physical drift\n')
+        with self.assertRaisesRegex(ValueError,'drift'):self.recover()
+        self.assertEqual(b'physical drift\n',(self.root/p).read_bytes())
+
+    def test_foreign_original_identity_fails_before_recovery(self):
+        original=copy.deepcopy(self.pointer)
+        for field in ('dispatch_lock_commit','input_blob','task_id','dispatch_base_commit','executor_thread_id'):
+            self.pointer=copy.deepcopy(original);self.pointer['current_task'][field]=self.base if field=='dispatch_lock_commit' else 'foreign'
+            self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',json.dumps(self.pointer).encode())
+            self.git('add','CENTRAL/ACTIVE_JOB_CONTRACT.json');self.git('commit','-m','foreign '+field)
+            with self.subTest(field=field),self.assertRaises((ValueError,subprocess.CalledProcessError)):self.recover()
+            self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
+
+    def test_changed_committed_text_or_binary_effect_is_rejected_before_recovery(self):
+        original_head=self.git('rev-parse','HEAD')
+        for p in (next(iter(self.effects)),'DATA/derived/PLANNER-FIXTURE/raw.bin'):
+            original=subprocess.check_output(['git','show',original_head+':'+p],cwd=self.root)
+            self.save(p,original+b'changed');self.git('add','--sparse',p);self.git('commit','-m','committed material drift')
+            with self.subTest(path=p),self.assertRaisesRegex(ValueError,'drift'):self.recover()
+            self.save(p,original);self.git('add','--sparse',p);self.git('commit','-m','restore fixture bytes')
+
+    def test_extra_unreceipted_path_does_not_expand_sparse_recovery(self):
+        foreign='DATA/derived/foreign/unreceipted.json';self.save(foreign,b'{"foreign":true}')
+        with self.assertRaisesRegex(ValueError,'undeclared'):self.recover()
+        self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
+
+    def test_duplicate_committed_manifest_owner_is_rejected(self):
+        raw=json.dumps(self.manifest)[:-1]+',"task_id":"foreign"}'
+        self.save(self.manifest_path,raw.encode());self.git('add',self.manifest_path);self.git('commit','-m','duplicate manifest fixture')
+        with self.assertRaisesRegex(ValueError,'duplicate'):self.recover()
+        self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
+
+
 class RunningCheckpointCITests(unittest.TestCase):
     """Use real Git authority objects; terminal completion is a separate path."""
 

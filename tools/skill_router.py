@@ -770,6 +770,15 @@ def verify_running_checkpoint(root, pointer):
             or not pointer.get('task_id') or metadata.get('task_id') != pointer['task_id']
             or metadata.get('dispatch_base_commit') != pointer.get('base_commit')):
         raise RoutingError('RUNNING checkpoint task/status/base identity mismatch')
+    return {**_verify_checkpoint_authority(root,pointer),'mode':'RUNNING_CHECKPOINT'}
+
+
+def _verify_checkpoint_authority(root, pointer):
+    """Shared original-lock/intent/plan identity; never certify terminal completion."""
+    root=Path(root).resolve();metadata=pointer.get('current_task',{})
+    if (not pointer.get('task_id') or metadata.get('task_id')!=pointer['task_id']
+            or metadata.get('dispatch_base_commit')!=pointer.get('base_commit')):
+        raise RoutingError('checkpoint task/base identity mismatch')
     if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1':
         raise RoutingError('RUNNING checkpoint requires exact execution-plan authority')
     for field in ('input_blob', 'dispatch_lock_commit', 'execution_plan_blob', 'execution_plan_dispatch_commit'):
@@ -844,7 +853,7 @@ def verify_running_checkpoint(root, pointer):
                          'hard_boundaries', 'reserved_decisions', 'dynamic_branches'))
             or plan['terminal_plan']['acceptance'] != intent['acceptance']):
         raise RoutingError('RUNNING checkpoint plan differs from original intent')
-    return {'status': 'PASS', 'mode': 'RUNNING_CHECKPOINT', 'task_id': pointer['task_id'],
+    return {'status': 'PASS', 'mode': 'EXACT_TASK_AUTHORITY', 'task_id': pointer['task_id'],
             'input_blob': metadata['input_blob'], 'base_commit': pointer['base_commit'],
             'dispatch_lock_commit': metadata['dispatch_lock_commit'],
             'execution_plan_blob': metadata['execution_plan_blob'], 'plan_version': plan['version'],
@@ -869,9 +878,13 @@ def prepare_ci_recovery(root):
         entries[path.decode('utf8')]=(mode,blob)
     def committed(relative):
         _repo_file(root,relative)
-        if relative not in entries or entries[relative][0] not in {'100644','100755'}:
+        if relative not in entries or entries[relative][0] not in {'100644','100755'} or (root/relative).is_symlink():
             raise RoutingError('task recovery pointer is not an exact tracked JSON owner: '+str(relative))
-        return json.loads(subprocess.check_output(['git','cat-file','blob',entries[relative][1]],cwd=root))
+        try:from tools.job_controller import _decision_json
+        except ModuleNotFoundError:from job_controller import _decision_json
+        if subprocess.check_output(['git','rev-parse','HEAD:'+relative],cwd=root,text=True).strip()!=entries[relative][1]:
+            raise RoutingError('task recovery pointer index differs from committed HEAD')
+        return _decision_json(subprocess.check_output(['git','cat-file','blob',entries[relative][1]],cwd=root).decode('utf8'))
     pointer=committed('CENTRAL/ACTIVE_JOB_CONTRACT.json');metadata=pointer['current_task']
     if metadata.get('status') == 'RUNNING':
         return {**verify_running_checkpoint(root, pointer), 'sparse': True, 'materialized_paths': []}
@@ -879,7 +892,14 @@ def prepare_ci_recovery(root):
         raise RoutingError('committed task recovery identity mismatch')
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
     path=pointer['terminal_manifest'];package=committed(path)
-    metadata=_compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=package,verify_checks=False)
+    effects=[]
+    if metadata.get('intent_schema')=='EXECUTION_INTENT_V1':
+        try:from tools.execution_planner import committed_task_effect_paths
+        except ModuleNotFoundError:from execution_planner import committed_task_effect_paths
+        _verify_checkpoint_authority(root,pointer)
+        metadata,effects=committed_task_effect_paths(root,package,metadata,entries)
+    else:
+        metadata=_compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=package,verify_checks=False)
     selected=completion_project_skills(root,metadata,policy)
     if set(selected)!=set(_project_tokens(_entries(metadata.get('use_skills')),policy)):
         raise RoutingError('task recovery cannot bypass selected Skill ownership')
@@ -887,7 +907,7 @@ def prepare_ci_recovery(root):
                       ('base_commit',pointer['base_commit']),('authorized_input_blob',metadata['input_blob'])]:
         if package.get(key)!=value:raise RoutingError('task recovery receipt binding mismatch')
     folders={Path(path).parent.as_posix()} if path.startswith('DATA/derived/') else set()
-    exact_files={path}
+    exact_files={path,*effects}
     if '.' in folders:raise RoutingError('task recovery cannot expand the repository root')
     if 'SKILLS/backup/SKILL.md' in selected:
         backup_path=package['backup_manifest'];backup=committed(backup_path)
@@ -906,10 +926,15 @@ def prepare_ci_recovery(root):
         _repo_file(root,evidence)
         if evidence not in entries:raise RoutingError('untracked terminal evidence recovery pointer')
         paths.append('/'+evidence)
+    if any('\n' in p or '\r' in p for p in paths):
+        raise RoutingError('task recovery requires one exact path per sparse pattern')
     subprocess.run(['git','sparse-checkout','add','--stdin'],cwd=root,
-                   input='\n'.join(paths)+'\n',text=True,check=True,capture_output=True)
+                    input='\n'.join(paths)+'\n',text=True,check=True,capture_output=True)
+    # Preparation never supplies a completion receipt. The unchanged full
+    # COMPLETE verifier now sees the exact committed physical effects.
+    _compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=package,verify_checks=False)
     return {'status':'PASS','sparse':True,'task_id':pointer['task_id'],
-            'materialized_paths':paths,'selected_skills':selected}
+            'materialized_paths':paths,'selected_skills':selected,'terminal_completion_verified':False}
 
 
 def _completion_command(args):
