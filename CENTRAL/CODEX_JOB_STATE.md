@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_W14_TERMINAL_CI_SPARSE_RECOVERY_ORDER_REPAIR; EXACT_FOUR_FILES_ONLY; SAME_TASK_LOCK_WRITER_REVIEWER; PLAN_V125; NO_SECOND_PREFLIGHT; NO_RESEARCH_REPLAY
+executor_status: PENDING
+executor_note: P1 actual terminal CI37203943324 at6b43d696 fails research_conclusions:63 committed/hash-bound old Registry DATA dependencies omitted by sparse Task-effect recovery. Original reviewer confirms no metadata-only path. Existing four-file source grant count1 is sealed. Need fresh one-use same-lock original-owner four-file successor for exact Research-selected Registry reference preparation only; no validator/Skill/workflow/policy/gate/replay/new writer/preflight. Canonical exact decision and source/reference pins are in main2edb09b01bafac0204ef584fc99f9911b615c94a:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#w14_research_registry_reference_recovery_blocker. No COMPLETE ACK; original units/grants/28-event journal/counters preserved.
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
