@@ -47,6 +47,80 @@ def compile_units(units=None, source=None):
                                 adviser=lambda _: {'result': {'choice': 'CANONICAL'}, 'confidence': .8})
 
 
+class InitialPlanRepairOwnershipTests(unittest.TestCase):
+    def setUp(self):
+        self.md = {**metadata(), 'authority_mode': 'GOVERNANCE_REOPEN',
+                   'reopen_from_job': 'JOB4_5'}
+        self.state = {'status': 'RUNNING', 'executor_status': 'ACTIVE'}
+        self.prior = {'task_id': 'PRIOR-TASK', 'status': 'COMPLETE',
+            'mainline_job': 'JOB4_5', 'current_task': {
+                'task_id': 'PRIOR-TASK', 'status': 'COMPLETE',
+                'input_blob': 'c' * 40, 'dispatch_base_commit': 'd' * 40,
+                'bounded_repair_grant_publication_commit': 'e' * 40,
+                'w14_review_terminal_reference_grant_publication_commit': 'f' * 40,
+                'w14_review_terminal_reference_grant': 'DATA/Download/PRIOR-TASK/old.json'}}
+
+    def proof(self, pointer=None, md=None, state=None):
+        with patch.object(planner, '_git', return_value=json.dumps(self.prior)):
+            return planner._publication_repair_proof(ROOT, md or self.md,
+                state or self.state, pointer or self.prior)
+
+    def same(self):
+        pointer = copy.deepcopy(self.prior)
+        pointer['task_id'] = self.md['task_id']
+        pointer['current_task'].update(task_id=self.md['task_id'],
+            input_blob=self.md['input_blob'], dispatch_base_commit=self.md['dispatch_base_commit'])
+        return pointer
+
+    def test_new_first_plan_does_not_consume_prior_complete_grants(self):
+        original = copy.deepcopy(self.prior)
+        self.assertEqual({}, self.proof())
+        self.assertEqual(original, self.prior)
+        # Legacy contracts without a repair proof retain their existing path.
+        self.assertEqual({}, self.proof({'status': 'COMPLETE', 'mainline_job': 'JOB4_5'}))
+
+    def test_same_task_proof_is_preserved_and_actual_chain_still_rejects(self):
+        current = self.same()
+        proof = self.proof(current)
+        self.assertEqual(current['current_task'], proof)
+        with self.assertRaisesRegex(planner.PlanError, 'terminal reference grant ingress owner mismatch'):
+            planner._bounded_repair_scope(ROOT, compile_units(), proof)
+
+    def test_same_task_wrong_input_rejects(self):
+        current = self.same()
+        current['current_task']['input_blob'] = '0' * 40
+        with self.assertRaisesRegex(planner.PlanError, 'same-task repair proof binding mismatch'):
+            self.proof(current)
+
+    def test_same_task_wrong_base_rejects(self):
+        current = self.same()
+        current['current_task']['dispatch_base_commit'] = '0' * 40
+        with self.assertRaisesRegex(planner.PlanError, 'same-task repair proof binding mismatch'):
+            self.proof(current)
+
+    def test_prior_terminal_base_drift_rejects(self):
+        changed = copy.deepcopy(self.prior)
+        changed['extra'] = 'unexplained'
+        with self.assertRaisesRegex(planner.PlanError, 'immutable task base'):
+            self.proof(changed)
+
+    def test_nonterminal_or_ambiguous_prior_rejects(self):
+        for changes in ({'status': 'ACTIVE'}, {'task_id': 'FOREIGN'},
+                        {'current_task': {**self.prior['current_task'], 'status': 'FAILED'}}):
+            with self.subTest(changes=changes), self.assertRaises(planner.PlanError):
+                self.proof({**self.prior, **changes})
+
+    def test_foreign_noninitial_or_nonreopen_pointer_rejects(self):
+        with self.assertRaises(planner.PlanError):
+            self.proof(state={**self.state, 'execution_plan_path': 'TEMPORARY/current.json'})
+        with self.assertRaises(planner.PlanError):
+            self.proof(md={**self.md, 'authority_mode': 'ACTIVE_JOB'})
+
+    def test_wrong_job_rejects(self):
+        with self.assertRaises(planner.PlanError):
+            self.proof({**self.prior, 'mainline_job': 'JOB5'})
+
+
 class ResearchPlannerCompatibilityTests(unittest.TestCase):
     def research_fixture(self):
         md = {**metadata(), 'task_class': 'research', 'mainline_job': 'JOB4',

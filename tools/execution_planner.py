@@ -2175,6 +2175,29 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
         replacements=replacements, replacement_base=replacement_base) | text_paths | retry_paths | terminal_paths
 
 
+def _publication_repair_proof(root, metadata, state, pointer):
+    """Prior terminal repairs remain evidence, never authority for a new lock."""
+    prior = pointer.get('current_task', {})
+    if not prior:
+        return {}  # Legacy contracts have no repair chain to inherit.
+    if pointer.get('task_id') == metadata['task_id']:
+        if (prior.get('task_id') != metadata['task_id']
+                or prior.get('input_blob') != metadata['input_blob']
+                or prior.get('dispatch_base_commit') != metadata['dispatch_base_commit']):
+            raise PlanError('same-task repair proof binding mismatch')
+        return prior
+    if (state.get('execution_plan_path') or metadata.get('authority_mode') != 'GOVERNANCE_REOPEN'
+            or pointer.get('status') not in {'COMPLETE', 'BLOCKED', 'FAILED'}
+            or prior.get('status') != pointer.get('status')
+            or prior.get('task_id') != pointer.get('task_id')
+            or pointer.get('mainline_job') != metadata.get('reopen_from_job', metadata['mainline_job'])):
+        raise PlanError('foreign nonterminal or noninitial authority pointer')
+    original = json.loads(_git(root, 'show', metadata['dispatch_base_commit'] + ':CENTRAL/ACTIVE_JOB_CONTRACT.json'))
+    if pointer != original:
+        raise PlanError('prior terminal authority differs from immutable task base')
+    return {}
+
+
 def validate_publication(root, plan, state, input_text):
     """Same-lock plan update guard called by the existing activity publisher."""
     verify_derived_plan(root, plan); metadata = skill_router._parse_metadata(input_text)
@@ -2187,7 +2210,7 @@ def validate_publication(root, plan, state, input_text):
     policy = _policy(root); rule = policy['action_owner_routing']
     implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + metadata['task_id'] + s for s in rule['generated_task_suffixes']}
     pointer = json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
-    repair_paths = _bounded_repair_scope(root, plan, pointer.get('current_task', {}))
+    repair_paths = _bounded_repair_scope(root, plan, _publication_repair_proof(root, metadata, state, pointer))
     if set(changed) - set(plan['scope_paths']) - implicit - repair_paths: raise PlanError('actual mutation outside compiled plan')
     if state.get('status') != 'RUNNING' or state.get('executor_status') != 'ACTIVE':
         raise PlanError('plan publication requires owned ACTIVE lock')
