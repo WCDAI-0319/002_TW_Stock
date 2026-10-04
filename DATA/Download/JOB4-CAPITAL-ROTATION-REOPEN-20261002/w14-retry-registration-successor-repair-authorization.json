@@ -66,6 +66,22 @@
   "no_second_preflight": true,
   "no_retry_budget_reset": true,
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "7b7969fa3c6d45702132fe67c1e706136158aa2e",
+    "expected_dispatch_head": "03abb2ba3fe8de261e116911ec8528fbc4e2a2cb",
+    "consumed_at_utc": "2026-10-04T04:38:02.667403+00:00",
+    "main_checkpoint": "7acb5407af25d48f1b608c85195e671ef9d2d96d",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "a8ae88f25c5519434ec59741f6b948742918e7d3",
+      "tools/execution_planner.py": "0eb0f3e43866e64ee6fa6a05def4ec7475422188"
+    },
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "e7f683d567e8207279f8a35d0567ab8e9c7e2dc9",
+      "tools/execution_planner.py": "d56e1f32a298e46c3ffb32367db004faa9cba873"
+    }
   }
 }
