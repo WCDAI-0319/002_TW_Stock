@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_TERMINAL_CI_RECOVERY_REPAIR",
+  "authorization_id": "JOB4_W14_TERMINAL_CI_SPARSE_RECOVERY_ORDER_20261004",
+  "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+  "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+  "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+  "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+  "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "observed_main_head": "c115e7272e90568ec8937e1ce90766834cf8de21",
+  "pending_dispatch_head": "55f75cac8c89b41cdcf195fe1230de2becf92d49",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+    "version": 125,
+    "blob": "ac49fb32d10c01c68c4eb34251be7df5fdcd72a3",
+    "sha256": "1b4989f47f7d8dba52022da72876bfdd33eda65d6beea12e64b96ebc0b2e58ff",
+    "publication_commit": "e3f9091cf1377c6eb66ce1f3de31ba9942af6328"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Approve the exact four-file same-lock successor repair for terminal CI sparse-checkout recovery ordering only. Recover byte-exact committed Task paths/effects before COMPLETE material-effect verification, while keeping all existing verification strict. No workflow/policy/Skill/permission/gate changes, no research replay, and no false COMPLETE/ACK."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tools/skill_router.py",
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py"
+    ],
+    "expected_current_blobs": {
+      "tools/execution_planner.py": "523e59bf2e4c3ae8c82b43323d7718b6322359df",
+      "tools/skill_router.py": "e6815dce668a0aea731c2a4c83e3ed1294b9761c",
+      "tests/test_execution_planner.py": "15dc1b0bf170973c9c074b65f0a7b19d422bc98c",
+      "tests/test_workflow_skill_integration_v2.py": "2cecab9aba12670b7b8b187e7d11e71c6a39305f"
+    },
+    "purpose": "Correct exact terminal CI recovery ordering under sparse checkout so committed Task paths/effects are byte-exactly recovered before COMPLETE material-effect verification, then run the same strict verification and terminal checks.",
+    "required_semantics": [
+      "Recover only exact committed Task paths/effects proven by existing Task receipts and Git identity; do not synthesize or regenerate scientific outputs.",
+      "Perform COMPLETE material-effect verification only after the required committed Task paths/effects are present in the sparse CI checkout.",
+      "Preserve exact LF/CRLF identity rules, source hashes, receipt identity, scope guards and unexplained-drift rejection.",
+      "Reject missing, altered, foreign, unreceipted or extra recovered paths and any mismatch between committed bytes and existing receipts.",
+      "Preserve all prior consumed grants, 72 DONE units, 65 plan105 DONE receipts, 28 retry events/counters, original Task/input/base/lock/thread/writer/reviewer."
+    ],
+    "acceptance": [
+      "The previously failing sparse-checkout fixture recovers W02_BOOK_REQUEST and all other required Task DATA effects before material-effect verification and then passes only when exact committed bytes match receipts.",
+      "Negative tests reject absent/mismatched/foreign/extra/unreceipted effects and recovery that would broaden Task scope.",
+      "Existing Planner/router scope, unit Skill union, major-check union and terminal guards remain strict.",
+      "Only invalidated existing checks are rerun; exact terminal-SHA CI must genuinely PASS and a matching COMPLETE ACK must be produced before Task closure."
+    ]
+  },
+  "forbidden": [
+    "workflow/policy/Skill/permission/gate changes",
+    "new checker/controller",
+    "scope broadening beyond exact Task receipts",
+    "scientific output regeneration or replay",
+    "historical snapshot/DONE/grant/retry rewrite",
+    "new Task/lock/writer/reviewer/preflight",
+    "suppressed failures or fabricated receipts",
+    "Candidate adoption/Freeze/production",
+    "Job5/Job6 or 2026 access",
+    "COMPLETE or ACK before exact terminal CI PASS"
+  ],
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "same_reviewer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "preserve_job4_only_jev_fallback": true
+  },
+  "consumption": {
+    "count": 0
+  }
+}
