@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 126,
+  "version": 127,
   "amendments": [
     {
       "version": 2,
@@ -1529,6 +1529,18 @@
       "parent_plan_sha256": "1b4989f47f7d8dba52022da72876bfdd33eda65d6beea12e64b96ebc0b2e58ff",
       "kind": "CHECKER_OR_POLICY_INVALIDATION",
       "reason": "Exact authorized terminal CI sparse recovery successor; preserve original scientific units and all counters",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 127,
+      "parent_plan_sha256": "b5e93349a5ee8d92ed5df3c20c82b486c012b3da79d326ad4e7d09b76b1e0899",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact original-owner Registry dependency recovery checkpoint4493b6d6/count1 grant; source-bound responsibility regression delta only.",
       "invalidated": [],
       "invalidated_checks": [
         "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
@@ -28284,7 +28296,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "85cde92c94b39b0671c1641166786b863c8c2e84f846523cf116812597ef4272",
+      "fingerprint": "dc2e3b2dd0b98a8a4f4a8aa1e35a024a42c1e13e978a7e7cc7b9f687fb39eee3",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -34238,5 +34250,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "b5e93349a5ee8d92ed5df3c20c82b486c012b3da79d326ad4e7d09b76b1e0899"
+  "plan_sha256": "d1fd0e977c9ce0b817872b2f4608cd234313e30b4cbc0ee9977a2da02f7ffca4"
 }
