@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 110,
+  "version": 112,
   "amendments": [
     {
       "version": 2,
@@ -1363,6 +1363,26 @@
         "W14_INDEPENDENT_REVIEW_RESOLUTION"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 111,
+      "parent_plan_sha256": "179de94c80f7ebdb261751af2b1aa97049cc37ffc4b1bcc8252d35614438096a",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual F1 one-event six-module disposition transaction passed all four existing complete audits and252regressions. Original definitions and every prior plan105DONE receipt remain intact.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_F1_CANDIDATE_DISPOSITION"
+    },
+    {
+      "version": 112,
+      "parent_plan_sha256": "248fcc49a60f204f07d8ba206b5dcdc84ca1162e8539973a56b0e68e0dfc6719",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual F1 cost and complete one-event model evidence integrated additively. Combined259metrics/2331annuals,76full-costed definitions; actual same-reviewer recheck still required. No old completed artifact or receipt changed.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_F1_RESOLUTION"
     }
   ],
   "units": [
@@ -31667,6 +31687,144 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W14_F1_CANDIDATE_DISPOSITION": {
+        "state": "DONE",
+        "outputs": {
+          "f1_disposition": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f360cb3696778cc56bec341cfd22f356d99a75b9b669a4643e12fde419b76e6e",
+            "requires_model_version": true,
+            "candidate_disposition_change_count": 1,
+            "new_numerical_definitions": 0,
+            "snapshots": 6,
+            "full_postchecks": "PASS",
+            "job_complete": false
+          }
+        },
+        "output_fingerprint": "366cc79bddf1966c74f428925faaeeaec4fec55a51226cead5f9cc18b64eb0b4",
+        "consumed_inputs": {
+          "costs": "84a8570f3d06bfed48fda822fb282ccaa0507adb9621950783aec89e4b30a3db",
+          "costs:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70",
+          "original_transaction": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "original_transaction:file:MODEL/modules/Select/V15/MODULE_VERSION.json": "3bd8818924c1a01871b41c3b46935d1cc47d631714bc19eaee592322fd0eda6b",
+          "original_transaction:file:MODEL/modules/Entry/V18/MODULE_VERSION.json": "0b99a0f8565cf10c3393b7a1e3fb517cafe4bb92ca2753cc187f895577794725",
+          "original_transaction:file:MODEL/modules/Exit/V23/MODULE_VERSION.json": "ab48bc99621ccf64bc16833cf45e782e47a2ec649462a4e8d884cccc8560b7fd",
+          "original_transaction:file:MODEL/modules/Allocation_M/V32/MODULE_VERSION.json": "816437cb5facee67aedae2057b927935844415eca3a917203683b611fa34e6d4",
+          "original_transaction:file:MODEL/modules/Sizing/V21/MODULE_VERSION.json": "926e46e31637b86a066e936dbfa034e7bb9aa11a0d2819c6381d3274098aa7b8",
+          "original_transaction:file:MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json": "e37e46fdb6a6c0fd3e1c5aae36fa23b883bdf6f7f3549d7475f9041869f5ae8d",
+          "original_transaction:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/modules/Select/V16/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 110,
+        "material_effects": {
+          "MODEL/modules/Select/V16/MODULE_VERSION.json": "1f0a8673c9dc5451266a0e52fcd34c6df9113fc9d107384075d61c70a97015ff",
+          "MODEL/modules/Entry/V19/MODULE_VERSION.json": "6804f5a83bc96fcfa9124a246f42fd5b046d81f27be0bcb1ee571e13e6050806",
+          "MODEL/modules/Exit/V24/MODULE_VERSION.json": "6b13e9c5f9721a69687ee017aed6f768b48f3b8e673baf4a73e679b59a379869",
+          "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": "8c6cd3e9430e65a7996aefa5757a32f44b253160bc829f9084e8bbd5e396eb7e",
+          "MODEL/modules/Sizing/V22/MODULE_VERSION.json": "38350d58761c271933bef4af368170940dd6eb39061e48549522aa1904a1c3d2",
+          "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": "f89e57dad2e0ae8a5e7556376a3f0e93751d7375c11ae6a6e0e9ba4dd6403e89",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "c45df7ec8f2c2639ba281c4db7c160d877475d8de42186ae31fb8e0b0d0223bd"
+        },
+        "material_text_identities": {
+          "MODEL/modules/Select/V16/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "896347f20e1a4caac91643fb176a99abda3ad1cb17b778a9792d262b050bcfda"
+          },
+          "MODEL/modules/Entry/V19/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "92e662ff2cbb3e6f3e344368b4ca74126b6afc407f4c97acb228b1f9ec03472d"
+          },
+          "MODEL/modules/Exit/V24/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "55db052d4e81838be5b0655eba5000f24ad576a97bbdf3592447c76d4931af88"
+          },
+          "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "792a521e5fce76dc1ee84693f8305092a980db71a147121b90024ddb76cf7317"
+          },
+          "MODEL/modules/Sizing/V22/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8a954c76d35290a7ee4ae5c66875b9c1dbd8a89061ee2c6bcb113dcb01615c08"
+          },
+          "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3b3c7122b28044f895dc181e28c1d49129d6bbb645315e45c93adacb3f9b48f6"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f360cb3696778cc56bec341cfd22f356d99a75b9b669a4643e12fde419b76e6e"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "W14_F1_RESOLUTION": {
+        "state": "DONE",
+        "outputs": {
+          "f1_resolution": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "91ac98a8fbe18eaf02120b959e9c7a635211000283ac538f31871c2fb3d168ae",
+            "requires_model_version": false,
+            "new_complete_cost_cases": 2,
+            "normal_cost_frontier_members": 35,
+            "fully_costed_definitions": 76,
+            "independent_review_performed": false,
+            "job_complete": false
+          }
+        },
+        "output_fingerprint": "6c06c2a26cf7050e19ae0a5febb755628954f312232eb5913ec5fb3d837bfba4",
+        "consumed_inputs": {
+          "disposition": "366cc79bddf1966c74f428925faaeeaec4fec55a51226cead5f9cc18b64eb0b4",
+          "disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "c45df7ec8f2c2639ba281c4db7c160d877475d8de42186ae31fb8e0b0d0223bd",
+          "costs": "84a8570f3d06bfed48fda822fb282ccaa0507adb9621950783aec89e4b30a3db",
+          "costs:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70",
+          "original_review": "fbaa291136c84ca9fd15eaee123b32cedee603fa37435dbbc384c18be7418788",
+          "original_review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "639169ea37f8c971274be2db96beafce9c95016b01cfabfb9c6c6dbf1b91711d"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 111,
+        "material_effects": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json": "65828d178252ca5f40fb8e594e03e13b2a5d8eee1d211ce62a1a71d3867d71f6"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-resolution.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "91ac98a8fbe18eaf02120b959e9c7a635211000283ac538f31871c2fb3d168ae"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -32500,6 +32658,36 @@
           "bindings": "c15ef90c0ce56916eba28893a2e02a68a7f2ca7b850224b063526d5c97556423",
           "bindings:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "498d4ddffd84684d695aa076b9adb3e8a54a2d9b727979eb19f69edfc557cc50"
         }
+      },
+      {
+        "unit_id": "W14_F1_CANDIDATE_DISPOSITION",
+        "plan_version": 110,
+        "output_fingerprint": "366cc79bddf1966c74f428925faaeeaec4fec55a51226cead5f9cc18b64eb0b4",
+        "consumed_inputs": {
+          "costs": "84a8570f3d06bfed48fda822fb282ccaa0507adb9621950783aec89e4b30a3db",
+          "costs:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70",
+          "original_transaction": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
+          "original_transaction:file:MODEL/modules/Select/V15/MODULE_VERSION.json": "3bd8818924c1a01871b41c3b46935d1cc47d631714bc19eaee592322fd0eda6b",
+          "original_transaction:file:MODEL/modules/Entry/V18/MODULE_VERSION.json": "0b99a0f8565cf10c3393b7a1e3fb517cafe4bb92ca2753cc187f895577794725",
+          "original_transaction:file:MODEL/modules/Exit/V23/MODULE_VERSION.json": "ab48bc99621ccf64bc16833cf45e782e47a2ec649462a4e8d884cccc8560b7fd",
+          "original_transaction:file:MODEL/modules/Allocation_M/V32/MODULE_VERSION.json": "816437cb5facee67aedae2057b927935844415eca3a917203683b611fa34e6d4",
+          "original_transaction:file:MODEL/modules/Sizing/V21/MODULE_VERSION.json": "926e46e31637b86a066e936dbfa034e7bb9aa11a0d2819c6381d3274098aa7b8",
+          "original_transaction:file:MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json": "e37e46fdb6a6c0fd3e1c5aae36fa23b883bdf6f7f3549d7475f9041869f5ae8d",
+          "original_transaction:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
+        }
+      },
+      {
+        "unit_id": "W14_F1_RESOLUTION",
+        "plan_version": 111,
+        "output_fingerprint": "6c06c2a26cf7050e19ae0a5febb755628954f312232eb5913ec5fb3d837bfba4",
+        "consumed_inputs": {
+          "disposition": "366cc79bddf1966c74f428925faaeeaec4fec55a51226cead5f9cc18b64eb0b4",
+          "disposition:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json": "c45df7ec8f2c2639ba281c4db7c160d877475d8de42186ae31fb8e0b0d0223bd",
+          "costs": "84a8570f3d06bfed48fda822fb282ccaa0507adb9621950783aec89e4b30a3db",
+          "costs:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-comparison.json": "717ee3ca43dde830cc41f7a05d0e0ba6155672dce94501d2f2d780a95ef57c70",
+          "original_review": "fbaa291136c84ca9fd15eaee123b32cedee603fa37435dbbc384c18be7418788",
+          "original_review:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "639169ea37f8c971274be2db96beafce9c95016b01cfabfb9c6c6dbf1b91711d"
+        }
       }
     ],
     "reads": {},
@@ -32764,5 +32952,5 @@
       "fingerprint": "c6c479460c159bc8c5258451cc3cddfece0ee499e7bec3fb5cd92530083a55c9"
     }
   },
-  "plan_sha256": "179de94c80f7ebdb261751af2b1aa97049cc37ffc4b1bcc8252d35614438096a"
+  "plan_sha256": "8f2a49b12299c9507e2f69f7f27ad91a1c08ee936fcffb7b6f4a4585ae5878ae"
 }
