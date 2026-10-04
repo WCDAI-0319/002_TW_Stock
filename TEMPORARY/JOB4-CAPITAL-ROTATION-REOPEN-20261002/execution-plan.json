@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 98,
+  "version": 99,
   "amendments": [
     {
       "version": 2,
@@ -1230,6 +1230,18 @@
         "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
       ],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 99,
+      "parent_plan_sha256": "3d1bdcac9f5a68e0545ec405d74a8bb8b38d9757ffbbb44f5270fcc374e0ce33",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Coordinator publication4b2b1582 explicitly authorizes one read-only W14 reviewer under original Task/lock. Existing canonical executor alone records its result; no extra writer or policy/capability expansion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "W14_INDEPENDENT_REVIEW"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -12655,6 +12667,188 @@
             "sha256": "6b7a723411bf1c4bff777a38b8cf01efc2cecf7c95453d389ffbac599a30ecd9"
           },
           "input_fingerprint": "6b7a723411bf1c4bff777a38b8cf01efc2cecf7c95453d389ffbac599a30ecd9",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
+    },
+    {
+      "unit_id": "W14_INDEPENDENT_REVIEW",
+      "goal": "Original writer records exactly one authorized read-only independent W14 reviewer at gpt-6.1-sol/xhigh. Cover semantic consistency,data/reference completeness,PIT/leakage,architecture,capital accounting,interactions,concentration/jackpot,robustness,remaining high-value lawful Job4 paths,unique model/reference ownership. Reviewer recommends only: no writes,no cascades,no source certification,adoption,Freeze/2026 or unsupported exhaustion. Resolve material lawful findings or preserve exact closure blockers.",
+      "task_type": "validation",
+      "reads": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/ARCHITECTURE.md",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "author_package": {
+          "unit": "W14_DECISION_PACKAGE",
+          "projection": [
+            "decision_package"
+          ]
+        },
+        "robustness": {
+          "unit": "W13_ROBUSTNESS_SYNTHESIS",
+          "projection": [
+            "robustness_synthesis"
+          ]
+        },
+        "model_dispositions": {
+          "unit": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+          "projection": [
+            "economic_candidate_dispositions"
+          ]
+        }
+      },
+      "outputs": [
+        "independent_review"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_INDEPENDENT_REVIEW",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Original writer records exactly one authorized read-only independent W14 reviewer at gpt-6.1-sol/xhigh. Cover semantic consistency,data/reference completeness,PIT/leakage,architecture,capital accounting,interactions,concentration/jackpot,robustness,remaining high-value lawful Job4 paths,unique model/reference ownership. Reviewer recommends only: no writes,no cascades,no source certification,adoption,Freeze/2026 or unsupported exhaustion. Resolve material lawful findings or preserve exact closure blockers.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_DECISION_PACKAGE",
+          "W13_ROBUSTNESS_SYNTHESIS",
+          "W14_ECONOMIC_CANDIDATE_DISPOSITIONS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_INDEPENDENT_REVIEW",
+            "goal": "Original writer records exactly one authorized read-only independent W14 reviewer at gpt-6.1-sol/xhigh. Cover semantic consistency,data/reference completeness,PIT/leakage,architecture,capital accounting,interactions,concentration/jackpot,robustness,remaining high-value lawful Job4 paths,unique model/reference ownership. Reviewer recommends only: no writes,no cascades,no source certification,adoption,Freeze/2026 or unsupported exhaustion. Resolve material lawful findings or preserve exact closure blockers.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_DECISION_PACKAGE",
+              "W13_ROBUSTNESS_SYNTHESIS",
+              "W14_ECONOMIC_CANDIDATE_DISPOSITIONS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "96c2c69bab19186369308df2eba89a23468de03313834e731a6983c32c68c41a"
+          },
+          "input_fingerprint": "96c2c69bab19186369308df2eba89a23468de03313834e731a6983c32c68c41a",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -24111,6 +24305,188 @@
           "state": "SKIPPED"
         }
       }
+    },
+    "W14_INDEPENDENT_REVIEW": {
+      "unit_id": "W14_INDEPENDENT_REVIEW",
+      "goal": "Original writer records exactly one authorized read-only independent W14 reviewer at gpt-6.1-sol/xhigh. Cover semantic consistency,data/reference completeness,PIT/leakage,architecture,capital accounting,interactions,concentration/jackpot,robustness,remaining high-value lawful Job4 paths,unique model/reference ownership. Reviewer recommends only: no writes,no cascades,no source certification,adoption,Freeze/2026 or unsupported exhaustion. Resolve material lawful findings or preserve exact closure blockers.",
+      "task_type": "validation",
+      "reads": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w1-semantic-parity.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-source-audit.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w10-run1-lot-feasibility.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-causal-native-exit-correction.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-h35-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-survivor-cost-stress.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-matched-interaction-comparison.json",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_rotation_actual_exclusion.py",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/ARCHITECTURE.md",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_SEMANTIC_CHANGE",
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "author_package": {
+          "unit": "W14_DECISION_PACKAGE",
+          "projection": [
+            "decision_package"
+          ]
+        },
+        "robustness": {
+          "unit": "W13_ROBUSTNESS_SYNTHESIS",
+          "projection": [
+            "robustness_synthesis"
+          ]
+        },
+        "model_dispositions": {
+          "unit": "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
+          "projection": [
+            "economic_candidate_dispositions"
+          ]
+        }
+      },
+      "outputs": [
+        "independent_review"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+      ],
+      "output_path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "W14_INDEPENDENT_REVIEW",
+        "parent_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "goal": "Original writer records exactly one authorized read-only independent W14 reviewer at gpt-6.1-sol/xhigh. Cover semantic consistency,data/reference completeness,PIT/leakage,architecture,capital accounting,interactions,concentration/jackpot,robustness,remaining high-value lawful Job4 paths,unique model/reference ownership. Reviewer recommends only: no writes,no cascades,no source certification,adoption,Freeze/2026 or unsupported exhaustion. Resolve material lawful findings or preserve exact closure blockers.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "W14_DECISION_PACKAGE",
+          "W13_ROBUSTNESS_SYNTHESIS",
+          "W14_ECONOMIC_CANDIDATE_DISPOSITIONS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "USER_RUNTIME_OVERRIDE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; USER_RUNTIME_OVERRIDE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a0f953-5512-7d02-afad-80fd2b960e33",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "W14_INDEPENDENT_REVIEW",
+            "goal": "Original writer records exactly one authorized read-only independent W14 reviewer at gpt-6.1-sol/xhigh. Cover semantic consistency,data/reference completeness,PIT/leakage,architecture,capital accounting,interactions,concentration/jackpot,robustness,remaining high-value lawful Job4 paths,unique model/reference ownership. Reviewer recommends only: no writes,no cascades,no source certification,adoption,Freeze/2026 or unsupported exhaustion. Resolve material lawful findings or preserve exact closure blockers.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "W14_DECISION_PACKAGE",
+              "W13_ROBUSTNESS_SYNTHESIS",
+              "W14_ECONOMIC_CANDIDATE_DISPOSITIONS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "96c2c69bab19186369308df2eba89a23468de03313834e731a6983c32c68c41a"
+          },
+          "input_fingerprint": "96c2c69bab19186369308df2eba89a23468de03313834e731a6983c32c68c41a",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": "SOL_XHIGH"
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "USER_RUNTIME_OVERRIDE",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        }
+      }
     }
   },
   "order": [
@@ -24177,7 +24553,8 @@
     "W13_LARGEST_CONTRIBUTOR_EXCLUSION",
     "W14_ECONOMIC_CANDIDATE_DISPOSITIONS",
     "W13_ROBUSTNESS_SYNTHESIS",
-    "W14_DECISION_PACKAGE"
+    "W14_DECISION_PACKAGE",
+    "W14_INDEPENDENT_REVIEW"
   ],
   "scope_paths": [
     "CENTRAL/OPEN_PROBLEMS.md",
@@ -24361,6 +24738,7 @@
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-formation-coverage.json",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-lifecycle-checkpoint.json",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-output-source-inventory.json",
@@ -24617,7 +24995,8 @@
     "MODEL/modules/Portfolio_Execution/V36/MODULE_VERSION.json": "MODEL_AUTHORITY",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "EVIDENCE",
     "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "EVIDENCE",
-    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "EVIDENCE"
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "EVIDENCE",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -24943,6 +25322,11 @@
       "identity": "OUTPUT:W14_DECISION_PACKAGE",
       "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
       "fingerprint": "c9a0f066716532ebd88cdf3e9cf403c14e15b2df62ae2712f4d9d5e050532e5a"
+    },
+    "OUTPUT:W14_INDEPENDENT_REVIEW": {
+      "identity": "OUTPUT:W14_INDEPENDENT_REVIEW",
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+      "fingerprint": "4a19c6bc45afa19ec60aebce147f6c197c7a4cf97f4094a0b0498b7c52e489a8"
     }
   },
   "checks": [
@@ -30199,6 +30583,10 @@
       "OUTPUT:W14_DECISION_PACKAGE": {
         "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
         "fingerprint": "c9a0f066716532ebd88cdf3e9cf403c14e15b2df62ae2712f4d9d5e050532e5a"
+      },
+      "OUTPUT:W14_INDEPENDENT_REVIEW": {
+        "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review.json",
+        "fingerprint": "4a19c6bc45afa19ec60aebce147f6c197c7a4cf97f4094a0b0498b7c52e489a8"
       }
     },
     "derivations": {},
@@ -30208,5 +30596,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "3d1bdcac9f5a68e0545ec405d74a8bb8b38d9757ffbbb44f5270fcc374e0ce33"
+  "plan_sha256": "ba120ebeb586778bbf31a310c7724db9799ed2e129e27466e95d3e59918f02f1"
 }
