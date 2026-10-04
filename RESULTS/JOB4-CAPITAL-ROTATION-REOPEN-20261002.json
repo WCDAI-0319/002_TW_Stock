@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W14_F1_COST_EXTENSION_BLOCKED_BEFORE_REGISTRATION__SUCCESSOR_PROOF_DECISION_REQUIRED",
+  "latest_stage": "W14_RETRY_REGISTRATION_SUCCESSOR_REPAIRED__EXACT_CI_AND_F1_COST_EXTENSION_REMAIN",
   "requires_model_version": true,
   "candidate_formation_count": 111,
   "materiality_reason": "Whole original Job4 reopen now records111formations,33definition changes and95dispositions in239events/55snapshots; exact definitions/Freeze/current V4 retained. Existing four full model owners pass; independent review and final composition/source/lifecycle/terminal checks remain.",
@@ -20966,10 +20966,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
-    "execution_plan_blob": "a568630582c80186aef7522365670a9da1768b5c",
-    "execution_plan_version": "105",
-    "execution_plan_sha256": "d9a0a324c6b8c3de5f2b9f2ea75f255d40b4cc45629ca5cb61df23703fa6e035",
-    "execution_plan_dispatch_commit": "f2cbc598375b379c16ed8481fce2b1298bac42d7"
+    "execution_plan_blob": "d08e73fd1303230f74cc0ee84efee2820ea88678",
+    "execution_plan_version": "106",
+    "execution_plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012",
+    "execution_plan_dispatch_commit": "a768aec48ba70407279bcf62226f7a0e13a44468"
   },
   "w13_survivor_cost_checkpoint": {
     "unit_id": "W13_SURVIVOR_COST_STRESS",
@@ -23396,5 +23396,117 @@
     "job_complete": false,
     "protected_sources_modified": false,
     "old_one_use_grants_unchanged": true
+  },
+  "w14_retry_registration_successor_repair": {
+    "state": "EXACT_TWO_FILE_SOURCE_REPAIR_AND_CHAIN_PASS__CI_AND_REGISTRATION_PENDING",
+    "original_authorization_blob": "7b7969fa3c6d45702132fe67c1e706136158aa2e",
+    "authorization_publication": "0e44787c067d38431f4874fda38f944d10e2eb3b",
+    "consumption_commit": "83e0aae46769b0a4a43af339da71ca43ce19cb30",
+    "consumed_grant_blob": "575ea5cca155de99851deae4d96dcfbc1773f09c",
+    "count": 1,
+    "main_checkpoint": "7acb5407af25d48f1b608c85195e671ef9d2d96d",
+    "exact_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "current_plan_reference": {
+      "execution_plan_path": "TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-plan.json",
+      "execution_plan_blob": "d08e73fd1303230f74cc0ee84efee2820ea88678",
+      "execution_plan_version": "106",
+      "execution_plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012",
+      "execution_plan_dispatch_commit": "a768aec48ba70407279bcf62226f7a0e13a44468"
+    },
+    "source_plan105_done_receipts_preserved": true,
+    "historical_embedded55_unchanged": true,
+    "all_prior_repair_chains": "PASS",
+    "real_current_root_verifier": {
+      "status": "PASS",
+      "plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012",
+      "version": 106,
+      "mode": "STRUCTURAL_VERIFY_ONLY",
+      "fresh_execution": false
+    },
+    "skill_metadata_matches_verified_compilation": true,
+    "actual_native_runtime": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh",
+      "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+      "turn_id": "01a1051b-523b-7bd0-aed4-d6d3b02a7619",
+      "source": "NATIVE_TURN_CONTEXT",
+      "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+      "writer_ownership_certified": false
+    },
+    "checks": {
+      "focused": 25,
+      "responsibility_governance": 328,
+      "nested_complete_planner_product": 91,
+      "focused_log_sha256": "e659b7c82278ce61369c608f8f9e655344219081f7da8c2bfd72ad41c9a1a9fc",
+      "full_log_sha256": "33a006a1231e8b38568d2fc0acc91891f5d99b148164f24631f57984ae6bf0c1",
+      "owned": {
+        "w14-successor-workflow-projection.log": {
+          "result": {
+            "status": "PASS",
+            "source_sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
+            "runtime_mapping_sha256": "0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277"
+          },
+          "raw_sha256": "d92953115efda156c61c362a86d415093d5b5605481d53aa789cf7abc2fd5c6f"
+        },
+        "w14-successor-responsibility-audit.log": {
+          "result": {
+            "status": "PASS",
+            "total_unresolved": 0,
+            "workflow_projection_sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
+            "changed_paths": []
+          },
+          "raw_sha256": "665c62d664744756424cc158f09069ee69afd327e050c48c8362e7db13f3e18c"
+        },
+        "w14-successor-rollback-check.log": {
+          "result": {
+            "status": "PASS",
+            "raw_originals": 2,
+            "mutation_performed": false
+          },
+          "raw_sha256": "6bebc486e5bb12a8bf2c5efbc84d238ac2abd27c89238be53a3adc9cd7d7a903"
+        }
+      }
+    },
+    "scoped_rule_audit": {
+      "total_unresolved": 0,
+      "repair": "Only missing checked-registration successor composition and exact two-file receipt validation.",
+      "owner": "Existing Execution Planner API and existing bounded repair-chain verifier; no new checker/controller.",
+      "policy_workflow_skills_permissions_unchanged": true,
+      "old_guard_semantics_and_proof_bytes_preserved": true,
+      "categories": {
+        "semantic_conflicts": 0,
+        "logic_conflicts": 0,
+        "AGENTS_conflicts": 0,
+        "workspace_policy_conflicts": 0,
+        "README_responsibility_violations": 0,
+        "rule_authority_duplications": 0,
+        "responsibility_overlaps": 0,
+        "legacy_residues": 0,
+        "wrong_location_artifacts": 0,
+        "version_generation_conflicts": 0,
+        "dead_stale_references": 0,
+        "missing_registrations": 0,
+        "orphan_redundant_artifacts": 0,
+        "unexpected_conflicts": 0,
+        "repairs_applied": 1
+      }
+    },
+    "retry_events": 25,
+    "retry_journal_sha256": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024",
+    "automatic_retries": 2,
+    "retry_reset": false,
+    "original_F1_open": true,
+    "scientific_registration": false,
+    "scientific_reservation": false,
+    "scientific_execution": false,
+    "protected_source_checkpoint_final": true,
+    "terminal_complete": false,
+    "job_complete": false,
+    "source_certification": false,
+    "candidate_adoption": false,
+    "uses_2026_outcomes": false
   }
 }
