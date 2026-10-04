@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 105,
+  "version": 106,
   "amendments": [
     {
       "version": 2,
@@ -1307,6 +1307,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "W14_INDEPENDENT_REVIEW"
+    },
+    {
+      "version": 106,
+      "parent_plan_sha256": "d9a0a324c6b8c3de5f2b9f2ea75f255d40b4cc45629ca5cb61df23703fa6e035",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact two-file W14 registration successor proof repair changes only affected source-bound responsibility checks; preserve original105 DONE receipts, all old grants and retry journal.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -31557,5 +31567,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "d9a0a324c6b8c3de5f2b9f2ea75f255d40b4cc45629ca5cb61df23703fa6e035"
+  "plan_sha256": "6a8934f7f4daac4219e7eb89d11c3b5b27dae5e62e832cf6c62c41d1c6a15012"
 }
