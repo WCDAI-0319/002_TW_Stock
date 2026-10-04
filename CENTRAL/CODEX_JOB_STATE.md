@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: P1 actual terminal CI37203943324 at6b43d696 fails research_conclusions:63 committed/hash-bound old Registry DATA dependencies omitted by sparse Task-effect recovery. Original reviewer confirms no metadata-only path. Existing four-file source grant count1 is sealed. Need fresh one-use same-lock original-owner four-file successor for exact Research-selected Registry reference preparation only; no validator/Skill/workflow/policy/gate/replay/new writer/preflight. Canonical exact decision and source/reference pins are in main2edb09b01bafac0204ef584fc99f9911b615c94a:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#w14_research_registry_reference_recovery_blocker. No COMPLETE ACK; original units/grants/28-event journal/counters preserved.
+executor_status: ACTIVE
+executor_note: USER_APPROVED_W14_RESEARCH_REGISTRY_REFERENCE_RECOVERY; EXACT_FOUR_FILES_ONLY; CANONICAL_63_HASH_BOUND_REFERENCES_ONLY; SAME_TASK_LOCK_WRITER_REVIEWER; PLAN_V126; NO_SECOND_PREFLIGHT; NO_RESEARCH_REPLAY
 task_id: JOB4-CAPITAL-ROTATION-REOPEN-20261002
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -145,3 +145,8 @@ execution_plan_path: TEMPORARY/JOB4-CAPITAL-ROTATION-REOPEN-20261002/execution-p
 execution_plan_blob: a50094d13dcd93f9e7b7cb8084dd1fa253c5d273
 execution_plan_version: 126
 execution_plan_sha256: b5e93349a5ee8d92ed5df3c20c82b486c012b3da79d326ad4e7d09b76b1e0899
+w14_research_registry_reference_recovery_grant: DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-research-registry-reference-recovery-authorization.json
+w14_research_registry_reference_recovery_authorization_id: JOB4_W14_RESEARCH_REGISTRY_REFERENCE_RECOVERY_20261004
+w14_research_registry_reference_recovery_grant_consumed: false
+w14_research_registry_reference_recovery_observed_main_head: 2edb09b01bafac0204ef584fc99f9911b615c94a
+w14_research_registry_reference_recovery_pending_dispatch_head: 0f4ac8235c006cf5c2b4655c0330c63477bd505b
