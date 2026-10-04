@@ -1,6 +1,6 @@
 # Current Status
 
-mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__F1_F2_F3_RESOLVED__HISTORICAL_LIFECYCLE_OWNER_DECISION_REQUIRED
+mainline_status: JOB4_CAPITAL_ROTATION_REOPEN__TWO_FILE_OWNER_SEMANTICS_APPROVED__PLANNER_SCOPE_HANDOFF_REQUIRED
 job_status: JOB4__ACTIVE
 terminal_status_sync_token: JOB4CAPROT1
 
@@ -14,7 +14,7 @@ F1/F2 scientific dispositions and full model lineage remain unchanged: 83 primar
 
 ## Next Gate
 
-JOB4CAPROT1: explicit governance decision and fresh exact same-lock grant for the verified12-event historical definition-reference/disposition-owner defect. Existing F2/F3 cannot authorize it. Recommended narrow source scope: tools/model_lifecycle_audit.py and tests/test_model_version_audit.py, retaining immutable snapshots/DONE and rejecting changed definitions/foreign owners/missing lineage/hash/transaction proof. Alternative historical-data/DONE reconciliation affects25 snapshots/300 references and also requires separate authority. Exact proposal and original reviewer finding: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json / w14_terminal_lifecycle_blocker; readable evidence: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md. No such repair has been made. Original RUNNING lock/owner remain; live gpt-dispatch owns activity. Jev has no result and fallback is ineffective while the two deterministic checks fail. No COMPLETE ACK, adoption or Job completion.
+JOB4CAPROT1: option1 historical-owner semantics is explicitly approved by user Go1 and exact grant19c2efb8/blobc7c81a24, authorizing tools/model_lifecycle_audit.py and tests/test_model_version_audit.py. Original Task/input/base/lock/owner/native gpt-6.1-sol/xhigh verified. Grant remains count0; no source edit. Existing router rejects proposed delta with undeclared mutation: tools/model_lifecycle_audit.py; original-envelope dynamic unit rejects mutation exceeds authority envelope. Both paths are outside plan124 and the existing13-path repair scope. Same original reviewer confirms no legal metadata/check-refresh/dynamic-unit substitute. Additional exact source authority is required only for tools/execution_planner.py and tests/test_execution_planner.py to extend the existing checked grant/one-use/checkpoint/source-proof seam while retaining all previous proof chains. Existing F3 router projection can remain. Canonical decision and exact diagnostics: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json / w14_historical_owner_scope_handoff; human report: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md. No input/intent/scope override, grant self-edit/consumption, new writer/reviewer/preflight or gate bypass. Previous9PASS/2FAIL remain; fallback not effective and no COMPLETE ACK.
 
 ## Historical checkpoint observations
 

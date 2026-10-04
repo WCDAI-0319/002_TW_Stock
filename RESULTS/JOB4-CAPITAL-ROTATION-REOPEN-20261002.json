@@ -6,7 +6,7 @@
   "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
   "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
   "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
-  "latest_stage": "W14_FULL_TERMINAL_LIFECYCLE_OWNER_REFERENCE_DECISION_REQUIRED",
+  "latest_stage": "W14_HISTORICAL_OWNER_TWO_FILE_GRANT_PLANNER_SCOPE_HANDOFF_REQUIRED",
   "requires_model_version": true,
   "candidate_formation_count": 111,
   "materiality_reason": "111formations+33definition changes+178genuine disposition events=322events61Task snapshots;4138complete source pairs;zero unbound Candidate deltas. Full terminal gates remain blocked by exact verified-repair scope/unit-derived Skill/check projection seam. No synthetic events,new numeric definitions or source certification.",
@@ -260797,5 +260797,115 @@
       "report_format": "FAITHFUL_TEXT_TRANSCRIPTION_OF_DELIVERED_REVIEW"
     }
   },
-  "pending_governance_decision_reference": "w14_terminal_lifecycle_blocker/governance_decision_required"
+  "pending_governance_decision_reference": "w14_historical_owner_scope_handoff/additional_source_authority_required",
+  "w14_historical_owner_scope_handoff": {
+    "state": "TWO_FILE_SEMANTICS_AUTHORITY_VERIFIED__EXISTING_PLANNER_SCOPE_BRIDGE_REQUIRED",
+    "authorization": {
+      "authorization_id": "JOB4_W14_HISTORICAL_OWNER_SEMANTICS_20261004",
+      "publication": "19c2efb80763c6226e9ee826a274d6111839e41b",
+      "original_blob": "c7c81a2492c12c02d7bfc15d88d451536a2b6f7f",
+      "path": "DATA/Download/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-historical-owner-semantics-repair-authorization.json",
+      "user_message": "Go 1",
+      "source": "DIRECT_USER_MESSAGE",
+      "consumption_count": 0,
+      "semantics_option1_approved": true,
+      "approved_paths": [
+        "tools/model_lifecycle_audit.py",
+        "tests/test_model_version_audit.py"
+      ]
+    },
+    "actual_existing_gate_diagnostics": {
+      "purpose": "Existing Planner/router authority diagnostics before any canonical source mutation",
+      "publication": "19c2efb80763c6226e9ee826a274d6111839e41b",
+      "original_grant_blob": "c7c81a2492c12c02d7bfc15d88d451536a2b6f7f",
+      "grant_id": "JOB4_W14_HISTORICAL_OWNER_SEMANTICS_20261004",
+      "count": 0,
+      "binding_verified": true,
+      "new_paths": [
+        "tools/model_lifecycle_audit.py",
+        "tests/test_model_version_audit.py"
+      ],
+      "current_plan_scope_contains": {
+        "tools/model_lifecycle_audit.py": false,
+        "tests/test_model_version_audit.py": false
+      },
+      "existing_consumed_repair_scope_contains": {
+        "tools/model_lifecycle_audit.py": false,
+        "tests/test_model_version_audit.py": false
+      },
+      "existing_package": {
+        "status": "PASS",
+        "plan_sha256": "457cf0a776e9857feac45cd76a0c19b2e04ee4bb3e2846dee86ab873a2c08ee1",
+        "version": 124,
+        "mode": "STRUCTURAL_VERIFY_ONLY",
+        "fresh_execution": false
+      },
+      "actual_existing_gate_results": {
+        "terminal_scope": "undeclared mutation: tools/model_lifecycle_audit.py",
+        "dynamic_original_envelope": "mutation exceeds authority envelope"
+      },
+      "source_mutations": false,
+      "grant_consumption": false
+    },
+    "source_edits": false,
+    "grant_consumed": false,
+    "current_native_runtime": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh",
+      "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+      "turn_id": "01a1062c-2b73-70a0-8f82-ab4941ab4613",
+      "source": "NATIVE_TURN_CONTEXT",
+      "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+      "writer_ownership_certified": false
+    },
+    "original_two_file_permission_not_re_requested": true,
+    "additional_source_authority_required": {
+      "paths": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py"
+      ],
+      "source_pins": {
+        "tools/execution_planner.py": {
+          "git_blob": "622c667f9d2438edb8b3658fce0eb03815c4b10d",
+          "sha256_git_bytes": "8ecdeef4e10a4cac23deca894f9e1f5699fe6e563b6e613f506aa5970c2f5c89"
+        },
+        "tests/test_execution_planner.py": {
+          "git_blob": "75fb9ab32fa05124d09343cbbc412498ffc35678",
+          "sha256_git_bytes": "43e7cf644a4ed11d62feccc05dad0f096bb0114d17fe7457d1a2c0163a39dd91"
+        }
+      },
+      "purpose": "Extend the existing exact repair-proof/scope seam to consume the fresh bound historical-owner semantics authorization and verified one-use checkpoint; preserve the old successor proof chain and derive the two validated repair paths for existing F3 router projection.",
+      "reason": "Neither plan124 nor existing13-path repair proof contains the new two paths; original intent envelope excludes tools/model_lifecycle_audit.py. Existing _bounded_repair_scope does not recognize this new grant kind.",
+      "binding": {
+        "task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+        "input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+        "base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+        "original_lock_commit": "ac1177d164e62278dcd4542bded2d27c25e7ba70",
+        "executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33"
+      },
+      "required_guards": [
+        "Exact original Task/input/base/lock/thread/checkout and original plan124 authority binding",
+        "Direct immutable coordinator grant publication, explicit additional source authority, strict one-use consumption and exact checkpoint/source identities",
+        "Preserve all previous consumed grants, original72DONE/65plan105DONE, unit definitions/execution prefix, journal28 and counters",
+        "Reject extra files, foreign identities, unconsumed or wrong-count grant, source drift, altered publication/consumption/checkpoint, old proof resets",
+        "No original input/intent/envelope/manual compiled-scope override, no predicate omission, no broader source permission",
+        "Only source-bound check refresh through existing Planner procedure, all11 existing terminal checks and same reviewer/CI/ACK remain mandatory"
+      ],
+      "approved": false,
+      "no_extra_router_source_needed": true,
+      "existing_two_file_grant_remains_unconsumed": true
+    },
+    "same_original_reviewer": {
+      "handle": "/root/w14_independent_review",
+      "reviewers": 1,
+      "status": "SCOPE_BRIDGE_REQUIRED_CONFIRMED",
+      "report": "scope \u627f\u63a5\u7f3a\u53e3\u78ba\u8a8d\u6210\u7acb\uff1b\u73fe\u884c procedure \u7121\u6cd5\u5b8c\u6574\u627f\u63a5\u9019\u4efd\u5169\u6a94 grant\u3002\n\n\u5df2\u5148\u8b80\u53d6\u7cbe\u78ba publication 19c2efb8\uff0fblob c7c81a24\uff1a\u6388\u6b0a\u50c5\u6db5\u84cb tools/model_lifecycle_audit.py\u3001tests/test_model_version_audit.py\uff0ccount=0\u3002main=a41b6d47\uff0c\u672a\u898b working diff\u3002\n\n\u5169\u6a94\u90fd\u4e0d\u5728 plan124 \u7684 compiled scope\uff0c\u4e5f\u4e0d\u5728\u65e2\u670913\u6a94 repair scope\u3002\u539f envelope \u96d6\u5305\u542b tests/**\uff0c\u4f46\u4e0d\u5305\u542b lifecycle tool\uff1b\u65b0\u589e dynamic unit \u4ecd\u9808\u901a\u904e\u539f envelope\uff0c\u4e0d\u80fd\u627f\u63a5\u5b8c\u6574\u4fee\u6b63\u3002\u5237\u65b0 checks \u53ea\u66f4\u65b0 fingerprints\uff1b\u4fee\u6539 intent/envelope\u3001\u820a unit\u3001scope \u6216 caller marker \u90fd\u4e0d\u662f\u5408\u6cd5\u66ff\u4ee3\u3002\u65e2\u6709 _bounded_repair_scope \u4ea6\u6c92\u6709\u89e3\u6790\u9019\u500b\u65b0 grant kind \u7684\u627f\u63a5\u8def\u5f91\u3002\n\n\u984d\u5916\u5fc5\u8981 seam \u662f\u65e2\u6709 tools/execution_planner.py \u8207 tests/test_execution_planner.py\uff1a\u7cbe\u78ba\u9a57\u8b49\u65b0\u6388\u6b0a\uff0f\u4e00\u6b21\u6027 consumption\uff0fcheckpoint\uff0fsource identities\uff0c\u4fdd\u7559\u820a successor proof chain\uff0c\u518d\u5c07\u6838\u5be6\u7684\u5169\u500b\u65b0\u8def\u5f91\u4f75\u5165 repair scope\u3002Skill router \u53ef\u6cbf\u7528\u65e2\u6709 F3 verified-scope \u6295\u5f71\uff0c\u672a\u8b58\u5225\u9700\u8981\u518d\u6539 router \u7684\u7406\u7531\u3002\n\n\u9019\u5169\u500b\u984d\u5916 source paths \u672a\u7372\u73fe\u6709 grant \u6388\u6b0a\uff0c\u9808\u7531\u539f gpt-dispatch \u53d6\u5f97\u660e\u78ba\u88dc\u5145\u6c7a\u7b56\u53ca\u7cbe\u78ba proof \u7bc4\u570d\u3002\u73fe\u6709\u5169\u6a94 grant \u61c9\u4fdd\u6301 count=0\uff0c\u4e0d\u5f97\u81ea\u884c\u6539\u5beb\u6216\u5148\u884c\u6d88\u8017\u3002\n\n\u672c\u8f2a\u50c5\u8b80\u53d6 grant\u3001\u8a3a\u65b7\u8b49\u64da\u3001sealed plan \u8207\u73fe\u6709 source\uff1b\u672a\u91cd\u8dd1 author checks\uff0c\u672a\u4fee\u6539\u4efb\u4f55\u6a94\u6848\u6216 refs\u3002\n",
+      "report_format": "FAITHFUL_TEXT_TRANSCRIPTION_OF_DELIVERED_REVIEW"
+    },
+    "model_lifecycle_blocker_still_open": true,
+    "actual_terminal_check_state": "UNCHANGED_9PASS_2FAIL",
+    "fallback_effective": false,
+    "job_complete": false,
+    "durable_task_complete": false
+  }
 }

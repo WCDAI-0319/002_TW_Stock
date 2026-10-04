@@ -3,7 +3,37 @@ Status: RUNNING
 terminal_status_sync_token: JOB4CAPROT1
 jev_checkpoint_manifest: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.jev.json
 
-# Job4 Capital Rotation: actual terminal-check blocker
+# Job4 Capital Rotation: authorized semantics, blocked Planner handoff
+
+Current update: user Go1 and exact grant19c2efb8/blobc7c81a24 approve the original
+preserve-history semantics option for tools/model_lifecycle_audit.py and
+ tests/test_model_version_audit.py. The original binding/native runtime is verified.
+Grant remains count0; no source changes or grant consumption occurred.
+
+Before any canonical source mutation, existing authority checks reject both new
+mutation paths: undeclared mutation: tools/model_lifecycle_audit.py, and
+mutation exceeds authority envelope. plan124 and the existing13-path repair scope
+have neither path. Existing check refresh cannot add permission. The sole reviewer
+confirms the existing proof seam does not recognize this new grant kind.
+
+Additional necessary source scope is tools/execution_planner.py and
+ tests/test_execution_planner.py: extend only the existing exact grant/one-use/
+checkpoint/source-identity proof and preserve previous successor proof chains.
+The existing F3 Skill router projection can remain. This additional source scope
+requires explicit fresh coordinator authority; it is not granted by Go1 or Continue.
+Original two-file semantics permission remains valid as an authorization fact;
+it is not being requested again. A subsequent exact grant must bind the then-current
+checkpoint while retaining the original19c2efb8 authorization and unconsumed history.
+
+The execution-planner Skill requires: "Exact mutation scope must exist before any
+canonical write." Its current existing gate failures are retained in the canonical
+Task JSON under w14_historical_owner_scope_handoff, with source pins and original
+reviewer assessment. No manual scope/caller-marker override, input/intent alteration,
+new checker, writer, reviewer or preflight is used. Earlier observations below retain
+their original time; the original source-semantics permission request is superseded
+by this verified Go1 grant, while the lifecycle defect remains unresolved.
+
+## Prior actual terminal-check observation
 
 The original Task remains RUNNING on the original lock. Job4 remains ACTIVE.
 Actual terminal checks finish with 9 PASS and 2 FAIL; COMPLETE publication and ACK
