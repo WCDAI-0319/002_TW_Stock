@@ -132,7 +132,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 101,
+  "version": 102,
   "amendments": [
     {
       "version": 2,
@@ -1267,6 +1267,16 @@
         "W14_MISSING_SURVIVOR_COST_COMPARISON"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 102,
+      "parent_plan_sha256": "3c7282e04adea45d9fb1bcf040e88567695f0dedf2d41431860d6854d15eb917",
+      "kind": "LOCAL_RETRY",
+      "reason": "Exact isolated original-survivor cost preparation and17focused tests PASS; no economic command executed,all old receipts and sourceowners unchanged.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION"
     }
   ],
   "units": [
@@ -30332,6 +30342,65 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "W14_MISSING_SURVIVOR_COST_PREPARATION": {
+        "state": "DONE",
+        "outputs": {
+          "missing_survivor_cost_protocol": {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "c3208b4d0ac6bfbf9ef87a7d70c482e214abd8e09cdf97fd003ba971ddb3df62",
+            "requires_model_version": false,
+            "selected_cells": [
+              "BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1"
+            ],
+            "new_cost_cases": 2,
+            "new_definitions": 0
+          }
+        },
+        "output_fingerprint": "ad65995a15a459ecc1fdcc160365173ac7d652a086e522b85090800fb5fb59ef",
+        "consumed_inputs": {
+          "robustness": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+          "robustness:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501",
+          "author_package": "4dfffe94bbc789466e62312e476022d9a12b003c485c90d5478caccbcd9ba49a",
+          "author_package:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "3087c8cdfe3d2b92c269c9c6824a8a7c5b11a10adf35243927590531addc9547"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job4_rotation_missing_survivor_costs.py",
+          "tests/test_job4_rotation_missing_survivor_costs.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json"
+        ],
+        "skill": "SKILLS/research/SKILL.md",
+        "plan_version": 101,
+        "material_effects": {
+          "CODE/research/job4_rotation_missing_survivor_costs.py": "6023b471a49445e03c8654c2f2726f84b170109b0ab7e3ca5130d5ebac81e9b7",
+          "tests/test_job4_rotation_missing_survivor_costs.py": "c7516831eb62ce795b83731e55cba04d32b7c44d6da1c080ad9909038b1c9d02",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json": "d584f30ff9c67770386f4beab249f3bb82113de4f3cc3a88a2717e8842f92a6a"
+        },
+        "material_text_identities": {
+          "CODE/research/job4_rotation_missing_survivor_costs.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6023b471a49445e03c8654c2f2726f84b170109b0ab7e3ca5130d5ebac81e9b7"
+          },
+          "tests/test_job4_rotation_missing_survivor_costs.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c7516831eb62ce795b83731e55cba04d32b7c44d6da1c080ad9909038b1c9d02"
+          },
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-missing-survivor-cost-protocol.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c3208b4d0ac6bfbf9ef87a7d70c482e214abd8e09cdf97fd003ba971ddb3df62"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+          "turn_id": "01a10484-9cb1-73b3-8b5e-095f5dbb8987",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\02\\rollout-2026-10-02T05-16-23-01a0f953-5512-7d02-afad-80fd2b960e33.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -31116,6 +31185,17 @@
           "dispositions": "afe380060b6fd07e564ec1764d8cf9b9014d36b8dae4c38d7eecdaf62754e1ef",
           "dispositions:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-economic-candidate-disposition-transaction.json": "09e2c7cbe71d90b625bbd6fa3377587a0f5b0bbff5449ef93711a584147a5bb4"
         }
+      },
+      {
+        "unit_id": "W14_MISSING_SURVIVOR_COST_PREPARATION",
+        "plan_version": 101,
+        "output_fingerprint": "ad65995a15a459ecc1fdcc160365173ac7d652a086e522b85090800fb5fb59ef",
+        "consumed_inputs": {
+          "robustness": "81f9bcbcfbe8003a8a6315aca69840421a5ea8d9e4dabfba8bcbf87ba0f0c1e5",
+          "robustness:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501",
+          "author_package": "4dfffe94bbc789466e62312e476022d9a12b003c485c90d5478caccbcd9ba49a",
+          "author_package:file:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": "3087c8cdfe3d2b92c269c9c6824a8a7c5b11a10adf35243927590531addc9547"
+        }
       }
     ],
     "reads": {},
@@ -31368,5 +31448,5 @@
       "fingerprint": "a182c987416f3196aa8f4cd562bbadcc2513bf8ff655be55dedcdfb571496024"
     }
   },
-  "plan_sha256": "3c7282e04adea45d9fb1bcf040e88567695f0dedf2d41431860d6854d15eb917"
+  "plan_sha256": "7807e68826d74d4f199e994d5680258400362367c2433b202a1062be1609a3ad"
 }
