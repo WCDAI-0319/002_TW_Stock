@@ -23985,6 +23985,189 @@
           "unit_id": "A_R5_FIXED_DEFINITION_REVIEW",
           "unit_scope_sha256": "26a49da95e70c0c895db6fd02211cda0120d000eecfbbff86a6b0c445999e2f9"
         }
+      },
+      "A_R5_MODEL_SLIM_REPAIR_PROOF": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "review_scope": "Exact preserved seven-source inverse proof; no scientific replay, test rerun or canonical mutation.",
+            "proof": {
+              "before_image_raw_pins": {
+                "verified": 7,
+                "hash_and_size_matches": 7
+              },
+              "original_plan": {
+                "version": 42,
+                "declared_plan_sha256": "3324dc77d5f4986c7d65318d090764a2dd6ea2f02dbf9c1f69bf8ec2dfd9f4c3",
+                "task_input_base_executor_and_seven_path_scope": "MATCH",
+                "file_binding": "Included below; declared plan fingerprint is distinguished from the observed file hash."
+              },
+              "failed_cutover_log": {
+                "exact_forbidden_fields": 8,
+                "exact_forbidden_hash_values": 4,
+                "affected_candidates": [
+                  227,
+                  228
+                ],
+                "observed_cause": "Hash metadata in the two new Candidate parent_reference and ordinary_record_preserved objects.",
+                "audit_rerun": false
+              },
+              "model_inverse": {
+                "method": "Restore only the two new Candidates' parent_reference objects and ordinary_record_preserved binding objects in memory.",
+                "full_json_equality_to_before_image": true,
+                "exact_normalized_bytes_equality": true,
+                "exact_preserved_crlf_raw_bytes_equality": true,
+                "reconstructed_utf8_lf_sha256": "57d3f26653b88ccb4cfea0617aade36f25f1480de4bb9e19fa5917efc3f2979e",
+                "reconstructed_raw_sha256": "b9a1e8ec598e7740aea2bd9aa84d372aad9e8c2a91b8e0b40c3acec755b03aa2",
+                "all_227_prior_candidates_unchanged": true,
+                "all_non_candidate_fields_unchanged": true,
+                "new_candidate_definitions_and_parameters_unchanged": true,
+                "parent_identity_preserved": true,
+                "ordinary_record_fragments_match_candidate_ids": true,
+                "qualification": "The removed record_pointer duplicated the retained parent Candidate ID; restoration accounts for it explicitly."
+              },
+              "other_six_outputs": {
+                "exact_before_images_reconstructed": 6,
+                "formation_unchanged": true,
+                "four_protocol_case_sets_unchanged": true,
+                "definitions_parameters_costs_and_exclusion_scope_unchanged": true,
+                "permitted_model_repair_delta": "Corrected V41 hash bindings and factual model_slim_local_repair annotations.",
+                "later_classification_repair": "The batch-removal comparison additionally reverses the separately accepted two material_architecture_change true-to-false changes; no claim that this later repair was absent."
+              },
+              "current_binding_consistency": {
+                "v41_sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f",
+                "model_report_snapshot_and_two_event_pins": "MATCH",
+                "four_protocol_snapshot_pins": "MATCH",
+                "v38_parent_hash_evidence_retained_in_results": true,
+                "r3_ordinary_registration_hash_evidence_retained_in_results": true,
+                "canonical_source_acceptance": "Carried from the separately completed A_R5_FIXED_DEFINITION_REVIEW PASS."
+              }
+            },
+            "source_bindings": {
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "0654071cc6797381317a7228b1d68240c304002c4bac8160d64405cb44b8a0b3"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "b9a1e8ec598e7740aea2bd9aa84d372aad9e8c2a91b8e0b40c3acec755b03aa2"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "62040131903b849be3f631462b1f00d2998177d356b398205ba7b46541612d6c"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "c1655ea175f2394b4dbaf6c88fe728753527269b227acd9475b6217791ff1587"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "1a9930fdb2f1ec335086591011be0d75d277d05624bb5fce73e9d149650d3935"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "32644131a740200f870b2b52835258e5ea101ff67857ee091c917ff800b90f21"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e6c8ecf220342c9b80732fad298935ba43fe79b1306849eb5811484604410e10"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "9f71e82962f1f1b402cbe1f702f89c5f58503902b527d2a40a3430e9752d9922"
+              },
+              "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f94a0325869f39251ff3095d83dc6a89163cb190d314e0c3e5fcdf726d99ff9a"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "8e73e4027847b38b94ef97c04da69ab54c273c9429a3032af4d4221e7ee8e4db"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "93ae08a8023348ea8df3a931cdda0da88948d1b7942c84195fd2c6063d61d5d2"
+              },
+              "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "9af054f1e8ca0c02e0646e70946b1fc70793047076949c0d97e5d2bdbdd8b68c"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "a3aa76544d9a6c009bce189f7a244cd7ee73d20e92d37560b6d02d2e75bdec09"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "a217708ea7bca8bc03b60c0b64cc26c6532758268a67af7355a5124b9fcfd316"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2fd796f48cb50f283f432ba5838d22b96b4d3feee6e2ece4c66fd663212cc6fb"
+              },
+              "tools/model_version_audit.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "a55aa7ef9c498ce64c9a74c1abee7345708bd4e90cc22faff8e600a4d20e8a31"
+              },
+              "SKILLS/validation/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+              }
+            },
+            "declined_to_judge": [
+              "R5 economic outcomes and robustness: not executed by this review.",
+              "Adoption, loss tolerance, final centers, Job4.5 completion, Jev result and terminal CI/ACK: outside this inverse-proof unit."
+            ],
+            "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "selected_profile": "SOL_XHIGH",
+            "native_receipt": null,
+            "runtime_cost": null,
+            "native_provenance_binding": "Parent binds the actual native journal receipt from this reused handle.",
+            "canonical_mutations": [],
+            "test_reruns": 0,
+            "scientific_replays": 0
+          }
+        },
+        "output_fingerprint": "10fa81f7fe4e79e8b1edb11556e8cda3c2afa0d5d9e77250288f24b1f11583b8",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "ca3ec85bdc40344be2e66b85c26a74c7e686505c78e4c20efe49f97fe62939b8",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "46df66036a52b0c2b49b6ae5943184a1ed8b94b9a7b1089a2a0df6413a34f742",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "1ea33d4fe9b4a781a569bfb18ee8f5bc06998a70646d00cca5c3d2d50c85fd57",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "711985ba38ff8c2165ba53b7b2858dd32065002cd822970b1cdcc8cc132792f3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "6ba3d7db59efbe52c0553b455c01ad023befffec7ae782ec728c6bc1f2ecca04"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 45,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10c94-a361-7333-8121-171c83805d5c",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+          "unit_scope_sha256": "1cbbbe6b9ab75a2ebf72a7d214295c6e821dd579ca00e2f731b9f7a206948293"
+        }
       }
     },
     "executions": [
@@ -24367,6 +24550,21 @@
         "unit_id": "A_R5_FIXED_DEFINITION_REVIEW",
         "plan_version": 45,
         "output_fingerprint": "104e789934d49e01f2ec98b1185ef62ad14b90ac637a7393607ef2d567ac6b92",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "ca3ec85bdc40344be2e66b85c26a74c7e686505c78e4c20efe49f97fe62939b8",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "46df66036a52b0c2b49b6ae5943184a1ed8b94b9a7b1089a2a0df6413a34f742",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "1ea33d4fe9b4a781a569bfb18ee8f5bc06998a70646d00cca5c3d2d50c85fd57",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "711985ba38ff8c2165ba53b7b2858dd32065002cd822970b1cdcc8cc132792f3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "6ba3d7db59efbe52c0553b455c01ad023befffec7ae782ec728c6bc1f2ecca04"
+        }
+      },
+      {
+        "unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+        "plan_version": 45,
+        "output_fingerprint": "10fa81f7fe4e79e8b1edb11556e8cda3c2afa0d5d9e77250288f24b1f11583b8",
         "consumed_inputs": {
           "R5_FIXED_SURVIVOR_PREREGISTRATION": "ca3ec85bdc40344be2e66b85c26a74c7e686505c78e4c20efe49f97fe62939b8",
           "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
