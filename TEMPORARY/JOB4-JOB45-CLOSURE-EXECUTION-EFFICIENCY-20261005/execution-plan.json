@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 44,
+  "version": 45,
   "amendments": [
     {
       "version": 2,
@@ -641,6 +641,16 @@
         "A_R5_MODEL_SLIM_REPAIR_PROOF"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 45,
+      "parent_plan_sha256": "0b312fb049142bdda3d482b5b7504160359e101f2376bd95054dcaafcb1ab7fb",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual independent canonical review reports R5_REMOVAL_MATERIALITY_MARKER: two batch-removal protocol rows say material architecture change while DIAGNOSTIC_ONLY/noevent. Preserve exact before-image and actual native report; change only two markers to false and rebind protocol/root inventory. Model/full definitions/parameters/cases/science/checker code unchanged; reuse prior fresh model checks and run exact classification/strict lifecycle delta. No numerical replay started.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION"
     }
   ],
   "units": [
@@ -24813,5 +24823,5 @@
       "A_R5_FIXED_OUTCOME_REVIEW"
     ]
   ],
-  "plan_sha256": "0b312fb049142bdda3d482b5b7504160359e101f2376bd95054dcaafcb1ab7fb"
+  "plan_sha256": "d3c627e6a59ab5cfd5fa7d81de5faa4a35dffa35e9c272ed72ed65c8e0d3a63c"
 }
