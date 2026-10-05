@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 6,
+  "version": 7,
   "amendments": [
     {
       "version": 2,
@@ -211,6 +211,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "R0_R2_INVENTORY_ATTRIBUTION"
+    },
+    {
+      "version": 7,
+      "parent_plan_sha256": "25270d30a6b3f73f1935da987799bdb6783065d8b6493d05ad882668f397b1fb",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "R0-R2 generator completed exact sealed reconciliation after preserving/fixing accepted-lot row counting error. Independent scientific checkpoint review is needed before bounded compression; it does not assert R7 completion.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_R0_R2_REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -1389,6 +1401,273 @@
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "A_R0_R2_REVIEW",
+      "goal": "Independent bounded R0-R2 checkpoint review: exact semantic-fingerprint reuse of 83 sealed identities, all16 applicable unchanged conclusions/current no-Action10 reconciliation, five baseline comparisons, formal action vs native-lot counts/fees/turnover, and cause x lever boundaries. Identify remaining action-compression hypotheses; no Job45 closure/exhaustion/adoption claim.",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job45_g_dsm_interaction.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/run_job4_target_weight_portfolio.py",
+        "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv",
+        "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv",
+        "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+        "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json",
+        "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+        "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+        "DATA/derived/job45_action10_reopen_20260929/winner_selection.json",
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_final_cost_sensitivity.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_matched_reference_summary.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_research_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_preregistered_repair.json",
+        "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/matched_seven_cell_causal_matrix_results.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/research_guard_matrix.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/serious_survivor_cost_sensitivity.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_by_year.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w7_v3_engine_migration_parity.json",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+        "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md",
+        "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
+        "RESULTS/JOB4_5-DSM-W15-K1-WEAK-YEAR-ROOT-CAUSE-20260929.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+        "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+        "tests/test_job45_action10.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R0_R2_INVENTORY_ATTRIBUTION": {
+          "unit": "R0_R2_INVENTORY_ATTRIBUTION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R0_R2_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independent bounded R0-R2 checkpoint review: exact semantic-fingerprint reuse of 83 sealed identities, all16 applicable unchanged conclusions/current no-Action10 reconciliation, five baseline comparisons, formal action vs native-lot counts/fees/turnover, and cause x lever boundaries. Identify remaining action-compression hypotheses; no Job45 closure/exhaustion/adoption claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R0_R2_INVENTORY_ATTRIBUTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R0_R2_REVIEW",
+            "goal": "Independent bounded R0-R2 checkpoint review: exact semantic-fingerprint reuse of 83 sealed identities, all16 applicable unchanged conclusions/current no-Action10 reconciliation, five baseline comparisons, formal action vs native-lot counts/fees/turnover, and cause x lever boundaries. Identify remaining action-compression hypotheses; no Job45 closure/exhaustion/adoption claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R0_R2_INVENTORY_ATTRIBUTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9f92a8a610f978c724609f8d65d0f44026ea9a935a09565a1982f6990fb2a2c1"
+          },
+          "input_fingerprint": "9f92a8a610f978c724609f8d65d0f44026ea9a935a09565a1982f6990fb2a2c1",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job45_g_dsm_interaction.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/run_job4_target_weight_portfolio.py",
+          "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv",
+          "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv",
+          "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+          "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json",
+          "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+          "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+          "DATA/derived/job45_action10_reopen_20260929/winner_selection.json",
+          "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_final_cost_sensitivity.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_matched_reference_summary.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_research_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_v2_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_v2_preregistered_repair.json",
+          "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/matched_seven_cell_causal_matrix_results.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/research_guard_matrix.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/serious_survivor_cost_sensitivity.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+          "DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+          "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+          "DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_by_year.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/w7_v3_engine_migration_parity.json",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+          "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md",
+          "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
+          "RESULTS/JOB4_5-DSM-W15-K1-WEAK-YEAR-ROOT-CAUSE-20260929.md",
+          "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+          "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+          "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+          "tests/test_job45_action10.py"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
       }
     }
   ],
@@ -2569,6 +2848,273 @@
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "A_R0_R2_REVIEW": {
+      "unit_id": "A_R0_R2_REVIEW",
+      "goal": "Independent bounded R0-R2 checkpoint review: exact semantic-fingerprint reuse of 83 sealed identities, all16 applicable unchanged conclusions/current no-Action10 reconciliation, five baseline comparisons, formal action vs native-lot counts/fees/turnover, and cause x lever boundaries. Identify remaining action-compression hypotheses; no Job45 closure/exhaustion/adoption claim.",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job45_g_dsm_interaction.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/run_job4_target_weight_portfolio.py",
+        "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv",
+        "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv",
+        "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+        "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json",
+        "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+        "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+        "DATA/derived/job45_action10_reopen_20260929/winner_selection.json",
+        "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
+        "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_final_cost_sensitivity.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_matched_reference_summary.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_research_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_guard_matrix.csv",
+        "DATA/derived/job45_dsm_reopen_20260929/w2_v2_preregistered_repair.json",
+        "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/matched_seven_cell_causal_matrix_results.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/research_guard_matrix.csv",
+        "DATA/derived/job45_dynamic_state_machine_20260929/serious_survivor_cost_sensitivity.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+        "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+        "DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_by_year.csv",
+        "DATA/derived/job45_integrated_reopen_20260930/w7_v3_engine_migration_parity.json",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+        "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+        "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md",
+        "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
+        "RESULTS/JOB4_5-DSM-W15-K1-WEAK-YEAR-ROOT-CAUSE-20260929.md",
+        "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+        "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+        "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+        "tests/test_job45_action10.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R0_R2_INVENTORY_ATTRIBUTION": {
+          "unit": "R0_R2_INVENTORY_ATTRIBUTION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R0_R2_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independent bounded R0-R2 checkpoint review: exact semantic-fingerprint reuse of 83 sealed identities, all16 applicable unchanged conclusions/current no-Action10 reconciliation, five baseline comparisons, formal action vs native-lot counts/fees/turnover, and cause x lever boundaries. Identify remaining action-compression hypotheses; no Job45 closure/exhaustion/adoption claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R0_R2_INVENTORY_ATTRIBUTION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R0_R2_REVIEW",
+            "goal": "Independent bounded R0-R2 checkpoint review: exact semantic-fingerprint reuse of 83 sealed identities, all16 applicable unchanged conclusions/current no-Action10 reconciliation, five baseline comparisons, formal action vs native-lot counts/fees/turnover, and cause x lever boundaries. Identify remaining action-compression hypotheses; no Job45 closure/exhaustion/adoption claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R0_R2_INVENTORY_ATTRIBUTION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9f92a8a610f978c724609f8d65d0f44026ea9a935a09565a1982f6990fb2a2c1"
+          },
+          "input_fingerprint": "9f92a8a610f978c724609f8d65d0f44026ea9a935a09565a1982f6990fb2a2c1",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job45_g_dsm_interaction.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/run_job4_target_weight_portfolio.py",
+          "DATA/derived/job45_action10_reopen_20260929/causal_attribution_2024_2025.csv",
+          "DATA/derived/job45_action10_reopen_20260929/factorial_interaction_effects.csv",
+          "DATA/derived/job45_action10_reopen_20260929/primary_candidate_summary.csv",
+          "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json",
+          "DATA/derived/job45_action10_reopen_20260929/research_guard_matrix.csv",
+          "DATA/derived/job45_action10_reopen_20260929/serious_survivor_cost_sensitivity.csv",
+          "DATA/derived/job45_action10_reopen_20260929/winner_selection.json",
+          "DATA/derived/job45_dsm_reopen_20260929/activation_prior.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_coverage.json",
+          "DATA/derived/job45_dsm_reopen_20260929/w1_repair_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_final_cost_sensitivity.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_matched_reference_summary.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_research_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_v2_candidate_summary.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_v2_guard_matrix.csv",
+          "DATA/derived/job45_dsm_reopen_20260929/w2_v2_preregistered_repair.json",
+          "DATA/derived/job45_dynamic_state_machine_20260929/architecture_gap_decomposition.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/candidate_terminal_summary.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/incumbent_year_comparison.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/matched_seven_cell_causal_matrix_results.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/research_guard_matrix.csv",
+          "DATA/derived/job45_dynamic_state_machine_20260929/serious_survivor_cost_sensitivity.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/integrated_candidate_summary.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/w2_bridge_row_rank_target_order_parity.json",
+          "DATA/derived/job45_integrated_reopen_20260930/w3_add_order_reason_by_year.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+          "DATA/derived/job45_integrated_reopen_20260930/w4_source_pool_gate_summary.json",
+          "DATA/derived/job45_integrated_reopen_20260930/w5_funded_holdings_by_year.csv",
+          "DATA/derived/job45_integrated_reopen_20260930/w7_v3_engine_migration_parity.json",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+          "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "RESULTS/JOB4_5-COMPOUND-ACTION10-CAPITAL-ROUTING-EARLY-EXIT-REOPEN-20260929.md",
+          "RESULTS/JOB4_5-DSM-G-INTERACTION-W2-REOPEN-20260929.md",
+          "RESULTS/JOB4_5-DSM-W1-COMPLETENESS-CLOSURE-20260929.md",
+          "RESULTS/JOB4_5-DSM-W15-K1-WEAK-YEAR-ROOT-CAUSE-20260929.md",
+          "RESULTS/JOB4_5-INTEGRATED-RUN1-IM-DUALPOOL-DYNAMICK-ADDON-REOPEN-20260930.md",
+          "RESULTS/JOB4_5-INTEGRATED-W1-RUN1-SEMANTIC-CLOSURE-20260930.md",
+          "RESULTS/JOB4_5-RUN1-DYNAMIC-STATE-MACHINE-50CAGR-REOPEN-20260929.md",
+          "tests/test_job45_action10.py"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -2577,7 +3123,8 @@
     "A_CLOSURE_CONTROL_PAIR",
     "G_CLOSURE",
     "A_CLOSURE_ADOPTION_REVIEW",
-    "R0_R2_INVENTORY_ATTRIBUTION"
+    "R0_R2_INVENTORY_ATTRIBUTION",
+    "A_R0_R2_REVIEW"
   ],
   "scope_paths": [
     "MODEL/LATEST_MODEL.md",
@@ -3547,6 +4094,91 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "R0_R2_INVENTORY_ATTRIBUTION": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "tested_sealed_identities": 83,
+            "inherited_questions": 16,
+            "comparators": 5,
+            "scientific_replays": 0,
+            "normal_v5_actions": 22229,
+            "raw_v5_lot_or_quantity_event_rows": 22305,
+            "component_reverse_completeness": "PASS",
+            "cause_x_levers": "RECORDED_WITH_UNKNOWN_TARGET_HISTORY_EXPLICIT",
+            "evidence": [
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "36de1fab61a4283a14489527a25de0a25ad2cfeffa810b65505b9d56244c7d46"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "0a0d85e0269c31d770e8a0edc008b43e65c29482b04a96a739eac7ebb587a98d"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "59f9180bf941f5a111649bdcdbda6d392c63cd58aa5b1cb80d998c48491add1d"
+              }
+            ]
+          }
+        },
+        "output_fingerprint": "5aae76f785fbb1b00268ab8c38b9e6a28c32dde27755a8a0c58abce24de4ba91",
+        "consumed_inputs": {
+          "G_CLOSURE": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+          "G_CLOSURE:file:MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json"
+        ],
+        "skill": "SKILLS/research/SKILL.md",
+        "plan_version": 6,
+        "material_effects": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "36de1fab61a4283a14489527a25de0a25ad2cfeffa810b65505b9d56244c7d46",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "0a0d85e0269c31d770e8a0edc008b43e65c29482b04a96a739eac7ebb587a98d",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json": "59f9180bf941f5a111649bdcdbda6d392c63cd58aa5b1cb80d998c48491add1d"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "36de1fab61a4283a14489527a25de0a25ad2cfeffa810b65505b9d56244c7d46"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0a0d85e0269c31d770e8a0edc008b43e65c29482b04a96a739eac7ebb587a98d"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "59f9180bf941f5a111649bdcdbda6d392c63cd58aa5b1cb80d998c48491add1d"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -3586,6 +4218,15 @@
         "consumed_inputs": {
           "M_CLOSURE_METADATA": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
           "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
+        }
+      },
+      {
+        "unit_id": "R0_R2_INVENTORY_ATTRIBUTION",
+        "plan_version": 6,
+        "output_fingerprint": "5aae76f785fbb1b00268ab8c38b9e6a28c32dde27755a8a0c58abce24de4ba91",
+        "consumed_inputs": {
+          "G_CLOSURE": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+          "G_CLOSURE:file:MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
         }
       }
     ],
@@ -3689,6 +4330,24 @@
       "shared_state": [
         "canonical-repository"
       ]
+    },
+    "A_R0_R2_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -3703,7 +4362,10 @@
     [
       "A_CLOSURE_ADOPTION_REVIEW",
       "R0_R2_INVENTORY_ATTRIBUTION"
+    ],
+    [
+      "A_R0_R2_REVIEW"
     ]
   ],
-  "plan_sha256": "25270d30a6b3f73f1935da987799bdb6783065d8b6493d05ad882668f397b1fb"
+  "plan_sha256": "71d39064bb16a5fc10001645890715b6e233f0c329f6ccbe4ff624f80c5c4b69"
 }
