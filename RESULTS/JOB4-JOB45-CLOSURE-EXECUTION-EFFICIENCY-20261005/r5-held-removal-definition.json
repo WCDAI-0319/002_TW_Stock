@@ -1,0 +1,308 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R5_HELD_ROBUSTNESS_BUILD",
+  "input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "base_commit": "f8699b8322d81e4cb5817c7b4786748761d5be0a",
+  "state": "DEFINITION_VALIDATED_FOR_EXECUTION",
+  "source_identity": "JOB45_HELD_FIXED_REMOVAL_PREREGISTRATION",
+  "records": [
+    {
+      "source_identity": "R5_HELD_FIXED_REMOVAL_DEFINITION::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "requires_registration": false,
+      "requires_model_version": false,
+      "material_architecture_change": false,
+      "definition": {
+        "policy": "Only current tradable already-held ADD/RANK_DEMOTION_REDUCE targets enter the held gross gate; original proposal is validated first. NEW_ENTRY and REPLACEMENT remain immediate.",
+        "frozen_parent_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "gross_delta": "sum absolute latest eligible held target minus actual post-native-Exit quoted quantity weight, times10000; no signed cancellation or accumulated preview delta",
+        "budget": "Release first eligible held routine epoch or held gross>=250NAVbps or age>=5 successful policy epochs. Separate held-only clock resets solely after full successful step with an actual eligible held ADD/RANK_DEMOTION_REDUCE order, including native fallback. Entry/replacement and no-order evaluation do not reset; previews, failed and stale commits do not advance.",
+        "latest_identity": "Latest validated current accepted identity and target, no stored target/identity queue.",
+        "mandatory": "Native Exit/G/cash/fees/15-slot/source clocks unchanged. Validate original proposal before deferral. Native zero-band bypass or adjusted cap/slot infeasibility restores the full original proposal.",
+        "successful_step_only_state": true,
+        "qualification": "PIT_PROXY_RESEARCH_ONLY",
+        "coupled_architecture": "Trigger population and actual-order clock scope change together; this is not a pure one-parameter threshold or fee-drag estimate."
+      },
+      "parameters": {
+        "name": "HELD_ROUTINE_GROSS_DELTA_250",
+        "mode": "held_budget",
+        "routine_delta_budget_bps": 250.0,
+        "max_wait_sessions": 5
+      },
+      "disposition": "FIXED_SERIOUS_SURVIVOR_ROBUSTNESS__NOT_ADOPTED",
+      "definition_owner": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json#JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "result_status": "NOT_YET_REPLAYED",
+      "baseline_adoption": false,
+      "promotion": false,
+      "uses_2026_outcomes": false,
+      "diagnostic_only": true,
+      "actual_removal_replay": false,
+      "excluded_codes": [
+        "2344"
+      ],
+      "qualification": "POSTHOC_FUNDING_EXCLUSION_DIAGNOSTIC_NOT_DECISION_ALPHA"
+    }
+  ],
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "uses_2026_outcomes": false,
+  "job_complete": false,
+  "adoption": false,
+  "material_model_definition_owner": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+  "protocol": {
+    "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+    "qualification": "PIT_PROXY_RESEARCH_ONLY",
+    "uses_2026_outcomes": false,
+    "frozen_parent_cell": {
+      "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+      "i2": true,
+      "repeat": false,
+      "concentration": "adaptive_gap",
+      "channel": "none",
+      "main": "hybrid",
+      "activation": "m70_i",
+      "hurdle": 0.2,
+      "band": 25.0,
+      "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+      "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+      "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+      "original_failed_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2"
+    },
+    "period": "2017-2025 continuous wallet with actual annual carry; no initial-wallet restart",
+    "unchanged_sealed_references": "V5/B10/B25/B50 reused without replay",
+    "cases": [
+      {
+        "cell": {
+          "identity": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+          "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+          "i2": true,
+          "repeat": false,
+          "concentration": "adaptive_gap",
+          "channel": "none",
+          "main": "hybrid",
+          "activation": "m70_i",
+          "hurdle": 0.2,
+          "band": 25.0,
+          "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+          "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+          "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+          "original_failed_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+          "parent_cell": {
+            "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+            "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND",
+            "i2": true,
+            "repeat": false,
+            "concentration": "adaptive_gap",
+            "channel": "none",
+            "main": "hybrid",
+            "activation": "m70_i",
+            "hurdle": 0.2,
+            "band": 25.0,
+            "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+            "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+            "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+            "original_failed_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2"
+          },
+          "compression_policy": {
+            "name": "HELD_ROUTINE_GROSS_DELTA_250",
+            "mode": "held_budget",
+            "routine_delta_budget_bps": 250.0,
+            "max_wait_sessions": 5
+          }
+        },
+        "cost_bps": 10.0,
+        "excluded_codes": [
+          "2344"
+        ]
+      }
+    ]
+  },
+  "input_references": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+    },
+    {
+      "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+    },
+    {
+      "path": "CODE/research/job4_rotation_replay.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_execution.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+    },
+    {
+      "path": "CODE/research/job4_rotation_feasible_band.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+    },
+    {
+      "path": "CODE/research/job4_rotation_extended_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+    },
+    {
+      "path": "CODE/research/job4_rotation_exit_clock.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+    },
+    {
+      "path": "CODE/research/job4_rotation_metrics.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+    },
+    {
+      "path": "CODE/research/job45_execution_compression.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+    },
+    {
+      "path": "CODE/research/job45_execution_compression_study.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+    },
+    {
+      "path": "tests/test_job45_execution_compression.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+    },
+    {
+      "path": "CODE/research/job45_portfolio_batch.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+    },
+    {
+      "path": "tests/test_job45_portfolio_batch.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+    },
+    {
+      "path": "CODE/research/job45_held_routine_batch.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+    },
+    {
+      "path": "tests/test_job45_held_routine_batch.py",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+    },
+    {
+      "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4ad62a635701b395c490185c8300e7aa32c7df7a9fb23de325c5b2a551677024"
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "982f7edeeed1567712c0539e0059fb1d89d67e69c49fb81dda364b2ebefd6263"
+    },
+    {
+      "path": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3"
+    }
+  ],
+  "validation": {
+    "status": "PASS",
+    "accepted_source_and_primaryV42_reused": true,
+    "new_source_tests": 0,
+    "independent_canonical_protocol_review": "PENDING_BEFORE_NUMERICAL_CASES"
+  },
+  "material_return_loss_decision": "RESERVED_TO_USER",
+  "current_Jev": {
+    "state": "CAPABILITY_BLOCKED_CREDENTIALS_UNAVAILABLE",
+    "result": null,
+    "boundary": "Independent guarded research under fresh Task authority; no unavailable adviser result or historical THIS_JOB4_TASK_ONLY fallback claimed."
+  },
+  "specific_preregistered_question": {
+    "actual_normal10_evidence": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "982f7edeeed1567712c0539e0059fb1d89d67e69c49fb81dda364b2ebefd6263"
+    },
+    "actual_independent_review_unit": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+    "fixed_costs": [
+      10.0
+    ],
+    "funding_exclusion": [
+      "2344"
+    ],
+    "unchanged_parameters": {
+      "name": "HELD_ROUTINE_GROSS_DELTA_250",
+      "mode": "held_budget",
+      "routine_delta_budget_bps": 250.0,
+      "max_wait_sessions": 5
+    },
+    "no_tuning": true,
+    "no_new_candidate": true,
+    "diagnostic_removal": true,
+    "matched_V5_removal": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+    "return_loss_tolerance": null
+  },
+  "actual_removal_intervention": true,
+  "existing_material_candidates": 1
+}
