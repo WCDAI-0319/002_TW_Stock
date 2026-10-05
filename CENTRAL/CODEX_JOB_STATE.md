@@ -32,7 +32,7 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: roadmap_phase
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-execution_plan_path: TEMPORARY/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005/execution-plan.json
 execution_plan_blob: b0e46815f89562652083a8b51aba648a59a28a8c
 execution_plan_version: 18
 execution_plan_sha256: 3cde99bc2fb11afd89d67e777c587409441590f6eb84f3140ed4fbfa11c85919
+execution_plan_terminal_reference: f8699b8322d81e4cb5817c7b4786748761d5be0a:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json#execution_plan
