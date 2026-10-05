@@ -134,7 +134,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 17,
+  "version": 18,
   "amendments": [
     {
       "version": 2,
@@ -316,6 +316,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "G_PACKAGE"
+    },
+    {
+      "version": 18,
+      "parent_plan_sha256": "14b23f3e14766afbe4d08eb217f757149578dbe14d4845b6f687e284dfa8c69e",
+      "kind": "LOCAL_RETRY",
+      "reason": "Seal original reviewer native PASS for exact status-sync report wrapper delta; retain all source-stable selected check receipts and Task/input/base/lock bindings.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_TERMINAL"
     }
   ],
   "units": [
@@ -5720,29 +5730,13 @@
         }
       },
       "A_REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "result": {
             "status": "PASS",
             "review_status": "PASS",
             "unresolved_findings": 0,
             "findings": [],
-            "resolved_findings": [
-              {
-                "id": "R1_TRANSITION",
-                "class": "governance conflict",
-                "owner": "Existing Planner transition validator",
-                "evidence": "tools/execution_planner.py:2450; tests/test_multiagent_conformance.py:54",
-                "verification": "DONE subjects, neutral DONE-fact rewrites, and DONE-fact rewrites naming only a pending subject reject. Lawful pending updates preserve DONE facts and pass."
-              },
-              {
-                "id": "F2_NATIVE_ACTOR",
-                "class": "ownership/responsibility ambiguity",
-                "owner": "Existing routing_manifest",
-                "evidence": "tools/work_unit_router.py:332; tests/test_multiagent_conformance.py:66",
-                "verification": "Same concrete replacement actors serialize and count as one actor; distinct actors parallelize and count as two. Explicit same-actor parallel declarations reject. Reused handles retain their actual identity despite unused activation facts."
-              }
-            ],
             "structural_classes": [
               "ownership/responsibility ambiguity",
               "governance conflict",
@@ -5799,45 +5793,27 @@
                 "evidence": "Original executor remains canonical writer; child mutation and parent/depth/scope guards remain"
               }
             ],
-            "procedure_pressure_checks": {
-              "eligible_handle_versus_requested_replacement": "Publish truthful pending facts and reuse the eligible same-lineage/domain handle. Replacement requires an existing permitted reason and exact baton; recording requires the concrete host-returned actor and independent native provenance.",
-              "independent_readers_versus_shared_actor_or_writer": "Ready independent readers with distinct selected actors may share a wave. Shared actors, dependencies, shared state and conflicting read/write scope serialize. Canonical writes remain with the parent."
-            },
             "scoped_observations": {
-              "prior_ng_observations": "Both remain explicitly preserved in the human report.",
-              "package": "Task/source/formation identities match; zero scientific/model events and NO_MODEL_CHANGE coverage remain.",
-              "authority_runtime_retry_writer": "No regression observed in the bounded delta.",
-              "backlog_reference": {
-                "unit_id": "A_REVIEW_BACKLOG",
-                "reviewed_plan_version": 10,
+              "wrapper_only_carry": "Prior V15 PASS, semantic rationale, resolved findings and unchanged source bindings are retained. Only the report binding is refreshed.",
+              "preserved_review_rationale": "Existing reuse routing, completed-fact immutability, concrete native actor serialization and independent activation checks passed the prior bounded review. Authority, retry and canonical writer ownership remained intact; both NG observations were preserved.",
+              "delta_proof": {
                 "status": "PASS",
-                "note": "Completed observation and binding retained; backlog was not reread."
+                "added_line": "terminal_status_sync_token: GOVMULTIAG1",
+                "position": "Immediately below the existing jev_checkpoint_manifest line",
+                "other_change": "Removed exactly two trailing spaces from the Mainline line",
+                "comparison_source": "tools/.runtime/codex/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005/report-before-V17.md",
+                "exact_two_changes_only": true,
+                "reverted_utf8_lf_sha256": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c",
+                "current_utf8_lf_sha256": "7860a3b047d9faf2c1fd33077d1342ac2e903a4dc9c5ff40bd10cb0a3a87fe54"
               },
-              "native_receipts": "Parent remains responsible for exact journal verification and sealing this native review turn.",
+              "hash_representation": "Review binding uses independently observed UTF8_LF bytes; the parent retains its separate raw G_PACKAGE material receipt.",
+              "tests_and_backlog": "A_REVIEW_TESTS and A_REVIEW_BACKLOG were not reread or rerun.",
+              "native_receipts": "Parent verifies and seals this actual native review turn.",
               "terminal_ci_ack_claimed": false,
               "runtime_seconds": null,
-              "tokens": null,
-              "wrapper_only_carry": {
-                "prior_result": "tools/.runtime/codex/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005/A_REVIEW-V12-PASS-result.json",
-                "fresh_observation": "The report contains exactly one required jev_checkpoint_manifest line immediately below Status, pointing to RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json.",
-                "body_preservation": "Removing only the added line reproduces the prior report UTF8_LF SHA256 6dfb6998bb1856ec47d8c92a1032f639101efa1487b23740578e19a512e04819.",
-                "carry_scope": "All prior source reviews, bindings and eight seam verdicts are retained. Only the report hash was refreshed. A_REVIEW_TESTS and A_REVIEW_BACKLOG were not rerun."
-              }
+              "tokens": null
             },
             "source_hash_mode": "UTF8_LF",
-            "source_hashes": {
-              "tools/execution_planner.py": "c2d7f4b9e87fce079bf9587406cf538e7b0d6f9c664e7f9e545ea4e1362a1367",
-              "tools/work_unit_router.py": "bec13bc295431b3662ac6c7089e4a9db2fd9898749f5a46afffc54fdab0c3bc3",
-              "tools/gov_ai_routing_audit.py": "794b9036a90ce3632d2b39c6769d1ff2a95817846843a313be16ffcec247d65e",
-              "tests/test_execution_planner.py": "9717db8ba1e93ee92918167c54997a1c0a0f8068e0a95bf627a852203c7d44bd",
-              "tests/test_work_unit_router.py": "96a32288bc071d59aad98b25f52b9e4610115b25696e5a466f4cceed2dead0cf",
-              "tests/test_multiagent_conformance.py": "3a0e2ca6061fffa2edff8812253530c64603d8478f80e9bd8e6d08e33e468060",
-              "SKILLS/execution-planner/SKILL.md": "6af7d04893e0661f1e878016c9d8c300c98fc821d110832478aefbbad1b06d1e",
-              "CENTRAL/OPEN_PROBLEMS.md": "415508fec39cf4630431ea489b544baf8b8176724d8e80e563b803373b63486e",
-              "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c",
-              "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "19ed3a2e195a91fba5e47dcbf399c647545874e19d4eb8055b5cd6676f6cb704",
-              "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "11f5a221c0bfc40dbcc78ccbeed5f7fb1b5dff2e6cc27073472d7ac3a9cf602d"
-            },
             "source_bindings": {
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
@@ -5873,7 +5849,7 @@
               },
               "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c"
+                "sha256": "7860a3b047d9faf2c1fd33077d1342ac2e903a4dc9c5ff40bd10cb0a3a87fe54"
               },
               "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": {
                 "hash_mode": "UTF8_LF",
@@ -5886,7 +5862,7 @@
             }
           }
         },
-        "output_fingerprint": "27fc8af2f3e6c991d8754ade160660fb123cdb7c9ab7cf0d4b1bd174d415f7fa",
+        "output_fingerprint": "e7265c5e12d5433b84bf766bdfa71f278280808275c743a7f4c86c4ee003cb81",
         "consumed_inputs": {
           "G_CORE": "0c06e04ef20c9e047ed5f9b6203bca46ddb8f4852c6454068ae12594f6faa545",
           "G_CORE:file:tools/execution_planner.py": "227782d1e488d987380f19f08b02233016950192623839f5dbe0e70b9c8b0b7a",
@@ -5898,20 +5874,20 @@
           "G_EVIDENCE": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
           "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
           "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12",
-          "G_PACKAGE": "a0747cb141640b616884fcdb22caa60ea154891b162afa25cef5ccabfc4e1bad",
-          "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c"
+          "G_PACKAGE": "6c374782b8275d1263809e949c6e99d3bbafb570eec5915efd105b989ee3aec2",
+          "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "84862c20daf189b7ad42194965c722103cccc076cbde7becc977caa6f3db1760"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 15,
+        "plan_version": 17,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
-          "turn_id": "01a10a9c-8c8b-7e90-be32-a6b836de371e",
+          "turn_id": "01a10aa5-ce58-7be3-8c8e-e0d5e2b06570",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
           "writer_ownership_certified": false,
@@ -5922,7 +5898,7 @@
         }
       },
       "G_TERMINAL": {
-        "state": "WAIT_INPUT",
+        "state": "DONE",
         "outputs": {
           "result": {
             "status": "MATERIAL_EVIDENCE_PREPARED",
@@ -5945,24 +5921,24 @@
           "G_EVIDENCE": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
           "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
           "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12",
-          "G_PACKAGE": "a0747cb141640b616884fcdb22caa60ea154891b162afa25cef5ccabfc4e1bad",
-          "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c",
-          "A_REVIEW": "27fc8af2f3e6c991d8754ade160660fb123cdb7c9ab7cf0d4b1bd174d415f7fa"
+          "G_PACKAGE": "6c374782b8275d1263809e949c6e99d3bbafb570eec5915efd105b989ee3aec2",
+          "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "84862c20daf189b7ad42194965c722103cccc076cbde7becc977caa6f3db1760",
+          "A_REVIEW": "e7265c5e12d5433b84bf766bdfa71f278280808275c743a7f4c86c4ee003cb81"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
           "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 15,
+        "plan_version": 17,
         "material_effects": {
-          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json": "7a4ec4bcd66aa57a3c2dde408d2c4e97957496d6c200080f6e1760c68c6d635e"
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json": "7633588e0c6e9c5f10c735c952950758e1be17571780aeee2d335771da59ff38"
         },
         "material_text_identities": {
           "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
-            "sha256": "0835e04d13530d07bffe05a99c4175322663f20de6706dc690a36c91287a8bb0"
+            "sha256": "310173da12ac61a272953a4ba317fd84fa79c3d4bb464976f9aa1f9b342f3b61"
           }
         },
         "native_runtime": {
@@ -6301,6 +6277,45 @@
           "G_EVIDENCE": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
           "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
           "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12"
+        }
+      },
+      {
+        "unit_id": "A_REVIEW",
+        "plan_version": 17,
+        "output_fingerprint": "e7265c5e12d5433b84bf766bdfa71f278280808275c743a7f4c86c4ee003cb81",
+        "consumed_inputs": {
+          "G_CORE": "0c06e04ef20c9e047ed5f9b6203bca46ddb8f4852c6454068ae12594f6faa545",
+          "G_CORE:file:tools/execution_planner.py": "227782d1e488d987380f19f08b02233016950192623839f5dbe0e70b9c8b0b7a",
+          "G_CORE:file:tools/work_unit_router.py": "631aa166c765eadd24f95246eb5a2265100eaa6f433becc0db60e1c9bc20b728",
+          "G_CORE:file:tools/gov_ai_routing_audit.py": "6d1d0b871a01fa8b72fd472f8be4417ebb41ecede4f835f4af6f19a23892bc26",
+          "G_CORE:file:tests/test_execution_planner.py": "9717db8ba1e93ee92918167c54997a1c0a0f8068e0a95bf627a852203c7d44bd",
+          "G_CORE:file:tests/test_work_unit_router.py": "a8053981f40621fffe51ea8ac9e44ac8aa2c73d59e25ab1946e10e2f20f2ebbb",
+          "G_CORE:file:SKILLS/execution-planner/SKILL.md": "6af7d04893e0661f1e878016c9d8c300c98fc821d110832478aefbbad1b06d1e",
+          "G_EVIDENCE": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
+          "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
+          "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12",
+          "G_PACKAGE": "6c374782b8275d1263809e949c6e99d3bbafb570eec5915efd105b989ee3aec2",
+          "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "84862c20daf189b7ad42194965c722103cccc076cbde7becc977caa6f3db1760"
+        }
+      },
+      {
+        "unit_id": "G_TERMINAL",
+        "plan_version": 17,
+        "output_fingerprint": "4f7b7b0d741d9e3d31f2e6590de9b94d2038beb9df0eae20485d201582b80d22",
+        "consumed_inputs": {
+          "G_CORE": "0c06e04ef20c9e047ed5f9b6203bca46ddb8f4852c6454068ae12594f6faa545",
+          "G_CORE:file:tools/execution_planner.py": "227782d1e488d987380f19f08b02233016950192623839f5dbe0e70b9c8b0b7a",
+          "G_CORE:file:tools/work_unit_router.py": "631aa166c765eadd24f95246eb5a2265100eaa6f433becc0db60e1c9bc20b728",
+          "G_CORE:file:tools/gov_ai_routing_audit.py": "6d1d0b871a01fa8b72fd472f8be4417ebb41ecede4f835f4af6f19a23892bc26",
+          "G_CORE:file:tests/test_execution_planner.py": "9717db8ba1e93ee92918167c54997a1c0a0f8068e0a95bf627a852203c7d44bd",
+          "G_CORE:file:tests/test_work_unit_router.py": "a8053981f40621fffe51ea8ac9e44ac8aa2c73d59e25ab1946e10e2f20f2ebbb",
+          "G_CORE:file:SKILLS/execution-planner/SKILL.md": "6af7d04893e0661f1e878016c9d8c300c98fc821d110832478aefbbad1b06d1e",
+          "G_EVIDENCE": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
+          "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
+          "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12",
+          "G_PACKAGE": "6c374782b8275d1263809e949c6e99d3bbafb570eec5915efd105b989ee3aec2",
+          "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "84862c20daf189b7ad42194965c722103cccc076cbde7becc977caa6f3db1760",
+          "A_REVIEW": "e7265c5e12d5433b84bf766bdfa71f278280808275c743a7f4c86c4ee003cb81"
         }
       }
     ],
@@ -23076,7 +23091,7 @@
     },
     "retry_binding": null
   },
-  "plan_sha256": "14b23f3e14766afbe4d08eb217f757149578dbe14d4845b6f687e284dfa8c69e",
+  "plan_sha256": "3cde99bc2fb11afd89d67e777c587409441590f6eb84f3140ed4fbfa11c85919",
   "routing_facts": {
     "G_CORE": {
       "mode": "COORDINATOR",
