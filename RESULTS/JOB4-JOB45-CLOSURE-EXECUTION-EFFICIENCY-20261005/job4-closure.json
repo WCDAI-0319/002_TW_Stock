@@ -1,0 +1,466 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "G_CLOSURE",
+  "input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "base_commit": "f8699b8322d81e4cb5817c7b4786748761d5be0a",
+  "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+  "source_identity": "JOB4_SEALED_W14_CLOSURE_AND_BASELINE_ADOPTION",
+  "requires_model_version": true,
+  "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_CLOSURE_BASELINE_TRANSACTION",
+  "candidate_formation_count": 0,
+  "candidate_definition_change_count": 0,
+  "baseline_change_count": 1,
+  "records": [
+    {
+      "source_identity": "JOB4_EXACT_W14_BASELINE_ADOPTION",
+      "requires_model_version": true,
+      "event_type": "BASELINE_CHANGED",
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+      "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "baseline_identity": "JOB4_RESEARCH_BASELINE_V5",
+      "previous_baseline": "JOB4_RESEARCH_BASELINE_V4",
+      "alias": "HYBRIDM70I_B25GFEASIBLE",
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "unchanged_definition_source": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+      "definition_unchanged": true,
+      "user_authority": {
+        "source": "DIRECT_USER_MESSAGE",
+        "message": "關四跟四點五展開，壓在同一包做掉。",
+        "authorized_input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+        "approved_action": "Adopt the exact canonical W14 normal-proxy leader as Job4 current research baseline."
+      }
+    },
+    {
+      "source_identity": "W14_SEALED_TERMINAL_AND_CURRENT_CLOSURE_REVIEW",
+      "requires_model_version": false,
+      "prior_task": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+      "final_main": "deac20aa9712d5fe5fb1ea9649b818edc0970eda",
+      "successful_ci_run": 37211576713,
+      "complete_ack": "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+      "transport_retirement": "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+      "independent_reviews": {
+        "A_CLOSURE_REVIEW": {
+          "status": "PASS",
+          "review_status": "PASS",
+          "unresolved_findings": 0,
+          "findings": [],
+          "reviewed_plan_version": 1,
+          "reviewed_plan_sha256": "e893587754d3b4c468faf616ee0cfa31e4aaeeabd58e72e3a1ceac46bcc7e64f",
+          "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+          "scientific_evidence": {
+            "prior_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+            "final_main": "deac20aa9712d5fe5fb1ea9649b818edc0970eda",
+            "reviewed_scientific_bytes_match_final_main": true,
+            "sealed_plan_version": 127,
+            "sealed_done_units": 72,
+            "current_review_owner": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#/w14_current_terminal_independent_review",
+            "current_scientific_review": "PASS",
+            "current_local_receipt_review": "PASS",
+            "remaining_named_material_lawful_job4_paths": [],
+            "new_w0_w14_replay_required": false,
+            "scientific_exhaustion_proven": false,
+            "historical_blockers": "The old F3 OPEN and lifecycle component BLOCKED observations remain immutable history. The final root owns their subsequent repair resolutions, complete checks and current independent verdict.",
+            "typed_source_hash_checks": "PASS for the allowed feasible-band definition, robustness and decision-package inventory entries."
+          },
+          "baseline_mapping": {
+            "alias": "HYBRIDM70I_B25GFEASIBLE",
+            "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+            "canonical_owner": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+            "normal10bps_rank": 1,
+            "normal_definitions_ranked": 83,
+            "parameters": {
+              "i2": true,
+              "repeat": false,
+              "concentration": "adaptive_gap",
+              "channel": "none",
+              "main": "hybrid",
+              "activation": "m70_i",
+              "hurdle": 0.2,
+              "band": 25.0,
+              "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+              "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3"
+            },
+            "normal_cost_bps": 10,
+            "same_chain_cagr": 0.6115358151573478,
+            "job4_cagr_floor": 0.3,
+            "floor_met": true,
+            "terminal_wealth": 73309398.53787944,
+            "mdd": -0.31517852350681375,
+            "sessions": 2194,
+            "development_years": "2017-2025",
+            "nominal_calendar_years": 9,
+            "annual_wallet_carries_verified": 8,
+            "cash_injections": 0,
+            "max_holdings": 15,
+            "actions": 22229,
+            "cost5bps_cagr": 0.6510659043991387,
+            "cost25bps_cagr": 0.4984140980952647,
+            "cost25bps_mdd": -0.34529421789997694,
+            "adoption_performed_by_this_review": false,
+            "pre_adoption_baseline": "JOB4_RESEARCH_BASELINE_V4"
+          },
+          "preserved_limitations": [
+            "PIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY. Market, revenue, G, benchmark, provenance, lifecycle, corporate-action and vendor-revision qualifications remain; no source/PIT certification.",
+            "CAGR retains the nominal nine-calendar-year convention. The matched gross reinvested 0050 research index includes five evidenced suspension marks and supplies no tradable-fill or fund-NAV certification.",
+            "The leader retains a 2019 annual 0050 deficit. Annual Finalization gates are not waived.",
+            "Fractional modeled fills, proportional bps costs, the original exact-terminal-wallet qualification and Run1 D72 nonportability remain.",
+            "Actual posthoc Top3 funding removal retains CAGR 0.3516235798174985 and MDD -0.4157000598321343. Contributor dependence and downside remain; strongest-year omission is a growth-factor diagnostic, not another wallet replay.",
+            "The separate F1 comparator's 25bps CAGR of 27.9831% remains disclosed and is not the selected leader's 25bps result.",
+            "No current Jev result exists. The prior THIS_JOB4_TASK_ONLY fallback remains historical authority and is not inherited automatically by this new task.",
+            "No Freeze, production, Job5/6, 2026, impossibility or research-exhaustion claim."
+          ],
+          "precision_observation": {
+            "disposition": "NONMATERIAL_HEADLINE_PRECISION",
+            "historical_report_headline_mdd": "-31.56%",
+            "exact_metric_mdd": -0.31517852350681375,
+            "integration_instruction": "Use the exact metric in the new package; preserve historical report bytes."
+          },
+          "source_hash_mode": "UTF8_LF",
+          "source_bindings": {
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "1bcbb9f4db6b11f0d3ed32a921c8bd0bc21881e63d7df5fcf10eb4631bb77d7e"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "02d3c083ccb6b8d40b0d1f0409c3675a4f487da268db68fcf68b9ac71c582bc4"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "984589d0ae034b0d844696960c056192575e4647493628c78536e7803e6bb36e"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "4b4c23d549aac3fce438140f57147c7c494529b4cfd83c78eb4c39fc35c79cc5"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "e6bc0ba2ea56b158938631b02b4e2026c2e199b9a8a93f96901d23b092650fe5"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+            },
+            "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "c61a9e52a60c81abde4ee746ae3f6b572b80a76e0e821c4bb661d1a8806fb8c1"
+            },
+            "MODEL/LATEST_MODEL.md": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "66d17fad0bc360a6a0e7b67daa77f36c659505c8d063c94de90011fcab2058ff"
+            },
+            "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "4c12e58219d7fc77a4493334a13d967282c826d6a2327af0aedf8578b3314ed3"
+            },
+            "SKILLS/validation/SKILL.md": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+            }
+          },
+          "scientific_replay_executed": false,
+          "canonical_mutations": [],
+          "runtime_cost": null
+        },
+        "A_CLOSURE_CONTROL_PAIR": {
+          "status": "PASS",
+          "review_status": "PASS",
+          "unresolved_findings": 0,
+          "findings": [],
+          "reviewed_plan_version": 2,
+          "reviewed_plan_sha256": "666f46f20051e5581c3cdd0ed04c26d0111d7dda155db3d402c9b97ba111a421",
+          "consumed_dependency": "A_CLOSURE_REVIEW.result",
+          "prior_task_id": "JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+          "final_main": "deac20aa9712d5fe5fb1ea9649b818edc0970eda",
+          "live_ci": {
+            "status": "PASS",
+            "reason": "REMOTE_WORKFLOW_SUCCESS",
+            "repository": "WCDAI-0319/002_TW_Stock",
+            "branch": "main",
+            "workflow": "governance.yml",
+            "sha": "deac20aa9712d5fe5fb1ea9649b818edc0970eda",
+            "run_id": 37211576713,
+            "matching_runs": 1,
+            "reader": "tools/remote_governance_verification.py",
+            "reader_exit_code": 0,
+            "independently_executed": true
+          },
+          "control_verification": {
+            "ack_commit": "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+            "retirement_commit": "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+            "both_control_pairs_status": "COMPLETE",
+            "original_authorized_input_blob": "cf889a941352d7f6d25653cf2676c71d95b58f22",
+            "original_base_commit": "5f928e92b8bdf74823483021f78c292de51d9d92",
+            "original_executor_thread_id": "01a0f953-5512-7d02-afad-80fd2b960e33",
+            "terminal_status_sync_token": "JOB4CAPROT1",
+            "mainline_job_preserved": "JOB4",
+            "uses_2026_outcomes": false,
+            "retirement_direct_child_of_ack": true,
+            "input_bytes_unchanged": true,
+            "state_delta": "Only execution_plan_path is removed and the exact terminal archive reference is added.",
+            "temporary_plan_removed": true,
+            "retained_plan_version": 127,
+            "retained_plan_blob": "708cd2f9117220d1a14460bb587337e8e462e481",
+            "retained_plan_sha256": "d1fd0e977c9ce0b817872b2f4608cd234313e30b4cbc0ee9977a2da02f7ffca4",
+            "terminal_plan_reference": "deac20aa9712d5fe5fb1ea9649b818edc0970eda:RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json#execution_plan",
+            "named_commits_reachable_from_origin_refs": true,
+            "focused_read_only_assertions": "PASS"
+          },
+          "git_source_bindings": [
+            {
+              "commit": "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+              "path": "CENTRAL/CODEX_INPUT.md",
+              "git_blob": "6d51058d689b043ff38e0fa9de2c7479b2a973a6",
+              "hash_mode": "UTF8_LF",
+              "sha256": "95e7c8a00eb73d62da35db5bc4481db5320c217b7fab5f6f156be124b2a3f3bb"
+            },
+            {
+              "commit": "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+              "path": "CENTRAL/CODEX_JOB_STATE.md",
+              "git_blob": "e309c234c35837f875306eb52c1f033e2b648dd4",
+              "hash_mode": "UTF8_LF",
+              "sha256": "1a38536d5bc1224675580102856176ac74d6ef3dc32667bf7a1ca483bd1b542e"
+            },
+            {
+              "commit": "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+              "path": "CENTRAL/CODEX_INPUT.md",
+              "git_blob": "6d51058d689b043ff38e0fa9de2c7479b2a973a6",
+              "hash_mode": "UTF8_LF",
+              "sha256": "95e7c8a00eb73d62da35db5bc4481db5320c217b7fab5f6f156be124b2a3f3bb"
+            },
+            {
+              "commit": "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+              "path": "CENTRAL/CODEX_JOB_STATE.md",
+              "git_blob": "1924d4cb81ab5d62c3d632b22c90a2b9afee5bea",
+              "hash_mode": "UTF8_LF",
+              "sha256": "2ab30a1a631d0607148bfb43ed10f63889a74cc894fca77291bb00235f0caff4"
+            }
+          ],
+          "scope_limit": "Verifies prior W14 Task completion and transport retirement. Current-task baseline adoption, Job4 closure and Job4.5 transition remain parent integration actions; current-task terminal CI/ACK is not claimed.",
+          "canonical_mutations": [],
+          "scientific_replay_executed": false,
+          "runtime_cost": null
+        }
+      },
+      "normal_10bps_floor": {
+        "required": 0.3,
+        "measured": 0.6115358151573478,
+        "pass": true
+      }
+    },
+    {
+      "source_identity": "W14_FRONTIER_AND_LIMITATIONS_RETAINED",
+      "requires_model_version": false,
+      "normal_and_cost_metrics": {
+        "5": {
+          "same_chain_cagr": 0.6510659043991387,
+          "terminal_wealth": 91175820.70486513,
+          "final_return": 90.17582070486513,
+          "mdd": -0.3048360173936291,
+          "actions": 22238,
+          "fees": 4407144.823616302,
+          "two_sided_turnover_notional": 8814289647.232605,
+          "two_sided_annual_turnover_on_mean_NAV": 51.2221552324158,
+          "annual": {
+            "2017": 0.4653515282857237,
+            "2018": 0.28076798904154265,
+            "2019": 0.243194777499681,
+            "2020": 2.855287116253489,
+            "2021": 1.1663164811980589,
+            "2022": -0.03148626250747444,
+            "2023": 0.686903976744851,
+            "2024": 0.6100296659473543,
+            "2025": 0.7787690399828244
+          }
+        },
+        "10": {
+          "same_chain_cagr": 0.6115358151573478,
+          "terminal_wealth": 73309398.53787944,
+          "final_return": 72.30939853787943,
+          "mdd": -0.31517852350681375,
+          "actions": 22229,
+          "fees": 7445085.55182233,
+          "two_sided_turnover_notional": 7445085551.8223295,
+          "two_sided_annual_turnover_on_mean_NAV": 51.053817194877155,
+          "annual": {
+            "2017": 0.43444926483919843,
+            "2018": 0.25189353532330516,
+            "2019": 0.2129724217496003,
+            "2020": 2.7478383251945275,
+            "2021": 1.111557308710314,
+            "2022": -0.048471146998229186,
+            "2023": 0.6485188529147876,
+            "2024": 0.567308474880474,
+            "2025": 0.7298245550392697
+          }
+        },
+        "25": {
+          "same_chain_cagr": 0.4984140980952647,
+          "terminal_wealth": 38079098.196458675,
+          "final_return": 37.07909819645867,
+          "mdd": -0.34529421789997694,
+          "actions": 22191,
+          "fees": 11331605.733985737,
+          "two_sided_turnover_notional": 4532642293.5942955,
+          "two_sided_annual_turnover_on_mean_NAV": 50.529317049809805,
+          "annual": {
+            "2017": 0.34587334903685973,
+            "2018": 0.1691102489241585,
+            "2019": 0.12664676388363372,
+            "2020": 2.443162235971557,
+            "2021": 0.9565347789216658,
+            "2022": -0.09816245856695527,
+            "2023": 0.5387610624876813,
+            "2024": 0.4442577334859288,
+            "2025": 0.5909259342623094
+          }
+        }
+      },
+      "metric_source": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "full_frontier_source": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+      "limitations": [
+        "PIT_PROXY_RESEARCH_ONLY; no official point-in-time source certification.",
+        "Modeled fractional-equivalent quantities, quoted-open/tradability proxy and assumed5/10/25bps fees; no live fill or capacity proof.",
+        "Annual0050 benchmark deficits and downside/year/contributor concentration remain disclosed in the unchanged W14 frontier.",
+        "Real contributor-removal results and strongest-year omission are retained with their original diagnostic/exclusion roles.",
+        "No exact Run1 D72 accepted-lot transfer or separately certified full final accepted-lot wallet checkpoint.",
+        "Prior task-specific Jev fallback is historical; no current Jev result is asserted.",
+        "2026 remains sealed; no Freeze, production, Job5/6 or new source authority."
+      ],
+      "fresh_replays": 0,
+      "prior_exact_definitions_preserved": true
+    }
+  ],
+  "job4_complete": true,
+  "job45_complete": false,
+  "research_baseline": "JOB4_RESEARCH_BASELINE_V5",
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false,
+  "production_authorized": false,
+  "scope": "Research baseline adoption/Job4 closure from sealed evidence; outer task remains RUNNING.",
+  "component_validation_state": "ACCEPTED_AND_INTEGRATED",
+  "post_change_acceptance": {
+    "reviewed_before_integration": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "7ac7c92b2c37a9bea6995945f7f700825b105f805ce245bf01a474467f57fbb1"
+    },
+    "review_unit": "A_CLOSURE_ADOPTION_REVIEW",
+    "review_result": {
+      "status": "PASS",
+      "review_status": "PASS",
+      "unresolved_findings": 0,
+      "findings": [],
+      "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "reviewed_plan_version": 4,
+      "reviewed_plan_sha256": "00c57cf391226ec36ae05053914ed4ac3df1ebfa7d09816becce86a28938ae33",
+      "reviewed_publication": "c08d5ff2b8222048ce0bcee833c0c020e3343a19",
+      "resolved_finding": {
+        "id": "ADOPTION_CURRENT_STATE_PREMATURE",
+        "status": "RESOLVED_BY_PUBLISHED_LOCAL_RETRY",
+        "original_LOCAL_REPAIR_observation_preserved": true,
+        "fresh_verification": [
+          "LATEST identifies JOB4_ACTIVE/CLOSURE_REVIEW_PENDING.",
+          "Root and closure both retain job4_complete=false and job45_complete=false.",
+          "Current root scope, ACTIVE_JOB_CONTRACT and MAINLINE_AUTHORIZATION agree on JOB4; canonical Job status remains ACTIVE.",
+          "Actual Task and root manifest remain RUNNING.",
+          "Inventory, event authorization and active-scope approval bind the corrected exact closure hash."
+        ]
+      },
+      "semantic_review": {
+        "exact_authorized_candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "research_baseline_identity": "JOB4_RESEARCH_BASELINE_V5",
+        "six_successor_snapshots": "PASS",
+        "unchanged_definition_other_candidates_lanes_freeze_dependencies": "PASS_CARRIED_FROM_INDEPENDENT_COMPARISON_AT_UNCHANGED_HASHES",
+        "immediate_predecessor_preservation": "PASS_CARRIED_FROM_EXACT_GIT_BASE_COMPARISON",
+        "unique_definition_owner": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "downstream_owner_references": 5,
+        "baseline_events": 1,
+        "candidate_formation_count": 0,
+        "candidate_definition_change_count": 0,
+        "event_task_transaction_snapshot_binding": "PASS",
+        "reverse_completeness": {
+          "typed_original_rows": 6,
+          "formation_rows": 6,
+          "source_dispositions": 12,
+          "missing_or_duplicate_rows": 0,
+          "classification_materiality_event_type_and_pointers": "PASS"
+        },
+        "retained_5_10_25bps_metrics": "PASS_EXACT_PROJECTION",
+        "normal10bps_cagr": 0.6115358151573478,
+        "job4_cagr_floor": 0.3,
+        "normal10bps_mdd": -0.31517852350681375,
+        "retained_limitations": "PIT/source, fractional modeled fills, quoted-open/tradability and capacity qualifications, assumed fees, annual benchmark deficits, contributor/downside dependence, diagnostic exclusion roles, Run1 D72 and final-wallet qualifications remain explicit.",
+        "current_jev_result": null,
+        "prior_task_only_jev_fallback_inherited": false,
+        "reserved_freeze_production_job5_job6_2026_gates_preserved": true
+      },
+      "acceptance_scope": "PASS accepts the reviewed adoption component for the next controlled canonical Job4 closure/Job4.5 transition integration. It does not assert that integration, Job4.5 research completion or current-task terminal CI/ACK has occurred.",
+      "source_hash_mode": "UTF8_LF",
+      "source_bindings": {
+        "MODEL/LATEST_MODEL.md": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "23cf2ffb8d7380dd9cf3aa917dfb40a1a10efeaf6a07eb066ce7ffb10453d34a"
+        },
+        "MODEL/modules/Select/V17/MODULE_VERSION.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746"
+        },
+        "MODEL/modules/Entry/V20/MODULE_VERSION.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a"
+        },
+        "MODEL/modules/Exit/V25/MODULE_VERSION.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "f74b23625627130c0f3c55c7c9f4df45c529ce61ce836a93ff8e9054d2a08ae4"
+        },
+        "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245"
+        },
+        "MODEL/modules/Sizing/V23/MODULE_VERSION.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794"
+        },
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "7ac7c92b2c37a9bea6995945f7f700825b105f805ce245bf01a474467f57fbb1"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "f49461f6718dae4f657431d52935ee90fd50fa2cf6326b3a8267e4c1f7c0ba6c"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "07bc6627bc7590da297df20a6cc8db312e67fdafbd406faf29dd3e2e38398f61"
+        }
+      },
+      "fresh_focused_read_only_assertions": "PASS",
+      "broad_suites_executed": false,
+      "scientific_replay_executed": false,
+      "canonical_mutations": [],
+      "runtime_cost": null
+    },
+    "integration_delta": "Only accepted completion/stage state and dependent evidence bindings; no snapshot/definition/numeric delta."
+  }
+}

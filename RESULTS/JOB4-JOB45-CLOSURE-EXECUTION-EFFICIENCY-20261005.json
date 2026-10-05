@@ -1,0 +1,247 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "status": "RUNNING",
+  "authorized_input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "base_commit": "f8699b8322d81e4cb5817c7b4786748761d5be0a",
+  "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+  "terminal_evidence": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+  "job4_complete": true,
+  "job45_complete": false,
+  "model_lifecycle": {
+    "schema_version": 1,
+    "disposition": "MODEL_EVENTS_REGISTERED",
+    "evidence_inventory": [
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
+      }
+    ],
+    "source_dispositions": [
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "source_identity": "JOB4_EXACT_W14_BASELINE_ADOPTION",
+        "classification": "BASELINE_CHANGE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json::JOB4_EXACT_W14_BASELINE_ADOPTION",
+        "classification": "BASELINE_CHANGE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "source_identity": "W14_SEALED_TERMINAL_AND_CURRENT_CLOSURE_REVIEW",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json::W14_SEALED_TERMINAL_AND_CURRENT_CLOSURE_REVIEW",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "source_identity": "W14_FRONTIER_AND_LIMITATIONS_RETAINED",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json::W14_FRONTIER_AND_LIMITATIONS_RETAINED",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json",
+        "source_identity": "JOB4_EXACT_W14_BASELINE_ADOPTION",
+        "classification": "BASELINE_CHANGE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json::JOB4_EXACT_W14_BASELINE_ADOPTION",
+        "classification": "BASELINE_CHANGE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json",
+        "source_identity": "W14_SEALED_TERMINAL_AND_CURRENT_CLOSURE_REVIEW",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json::W14_SEALED_TERMINAL_AND_CURRENT_CLOSURE_REVIEW",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json",
+        "source_identity": "W14_FRONTIER_AND_LIMITATIONS_RETAINED",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json::W14_FRONTIER_AND_LIMITATIONS_RETAINED",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact user-authorized baseline event or unchanged sealed diagnostic/control evidence; no new Candidate definition."
+      }
+    ],
+    "events": [
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+        "event_type": "BASELINE_CHANGED",
+        "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_CLOSURE_BASELINE_TRANSACTION",
+        "baseline_authorization_evidence": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c"
+        },
+        "snapshots": [
+          {
+            "path": "MODEL/modules/Select/V17/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746",
+            "module": "Select"
+          },
+          {
+            "path": "MODEL/modules/Entry/V20/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a",
+            "module": "Entry"
+          },
+          {
+            "path": "MODEL/modules/Exit/V25/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f74b23625627130c0f3c55c7c9f4df45c529ce61ce836a93ff8e9054d2a08ae4",
+            "module": "Exit"
+          },
+          {
+            "path": "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245",
+            "module": "Allocation / M"
+          },
+          {
+            "path": "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794",
+            "module": "Sizing"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d",
+            "module": "Portfolio / Execution"
+          }
+        ]
+      }
+    ]
+  },
+  "model_lifecycle_terminal_scope": {
+    "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+    "status": "RUNNING",
+    "mainline_job": "JOB4_5",
+    "terminal_evidence": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+    "terminal_manifest": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+    "model_lifecycle_evidence": [
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json"
+    ],
+    "research_baseline_authorizations": [
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+        "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "approved": true,
+        "decision_evidence": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c"
+        }
+      }
+    ]
+  },
+  "phase": "JOB45_R0_R2_PENDING",
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false,
+  "production_authorized": false,
+  "mainline_job": "JOB4_5",
+  "job4_component_verification": {
+    "status": "PASS",
+    "independent_review_unit": "A_CLOSURE_ADOPTION_REVIEW",
+    "component_only": true,
+    "model_regressions": {
+      "tests": 70,
+      "result": "PASS",
+      "source_or_authority_semantics_changed_since_run": false
+    },
+    "prior_terminal_ci_run": 37211576713,
+    "current_task_terminal_ci_ack": false,
+    "temporary_sweep": {
+      "scope": "CURRENT_TASK_JOB4_PHASE_CLOSURE",
+      "dispatch_head": "c08d5ff2b8222048ce0bcee833c0c020e3343a19",
+      "main_temporary_and_ingress_empty": true,
+      "active_task_temporary_paths": [
+        "TEMPORARY/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/execution-plan.json"
+      ],
+      "active_plan_role": "Sole ongoing outer-task control artifact; not scientific authority or research input.",
+      "closure_outputs_depend_on_temporary_or_ingress": false,
+      "cleanup_or_deletion_executed": false
+    },
+    "current_jev_capability": {
+      "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "secrets_sent": "NO",
+      "secret_scope": "No secrets in model state or evidence; environment credential used only for service authentication.",
+      "api_contract": "https://docs.typesafe.ai/api",
+      "model_requested": "jev-1.13.0",
+      "environment_presence": {
+        "TYPESAFE_API_KEY": false,
+        "JEV_API_KEY": false
+      },
+      "status": "JEV_CAPABILITY_BLOCKED",
+      "failure_class": "CREDENTIALS_UNAVAILABLE"
+    },
+    "closure_authority": "Fresh explicit same-task Phase0 closure from sealed W14 evidence and independently verified exact floor/control predicate; no old task-specific Jev fallback inherited."
+  }
+}

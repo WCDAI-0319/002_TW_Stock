@@ -1,6 +1,6 @@
 # Latest Model
 
-Status: `JOB4_CAPITAL_AUCTION_COMPONENT_CANDIDATE__JOB2_FREEZE_AND_V4_BASELINE_UNCHANGED__PIT_PROXY_ONLY`
+Status: `JOB4_EXACT_W14_RESEARCH_BASELINE_V5__JOB4_CLOSED__JOB45_ACTIVE__PIT_PROXY_ONLY`
 
 ## Module Version Composition
 
@@ -16,16 +16,16 @@ cannot supersede a row or create another current Module owner.
 
 | Module | Latest Version |
 | --- | --- |
-| Select | `MODEL/modules/Select/V16/MODULE_VERSION.json` |
-| Entry | `MODEL/modules/Entry/V19/MODULE_VERSION.json` |
+| Select | `MODEL/modules/Select/V17/MODULE_VERSION.json` |
+| Entry | `MODEL/modules/Entry/V20/MODULE_VERSION.json` |
 | Profit | `MODEL/modules/Profit/V2/MODULE_VERSION.json` |
-| Exit | `MODEL/modules/Exit/V24/MODULE_VERSION.json` |
+| Exit | `MODEL/modules/Exit/V25/MODULE_VERSION.json` |
 | G / Market Safety | `MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json` |
 | Crash | `MODEL/modules/Crash/V2/MODULE_VERSION.json` |
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
-| Allocation / M | `MODEL/modules/Allocation_M/V33/MODULE_VERSION.json` |
-| Sizing | `MODEL/modules/Sizing/V22/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json` |
+| Allocation / M | `MODEL/modules/Allocation_M/V34/MODULE_VERSION.json` |
+| Sizing | `MODEL/modules/Sizing/V23/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -45,7 +45,7 @@ sealed; this historical pin does not authorize another Job transition.
 
 ## Current Research State (not Freeze)
 
-Canonical research baseline remains `JOB4_RESEARCH_BASELINE_V4`: `TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT`. Its complete definition is in the Portfolio / Execution lineage above.
+Canonical research baseline is `JOB4_RESEARCH_BASELINE_V5`: `BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3` (alias `HYBRIDM70I_B25GFEASIBLE`). The user authorized adoption of this unchanged W14 definition in `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json`; Portfolio / Execution V38 owns it and five complete downstream successors reference it. Prior V4 remains immutable historical baseline evidence.
 
 Later execution Pareto, routine A10, strict DSM, W2 conditional-K, integrated K1/K3 and Soft-K are research Candidates/disposition history, not baseline adoptions.
 
@@ -53,7 +53,7 @@ The Job2 Freeze and all frozen lane definitions are unchanged. Crash and Recover
 
 Reconciliation evidence: `RESULTS/GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930.md`; timeline `DATA/derived/gov_model_lifecycle_reconcile_20260930/reconciliation_timeline.json`. These are audit evidence, not a second registry.
 
-The seven updated latest pointers above are representation-only reference-ownership successors. Historical hash, fingerprint, source and commit detail removed from their current representation remains recoverable through `DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json` and each immutable predecessor snapshot. Candidate identities, definitions, dependencies, Freeze and the V4 research baseline are unchanged.
+The 2026-09-30 reference-ownership successors were representation-only. Historical hash, fingerprint, source and commit detail removed from their current representation remains recoverable through `DATA/derived/gov_model_reference_ownership_slim_20260930/reference_provenance_manifest.json` and each immutable predecessor snapshot. Candidate identities, definitions, dependencies, Freeze and the V4 research baseline were unchanged at that historical transaction.
 
 The planned W4 Capital Auction numerical component is registered as a research Candidate in Allocation V24, with canonical downstream references in Sizing V11 and Portfolio Execution V26. It has fixture validation and no economic replay or baseline adoption. Transaction evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w4-auction-model-transaction.json`.
 
@@ -79,4 +79,6 @@ W14 economic evidence updates83integrated Candidate dispositions/evidence,with a
 
 W14 F1 adds one cost-evidence disposition event for unchanged BOOK_I20_R1_CONCENTRATED_HURDLE_ONLY_V1. Complete six adjacent successors retain all83 numerical definitions,other Candidates,prior Freeze and dependencies; all415 downstream ownership references align to primary PortfolioExecutionV37. Original257metrics/239events/55snapshots/first-pass review remain immutable. Evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-f1-candidate-disposition-transaction.json`; same-reviewer recheck and final lifecycle remain pending. No adoption or Job completion.
 
-Current W14 F2 reconciliation: the exact consumed user grant JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004 authorizes genuine all83 reviewed disposition/evidence updates in the six NEW F1 snapshots listed above. All numerical definitions,source qualification,old evidence,Freeze and V4 baseline remain unchanged. Existing full source/formation and sequential-lineage component checks cover322events61Task snapshots with zero unbound Candidate deltas. Prior one-event/F2-open paragraphs are historical checkpoint observations. Full terminal lifecycle,original reviewer final recheck,selected Skill checks and exact terminal CI/ACK remain required. Canonical composition evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json`; final lifecycle owner: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json`. No adoption,Freeze,production,source certification,Job5/6 or2026 access.
+Historical W14 F2 checkpoint: the exact consumed user grant JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004 authorizes genuine all83 reviewed disposition/evidence updates in the six F1 snapshots named in the historical W14 composition evidence. All numerical definitions,source qualification,old evidence,Freeze and V4 baseline remain unchanged. Existing full source/formation and sequential-lineage component checks cover322events61Task snapshots with zero unbound Candidate deltas. Prior one-event/F2-open paragraphs are historical checkpoint observations. Full terminal lifecycle,original reviewer final recheck,selected Skill checks and exact terminal CI/ACK remain required. Canonical composition evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json`; final lifecycle owner: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json`. No adoption,Freeze,production,source certification,Job5/6 or2026 access.
+
+Current independently accepted Job4 closure: the sealed W14 final Task, exact successful CI and COMPLETE ACK, fresh independent scientific/control review, and normal10bps CAGR61.15358151573478% meet the Job4 closure predicate. Exact MDD is -31.517852350681375%; actions22229 and5/10/25bps evidence remain research-only. Six complete successors record the single authorized baseline adoption without changing numerical definitions, prior Candidates, lanes, Freeze or dependency truth. The full83-definition frontier and disclosed PIT/source/cost/downside/fill limitations remain in the sealed W14 package. Job4.5 execution-efficiency research is now active under the same outer task; no Job5/6 or promotion is authorized. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json`.
