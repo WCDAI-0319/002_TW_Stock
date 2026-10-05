@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 5,
+  "version": 6,
   "amendments": [
     {
       "version": 2,
@@ -201,6 +201,16 @@
         "R0_R2_INVENTORY_ATTRIBUTION"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "fe9442cd2d5f40276f029e401a9d96f4de1bffcca0f872b83c6dee303c45454b",
+      "kind": "LOCAL_RETRY",
+      "reason": "First R0 aggregate calculation failed sealed action-row/count reconciliation before any output. Preserve failure/source SHA c26cab9664f807a23acd7dfd3135a3211283b18d4212234653f316f9c1f22022; inspect exact native action counting definition, repair only scoped calculation and retain both raw-row and formal action metrics. No old replay, source/alpha or guard change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R0_R2_INVENTORY_ATTRIBUTION"
     }
   ],
   "units": [
@@ -3695,5 +3705,5 @@
       "R0_R2_INVENTORY_ATTRIBUTION"
     ]
   ],
-  "plan_sha256": "fe9442cd2d5f40276f029e401a9d96f4de1bffcca0f872b83c6dee303c45454b"
+  "plan_sha256": "25270d30a6b3f73f1935da987799bdb6783065d8b6493d05ad882668f397b1fb"
 }
