@@ -25,5 +25,6 @@ runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
+read_paths: CENTRAL/SKILL_ROUTING_POLICY.json, tools/workflow_policy_projection.py
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: a6218df780ff0d3d9f22d6cfdc9ad365789e39fd
