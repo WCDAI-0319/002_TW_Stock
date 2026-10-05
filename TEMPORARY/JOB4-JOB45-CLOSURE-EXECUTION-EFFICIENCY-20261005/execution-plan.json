@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 7,
+  "version": 9,
   "amendments": [
     {
       "version": 2,
@@ -223,6 +223,26 @@
         "A_R0_R2_REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "71d39064bb16a5fc10001645890715b6e233f0c329f6ccbe4ff624f80c5c4b69",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Independent A_R0_R2_REVIEW LOCAL_REPAIR f13f4d2392a2ca7349e825d4a9601132c3d8438d28b6fd2407c6ccce684c545b: exact derived direction count and unmatched legacy gzip reservation only; no replay/accounting/source change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R0_R2_INVENTORY_ATTRIBUTION"
+    },
+    {
+      "version": 9,
+      "parent_plan_sha256": "76321b0a4fe638b7c89c046f4ebb27326b41ac3a75e77e82a444b105fdc07957",
+      "kind": "LOCAL_RETRY",
+      "reason": "Independent A_R0_R2_REVIEW LOCAL_REPAIR f13f4d2392a2ca7349e825d4a9601132c3d8438d28b6fd2407c6ccce684c545b: exact derived direction count and unmatched legacy gzip reservation only; no replay/accounting/source change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "A_R0_R2_REVIEW"
     }
   ],
   "units": [
@@ -4112,7 +4132,7 @@
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
                 "hash_mode": "UTF8_LF",
-                "sha256": "36de1fab61a4283a14489527a25de0a25ad2cfeffa810b65505b9d56244c7d46"
+                "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
               },
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
@@ -4122,17 +4142,50 @@
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
                 "hash_mode": "UTF8_LF",
-                "sha256": "0a0d85e0269c31d770e8a0edc008b43e65c29482b04a96a739eac7ebb587a98d"
+                "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
               },
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
                 "hash_mode": "UTF8_LF",
                 "sha256": "59f9180bf941f5a111649bdcdbda6d392c63cd58aa5b1cb80d998c48491add1d"
               }
-            ]
+            ],
+            "review_repairs": {
+              "finding_ids": [
+                "R2_EFFECTIVE_DIRECTION",
+                "R0_LEGACY_GZIP_PIN_NOT_REVALIDATED"
+              ],
+              "original_review_sha256": "f13f4d2392a2ca7349e825d4a9601132c3d8438d28b6fd2407c6ccce684c545b",
+              "direction_counts": [
+                9,
+                9,
+                7,
+                17,
+                16
+              ],
+              "routine_only_conflicts": 0,
+              "legacy_evidence_reservation": [
+                {
+                  "path": "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+                  "hash_mode": "UTF8_LF",
+                  "sha256": "d065cc65797938f5e629dc4739043fb6e0018339799c396c4e3f64f2bf155820",
+                  "status": "UNMATCHED_HISTORICAL_DECLARATION",
+                  "reservation": "Retained unchanged from the historical registry; not a current verified evidence binding. No lawful authoritative representation matching this legacy UTF8_LF pin was established. Do not rely on this pin for current conclusions.",
+                  "current_file_observation": {
+                    "path": "DATA/derived/job45_integrated_reopen_20260930/w3_ranking_population_truth.csv.gz",
+                    "hash_mode": "RAW_BYTES",
+                    "sha256": "6c8272338a39fc01d4d5209e0737b49efcaff3594a69ae81375dd0398f533e81",
+                    "role": "UNCHANGED_TRACKED_GZIP_OBSERVATION_NOT_REPLACEMENT_OF_HISTORICAL_PIN"
+                  }
+                }
+              ],
+              "science_replays": 0,
+              "raw_sources_changed": false,
+              "formal_actions_fees_turnover_changed": false
+            }
           }
         },
-        "output_fingerprint": "5aae76f785fbb1b00268ab8c38b9e6a28c32dde27755a8a0c58abce24de4ba91",
+        "output_fingerprint": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
         "consumed_inputs": {
           "G_CLOSURE": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
           "G_CLOSURE:file:MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
@@ -4145,17 +4198,17 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json"
         ],
         "skill": "SKILLS/research/SKILL.md",
-        "plan_version": 6,
+        "plan_version": 8,
         "material_effects": {
-          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "36de1fab61a4283a14489527a25de0a25ad2cfeffa810b65505b9d56244c7d46",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
-          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "0a0d85e0269c31d770e8a0edc008b43e65c29482b04a96a739eac7ebb587a98d",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json": "59f9180bf941f5a111649bdcdbda6d392c63cd58aa5b1cb80d998c48491add1d"
         },
         "material_text_identities": {
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "36de1fab61a4283a14489527a25de0a25ad2cfeffa810b65505b9d56244c7d46"
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
             "hash_mode": "UTF8_LF",
@@ -4163,7 +4216,7 @@
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "0a0d85e0269c31d770e8a0edc008b43e65c29482b04a96a739eac7ebb587a98d"
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json": {
             "hash_mode": "UTF8_LF",
@@ -4224,6 +4277,15 @@
         "unit_id": "R0_R2_INVENTORY_ATTRIBUTION",
         "plan_version": 6,
         "output_fingerprint": "5aae76f785fbb1b00268ab8c38b9e6a28c32dde27755a8a0c58abce24de4ba91",
+        "consumed_inputs": {
+          "G_CLOSURE": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+          "G_CLOSURE:file:MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+        }
+      },
+      {
+        "unit_id": "R0_R2_INVENTORY_ATTRIBUTION",
+        "plan_version": 8,
+        "output_fingerprint": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
         "consumed_inputs": {
           "G_CLOSURE": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
           "G_CLOSURE:file:MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
@@ -4367,5 +4429,5 @@
       "A_R0_R2_REVIEW"
     ]
   ],
-  "plan_sha256": "71d39064bb16a5fc10001645890715b6e233f0c329f6ccbe4ff624f80c5c4b69"
+  "plan_sha256": "275a98a2b67eb891f4da13489f59da0bface1c74cfbace2c290b5b7e8c5d8daf"
 }
