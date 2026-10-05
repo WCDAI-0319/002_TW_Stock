@@ -4,7 +4,7 @@ task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 90515ef60703e0962ee3c38c40514a3a178b9f45
-dispatch_parent_commit: 1cf64309cb70489e46ee0ec7a7ca3f1ca7568a0e
+dispatch_parent_commit: f3c9a1fb94faf1ea23916fbd48ed93474e2c9df8
 mainline_job: JOB4
 reopen_from_job: JOB4
 reopen_job: JOB4
@@ -40,7 +40,7 @@ Do not open Job4.5 research.
     "Restore real decomposition/reuse/new-agent/parallel-wave behavior while preserving the single canonical writer.",
     "Prevent agent explosion by maximizing same-lineage/domain handle reuse and forbidding stage/fold/Candidate/substep fan-out.",
     "Make AI-level routing operational through actual child runtime receipts rather than recommendation metadata only.",
-    "Audit only governance ownership/responsibility ambiguity, governance conflicts, duplicate governance/checks/rules, and layered/parallel governance structures; repair only confirmed in-scope regressions."
+    "Audit governance structure plus eight critical conformance seams from recent governance changes; repair only confirmed in-scope regressions."
   ],
   "hard_boundaries": [
     "Do not start Job4.5 research or transition Job4 to Job4.5.",
@@ -62,7 +62,9 @@ Do not open Job4.5 research.
     "Existing router/child-contract/runtime mechanisms are reused; no duplicate orchestration framework or global agent registry is added.",
     "An existing governance/routing audit is extended with executable policy-to-implementation conformance checks and its negative fixture catches the pre-patch hard-coded-parent behavior.",
     "The audit is limited to four classes: unclear/overlapping ownership or responsibility; conflicting governance rules/semantics; duplicated rules/checks/owners; and layered/parallel governance structures that duplicate an existing owner or mechanism.",
-    "The audit classifies each finding PASS, DIRECT_REGRESSION_REPAIR or BACKLOG_ONLY with exact owner/evidence pointers. Functional behavior outside those four classes is not independently reopened merely because it is old or complex.",
+    "The audit classifies each finding PASS, DIRECT_REGRESSION_REPAIR or BACKLOG_ONLY with exact owner/evidence pointers.",
+    "Run bounded conformance checks on exactly eight named seams: JOB53 reuse/parallel behavior; G10 recommendation versus actual child activation; G3 same-lock deterministic repair continuity; G9 Jev optional fallback; Unit/Milestone/Terminal validation boundaries; stage/check ownership duplication; checkpoint trigger semantics versus invocation scope; and single-writer canonical mutation versus lawful child-agent delegation.",
+    "Do not expand beyond the four structural governance classes plus these eight named seams.",
     "Existing critical governance and scientific guards pass, followed by exact-main-SHA governance CI and matching COMPLETE ACK.",
     "Task terminal returns to the user; Job4 remains the mainline and Job4.5 research remains unopened."
   ],

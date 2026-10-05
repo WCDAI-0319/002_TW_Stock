@@ -58,3 +58,16 @@ Do not turn this into a generic functional audit of G3/G9/G10/CI/Jev/runtime. Th
 For every finding, identify the canonical owner, conflicting/duplicate implementation or rule, exact evidence, disposition, and whether repair can simplify by removing/merging/rerouting rather than adding another layer.
 
 Repair only confirmed direct regressions inside this task. No Job4.5 research, model/data/scientific changes, Freeze, production, Job5/6, 2026, history rewrite or destructive cleanup.
+
+
+Additional bounded conformance scope:
+- agent reuse and parallel-dispatch behavior;
+- routing recommendation versus actual runtime activation;
+- same-lock deterministic repair continuity;
+- optional adviser fallback behavior;
+- Unit/Milestone/Terminal validation boundaries;
+- stage/check ownership duplication;
+- checkpoint trigger semantics versus actual invocation scope;
+- canonical writer versus delegated-worker responsibility boundary.
+
+These are targeted checks of recent governance changes, not a general full-repository functional audit.
