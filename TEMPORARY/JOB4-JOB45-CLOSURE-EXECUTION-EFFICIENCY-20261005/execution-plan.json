@@ -14756,6 +14756,197 @@
           "unit_id": "A_R4_NEARBY_SOURCE_MODEL_REVIEW",
           "unit_scope_sha256": "71ffc02c33f5d7039897b4cc352a3c50aa4c15746d51888f15fb574ad5380189"
         }
+      },
+      "R4_NEARBY_REPLAY": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "COMPLETE_DECLARED_RESEARCH_STUDY__REVIEW_REMAINS",
+            "compared_cases": 2,
+            "completed_cases": 2,
+            "sessions": 2194,
+            "failures": [],
+            "evidence": [
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/daily.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "ec017a1e9a434576f2fc133a9533a4b36f147cb8bfba125d7179d826f8475c1d"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/actions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "af6765b53a053d045081dbaaf0a469557a146b976ba7c9cfa58f2e02613dc597"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/attribution.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "02a749d55b19b91b50ee0dcbf4670648c7d76d7c70da0bad42264cf8fd2812f0"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/accepted.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "4709aa599d8f3372f96151fb892bcaf896f69a3bf803cbd474e6fe353fce0db5"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "55de6dc38139cd3d0428bc4bb13deeb8d200a141a8009e22617b0928ac0d6e32"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "1f3a9c35f30643c9e4b68a395944bf7670b8b927dcdf0d2ac3716235a29e310e"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/promotions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "62280ae0b6a5951af5cb82afabff997722b49a4e28c524b8a0623aaed303c769"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/pre_seam_diagnostics.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "a533b2685f136bd528dfef41e27fc0257aca11672bf2a9bce67c6014caac80e0"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+              }
+            ],
+            "data_manual_check": {
+              "id": "source_inventory_pit_and_rebuild",
+              "status": "PASS",
+              "scope": "Exact8 RAW_BYTES hashes/schemas/streamed row counts and all preregistered source pins verified; unchanged underlying verified_sources/load_book recipe consumed by the actual runner. No repeated numerical replay or source certification.",
+              "rebuild_recipe": "Use exact CODE.research.job45_portfolio_batch invocation/protocol and immutable nine-part book/source manifests, native clock and full continuous2017-2025 wallet. Preserve outputs and separately plan any justified retry.",
+              "source_trust_changed": false
+            },
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "6dd62a6185f4aab3bde2b801003aec87dfc1c902c9accd62b888ce9e39d8b4d4",
+        "consumed_inputs": {
+          "R4_NEARBY_BUILD_BUDGETS": "238f8155a8f82eb9ee619d3c27203e7c54bf92e016fdd4d1ae6762ede917ba4f",
+          "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json": "25967d8fe2f4038a49ff06f59c85734a37f210d315f3da33a595fdf0b20ebfec",
+          "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json": "8fc28f70844229a98e9622c69864c6c3e98f2c2419eab8c4f6b867ea6530d3d9",
+          "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json": "64b3726d92d7b5a7a83aff1595c3233ccaa2885cfc73e292b5a46f31ab1d2453",
+          "R4_NEARBY_BUILD_BUDGETS:file:MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json": "8b5ed694ca79930cb22a0b1fdc46d71e33880348169e80e9e8a08272702ff99c",
+          "A_R4_NEARBY_SOURCE_MODEL_REVIEW": "63945e78d15137b710e1c89f7b7d05359ebf779a59e0c62661271926e2cc09ff"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 33,
+        "material_effects": {
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/daily.csv.gz": "ec017a1e9a434576f2fc133a9533a4b36f147cb8bfba125d7179d826f8475c1d",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/actions.csv.gz": "af6765b53a053d045081dbaaf0a469557a146b976ba7c9cfa58f2e02613dc597",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/attribution.csv.gz": "02a749d55b19b91b50ee0dcbf4670648c7d76d7c70da0bad42264cf8fd2812f0",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/accepted.csv.gz": "4709aa599d8f3372f96151fb892bcaf896f69a3bf803cbd474e6fe353fce0db5",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv": "55de6dc38139cd3d0428bc4bb13deeb8d200a141a8009e22617b0928ac0d6e32",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv": "1f3a9c35f30643c9e4b68a395944bf7670b8b927dcdf0d2ac3716235a29e310e",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/promotions.csv.gz": "62280ae0b6a5951af5cb82afabff997722b49a4e28c524b8a0623aaed303c769",
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/pre_seam_diagnostics.csv.gz": "a533b2685f136bd528dfef41e27fc0257aca11672bf2a9bce67c6014caac80e0",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json": "9ccd4b1ff5a895aa324d09f8b47ee2f74d8ba16f51705b7125ddfe77d3fdb6f0"
+        },
+        "material_text_identities": {
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "a2bdaeb9ef77bee5891ec1c137d84f6d5f355fba531d2e445ceb28bfd35a9549"
+          },
+          "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1bd8c39d93e65e8aa420b6924b6dc3d6466e0053a9b7e17858c5c37578ad64a1"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "R4_NEARBY_EVIDENCE_COVERAGE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "COMPONENT_PROJECTION_PASS",
+            "formation": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "1dc9f5a96d803f9fe7861e0e4160625a2b90834e645a0d28d9fd8324815a9d87"
+            },
+            "replay": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+            },
+            "existing_candidates": 2,
+            "new_candidates": 0,
+            "events": 19,
+            "sources": 22,
+            "dispositions": 340,
+            "outer_task_status": "RUNNING",
+            "model_unchanged": {
+              "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+            },
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "dc0f219855216c4d54829e3ddbc0c1bd6678d5b365026051d5616a47cdc5930a",
+        "consumed_inputs": {
+          "R4_NEARBY_REPLAY": "6dd62a6185f4aab3bde2b801003aec87dfc1c902c9accd62b888ce9e39d8b4d4",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/daily.csv.gz": "ec017a1e9a434576f2fc133a9533a4b36f147cb8bfba125d7179d826f8475c1d",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/actions.csv.gz": "af6765b53a053d045081dbaaf0a469557a146b976ba7c9cfa58f2e02613dc597",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/attribution.csv.gz": "02a749d55b19b91b50ee0dcbf4670648c7d76d7c70da0bad42264cf8fd2812f0",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/accepted.csv.gz": "4709aa599d8f3372f96151fb892bcaf896f69a3bf803cbd474e6fe353fce0db5",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv": "55de6dc38139cd3d0428bc4bb13deeb8d200a141a8009e22617b0928ac0d6e32",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv": "1f3a9c35f30643c9e4b68a395944bf7670b8b927dcdf0d2ac3716235a29e310e",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/promotions.csv.gz": "62280ae0b6a5951af5cb82afabff997722b49a4e28c524b8a0623aaed303c769",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/pre_seam_diagnostics.csv.gz": "a533b2685f136bd528dfef41e27fc0257aca11672bf2a9bce67c6014caac80e0",
+          "R4_NEARBY_REPLAY:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json": "9ccd4b1ff5a895aa324d09f8b47ee2f74d8ba16f51705b7125ddfe77d3fdb6f0"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 33,
+        "material_effects": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json": "01fb943aef6618340aa725dd0f615be3d6d680031e43fa9009e98e2829e76346"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1dc9f5a96d803f9fe7861e0e4160625a2b90834e645a0d28d9fd8324815a9d87"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -15058,6 +15249,36 @@
           "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json": "8fc28f70844229a98e9622c69864c6c3e98f2c2419eab8c4f6b867ea6530d3d9",
           "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json": "64b3726d92d7b5a7a83aff1595c3233ccaa2885cfc73e292b5a46f31ab1d2453",
           "R4_NEARBY_BUILD_BUDGETS:file:MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json": "8b5ed694ca79930cb22a0b1fdc46d71e33880348169e80e9e8a08272702ff99c"
+        }
+      },
+      {
+        "unit_id": "R4_NEARBY_REPLAY",
+        "plan_version": 33,
+        "output_fingerprint": "6dd62a6185f4aab3bde2b801003aec87dfc1c902c9accd62b888ce9e39d8b4d4",
+        "consumed_inputs": {
+          "R4_NEARBY_BUILD_BUDGETS": "238f8155a8f82eb9ee619d3c27203e7c54bf92e016fdd4d1ae6762ede917ba4f",
+          "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json": "25967d8fe2f4038a49ff06f59c85734a37f210d315f3da33a595fdf0b20ebfec",
+          "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json": "8fc28f70844229a98e9622c69864c6c3e98f2c2419eab8c4f6b867ea6530d3d9",
+          "R4_NEARBY_BUILD_BUDGETS:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json": "64b3726d92d7b5a7a83aff1595c3233ccaa2885cfc73e292b5a46f31ab1d2453",
+          "R4_NEARBY_BUILD_BUDGETS:file:MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json": "8b5ed694ca79930cb22a0b1fdc46d71e33880348169e80e9e8a08272702ff99c",
+          "A_R4_NEARBY_SOURCE_MODEL_REVIEW": "63945e78d15137b710e1c89f7b7d05359ebf779a59e0c62661271926e2cc09ff"
+        }
+      },
+      {
+        "unit_id": "R4_NEARBY_EVIDENCE_COVERAGE",
+        "plan_version": 33,
+        "output_fingerprint": "dc0f219855216c4d54829e3ddbc0c1bd6678d5b365026051d5616a47cdc5930a",
+        "consumed_inputs": {
+          "R4_NEARBY_REPLAY": "6dd62a6185f4aab3bde2b801003aec87dfc1c902c9accd62b888ce9e39d8b4d4",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/daily.csv.gz": "ec017a1e9a434576f2fc133a9533a4b36f147cb8bfba125d7179d826f8475c1d",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/actions.csv.gz": "af6765b53a053d045081dbaaf0a469557a146b976ba7c9cfa58f2e02613dc597",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/attribution.csv.gz": "02a749d55b19b91b50ee0dcbf4670648c7d76d7c70da0bad42264cf8fd2812f0",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/accepted.csv.gz": "4709aa599d8f3372f96151fb892bcaf896f69a3bf803cbd474e6fe353fce0db5",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv": "55de6dc38139cd3d0428bc4bb13deeb8d200a141a8009e22617b0928ac0d6e32",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv": "1f3a9c35f30643c9e4b68a395944bf7670b8b927dcdf0d2ac3716235a29e310e",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/promotions.csv.gz": "62280ae0b6a5951af5cb82afabff997722b49a4e28c524b8a0623aaed303c769",
+          "R4_NEARBY_REPLAY:file:DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/pre_seam_diagnostics.csv.gz": "a533b2685f136bd528dfef41e27fc0257aca11672bf2a9bce67c6014caac80e0",
+          "R4_NEARBY_REPLAY:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json": "9ccd4b1ff5a895aa324d09f8b47ee2f74d8ba16f51705b7125ddfe77d3fdb6f0"
         }
       }
     ],
