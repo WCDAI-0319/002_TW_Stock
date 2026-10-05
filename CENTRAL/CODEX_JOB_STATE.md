@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: PENDING
-executor_note: USER_PAUSED_BY_USER: stop current Job4.5 execution at durable plan checkpoint; preserve all completed evidence and same RUNNING lock; do not execute additional research until explicit resume
+executor_note: USER_AUTHORIZED_TERMINALIZE_BLOCKED_FOR_GOVERNANCE_REPAIR: do not execute more Job4.5 research; preserve pause checkpoint and committed evidence; terminalize current task BLOCKED only
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
@@ -52,3 +52,6 @@ execution_plan_path: TEMPORARY/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/
 execution_plan_blob: 44928765a8eb977131f94b00394f8463683ce753
 execution_plan_version: 62
 execution_plan_sha256: 5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb
+pause_governance_handoff: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/user-pause-for-governance-repair.json
+pause_governance_handoff_commit: 3c59d85bcf4896e1e88b0d698612022814032d9c
+pause_governance_next_task: GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006
