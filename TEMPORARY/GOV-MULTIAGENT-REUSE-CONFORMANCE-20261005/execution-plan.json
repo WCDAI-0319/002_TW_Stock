@@ -134,7 +134,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 14,
+  "version": 15,
   "amendments": [
     {
       "version": 2,
@@ -286,6 +286,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "G_TERMINAL"
+    },
+    {
+      "version": 15,
+      "parent_plan_sha256": "23c769ac6b95f7d214c17fca4981e993af4f8abec2fdfd8e22a303774ca2c9fb",
+      "kind": "LOCAL_RETRY",
+      "reason": "Full existing terminal wrapper gate requires literal jev_checkpoint_manifest pointing to the single schema-3 Task machine manifest; fill missing index only, keep all source/check predicates unchanged",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_PACKAGE"
     }
   ],
   "units": [
@@ -5559,10 +5569,10 @@
             ],
             "focused_tests": 36,
             "seams": 8,
-            "report_sha256": "6dfb6998bb1856ec47d8c92a1032f639101efa1487b23740578e19a512e04819"
+            "report_sha256": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c"
           }
         },
-        "output_fingerprint": "9c47a93898846b9478c46fdeeb2f3577d193cdf9de499f4b9d7f6a3332efda13",
+        "output_fingerprint": "a0747cb141640b616884fcdb22caa60ea154891b162afa25cef5ccabfc4e1bad",
         "consumed_inputs": {
           "G_CORE": "0c06e04ef20c9e047ed5f9b6203bca46ddb8f4852c6454068ae12594f6faa545",
           "G_CORE:file:tools/execution_planner.py": "227782d1e488d987380f19f08b02233016950192623839f5dbe0e70b9c8b0b7a",
@@ -5580,14 +5590,14 @@
           "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md"
         ],
         "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 12,
+        "plan_version": 15,
         "material_effects": {
-          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "6dfb6998bb1856ec47d8c92a1032f639101efa1487b23740578e19a512e04819"
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c"
         },
         "material_text_identities": {
           "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "6dfb6998bb1856ec47d8c92a1032f639101efa1487b23740578e19a512e04819"
+            "sha256": "f0191be0c8c25d4c3ade77437cc918680b7040c1d6db4935626ec4b4d5d0f65c"
           }
         },
         "native_runtime": {
@@ -5690,7 +5700,7 @@
         }
       },
       "A_REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "result": {
             "status": "PASS",
@@ -5886,7 +5896,7 @@
         }
       },
       "G_TERMINAL": {
-        "state": "DONE",
+        "state": "WAIT_INPUT",
         "outputs": {
           "result": {
             "status": "MATERIAL_EVIDENCE_PREPARED",
@@ -6192,6 +6202,23 @@
           "G_PACKAGE": "9c47a93898846b9478c46fdeeb2f3577d193cdf9de499f4b9d7f6a3332efda13",
           "G_PACKAGE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md": "6dfb6998bb1856ec47d8c92a1032f639101efa1487b23740578e19a512e04819",
           "A_REVIEW": "240df6c71f2dd71433e4355e3f0102c98c6ccaca9cbd53e30ffe4ace2f68bcac"
+        }
+      },
+      {
+        "unit_id": "G_PACKAGE",
+        "plan_version": 15,
+        "output_fingerprint": "a0747cb141640b616884fcdb22caa60ea154891b162afa25cef5ccabfc4e1bad",
+        "consumed_inputs": {
+          "G_CORE": "0c06e04ef20c9e047ed5f9b6203bca46ddb8f4852c6454068ae12594f6faa545",
+          "G_CORE:file:tools/execution_planner.py": "227782d1e488d987380f19f08b02233016950192623839f5dbe0e70b9c8b0b7a",
+          "G_CORE:file:tools/work_unit_router.py": "631aa166c765eadd24f95246eb5a2265100eaa6f433becc0db60e1c9bc20b728",
+          "G_CORE:file:tools/gov_ai_routing_audit.py": "6d1d0b871a01fa8b72fd472f8be4417ebb41ecede4f835f4af6f19a23892bc26",
+          "G_CORE:file:tests/test_execution_planner.py": "9717db8ba1e93ee92918167c54997a1c0a0f8068e0a95bf627a852203c7d44bd",
+          "G_CORE:file:tests/test_work_unit_router.py": "a8053981f40621fffe51ea8ac9e44ac8aa2c73d59e25ab1946e10e2f20f2ebbb",
+          "G_CORE:file:SKILLS/execution-planner/SKILL.md": "6af7d04893e0661f1e878016c9d8c300c98fc821d110832478aefbbad1b06d1e",
+          "G_EVIDENCE": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
+          "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
+          "G_EVIDENCE:file:RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12"
         }
       }
     ],
@@ -22967,7 +22994,7 @@
     },
     "retry_binding": null
   },
-  "plan_sha256": "23c769ac6b95f7d214c17fca4981e993af4f8abec2fdfd8e22a303774ca2c9fb",
+  "plan_sha256": "c59d0c94402ecaa99324fc2c145e6d99e583f2d7ab0628332a09cb4a46d136f3",
   "routing_facts": {
     "G_CORE": {
       "mode": "COORDINATOR",
