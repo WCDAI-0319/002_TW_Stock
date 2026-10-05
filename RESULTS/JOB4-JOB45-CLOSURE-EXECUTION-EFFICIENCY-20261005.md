@@ -6,6 +6,21 @@ Job4 is complete: the exact sealed W14 normal10bps leader was independently acce
 
 Job4.5 is ACTIVE. R0-R2 passed independent review:83 sealed identities,16 historical conclusions and five comparator ledgers are reconciled. V5 has22229 formal actions from22305 lot/quantity rows; formal actions, fees and turnover retain their original definitions. Its9 true same-session BUY/SELL groups include mandatory native Exit and provide no eligible routine conflict for netting. A mismatched historical gzip pin is retained as an unverified declaration, alongside a fresh RAW_BYTES observation; the source and historical conclusion remain unchanged.
 
-R3 source/definitions passed independent review and52 selected regressions. Eight new normal10bps cases are now running the full2017-2025 continuous-wallet replay, with numerical outcomes and registration still pending. R4-R7 remain outstanding. The published R3 scope covers new frozen-V5 routine threshold, cooldown, persistence, rank-improvement, admission, paired-replacement and unchanged-target Candidates with pre-seam instrumentation. No fixed Action10 hard gate applies. Current Jev capability is blocked by missing credentials; no historical fallback is inherited or current Jev advice asserted. Independent/deterministic work continues under the fresh task authorization.
+R3 source/definitions passed independent review and52 selected regressions. Eight new normal10bps cases completed all2194 sessions, nine years and eight exact wallet carries with zero injections. All preserve <=15 holdings and2193 successful policy commits. Output catalogs/hashes and eight ordinary research registrations pass component checks; independent numerical review remains pending. R4-R7 remain outstanding. The published R3 scope covers new frozen-V5 routine threshold, cooldown, persistence, rank-improvement, admission, paired-replacement and unchanged-target Candidates with pre-seam instrumentation. No fixed Action10 hard gate applies. Current Jev capability is blocked by missing credentials; no historical fallback is inherited or current Jev advice asserted. Independent/deterministic work continues under the fresh task authorization.
 
 All PIT/source/cost/fill/downside/contributor/benchmark and original-wallet qualifications remain retained in the Job4 closure evidence. No Freeze, production, Job5/6 or 2026 authority is granted. Current-task final evidence, exact final-main CI, matching ACK and transport retirement remain pending.
+
+## R3 normal10bps results
+
+| Policy | CAGR | Terminal wealth | Actions | MDD |
+| --- | ---: | ---: | ---: | ---: |
+| MINIMUM_DELTA_75 | 60.748004% | 71665527.77 | 20329 | -31.527878% |
+| MINIMUM_DELTA_150 | 59.447646% | 66613616.41 | 17411 | -31.431756% |
+| ROUTINE_COOLDOWN_2 | 59.932710% | 68459805.92 | 19594 | -28.260000% |
+| RERANK_PERSISTENCE_2 | 58.598989% | 63489767.04 | 19845 | -29.092931% |
+| RANK_IMPROVEMENT_2 | 38.380532% | 18606940.01 | 15152 | -28.121782% |
+| ADMISSION_PERSISTENCE_2 | 48.987842% | 36170745.59 | 20355 | -47.162753% |
+| REPLACEMENT_PERSISTENCE_2 | 30.812711% | 11216297.36 | 13422 | -34.583985% |
+| UNCHANGED_TARGET_SUPPRESSION | 61.153426% | 73308760.46 | 22228 | -31.517852% |
+
+V5 remains61.1535815% CAGR /73309398.54 terminal wealth /22229 actions. R3 action reductions carry return/wealth losses; unchanged-target suppression saves only one action with no modeled fee reduction. No loss tolerance or adoption is inferred. This triggers bounded execution-causal R4 assessment; inherited B50 remains an unchanged measured frontier comparator. Actual artifacts and registrations: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json`, `r3-research-records.json`, `r3.formation.json`. Task remains RUNNING; no Job45 completion or final CI/ACK claim.
