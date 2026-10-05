@@ -37,6 +37,6 @@ executor_note: RUNNING lock acquired; executor continues in the current control 
 running_main_base: 90515ef60703e0962ee3c38c40514a3a178b9f45
 running_input_blob: a6218df780ff0d3d9f22d6cfdc9ad365789e39fd
 execution_plan_path: TEMPORARY/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005/execution-plan.json
-execution_plan_blob: bef06ca6aebf79ac44209f56563b5c902d16cce5
-execution_plan_version: 15
-execution_plan_sha256: c59d0c94402ecaa99324fc2c145e6d99e583f2d7ab0628332a09cb4a46d136f3
+execution_plan_blob: 5dbfb5121a150448eab55053ae0b8da0ed1688ab
+execution_plan_version: 16
+execution_plan_sha256: 60d32674084a491f78c6b49c4c6fe6ef6ee67f2509d97a4ba84e9e71cbfd15fc
