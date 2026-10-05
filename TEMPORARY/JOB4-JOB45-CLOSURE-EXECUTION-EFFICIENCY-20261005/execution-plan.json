@@ -34063,6 +34063,205 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "A_R5_HELD_ROBUSTNESS_SOURCE_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "selected_profile": "SOL_XHIGH",
+            "native_receipt": null,
+            "runtime_cost": null,
+            "canonical_mutations": [],
+            "scientific_replays": 0,
+            "observations": {
+              "scope": "Canonical protocol delta only. Accepted held source, normal10 evidence, native guards and prior scientific reviews reused.",
+              "exact_cases": [
+                {
+                  "cost_bps": 5.0,
+                  "excluded_codes": []
+                },
+                {
+                  "cost_bps": 25.0,
+                  "excluded_codes": []
+                },
+                {
+                  "cost_bps": 10.0,
+                  "excluded_codes": [
+                    "2344"
+                  ],
+                  "role": "Posthoc funding-only removal diagnostic."
+                }
+              ],
+              "definition_preservation": "Every case cell equals the accepted normal10 cell. Definitions and parameters match the unchanged primary V42 Candidate: held250 NAVbps/maxwait5 with the explicit coupled held-only clock and frozen V5 parent.",
+              "entry_guard": "Both protocols use DEFINITION_VALIDATED_FOR_EXECUTION, the exact native Exit clock, PIT_PROXY_RESEARCH_ONLY and uses_2026_outcomes=false, matching the existing pre-session guard at job4_rotation_extended_study.py:53-61.",
+              "pins": {
+                "fresh_allowed_input_matches": 22,
+                "inherited_pins_outside_current_read_scope": 7,
+                "inherited_pin_handling": "Declared pins exactly match the accepted original protocol; retained acceptance reused without rereading those paths.",
+                "matched_V5_removal_control": "Physical UTF8_LF binding remains unchanged."
+              },
+              "classification": {
+                "cost": "Existing material Candidate measurement consumes its exact prior CANDIDATE_FORMED event.",
+                "removal": "DIAGNOSTIC_ONLY; requires_registration, requires_model_version and material_architecture_change are false, with no expected event.",
+                "formation_records": 2,
+                "new_candidates": 0,
+                "baseline_changes": 0
+              },
+              "removal_boundary": "Prospective actual_removal_intervention=true selects funding exclusion for 2344. The record truthfully retains actual_removal_replay=false and NOT_YET_REPLAYED before execution. The unchanged runner passes exclusion to funding legality while preserving native source Main witnesses, accepted metadata and lifecycle records.",
+              "controls_and_period": "Continuous 2017-2025 wallet, native annual carry and unchanged sealed controls are retained; accepted normal10 is not scheduled again.",
+              "verification": "Read-only exact case, definition, parameter, lineage, pin and formation comparisons passed. No tests or numerical studies were rerun.",
+              "reserved_claims": "No unobserved performance, center selection, acceptable-loss decision, adoption, Freeze, Job completion, Jev result or terminal CI/ACK claim."
+            },
+            "source_bindings": {
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4476971f3dcc7caff16480881946c63a35d21d5824ee8e56ca3321540dcf6e02"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "c1c850c03ba6e024af571ed868dcccc3f7a073544eb56137381b66b6f62a192a"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-definition.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "27166678402b5cc9cd0cbd6c2026dc421683f7dabf0366225b8af3afb03e1591"
+              },
+              "CODE/research/job45_held_routine_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+              },
+              "tests/test_job45_held_routine_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0edc51931656b3925255e322931fde935cd206e1098fe9ed8183c3c865ab2ec1"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0f2ffb3b8583331f189d8fc57e34f4a6d4fe9d1048c8c20a612402a9808d057c"
+              },
+              "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3"
+              },
+              "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4ad62a635701b395c490185c8300e7aa32c7df7a9fb23de325c5b2a551677024"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "982f7edeeed1567712c0539e0059fb1d89d67e69c49fb81dda364b2ebefd6263"
+              },
+              "CODE/research/job45_portfolio_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+              },
+              "CODE/research/job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+              },
+              "CODE/research/job45_execution_compression_study.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+              },
+              "CODE/research/job4_rotation_replay.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+              },
+              "CODE/research/job4_rotation_execution.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+              },
+              "CODE/research/job4_rotation_feasible_band.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+              },
+              "CODE/research/job4_rotation_extended_study.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+              },
+              "CODE/research/job4_rotation_exit_clock.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+              },
+              "tests/test_job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+              },
+              "tests/test_job45_portfolio_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+              },
+              "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+              },
+              "SKILLS/validation/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+              }
+            }
+          }
+        },
+        "output_fingerprint": "4a5c7348f2a7bed21aee2bf0e73f16e70d3f7613e1e421809395de7d473d7f0f",
+        "consumed_inputs": {
+          "R5_HELD_ROBUSTNESS_BUILD": "55d1ac4e29dc0f22b805b8dc3a78f1cd21570a5a7b3df7aa466f1cd3fd05bd6d",
+          "R5_HELD_ROBUSTNESS_BUILD:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json": "361f27dba637229f0ede2a3a9b036531c2990a563569b2ae8d5e9e37f51a08e8",
+          "R5_HELD_ROBUSTNESS_BUILD:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-definition.json": "e3068c477bd19565f88968784cc6545d67d4b616cf6f63f53ccc8bda0ab138b1",
+          "R5_HELD_ROBUSTNESS_BUILD:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-definition.formation.json": "7e7538e42193950fc629c8ced9fc1327540f4b399f93e9438f3985451609367e"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 62,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10d04-ac54-7bd2-a84a-5fb958c5842c",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_R5_HELD_ROBUSTNESS_SOURCE_REVIEW",
+          "unit_scope_sha256": "f78e344ac31ebc10b15bdce16115cbb476063691ed8cd14a8d07bf5484cd302b"
+        }
       }
     },
     "executions": [
@@ -34742,6 +34941,17 @@
         "output_fingerprint": "55d1ac4e29dc0f22b805b8dc3a78f1cd21570a5a7b3df7aa466f1cd3fd05bd6d",
         "consumed_inputs": {
           "A_R5_HELD_ROUTINE_OUTCOME_REVIEW": "d4ad54cb4090fd205bf7570361279437045aaf75ec0523f91dc8ef927779136a"
+        }
+      },
+      {
+        "unit_id": "A_R5_HELD_ROBUSTNESS_SOURCE_REVIEW",
+        "plan_version": 62,
+        "output_fingerprint": "4a5c7348f2a7bed21aee2bf0e73f16e70d3f7613e1e421809395de7d473d7f0f",
+        "consumed_inputs": {
+          "R5_HELD_ROBUSTNESS_BUILD": "55d1ac4e29dc0f22b805b8dc3a78f1cd21570a5a7b3df7aa466f1cd3fd05bd6d",
+          "R5_HELD_ROBUSTNESS_BUILD:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json": "361f27dba637229f0ede2a3a9b036531c2990a563569b2ae8d5e9e37f51a08e8",
+          "R5_HELD_ROBUSTNESS_BUILD:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-definition.json": "e3068c477bd19565f88968784cc6545d67d4b616cf6f63f53ccc8bda0ab138b1",
+          "R5_HELD_ROBUSTNESS_BUILD:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-definition.formation.json": "7e7538e42193950fc629c8ced9fc1327540f4b399f93e9438f3985451609367e"
         }
       }
     ],
