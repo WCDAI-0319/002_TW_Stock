@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 25,
+  "version": 26,
   "amendments": [
     {
       "version": 2,
@@ -419,6 +419,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW"
+    },
+    {
+      "version": 26,
+      "parent_plan_sha256": "50d6520cf68e2b69f87590755ea1a7be03a31c2de9a93021cb88dd60d3e2bbee",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual replay source rows require an exact separately owned formation coverage artifact; preregister this new path before finalization, preserving all existing canonical owners.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "R4_REPLAY_EVIDENCE_COVERAGE"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -3689,6 +3701,172 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
           "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "R4_REPLAY_EVIDENCE_COVERAGE",
+      "task_type": "optimize",
+      "goal": "Catalog and classify the actual four R4 replay result rows as evidence for the existing completeV39 preregistered material Candidates. Add exact source/formation coverage without creating a new Candidate, altering the immutable model or granting adoption. Validate strict reverse source/event coverage under component projection; actual Task remains RUNNING.",
+      "reads": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tools/model_lifecycle_audit.py"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json"
+      ],
+      "mutates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "R4_REPLAY_PORTFOLIO_BATCH": {
+          "unit": "R4_REPLAY_PORTFOLIO_BATCH",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json"
+      ],
+      "output_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R4_REPLAY_EVIDENCE_COVERAGE",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Catalog and classify the actual four R4 replay result rows as evidence for the existing completeV39 preregistered material Candidates. Add exact source/formation coverage without creating a new Candidate, altering the immutable model or granting adoption. Validate strict reverse source/event coverage under component projection; actual Task remains RUNNING.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R4_REPLAY_PORTFOLIO_BATCH"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R4_REPLAY_EVIDENCE_COVERAGE",
+            "goal": "Catalog and classify the actual four R4 replay result rows as evidence for the existing completeV39 preregistered material Candidates. Add exact source/formation coverage without creating a new Candidate, altering the immutable model or granting adoption. Validate strict reverse source/event coverage under component projection; actual Task remains RUNNING.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R4_REPLAY_PORTFOLIO_BATCH"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c3a6866557baedde65f8102b7d9218ecf2cdec12085a34a44b1b4e2ea0614cd5"
+          },
+          "input_fingerprint": "c3a6866557baedde65f8102b7d9218ecf2cdec12085a34a44b1b4e2ea0614cd5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tools/model_lifecycle_audit.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json"
         ],
         "shared_state": [
           "canonical-repository"
@@ -6975,6 +7153,172 @@
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "R4_REPLAY_EVIDENCE_COVERAGE": {
+      "unit_id": "R4_REPLAY_EVIDENCE_COVERAGE",
+      "task_type": "optimize",
+      "goal": "Catalog and classify the actual four R4 replay result rows as evidence for the existing completeV39 preregistered material Candidates. Add exact source/formation coverage without creating a new Candidate, altering the immutable model or granting adoption. Validate strict reverse source/event coverage under component projection; actual Task remains RUNNING.",
+      "reads": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tools/model_lifecycle_audit.py"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json"
+      ],
+      "mutates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "R4_REPLAY_PORTFOLIO_BATCH": {
+          "unit": "R4_REPLAY_PORTFOLIO_BATCH",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json"
+      ],
+      "output_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R4_REPLAY_EVIDENCE_COVERAGE",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Catalog and classify the actual four R4 replay result rows as evidence for the existing completeV39 preregistered material Candidates. Add exact source/formation coverage without creating a new Candidate, altering the immutable model or granting adoption. Validate strict reverse source/event coverage under component projection; actual Task remains RUNNING.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R4_REPLAY_PORTFOLIO_BATCH"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R4_REPLAY_EVIDENCE_COVERAGE",
+            "goal": "Catalog and classify the actual four R4 replay result rows as evidence for the existing completeV39 preregistered material Candidates. Add exact source/formation coverage without creating a new Candidate, altering the immutable model or granting adoption. Validate strict reverse source/event coverage under component projection; actual Task remains RUNNING.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R4_REPLAY_PORTFOLIO_BATCH"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c3a6866557baedde65f8102b7d9218ecf2cdec12085a34a44b1b4e2ea0614cd5"
+          },
+          "input_fingerprint": "c3a6866557baedde65f8102b7d9218ecf2cdec12085a34a44b1b4e2ea0614cd5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tools/model_lifecycle_audit.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
     }
   },
   "order": [
@@ -6992,7 +7336,8 @@
     "A_R3_OUTCOME_REGISTRATION_REVIEW",
     "R4_BUILD_PORTFOLIO_BATCH",
     "A_R4_SOURCE_ARCHITECTURE_REVIEW",
-    "R4_REPLAY_PORTFOLIO_BATCH"
+    "R4_REPLAY_PORTFOLIO_BATCH",
+    "R4_REPLAY_EVIDENCE_COVERAGE"
   ],
   "scope_paths": [
     "CODE/research/job45_execution_compression.py",
@@ -7036,6 +7381,7 @@
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
     "tests/test_job45_execution_compression.py",
@@ -7086,7 +7432,8 @@
     "DATA/derived/job45_execution_efficiency_20261005/r4_portfolio_batch/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job45_execution_efficiency_20261005/r4_portfolio_batch/promotions.csv.gz": "EVIDENCE",
     "DATA/derived/job45_execution_efficiency_20261005/r4_portfolio_batch/pre_seam_diagnostics.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": "EVIDENCE"
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -7180,6 +7527,11 @@
       "identity": "OUTPUT:R4_REPLAY_PORTFOLIO_BATCH",
       "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
       "fingerprint": "4939929a0c9ef5d483cf18cc0920f06e13c3e087a21472452f4126ecb1eb0276"
+    },
+    "OUTPUT:R4_REPLAY_EVIDENCE_COVERAGE": {
+      "identity": "OUTPUT:R4_REPLAY_EVIDENCE_COVERAGE",
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json",
+      "fingerprint": "09b7794e5c9047262d8a1561104e3e2274226f324c6b82d901a525432b42e36d"
     }
   },
   "checks": [
@@ -9560,6 +9912,17 @@
       "shared_state": [
         "canonical-repository"
       ]
+    },
+    "R4_REPLAY_EVIDENCE_COVERAGE": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "canonical-integration",
+      "handles": [],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": [
+        "canonical-repository"
+      ]
     }
   },
   "execution_waves": [
@@ -9599,7 +9962,10 @@
     ],
     [
       "R4_REPLAY_PORTFOLIO_BATCH"
+    ],
+    [
+      "R4_REPLAY_EVIDENCE_COVERAGE"
     ]
   ],
-  "plan_sha256": "50d6520cf68e2b69f87590755ea1a7be03a31c2de9a93021cb88dd60d3e2bbee"
+  "plan_sha256": "96af811e8a86fa297df4ba06d412e7d50d6de1a154041d1c3ba1028480289416"
 }
