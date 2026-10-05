@@ -1881,7 +1881,7 @@
       }
     ]
   },
-  "phase": "JOB45_R3_DEFINITION_IMPLEMENTATION",
+  "phase": "JOB45_R3_NORMAL_REPLAY_RUNNING",
   "uses_2026_outcomes": false,
   "freeze_authorized": false,
   "production_authorized": false,
@@ -2925,5 +2925,315 @@
         }
       }
     }
+  },
+  "r3_source_verification": {
+    "status": "PASS",
+    "unresolved_findings": 0,
+    "findings": [],
+    "plan_version": 17,
+    "plan_sha256": "20a7652dbfd832f954a2b0bb38fa8b9c760c91b3c1b451f9dee4df3f4887387d",
+    "published_dispatch_commit": "7b5f3391c3e01c3156b4be1fbd027a659e7f1906",
+    "closed_findings": [
+      {
+        "id": "R3_FAILED_CASE_DANGLING_MEASUREMENT",
+        "status": "CLOSED",
+        "evidence": "Completed records reference existing metrics; failed and incomplete records contain no metric_reference."
+      },
+      {
+        "id": "R3_MIXED_INCOMPLETE_ATTEMPT_LOST",
+        "status": "CLOSED",
+        "evidence": "CODE/research/job45_execution_compression_study.py:75-86 resolves each exact retained summary row independently of unrelated failures. The combined A-incomplete/B-failed regression passes."
+      }
+    ],
+    "scoped_observations": {
+      "summary_binding": "The runner verifies the newly generated summary.csv RAW_BYTES SHA256 and row count before resolving records.",
+      "case_binding": "Unique exact cell/cost summary rows are required. Metric/summary state, failure/summary session-count contradictions and foreign, duplicate, missing or wrong-cost rows reject.",
+      "incomplete_truth": "INCOMPLETE_RETAINED_CASE_ATTEMPT preserves its exact artifact selector, completed sessions and study facts without inferring calendar cause or rejection.",
+      "unchanged_definitions": "All eight policy parameters, case parameters and frozen parents remain unchanged. The compression module retains its prior reviewed hash.",
+      "definition_delta": "Reverting only updated runner/test pins, verification count and outcome checklist restores prior definition UTF8_LF SHA256 d3e74cb2c5e95679ae47fb92de7ab87cf3510379cb2def24ad5282fbb00716fe.",
+      "native_acceptance": "Prior original-proposal validation, zero-band fallback, mandatory Exit/G, cash/fees/15-slot guards, once-only successful state commit and synthetic native retry/year-carry observations remain reusable.",
+      "lifecycle": "These prospective research-only definitions may use ordinary RESEARCH_RECORD_V1 with exact outcome bindings. Serious survivors, promotion, material architecture and current composition require complete snapshots."
+    },
+    "verification": {
+      "fresh_command": "python -B -m unittest tests.test_job45_execution_compression.ExactOutcomeTests",
+      "fresh_tests": 7,
+      "status": "PASS",
+      "additional_in_memory_negatives": "NaN, infinity, negative, fractional and excessive completed-session counts; wrong summary hash mode and row count all rejected.",
+      "fresh_input_binding_matches": "14/14",
+      "parent_reported_selected_checks": "52 PASS; not independently rerun.",
+      "scientific_replay": false
+    },
+    "declined_to_judge": [
+      "Numerical efficacy, Pareto improvement and robustness: no new scientific replay.",
+      "Final serialized lifecycle registration and terminal reverse completeness: not yet produced.",
+      "Production fills, capacity, integer lots and PIT certification: outside this research scope.",
+      "Concurrent invocation in one process: the runner uses sequential temporary global aliases."
+    ],
+    "source_hash_mode": "UTF8_LF",
+    "source_bindings": {
+      "CODE/research/job45_execution_compression.py": {
+        "hash_mode": "UTF8_LF",
+        "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+      },
+      "CODE/research/job45_execution_compression_study.py": {
+        "hash_mode": "UTF8_LF",
+        "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+      },
+      "tests/test_job45_execution_compression.py": {
+        "hash_mode": "UTF8_LF",
+        "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+      },
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
+        "hash_mode": "UTF8_LF",
+        "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+      }
+    },
+    "boundary": "Source/definition acceptance only; no adoption, Job45 completion, current Jev result or terminal CI/ACK claim.",
+    "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+    "native_receipt": null,
+    "runtime_cost": null
+  },
+  "r3_data_request": {
+    "owner_skill": "SKILLS/data/SKILL.md",
+    "manual_check": "source_inventory_pit_and_rebuild",
+    "state": "INPUT_PRECHECK_PASS_OUTPUT_CHECKS_PENDING",
+    "purpose": "New frozen-V5 execution-compression research only; preserve original source facts and classify newly generated artifacts",
+    "period": "2017-01-01 through2025-12-31",
+    "frequency": "Daily sessions; lot/quantity events; annual and whole-run research aggregates",
+    "consumer_modules": [
+      "Portfolio_Execution research Candidates"
+    ],
+    "required_fields": [
+      "cell",
+      "cost_bps",
+      "date/execution_date",
+      "actual quantities/NAV/cash/actions/fees",
+      "accepted identity and source provenance",
+      "decision-time targets/ranks/policy history",
+      "annual carry and same-chain metrics"
+    ],
+    "required_PIT_standard": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY; no formal performance/source certification",
+    "allowed_sources": [
+      {
+        "dependency_id": "JOB4_ROTATION_BOOK_RESEARCH",
+        "path": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+        "sha256": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574",
+        "hash_mode": "RAW_BYTES",
+        "physical_copy": "EXISTING_CANONICAL_ONLY",
+        "bounded_schema_header": [
+          "year",
+          "rows",
+          "main_entries",
+          "feature_eligible",
+          "CA_quarantine",
+          "I_available",
+          "G_fail_closed",
+          "path",
+          "sha256",
+          "size",
+          "definition_input_fingerprint"
+        ]
+      },
+      {
+        "dependency_id": "JOB4_ROTATION_NATIVE_CURRENT_LIFECYCLE",
+        "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+        "sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+        "hash_mode": "RAW_BYTES",
+        "physical_copy": "EXISTING_CANONICAL_ONLY",
+        "bounded_schema_header": [
+          "lane",
+          "tier",
+          "selector_id",
+          "signal_date",
+          "code",
+          "entry_date",
+          "entry_price",
+          "policy_id",
+          "exit_date",
+          "exit_price",
+          "exit_reason",
+          "holding_sessions",
+          "realized_return",
+          "MFE",
+          "MAE",
+          "peak_return",
+          "giveback_from_peak",
+          "source_job",
+          "provenance_pointer",
+          "decision_date",
+          "current_cap",
+          "g_state",
+          "prior_closed_loss_count_60d",
+          "prior_closed_loss_available_at",
+          "tier_identity",
+          "m_score",
+          "allocation_fraction",
+          "allocation_return",
+          "allocation_candidate_id",
+          "max_position_share",
+          "position_cap_fraction",
+          "sized_allocation_fraction",
+          "sizing_return",
+          "sizing_candidate_id",
+          "eligible_obs_5d",
+          "eligible_obs_10d",
+          "eligible_obs_20d",
+          "liquidity_candidate_id",
+          "liquidity_available_at",
+          "entry_tier",
+          "state_source",
+          "run_one_state",
+          "run_one_state_source",
+          "state_available_at",
+          "prior_same_code_state_10_sessions",
+          "d69_block",
+          "d72_weak_repeat_pressure",
+          "ret20",
+          "ret20_percentile",
+          "conviction_multiplier",
+          "revenue_available_at",
+          "revenue_month",
+          "revenue_yoy_pct",
+          "prior_revenue_yoy_pct",
+          "positive_yoy",
+          "accelerating_yoy",
+          "i_revenue_available",
+          "i_revenue_confirmed",
+          "revenue_priority_multiplier",
+          "ret20_revenue_variant",
+          "yearly_reset_eligibility_exit_date",
+          "information_i",
+          "allocation_m",
+          "im_candidate_id"
+        ]
+      },
+      {
+        "dependency_id": "JOB4_ROTATION_FIXED_G_RESEARCH",
+        "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+        "sha256": "b213db4f31236204e252a3cab1f45b525f587df0d7ad122dea23178422fc3c10",
+        "hash_mode": "RAW_BYTES",
+        "physical_copy": "EXISTING_CANONICAL_ONLY",
+        "bounded_schema_header": [
+          "decision_date",
+          "g_state",
+          "current_cap",
+          "stress_breadth",
+          "pressure",
+          "orange_route_a",
+          "orange_route_b",
+          "orange_route_c",
+          "pressure_red",
+          "cross_pool_fast_red_a",
+          "cross_pool_fast_red_b",
+          "single_pool_collapse_red",
+          "catastrophic_red",
+          "single_pool_persistence_pending",
+          "p1_p3_coupling",
+          "p1_p3_strong_coupling",
+          "recovery_wave_1",
+          "recovery_wave_2",
+          "global_pit_source_ready",
+          "p1_risk",
+          "p1_state",
+          "p1_valid_weight_coverage",
+          "p1_coverage_factor",
+          "p1_confidence",
+          "p1_velocity_percentile",
+          "p1_acceleration_on",
+          "p2_risk",
+          "p2_state",
+          "p2_valid_weight_coverage",
+          "p2_coverage_factor",
+          "p2_confidence",
+          "p2_velocity_percentile",
+          "p2_acceleration_on",
+          "p3_risk",
+          "p3_state",
+          "p3_valid_weight_coverage",
+          "p3_coverage_factor",
+          "p3_confidence",
+          "p3_velocity_percentile",
+          "p3_acceleration_on",
+          "p4_risk",
+          "p4_state",
+          "p4_valid_weight_coverage",
+          "p4_coverage_factor",
+          "p4_confidence",
+          "p4_velocity_percentile",
+          "p4_acceleration_on",
+          "p5_risk",
+          "p5_state",
+          "p5_valid_weight_coverage",
+          "p5_coverage_factor",
+          "p5_confidence",
+          "p5_velocity_percentile",
+          "p5_acceleration_on",
+          "p6_risk",
+          "p6_state",
+          "p6_valid_weight_coverage",
+          "p6_coverage_factor",
+          "p6_confidence",
+          "p6_velocity_percentile",
+          "p6_acceleration_on",
+          "p7_risk",
+          "p7_state",
+          "p7_valid_weight_coverage",
+          "p7_coverage_factor",
+          "p7_confidence",
+          "p7_velocity_percentile",
+          "p7_acceleration_on"
+        ]
+      }
+    ],
+    "source_bindings_authority": {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "957fdce0929c99b8ee7537cf5e950ebba7154e4ab6f80807cef16478a2e5a969"
+    },
+    "consumed_available_at_rules": {
+      "book": "DATE_CLOSE; source features only; revenue no earlier than M+1/11; next observed open for fills",
+      "native_current_lifecycle": "Native source-row namespace; future exit/PnL withheld from admission and score; exact exit release stream only",
+      "G": "Original fixed Yellow75 source; missing or RED caps fail closed to zero"
+    },
+    "catalog_source_authorities": [
+      "DATA/DATA_CATALOG.md",
+      "DATA/SOURCE_MANIFEST.md",
+      "DATA/PROJECT_DATA_TRUST_POLICY.md"
+    ],
+    "catalog_observations": [
+      "DATA/DATA_CATALOG.md:168-170",
+      "DATA/SOURCE_MANIFEST.md:108-110"
+    ],
+    "source_qualification_unchanged": true,
+    "historical_source_limitations_retained": true,
+    "expected_output": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/",
+    "output_catalog_required": [
+      "source",
+      "path",
+      "period",
+      "frequency",
+      "schema",
+      "available_at rule",
+      "revision risk",
+      "PIT status",
+      "SHA256/provenance",
+      "known limitations"
+    ],
+    "rebuild": "Exact pinned source/book partition recipe, unchanged native engine, new hashed source/definitions and complete continuous replay; no repeated unchanged old study."
+  },
+  "r3_replay_activity": {
+    "state": "RUNNING",
+    "executor_status": "ACTIVE",
+    "unit_id": "R3_REPLAY_DIRECT_COMPRESSION",
+    "execution_session_id": 51551,
+    "ordinary_research_cases": 8,
+    "cost_bps": 10,
+    "period": "2017-2025",
+    "calendar_sessions_expected": 2194,
+    "source_bindings_verified": "14/14",
+    "source_acceptance": "A_R3_SOURCE_DEFINITION_REVIEW PASS",
+    "complete": false,
+    "log_runtime_pointer": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005\\r3-direct-replay.log",
+    "log_is_not_numerical_evidence": true
   }
 }
