@@ -23770,12 +23770,22 @@
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
                 "hash_mode": "UTF8_LF",
-                "sha256": "af510d7bdee731e36d12106e2886cf50c58983924c4a561d503fb80a09d8f96c"
+                "sha256": "2fd796f48cb50f283f432ba5838d22b96b4d3feee6e2ece4c66fd663212cc6fb"
               }
-            ]
+            ],
+            "classification_local_repair": {
+              "actual_independent_finding": "R5_REMOVAL_MATERIALITY_MARKER",
+              "before_image": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-marker-before-repair/r5-batch-removal-definition.json",
+              "exact_delta": "Two material_architecture_change booleans true to false",
+              "parameters_and_cases_unchanged": true,
+              "strict_projection": "PASS",
+              "review_pending": true
+            },
+            "model_check_receipts_reused": true,
+            "reason_checks_reused": "Only two protocol classification booleans changed; Model, checker, source and parameters unchanged. Fresh strict lifecycle projection passes the rebound source."
           }
         },
-        "output_fingerprint": "e7857f0cad1e9c27f6051c7637733a6d83bc4c1458a74eb1806be915fd3abfae",
+        "output_fingerprint": "ca3ec85bdc40344be2e66b85c26a74c7e686505c78e4c20efe49f97fe62939b8",
         "consumed_inputs": {
           "A_R4_NEARBY_OUTCOME_REVIEW": "1f07281b8ae400632979d2f910ac16f29bc158f8e8b6e13a14f6addf15fbe125"
         },
@@ -23790,7 +23800,7 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json"
         ],
         "skill": "SKILLS/optimize/SKILL.md",
-        "plan_version": 43,
+        "plan_version": 45,
         "material_effects": {
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
@@ -23798,7 +23808,7 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "46df66036a52b0c2b49b6ae5943184a1ed8b94b9a7b1089a2a0df6413a34f742",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "1ea33d4fe9b4a781a569bfb18ee8f5bc06998a70646d00cca5c3d2d50c85fd57",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "711985ba38ff8c2165ba53b7b2858dd32065002cd822970b1cdcc8cc132792f3",
-          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "4256eb8ce8f0a8af8a3e558b4f1b43a04c949fd5f8baa851c52b57537f12fe60"
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "6ba3d7db59efbe52c0553b455c01ad023befffec7ae782ec728c6bc1f2ecca04"
         },
         "material_text_identities": {
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": {
@@ -23827,7 +23837,7 @@
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "af510d7bdee731e36d12106e2886cf50c58983924c4a561d503fb80a09d8f96c"
+            "sha256": "2fd796f48cb50f283f432ba5838d22b96b4d3feee6e2ece4c66fd663212cc6fb"
           }
         },
         "native_runtime": {
@@ -24205,6 +24215,14 @@
         "unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION",
         "plan_version": 43,
         "output_fingerprint": "e7857f0cad1e9c27f6051c7637733a6d83bc4c1458a74eb1806be915fd3abfae",
+        "consumed_inputs": {
+          "A_R4_NEARBY_OUTCOME_REVIEW": "1f07281b8ae400632979d2f910ac16f29bc158f8e8b6e13a14f6addf15fbe125"
+        }
+      },
+      {
+        "unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION",
+        "plan_version": 45,
+        "output_fingerprint": "ca3ec85bdc40344be2e66b85c26a74c7e686505c78e4c20efe49f97fe62939b8",
         "consumed_inputs": {
           "A_R4_NEARBY_OUTCOME_REVIEW": "1f07281b8ae400632979d2f910ac16f29bc158f8e8b6e13a14f6addf15fbe125"
         }
