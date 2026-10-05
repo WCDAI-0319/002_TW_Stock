@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 18,
+  "version": 19,
   "amendments": [
     {
       "version": 2,
@@ -339,6 +339,18 @@
       "invalidated_checks": [],
       "added": [
         "R3_REGISTER_RESEARCH_EVIDENCE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 19,
+      "parent_plan_sha256": "80ddcc5d3ddb71f1cec3497fee73b21e9b8787710c0fa0a6d00cc4c55624f810",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual R3 outcomes and canonical registration are now available; independent review must judge the R4 trigger from real return/efficiency evidence rather than source fixtures.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_R3_OUTCOME_REGISTRATION_REVIEW"
       ],
       "subject_unit_id": null
     }
@@ -2649,6 +2661,238 @@
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
       }
+    },
+    {
+      "unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+      "task_type": "optimize",
+      "goal": "Read-only independent acceptance of the actual eight-case R3 normal10bps replay and prospective research registration: exact continuous calendar/carry/guards, output hashes/schema/accounting, per-case outcomes, original V5/B50 Pareto comparisons and source/disposition/formation ownership. Assess whether R3 yields material efficiency improvement with preserved return quality, and whether bounded portfolio-wide routine batching or aggregate routine-delta coalescing is a high-value R4 execution-causal transfer question. No fixed loss threshold, adoption, numerical rerun or terminal Job completion claim.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "tools/model_lifecycle_audit.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R3_REPLAY_DIRECT_COMPRESSION": {
+          "unit": "R3_REPLAY_DIRECT_COMPRESSION",
+          "projection": [
+            "result"
+          ]
+        },
+        "R3_REGISTER_RESEARCH_EVIDENCE": {
+          "unit": "R3_REGISTER_RESEARCH_EVIDENCE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Read-only independent acceptance of the actual eight-case R3 normal10bps replay and prospective research registration: exact continuous calendar/carry/guards, output hashes/schema/accounting, per-case outcomes, original V5/B50 Pareto comparisons and source/disposition/formation ownership. Assess whether R3 yields material efficiency improvement with preserved return quality, and whether bounded portfolio-wide routine batching or aggregate routine-delta coalescing is a high-value R4 execution-causal transfer question. No fixed loss threshold, adoption, numerical rerun or terminal Job completion claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R3_REPLAY_DIRECT_COMPRESSION",
+          "R3_REGISTER_RESEARCH_EVIDENCE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+            "goal": "Read-only independent acceptance of the actual eight-case R3 normal10bps replay and prospective research registration: exact continuous calendar/carry/guards, output hashes/schema/accounting, per-case outcomes, original V5/B50 Pareto comparisons and source/disposition/formation ownership. Assess whether R3 yields material efficiency improvement with preserved return quality, and whether bounded portfolio-wide routine batching or aggregate routine-delta coalescing is a high-value R4 execution-causal transfer question. No fixed loss threshold, adoption, numerical rerun or terminal Job completion claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R3_REPLAY_DIRECT_COMPRESSION",
+              "R3_REGISTER_RESEARCH_EVIDENCE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c6e2ec94578e230e09705a4ed030d6e819394fb78812753a9cedc70cc8a45a5d"
+          },
+          "input_fingerprint": "c6e2ec94578e230e09705a4ed030d6e819394fb78812753a9cedc70cc8a45a5d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+          "tools/model_lifecycle_audit.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   ],
   "units_by_id": {
@@ -4957,6 +5201,238 @@
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "A_R3_OUTCOME_REGISTRATION_REVIEW": {
+      "unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+      "task_type": "optimize",
+      "goal": "Read-only independent acceptance of the actual eight-case R3 normal10bps replay and prospective research registration: exact continuous calendar/carry/guards, output hashes/schema/accounting, per-case outcomes, original V5/B50 Pareto comparisons and source/disposition/formation ownership. Assess whether R3 yields material efficiency improvement with preserved return quality, and whether bounded portfolio-wide routine batching or aggregate routine-delta coalescing is a high-value R4 execution-causal transfer question. No fixed loss threshold, adoption, numerical rerun or terminal Job completion claim.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "tools/model_lifecycle_audit.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R3_REPLAY_DIRECT_COMPRESSION": {
+          "unit": "R3_REPLAY_DIRECT_COMPRESSION",
+          "projection": [
+            "result"
+          ]
+        },
+        "R3_REGISTER_RESEARCH_EVIDENCE": {
+          "unit": "R3_REGISTER_RESEARCH_EVIDENCE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Read-only independent acceptance of the actual eight-case R3 normal10bps replay and prospective research registration: exact continuous calendar/carry/guards, output hashes/schema/accounting, per-case outcomes, original V5/B50 Pareto comparisons and source/disposition/formation ownership. Assess whether R3 yields material efficiency improvement with preserved return quality, and whether bounded portfolio-wide routine batching or aggregate routine-delta coalescing is a high-value R4 execution-causal transfer question. No fixed loss threshold, adoption, numerical rerun or terminal Job completion claim.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R3_REPLAY_DIRECT_COMPRESSION",
+          "R3_REGISTER_RESEARCH_EVIDENCE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+            "goal": "Read-only independent acceptance of the actual eight-case R3 normal10bps replay and prospective research registration: exact continuous calendar/carry/guards, output hashes/schema/accounting, per-case outcomes, original V5/B50 Pareto comparisons and source/disposition/formation ownership. Assess whether R3 yields material efficiency improvement with preserved return quality, and whether bounded portfolio-wide routine batching or aggregate routine-delta coalescing is a high-value R4 execution-causal transfer question. No fixed loss threshold, adoption, numerical rerun or terminal Job completion claim.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R3_REPLAY_DIRECT_COMPRESSION",
+              "R3_REGISTER_RESEARCH_EVIDENCE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c6e2ec94578e230e09705a4ed030d6e819394fb78812753a9cedc70cc8a45a5d"
+          },
+          "input_fingerprint": "c6e2ec94578e230e09705a4ed030d6e819394fb78812753a9cedc70cc8a45a5d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+          "tools/model_lifecycle_audit.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -4970,7 +5446,8 @@
     "R3_BUILD_DIRECT_COMPRESSION",
     "A_R3_SOURCE_DEFINITION_REVIEW",
     "R3_REPLAY_DIRECT_COMPRESSION",
-    "R3_REGISTER_RESEARCH_EVIDENCE"
+    "R3_REGISTER_RESEARCH_EVIDENCE",
+    "A_R3_OUTCOME_REGISTRATION_REVIEW"
   ],
   "scope_paths": [
     "CODE/research/job45_execution_compression.py",
@@ -6540,6 +7017,197 @@
           "unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
           "unit_scope_sha256": "a3e3c72a64b33c803711c66d16392f9e80029e7522d4d1bdf2e7c1b338adebff"
         }
+      },
+      "R3_REPLAY_DIRECT_COMPRESSION": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "COMPLETE_DECLARED_RESEARCH_STUDY__REVIEW_REMAINS",
+            "compared_cases": 8,
+            "completed_cases": 8,
+            "sessions": 2194,
+            "failures": [],
+            "evidence": [
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "0c29260008b486c4b3f3d6b454020e83013a464fe43e2c0fa50b0608fc491ba1"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "9a816d02a48b63a2473ddcfe061529711c6d24526b1a748d2d400069af4ed3ea"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "70cebe24fc5a509cf07d086215793ee9190e83cd3795910b77c283aee88e910b"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "c7b93cdba6f608fc334ea4840683b748036598cce1508e6aad6fd620c1f538ce"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "0d117ec1fd9dcfce32d34467c32f57fec991a2c0e8f2dbcfc963f37234cece10"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "a5bb664bc9ab681cdd55dd0294280dc06b311543f702da5f50bb5c28a0068436"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "03ec4da79c59e819fdc8e0ff6aa587f8169a5de41d75f343daf5f7ba67a4d64d"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+              }
+            ],
+            "data_manual_check": {
+              "id": "source_inventory_pit_and_rebuild",
+              "status": "PASS",
+              "scope": "Exact eight generated artifact RAW_BYTES hashes, schemas and streamed row counts; fourteen definition source pins and retained source precheck. Rebuild recipe is source-bound; no repeated numerical replay is claimed.",
+              "rebuild_recipe": "Use the exact reviewed module invocation and preregistered protocol, unchanged nine-part opportunity book and its original recipe/source manifests, source-close/native Exit/G guards and continuous2017-2025 wallet. Preserve original outputs and use separately authorized output scope for any justified retry.",
+              "trust_change": false,
+              "output_certification": false
+            }
+          }
+        },
+        "output_fingerprint": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+        "consumed_inputs": {
+          "R3_BUILD_DIRECT_COMPRESSION": "1fb1f5bffcc421306692ecdf2071e2d5bc844ff593687aa7a174280f4cedcbae",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression.py": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression_study.py": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7",
+          "R3_BUILD_DIRECT_COMPRESSION:file:tests/test_job45_execution_compression.py": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce",
+          "R3_BUILD_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "230219819045d64929add04a1a30141cfb6a2d56c756b5c2994329db2cffc256"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 18,
+        "material_effects": {
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz": "0c29260008b486c4b3f3d6b454020e83013a464fe43e2c0fa50b0608fc491ba1",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz": "9a816d02a48b63a2473ddcfe061529711c6d24526b1a748d2d400069af4ed3ea",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz": "70cebe24fc5a509cf07d086215793ee9190e83cd3795910b77c283aee88e910b",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz": "c7b93cdba6f608fc334ea4840683b748036598cce1508e6aad6fd620c1f538ce",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv": "0d117ec1fd9dcfce32d34467c32f57fec991a2c0e8f2dbcfc963f37234cece10",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": "a5bb664bc9ab681cdd55dd0294280dc06b311543f702da5f50bb5c28a0068436",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz": "03ec4da79c59e819fdc8e0ff6aa587f8169a5de41d75f343daf5f7ba67a4d64d",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e"
+        },
+        "material_text_identities": {
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9b292108346902d866128beae52a8889a4faa05c30de625a6de1d8235a94d4a1"
+          },
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "70798fed890d92655ce1b873d3bde55bb1ac9a0f948982ee9575073534793245"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "R3_REGISTER_RESEARCH_EVIDENCE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "ORDINARY_RESEARCH_REGISTRATION_COMPONENT_PASS",
+            "records": 8,
+            "full_model_snapshots": 0,
+            "adoption": false,
+            "projection_only_terminal_check": true,
+            "evidence": [
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "573c94f3900e3cabc645cbfa00a728e6c5d121ee53d95917087fe115612eb795"
+              }
+            ]
+          }
+        },
+        "output_fingerprint": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz": "0c29260008b486c4b3f3d6b454020e83013a464fe43e2c0fa50b0608fc491ba1",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz": "9a816d02a48b63a2473ddcfe061529711c6d24526b1a748d2d400069af4ed3ea",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz": "70cebe24fc5a509cf07d086215793ee9190e83cd3795910b77c283aee88e910b",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz": "c7b93cdba6f608fc334ea4840683b748036598cce1508e6aad6fd620c1f538ce",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv": "0d117ec1fd9dcfce32d34467c32f57fec991a2c0e8f2dbcfc963f37234cece10",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": "a5bb664bc9ab681cdd55dd0294280dc06b311543f702da5f50bb5c28a0068436",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz": "03ec4da79c59e819fdc8e0ff6aa587f8169a5de41d75f343daf5f7ba67a4d64d",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "A_R3_SOURCE_DEFINITION_REVIEW": "ca621f7d1e5d2bfff51d480950a4ae9d4c00f481e8435d49473462bb6cbbd0a6"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 18,
+        "material_effects": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "573c94f3900e3cabc645cbfa00a728e6c5d121ee53d95917087fe115612eb795"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -6669,6 +7337,36 @@
           "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression_study.py": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7",
           "R3_BUILD_DIRECT_COMPRESSION:file:tests/test_job45_execution_compression.py": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce",
           "R3_BUILD_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "230219819045d64929add04a1a30141cfb6a2d56c756b5c2994329db2cffc256"
+        }
+      },
+      {
+        "unit_id": "R3_REPLAY_DIRECT_COMPRESSION",
+        "plan_version": 18,
+        "output_fingerprint": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+        "consumed_inputs": {
+          "R3_BUILD_DIRECT_COMPRESSION": "1fb1f5bffcc421306692ecdf2071e2d5bc844ff593687aa7a174280f4cedcbae",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression.py": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression_study.py": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7",
+          "R3_BUILD_DIRECT_COMPRESSION:file:tests/test_job45_execution_compression.py": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce",
+          "R3_BUILD_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "230219819045d64929add04a1a30141cfb6a2d56c756b5c2994329db2cffc256"
+        }
+      },
+      {
+        "unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+        "plan_version": 18,
+        "output_fingerprint": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz": "0c29260008b486c4b3f3d6b454020e83013a464fe43e2c0fa50b0608fc491ba1",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz": "9a816d02a48b63a2473ddcfe061529711c6d24526b1a748d2d400069af4ed3ea",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz": "70cebe24fc5a509cf07d086215793ee9190e83cd3795910b77c283aee88e910b",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz": "c7b93cdba6f608fc334ea4840683b748036598cce1508e6aad6fd620c1f538ce",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv": "0d117ec1fd9dcfce32d34467c32f57fec991a2c0e8f2dbcfc963f37234cece10",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": "a5bb664bc9ab681cdd55dd0294280dc06b311543f702da5f50bb5c28a0068436",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz": "03ec4da79c59e819fdc8e0ff6aa587f8169a5de41d75f343daf5f7ba67a4d64d",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "A_R3_SOURCE_DEFINITION_REVIEW": "ca621f7d1e5d2bfff51d480950a4ae9d4c00f481e8435d49473462bb6cbbd0a6"
         }
       }
     ],
@@ -6841,6 +7539,24 @@
       "shared_state": [
         "canonical-repository"
       ]
+    },
+    "A_R3_OUTCOME_REGISTRATION_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -6868,7 +7584,10 @@
     ],
     [
       "R3_REGISTER_RESEARCH_EVIDENCE"
+    ],
+    [
+      "A_R3_OUTCOME_REGISTRATION_REVIEW"
     ]
   ],
-  "plan_sha256": "80ddcc5d3ddb71f1cec3497fee73b21e9b8787710c0fa0a6d00cc4c55624f810"
+  "plan_sha256": "87d3c9aeace5b7cd10e59f69eaca0cfd4cff6cffa7794024fd1e4b265967a2fa"
 }
